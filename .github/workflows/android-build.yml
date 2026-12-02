@@ -1,9 +1,7 @@
 name: Android pull request checks
 
 on:
-  workflow_run:
-    workflows: [Build FFmpegKitNext Android AAR]
-    types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: read
