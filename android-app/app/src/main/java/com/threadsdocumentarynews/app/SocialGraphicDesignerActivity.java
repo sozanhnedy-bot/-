@@ -183,7 +183,7 @@ public final class SocialGraphicDesignerActivity extends Activity {
             paint.setShader(null);
         } else {
             paint.setShader(new LinearGradient(0, 0, width, photoBottom,
-                    new int[]{Color.rgb(38, 65, 91), NAVY}, Shader.TileMode.CLAMP));
+                    new int[]{Color.rgb(38, 65, 91), NAVY}, null, Shader.TileMode.CLAMP));
             canvas.drawRect(0, 0, width, photoBottom, paint);
             paint.setShader(null);
             paint.setColor(0x33FFFFFF);
@@ -209,11 +209,11 @@ public final class SocialGraphicDesignerActivity extends Activity {
         float textTop = base + height * 0.105f;
         float textBottom = height * 0.91f;
         drawArabicText(canvas, headline.getText().toString().trim(), pad, textTop,
-                width - pad * 2, (int) (height * 0.18f), height * 0.060f, WHITE, true);
+                (int) (width - pad * 2), (int) (height * 0.18f), height * 0.060f, WHITE, true);
         String details = subhead.getText().toString().trim();
         if (!details.isEmpty()) {
             drawArabicText(canvas, details, pad, textTop + height * 0.19f,
-                    width - pad * 2, (int) (height * 0.12f), height * 0.032f, 0xFFE6EDF4, false);
+                    (int) (width - pad * 2), (int) (height * 0.12f), height * 0.032f, 0xFFE6EDF4, false);
         }
         paint.setColor(RED);
         canvas.drawRect(pad, textBottom, width - pad, textBottom + height * 0.006f, paint);
