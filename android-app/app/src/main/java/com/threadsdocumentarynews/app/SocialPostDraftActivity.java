@@ -49,6 +49,8 @@ public final class SocialPostDraftActivity extends Activity {
     private ProgressBar progress;
     private Button copyButton;
     private Button shareButton;
+    private JSONObject selectedArticle;
+    private Button designImageButton;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -115,6 +117,14 @@ public final class SocialPostDraftActivity extends Activity {
         shareButton.setOnClickListener(v -> shareDraft());
         actions.addView(shareButton, new LinearLayout.LayoutParams(0, dp(50), 1));
         body.addView(actions);
+
+        Button designImageButton = new Button(this);
+        designImageButton.setText("صمّم صورة لهذا الخبر");
+        designImageButton.setAllCaps(false);
+        designImageButton.setEnabled(false);
+        designImageButton.setOnClickListener(v -> openGraphicDesigner());
+        body.addView(designImageButton, margins(-1, dp(48), 0, 0, 0, 7));
+        this.designImageButton = designImageButton;
 
         Button refresh = new Button(this);
         refresh.setText("تحديث الأخبار");
@@ -215,6 +225,16 @@ public final class SocialPostDraftActivity extends Activity {
         copyButton.setEnabled(true);
         shareButton.setEnabled(true);
         status.setText("تم تجهيز مسودة من خبر: " + source + ". راجع النص قبل استخدامه.");
+    }
+
+    private void openGraphicDesigner() {
+        if (selectedArticle == null) return;
+        Intent intent = new Intent(this, SocialGraphicDesignerActivity.class);
+        intent.putExtra("worldnews.headline", selectedArticle.optString("title", ""));
+        intent.putExtra("worldnews.summary", selectedArticle.optString("summary", ""));
+        intent.putExtra("worldnews.source", selectedArticle.optString("source_name", "World News"));
+        intent.putExtra("worldnews.url", selectedArticle.optString("url", ""));
+        startActivity(intent);
     }
 
     private void copyDraft() {
