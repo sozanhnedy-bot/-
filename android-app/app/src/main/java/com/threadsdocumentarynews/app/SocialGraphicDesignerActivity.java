@@ -250,8 +250,8 @@ public final class SocialGraphicDesignerActivity extends Activity {
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         if (requestCode == PICK_IMAGE) {
-            try (InputStream in = getContentResolver().openInputStream(uri)) {
-                selectedImage = BitmapFactory.decodeStream(in);
+            try {
+                selectedImage = decodeImageSafely(uri);
                 renderPreview();
                 Toast.makeText(this, "تم تحميل الصورة للمعاينة", Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
@@ -267,6 +267,24 @@ public final class SocialGraphicDesignerActivity extends Activity {
             } catch (Exception e) {
                 Toast.makeText(this, "فشل حفظ الصورة: " + e.getMessage(), Toast.LENGTH_LONG).show();
             }
+        }
+    }
+
+    private Bitmap decodeImageSafely(Uri uri) throws Exception {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            BitmapFactory.decodeStream(in, null, bounds);
+        }
+        int sample = 1;
+        while (bounds.outWidth / sample > 2048 || bounds.outHeight / sample > 2048) sample *= 2;
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inSampleSize = sample;
+        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            Bitmap bitmap = BitmapFactory.decodeStream(in, null, options);
+            if (bitmap == null) throw new IllegalArgumentException("ملف الصورة غير مدعوم أو تالف.");
+            return bitmap;
         }
     }
 
