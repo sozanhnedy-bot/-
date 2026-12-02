@@ -2,6 +2,8 @@ package com.threadsdocumentarynews.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -108,6 +110,10 @@ public final class SocialGraphicDesignerActivity extends Activity {
             startActivityForResult(pick, PICK_IMAGE);
         });
 
+        Button metaAiButton = button("جهّز وصفًا وافتح Meta AI مجانًا");
+        body.addView(metaAiButton, params(-1, dp(48), 0, 0, 0, 7));
+        metaAiButton.setOnClickListener(v -> openMetaAiWithPrompt());
+
         Button previewButton = button("إنشاء / تحديث المعاينة");
         body.addView(previewButton, params(-1, dp(48), 0, 0, 0, 8));
         previewButton.setOnClickListener(v -> renderPreview());
@@ -129,6 +135,24 @@ public final class SocialGraphicDesignerActivity extends Activity {
         body.addView(note, params(-1, -2, 0, 4, 0, 4));
         setContentView(root);
         renderPreview();
+    }
+
+    private void openMetaAiWithPrompt() {
+        String prompt = "Create a polished professional World News social media news image. "
+                + "Use a modern Arabic newsroom visual style, strong editorial hierarchy, deep navy and white with a restrained red accent, "
+                + "high contrast, clean composition, realistic relevant news photography, no logos copied from other publishers. "
+                + "Leave clear space for Arabic headline text to be added later in the World News app. "
+                + "News topic: " + headline.getText().toString().trim() + ". "
+                + "Supporting context: " + subhead.getText().toString().trim()
+                + ". Do not invent facts or add unreadable text.";
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        clipboard.setPrimaryClip(ClipData.newPlainText("World News image prompt", prompt));
+        Toast.makeText(this, "نسخنا وصف التصميم. الصقه داخل Meta AI، وبعد حفظ الصورة ارجع واستوردها هنا.", Toast.LENGTH_LONG).show();
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.meta.ai/")));
+        } catch (Exception e) {
+            Toast.makeText(this, "تعذر فتح Meta AI على الجهاز.", Toast.LENGTH_LONG).show();
+        }
     }
 
     private void renderPreview() {
