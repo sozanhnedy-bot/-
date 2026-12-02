@@ -3,7 +3,7 @@ name: Build FFmpegKitNext Android AAR
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [feature/cloud-meta-agent]
     paths:
       - ".github/workflows/ffmpegkitnext-android-build.yml"
 
