@@ -172,6 +172,7 @@ public final class PortalActivity extends Activity {
         LinearLayout.LayoutParams radarParams = new LinearLayout.LayoutParams(0, dp(58), 1);
         radarParams.setMargins(dp(5), dp(3), dp(5), dp(3));
         actions.addView(radar, radarParams);
+
         Button socialDrafts = new Button(this);
         socialDrafts.setText("منشورات اجتماعية");
         socialDrafts.setTextColor(Color.WHITE);
@@ -179,7 +180,7 @@ public final class PortalActivity extends Activity {
         socialDrafts.setTextSize(12);
         socialDrafts.setBackgroundColor(Color.rgb(23, 107, 99));
         socialDrafts.setOnClickListener(v -> startActivity(new Intent(this, SocialPostDraftActivity.class)));
-        LinearLayout socialParams = new LinearLayout.LayoutParams(0, dp(58), 1);
+        LinearLayout.LayoutParams socialParams = new LinearLayout.LayoutParams(0, dp(58), 1);
         socialParams.setMargins(dp(5), dp(3), dp(5), dp(3));
         actions.addView(socialDrafts, socialParams);
 
@@ -193,8 +194,19 @@ public final class PortalActivity extends Activity {
         graphicDesigner.setBackgroundColor(Color.rgb(190, 28, 43));
         graphicDesigner.setOnClickListener(v -> startActivity(new Intent(this, SocialGraphicDesignerActivity.class)));
         LinearLayout.LayoutParams graphicParams = new LinearLayout.LayoutParams(-1, dp(50));
-        graphicParams.setMargins(dp(8), dp(2), dp(8), dp(6));
+        graphicParams.setMargins(dp(8), dp(2), dp(8), dp(4));
         root.addView(graphicDesigner, graphicParams);
+
+        Button metaAgent = new Button(this);
+        metaAgent.setText("وكيل Meta السحابي");
+        metaAgent.setTextColor(Color.WHITE);
+        metaAgent.setAllCaps(false);
+        metaAgent.setTextSize(14);
+        metaAgent.setBackgroundColor(Color.rgb(23, 107, 99));
+        metaAgent.setOnClickListener(v -> startActivity(new Intent(this, MetaAgentActivity.class)));
+        LinearLayout.LayoutParams metaParams = new LinearLayout.LayoutParams(-1, dp(50));
+        metaParams.setMargins(dp(8), dp(2), dp(8), dp(8));
+        root.addView(metaAgent, metaParams);
 
         setContentView(root);
         webView.loadUrl(SITE_URL);
