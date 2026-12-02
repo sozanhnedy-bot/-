@@ -1,32 +1,35 @@
-# World News — Official X API integration
+# World News — free public X link testing
 
-## What changed in this branch
+## Agreed direction
 
-- Added `XOfficialTrendsClient.kt`, a direct Android HTTP client for X API v2:
-  - `GET https://api.x.com/2/trends/by/woeid/23424802`
-  - Requests `trend_name` and `tweet_count`
-  - Parses the official response into a small typed model
-  - Rejects oversized responses and uses bounded network timeouts
-- The connector accepts an OAuth access token at runtime. It does not contain a token, client secret, login automation, or ApiDirect dependency.
+This branch now prioritizes a **free, user-supplied public X link** workflow. The user pastes a normal HTTPS link to a public post or X page into Radar. World News attempts a standard public-page request and reports:
 
-## Important operating limits
+- HTTP result and final URL after a small number of safe redirects
+- Public page title and available description metadata
+- A short text excerpt only when the page exposes one publicly
+- A clear limitation message when X requires login, blocks access, or returns no readable public content
 
-- This is the connector foundation only. It is not yet wired into RadarActivity or WorkManager, and it has not been built or tested against a live X developer account.
-- X's current official pricing page lists Trends at **US$0.010 per request**. One Egypt refresh is therefore about one cent; 24 refreshes/day would be about US$7.20 over a 30-day month, before any other API usage. Prices can change; check the X Developer Console before enabling polling.
-- X API uses prepaid credits and per-endpoint pricing. Do not enable auto-recharge. Add a hard monthly request cap and a visible spending estimate before scheduling.
-- The access token must come from a supported X OAuth flow. Never ask the user to paste a password, OTP, session cookie, or client secret into the app or chat. Never commit tokens to GitHub.
-- This endpoint returns trends, not a full firehose of posts. Topic verification and story sourcing remain separate steps.
-- No automatic posting is enabled by this change.
+The Android implementation only accepts HTTPS links on `x.com` and `twitter.com` hosts. Redirects are checked at every hop and may not leave those hosts. Responses are size-limited and network timeouts are bounded.
 
-## Next integration steps
+## Cost and privacy
 
-1. Implement X OAuth with the supported authorization flow and secure token lifecycle.
-2. Add an opt-in refresh scheduler with a conservative cap, backoff, logs, and an immediate stop switch.
-3. Connect official trend results to the existing Radar UI without deleting the existing Google Trends/RSS sources.
-4. Add independent source verification before a topic can become a publishable story.
-5. Implement each social platform's official publishing integration separately, with secrets held server-side.
+- This workflow does **not** call X API, does not require an X developer account, API key, OAuth token, credit card, or paid subscription.
+- It does not automate login, use cookies, bypass CAPTCHA, evade anti-bot protections, or defeat X access restrictions.
+- The user supplies the URL and initiates each test. No background polling is enabled by this link-inspection feature.
+- The app reads only what the public page returns to an ordinary HTTPS request. X may return a login wall or block the request; the app must report that honestly.
 
-## Official X documentation
+## What this test does not prove
 
-- Trends by WOEID: https://docs.x.com/x-api/trends/get-trends-by-woeid
-- Pay-per-use pricing: https://docs.x.com/x-api/getting-started/pricing
+- A successful HTTP response is not proof that the post or claim is true.
+- A page title or metadata excerpt is not guaranteed to include the full post, replies, media, or engagement.
+- This first stage is a public-link access and metadata inspection, not a complete fact-check and not automatic trend discovery.
+- If X does not expose the content publicly, the user can still open the link in the official X app/browser and provide a separate accessible source for verification.
+
+## Next free stages
+
+1. Test links supplied by the user and record the access result.
+2. For readable topics, search independent public news/RSS sources and compare at least two credible sources before marking a claim as verified.
+3. Keep a manual review/publish decision; do not automatically publish unverified claims.
+4. Keep Google Trends and the existing RSS/news feeds as separate sources.
+
+No paid X API integration or automatic X polling is included in this direction.
