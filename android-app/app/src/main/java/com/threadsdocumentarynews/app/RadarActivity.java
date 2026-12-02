@@ -91,6 +91,8 @@ public final class RadarActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Disable the legacy ApiDirect background poller; the free workflow is user-supplied public links.
+        XTrendMonitorScheduler.stop(this);
         getWindow().setStatusBarColor(NAVY);
         getWindow().setNavigationBarColor(NAVY);
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -118,7 +120,7 @@ public final class RadarActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         TextView explanation = bodyText(
-                "رادار الأخبار يجمع Google Trends لمصر وأخبار موقعك. ويمكنك تشغيل رادار X يدويًا عبر ApiDirect ثم إرسال أسماء الترندات والعدادات المجمعة فقط إلى Gemini لتحليلها.", 15, INK);
+                "رادار World News يختبر روابط X العامة التي تضيفها بنفسك مجانًا، ويعرض البيانات التي تسمح الصفحة العامة بقراءتها. ويمكنك أيضًا متابعة Google Trends وأخبار موقعك. فتح الرابط لا يثبت صحة الخبر؛ يلزم التحقق من مصادر مستقلة.", 15, INK);
         content.addView(explanation, margins(-1, -2, 0, 0, 0, 14));
 
         LinearLayout sources = new LinearLayout(this);
@@ -128,59 +130,33 @@ public final class RadarActivity extends Activity {
         TextView sourcesTitle = bodyText("رادار المصادر والموضوعات", 18, INK);
         sourcesTitle.setTypeface(null, Typeface.BOLD);
         sources.addView(sourcesTitle, margins(-1, -2, 0, 0, 0, 4));
-        TextView sourcesNote = bodyText("ApiDirect مزود مستقل غير تابع لـX؛ شروطه تضع مسؤولية الالتزام بشروط المنصة على المستخدم، لذلك لا نعرضه كمصدر رسمي من X. لا يوجد تحديث تلقائي بالخلفية. الخطة المجانية المنشورة: 50 طلبًا لكل endpoint شهريًا بلا بطاقة؛ التطبيق يوقف طلباته المحلية عند 45 احتياطًا.", 13, MUTED);
-        sources.addView(sourcesNote, margins(-1, -2, 0, 0, 0, 8));
-        apiDirectKeyButton = new Button(this);
-        apiDirectKeyButton.setText(ApiDirectCredentialStore.hasKey(this) ? "تغيير / مسح مفتاح ApiDirect" : "إعداد مفتاح ApiDirect بأمان");
-        apiDirectKeyButton.setAllCaps(false);
-        apiDirectKeyButton.setTextColor(NAVY);
-        sources.addView(apiDirectKeyButton, margins(-1, dp(46), 0, 0, 0, 6));
-        apiDirectKeyButton.setOnClickListener(v -> showApiDirectKeyDialog());
-        xTrendsButton = new Button(this);
-        xTrendsButton.setText("جلب ترندات X لمصر الآن");
-        xTrendsButton.setAllCaps(false);
-        xTrendsButton.setTextColor(Color.WHITE);
-        xTrendsButton.setBackgroundColor(NAVY);
-        sources.addView(xTrendsButton, margins(-1, dp(48), 0, 0, 0, 5));
-        xTrendsButton.setOnClickListener(v -> loadApiDirectTrends());
+        TextView linkModeTitle = bodyText("اختبار رابط X مجانًا — بدون API أو مفتاح أو اشتراك", 16, INK);
+        linkModeTitle.setTypeface(null, Typeface.BOLD);
+        sources.addView(linkModeTitle, margins(-1, -2, 0, 0, 0, 5));
+        TextView linkModeNote = bodyText("الصق رابط منشور أو ترند عام من X. سيحاول World News فتح الصفحة العامة وقراءة العنوان والوصف المتاحين فقط. لا يتم تجاوز تسجيل الدخول أو حماية X، وقد لا تظهر تفاصيل المنشور إذا كانت الصفحة محجوبة.", 13, MUTED);
+        sources.addView(linkModeNote, margins(-1, -2, 0, 0, 0, 6));
+        EditText xLinkInput = new EditText(this);
+        xLinkInput.setSingleLine(true);
+        xLinkInput.setTextColor(INK);
+        xLinkInput.setHintTextColor(MUTED);
+        xLinkInput.setHint("https://x.com/.../status/...");
+        xLinkInput.setTextSize(14);
+        xLinkInput.setPadding(dp(12), dp(10), dp(12), dp(10));
+        xLinkInput.setBackgroundColor(Color.rgb(249, 248, 245));
+        sources.addView(xLinkInput, margins(-1, dp(50), 0, 0, 0, 6));
+        Button inspectXLinkButton = new Button(this);
+        inspectXLinkButton.setText("اختبر الرابط وحلّل البيانات المتاحة");
+        inspectXLinkButton.setAllCaps(false);
+        inspectXLinkButton.setTextColor(Color.WHITE);
+        inspectXLinkButton.setBackgroundColor(Color.rgb(23, 107, 99));
+        sources.addView(inspectXLinkButton, margins(-1, dp(48), 0, 0, 0, 6));
+        TextView xLinkResult = bodyText("لم يتم اختبار أي رابط بعد.", 13, MUTED);
+        xLinkResult.setTextIsSelectable(true);
+        xLinkResult.setPadding(dp(10), dp(10), dp(10), dp(10));
+        xLinkResult.setBackgroundColor(Color.rgb(249, 248, 245));
+        sources.addView(xLinkResult, margins(-1, -2, 0, 0, 0, 10));
+        inspectXLinkButton.setOnClickListener(v -> inspectPublicXLink(xLinkInput.getText().toString(), inspectXLinkButton, xLinkResult));
 
-        Button monitorButton = new Button(this);
-        monitorButton.setAllCaps(false);
-        monitorButton.setTextColor(Color.WHITE);
-        monitorButton.setBackgroundColor(Color.rgb(23, 107, 99));
-        updateXMonitorButton(monitorButton);
-        sources.addView(monitorButton, margins(-1, dp(48), 0, 0, 0, 7));
-        monitorButton.setOnClickListener(v -> {
-            if (XTrendMonitorScheduler.isEnabled(this)) {
-                XTrendMonitorScheduler.stop(this);
-                updateXMonitorButton(monitorButton);
-                feedStatus.setText("تم إيقاف رصد X التلقائي.");
-            } else {
-                if (getSavedApiDirectKey() == null) {
-                    showApiDirectKeyDialog();
-                    return;
-                }
-                XTrendMonitorScheduler.start(this);
-                updateXMonitorButton(monitorButton);
-                feedStatus.setText("تم تشغيل الرصد التلقائي. يفحص X مرة كل 24 ساعة احترامًا للحصة المجانية الحالية.");
-            }
-        });
-
-        xHashtagSearchButton = new Button(this);
-        xHashtagSearchButton.setText("ابحث عن هاشتاج X واحد");
-        xHashtagSearchButton.setAllCaps(false);
-        xHashtagSearchButton.setTextColor(Color.WHITE);
-        xHashtagSearchButton.setBackgroundColor(NAVY);
-        sources.addView(xHashtagSearchButton, margins(-1, dp(48), 0, 0, 0, 5));
-        xHashtagSearchButton.setOnClickListener(v -> searchApiDirectHashtags());
-        xAnalyzeButton = new Button(this);
-        xAnalyzeButton.setText("حلّل نتائج X المجمعة بواسطة Gemini");
-        xAnalyzeButton.setAllCaps(false);
-        xAnalyzeButton.setTextColor(Color.WHITE);
-        xAnalyzeButton.setBackgroundColor(Color.rgb(72, 55, 130));
-        xAnalyzeButton.setEnabled(false);
-        sources.addView(xAnalyzeButton, margins(-1, dp(48), 0, 0, 0, 7));
-        xAnalyzeButton.setOnClickListener(v -> confirmXAggregateAnalysisConsent());
         googleTrendsButton = new Button(this);
         googleTrendsButton.setText("تحديث ترندات Google — مصر");
         googleTrendsButton.setAllCaps(false);
@@ -507,6 +483,153 @@ public final class RadarActivity extends Activity {
         }
     }
 
+
+    private static final class XLinkInspection {
+        final int httpStatus;
+        final String finalUrl;
+        final String title;
+        final String description;
+        final String snippet;
+        final String limitation;
+        XLinkInspection(int httpStatus, String finalUrl, String title, String description, String snippet, String limitation) {
+            this.httpStatus = httpStatus;
+            this.finalUrl = finalUrl;
+            this.title = title;
+            this.description = description;
+            this.snippet = snippet;
+            this.limitation = limitation;
+        }
+    }
+
+    private void inspectPublicXLink(String rawUrl, Button button, TextView output) {
+        final String candidate = rawUrl == null ? "" : rawUrl.trim();
+        if (candidate.isEmpty()) {
+            output.setText("الصق رابط X أولًا.");
+            return;
+        }
+        button.setEnabled(false);
+        output.setText("جارٍ اختبار الرابط العام…");
+        executor.execute(() -> {
+            try {
+                XLinkInspection inspection = fetchPublicXMetadata(candidate);
+                StringBuilder report = new StringBuilder();
+                report.append("نتيجة الاختبار: ").append(inspection.httpStatus).append("\n");
+                report.append("الرابط النهائي: ").append(inspection.finalUrl).append("\n\n");
+                report.append("العنوان: ").append(inspection.title.isEmpty() ? "غير متاح" : inspection.title).append("\n\n");
+                report.append("الوصف: ").append(inspection.description.isEmpty() ? "غير متاح" : inspection.description).append("\n\n");
+                report.append("مقتطف عام: ").append(inspection.snippet.isEmpty() ? "لم يظهر نص عام قابل للقراءة." : inspection.snippet).append("\n\n");
+                report.append("التقييم: ").append(inspection.limitation);
+                runOnUiThread(() -> output.setText(report.toString()));
+            } catch (Exception error) {
+                String message = safeError(error, "تعذر اختبار الرابط.");
+                runOnUiThread(() -> output.setText("فشل الاختبار: " + message
+                        + "\n\nده لا يعني إن الخبر كاذب؛ ممكن X يمنع الوصول العام أو يطلب تسجيل الدخول."));
+            } finally {
+                runOnUiThread(() -> button.setEnabled(true));
+            }
+        });
+    }
+
+    private XLinkInspection fetchPublicXMetadata(String address) throws Exception {
+        URL current = new URL(address);
+        requirePublicXUrl(current);
+        for (int redirects = 0; redirects <= 4; redirects++) {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) current.openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(12000);
+                connection.setReadTimeout(15000);
+                connection.setInstanceFollowRedirects(false);
+                connection.setRequestProperty("Accept", "text/html,application/xhtml+xml");
+                connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+                int code = connection.getResponseCode();
+                if (code >= 300 && code < 400) {
+                    String location = connection.getHeaderField("Location");
+                    if (location == null || redirects == 4) throw new IllegalStateException("الرابط يحوّل إلى صفحة أخرى أو تجاوز عدد التحويلات المسموح.");
+                    current = new URL(current, location);
+                    requirePublicXUrl(current);
+                    continue;
+                }
+                if (code < 200 || code >= 300) {
+                    throw new IllegalStateException("X لم يسمح بقراءة الصفحة العامة (HTTP " + code + ").");
+                }
+                String contentType = connection.getContentType();
+                if (contentType != null && !contentType.toLowerCase(Locale.ROOT).contains("text/html")
+                        && !contentType.toLowerCase(Locale.ROOT).contains("xhtml")) {
+                    throw new IllegalStateException("الرابط لا يعيد صفحة HTML عامة.");
+                }
+                byte[] bytes;
+                try (InputStream input = connection.getInputStream(); ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
+                    byte[] chunk = new byte[8192];
+                    int count;
+                    while ((count = input.read(chunk)) != -1) {
+                        if (buffer.size() + count > 1_000_000) throw new IllegalStateException("صفحة X أكبر من حد الاختبار.");
+                        buffer.write(chunk, 0, count);
+                    }
+                    bytes = buffer.toByteArray();
+                }
+                String html = new String(bytes, StandardCharsets.UTF_8);
+                String title = extractHtmlTag(html, "(?is)<title[^>]*>(.*?)</title>");
+                String description = extractMetaContent(html, "description");
+                if (description.isEmpty()) description = extractMetaContent(html, "og:description");
+                if (title.isEmpty()) title = extractMetaContent(html, "og:title");
+                String clean = html.replaceAll("(?is)<script[^>]*>.*?</script>", " ")
+                        .replaceAll("(?is)<style[^>]*>.*?</style>", " ")
+                        .replaceAll("(?is)<[^>]+>", " ");
+                String snippet = android.text.Html.fromHtml(clean, android.text.Html.FROM_HTML_MODE_LEGACY)
+                        .toString().replaceAll("\\s+", " ").trim();
+                if (snippet.length() > 420) snippet = snippet.substring(0, 420) + "…";
+                title = cleanHtmlText(title);
+                description = cleanHtmlText(description);
+                String limitation;
+                String lower = (title + " " + description + " " + snippet).toLowerCase(Locale.ROOT);
+                if (lower.contains("log in to x") || lower.contains("sign in to x") || lower.contains("login")) {
+                    limitation = "الصفحة وصلت، لكن يبدو أنها تطلب تسجيل الدخول؛ لم يتم استخراج محتوى المنشور.";
+                } else if (title.isEmpty() && description.isEmpty() && snippet.isEmpty()) {
+                    limitation = "تم الوصول إلى الصفحة لكن لم يظهر محتوى عام قابل للتحليل.";
+                } else {
+                    limitation = "تم الوصول إلى بيانات عامة من الصفحة فقط. هذا اختبار وصول وقراءة metadata، وليس تحققًا من صحة الخبر أو قراءة مضمونة لكل الردود.";
+                }
+                return new XLinkInspection(code, current.toString(), title, description, snippet, limitation);
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        }
+        throw new IllegalStateException("تعذر الوصول إلى الصفحة بعد التحويلات.");
+    }
+
+    private void requirePublicXUrl(URL url) {
+        String host = url.getHost() == null ? "" : url.getHost().toLowerCase(Locale.ROOT);
+        boolean allowed = "x.com".equals(host) || "www.x.com".equals(host) || "mobile.x.com".equals(host)
+                || "twitter.com".equals(host) || "www.twitter.com".equals(host) || "mobile.twitter.com".equals(host);
+        if (!"https".equalsIgnoreCase(url.getProtocol()) || !allowed || url.getUserInfo() != null) {
+            throw new IllegalArgumentException("استخدم رابط HTTPS عام من x.com أو twitter.com فقط.");
+        }
+    }
+
+    private String extractHtmlTag(String html, String regex) {
+        Matcher matcher = Pattern.compile(regex).matcher(html);
+        return matcher.find() ? matcher.group(1).trim() : "";
+    }
+
+    private String extractMetaContent(String html, String key) {
+        Pattern tagPattern = Pattern.compile("(?is)<meta\\b[^>]*>");
+        Matcher tags = tagPattern.matcher(html);
+        while (tags.find()) {
+            String tag = tags.group();
+            Matcher name = Pattern.compile("(?is)(?:name|property)\\s*=\\s*['\"]([^'\"]+)['\"]").matcher(tag);
+            Matcher content = Pattern.compile("(?is)content\\s*=\\s*['\"]([^'\"]*)['\"]").matcher(tag);
+            if (name.find() && content.find() && key.equalsIgnoreCase(name.group(1).trim())) return content.group(1).trim();
+        }
+        return "";
+    }
+
+    private String cleanHtmlText(String value) {
+        return android.text.Html.fromHtml(value == null ? "" : value, android.text.Html.FROM_HTML_MODE_LEGACY)
+                .toString().replaceAll("\\s+", " ").trim();
+    }
+
     private void loadGoogleTrends() {
         setFeedBusy(true, "جارٍ تحميل Google Trends لمصر عبر RSS الرسمي…");
         executor.execute(() -> {
@@ -660,12 +783,12 @@ public final class RadarActivity extends Activity {
     }
 
     private void setFeedBusy(boolean busy, String message) {
-        apiDirectKeyButton.setEnabled(!busy);
-        xTrendsButton.setEnabled(!busy);
-        xHashtagSearchButton.setEnabled(!busy);
-        xAnalyzeButton.setEnabled(!busy && !latestXData.isEmpty());
-        googleTrendsButton.setEnabled(!busy);
-        localNewsButton.setEnabled(!busy);
+        if (apiDirectKeyButton != null) apiDirectKeyButton.setEnabled(!busy);
+        if (xTrendsButton != null) xTrendsButton.setEnabled(!busy);
+        if (xHashtagSearchButton != null) xHashtagSearchButton.setEnabled(!busy);
+        if (xAnalyzeButton != null) xAnalyzeButton.setEnabled(!busy && !latestXData.isEmpty());
+        if (googleTrendsButton != null) googleTrendsButton.setEnabled(!busy);
+        if (localNewsButton != null) localNewsButton.setEnabled(!busy);
         feedStatus.setText(message);
         feedStatus.setTextColor(busy ? NAVY : MUTED);
     }
