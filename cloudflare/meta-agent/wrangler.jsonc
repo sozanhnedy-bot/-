@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "world-news-meta-agent",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "browser": { "binding": "BROWSER" },
+  "kv_namespaces": [{ "binding": "META_AGENT_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }]
+}
