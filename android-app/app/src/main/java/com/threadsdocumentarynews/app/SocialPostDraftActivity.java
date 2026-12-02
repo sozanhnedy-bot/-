@@ -214,6 +214,8 @@ public final class SocialPostDraftActivity extends Activity {
     private void selectArticle(int index) {
         if (index < 0 || index >= articles.size()) return;
         JSONObject item = articles.get(index);
+        selectedArticle = item;
+        if (designImageButton != null) designImageButton.setEnabled(true);
         String title = item.optString("title", "").trim();
         String summary = item.optString("summary", "").trim();
         String source = item.optString("source_name", "مصدر الخبر").trim();
