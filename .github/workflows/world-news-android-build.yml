@@ -43,14 +43,25 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          ./nix-android.sh -p android-r27d \
-            --disable-arch-arm-v7a \
-            --disable-arch-arm-v7a-neon \
-            --disable-arch-x86 \
-            --disable-arch-x86-64 \
-            --enable-gpl \
-            --enable-lib-x264
-          BUILD_STATUS=$?
+          BUILD_STATUS=1
+          for attempt in 1 2 3; do
+            echo "FFmpegKitNext build attempt ${attempt}/3"
+            ./nix-android.sh -p android-r27d \
+              --disable-arch-arm-v7a \
+              --disable-arch-arm-v7a-neon \
+              --disable-arch-x86 \
+              --disable-arch-x86-64 \
+              --enable-gpl \
+              --enable-lib-x264
+            BUILD_STATUS=$?
+            if [ "$BUILD_STATUS" -eq 0 ]; then
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed; waiting 45 seconds before retry (helps transient Maven Central HTTP 429 rate limits)."
+              sleep 45
+            fi
+          done
           if [ "$BUILD_STATUS" -ne 0 ]; then
             echo "::group::FFmpegKitNext build.log (last 300 lines)"
             if [ -f build.log ]; then
