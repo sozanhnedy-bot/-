@@ -91,6 +91,8 @@ public final class RadarActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Disable the legacy ApiDirect background poller; the free workflow is user-supplied public links.
+        XTrendMonitorScheduler.stop(this);
         getWindow().setStatusBarColor(NAVY);
         getWindow().setNavigationBarColor(NAVY);
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -118,7 +120,7 @@ public final class RadarActivity extends Activity {
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         TextView explanation = bodyText(
-                "رادار الأخبار يجمع Google Trends لمصر وأخبار موقعك. ويمكنك تشغيل رادار X يدويًا عبر ApiDirect ثم إرسال أسماء الترندات والعدادات المجمعة فقط إلى Gemini لتحليلها.", 15, INK);
+                "رادار World News يختبر روابط X العامة التي تضيفها بنفسك مجانًا، ويعرض البيانات التي تسمح الصفحة العامة بقراءتها. ويمكنك أيضًا متابعة Google Trends وأخبار موقعك. فتح الرابط لا يثبت صحة الخبر؛ يلزم التحقق من مصادر مستقلة.", 15, INK);
         content.addView(explanation, margins(-1, -2, 0, 0, 0, 14));
 
         LinearLayout sources = new LinearLayout(this);
@@ -128,8 +130,6 @@ public final class RadarActivity extends Activity {
         TextView sourcesTitle = bodyText("رادار المصادر والموضوعات", 18, INK);
         sourcesTitle.setTypeface(null, Typeface.BOLD);
         sources.addView(sourcesTitle, margins(-1, -2, 0, 0, 0, 4));
-        TextView sourcesNote = bodyText("ApiDirect مزود مستقل غير تابع لـX؛ شروطه تضع مسؤولية الالتزام بشروط المنصة على المستخدم، لذلك لا نعرضه كمصدر رسمي من X. لا يوجد تحديث تلقائي بالخلفية. الخطة المجانية المنشورة: 50 طلبًا لكل endpoint شهريًا بلا بطاقة؛ التطبيق يوقف طلباته المحلية عند 45 احتياطًا.", 13, MUTED);
-        sources.addView(sourcesNote, margins(-1, -2, 0, 0, 0, 8));
         TextView linkModeTitle = bodyText("اختبار رابط X مجانًا — بدون API أو مفتاح أو اشتراك", 16, INK);
         linkModeTitle.setTypeface(null, Typeface.BOLD);
         sources.addView(linkModeTitle, margins(-1, -2, 0, 0, 0, 5));
@@ -157,57 +157,6 @@ public final class RadarActivity extends Activity {
         sources.addView(xLinkResult, margins(-1, -2, 0, 0, 0, 10));
         inspectXLinkButton.setOnClickListener(v -> inspectPublicXLink(xLinkInput.getText().toString(), inspectXLinkButton, xLinkResult));
 
-        apiDirectKeyButton = new Button(this);
-        apiDirectKeyButton.setText(ApiDirectCredentialStore.hasKey(this) ? "تغيير / مسح مفتاح ApiDirect" : "إعداد مفتاح ApiDirect بأمان");
-        apiDirectKeyButton.setAllCaps(false);
-        apiDirectKeyButton.setTextColor(NAVY);
-        sources.addView(apiDirectKeyButton, margins(-1, dp(46), 0, 0, 0, 6));
-        apiDirectKeyButton.setOnClickListener(v -> showApiDirectKeyDialog());
-        xTrendsButton = new Button(this);
-        xTrendsButton.setText("جلب ترندات X لمصر الآن");
-        xTrendsButton.setAllCaps(false);
-        xTrendsButton.setTextColor(Color.WHITE);
-        xTrendsButton.setBackgroundColor(NAVY);
-        sources.addView(xTrendsButton, margins(-1, dp(48), 0, 0, 0, 5));
-        xTrendsButton.setOnClickListener(v -> loadApiDirectTrends());
-
-        Button monitorButton = new Button(this);
-        monitorButton.setAllCaps(false);
-        monitorButton.setTextColor(Color.WHITE);
-        monitorButton.setBackgroundColor(Color.rgb(23, 107, 99));
-        updateXMonitorButton(monitorButton);
-        sources.addView(monitorButton, margins(-1, dp(48), 0, 0, 0, 7));
-        monitorButton.setOnClickListener(v -> {
-            if (XTrendMonitorScheduler.isEnabled(this)) {
-                XTrendMonitorScheduler.stop(this);
-                updateXMonitorButton(monitorButton);
-                feedStatus.setText("تم إيقاف رصد X التلقائي.");
-            } else {
-                if (getSavedApiDirectKey() == null) {
-                    showApiDirectKeyDialog();
-                    return;
-                }
-                XTrendMonitorScheduler.start(this);
-                updateXMonitorButton(monitorButton);
-                feedStatus.setText("تم تشغيل الرصد التلقائي. يفحص X مرة كل 24 ساعة احترامًا للحصة المجانية الحالية.");
-            }
-        });
-
-        xHashtagSearchButton = new Button(this);
-        xHashtagSearchButton.setText("ابحث عن هاشتاج X واحد");
-        xHashtagSearchButton.setAllCaps(false);
-        xHashtagSearchButton.setTextColor(Color.WHITE);
-        xHashtagSearchButton.setBackgroundColor(NAVY);
-        sources.addView(xHashtagSearchButton, margins(-1, dp(48), 0, 0, 0, 5));
-        xHashtagSearchButton.setOnClickListener(v -> searchApiDirectHashtags());
-        xAnalyzeButton = new Button(this);
-        xAnalyzeButton.setText("حلّل نتائج X المجمعة بواسطة Gemini");
-        xAnalyzeButton.setAllCaps(false);
-        xAnalyzeButton.setTextColor(Color.WHITE);
-        xAnalyzeButton.setBackgroundColor(Color.rgb(72, 55, 130));
-        xAnalyzeButton.setEnabled(false);
-        sources.addView(xAnalyzeButton, margins(-1, dp(48), 0, 0, 0, 7));
-        xAnalyzeButton.setOnClickListener(v -> confirmXAggregateAnalysisConsent());
         googleTrendsButton = new Button(this);
         googleTrendsButton.setText("تحديث ترندات Google — مصر");
         googleTrendsButton.setAllCaps(false);
@@ -834,12 +783,12 @@ public final class RadarActivity extends Activity {
     }
 
     private void setFeedBusy(boolean busy, String message) {
-        apiDirectKeyButton.setEnabled(!busy);
-        xTrendsButton.setEnabled(!busy);
-        xHashtagSearchButton.setEnabled(!busy);
-        xAnalyzeButton.setEnabled(!busy && !latestXData.isEmpty());
-        googleTrendsButton.setEnabled(!busy);
-        localNewsButton.setEnabled(!busy);
+        if (apiDirectKeyButton != null) apiDirectKeyButton.setEnabled(!busy);
+        if (xTrendsButton != null) xTrendsButton.setEnabled(!busy);
+        if (xHashtagSearchButton != null) xHashtagSearchButton.setEnabled(!busy);
+        if (xAnalyzeButton != null) xAnalyzeButton.setEnabled(!busy && !latestXData.isEmpty());
+        if (googleTrendsButton != null) googleTrendsButton.setEnabled(!busy);
+        if (localNewsButton != null) localNewsButton.setEnabled(!busy);
         feedStatus.setText(message);
         feedStatus.setTextColor(busy ? NAVY : MUTED);
     }
