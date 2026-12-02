@@ -185,6 +185,17 @@ public final class PortalActivity extends Activity {
 
         root.addView(actions);
 
+        Button graphicDesigner = new Button(this);
+        graphicDesigner.setText("مصمم صور أخبار World News");
+        graphicDesigner.setTextColor(Color.WHITE);
+        graphicDesigner.setAllCaps(false);
+        graphicDesigner.setTextSize(14);
+        graphicDesigner.setBackgroundColor(Color.rgb(190, 28, 43));
+        graphicDesigner.setOnClickListener(v -> startActivity(new Intent(this, SocialGraphicDesignerActivity.class)));
+        LinearLayout.LayoutParams graphicParams = new LinearLayout.LayoutParams(-1, dp(50));
+        graphicParams.setMargins(dp(8), dp(2), dp(8), dp(6));
+        root.addView(graphicDesigner, graphicParams);
+
         setContentView(root);
         webView.loadUrl(SITE_URL);
     }
