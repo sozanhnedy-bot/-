@@ -42,6 +42,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          set +e
           ./nix-android.sh -p android-r27d \
             --disable-arch-arm-v7a \
             --disable-arch-arm-v7a-neon \
@@ -49,6 +50,23 @@ jobs:
             --disable-arch-x86-64 \
             --enable-gpl \
             --enable-lib-x264
+          BUILD_STATUS=$?
+          if [ "$BUILD_STATUS" -ne 0 ]; then
+            echo "::group::FFmpegKitNext build.log (last 300 lines)"
+            if [ -f build.log ]; then
+              tail -n 300 build.log
+            else
+              echo "build.log was not created"
+            fi
+            echo "::endgroup::"
+            echo "::group::Android Gradle environment"
+            java -version 2>&1 || true
+            echo "JAVA_HOME=${JAVA_HOME:-unset}"
+            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+            echo "ANDROID_NDK_ROOT=${ANDROID_NDK_ROOT:-unset}"
+            echo "::endgroup::"
+            exit "$BUILD_STATUS"
+          fi
 
       - name: Verify generated AAR and native ABI
         shell: bash
