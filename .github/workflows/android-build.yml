@@ -1,11 +1,9 @@
 name: Android pull request checks
 
 on:
-  pull_request:
-    paths:
-      - 'android-app/**'
-      - '.github/workflows/android-build.yml'
-  workflow_dispatch:
+  workflow_run:
+    workflows: [Build FFmpegKitNext Android AAR]
+    types: [completed]
 
 permissions:
   contents: read
@@ -17,16 +15,19 @@ env:
 
 jobs:
   test-and-build:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
       FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
       FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
       FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7
+      - name: Check out the exact source revision that built FFmpegKitNext
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Restore FFmpegKitNext Maven repository
         uses: dawidd6/action-download-artifact@v6
@@ -34,7 +35,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           workflow: ffmpegkitnext-android-build.yml
           workflow_conclusion: success
-          branch: main
+          run_id: ${{ github.event.workflow_run.id }}
           name: ffmpeg-kit-next-9.0.2-android-arm64
           path: android-app/ffmpegkitnext-maven
           if_no_artifact_found: fail
@@ -64,6 +65,14 @@ jobs:
         working-directory: android-app
         run: ./gradlew --no-daemon testDebugUnitTest
 
-      - name: Assemble debug APK for compile verification
+      - name: Assemble debug APK
         working-directory: android-app
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-news-debug-apk
+          path: android-app/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
