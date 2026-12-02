@@ -16,6 +16,7 @@ The Android implementation only accepts HTTPS links on `x.com` and `twitter.com`
 - This workflow does **not** call X API, does not require an X developer account, API key, OAuth token, credit card, or paid subscription.
 - It does not automate login, use cookies, bypass CAPTCHA, evade anti-bot protections, or defeat X access restrictions.
 - The user supplies the URL and initiates each test. No background polling is enabled by this link-inspection feature.
+- The old ApiDirect controls are removed from the Radar screen, and opening Radar cancels the legacy scheduled ApiDirect monitor.
 - The app reads only what the public page returns to an ordinary HTTPS request. X may return a login wall or block the request; the app must report that honestly.
 
 ## What this test does not prove
