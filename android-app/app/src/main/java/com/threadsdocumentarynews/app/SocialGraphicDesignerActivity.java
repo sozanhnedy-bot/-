@@ -82,6 +82,14 @@ public final class SocialGraphicDesignerActivity extends Activity {
         addLabel(body, "المصدر");
         source = edit("المصدر: World News", 1);
         source.setText("المصدر: World News");
+        String incomingTitle = getIntent().getStringExtra("worldnews.headline");
+        String incomingSummary = getIntent().getStringExtra("worldnews.summary");
+        String incomingSource = getIntent().getStringExtra("worldnews.source");
+        String incomingUrl = getIntent().getStringExtra("worldnews.url");
+        if (incomingTitle != null && !incomingTitle.trim().isEmpty()) headline.setText(incomingTitle);
+        if (incomingSummary != null && !incomingSummary.trim().isEmpty()) subhead.setText(incomingSummary);
+        if (incomingSource != null && !incomingSource.trim().isEmpty()) source.setText("المصدر: " + incomingSource);
+        if (incomingUrl != null && !incomingUrl.trim().isEmpty()) source.setText(source.getText() + " — " + incomingUrl);
         body.addView(source, params(-1, dp(48), 0, 4, 0, 8));
 
         addLabel(body, "مقاس التصميم");
