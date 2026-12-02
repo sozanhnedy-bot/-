@@ -43,7 +43,7 @@ class XTrendMonitorWorker(context: Context, params: WorkerParameters) : Worker(c
             prefs.edit()
                 .putString("month", month)
                 .putInt("requests", used + 1)
-                .putStringSet("known_names", current)
+                .putStringSet("known_names", current.toMutableSet())
                 .putString("last_snapshot", snapshot.toString())
                 .putLong("last_checked_at", System.currentTimeMillis())
                 .apply()
@@ -71,7 +71,7 @@ class XTrendMonitorWorker(context: Context, params: WorkerParameters) : Worker(c
             .setContentIntent(pending)
             .setAutoCancel(true)
             .build()
-        manager.notify(4301, notification)
+        if (manager.areNotificationsEnabled()) runCatching { manager.notify(4301, notification) }
     }
 
     companion object {
