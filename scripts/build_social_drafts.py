@@ -33,7 +33,7 @@ def make_draft(item: dict) -> dict | None:
     if len(summary) < 45 or not url.startswith(("https://", "http://")):
         return None
     # RSS titles sometimes append the publisher name. Keep the source separately.
-    title = re.sub(r"\s*[-|–—]\s*" + re.escape(source) + r"\\s*$", "", title, flags=re.I).strip()
+    title = re.sub(r"\s*[-|–—]\s*" + re.escape(source) + r"\s*$", "", title, flags=re.I).strip()
     caption = f"📰 {title}\n\n{summary}\n\nالمصدر: {source}\nللاطلاع على الخبر من مصدره: {url}\n\n#أخبار #WorldNews"
     voiceover = (
         f"إليك آخر المستجدات. {title}. "
