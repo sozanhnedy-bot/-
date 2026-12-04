@@ -9,6 +9,7 @@ on:
       - "scripts/publish_social.py"
   schedule:
     - cron: "*/30 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
