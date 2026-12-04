@@ -64,11 +64,12 @@ export default {
         const title = String(body.title || "").trim().slice(0, 160);
         const link = String(body.url || "").trim().slice(0, 2048);
         const notes = String(body.notes || "").trim().slice(0, 1000);
-        const scheduledAt = iso(body.scheduledAt);
+        const requestedSchedule = iso(body.scheduledAt);
         const delay = Number(body.delaySeconds || 0);
+        const scheduledAt = requestedSchedule || (delay > 0 ? new Date(Date.now() + delay * 1000).toISOString() : null);
         if (!title) return json({ error: "العنوان مطلوب" }, 400);
         if (!validUrl(link)) return json({ error: "الرابط يجب أن يبدأ بـ http أو https" }, 400);
-        if (scheduledAt === undefined) return json({ error: "موعد الجدولة غير صحيح" }, 400);
+        if (requestedSchedule === undefined) return json({ error: "موعد الجدولة غير صحيح" }, 400);
         if (!Number.isInteger(delay) || delay < 0 || delay > 604800) return json({ error: "التأجيل يجب أن يكون بين 0 و604800 ثانية" }, 400);
         const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM tasks").first();
         if ((count?.n || 0) >= 3000) return json({ error: "وصلت إلى الحد الأقصى وهو 3000 سجل" }, 409);
@@ -92,8 +93,10 @@ export default {
         const title = body.title === undefined ? current.title : String(body.title).trim().slice(0,160);
         const link = body.url === undefined ? current.url : String(body.url).trim().slice(0,2048);
         const notes = body.notes === undefined ? current.notes : String(body.notes).trim().slice(0,1000);
-        const scheduledAt = body.scheduledAt === undefined ? current.scheduled_at : iso(body.scheduledAt);
+        let scheduledAt = body.scheduledAt === undefined ? current.scheduled_at : iso(body.scheduledAt);
         const delay = body.delaySeconds === undefined ? current.delay_seconds : Number(body.delaySeconds);
+        if (body.delaySeconds !== undefined && body.scheduledAt === undefined && delay > 0)
+          scheduledAt = new Date(Date.now() + delay * 1000).toISOString();
         if (!title || !validUrl(link) || scheduledAt === undefined || !Number.isInteger(delay) || delay < 0 || delay > 604800)
           return json({ error: "بيانات السجل غير صحيحة" }, 400);
         await env.DB.prepare("UPDATE tasks SET title=?,url=?,notes=?,scheduled_at=?,delay_seconds=?,status=?,updated_at=? WHERE id=?")
