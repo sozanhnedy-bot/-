@@ -35,6 +35,25 @@ def report_content(report: dict, report_ids: list[str], today: str) -> dict:
     if not REPORT_ID_RE.fullmatch(report_id):
         raise ValueError("invalid news id")
     source_url = str(report.get("source_url") or "").strip()
+    # Preserve the older internal-report preview contract while news RSS drafts
+    # use their direct publisher URL and extracted text.
+    if not source_url and report.get("social_caption"):
+        caption = str(report.get("social_caption") or "").strip()
+        if not caption:
+            raise ValueError("social draft text is missing")
+        internal_url = f"{SITE_URL}/r/{short_code(report_id, report_ids)}.html"
+        branded_caption = (
+            f"{caption}\n\nWorld News\n"
+            "غلاف تعريفي للموقع"
+        )
+        return {
+            "key": "report:" + report_id,
+            "report_id": report_id,
+            "caption": branded_caption,
+            "x_caption": caption,
+            "url": internal_url,
+            "image": "assets/brand-cover.jpg",
+        }
     if not source_url.startswith(("https://", "http://")):
         raise ValueError("news source URL is missing")
     caption = str(report.get("facebook_text") or "").strip()

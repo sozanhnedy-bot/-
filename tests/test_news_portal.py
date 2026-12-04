@@ -5,7 +5,42 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts import build_site, publish_social, render_articles, render_news, render_seo
+from scripts import build_site, build_social_drafts, publish_social, render_articles, render_news, render_seo
+
+
+class SocialDraftQualityGateTests(unittest.TestCase):
+    def test_title_only_rss_item_is_deferred(self):
+        item = {
+            "id": "a" * 20,
+            "title": "Oil prices fall after market update",
+            "excerpt": "Oil prices fall after market update - Reuters",
+            "summary_type": "source_excerpt",
+            "source_name": "Reuters",
+        }
+        ok, reason = build_social_drafts.source_detail_check(item)
+        self.assertFalse(ok)
+        self.assertTrue(reason)
+
+    def test_substantive_source_excerpt_passes(self):
+        item = {
+            "id": "b" * 20,
+            "title": "More infant remains recovered at former mother-and-babies home",
+            "excerpt": "A total of 130 children's bodies have now been found since the operation started in July 2025.",
+            "summary_type": "source_excerpt",
+            "source_name": "BBC News",
+        }
+        ok, reason = build_social_drafts.source_detail_check(item)
+        self.assertTrue(ok, reason)
+
+    def test_headline_rewrite_is_not_accepted_as_source_detail(self):
+        item = {
+            "id": "c" * 20,
+            "title": "Trump says Putin may skip the Florida G20 summit",
+            "excerpt": "Trump says Putin may skip the Florida G20 summit - News outlet",
+            "summary_type": "source_excerpt",
+            "source_name": "News outlet",
+        }
+        self.assertFalse(build_social_drafts.source_detail_check(item)[0])
 
 
 class SocialPublisherTests(unittest.TestCase):
