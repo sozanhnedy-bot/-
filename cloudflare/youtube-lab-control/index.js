@@ -37,7 +37,14 @@ async function authorized(request, env) {
 }
 
 const DAILY_IMAGE_CAP = 25;
+const DAILY_IP_CAP = 5;
 const FLUX_MODEL = "@cf/black-forest-labs/flux-1-schnell";
+
+async function hashClientIp(request) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  return Array.from(new Uint8Array(digest)).map(value => value.toString(16).padStart(2, '0')).join('');
+}
 
 async function imageStatus(env) {
   const day = new Date().toISOString().slice(0, 10);
@@ -57,10 +64,19 @@ async function generateImage(request, env) {
   const prompt = String(body.prompt || "").trim();
   if (prompt.length < 8 || prompt.length > 1200) return json({ error: "وصف الصورة يجب أن يكون بين 8 و1200 حرف." }, 400);
   const day = new Date().toISOString().slice(0, 10);
+  const ipHash = await hashClientIp(request);
+  const ipReservation = await env.DB.prepare(
+    "INSERT INTO ai_ip_daily_usage (day, ip_hash, images) VALUES (?, ?, 1) ON CONFLICT(day, ip_hash) DO UPDATE SET images = images + 1 WHERE images < ? RETURNING images"
+  ).bind(day, ipHash, DAILY_IP_CAP).first();
+  if (!ipReservation) return json({ error: "وصلت إلى حد هذا الاتصال اليومي: 5 صور. حاول بعد إعادة ضبط الحصة.", quota: await imageStatus(env) }, 429);
+
   const reservation = await env.DB.prepare(
     "INSERT INTO ai_daily_usage (day, images) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET images = images + 1 WHERE images < ? RETURNING images"
   ).bind(day, DAILY_IMAGE_CAP).first();
-  if (!reservation) return json({ error: "انتهت الحصة المجانية اليومية للصور. تتجدد عند منتصف الليل UTC.", quota: await imageStatus(env) }, 429);
+  if (!reservation) {
+    await env.DB.prepare("UPDATE ai_ip_daily_usage SET images = MAX(images - 1, 0) WHERE day = ? AND ip_hash = ?").bind(day, ipHash).run();
+    return json({ error: "انتهت الحصة المجانية اليومية للصور. تتجدد عند منتصف الليل UTC.", quota: await imageStatus(env) }, 429);
+  }
   try {
     const result = await env.AI.run(FLUX_MODEL, { prompt, steps: 4 });
     if (!result || typeof result.image !== "string" || !result.image.length) throw new Error("The image model returned no image.");
@@ -69,10 +85,11 @@ async function generateImage(request, env) {
       image: result.image,
       mimeType: "image/jpeg",
       model: FLUX_MODEL,
-      quota: { day, imagesUsed: Number(reservation.images), dailyLimit: DAILY_IMAGE_CAP, freeTierOnly: true }
+      quota: { day, imagesUsed: Number(reservation.images), dailyLimit: DAILY_IMAGE_CAP, perConnectionUsed: Number(ipReservation.images), perConnectionLimit: DAILY_IP_CAP, freeTierOnly: true }
     });
   } catch (error) {
     await env.DB.prepare("UPDATE ai_daily_usage SET images = MAX(images - 1, 0) WHERE day = ?").bind(day).run();
+    await env.DB.prepare("UPDATE ai_ip_daily_usage SET images = MAX(images - 1, 0) WHERE day = ? AND ip_hash = ?").bind(day, ipHash).run();
     const detail = String(error?.message || error).slice(0, 180);
     return json({ error: "تعذر إنشاء الصورة. قد تكون حصة Workers AI المجانية اليومية قد انتهت.", detail }, 503);
   }
