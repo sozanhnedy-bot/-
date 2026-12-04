@@ -8,7 +8,7 @@ on:
       - "scripts/build_social_drafts.py"
       - "scripts/publish_social.py"
   schedule:
-    - cron: "0 12 * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
