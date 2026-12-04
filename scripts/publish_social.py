@@ -43,7 +43,7 @@ def report_content(report: dict, report_ids: list[str], today: str) -> dict:
             raise ValueError("social draft text is missing")
         internal_url = f"{SITE_URL}/r/{short_code(report_id, report_ids)}.html"
         branded_caption = (
-            f"{caption}\\n\\nWorld News\\n"
+            f"{caption}\n\nWorld News\n"
             "غلاف تعريفي للموقع"
         )
         return {
