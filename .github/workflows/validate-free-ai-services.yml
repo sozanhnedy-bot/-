@@ -37,3 +37,23 @@ jobs:
           assert data.get("freeTierOnly") is True, data
           print("FLUX Worker is reachable and the 25-image daily cap is active.")
           PY
+
+      - name: Smoke-test one actual FLUX image generation
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[flux-smoke]')
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            -X POST \
+            -H 'Content-Type: application/json' \
+            -d '{"prompt":"A cinematic editorial photograph of a small modern newsroom with a globe on a desk, warm light, no text, no logos"}' \
+            https://youtube-lab-control.sozanhnedy.workers.dev/api/ai/image \
+            -o /tmp/flux-image.json
+          python - <<'PY'
+          import base64, json
+          from pathlib import Path
+          data = json.loads(Path("/tmp/flux-image.json").read_text())
+          image = base64.b64decode(data["image"])
+          assert image[:3] == bytes.fromhex("ffd8ff"), "FLUX did not return a JPEG image"
+          assert data.get("quota", {}).get("freeTierOnly") is True, data.get("quota")
+          print(f"FLUX generated a valid JPEG ({len(image)} bytes); quota: {data['quota']}.")
+          PY
