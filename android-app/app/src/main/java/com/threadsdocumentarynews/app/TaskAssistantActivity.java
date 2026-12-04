@@ -27,6 +27,9 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ImageView;
+import android.graphics.BitmapFactory;
+import java.io.File;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -86,6 +89,12 @@ public final class TaskAssistantActivity extends Activity {
     private Button continueWithoutVoiceButton;
     private Button pdfButton;
     private Button exportAudioButton;
+    private EditText imagePromptInput;
+    private Button generateImageButton;
+    private Button saveGeneratedImageButton;
+    private ImageView generatedImagePreview;
+    private TextView imageStatus;
+    private File lastGeneratedImageFile;
     private TextView status;
     private TextView voiceTestStatus;
     private TextView socialStatus;
@@ -303,6 +312,41 @@ public final class TaskAssistantActivity extends Activity {
         scriptOutput.setBackground(rounded(SURFACE_ALT, LINE, 16));
         outputCard.addView(scriptOutput, params(-1, -2, 0, 0, 0, 10));
 
+        addText(outputCard, "توليد صورة للمشهد", 17, TEXT, true, 0, 6);
+        addText(outputCard, "Gemini يكتب السكريبت، وFLUX ينشئ الصورة عبر Cloudflare. الحصة الداخلية محددة بـ25 صورة يوميًا، دون مفتاح API أو دفع.", 13, MUTED, false, 0, 8);
+        imagePromptInput = new EditText(this);
+        imagePromptInput.setGravity(Gravity.TOP | Gravity.RIGHT);
+        imagePromptInput.setTextDirection(View.TEXT_DIRECTION_RTL);
+        imagePromptInput.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        imagePromptInput.setTextColor(TEXT);
+        imagePromptInput.setHintTextColor(Color.rgb(128, 129, 137));
+        imagePromptInput.setHint("وصف بصري اختياري. اتركه فارغًا ليقترح التطبيق صورة من موضوع الفيديو.");
+        imagePromptInput.setTextSize(14);
+        imagePromptInput.setMinLines(2);
+        imagePromptInput.setMaxLines(4);
+        imagePromptInput.setPadding(dp(14), dp(12), dp(14), dp(12));
+        imagePromptInput.setBackground(rounded(SURFACE_ALT, LINE, 16));
+        outputCard.addView(imagePromptInput, params(-1, -2, 0, 0, 0, 8));
+
+        generateImageButton = secondaryButton("إنشاء صورة المشهد عبر FLUX المجاني");
+        outputCard.addView(generateImageButton, params(-1, dp(52), 0, 0, 0, 6));
+        generateImageButton.setOnClickListener(v -> generateFluxImage());
+
+        imageStatus = text("لم يتم إنشاء صورة بعد.", 13, MUTED, false);
+        outputCard.addView(imageStatus, params(-1, -2, 0, 0, 0, 7));
+
+        generatedImagePreview = new ImageView(this);
+        generatedImagePreview.setAdjustViewBounds(true);
+        generatedImagePreview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        generatedImagePreview.setBackground(rounded(SURFACE_ALT, LINE, 14));
+        generatedImagePreview.setVisibility(View.GONE);
+        outputCard.addView(generatedImagePreview, params(-1, dp(230), 0, 0, 0, 8));
+
+        saveGeneratedImageButton = secondaryButton("حفظ الصورة في المعرض");
+        saveGeneratedImageButton.setEnabled(false);
+        outputCard.addView(saveGeneratedImageButton, params(-1, dp(48), 0, 0, 0, 12));
+        saveGeneratedImageButton.setOnClickListener(v -> saveFluxImage());
+
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         Button save = secondaryButton("حفظ المشروع");
@@ -341,6 +385,69 @@ public final class TaskAssistantActivity extends Activity {
 
         loadSavedProject();
         refreshModelButtons();
+    }
+
+    private void generateFluxImage() {
+        String topic = topicInput == null ? "" : topicInput.getText().toString().trim();
+        String custom = imagePromptInput == null ? "" : imagePromptInput.getText().toString().trim();
+        if (topic.length() < 4 && custom.length() < 8) {
+            imageStatus.setText("اكتب موضوع الفيديو أو وصفًا بصريًا للصورة أولًا.");
+            imageStatus.setTextColor(Color.rgb(255, 130, 115));
+            return;
+        }
+        String prompt = custom.isEmpty()
+                ? "Create a cinematic documentary editorial image about: " + topic
+                    + ". Strong composition, realistic lighting, clear subject, no text, no letters, no logos, no watermark."
+                : custom + ". Create a polished cinematic documentary image. No text, no letters, no logos, no watermark.";
+        if (prompt.length() > 1200) prompt = prompt.substring(0, 1200);
+        final String requestPrompt = prompt;
+        new AlertDialog.Builder(this)
+                .setTitle("إنشاء صورة عبر FLUX؟")
+                .setMessage("سيُرسل وصف الصورة إلى Cloudflare Workers AI. الخدمة مضبوطة على 25 صورة يوميًا كحد أقصى، وتستخدم الحصة المجانية فقط. عند نفاد الحصة يتوقف التوليد ولا ينتقل إلى الدفع. هل توافق على إرسال الوصف؟")
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("إنشاء الصورة", (dialog, which) -> {
+                    generateImageButton.setEnabled(false);
+                    saveGeneratedImageButton.setEnabled(false);
+                    imageStatus.setText("يجري إنشاء الصورة على Cloudflare…");
+                    imageStatus.setTextColor(GOLD);
+                    executor.execute(() -> {
+                        try {
+                            FluxImageClient.Result result = FluxImageClient.generate(this, requestPrompt);
+                            mainHandler.post(() -> {
+                                lastGeneratedImageFile = result.file;
+                                generatedImagePreview.setImageBitmap(BitmapFactory.decodeFile(result.file.getAbsolutePath()));
+                                generatedImagePreview.setVisibility(View.VISIBLE);
+                                saveGeneratedImageButton.setEnabled(true);
+                                generateImageButton.setEnabled(true);
+                                imageStatus.setText("تم إنشاء الصورة. الاستخدام اليومي: " + result.imagesUsed + " من " + result.dailyLimit + ". حُفظت نسخة داخل التطبيق.");
+                                imageStatus.setTextColor(GOLD);
+                            });
+                        } catch (Exception error) {
+                            mainHandler.post(() -> {
+                                generateImageButton.setEnabled(true);
+                                imageStatus.setText(userFriendlyAiError(error));
+                                imageStatus.setTextColor(Color.rgb(255, 130, 115));
+                            });
+                        }
+                    });
+                }).show();
+    }
+
+    private void saveFluxImage() {
+        if (lastGeneratedImageFile == null || !lastGeneratedImageFile.isFile()) {
+            imageStatus.setText("أنشئ الصورة أولًا.");
+            return;
+        }
+        try {
+            String saved = FluxImageClient.saveToGallery(this, lastGeneratedImageFile);
+            imageStatus.setText(saved == null
+                    ? "الصورة محفوظة داخل مجلد التطبيق على الهاتف."
+                    : "تم حفظ الصورة في المعرض: " + saved);
+            imageStatus.setTextColor(GOLD);
+        } catch (Exception error) {
+            imageStatus.setText("تعذر حفظ الصورة: " + error.getMessage());
+            imageStatus.setTextColor(Color.rgb(255, 130, 115));
+        }
     }
 
     private void continueToVideoStudio(boolean withoutVoice) {
