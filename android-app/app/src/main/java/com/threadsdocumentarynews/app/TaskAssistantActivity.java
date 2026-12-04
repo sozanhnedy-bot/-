@@ -543,7 +543,7 @@ public final class TaskAssistantActivity extends Activity {
         chips.setPadding(0, 0, 0, dp(12));
         hero.addView(chips);
         addText(hero, "فكرتك تتحول\nلسكريبت ومشاهد", 25, TEXT, true, 0, 8);
-        addText(hero, "Gemini للكتابة والصوت، مع Nabra المحلي كبديل صوتي مجاني عند تعذر الخدمة.", 14, MUTED, false, 0, 0);
+        addText(hero, "Gemini لكتابة السكريبت والصوت، وFLUX لإنشاء الصور، مع Nabra المحلي كبديل صوتي مجاني.", 14, MUTED, false, 0, 0);
         pageContent.addView(hero, params(-1, -2, 0, 0, 0, 16));
     }
 
