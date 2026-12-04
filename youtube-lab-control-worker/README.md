@@ -10,7 +10,10 @@ This service provides **administrative record management only**. It stores task 
 - Required secret: `ADMIN_TOKEN`
 - Record limit: 3,000
 
-The D1 database and Worker have been provisioned in the connected Cloudflare account. The initial schema is also applied.
+The D1 database and Worker have been provisioned in the connected Cloudflare account. The schema and 3,000-record database trigger are applied. The Worker is deployed with the `DB` binding.
+
+- API base URL: `https://youtube-lab-control.sozanhnedy.workers.dev`
+- Allowed browser origin: `https://sozanhnedy-bot.github.io`
 
 ## Set the administrator token
 
@@ -44,4 +47,4 @@ The D1 binding and database ID are already declared in `wrangler.toml`.
 
 All API routes require `Authorization: Bearer <ADMIN_TOKEN>`.
 
-Statuses are administrative labels. `running` means marked active in the dashboard; it does not launch an external action. Scheduling and delay values are stored as metadata and are not an execution engine.
+Statuses are administrative labels. `running` means marked active in the dashboard; it does not launch an external action. A delay sets the record's scheduled timestamp, but no background execution or browser automation is started.
