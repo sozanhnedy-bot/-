@@ -67,7 +67,7 @@ public final class FluxImageClient {
             JSONObject response = new JSONObject(new String(responseBytes, StandardCharsets.UTF_8));
             if (status < 200 || status >= 300) {
                 String message = response.optString("error", "تعذر إنشاء الصورة.");
-                if (status == 429) message = "انتهت الحصة المجانية اليومية للصور. حاول بعد إعادة ضبط الحصة.";
+                if (status == 429 && message.isEmpty()) message = "انتهت الحصة المجانية اليومية للصور. حاول بعد إعادة ضبط الحصة.";
                 throw new IllegalStateException(message);
             }
 
