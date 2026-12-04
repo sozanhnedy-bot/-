@@ -24,7 +24,7 @@ STOP_WORDS = {
 
 
 def clean(value: object) -> str:
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
 def normalized_words(value: str) -> set[str]:
@@ -41,7 +41,7 @@ def source_detail_check(item: dict) -> tuple[bool, str]:
         return False, "المصدر لم يوفر مقتطفًا خبريًا مستقلًا."
     if not title or not summary or not source:
         return False, "بيانات العنوان أو المقتطف أو المصدر ناقصة."
-    title = re.sub(r"\\s*[-|–—]\\s*" + re.escape(source) + r"\\s*$", "", title, flags=re.I).strip()
+    title = re.sub(r"\s*[-|–—]\s*" + re.escape(source) + r"\s*$", "", title, flags=re.I).strip()
     title_words = normalized_words(title)
     summary_words = normalized_words(summary)
     if len(summary_words) < MIN_SUMMARY_WORDS:
@@ -69,8 +69,8 @@ def make_draft(item: dict) -> dict | None:
     enough_detail, _reason = source_detail_check(item)
     if not enough_detail:
         return None
-    title = re.sub(r"\\s*[-|–—]\\s*" + re.escape(source) + r"\\s*$", "", title, flags=re.I).strip()
-    caption = f"📰 {title}\\n\\n{summary}\\n\\nالمصدر: {source}\\nللاطلاع على الخبر من مصدره: {url}\\n\\n#أخبار #WorldNews"
+    title = re.sub(r"\s*[-|–—]\s*" + re.escape(source) + r"\s*$", "", title, flags=re.I).strip()
+    caption = f"📰 {title}\n\n{summary}\n\nالمصدر: {source}\nللاطلاع على الخبر من مصدره: {url}\n\n#أخبار #WorldNews"
     voiceover = (
         f"إليك آخر المستجدات. {title}. "
         f"وبحسب ما أورده {source}: {summary} "
@@ -84,7 +84,7 @@ def make_draft(item: dict) -> dict | None:
         "title": title,
         "summary": summary,
         "facebook_text": caption,
-        "x_text": f"{title}\\n{summary}\\nالمصدر: {source}",
+        "x_text": f"{title}\n{summary}\nالمصدر: {source}",
         "video_script": voiceover,
         "script_type": "rss-summary-only",
         "editorial_status": "draft_needs_review",
@@ -173,7 +173,7 @@ def main() -> int:
         "items": drafts,
         "deferred": deferred,
     }
-    DRAFTS_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    DRAFTS_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared {len(drafts)} review drafts; deferred {len(deferred)} items with weak or duplicate source details.")
     return 0
 
