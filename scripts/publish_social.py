@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_URL = "https://sozanhnedy-bot.github.io/-"
-REPORTS_FILE = ROOT / "data" / "reports.json"
+REPORTS_FILE = ROOT / "data" / "social-drafts.json"
 STATE_FILE = ROOT / "data" / "social-publish-state.json"
 REPORT_ID_RE = re.compile(r"^[a-f0-9]{20,40}$")
 MAX_X_IMAGE_BYTES = 5 * 1024 * 1024
@@ -33,14 +33,22 @@ def short_code(report_id: str, report_ids: list[str]) -> str:
 def report_content(report: dict, report_ids: list[str], today: str) -> dict:
     report_id = str(report.get("id") or "")
     if not REPORT_ID_RE.fullmatch(report_id):
-        raise ValueError("invalid report id")
-    image = "assets/brand-cover.jpg"
-    caption = str(report.get("social_caption") or report.get("title") or "").strip()
-    caption = f"World News | {caption}" if caption else "World News"
-    caption += "\n(الصورة غلاف تعريفي للموقع؛ تفاصيل الخبر وصورته التحريرية داخل التقرير.)"
-    link = f"{SITE_URL}/r/{short_code(report_id, report_ids)}.html"
-    return {"key": f"report:{report_id}", "report_id": report_id, "caption": caption, "url": link, "image": image}
-
+        raise ValueError("invalid news id")
+    source_url = str(report.get("source_url") or "").strip()
+    if not source_url.startswith(("https://", "http://")):
+        raise ValueError("news source URL is missing")
+    caption = str(report.get("facebook_text") or "").strip()
+    x_caption = str(report.get("x_text") or "").strip()
+    if not caption or not x_caption:
+        raise ValueError("social draft text is missing")
+    return {
+        "key": "news:" + report_id,
+        "report_id": report_id,
+        "caption": caption,
+        "x_caption": x_caption,
+        "url": source_url,
+        "image": "assets/brand-cover.jpg",
+    }
 
 def choose_content(platform_state: dict, reports: list[dict], today: str) -> dict | None:
     ids = [str(item.get("id") or "") for item in reports if isinstance(item, dict)]
@@ -57,7 +65,7 @@ def choose_content(platform_state: dict, reports: list[dict], today: str) -> dic
 def social_text(content: dict) -> str:
     suffix = " " + content["url"]
     available = max(40, 275 - len(suffix))
-    caption = content["caption"].strip()
+    caption = content.get("x_caption", content["caption"]).strip()
     if len(caption) > available:
         caption = caption[: available - 1].rstrip() + "…"
     return caption + suffix
