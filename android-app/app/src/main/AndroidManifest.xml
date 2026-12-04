@@ -19,6 +19,9 @@
             android:name=".TaskAssistantActivity"
             android:exported="false" />
         <activity
+            android:name=".SocialPostDraftActivity"
+            android:exported="false" />
+        <activity
             android:name=".RadarActivity"
             android:exported="false" />
         <activity

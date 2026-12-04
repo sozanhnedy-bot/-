@@ -172,6 +172,17 @@ public final class PortalActivity extends Activity {
         LinearLayout.LayoutParams radarParams = new LinearLayout.LayoutParams(0, dp(58), 1);
         radarParams.setMargins(dp(5), dp(3), dp(5), dp(3));
         actions.addView(radar, radarParams);
+        Button socialDrafts = new Button(this);
+        socialDrafts.setText("منشورات اجتماعية");
+        socialDrafts.setTextColor(Color.WHITE);
+        socialDrafts.setAllCaps(false);
+        socialDrafts.setTextSize(12);
+        socialDrafts.setBackgroundColor(Color.rgb(23, 107, 99));
+        socialDrafts.setOnClickListener(v -> startActivity(new Intent(this, SocialPostDraftActivity.class)));
+        LinearLayout socialParams = new LinearLayout.LayoutParams(0, dp(58), 1);
+        socialParams.setMargins(dp(5), dp(3), dp(5), dp(3));
+        actions.addView(socialDrafts, socialParams);
+
         root.addView(actions);
 
         setContentView(root);

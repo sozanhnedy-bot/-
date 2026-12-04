@@ -143,6 +143,29 @@ public final class RadarActivity extends Activity {
         xTrendsButton.setBackgroundColor(NAVY);
         sources.addView(xTrendsButton, margins(-1, dp(48), 0, 0, 0, 5));
         xTrendsButton.setOnClickListener(v -> loadApiDirectTrends());
+
+        Button monitorButton = new Button(this);
+        monitorButton.setAllCaps(false);
+        monitorButton.setTextColor(Color.WHITE);
+        monitorButton.setBackgroundColor(Color.rgb(23, 107, 99));
+        updateXMonitorButton(monitorButton);
+        sources.addView(monitorButton, margins(-1, dp(48), 0, 0, 0, 7));
+        monitorButton.setOnClickListener(v -> {
+            if (XTrendMonitorScheduler.isEnabled(this)) {
+                XTrendMonitorScheduler.stop(this);
+                updateXMonitorButton(monitorButton);
+                feedStatus.setText("تم إيقاف رصد X التلقائي.");
+            } else {
+                if (getSavedApiDirectKey() == null) {
+                    showApiDirectKeyDialog();
+                    return;
+                }
+                XTrendMonitorScheduler.start(this);
+                updateXMonitorButton(monitorButton);
+                feedStatus.setText("تم تشغيل الرصد التلقائي. يفحص X مرة كل 24 ساعة احترامًا للحصة المجانية الحالية.");
+            }
+        });
+
         xHashtagSearchButton = new Button(this);
         xHashtagSearchButton.setText("ابحث عن هاشتاج X واحد");
         xHashtagSearchButton.setAllCaps(false);
@@ -316,6 +339,12 @@ public final class RadarActivity extends Activity {
         }
         setFeedBusy(false, "أدخل مفتاح ApiDirect أولًا؛ تقدر تنشئه من الزر المخصص أعلى الرادار.");
         return null;
+    }
+
+    private void updateXMonitorButton(Button button) {
+        button.setText(XTrendMonitorScheduler.isEnabled(this)
+                ? "إيقاف بوت رصد ترندات X التلقائي"
+                : "تشغيل بوت رصد ترندات X التلقائي");
     }
 
     private void loadApiDirectTrends() {
