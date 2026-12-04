@@ -48,7 +48,7 @@ def make_draft(item: dict) -> dict | None:
         "title": title,
         "summary": summary,
         "facebook_text": caption,
-        "x_text": f"{title}\n{summary}\nالمصدر: {source}\n{url}",
+        "x_text": f"{title}\n{summary}\nالمصدر: {source}",
         "video_script": voiceover,
         "script_type": "rss-summary-only",
         "created_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
