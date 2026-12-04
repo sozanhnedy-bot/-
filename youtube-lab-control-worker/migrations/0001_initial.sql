@@ -11,3 +11,9 @@ CREATE TABLE IF NOT EXISTS tasks (
   updated_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_tasks_status_schedule ON tasks(status, scheduled_at);
+CREATE TRIGGER IF NOT EXISTS tasks_max_3000
+BEFORE INSERT ON tasks
+WHEN (SELECT COUNT(*) FROM tasks) >= 3000
+BEGIN
+  SELECT RAISE(ABORT, 'maximum of 3000 tasks reached');
+END;
