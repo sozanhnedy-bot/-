@@ -5,7 +5,6 @@ A full article script requires a verified article body, not just an RSS headline
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -19,7 +18,7 @@ MAX_AGE_HOURS = 36
 
 
 def clean(value: object) -> str:
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
 def make_draft(item: dict) -> dict | None:
@@ -34,7 +33,7 @@ def make_draft(item: dict) -> dict | None:
     if len(summary) < 45 or not url.startswith(("https://", "http://")):
         return None
     # RSS titles sometimes append the publisher name. Keep the source separately.
-    title = re.sub(r"\\s*[-|–—]\\s*" + re.escape(source) + r"\\s*$", "", title, flags=re.I).strip()
+    title = re.sub(r"\s*[-|–—]\s*" + re.escape(source) + r"\\s*$", "", title, flags=re.I).strip()
     caption = f"📰 {title}\n\n{summary}\n\nالمصدر: {source}\nللاطلاع على الخبر من مصدره: {url}\n\n#أخبار #WorldNews"
     voiceover = (
         f"إليك آخر المستجدات. {title}. "
@@ -62,9 +61,7 @@ def main() -> int:
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     drafts = []
     seen = set()
-    for item in sorted(items, key=lambda x: clean(x.get("published_at")), reverse=True):
-        if not isinstance(item, dict):
-            continue
+    for item in sorted((x for x in items if isinstance(x, dict)), key=lambda x: clean(x.get("published_at")), reverse=True):
         try:
             published = datetime.fromisoformat(clean(item.get("published_at")).replace("Z", "+00:00"))
             if published.tzinfo is None:
