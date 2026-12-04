@@ -19,7 +19,6 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ vars.SOCIAL_AUTOPUBLISH == 'true' && vars.PAID_SOCIAL_APIS_APPROVED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -44,13 +43,20 @@ jobs:
         run: python scripts/build_social_drafts.py
 
       - name: Publish one new news item per configured platform
+        if: ${{ vars.SOCIAL_AUTOPUBLISH == 'true' && vars.PAID_SOCIAL_APIS_APPROVED == 'true' }}
         run: python scripts/publish_social.py
 
-      - name: Save successful publication state
+      - name: Save generated drafts and successful publication state
         if: always()
         run: |
-          if [ ! -f data/social-publish-state.json ] || git diff --quiet -- data/social-publish-state.json; then
-            echo "No successful social posts to record."
+          if [ ! -f data/social-drafts.json ]; then
+            echo "No social drafts were generated."
+            exit 0
+          fi
+          git add data/social-drafts.json
+          if [ -f data/social-publish-state.json ]; then git add data/social-publish-state.json; fi
+          if git diff --cached --quiet; then
+            echo "No draft or publication-state changes to save."
             exit 0
           fi
           git config user.name "github-actions[bot]"
