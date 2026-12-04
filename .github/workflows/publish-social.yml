@@ -1,6 +1,12 @@
 name: Daily social publishing
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "data/news.json"
+      - "scripts/build_social_drafts.py"
+      - "scripts/publish_social.py"
   schedule:
     - cron: "0 12 * * *"
 
@@ -34,7 +40,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Publish one new editorial report per configured platform
+      - name: Build Arabic social drafts and short voice-over scripts from fresh RSS items
+        run: python scripts/build_social_drafts.py
+
+      - name: Publish one new news item per configured platform
         run: python scripts/publish_social.py
 
       - name: Save successful publication state
