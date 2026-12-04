@@ -45,9 +45,12 @@ export default {
 
     try {
       if (url.pathname === "/api/tasks" && request.method === "GET") {
-        const limit = Math.min(3000, Math.max(1, Number(url.searchParams.get("limit") || 3000)));
+        const requestedLimit = Number(url.searchParams.get("limit") || 3000);
+        const limit = Number.isFinite(requestedLimit) ? Math.min(3000, Math.max(1, Math.floor(requestedLimit))) : 3000;
         const q = (url.searchParams.get("q") || "").trim().slice(0, 100);
         const status = url.searchParams.get("status") || "all";
+        const allowedStatuses = ["all","pending","scheduled","paused","running","completed","cancelled"];
+        if (!allowedStatuses.includes(status)) return json({ error: "حالة البحث غير معروفة" }, 400);
         let sql = "SELECT * FROM tasks WHERE 1=1";
         const args = [];
         if (q) { sql += " AND (title LIKE ? OR CAST(id AS TEXT) LIKE ?)"; args.push("%" + q + "%", "%" + q + "%"); }
@@ -105,7 +108,9 @@ export default {
       }
       return json({ error: "Not found" }, 404);
     } catch (error) {
-      return json({ error: "Internal error", detail: String(error?.message || error).slice(0, 180) }, 500);
+      const detail = String(error?.message || error);
+      if (detail.includes("maximum of 3000 tasks reached")) return json({ error: "وصلت إلى الحد الأقصى وهو 3000 سجل" }, 409);
+      return json({ error: "Internal error", detail: detail.slice(0, 180) }, 500);
     }
   }
 };
