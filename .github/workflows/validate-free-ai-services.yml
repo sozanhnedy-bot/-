@@ -1,0 +1,39 @@
+name: Validate free AI services
+
+on:
+  push:
+    branches: ["fix/social-drafts-quality-gate"]
+  pull_request:
+    branches: [main]
+    paths:
+      - "android-app/**"
+      - "cloudflare/youtube-lab-control/**"
+      - "docs/SOCIAL_AI_PIPELINE_AR.md"
+      - ".github/workflows/validate-free-ai-services.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  worker-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check deployed Worker source syntax
+        run: node --check cloudflare/youtube-lab-control/index.js
+      - name: Check deployed FLUX service and free quota
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            https://youtube-lab-control.sozanhnedy.workers.dev/api/ai/image \
+            -o /tmp/flux-status.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("/tmp/flux-status.json").read_text())
+          assert data.get("model") == "@cf/black-forest-labs/flux-1-schnell", data
+          assert data.get("dailyLimit") == 25, data
+          assert data.get("freeTierOnly") is True, data
+          print("FLUX Worker is reachable and the 25-image daily cap is active.")
+          PY
