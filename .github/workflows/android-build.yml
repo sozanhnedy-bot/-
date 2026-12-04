@@ -75,6 +75,20 @@ jobs:
         working-directory: android-app
         run: ./gradlew --no-daemon testDebugUnitTest
 
-      - name: Assemble debug APK for compile verification
+      - name: Assemble debug APK
         working-directory: android-app
         run: ./gradlew --no-daemon assembleDebug
+
+      - name: Verify debug APK
+        run: |
+          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: World-News-free-AI-debug
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
