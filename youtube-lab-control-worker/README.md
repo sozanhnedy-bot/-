@@ -9,6 +9,8 @@ This service provides **administrative record management only**. It stores task 
 - D1 binding: `DB`
 - Required secret: `ADMIN_TOKEN`
 - Record limit: 3,000
+- Optional image route: `/api/ai/image` using the Cloudflare Workers AI binding (`@cf/black-forest-labs/flux-1-schnell`)
+- Image quota: 25 images globally and 5 per network connection per UTC day; no paid fallback
 
 The D1 database and Worker have been provisioned in the connected Cloudflare account. The schema and 3,000-record database trigger are applied. The Worker is deployed with the `DB` binding.
 
@@ -45,6 +47,8 @@ The D1 binding and database ID are already declared in `wrangler.toml`.
 - `POST /api/tasks`
 - `PATCH /api/tasks/:id`
 
-All API routes require `Authorization: Bearer <ADMIN_TOKEN>`.
+Task-management routes require `Authorization: Bearer <ADMIN_TOKEN>`. The image route is separately rate-limited by the daily quotas above.
+
+Image generation accepts `POST /api/ai/image` with `{ "prompt": "..." }`; `GET /api/ai/image` returns the current daily quota. Generated images use the Workers AI binding and the Worker reserves quota before calling the model. The source does not call the paid Black Forest Labs API.
 
 Statuses are administrative labels. `running` means marked active in the dashboard; it does not launch an external action. A delay sets the record's scheduled timestamp, but no background execution or browser automation is started.
