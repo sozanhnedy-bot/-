@@ -35,11 +35,75 @@ async function authorized(request, env) {
   for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
   return diff === 0;
 }
+
+const DAILY_IMAGE_CAP = 25;
+const DAILY_IP_CAP = 5;
+const FLUX_MODEL = "@cf/black-forest-labs/flux-1-schnell";
+
+async function hashClientIp(request) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  return Array.from(new Uint8Array(digest)).map(value => value.toString(16).padStart(2, '0')).join('');
+}
+
+async function imageStatus(env) {
+  const day = new Date().toISOString().slice(0, 10);
+  const row = await env.DB.prepare("SELECT images FROM ai_daily_usage WHERE day = ?").bind(day).first();
+  return { day, imagesUsed: Number(row?.images || 0), dailyLimit: DAILY_IMAGE_CAP, model: FLUX_MODEL, freeTierOnly: true };
+}
+
+async function generateImage(request, env) {
+  if (request.method === "GET") {
+    if (!env.DB) return json({ error: "Database binding DB is missing" }, 503);
+    return json(await imageStatus(env));
+  }
+  if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!env.AI || !env.DB) return json({ error: "Workers AI or D1 binding is missing" }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "أرسل طلب JSON صالحًا." }, 400); }
+  const prompt = String(body.prompt || "").trim();
+  if (prompt.length < 8 || prompt.length > 1200) return json({ error: "وصف الصورة يجب أن يكون بين 8 و1200 حرف." }, 400);
+  const day = new Date().toISOString().slice(0, 10);
+  const ipHash = await hashClientIp(request);
+  const ipReservation = await env.DB.prepare(
+    "INSERT INTO ai_ip_daily_usage (day, ip_hash, images) VALUES (?, ?, 1) ON CONFLICT(day, ip_hash) DO UPDATE SET images = images + 1 WHERE images < ? RETURNING images"
+  ).bind(day, ipHash, DAILY_IP_CAP).first();
+  if (!ipReservation) return json({ error: "وصلت إلى حد هذا الاتصال اليومي: 5 صور. حاول بعد إعادة ضبط الحصة.", quota: await imageStatus(env) }, 429);
+
+  const reservation = await env.DB.prepare(
+    "INSERT INTO ai_daily_usage (day, images) VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET images = images + 1 WHERE images < ? RETURNING images"
+  ).bind(day, DAILY_IMAGE_CAP).first();
+  if (!reservation) {
+    await env.DB.prepare("UPDATE ai_ip_daily_usage SET images = MAX(images - 1, 0) WHERE day = ? AND ip_hash = ?").bind(day, ipHash).run();
+    return json({ error: "انتهت الحصة المجانية اليومية للصور. تتجدد عند منتصف الليل UTC.", quota: await imageStatus(env) }, 429);
+  }
+  try {
+    const result = await env.AI.run(FLUX_MODEL, { prompt, steps: 4 });
+    if (!result || typeof result.image !== "string" || !result.image.length) throw new Error("The image model returned no image.");
+    return json({
+      ok: true,
+      image: result.image,
+      mimeType: "image/jpeg",
+      model: FLUX_MODEL,
+      quota: { day, imagesUsed: Number(reservation.images), dailyLimit: DAILY_IMAGE_CAP, perConnectionUsed: Number(ipReservation.images), perConnectionLimit: DAILY_IP_CAP, freeTierOnly: true }
+    });
+  } catch (error) {
+    await env.DB.prepare("UPDATE ai_daily_usage SET images = MAX(images - 1, 0) WHERE day = ?").bind(day).run();
+    await env.DB.prepare("UPDATE ai_ip_daily_usage SET images = MAX(images - 1, 0) WHERE day = ? AND ip_hash = ?").bind(day, ipHash).run();
+    const detail = String(error?.message || error).slice(0, 180);
+    return json({ error: "تعذر إنشاء الصورة. قد تكون حصة Workers AI المجانية اليومية قد انتهت.", detail }, 503);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
-    if (!url.pathname.startsWith("/api/")) return json({ ok: true, service: "YouTube Lab Control API", mode: "administrative-only" });
+    if (url.pathname === "/api/ai/image") {
+      try { return await generateImage(request, env); }
+      catch (error) { return json({ error: "AI image service error", detail: String(error?.message || error).slice(0, 180) }, 500); }
+    }
+    if (!url.pathname.startsWith("/api/")) return json({ ok: true, service: "YouTube Lab Control API", mode: "administrative-only", imageService: "FLUX.1 schnell free quota" });
     if (!(await authorized(request, env))) return json({ error: "Unauthorized" }, 401);
     if (!env.DB) return json({ error: "Database binding DB is missing" }, 503);
 
