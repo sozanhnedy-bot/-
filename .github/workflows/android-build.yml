@@ -1,4 +1,4 @@
-name: Android pull request checks
+name: Android pull request checks # rebuild uses the retained FFmpegKitNext artifact
 
 on:
   pull_request:
@@ -34,7 +34,7 @@ jobs:
           name: ffmpeg-kit-next-9.0.2-android-arm64
           path: android-app/ffmpegkitnext-maven
           repository: ${{ github.repository }}
-          run-id: 43064503988
+          run-id: 46986059910
           github-token: ${{ github.token }}
 
       - name: Set up Java 21
@@ -65,3 +65,11 @@ jobs:
       - name: Assemble debug APK for compile verification
         working-directory: android-app
         run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: threads-documentary-news-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

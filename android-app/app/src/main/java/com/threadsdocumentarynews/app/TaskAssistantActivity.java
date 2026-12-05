@@ -1202,15 +1202,39 @@ public final class TaskAssistantActivity extends Activity {
 
     private void makeSocialDraft() {
         String topic = getPreferences(MODE_PRIVATE).getString("last_media_topic", "").trim();
-        String script = getPreferences(MODE_PRIVATE).getString("last_media_script", "").trim();
-        if (topic.isEmpty() || script.isEmpty()) {
+        String savedScript = getPreferences(MODE_PRIVATE).getString("last_media_script", "").trim();
+        if (topic.isEmpty() || savedScript.isEmpty()) {
             socialStatus.setText("احفظ مشروعًا أولًا من تبويب المساعد.");
             return;
         }
-        String intro = getNarrationText(script).replace('\n', ' ').trim();
-        if (intro.length() > 220) intro = intro.substring(0, 217) + "…";
-        socialDraftInput.setText(topic + "\n\n" + intro + "\n\n#WorldNews #أخبار_العالم");
-        socialStatus.setText("هذه مسودة فقط. لم يُرسل أي منشور إلى X أو Facebook.");
+
+        // Trend Documentary content pack: generated locally from the saved project.
+        // Publishing remains a separate, explicitly reviewed workflow.
+        String narration = getNarrationText(savedScript).replace('\n', ' ').replaceAll("\\s+", " ").trim();
+        if (narration.isEmpty()) narration = savedScript.replace('\n', ' ').trim();
+
+        String shortScript = narration;
+        if (shortScript.length() > 220) shortScript = shortScript.substring(0, 217).trim() + "…";
+
+        String captionBody = narration;
+        if (captionBody.length() > 180) captionBody = captionBody.substring(0, 177).trim() + "…";
+
+        String cleanTopic = topic.replace("عاجل", "").replace("خبر", "").trim();
+        String imagePrompt = "صورة إخبارية وثائقية احترافية مرتبطة مباشرة بموضوع: "
+                + cleanTopic
+                + ". خلفية واقعية مناسبة للحدث، تكوين واضح، إضاءة صحفية، مساحة آمنة لعنوان قصير، "
+                + "من دون شعارات أو علامات مائية أو عناصر لا علاقة لها بالخبر.";
+
+        String contentPack = "=== وصف الصورة المقترح ===\n"
+                + imagePrompt
+                + "\n\n=== السكريبت المختصر ===\n"
+                + shortScript
+                + "\n\n=== كابشن النشر ===\n"
+                + topic + "\n\n" + captionBody
+                + "\n\n#ترند_وثائقي #عاجل #TrendDocumentary #WorldNews #أخبار_العالم";
+
+        socialDraftInput.setText(contentPack);
+        socialStatus.setText("تم تجهيز حزمة Trend Documentary من المشروع المحفوظ: وصف صورة + سكريبت مختصر + كابشن وهاشتاجات. هذه مسودة للمراجعة فقط، ولم يتم النشر على أي منصة.");
     }
 
     private void copyScript() {
