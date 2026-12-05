@@ -1,0 +1,16 @@
+name = "youtube-lab-control"
+main = "src/index.js"
+compatibility_date = "2026-12-04"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "youtube-lab-control"
+database_id = "e4cb5cad-09b2-46c3-beba-41647c6e1f25"
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
+[observability.traces]
+enabled = true
