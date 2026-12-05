@@ -32,3 +32,22 @@ jobs:
           node-version: 22
       - name: Test Cloudflare Worker and dashboard security contract
         run: npm test --prefix youtube-lab-control-worker
+      - name: Verify source syntax
+        run: node --check youtube-lab-control-worker/src/index.js
+      - name: Verify deployed Worker and FLUX quota endpoint
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error https://youtube-lab-control.sozanhnedy.workers.dev/ -o /tmp/worker.json
+          curl --fail --silent --show-error https://youtube-lab-control.sozanhnedy.workers.dev/api/ai/image -o /tmp/flux.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          worker = json.loads(Path("/tmp/worker.json").read_text())
+          flux = json.loads(Path("/tmp/flux.json").read_text())
+          assert worker.get("service") == "YouTube Lab Control API", worker
+          assert worker.get("mode") == "administrative-only", worker
+          assert flux.get("model") == "@cf/black-forest-labs/flux-1-schnell", flux
+          assert flux.get("dailyLimit") == 25, flux
+          assert flux.get("freeTierOnly") is True, flux
+          print("Worker task API and FLUX free quota endpoint are reachable.")
+          PY
