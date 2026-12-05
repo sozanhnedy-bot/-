@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>YouTube Lab | Cloud Control</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#14243a;--line:#2b405b;--text:#edf4ff;--muted:#9aabc0;--accent:#64d8c2;--warn:#e8bd69;--red:#e47b7b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#244768 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.65 system-ui,sans-serif}.wrap{max-width:1200px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:19px;font-weight:850}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 10px;color:var(--muted);font-size:12px}h1{font-size:clamp(27px,4vw,38px);margin:28px 0 5px}.sub{color:var(--muted);margin:0 0 20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat,.panel{background:linear-gradient(145deg,#182a42,var(--panel));border:1px solid var(--line);border-radius:15px;padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;direction:ltr;text-align:right}.layout{display:grid;grid-template-columns:310px 1fr;gap:14px;margin-top:14px}.panel h2{font-size:17px;margin:0 0 12px}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;background:#0b1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px}textarea{min-height:68px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:grid;gap:8px;margin-top:12px}button{border:1px solid var(--line);background:#203752;color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer}button.primary{background:#176b63;border-color:#2b988a}button.warn{border-color:#665332;color:#f0d9a7}button:disabled{opacity:.5;cursor:not-allowed}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input{flex:1;min-width:150px}.toolbar select{width:auto;min-width:140px}.list{display:grid;gap:8px}.item{background:#101d2e;border:1px solid var(--line);border-radius:11px;padding:12px}.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.item h3{font-size:15px;margin:0;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin:5px 0}.state{font-size:11px;border-radius:99px;padding:3px 8px;background:#39301e;color:#f0d18b;white-space:nowrap}.state.running,.state.completed{background:#153d37;color:#8be0c9}.state.paused,.state.cancelled{background:#44272c;color:#f1a5a5}.itemactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.itemactions button{font-size:12px;padding:6px 9px}.notice{border:1px solid #665332;background:#2a2419;color:#f0d9a7;border-radius:10px;padding:10px;font-size:12px;margin-top:12px}.status{color:var(--muted);font-size:12px;min-height:24px;margin-top:9px}.empty{text-align:center;color:var(--muted);padding:25px;border:1px dashed var(--line);border-radius:10px}.foot{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:14px 10px 35px}.two{grid-template-columns:1fr}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">WORLD NEWS <small>مركز التحكم السحابي · YouTube Lab</small></div><span class="pill" id="connection">غير متصل</span></header>
+<h1>لوحة إدارة السجلات</h1><p class="sub">إدارة ما يصل إلى 3000 سجل، مع حفظ مركزي وجدولة وتأجيل وتغيير الحالة من أي جهاز.</p>
+<section class="stats">
+<div class="stat"><small>إجمالي السجلات</small><strong id="total">0</strong></div>
+<div class="stat"><small>قيد الانتظار / المجدولة</small><strong id="pending">0</strong></div>
+<div class="stat"><small>موقوفة</small><strong id="paused">0</strong></div>
+<div class="stat"><small>نشطة إداريًا</small><strong id="running">0</strong></div>
+</section>
+<div class="layout">
+<aside class="panel">
+<h2>إضافة سجل</h2>
+<form id="createForm">
+<div class="field"><label for="title">اسم المهمة أو السجل</label><input id="title" maxlength="160" required placeholder="مثال: مراجعة محتوى الفيديو"></div>
+<div class="field"><label for="url">رابط مرجعي (اختياري)</label><input id="url" type="url" placeholder="https://..."></div>
+<div class="two"><div class="field"><label for="schedule">موعد الجدولة</label><input id="schedule" type="datetime-local"></div><div class="field"><label for="delay">التأجيل بالثواني</label><input id="delay" type="number" min="0" max="604800" value="0"></div></div>
+<div class="field"><label for="notes">ملاحظات</label><textarea id="notes" maxlength="1000" placeholder="تفاصيل إضافية"></textarea></div>
+<button class="primary" type="submit" id="addBtn">إضافة إلى السحابة</button>
+</form>
+<div class="field"><label for="token">رمز الإدارة (Bearer Token)</label><input id="token" type="password" autocomplete="off" placeholder="أدخل رمز الإدارة"></div>
+<div class="actions"><button id="connect" class="primary">اتصال وتحديث</button><button id="refresh">تحديث السجلات</button><button id="export">تصدير CSV</button></div>
+<div class="notice">الحالات هنا إدارية لتنظيم المهام فقط. لا تفتح فيديوهات تلقائيًا ولا تنشئ مشاهدات أو زيارات أو تفاعلات على YouTube.</div>
+<p class="status" id="message" aria-live="polite"></p>
+</aside>
+<section class="panel">
+<h2>السجلات السحابية</h2>
+<div class="toolbar"><input id="search" type="search" placeholder="بحث بالاسم أو المعرّف"><select id="filter"><option value="all">كل الحالات</option><option value="pending">قيد الانتظار</option><option value="scheduled">مجدولة</option><option value="paused">موقوفة</option><option value="running">نشطة إداريًا</option><option value="completed">مكتملة</option><option value="cancelled">ملغاة</option></select></div>
+<div class="list" id="list"><div class="empty">أدخل رمز الإدارة ثم اضغط اتصال.</div></div>
+<p class="foot">البيانات محفوظة في Cloudflare D1. الحد الأعلى 3000 سجل. التأجيل والجدولة يسجلان موعدًا وحالة إدارية ولا يشغّلان أي إجراء خارجي تلقائيًا.</p>
+</section></div></main>
+<script>
+(() => {
+const API='https://youtube-lab-control.sozanhnedy.workers.dev';
+const $=id=>document.getElementById(id);
+let tasks=[];
+const labels={pending:'قيد الانتظار',scheduled:'مجدولة',paused:'موقوفة',running:'نشطة إداريًا',completed:'مكتملة',cancelled:'ملغاة'};
+function token(){return $('token').value.trim();}
+function say(t){$('message').textContent=t;}
+async function request(path,options={}) {
+ const res=await fetch(API+path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token(),...(options.headers||{})}});
+ const data=await res.json().catch(()=>({error:'استجابة غير مفهومة'}));
+ if(!res.ok)throw new Error(data.error||('HTTP '+res.status));
+ return data;
+}
+function dateText(v){if(!v)return 'غير محدد';try{return new Date(v).toLocaleString('ar-EG');}catch{return v;}}
+function render(){
+ const q=$('search').value.trim().toLowerCase(), f=$('filter').value;
+ const visible=tasks.filter(t=>(f==='all'||t.status===f)&&((t.title||'').toLowerCase().includes(q)||(t.id||'').toLowerCase().includes(q)));
+ $('total').textContent=tasks.length;
+ $('pending').textContent=tasks.filter(t=>['pending','scheduled'].includes(t.status)).length;
+ $('paused').textContent=tasks.filter(t=>t.status==='paused').length;
+ $('running').textContent=tasks.filter(t=>t.status==='running').length;
+ const list=$('list');list.textContent='';
+ if(!visible.length){const e=document.createElement('div');e.className='empty';e.textContent='لا توجد سجلات مطابقة.';list.append(e);return;}
+ for(const t of visible){
+  const card=document.createElement('article');card.className='item';
+  const top=document.createElement('div');top.className='itemtop';
+  const h=document.createElement('h3');h.textContent=t.title;
+  const badge=document.createElement('span');badge.className='state '+t.status;badge.textContent=labels[t.status]||t.status;top.append(h,badge);
+  const meta=document.createElement('div');meta.className='meta';meta.textContent='الموعد: '+dateText(t.scheduled_at)+' · التأجيل: '+(t.delay_seconds||0)+' ثانية';
+  card.append(top,meta);
+  if(t.url){const a=document.createElement('a');a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='فتح الرابط المرجعي';a.className='meta';card.append(a);}
+  if(t.notes){const n=document.createElement('div');n.className='meta';n.textContent=t.notes;card.append(n);}
+  const actions=document.createElement('div');actions.className='itemactions';
+  const add=(label,status)=>{const b=document.createElement('button');b.textContent=label;b.addEventListener('click',()=>change(t.id,{status}));actions.append(b);};
+  if(t.status==='paused'||t.status==='cancelled'||t.status==='completed')add('إعادة إلى الانتظار','pending');
+  if(t.status!=='paused'&&t.status!=='completed'&&t.status!=='cancelled')add('إيقاف','paused');
+  if(t.status==='pending'||t.status==='scheduled')add('تشغيل إداري','running');
+  if(t.status==='running')add('إيقاف التشغيل الإداري','paused');
+  const delay=document.createElement('button');delay.textContent='تأجيل';delay.addEventListener('click',async()=>{const s=prompt('عدد ثواني التأجيل (0 إلى 604800):',String(t.delay_seconds||60));if(s===null)return;const n=Number(s);if(!Number.isInteger(n)||n<0||n>604800){say('قيمة التأجيل غير صحيحة');return;}await change(t.id,{delaySeconds:n,status:'scheduled'});});actions.append(delay);
+  const schedule=document.createElement('button');schedule.textContent='جدولة';schedule.addEventListener('click',async()=>{const v=prompt('موعد الجدولة بصيغة ISO أو YYYY-MM-DDTHH:mm',t.scheduled_at||'');if(v===null)return;await change(t.id,{scheduledAt:v,status:'scheduled'});});actions.append(schedule);
+  card.append(actions);list.append(card);
+ }
+}
+async function load(){const data=await request('/api/tasks?limit=3000');tasks=data.tasks||[];render();$('connection').textContent='متصل بالسحابة';say('تم تحميل '+tasks.length+' سجل من قاعدة البيانات السحابية.');}
+async function change(id,patch){try{await request('/api/tasks/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(patch)});await load();}catch(e){say('تعذر تحديث السجل: '+e.message);}}
+$('connect').addEventListener('click',()=>load().catch(e=>{ $('connection').textContent='فشل الاتصال';say('تعذر الاتصال: '+e.message);}));
+$('refresh').addEventListener('click',()=>load().catch(e=>say(e.message)));
+$('createForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!$('title').value.trim())return;
+ const scheduled=$('schedule').value;
+ const body={title:$('title').value.trim(),url:$('url').value.trim(),notes:$('notes').value.trim(),delaySeconds:Number($('delay').value||0),scheduledAt:scheduled?new Date(scheduled).toISOString():null};
+ try{await request('/api/tasks',{method:'POST',body:JSON.stringify(body)});$('createForm').reset();$('delay').value='0';await load();say('تمت إضافة السجل بنجاح.');}
+ catch(err){say('تعذرت الإضافة: '+err.message);}
+});
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+$('export').addEventListener('click',()=>{const rows=[['id','title','status','scheduled_at','delay_seconds','url','notes'],...tasks.map(t=>[t.id,t.title,t.status,t.scheduled_at,t.delay_seconds,t.url,t.notes])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='youtube-lab-cloud-records.csv';a.click();URL.revokeObjectURL(u);});
+})();
+</script></body></html>
