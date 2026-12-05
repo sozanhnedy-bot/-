@@ -1,4 +1,4 @@
-name: Android pull request checks
+name: Android pull request checks # rebuild uses the retained FFmpegKitNext artifact
 
 on:
   pull_request:
