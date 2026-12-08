@@ -260,9 +260,9 @@ class BuildAndBrowserTests(unittest.TestCase):
         self.assertIn("https://sozanhnedy-bot.github.io/-/reports/" + "c" * 20 + ".html", sitemap)
         self.assertNotIn("/news/" + "b" * 20 + ".html", sitemap)
         self.assertNotIn("archive.html", sitemap)
-        self.assertNotIn("section.html", sitemap)
+        self.assertNotIn("/-/section.html</loc>", sitemap)
         self.assertNotIn("videos.html", sitemap)
-        self.assertNotIn("section.html?category=", sitemap)
+        self.assertIn("section.html?category=politics", sitemap)
         self.assertIn("Sitemap: https://sozanhnedy-bot.github.io/-/sitemap.xml", render_seo.render_robots())
 
     def test_news_sitemap_only_lists_recent_original_reports(self):
@@ -332,7 +332,7 @@ class BuildAndBrowserTests(unittest.TestCase):
             self.assertTrue((output / "sitemap.xml").is_file())
             self.assertIn("/terms.html", (output / "sitemap.xml").read_text(encoding="utf-8"))
             self.assertTrue((output / "news-sitemap.xml").is_file())
-            self.assertIn("news-sitemap.xml", (output / "robots.txt").read_text(encoding="utf-8"))
+            self.assertNotIn("news-sitemap.xml", (output / "robots.txt").read_text(encoding="utf-8"))
             self.assertIn('name="robots" content="noindex,follow"', (output / "photos.html").read_text(encoding="utf-8"))
             self.assertTrue((output / "robots.txt").is_file())
             self.assertIn("Alaaloka878787@GMAIL.COM", (output / "contact.html").read_text(encoding="utf-8"))
