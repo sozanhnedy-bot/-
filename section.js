@@ -20,6 +20,7 @@ function makeCard(item,report){
 }
 async function start(){
   const params=new URLSearchParams(location.search),category=(params.get("category")||"world").toLowerCase(),title=CATEGORY_LABELS[category]||"الأخبار";document.querySelectorAll(".portal-nav a").forEach((link)=>{const target=new URL(link.href,location.href);const active=target.pathname.endsWith("/section.html")&&target.searchParams.get("category")===category;link.classList.toggle("is-current",active);if(active)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");});$("#section-title").textContent=title;document.title=`${title} | World News`;
+  const canonicalHref=`https://sozanhnedy-bot.github.io/-/section.html?category=${encodeURIComponent(category)}`,canonicalLink=$('link[rel="canonical"]'),ogUrl=$('meta[property="og:url"]');if(canonicalLink)canonicalLink.setAttribute("href",canonicalHref);if(ogUrl)ogUrl.setAttribute("content",canonicalHref);
   try{
     const [newsData,reportsData]=await Promise.all([fetch(`./data/news.json?v=${Date.now()}`,{cache:"no-store"}).then((response)=>response.json()),fetch(`./data/reports.json?v=${Date.now()}`,{cache:"no-store"}).then((response)=>response.json())]),news=Array.isArray(newsData.items)?newsData.items:[],reports=Array.isArray(reportsData.items)?reportsData.items:[],full=new Map(reports.filter((item)=>item&&validId(item.id)).map((item)=>[item.id,item]));let rows=[];
     if(category==="reports")rows=reports.filter((item)=>item&&validId(item.id)).map((item)=>({item,report:item}));
