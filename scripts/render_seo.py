@@ -43,6 +43,8 @@ def _public_paths(news: dict, reports: dict) -> list[tuple[str, str | None]]:
         ("editorial-policy.html", None),
         ("terms.html", None),
     ]
+    for category in ("egypt", "arab", "world", "politics", "economy", "technology", "sports", "reports"):
+        paths.append((f"section.html?category={category}", None))
     report_items = reports.get("items", []) if isinstance(reports, dict) else []
     report_ids = {
         str(item.get("id"))
@@ -142,7 +144,7 @@ def render_news_sitemap(reports: dict, now: datetime | None = None, news: dict |
 
 
 def render_robots() -> str:
-    return f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {_url('sitemap.xml')}\nSitemap: {_url('news-sitemap.xml')}\n"
+    return f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {_url('sitemap.xml')}\n"
 
 
 def build(output: Path) -> None:
