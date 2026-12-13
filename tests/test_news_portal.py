@@ -14,13 +14,25 @@ class SocialPublisherTests(unittest.TestCase):
         second = "abcdef34" + "0" * 12
         self.assertEqual(publish_social.short_code(first, [first, second]), "abcdef12")
 
-    def test_report_social_preview_uses_brand_cover_and_internal_url(self):
-        report = {"id": "fb839c2fe70d9e789a03", "title": "عنوان تقرير", "social_caption": "نص للمشاركة", "image": "assets/story-finswimming.webp"}
-        result = publish_social.report_content(report, [report["id"]], "2026-11-02")
-        self.assertEqual(result["url"], "https://sozanhnedy-bot.github.io/-/r/fb839c.html")
+    def test_news_draft_social_preview_uses_source_url_and_brand_cover(self):
+        draft = {
+            "id": "fb839c2fe70d9e789a03",
+            "source_url": "https://example.com/news/story",
+            "facebook_text": "نص للمشاركة على فيسبوك",
+            "x_text": "نص مختصر لإكس",
+        }
+        result = publish_social.report_content(draft, [draft["id"]], "2026-11-02")
+        self.assertEqual(result["url"], "https://example.com/news/story")
         self.assertEqual(result["image"], "assets/brand-cover.jpg")
-        self.assertIn("World News", result["caption"])
-        self.assertIn("غلاف تعريفي للموقع", result["caption"])
+        self.assertEqual(result["caption"], "نص للمشاركة على فيسبوك")
+        self.assertEqual(result["x_caption"], "نص مختصر لإكس")
+        self.assertEqual(
+            publish_social.social_text(result),
+            "نص مختصر لإكس https://example.com/news/story",
+        )
+
+    def test_report_page_uses_brand_cover_and_editorial_image(self):
+        report = {"id": "fb839c2fe70d9e789a03", "title": "عنوان تقرير", "social_caption": "نص للمشاركة", "image": "assets/story-finswimming.webp"}
         page = render_articles.render(report, "fb839c")
         self.assertIn("assets/brand-cover.jpg", page)
         self.assertIn("../assets/story-finswimming.webp", page)
