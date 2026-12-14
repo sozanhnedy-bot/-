@@ -3,6 +3,14 @@ name: Verify and deploy World News
 on:
   push:
     branches: [main]
+  # The news refresh and the daily report commit as github-actions[bot] using the
+  # repository GITHUB_TOKEN. GitHub never starts a workflow from such a push, so
+  # without this trigger the site keeps serving the last human push while main
+  # moves on. Deploy when those two workflows finish successfully on main.
+  workflow_run:
+    workflows: ["Refresh news archive", "Daily Arabic report"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +24,9 @@ concurrency:
 
 jobs:
   build-and-deploy:
+    # A workflow_run carries no push; deploy only for a successful run on main so
+    # a failed refresh never publishes a half-updated site.
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
@@ -24,6 +35,10 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          # Always the current default branch: on workflow_run, github.sha is the
+          # triggering run's commit, which is not what we publish.
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
