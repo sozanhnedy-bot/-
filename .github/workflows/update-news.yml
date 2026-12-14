@@ -26,7 +26,12 @@ jobs:
     timeout-minutes: 20
 
     env:
-      AI_SUMMARIZATION_ENABLED: "false"
+      # Arabic summaries run when AI_API_KEY is set; without it every item keeps
+      # falling back to a source notice, exactly as before.
+      AI_SUMMARIZATION_ENABLED: "true"
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
+      AI_MODEL: ${{ vars.AI_MODEL || 'gemini-3.8-flash' }}
 
     steps:
       - name: Check out public source
@@ -39,10 +44,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+
       - name: Fetch public RSS items
         env:
-          MAX_NEW_SUMMARIES_PER_RUN: "20"
-          MAX_SUMMARIES_PER_DAY: "1000"
+          MAX_NEW_SUMMARIES_PER_RUN: "8"
+          MAX_SUMMARIES_PER_DAY: "150"
           MAX_STORED_ITEMS: "10000"
         run: python scripts/update_news.py
 
