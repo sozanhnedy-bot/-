@@ -178,8 +178,9 @@ class ImageTests(unittest.TestCase):
             blogger_post.commons.enrich_item = original
 
     def test_existing_cleared_image_is_used_without_a_commons_lookup(self):
-        relative = "assets/news-images/test-existing.jpg"
-        path = Path("/tmp/clone") / relative
+        import scripts.blogger_post as blogger_post
+        relative = "assets/news-images/test-existing-image.jpg"
+        path = Path(blogger_post.ROOT) / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"\xff\xd8\xff\xd9")
         item = {"image_url": relative, "image_credit": "Jane Photographer",
