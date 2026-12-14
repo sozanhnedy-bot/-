@@ -7,11 +7,16 @@ from pathlib import Path
 from scripts.blogger_post import (
     DISCLOSURE,
     blog_labels,
+    build_post_email,
     load_state,
     missing_credentials,
+    normalise_title,
+    parse_feed_entries,
     published_source_urls,
     record_publication,
     render_post_html,
+    render_post_text,
+    wait_for_post,
 )
 
 NOW = datetime(2026, 12, 15, 6, 0, tzinfo=timezone.utc)
@@ -69,13 +74,95 @@ class LabelTests(unittest.TestCase):
         self.assertLessEqual(len(blog_labels({"category": "a", "region": "b"}, limit=1)), 1)
 
 
+FEED_XML = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <entry>
+    <id>tag:blogger.com,1999:blog-1.post-42</id>
+    <published>2026-12-15T06:05:00.000+02:00</published>
+    <title type="text">تقرير عربي عن ملف المياه</title>
+    <link rel="alternate" type="text/html" href="https://ain-alkhabar-news.blogspot.com/2026/12/42.html" />
+  </entry>
+  <entry>
+    <id>tag:blogger.com,1999:blog-1.post-41</id>
+    <published>2026-12-14T06:05:00.000+02:00</published>
+    <title type="text">خبر أقدم</title>
+    <link rel="alternate" type="text/html" href="https://ain-alkhabar-news.blogspot.com/2026/12/41.html" />
+  </entry>
+</feed>
+"""
+
+
 class CredentialTests(unittest.TestCase):
     def test_missing_credentials_lists_every_gap(self):
-        gaps = missing_credentials({"blog_id": "", "client_id": "x", "client_secret": "", "refresh_token": "y"})
-        self.assertEqual(gaps, ["blog_id", "client_secret"])
+        gaps = missing_credentials({"gmail_user": "", "gmail_app_password": "x", "post_address": ""})
+        self.assertEqual(gaps, ["GMAIL_USER", "BLOGGER_POST_ADDRESS"])
 
     def test_complete_credentials_have_no_gaps(self):
-        self.assertEqual(missing_credentials({"blog_id": "1", "client_id": "2", "client_secret": "3", "refresh_token": "4"}), [])
+        self.assertEqual(missing_credentials({"gmail_user": "a", "gmail_app_password": "b", "post_address": "c"}), [])
+
+
+class EmailTests(unittest.TestCase):
+    def credentials(self):
+        return {"gmail_user": "sender@example.com", "gmail_app_password": "unused",
+                "post_address": "secret@blogger.com", "feed_url": "https://example.com/feed"}
+
+    def test_email_carries_title_as_subject_and_both_bodies(self):
+        message = build_post_email(self.credentials(), REPORT)
+        self.assertEqual(message["Subject"], REPORT["title"])
+        self.assertEqual(message["To"], "secret@blogger.com")
+        parts = [part.get_content_type() for part in message.walk()]
+        self.assertIn("text/plain", parts)
+        self.assertIn("text/html", parts)
+
+    def test_plain_text_body_keeps_the_prose_and_disclosure(self):
+        text = render_post_text(REPORT)
+        self.assertIn("الفقرة الأولى", text)
+        self.assertIn("بوابة الأخبار", text)
+        self.assertIn(DISCLOSURE, text)
+
+    def test_email_never_carries_the_app_password(self):
+        message = build_post_email(self.credentials(), REPORT)
+        self.assertNotIn("unused", message.as_string())
+
+
+class FeedTests(unittest.TestCase):
+    def test_feed_entries_parse_id_title_and_url(self):
+        entries = parse_feed_entries(FEED_XML)
+        self.assertEqual(len(entries), 2)
+        self.assertEqual(entries[0]["id"], "tag:blogger.com,1999:blog-1.post-42")
+        self.assertEqual(entries[0]["url"], "https://ain-alkhabar-news.blogspot.com/2026/12/42.html")
+
+    def test_title_match_ignores_extra_whitespace(self):
+        self.assertEqual(normalise_title("  تقرير   عربي "), "تقرير عربي")
+
+    def test_wait_for_post_finds_a_new_matching_entry(self):
+        calls = {"n": 0}
+
+        def fake_fetch(feed_url, timeout=30):
+            calls["n"] += 1
+            return parse_feed_entries(FEED_XML)
+
+        import scripts.blogger_post as blogger_post
+        original = blogger_post.fetch_feed_entries
+        blogger_post.fetch_feed_entries = fake_fetch
+        try:
+            post = wait_for_post("https://example.com/feed", "تقرير عربي عن ملف المياه",
+                                 {"tag:blogger.com,1999:blog-1.post-41"}, budget_seconds=1, interval=0)
+        finally:
+            blogger_post.fetch_feed_entries = original
+        self.assertIsNotNone(post)
+        self.assertTrue(post["url"].endswith("42.html"))
+
+    def test_wait_for_post_returns_none_when_nothing_new_appears(self):
+        import scripts.blogger_post as blogger_post
+        original = blogger_post.fetch_feed_entries
+        blogger_post.fetch_feed_entries = lambda feed_url, timeout=30: parse_feed_entries(FEED_XML)
+        try:
+            post = wait_for_post("https://example.com/feed", "عنوان لم يُنشر",
+                                 set(), budget_seconds=0, interval=0)
+        finally:
+            blogger_post.fetch_feed_entries = original
+        self.assertIsNone(post)
 
 
 class StateTests(unittest.TestCase):
