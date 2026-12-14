@@ -9,6 +9,13 @@ in that text, and the sources it names must be ones actually supplied. A draft t
 fails those checks is retried once and then nothing is published, so a bad day
 writes nothing rather than something weak.
 
+Every post carries an image, and a story with no licence-cleared image is not published
+at all. The image comes from the repository's own Commons route
+(scripts/enrich_commons_images.py): a real Wikimedia Commons file whose licence, creator
+credit and source page are recorded, matched to the story's subject. It travels as an
+attachment, because Blogger's email route turns attachments into the post's images, and
+its credit is written into the piece.
+
 Publishing goes through the blog's own secret email-posting address over Gmail SMTP
 with an app password, so there is no OAuth client, no consent screen and no expiring
 refresh token to maintain. Email posting says nothing back, so after sending the run
@@ -35,9 +42,11 @@ from pathlib import Path
 
 try:
     from scripts import daily_article as article
+    from scripts import enrich_commons_images as commons
     from scripts import update_news as news_pipeline
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import daily_article as article
+    import enrich_commons_images as commons
     import update_news as news_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,8 +106,52 @@ def blog_labels(report: dict, limit: int = MAX_LABELS) -> list[str]:
     return labels[:limit]
 
 
-def render_post_html(report: dict) -> str:
-    """Blogger body: dek, sections, attributed sources with links, and the disclosure."""
+def image_credit_line(image: dict) -> str:
+    """The attribution the licence requires, in one Arabic sentence."""
+    credit = str(image.get("credit") or "").strip()
+    licence = str(image.get("licence") or "").strip()
+    source = str(image.get("source_url") or "").strip()
+    parts = [f"الصورة: {credit}" if credit else "الصورة"]
+    if licence:
+        parts.append(licence)
+    if source:
+        parts.append(source)
+    return " — ".join(parts)
+
+
+def find_cleared_image(item: dict) -> dict | None:
+    """A Commons image with an explicit licence and creator credit, or nothing.
+
+    Reuses the repository's own route rather than inventing one: the same subject match,
+    the same licence check and the same credit fields that the site's images already use.
+    """
+    candidate = dict(item)
+    candidate.setdefault("id", str(item.get("url") or ""))
+    try:
+        found = commons.enrich_item(candidate)
+    except Exception as exc:  # network, Commons API, download
+        print(f"[blogger] Commons lookup failed: {type(exc).__name__}")
+        return None
+    if not found:
+        return None
+    relative = str(candidate.get("image_url") or "")
+    path = ROOT / relative if relative else None
+    if not path or not path.is_file():
+        return None
+    return {
+        "path": path,
+        "credit": str(candidate.get("image_credit") or ""),
+        "licence": str(candidate.get("image_rights_status") or ""),
+        "licence_url": str(candidate.get("image_license_url") or ""),
+        "source_url": str(candidate.get("image_source_url") or ""),
+        "caption": str(candidate.get("image_caption") or ""),
+        "alt": str(candidate.get("image_alt") or ""),
+    }
+
+
+def render_post_html(report: dict, image: dict | None = None) -> str:
+    """Blogger body: dek, sections, attributed sources with links, the disclosure, and
+    the image credit last, which is where Blogger's attached image lands."""
     parts: list[str] = []
     dek = str(report.get("dek") or "").strip()
     if dek:
@@ -148,6 +201,10 @@ def render_post_html(report: dict) -> str:
             '<p dir="rtl"><i>سكريبت إنتاجي للمراجعة، وليس فيديو منشورًا.</i></p>'
         )
     parts.append(f'<p dir="rtl"><small>{html.escape(DISCLOSURE)}</small></p>')
+    if image:
+        credit = image_credit_line(image)
+        if credit:
+            parts.append(f'<p dir="rtl"><small>{html.escape(credit)}</small></p>')
     return "\n".join(parts)
 
 
@@ -169,7 +226,7 @@ def missing_credentials(credentials: dict) -> list[str]:
     return [env for key, env in required.items() if not credentials.get(key)]
 
 
-def render_post_text(report: dict) -> str:
+def render_post_text(report: dict, image: dict | None = None) -> str:
     """Plain-text fallback: same words as the HTML body, no markup."""
     lines: list[str] = []
     dek = str(report.get("dek") or "").strip()
@@ -192,24 +249,36 @@ def render_post_text(report: dict) -> str:
             lines.append(f"- {name}")
         lines.append("")
     lines.append(DISCLOSURE)
+    if image:
+        credit = image_credit_line(image)
+        if credit:
+            lines.extend(["", credit])
     return "\n".join(lines)
 
 
-def build_post_email(credentials: dict, report: dict) -> EmailMessage:
-    """The email Blogger turns into a post: subject is the title, body is the piece."""
+def build_post_email(credentials: dict, report: dict, image: dict | None = None) -> EmailMessage:
+    """The email Blogger turns into a post: subject is the title, body is the piece.
+
+    The image is attached, not linked: Blogger's email route turns attachments into the
+    post's images, so a post that arrives without one is text-only.
+    """
     message = EmailMessage()
     message["From"] = credentials["gmail_user"]
     message["To"] = credentials["post_address"]
     message["Subject"] = str(report.get("title") or "").strip()
     message["Date"] = formatdate(localtime=True)
     message["Message-ID"] = make_msgid(domain="gmail.com")
-    message.set_content(render_post_text(report))
-    message.add_alternative(render_post_html(report), subtype="html")
+    message.set_content(render_post_text(report, image))
+    message.add_alternative(render_post_html(report, image), subtype="html")
+    if image and image.get("path"):
+        path = Path(image["path"])
+        subtype = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}.get(path.suffix.lower(), "jpeg")
+        message.add_attachment(path.read_bytes(), maintype="image", subtype=subtype, filename=path.name)
     return message
 
 
-def send_post_email(credentials: dict, report: dict, *, timeout: int = 60) -> None:
-    message = build_post_email(credentials, report)
+def send_post_email(credentials: dict, report: dict, image: dict | None = None, *, timeout: int = 60) -> None:
+    message = build_post_email(credentials, report, image)
     with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=timeout) as smtp:
         smtp.login(credentials["gmail_user"], credentials["gmail_app_password"])
         smtp.send_message(message)
@@ -330,13 +399,21 @@ def main() -> int:
 
     sources: list[dict] = []
     primary: dict | None = None
+    image: dict | None = None
     for candidate in candidates:
-        sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
-        if sources:
-            primary = candidate
-            break
-    if not primary or not sources:
-        note("Publisher text was too thin to ground a piece; nothing published today.")
+        candidate_sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
+        if not candidate_sources:
+            continue
+        candidate_image = find_cleared_image(candidate)
+        if not candidate_image:
+            # A post with no licence-cleared image is not published at all: an article
+            # with no picture is not the product. Try the next story instead.
+            print(f"[blogger] no cleared image for {candidate.get('url')}; skipping it")
+            continue
+        sources, primary, image = candidate_sources, candidate, candidate_image
+        break
+    if not primary or not sources or not image:
+        note("No unused story had both publisher text and a licence-cleared image; nothing published today.")
         return 0
 
     try:
@@ -373,7 +450,8 @@ def main() -> int:
 
     if args.dry_run:
         print(json.dumps({"title": cleaned["title"], "labels": blog_labels(cleaned),
-                          "html": render_post_html(cleaned)}, ensure_ascii=False, indent=2)[:4000])
+                          "image": image.get("source_url"), "image_credit": image_credit_line(image),
+                          "html": render_post_html(cleaned, image)}, ensure_ascii=False, indent=2)[:4000])
         print("[blogger] dry run: nothing was published.")
         return 0
 
@@ -381,7 +459,7 @@ def main() -> int:
     post: dict | None = None
     for attempt in (1, 2):
         try:
-            send_post_email(credentials, cleaned)
+            send_post_email(credentials, cleaned, image)
         except Exception as exc:
             print(f"[blogger] email send failed on attempt {attempt}: {type(exc).__name__}", file=sys.stderr)
             continue
