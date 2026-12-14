@@ -1,0 +1,80 @@
+name: Daily Blogger post
+
+# One original Arabic news piece a day, published to the Blogger blog.
+# Nothing is written when the credentials or the AI key are missing, when there is
+# no fresh grounded topic, or when the draft fails its grounding checks.
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional: news item URL to write about instead of the newest one"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blogger-daily
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
+      AI_MODEL: ${{ vars.AI_MODEL || 'gemini-3.8-flash' }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOG_TOPIC_URL: ${{ inputs.topic }}
+
+    steps:
+      - name: Check out public source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install project dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Write and publish today's piece
+        run: python scripts/blogger_post.py
+
+      - name: Save publication state
+        run: |
+          if [ ! -f data/blogger-state.json ]; then
+            echo "Nothing published; no state to save."
+            exit 0
+          fi
+          git add data/blogger-state.json
+          if git diff --cached --quiet; then
+            echo "No new publication."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record today's Blogger post"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying."
+            sleep $((attempt * 5))
+          done
+          echo "::error::Could not push the publication state after three attempts."
+          exit 1
