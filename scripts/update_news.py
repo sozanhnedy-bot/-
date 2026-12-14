@@ -30,6 +30,7 @@ MAX_FEED_BYTES = 1_500_000
 MAX_EXCERPT_CHARS = 4_000
 MAX_SUMMARY_CHARS = 600
 MAX_STORED_EXCERPT_CHARS = 300
+MAX_AI_FAILURES_PER_RUN = 3
 MAX_STORED_ARTICLE_CHARS = 8_000
 NEWS_RETENTION_DAYS = 7
 ALLOWED_FEED_HOSTS = {
@@ -38,6 +39,10 @@ ALLOWED_FEED_HOSTS = {
     "www.aljazeera.net",
     "dailynewsegypt.com",
     "www.egyptindependent.com",
+    "www.skynewsarabia.com",
+    "www.france24.com",
+    "aawsat.com",
+    "www.almasryalyoum.com",
 }
 GENERIC_IMAGE_PATH_MARKERS = ("logo", "social-preview", "primary-color", "newsgroup-logos", "news-slate-stream", "/seo/", "business_standard_1_685x385.jpg", "default.jpg", "poster-image-")
 RSS_NO_DETAILS = "لا تتوفر تفاصيل كافية بعد لإعداد تقرير موثق داخل الموقع؛ سيظل الخبر ضمن قائمة الرصد فقط."
@@ -627,12 +632,17 @@ def summarize_news(client, item: dict, model: str) -> str:
         f"المصدر: {item.get('source_name', '')}\n"
         f"{source_label}: {source_text}"
     )
-    response = client.responses.create(
+    response = client.chat.completions.create(
         model=model,
-        instructions="أنت محرر أخبار عربي محايد. أخرج الملخص فقط دون عنوان أو تنسيق إضافي.",
-        input=prompt,
+        messages=[
+            {"role": "system", "content": "أنت محرر أخبار عربي محايد. أخرج الملخص فقط دون عنوان أو تنسيق إضافي."},
+            {"role": "user", "content": prompt},
+        ],
+        temperature=0.2,
     )
-    summary = clean_text(getattr(response, "output_text", ""))
+    choices = getattr(response, "choices", None) or []
+    message = getattr(choices[0], "message", None) if choices else None
+    summary = clean_text(getattr(message, "content", ""))
     if not summary:
         raise ValueError("model returned an empty summary")
     return summary[:MAX_SUMMARY_CHARS]
@@ -888,8 +898,9 @@ def main() -> int:
     max_items_per_feed = max(1, int(config.get("max_items_per_feed", 12)))
 
     ai_enabled = ai_summarization_enabled()
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    model = os.environ.get("OPENAI_MODEL", "").strip()
+    api_key = (os.environ.get("AI_API_KEY") or os.environ.get("OPENAI_API_KEY") or "").strip()
+    model = (os.environ.get("AI_MODEL") or os.environ.get("OPENAI_MODEL") or "").strip()
+    base_url = (os.environ.get("AI_BASE_URL") or os.environ.get("OPENAI_BASE_URL") or "").strip()
     can_fetch_article_text = bool(not args.dry_run and ai_enabled and api_key and model)
 
     image_lookup_count = 0
@@ -934,14 +945,29 @@ def main() -> int:
 
     if can_fetch_article_text:
         from openai import OpenAI
-        client = OpenAI(api_key=api_key)
-        summarizer = lambda item: summarize_news(client, item, model)
+        client = OpenAI(api_key=api_key, base_url=base_url or None)
+        ai_failures = 0
+
+        def summarizer(item: dict) -> str:
+            """Summarise one item; a failed call degrades to a source notice, never to a crash."""
+            nonlocal ai_failures
+            if ai_failures >= MAX_AI_FAILURES_PER_RUN:
+                return RSS_NO_DETAILS
+            try:
+                summary = summarize_news(client, item, model)
+            except Exception as exc:  # quota, network, provider error
+                ai_failures += 1
+                print(f"[AI] summary failed: {type(exc).__name__}; falling back to a source notice", file=sys.stderr)
+                return RSS_NO_DETAILS
+            ai_failures = 0
+            return summary
+
         summary_type = "ai_summary"
     else:
         if not ai_enabled:
             print("AI summarization is disabled; using safe RSS excerpts.")
         elif api_key and not model:
-            print("OPENAI_MODEL is not configured; keeping to safe RSS excerpts.", file=sys.stderr)
+            print("AI_MODEL is not configured; keeping to safe RSS excerpts.", file=sys.stderr)
         summarizer = summarize_rss_excerpt
         summary_type = "source_excerpt"
 
