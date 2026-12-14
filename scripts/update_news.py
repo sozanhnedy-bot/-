@@ -71,6 +71,41 @@ def clean_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+SOURCE_NAME_MAX_CHARS = 80
+INVALID_SOURCE_PATH_RE = re.compile(r"^(?:taxonomy|term|node|category|tag|section|topic|author|profile)/", re.IGNORECASE)
+
+
+def publisher_host(value: str | None) -> str:
+    """Host of a publisher URL, without the www prefix, for use as a readable fallback."""
+    try:
+        host = (urlsplit(str(value or "")).hostname or "").lower()
+    except ValueError:
+        return ""
+    return host[4:] if host.startswith("www.") else host
+
+
+def _valid_source_name(name: str) -> bool:
+    if not name or len(name) > SOURCE_NAME_MAX_CHARS:
+        return False
+    if not any(character.isalpha() for character in name):
+        return False
+    if "/" in name or INVALID_SOURCE_PATH_RE.match(name):
+        return False
+    return True
+
+
+def clean_source_name(value: str | None, fallback: str = "") -> str:
+    """Return a publisher name fit to show on the site.
+
+    Some feeds put a path ("taxonomy/term/2") or a copyright mark ("© فرانس24")
+    in the RSS source field; neither belongs on the page as a publisher name.
+    """
+    name = re.sub(r"^[\u00a9\u00ae]\s*", "", clean_text(value)).strip(" -–—|·")
+    if _valid_source_name(name):
+        return name
+    return clean_text(fallback) or "المصدر الأصلي"
+
+
 def _local_name(tag: str) -> str:
     # ElementTree expands declared namespaces to {uri}name, while some feeds
     # and test fixtures may retain a literal prefix. Support both forms.
@@ -540,7 +575,7 @@ def parse_feed(xml_bytes: bytes, region: str, feed_name: str, now: datetime | No
         published_dt = _parse_date(published_raw)
         if published_dt and published_dt < cutoff:
             continue
-        source_name = clean_text(_child_text(node, {"source"})) or feed_name
+        source_name = clean_source_name(_child_text(node, {"source"}), feed_name)
         source_url = ""
         for child in list(node):
             if _local_name(child.tag) == "source":
@@ -976,6 +1011,14 @@ def main() -> int:
     max_items = int(os.environ.get("MAX_STORED_ITEMS", "10000"))
     existing = load_json(LOCAL_NEWS_PATH)
     legacy_text_removed = False
+    for stored_item in existing.get("items", []):
+        if not isinstance(stored_item, dict):
+            continue
+        current_name = clean_text(stored_item.get("source_name", ""))
+        fixed_name = clean_source_name(current_name, publisher_host(stored_item.get("source_url", "")))
+        if fixed_name != current_name:
+            stored_item["source_name"] = fixed_name
+            legacy_text_removed = True
     for stored_item in existing.get("items", []):
         if isinstance(stored_item, dict) and "article_content" in stored_item:
             stored_item.pop("article_content", None)
