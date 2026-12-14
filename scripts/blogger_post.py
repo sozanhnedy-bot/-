@@ -119,12 +119,39 @@ def image_credit_line(image: dict) -> str:
     return " — ".join(parts)
 
 
+def existing_cleared_image(item: dict) -> dict | None:
+    """The image the news pipeline already attached, if it is cleared and on disk."""
+    relative = str(item.get("image_url") or "").strip()
+    credit = str(item.get("image_credit") or "").strip()
+    licence = str(item.get("image_rights_status") or "").strip()
+    source = str(item.get("image_source_url") or "").strip()
+    if not (relative and credit and licence and source):
+        return None
+    path = ROOT / relative
+    if not path.is_file():
+        return None
+    return {
+        "path": path,
+        "credit": credit,
+        "licence": licence,
+        "licence_url": str(item.get("image_license_url") or ""),
+        "source_url": source,
+        "caption": str(item.get("image_caption") or ""),
+        "alt": str(item.get("image_alt") or item.get("title") or ""),
+    }
+
+
 def find_cleared_image(item: dict) -> dict | None:
     """A Commons image with an explicit licence and creator credit, or nothing.
 
     Reuses the repository's own route rather than inventing one: the same subject match,
     the same licence check and the same credit fields that the site's images already use.
+    Most items already carry one from the news pipeline, so that is used first and the
+    Commons search only runs for items that do not.
     """
+    existing = existing_cleared_image(item)
+    if existing:
+        return existing
     candidate = dict(item)
     candidate.setdefault("id", str(item.get("url") or ""))
     try:
