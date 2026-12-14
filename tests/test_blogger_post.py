@@ -8,6 +8,7 @@ from scripts.blogger_post import (
     DISCLOSURE,
     blog_labels,
     build_post_email,
+    existing_cleared_image,
     find_cleared_image,
     image_credit_line,
     load_state,
@@ -175,6 +176,27 @@ class ImageTests(unittest.TestCase):
             self.assertIsNone(find_cleared_image({"url": "https://example.com/x", "title": "خبر"}))
         finally:
             blogger_post.commons.enrich_item = original
+
+    def test_existing_cleared_image_is_used_without_a_commons_lookup(self):
+        relative = "assets/news-images/test-existing.jpg"
+        path = Path("/tmp/clone") / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"\xff\xd8\xff\xd9")
+        item = {"image_url": relative, "image_credit": "Jane Photographer",
+                "image_rights_status": "cc-by-sa",
+                "image_source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg"}
+        try:
+            found = existing_cleared_image(item)
+        finally:
+            path.unlink()
+        self.assertIsNotNone(found)
+        self.assertEqual(found["credit"], "Jane Photographer")
+        self.assertEqual(found["licence"], "cc-by-sa")
+
+    def test_image_without_a_credit_is_not_used(self):
+        item = {"image_url": "assets/news-images/x.jpg", "image_rights_status": "cc-by-sa",
+                "image_source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg"}
+        self.assertIsNone(existing_cleared_image(item))
 
 
 class FeedTests(unittest.TestCase):
