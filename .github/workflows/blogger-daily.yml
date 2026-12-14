@@ -4,9 +4,13 @@ name: Daily Blogger post
 # Nothing is written when the credentials or the AI key are missing, when there is
 # no fresh grounded topic, or when the draft fails its grounding checks.
 
+# The daily schedule is OFF until this path publishes posts that carry an image.
+# Blogger email posting embeds attachments, so an image has to be attached to every
+# piece before anything is allowed to go out on its own. Restore the cron below once a
+# post with an image and its credit has been seen on the blog:
+#   schedule:
+#     - cron: "0 6 * * *"
 on:
-  schedule:
-    - cron: "0 6 * * *"
   workflow_dispatch:
     inputs:
       topic:
