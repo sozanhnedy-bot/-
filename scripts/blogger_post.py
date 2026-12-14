@@ -9,9 +9,11 @@ in that text, and the sources it names must be ones actually supplied. A draft t
 fails those checks is retried once and then nothing is published, so a bad day
 writes nothing rather than something weak.
 
-Publishing uses the Blogger API v3 with an OAuth refresh token, because it returns
-the post id and URL (so the run can prove what it published) and keeps working
-without an expiring credential once the OAuth app is in production status.
+Publishing goes through the blog's own secret email-posting address over Gmail SMTP
+with an app password, so there is no OAuth client, no consent screen and no expiring
+refresh token to maintain. Email posting says nothing back, so after sending the run
+polls the blog's Atom feed for the new post, retries the send once, and fails the job
+loudly when nothing appears: a dropped mail looks like a failure, not like success.
 """
 from __future__ import annotations
 
@@ -19,11 +21,16 @@ import argparse
 import html
 import json
 import os
+import smtplib
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from pathlib import Path
 
 try:
@@ -38,8 +45,11 @@ NEWS_PATH = ROOT / "data" / "news.json"
 REPORTS_PATH = ROOT / "data" / "reports.json"
 STATE_PATH = ROOT / "data" / "blogger-state.json"
 
-BLOGGER_API = "https://www.googleapis.com/blogger/v3"
-TOKEN_URL = "https://oauth2.googleapis.com/token"
+DEFAULT_FEED_URL = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default"
+SMTP_HOST = "smtp.gmail.com"
+SMTP_PORT = 465
+FEED_POLL_SECONDS = 300
+FEED_POLL_INTERVAL = 20
 MAX_STATE_ENTRIES = 200
 MAX_LABELS = 3
 MAX_ATTEMPTS = article.MAX_ATTEMPTS
@@ -141,56 +151,121 @@ def render_post_html(report: dict) -> str:
     return "\n".join(parts)
 
 
-def blogger_credentials() -> dict:
+def delivery_credentials() -> dict:
     return {
-        "blog_id": os.environ.get("BLOGGER_BLOG_ID", "").strip(),
-        "client_id": os.environ.get("BLOGGER_CLIENT_ID", "").strip(),
-        "client_secret": os.environ.get("BLOGGER_CLIENT_SECRET", "").strip(),
-        "refresh_token": os.environ.get("BLOGGER_REFRESH_TOKEN", "").strip(),
+        "gmail_user": os.environ.get("GMAIL_USER", "").strip(),
+        "gmail_app_password": os.environ.get("GMAIL_APP_PASSWORD", "").strip(),
+        "post_address": os.environ.get("BLOGGER_POST_ADDRESS", "").strip(),
+        "feed_url": os.environ.get("BLOGGER_FEED_URL", "").strip() or DEFAULT_FEED_URL,
     }
 
 
 def missing_credentials(credentials: dict) -> list[str]:
-    return [name for name, value in credentials.items() if not value]
+    required = {
+        "gmail_user": "GMAIL_USER",
+        "gmail_app_password": "GMAIL_APP_PASSWORD",
+        "post_address": "BLOGGER_POST_ADDRESS",
+    }
+    return [env for key, env in required.items() if not credentials.get(key)]
 
 
-def fetch_access_token(client_id: str, client_secret: str, refresh_token: str, *, timeout: int = 30) -> str:
-    body = urllib.parse.urlencode({
-        "client_id": client_id,
-        "client_secret": client_secret,
-        "refresh_token": refresh_token,
-        "grant_type": "refresh_token",
-    }).encode("utf-8")
-    request = urllib.request.Request(
-        TOKEN_URL,
-        data=body,
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-        method="POST",
-    )
+def render_post_text(report: dict) -> str:
+    """Plain-text fallback: same words as the HTML body, no markup."""
+    lines: list[str] = []
+    dek = str(report.get("dek") or "").strip()
+    if dek:
+        lines.extend([dek, ""])
+    for section in report.get("sections") or []:
+        if not isinstance(section, dict):
+            continue
+        heading = str(section.get("heading") or "").strip()
+        if heading:
+            lines.extend([heading, ""])
+        for paragraph in section.get("paragraphs") or []:
+            text = str(paragraph or "").strip()
+            if text:
+                lines.extend([text, ""])
+    names = [name for name in report.get("sources") or [] if isinstance(name, str) and name]
+    if names:
+        lines.extend(["المصادر:", ""])
+        for name in names:
+            lines.append(f"- {name}")
+        lines.append("")
+    lines.append(DISCLOSURE)
+    return "\n".join(lines)
+
+
+def build_post_email(credentials: dict, report: dict) -> EmailMessage:
+    """The email Blogger turns into a post: subject is the title, body is the piece."""
+    message = EmailMessage()
+    message["From"] = credentials["gmail_user"]
+    message["To"] = credentials["post_address"]
+    message["Subject"] = str(report.get("title") or "").strip()
+    message["Date"] = formatdate(localtime=True)
+    message["Message-ID"] = make_msgid(domain="gmail.com")
+    message.set_content(render_post_text(report))
+    message.add_alternative(render_post_html(report), subtype="html")
+    return message
+
+
+def send_post_email(credentials: dict, report: dict, *, timeout: int = 60) -> None:
+    message = build_post_email(credentials, report)
+    with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=timeout) as smtp:
+        smtp.login(credentials["gmail_user"], credentials["gmail_app_password"])
+        smtp.send_message(message)
+
+
+def parse_feed_entries(xml_text: str) -> list[dict]:
+    """Atom entries from the blog feed, newest first, as Blogger returns them."""
+    namespace = {"atom": "http://www.w3.org/2005/Atom"}
+    root = ET.fromstring(xml_text)
+    entries: list[dict] = []
+    for entry in root.findall("atom:entry", namespace):
+        url = ""
+        for link in entry.findall("atom:link", namespace):
+            if link.get("rel") == "alternate":
+                url = link.get("href") or ""
+                break
+        entries.append({
+            "id": (entry.findtext("atom:id", default="", namespaces=namespace) or "").strip(),
+            "title": (entry.findtext("atom:title", default="", namespaces=namespace) or "").strip(),
+            "published": (entry.findtext("atom:published", default="", namespaces=namespace) or "").strip(),
+            "url": url,
+        })
+    return entries
+
+
+def fetch_feed_entries(feed_url: str, *, timeout: int = 30) -> list[dict]:
+    url = feed_url if "?" in feed_url else f"{feed_url}?alt=atom"
+    request = urllib.request.Request(url, headers={"User-Agent": "ain-alkhabar-daily/1.0"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    token = str(payload.get("access_token") or "")
-    if not token:
-        raise RuntimeError("Google returned no access token")
-    return token
+        return parse_feed_entries(response.read().decode("utf-8", "replace"))
 
 
-def publish_post(blog_id: str, access_token: str, report: dict, *, timeout: int = 60) -> dict:
-    payload = json.dumps({
-        "kind": "blogger#post",
-        "title": str(report.get("title") or "").strip(),
-        "content": render_post_html(report),
-        "labels": blog_labels(report),
-    }).encode("utf-8")
-    url = f"{BLOGGER_API}/blogs/{urllib.parse.quote(str(blog_id))}/posts/?isDraft=false"
-    request = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+def normalise_title(value: str) -> str:
+    return " ".join(str(value or "").split()).strip()
+
+
+def wait_for_post(feed_url: str, title: str, known_ids: set[str], *,
+                  budget_seconds: int = FEED_POLL_SECONDS,
+                  interval: int = FEED_POLL_INTERVAL) -> dict | None:
+    """Poll the blog feed until the emailed piece shows up, or the budget runs out."""
+    wanted = normalise_title(title)
+    deadline = time.monotonic() + budget_seconds
+    while True:
+        try:
+            entries = fetch_feed_entries(feed_url)
+        except Exception as exc:
+            print(f"[blogger] feed read failed: {type(exc).__name__}; retrying")
+            entries = []
+        for entry in entries:
+            if entry["id"] in known_ids:
+                continue
+            if normalise_title(entry["title"]) == wanted:
+                return entry
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(interval)
 
 
 def record_publication(state: dict, report: dict, post: dict, now: datetime) -> dict:
@@ -222,7 +297,7 @@ def main() -> int:
     parser.add_argument("--topic-url", default=os.environ.get("BLOG_TOPIC_URL", ""), help="Use this news item URL")
     args = parser.parse_args()
 
-    credentials = blogger_credentials()
+    credentials = delivery_credentials()
     api_key = (os.environ.get("AI_API_KEY") or os.environ.get("OPENAI_API_KEY") or "").strip()
     model = (os.environ.get("AI_MODEL") or os.environ.get("OPENAI_MODEL") or "").strip()
     base_url = (os.environ.get("AI_BASE_URL") or os.environ.get("OPENAI_BASE_URL") or "").strip()
@@ -302,15 +377,21 @@ def main() -> int:
         print("[blogger] dry run: nothing was published.")
         return 0
 
-    try:
-        token = fetch_access_token(credentials["client_id"], credentials["client_secret"], credentials["refresh_token"])
-        post = publish_post(credentials["blog_id"], token, cleaned)
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")[:300]
-        print(f"[blogger] Blogger API rejected the post: HTTP {exc.code} {detail}", file=sys.stderr)
-        return 1
-    except Exception as exc:
-        print(f"[blogger] publish failed: {type(exc).__name__}", file=sys.stderr)
+    known_ids = {str(item.get("id")) for item in state.get("published", []) if isinstance(item, dict)}
+    post: dict | None = None
+    for attempt in (1, 2):
+        try:
+            send_post_email(credentials, cleaned)
+        except Exception as exc:
+            print(f"[blogger] email send failed on attempt {attempt}: {type(exc).__name__}", file=sys.stderr)
+            continue
+        print(f"[blogger] emailed the piece to the blog (attempt {attempt}); watching the feed for it")
+        post = wait_for_post(credentials["feed_url"], cleaned["title"], known_ids)
+        if post:
+            break
+        note(f"Nothing new in the feed {FEED_POLL_SECONDS // 60} minutes after send attempt {attempt}.")
+    if not post:
+        print("[blogger] error: the blog never showed the piece; nothing is published.", file=sys.stderr)
         return 1
 
     record_publication(state, cleaned, post, now)
