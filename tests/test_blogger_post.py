@@ -8,6 +8,7 @@ from scripts.blogger_post import (
     DISCLOSURE,
     blog_labels,
     build_post_email,
+    english_search_terms,
     existing_cleared_image,
     find_cleared_image,
     image_credit_line,
@@ -198,6 +199,36 @@ class ImageTests(unittest.TestCase):
         item = {"image_url": "assets/news-images/x.jpg", "image_rights_status": "cc-by-sa",
                 "image_source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg"}
         self.assertIsNone(existing_cleared_image(item))
+
+SOURCES = [{"name": "الشرق الأوسط", "url": "https://example.com/a",
+            "text": "أعلن الرئيس الأميركي دونالد ترمب أن واشنطن وأنقرة تجريان مفاوضات حول مقاتلات إف 35."}]
+
+
+class SearchTermTests(unittest.TestCase):
+    def run_terms(self, model_reply):
+        import scripts.daily_article as daily_article
+        original = daily_article.call_model
+        daily_article.call_model = lambda client, model, prompt: model_reply
+        try:
+            return english_search_terms(None, "model", {"title": "ترمب وتركيا"}, SOURCES)
+        finally:
+            daily_article.call_model = original
+
+    def test_term_kept_when_its_evidence_is_in_the_supplied_text(self):
+        reply = '{"terms": [{"term": "Donald Trump", "evidence": "دونالد ترمب"}]}'
+        self.assertEqual(self.run_terms(reply), ["Donald Trump"])
+
+    def test_term_dropped_when_its_evidence_is_not_in_the_supplied_text(self):
+        reply = '{"terms": [{"term": "Barack Obama", "evidence": "باراك أوباما"}]}'
+        self.assertEqual(self.run_terms(reply), [])
+
+    def test_mixed_terms_keep_only_the_supported_ones(self):
+        reply = ('{"terms": [{"term": "Ankara", "evidence": "وأنقرة"},'
+                 ' {"term": "NATO summit", "evidence": "قمة الناتو"}]}')
+        self.assertEqual(self.run_terms(reply), ["Ankara"])
+
+    def test_unparsable_reply_yields_no_terms(self):
+        self.assertEqual(self.run_terms("no json here"), [])
 
 
 class FeedTests(unittest.TestCase):
