@@ -29,10 +29,12 @@ jobs:
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
       AI_MODEL: ${{ vars.AI_MODEL || 'gemini-3.8-flash' }}
-      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
-      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
-      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
-      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      # Delivery: the blog's own secret email-posting address, sent from his Gmail over
+      # SMTP with an app password. No OAuth client, no consent screen, no refresh token.
+      GMAIL_USER: ${{ vars.GMAIL_USER || 'sozanhnedy@gmail.com' }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      BLOGGER_POST_ADDRESS: ${{ secrets.BLOGGER_POST_ADDRESS }}
+      BLOGGER_FEED_URL: ${{ vars.BLOGGER_FEED_URL || 'https://ain-alkhabar-news.blogspot.com/feeds/posts/default' }}
       BLOG_TOPIC_URL: ${{ inputs.topic }}
 
     steps:
