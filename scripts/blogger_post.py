@@ -9,6 +9,13 @@ in that text, and the sources it names must be ones actually supplied. A draft t
 fails those checks is retried once and then nothing is published, so a bad day
 writes nothing rather than something weak.
 
+Every post carries an image, and a story with no licence-cleared image is not published
+at all. The image comes from the repository's own Commons route
+(scripts/enrich_commons_images.py): a real Wikimedia Commons file whose licence, creator
+credit and source page are recorded, matched to the story's subject. It travels as an
+attachment, because Blogger's email route turns attachments into the post's images, and
+its credit is written into the piece.
+
 Publishing goes through the blog's own secret email-posting address over Gmail SMTP
 with an app password, so there is no OAuth client, no consent screen and no expiring
 refresh token to maintain. Email posting says nothing back, so after sending the run
@@ -35,9 +42,11 @@ from pathlib import Path
 
 try:
     from scripts import daily_article as article
+    from scripts import enrich_commons_images as commons
     from scripts import update_news as news_pipeline
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import daily_article as article
+    import enrich_commons_images as commons
     import update_news as news_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,8 +106,147 @@ def blog_labels(report: dict, limit: int = MAX_LABELS) -> list[str]:
     return labels[:limit]
 
 
-def render_post_html(report: dict) -> str:
-    """Blogger body: dek, sections, attributed sources with links, and the disclosure."""
+def image_credit_line(image: dict) -> str:
+    """The attribution the licence requires, in one Arabic sentence."""
+    credit = str(image.get("credit") or "").strip()
+    licence = str(image.get("licence") or "").strip()
+    source = str(image.get("source_url") or "").strip()
+    parts = [f"الصورة: {credit}" if credit else "الصورة"]
+    if licence:
+        parts.append(licence)
+    if source:
+        parts.append(source)
+    return " — ".join(parts)
+
+
+def existing_cleared_image(item: dict) -> dict | None:
+    """The image the news pipeline already attached, if it is cleared and on disk."""
+    relative = str(item.get("image_url") or "").strip()
+    credit = str(item.get("image_credit") or "").strip()
+    licence = str(item.get("image_rights_status") or "").strip()
+    source = str(item.get("image_source_url") or "").strip()
+    if not (relative and credit and licence and source):
+        return None
+    path = ROOT / relative
+    if not path.is_file():
+        return None
+    return {
+        "path": path,
+        "credit": credit,
+        "licence": licence,
+        "licence_url": str(item.get("image_license_url") or ""),
+        "source_url": source,
+        "caption": str(item.get("image_caption") or ""),
+        "alt": str(item.get("image_alt") or item.get("title") or ""),
+    }
+
+
+TERMS_PROMPT = """أنت محرر صور في غرفة أخبار عربية.
+
+ستقرأ عنوان الخبر ونصوص المصادر المرفقة. المطلوب: من ثلاثة إلى خمسة مصطلحات بحث
+بالإنجليزية تصلح للبحث عن صورة في ويكيميديا كومنز عن هذا الخبر تحديدًا.
+
+قواعد صارمة:
+- كل مصطلح يجب أن يكون مدعومًا بنص موجود حرفيًا في النصوص المرفقة: اسم شخص، أو دولة،
+  أو مدينة، أو مؤسسة، أو سلاح/منتج، أو حدث مسمّى. لا تخترع شيئًا من معرفتك العامة.
+- مع كل مصطلح، اذكر العبارة العربية التي وردت في النص وتدعمه، منقولة كما هي.
+- لا تكتب مصطلحات عامة مثل news أو report أو world أو politics.
+- إن لم يجد النص ما يكفي من الأسماء، فأعد قائمة أقصر، ولو كانت فارغة.
+
+أعد JSON فقط بالشكل:
+{{"terms": [{{"term": "English term", "evidence": "العبارة العربية كما وردت في النص"}}]}}
+
+العنوان: {title}
+
+نصوص المصادر:
+{sources}
+"""
+
+
+def normalise_for_match(value: str) -> str:
+    return " ".join(str(value or "").split()).casefold()
+
+
+def english_search_terms(client, model: str, primary: dict, sources: list[dict],
+                         *, limit: int = 5) -> list[str]:
+    """English Commons search terms the supplied text actually supports.
+
+    Each term must come with the Arabic phrase from the supplied text that supports it,
+    and that phrase is checked against the text before the term is used. A term the
+    sources do not carry is dropped, so the search cannot drift onto a different story.
+    """
+    supplied = "\n\n".join(f"[{source['name']}]\n{source['text'][:4000]}" for source in sources)
+    prompt = TERMS_PROMPT.format(title=str(primary.get("title") or ""), sources=supplied[:12000])
+    try:
+        raw = article.call_model(client, model, prompt)
+    except Exception as exc:
+        print(f"[blogger] search-term call failed: {type(exc).__name__}")
+        return []
+    parsed = article.parse_model_json(raw)
+    if not parsed or not isinstance(parsed.get("terms"), list):
+        return []
+    haystack = normalise_for_match(supplied)
+    terms: list[str] = []
+    for entry in parsed["terms"]:
+        if not isinstance(entry, dict):
+            continue
+        term = str(entry.get("term") or "").strip()
+        evidence = normalise_for_match(str(entry.get("evidence") or ""))
+        if not term or len(term) > 60:
+            continue
+        if len(evidence) < 4 or evidence not in haystack:
+            print(f"[blogger] dropping search term {term!r}: no matching evidence in the sources")
+            continue
+        if term not in terms:
+            terms.append(term)
+        if len(terms) >= limit:
+            break
+    return terms
+
+
+def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | None:
+    """A Commons image with an explicit licence and creator credit, or nothing.
+
+    Reuses the repository's own route rather than inventing one: the same subject match,
+    the same licence check and the same credit fields that the site's images already use.
+    Most items already carry one from the news pipeline, so that is used first and the
+    Commons search only runs for items that do not.
+    """
+    existing = existing_cleared_image(item)
+    if existing:
+        return existing
+    candidate = dict(item)
+    if terms:
+        # Same route, same checks, only the query language changes: the Commons search
+        # runs on English terms the supplied text supports, and the two-distinctive-term
+        # match is then measured against those terms.
+        candidate["title"] = " ".join(terms)
+    candidate.setdefault("id", str(item.get("url") or ""))
+    try:
+        found = commons.enrich_item(candidate)
+    except Exception as exc:  # network, Commons API, download
+        print(f"[blogger] Commons lookup failed: {type(exc).__name__}")
+        return None
+    if not found:
+        return None
+    relative = str(candidate.get("image_url") or "")
+    path = ROOT / relative if relative else None
+    if not path or not path.is_file():
+        return None
+    return {
+        "path": path,
+        "credit": str(candidate.get("image_credit") or ""),
+        "licence": str(candidate.get("image_rights_status") or ""),
+        "licence_url": str(candidate.get("image_license_url") or ""),
+        "source_url": str(candidate.get("image_source_url") or ""),
+        "caption": str(candidate.get("image_caption") or ""),
+        "alt": str(candidate.get("image_alt") or ""),
+    }
+
+
+def render_post_html(report: dict, image: dict | None = None) -> str:
+    """Blogger body: dek, sections, attributed sources with links, the disclosure, and
+    the image credit last, which is where Blogger's attached image lands."""
     parts: list[str] = []
     dek = str(report.get("dek") or "").strip()
     if dek:
@@ -148,6 +296,10 @@ def render_post_html(report: dict) -> str:
             '<p dir="rtl"><i>سكريبت إنتاجي للمراجعة، وليس فيديو منشورًا.</i></p>'
         )
     parts.append(f'<p dir="rtl"><small>{html.escape(DISCLOSURE)}</small></p>')
+    if image:
+        credit = image_credit_line(image)
+        if credit:
+            parts.append(f'<p dir="rtl"><small>{html.escape(credit)}</small></p>')
     return "\n".join(parts)
 
 
@@ -169,7 +321,7 @@ def missing_credentials(credentials: dict) -> list[str]:
     return [env for key, env in required.items() if not credentials.get(key)]
 
 
-def render_post_text(report: dict) -> str:
+def render_post_text(report: dict, image: dict | None = None) -> str:
     """Plain-text fallback: same words as the HTML body, no markup."""
     lines: list[str] = []
     dek = str(report.get("dek") or "").strip()
@@ -192,24 +344,36 @@ def render_post_text(report: dict) -> str:
             lines.append(f"- {name}")
         lines.append("")
     lines.append(DISCLOSURE)
+    if image:
+        credit = image_credit_line(image)
+        if credit:
+            lines.extend(["", credit])
     return "\n".join(lines)
 
 
-def build_post_email(credentials: dict, report: dict) -> EmailMessage:
-    """The email Blogger turns into a post: subject is the title, body is the piece."""
+def build_post_email(credentials: dict, report: dict, image: dict | None = None) -> EmailMessage:
+    """The email Blogger turns into a post: subject is the title, body is the piece.
+
+    The image is attached, not linked: Blogger's email route turns attachments into the
+    post's images, so a post that arrives without one is text-only.
+    """
     message = EmailMessage()
     message["From"] = credentials["gmail_user"]
     message["To"] = credentials["post_address"]
     message["Subject"] = str(report.get("title") or "").strip()
     message["Date"] = formatdate(localtime=True)
     message["Message-ID"] = make_msgid(domain="gmail.com")
-    message.set_content(render_post_text(report))
-    message.add_alternative(render_post_html(report), subtype="html")
+    message.set_content(render_post_text(report, image))
+    message.add_alternative(render_post_html(report, image), subtype="html")
+    if image and image.get("path"):
+        path = Path(image["path"])
+        subtype = {".jpg": "jpeg", ".jpeg": "jpeg", ".png": "png", ".webp": "webp"}.get(path.suffix.lower(), "jpeg")
+        message.add_attachment(path.read_bytes(), maintype="image", subtype=subtype, filename=path.name)
     return message
 
 
-def send_post_email(credentials: dict, report: dict, *, timeout: int = 60) -> None:
-    message = build_post_email(credentials, report)
+def send_post_email(credentials: dict, report: dict, image: dict | None = None, *, timeout: int = 60) -> None:
+    message = build_post_email(credentials, report, image)
     with smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=timeout) as smtp:
         smtp.login(credentials["gmail_user"], credentials["gmail_app_password"])
         smtp.send_message(message)
@@ -328,23 +492,42 @@ def main() -> int:
         note("No unused Arabic news item from the last three days; nothing published today.")
         return 0
 
-    sources: list[dict] = []
-    primary: dict | None = None
-    for candidate in candidates:
-        sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
-        if sources:
-            primary = candidate
-            break
-    if not primary or not sources:
-        note("Publisher text was too thin to ground a piece; nothing published today.")
-        return 0
-
     try:
         from openai import OpenAI
     except ModuleNotFoundError:
         note("The openai package is not installed; nothing published today.")
         return 0
     client = OpenAI(api_key=api_key, base_url=base_url or None)
+
+    sources: list[dict] = []
+    primary: dict | None = None
+    image: dict | None = None
+    skipped_for_image = 0
+    for candidate in candidates:
+        candidate_sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
+        if not candidate_sources:
+            continue
+        candidate_image = find_cleared_image(candidate)
+        if not candidate_image:
+            # Arabic titles rarely match Commons metadata, so the same search runs again
+            # in English, on terms the supplied text itself supports.
+            terms = english_search_terms(client, model, candidate, candidate_sources)
+            if terms:
+                print(f"[blogger] Commons search in English for {candidate.get('url')}: {', '.join(terms)}")
+                candidate_image = find_cleared_image(candidate, terms)
+        if not candidate_image:
+            # A post with no licence-cleared image is not published at all: an article
+            # with no picture is not the product. Try the next story in the same run.
+            skipped_for_image += 1
+            print(f"[blogger] no cleared image for {candidate.get('url')}; skipping it")
+            continue
+        sources, primary, image = candidate_sources, candidate, candidate_image
+        break
+    if skipped_for_image:
+        note(f"Skipped {skipped_for_image} candidate(s) for lack of a licence-cleared image.")
+    if not primary or not sources or not image:
+        note("No unused story had both publisher text and a licence-cleared image; nothing published today.")
+        return 0
 
     problems: list[str] = []
     report: dict | None = None
@@ -373,7 +556,8 @@ def main() -> int:
 
     if args.dry_run:
         print(json.dumps({"title": cleaned["title"], "labels": blog_labels(cleaned),
-                          "html": render_post_html(cleaned)}, ensure_ascii=False, indent=2)[:4000])
+                          "image": image.get("source_url"), "image_credit": image_credit_line(image),
+                          "html": render_post_html(cleaned, image)}, ensure_ascii=False, indent=2)[:4000])
         print("[blogger] dry run: nothing was published.")
         return 0
 
@@ -381,7 +565,7 @@ def main() -> int:
     post: dict | None = None
     for attempt in (1, 2):
         try:
-            send_post_email(credentials, cleaned)
+            send_post_email(credentials, cleaned, image)
         except Exception as exc:
             print(f"[blogger] email send failed on attempt {attempt}: {type(exc).__name__}", file=sys.stderr)
             continue

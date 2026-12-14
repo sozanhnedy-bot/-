@@ -8,6 +8,10 @@ from scripts.blogger_post import (
     DISCLOSURE,
     blog_labels,
     build_post_email,
+    english_search_terms,
+    existing_cleared_image,
+    find_cleared_image,
+    image_credit_line,
     load_state,
     missing_credentials,
     normalise_title,
@@ -123,6 +127,108 @@ class EmailTests(unittest.TestCase):
     def test_email_never_carries_the_app_password(self):
         message = build_post_email(self.credentials(), REPORT)
         self.assertNotIn("unused", message.as_string())
+
+
+IMAGE = {
+    "path": Path("/tmp/blogger-test-image.jpg"),
+    "credit": "Jane Photographer",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+    "caption": "صورة توثيقية",
+    "alt": "وصف",
+}
+
+
+class ImageTests(unittest.TestCase):
+    def credentials(self):
+        return {"gmail_user": "sender@example.com", "gmail_app_password": "unused",
+                "post_address": "secret@blogger.com", "feed_url": "https://example.com/feed"}
+
+    def test_credit_line_names_creator_licence_and_source(self):
+        line = image_credit_line(IMAGE)
+        self.assertIn("Jane Photographer", line)
+        self.assertIn("CC BY-SA 4.0", line)
+        self.assertIn("commons.wikimedia.org", line)
+
+    def test_image_is_attached_to_the_email(self):
+        IMAGE["path"].write_bytes(b"\xff\xd8\xff\xd9")
+        try:
+            message = build_post_email(self.credentials(), REPORT, IMAGE)
+        finally:
+            IMAGE["path"].unlink()
+        attachments = [part for part in message.iter_attachments()]
+        self.assertEqual(len(attachments), 1)
+        self.assertEqual(attachments[0].get_content_type(), "image/jpeg")
+
+    def test_credit_appears_in_both_bodies(self):
+        self.assertIn("Jane Photographer", render_post_text(REPORT, IMAGE))
+        self.assertIn("Jane Photographer", render_post_html(REPORT, IMAGE))
+
+    def test_no_image_means_no_attachment(self):
+        message = build_post_email(self.credentials(), REPORT, None)
+        self.assertEqual(list(message.iter_attachments()), [])
+
+    def test_find_cleared_image_returns_nothing_when_commons_has_no_match(self):
+        import scripts.blogger_post as blogger_post
+        original = blogger_post.commons.enrich_item
+        blogger_post.commons.enrich_item = lambda item: False
+        try:
+            self.assertIsNone(find_cleared_image({"url": "https://example.com/x", "title": "خبر"}))
+        finally:
+            blogger_post.commons.enrich_item = original
+
+    def test_existing_cleared_image_is_used_without_a_commons_lookup(self):
+        import scripts.blogger_post as blogger_post
+        relative = "assets/news-images/test-existing-image.jpg"
+        path = Path(blogger_post.ROOT) / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"\xff\xd8\xff\xd9")
+        item = {"image_url": relative, "image_credit": "Jane Photographer",
+                "image_rights_status": "cc-by-sa",
+                "image_source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg"}
+        try:
+            found = existing_cleared_image(item)
+        finally:
+            path.unlink()
+        self.assertIsNotNone(found)
+        self.assertEqual(found["credit"], "Jane Photographer")
+        self.assertEqual(found["licence"], "cc-by-sa")
+
+    def test_image_without_a_credit_is_not_used(self):
+        item = {"image_url": "assets/news-images/x.jpg", "image_rights_status": "cc-by-sa",
+                "image_source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg"}
+        self.assertIsNone(existing_cleared_image(item))
+
+SOURCES = [{"name": "الشرق الأوسط", "url": "https://example.com/a",
+            "text": "أعلن الرئيس الأميركي دونالد ترمب أن واشنطن وأنقرة تجريان مفاوضات حول مقاتلات إف 35."}]
+
+
+class SearchTermTests(unittest.TestCase):
+    def run_terms(self, model_reply):
+        import scripts.daily_article as daily_article
+        original = daily_article.call_model
+        daily_article.call_model = lambda client, model, prompt: model_reply
+        try:
+            return english_search_terms(None, "model", {"title": "ترمب وتركيا"}, SOURCES)
+        finally:
+            daily_article.call_model = original
+
+    def test_term_kept_when_its_evidence_is_in_the_supplied_text(self):
+        reply = '{"terms": [{"term": "Donald Trump", "evidence": "دونالد ترمب"}]}'
+        self.assertEqual(self.run_terms(reply), ["Donald Trump"])
+
+    def test_term_dropped_when_its_evidence_is_not_in_the_supplied_text(self):
+        reply = '{"terms": [{"term": "Barack Obama", "evidence": "باراك أوباما"}]}'
+        self.assertEqual(self.run_terms(reply), [])
+
+    def test_mixed_terms_keep_only_the_supported_ones(self):
+        reply = ('{"terms": [{"term": "Ankara", "evidence": "وأنقرة"},'
+                 ' {"term": "NATO summit", "evidence": "قمة الناتو"}]}')
+        self.assertEqual(self.run_terms(reply), ["Ankara"])
+
+    def test_unparsable_reply_yields_no_terms(self):
+        self.assertEqual(self.run_terms("no json here"), [])
 
 
 class FeedTests(unittest.TestCase):
