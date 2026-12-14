@@ -141,7 +141,70 @@ def existing_cleared_image(item: dict) -> dict | None:
     }
 
 
-def find_cleared_image(item: dict) -> dict | None:
+TERMS_PROMPT = """أنت محرر صور في غرفة أخبار عربية.
+
+ستقرأ عنوان الخبر ونصوص المصادر المرفقة. المطلوب: من ثلاثة إلى خمسة مصطلحات بحث
+بالإنجليزية تصلح للبحث عن صورة في ويكيميديا كومنز عن هذا الخبر تحديدًا.
+
+قواعد صارمة:
+- كل مصطلح يجب أن يكون مدعومًا بنص موجود حرفيًا في النصوص المرفقة: اسم شخص، أو دولة،
+  أو مدينة، أو مؤسسة، أو سلاح/منتج، أو حدث مسمّى. لا تخترع شيئًا من معرفتك العامة.
+- مع كل مصطلح، اذكر العبارة العربية التي وردت في النص وتدعمه، منقولة كما هي.
+- لا تكتب مصطلحات عامة مثل news أو report أو world أو politics.
+- إن لم يجد النص ما يكفي من الأسماء، فأعد قائمة أقصر، ولو كانت فارغة.
+
+أعد JSON فقط بالشكل:
+{{"terms": [{{"term": "English term", "evidence": "العبارة العربية كما وردت في النص"}}]}}
+
+العنوان: {title}
+
+نصوص المصادر:
+{sources}
+"""
+
+
+def normalise_for_match(value: str) -> str:
+    return " ".join(str(value or "").split()).casefold()
+
+
+def english_search_terms(client, model: str, primary: dict, sources: list[dict],
+                         *, limit: int = 5) -> list[str]:
+    """English Commons search terms the supplied text actually supports.
+
+    Each term must come with the Arabic phrase from the supplied text that supports it,
+    and that phrase is checked against the text before the term is used. A term the
+    sources do not carry is dropped, so the search cannot drift onto a different story.
+    """
+    supplied = "\n\n".join(f"[{source['name']}]\n{source['text'][:4000]}" for source in sources)
+    prompt = TERMS_PROMPT.format(title=str(primary.get("title") or ""), sources=supplied[:12000])
+    try:
+        raw = article.call_model(client, model, prompt)
+    except Exception as exc:
+        print(f"[blogger] search-term call failed: {type(exc).__name__}")
+        return []
+    parsed = article.parse_model_json(raw)
+    if not parsed or not isinstance(parsed.get("terms"), list):
+        return []
+    haystack = normalise_for_match(supplied)
+    terms: list[str] = []
+    for entry in parsed["terms"]:
+        if not isinstance(entry, dict):
+            continue
+        term = str(entry.get("term") or "").strip()
+        evidence = normalise_for_match(str(entry.get("evidence") or ""))
+        if not term or len(term) > 60:
+            continue
+        if len(evidence) < 4 or evidence not in haystack:
+            print(f"[blogger] dropping search term {term!r}: no matching evidence in the sources")
+            continue
+        if term not in terms:
+            terms.append(term)
+        if len(terms) >= limit:
+            break
+    return terms
+
+
+def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | None:
     """A Commons image with an explicit licence and creator credit, or nothing.
 
     Reuses the repository's own route rather than inventing one: the same subject match,
@@ -153,6 +216,11 @@ def find_cleared_image(item: dict) -> dict | None:
     if existing:
         return existing
     candidate = dict(item)
+    if terms:
+        # Same route, same checks, only the query language changes: the Commons search
+        # runs on English terms the supplied text supports, and the two-distinctive-term
+        # match is then measured against those terms.
+        candidate["title"] = " ".join(terms)
     candidate.setdefault("id", str(item.get("url") or ""))
     try:
         found = commons.enrich_item(candidate)
@@ -424,31 +492,42 @@ def main() -> int:
         note("No unused Arabic news item from the last three days; nothing published today.")
         return 0
 
-    sources: list[dict] = []
-    primary: dict | None = None
-    image: dict | None = None
-    for candidate in candidates:
-        candidate_sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
-        if not candidate_sources:
-            continue
-        candidate_image = find_cleared_image(candidate)
-        if not candidate_image:
-            # A post with no licence-cleared image is not published at all: an article
-            # with no picture is not the product. Try the next story instead.
-            print(f"[blogger] no cleared image for {candidate.get('url')}; skipping it")
-            continue
-        sources, primary, image = candidate_sources, candidate, candidate_image
-        break
-    if not primary or not sources or not image:
-        note("No unused story had both publisher text and a licence-cleared image; nothing published today.")
-        return 0
-
     try:
         from openai import OpenAI
     except ModuleNotFoundError:
         note("The openai package is not installed; nothing published today.")
         return 0
     client = OpenAI(api_key=api_key, base_url=base_url or None)
+
+    sources: list[dict] = []
+    primary: dict | None = None
+    image: dict | None = None
+    skipped_for_image = 0
+    for candidate in candidates:
+        candidate_sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
+        if not candidate_sources:
+            continue
+        candidate_image = find_cleared_image(candidate)
+        if not candidate_image:
+            # Arabic titles rarely match Commons metadata, so the same search runs again
+            # in English, on terms the supplied text itself supports.
+            terms = english_search_terms(client, model, candidate, candidate_sources)
+            if terms:
+                print(f"[blogger] Commons search in English for {candidate.get('url')}: {', '.join(terms)}")
+                candidate_image = find_cleared_image(candidate, terms)
+        if not candidate_image:
+            # A post with no licence-cleared image is not published at all: an article
+            # with no picture is not the product. Try the next story in the same run.
+            skipped_for_image += 1
+            print(f"[blogger] no cleared image for {candidate.get('url')}; skipping it")
+            continue
+        sources, primary, image = candidate_sources, candidate, candidate_image
+        break
+    if skipped_for_image:
+        note(f"Skipped {skipped_for_image} candidate(s) for lack of a licence-cleared image.")
+    if not primary or not sources or not image:
+        note("No unused story had both publisher text and a licence-cleared image; nothing published today.")
+        return 0
 
     problems: list[str] = []
     report: dict | None = None
