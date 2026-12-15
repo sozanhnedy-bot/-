@@ -1,0 +1,23 @@
+name: Dispatch self-test
+
+# Costs nothing: proves the app can dispatch a workflow and read the run back.
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: Free-text note echoed back in the log
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Echo the note
+        run: |
+          echo "dispatch self-test ok"
+          echo "note: ${{ inputs.note }}"
