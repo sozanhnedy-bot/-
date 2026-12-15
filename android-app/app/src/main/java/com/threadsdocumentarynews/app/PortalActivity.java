@@ -140,18 +140,18 @@ public final class PortalActivity extends Activity {
         actions.addView(alertsButton, actionParams);
 
         Button assistant = new Button(this);
-        assistant.setText("مساحة المهام");
+        assistant.setText("الفيديو");
         assistant.setTextColor(Color.WHITE);
         assistant.setAllCaps(false);
         assistant.setTextSize(13);
         assistant.setBackgroundColor(NAVY);
-        assistant.setOnClickListener(v -> startActivity(new Intent(this, TaskAssistantActivity.class)));
+        assistant.setOnClickListener(v -> startActivity(new Intent(this, VideoStudioActivity.class)));
         LinearLayout.LayoutParams assistantParams = new LinearLayout.LayoutParams(0, dp(58), 1);
         assistantParams.setMargins(dp(5), dp(3), dp(5), dp(3));
         actions.addView(assistant, assistantParams);
 
         Button radar = new Button(this);
-        radar.setText("تحليل Gemini");
+        radar.setText("ترندات جوجل");
         radar.setTextColor(Color.WHITE);
         radar.setAllCaps(false);
         radar.setTextSize(13);
