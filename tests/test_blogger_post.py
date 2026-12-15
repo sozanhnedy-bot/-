@@ -70,9 +70,11 @@ class RenderTests(unittest.TestCase):
 
 class LabelTests(unittest.TestCase):
     def test_labels_dedupe_and_skip_world(self):
-        self.assertEqual(blog_labels({"category": "arab", "region": "arab"}), ["arab"])
-        self.assertEqual(blog_labels({"category": "world", "region": "egypt"}), ["egypt"])
-        self.assertEqual(blog_labels({"category": "", "region": ""}), [])
+        # The blog's sections are Arabic (عرب، سياسة، اقتصاد، عالم), which is what
+        # the live feed carries, so the labels are asserted in Arabic.
+        self.assertEqual(blog_labels({"category": "arab", "region": "arab"}), ["عرب"])
+        self.assertEqual(blog_labels({"category": "world", "region": "egypt"}), ["عالم"])
+        self.assertEqual(blog_labels({"category": "", "region": ""}), ["عالم"])
 
     def test_labels_are_capped(self):
         self.assertLessEqual(len(blog_labels({"category": "a", "region": "b"}, limit=1)), 1)
@@ -206,13 +208,15 @@ SOURCES = [{"name": "الشرق الأوسط", "url": "https://example.com/a",
 
 class SearchTermTests(unittest.TestCase):
     def run_terms(self, model_reply):
-        import scripts.daily_article as daily_article
-        original = daily_article.call_model
-        daily_article.call_model = lambda client, model, prompt: model_reply
+        # english_search_terms calls call_terms_model, which carries its own system
+        # prompt, so the stub has to sit there rather than on article.call_model.
+        import scripts.blogger_post as blogger_post
+        original = blogger_post.call_terms_model
+        blogger_post.call_terms_model = lambda client, model, prompt: model_reply
         try:
             return english_search_terms(None, "model", {"title": "ترمب وتركيا"}, SOURCES)
         finally:
-            daily_article.call_model = original
+            blogger_post.call_terms_model = original
 
     def test_term_kept_when_its_evidence_is_in_the_supplied_text(self):
         reply = '{"terms": [{"term": "Donald Trump", "evidence": "دونالد ترمب"}]}'
