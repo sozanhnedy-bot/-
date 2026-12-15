@@ -158,6 +158,12 @@ public final class RadarActivity extends Activity {
         xAnalyzeButton.setEnabled(false);
         sources.addView(xAnalyzeButton, margins(-1, dp(48), 0, 0, 0, 7));
         xAnalyzeButton.setOnClickListener(v -> confirmXAggregateAnalysisConsent());
+        // The paid ApiDirect path is retired: hide every control that needs its key so no
+        // button on this screen can fail for a reason he cannot fix.
+        apiDirectKeyButton.setVisibility(android.view.View.GONE);
+        xTrendsButton.setVisibility(android.view.View.GONE);
+        xHashtagSearchButton.setVisibility(android.view.View.GONE);
+        xAnalyzeButton.setVisibility(android.view.View.GONE);
         googleTrendsButton = new Button(this);
         googleTrendsButton.setText("تحديث ترندات Google — مصر");
         googleTrendsButton.setAllCaps(false);
