@@ -654,6 +654,14 @@ def main() -> int:
             report = draft
             break
     if report is None:
+        # Record what the grounding check objected to, so the reason survives the run.
+        try:
+            existing = json.loads(GATE_REPORT_PATH.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            existing = {}
+        existing["draft_problems"] = problems
+        existing["draft_title"] = str(primary.get("title") or "")[:160] if primary else ""
+        GATE_REPORT_PATH.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         note("The draft failed the grounding checks twice; nothing was published.")
         return 0
 
