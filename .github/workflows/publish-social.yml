@@ -79,7 +79,7 @@ jobs:
       - name: Record the outcome and save chain state
         if: always()
         run: |
-          python scripts/social_run_log.py --publish-log publish.log --publish-exit "${{ steps.publish.outcome == 'success' && 0 || 1 }}" || echo "::warning::The run log was not written; the state files below are still saved."
+          python scripts/social_run_log.py --publish-log publish.log --publish-exit "${{ steps.publish.outcome == 'success' && '0' || '1' }}" || echo "::warning::The run log was not written; the state files below are still saved."
           git add -A data/
           if git diff --cached --quiet; then
             echo "No chain state changed."
