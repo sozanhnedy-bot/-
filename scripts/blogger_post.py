@@ -16,11 +16,11 @@ credit and source page are recorded, matched to the story's subject. It travels 
 attachment, because Blogger's email route turns attachments into the post's images, and
 its credit is written into the piece.
 
-Publishing goes through the blog's own secret email-posting address over Gmail SMTP
-with an app password, so there is no OAuth client, no consent screen and no expiring
-refresh token to maintain. Email posting says nothing back, so after sending the run
-polls the blog's Atom feed for the new post, retries the send once, and fails the job
-loudly when nothing appears: a dropped mail looks like a failure, not like success.
+PUBLISHING IS OFF. The email route below still exists, but it is not allowed to run:
+mail-to-blogger publishes the moment the mail leaves and cannot set an image caption or
+a section label, so a post that goes out that way reaches his blog incomplete. A piece
+is written, grounded and validated here, then stopped. Publishing moves to the Blogger
+editor route, which can carry an image, its caption and a label.
 """
 from __future__ import annotations
 
@@ -53,6 +53,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NEWS_PATH = ROOT / "data" / "news.json"
 REPORTS_PATH = ROOT / "data" / "reports.json"
 STATE_PATH = ROOT / "data" / "blogger-state.json"
+
+# Publishing through mail-to-blogger is switched off. That route posts the moment the
+# email leaves and cannot set an image caption or a section label, so anything it sends
+# goes live under his name incomplete. Until the editor route carries an image, a
+# caption and a label, this module writes and validates a piece and stops there.
+PUBLISHING_ENABLED = False
 
 DEFAULT_FEED_URL = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default"
 SMTP_HOST = "smtp.gmail.com"
@@ -559,6 +565,18 @@ def main() -> int:
                           "image": image.get("source_url"), "image_credit": image_credit_line(image),
                           "html": render_post_html(cleaned, image)}, ensure_ascii=False, indent=2)[:4000])
         print("[blogger] dry run: nothing was published.")
+        return 0
+
+    if not PUBLISHING_ENABLED:
+        prepared = {
+            "title": cleaned["title"],
+            "labels": blog_labels(cleaned),
+            "image": image.get("source_url"),
+            "image_credit": image_credit_line(image),
+        }
+        print(json.dumps(prepared, ensure_ascii=False, indent=2))
+        note("Publishing is switched off: mail-to-blogger cannot set an image caption or a "
+             "section label, so the piece was written and validated but not sent.")
         return 0
 
     known_ids = {str(item.get("id")) for item in state.get("published", []) if isinstance(item, dict)}
