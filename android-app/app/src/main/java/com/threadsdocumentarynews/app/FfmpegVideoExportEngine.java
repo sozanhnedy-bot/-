@@ -87,7 +87,9 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             if (parent == null || (!parent.exists() && !parent.mkdirs())) {
                 throw new IllegalStateException("Cannot create output directory.");
             }
-            stagedOutput = new File(parent, target.getName() + ".native-part.mp4");
+            // Write the muxed file into app-private storage first. A Storage Access Framework URI is
+            // not a plain writable path, and pointing ffmpeg at it is what killed the final mux.
+            stagedOutput = new File(work, "final.mp4");
             delete(stagedOutput);
 
             List<MediaInput> inputs = new ArrayList<>();
@@ -200,14 +202,18 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     .append(" -map ").append(q("[aout]"))
                     .append(" -c:v libx264 -preset ultrafast -b:v 6M -r ").append(FPS)
                     .append(" -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2")
-                    .append(" -movflags +faststart -shortest ").append(q(stagedOutput.getAbsolutePath()));
+                    .append(" -movflags +faststart -shortest -f mp4 ").append(q(stagedOutput.getAbsolutePath()));
             execute(command.toString(), "final MP4 mux");
             checkCancelled();
             if (!stagedOutput.isFile() || stagedOutput.length() < 1024L) {
                 throw new IllegalStateException("FFmpeg completed without producing a valid MP4.");
             }
-            if (target.exists() || !stagedOutput.renameTo(target)) {
-                throw new IllegalStateException("Could not promote the completed MP4 to its output path.");
+            if (target.exists() && !target.delete()) {
+                throw new IllegalStateException("Could not replace the existing output file.");
+            }
+            copyInto(stagedOutput, target);
+            if (!target.isFile() || target.length() < 1024L) {
+                throw new IllegalStateException("Could not write the finished MP4 to the location he chose.");
             }
             progress(callback, 100);
             finish(callback, target, null);
@@ -277,6 +283,20 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 && session.getOutput() != null && !session.getOutput().trim().isEmpty();
     }
 
+    private static void copyInto(File source, File target) throws Exception {
+        java.io.FileInputStream in = new java.io.FileInputStream(source);
+        java.io.FileOutputStream out = new java.io.FileOutputStream(target);
+        try {
+            byte[] buffer = new byte[65536];
+            int read;
+            while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+            out.flush();
+        } finally {
+            try { in.close(); } catch (Exception ignored) { }
+            try { out.close(); } catch (Exception ignored) { }
+        }
+    }
+
     private void execute(String command, String stage) {
         checkCancelled();
         FFmpegSession session = FFmpegKit.execute(command);
@@ -284,6 +304,10 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         if (!ReturnCode.isSuccess(session.getReturnCode())) {
             String detail = session.getOutput();
             if (detail == null || detail.trim().isEmpty()) detail = session.getFailStackTrace();
+            if (detail != null && detail.length() > 700) {
+                // ffmpeg prints its banner first and the real error last; the banner is not a diagnosis.
+                detail = "…" + detail.substring(detail.length() - 700);
+            }
             throw new IllegalStateException("FFmpeg failed during " + stage + ": " + (detail == null ? "unknown error" : detail));
         }
     }
