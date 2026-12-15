@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-15T21:55:30Z",
-  "attempted_at": "2026-12-15T21:55:30Z",
-  "run_id": "49656738292",
-  "run_number": "69",
+  "run_at": "2026-12-15T21:57:31Z",
+  "attempted_at": "2026-12-15T21:57:31Z",
+  "run_id": "49656806200",
+  "run_number": "70",
   "event": "push",
   "topic": null,
   "pick_reason": "لا يوجد خبر جديد يصلح لمنشور اليوم",
@@ -67,6 +67,14 @@
     },
     {
       "at": "2026-12-15T21:55:30Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {},
+      "error": ""
+    },
+    {
+      "at": "2026-12-15T21:57:31Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
