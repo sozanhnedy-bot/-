@@ -457,10 +457,10 @@ public final class TaskAssistantActivity extends Activity {
 
         LinearLayout github = card();
         addText(github, "مهمة تعديل الموقع عبر GitHub", 17, TEXT, true, 0, 5);
-        addText(github, "هذا مسار منفصل عن كتابة الفيديو المحلية. افتح نموذج GitHub Actions وسجّل الدخول بحساب يملك صلاحية تشغيل المهام على المستودع، ثم اختر Run workflow. لا تلصق PAT أو مفتاحًا في التطبيق؛ مفتاح خدمة الموقع يبقى محفوظًا في أسرار GitHub Actions.", 13, MUTED, false, 0, 10);
-        Button dispatch = primaryButton("فتح نموذج إرسال مهمة الموقع");
+        addText(github, "مسار مهمة الموقع متوقف مؤقتًا: الـ workflow القديم كان بيستخدم OpenAI على حسابك، فاتقفل لحد ما يتحول على Gemini المجاني. مفيش حاجة هتتصرف من غير موافقتك.", 13, MUTED, false, 0, 10);
+        Button dispatch = primaryButton("عرض تشغيلات المستودع");
         github.addView(dispatch, params(-1, dp(50), 0, dp(5), 0, 6));
-        dispatch.setOnClickListener(v -> openUrl(RUNS_URL, "تعذر فتح نموذج GitHub Actions."));
+        dispatch.setOnClickListener(v -> openUrl(ACTIONS_URL, "تعذر فتح سجل GitHub Actions."));
         Button runs = secondaryButton("عرض سجل تشغيلات GitHub Actions");
         github.addView(runs, params(-1, dp(48), 0, 0, 0, 0));
         runs.setOnClickListener(v -> openUrl(ACTIONS_URL, "تعذر فتح سجل GitHub Actions."));
