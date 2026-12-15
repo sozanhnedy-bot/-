@@ -53,6 +53,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NEWS_PATH = ROOT / "data" / "news.json"
 REPORTS_PATH = ROOT / "data" / "reports.json"
 STATE_PATH = ROOT / "data" / "blogger-state.json"
+PENDING_PATH = ROOT / "data" / "pending-post.json"
 
 # Publishing through mail-to-blogger is switched off. That route posts the moment the
 # email leaves and cannot set an image caption or a section label, so anything it sends
@@ -568,15 +569,29 @@ def main() -> int:
         return 0
 
     if not PUBLISHING_ENABLED:
+        # The piece is written and validated here and handed on as a file. Publishing
+        # happens in the Blogger editor, which is the only route that can carry an image,
+        # its caption and a section label; this run never sends anything to the blog.
         prepared = {
             "title": cleaned["title"],
             "labels": blog_labels(cleaned),
-            "image": image.get("source_url"),
-            "image_credit": image_credit_line(image),
+            "html": render_post_html(cleaned, image),
+            "text": render_post_text(cleaned, image),
+            "image_source_url": image.get("source_url"),
+            "image_licence": image.get("licence"),
+            "image_credit": image.get("credit"),
+            "image_caption": image_credit_line(image),
+            "primary_url": cleaned.get("primary_url"),
+            "source_urls": cleaned.get("source_urls") or [],
+            "prepared_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         }
-        print(json.dumps(prepared, ensure_ascii=False, indent=2))
-        note("Publishing is switched off: mail-to-blogger cannot set an image caption or a "
-             "section label, so the piece was written and validated but not sent.")
+        PENDING_PATH.parent.mkdir(parents=True, exist_ok=True)
+        PENDING_PATH.write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({"title": prepared["title"], "labels": prepared["labels"],
+                          "image": prepared["image_source_url"], "caption": prepared["image_caption"]},
+                         ensure_ascii=False, indent=2))
+        note("Publishing is switched off: the piece was written and validated and saved to "
+             "data/pending-post.json for the editor route. Nothing was sent to the blog.")
         return 0
 
     known_ids = {str(item.get("id")) for item in state.get("published", []) if isinstance(item, dict)}
