@@ -28,6 +28,7 @@ import argparse
 import html
 import json
 import os
+import re
 import smtplib
 import sys
 import time
@@ -239,6 +240,59 @@ def english_search_terms(client, model: str, primary: dict, sources: list[dict],
     return terms
 
 
+def search_commons_for_terms(terms: list[str], item: dict) -> dict | None:
+    """Run the repository's Commons route once per English term.
+
+    Joining the terms into one title produced queries long enough to match nothing, which
+    is why a story with good terms still came back with no image. Each term is searched
+    on its own, and every candidate still has to pass the same checks: explicit licence,
+    creator credit, source page, and the two-distinctive-term subject match.
+    """
+    story_tokens: set[str] = set()
+    for term in terms:
+        story_tokens |= commons.tokens(term)
+    if len(story_tokens) < 2:
+        return None
+    candidates: dict[str, dict] = {}
+    for term in terms:
+        try:
+            pages = commons.search_files(term)
+        except Exception as exc:
+            print(f"[blogger] Commons search failed for {term!r}: {type(exc).__name__}")
+            continue
+        query_tokens = commons.tokens(term)
+        for page in pages:
+            found = commons.candidate_metadata(page, story_tokens, query_tokens)
+            if not found:
+                continue
+            old = candidates.get(found["url"])
+            if not old or found["score"] > old["score"]:
+                candidates[found["url"]] = found
+    if not candidates:
+        return None
+    ordered = sorted(candidates.values(), key=lambda entry: entry["score"], reverse=True)
+    image_id = re.sub(r"[^A-Za-z0-9_-]", "", str(item.get("id") or item.get("url") or "story"))[:80]
+    if not image_id:
+        return None
+    commons.IMAGE_DIR.mkdir(parents=True, exist_ok=True)
+    for candidate in ordered[:3]:
+        relative = f"assets/news-images/{image_id}{candidate['extension']}"
+        destination = ROOT / relative
+        if not commons.download_image(candidate["url"], destination):
+            continue
+        print(f"[blogger] image from Commons for {image_id}: {candidate['source_url']}")
+        return {
+            "path": destination,
+            "credit": candidate["credit"],
+            "licence": candidate["status"],
+            "licence_url": candidate["license_url"],
+            "source_url": candidate["source_url"],
+            "caption": candidate["caption"],
+            "alt": candidate["description"] or str(item.get("title") or ""),
+        }
+    return None
+
+
 def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | None:
     """A Commons image with an explicit licence and creator credit, or nothing.
 
@@ -250,12 +304,12 @@ def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | Non
     existing = existing_cleared_image(item)
     if existing:
         return existing
-    candidate = dict(item)
     if terms:
-        # Same route, same checks, only the query language changes: the Commons search
-        # runs on English terms the supplied text supports, and the two-distinctive-term
-        # match is then measured against those terms.
-        candidate["title"] = " ".join(terms)
+        # Same route, same checks, only the query language changes: each English term the
+        # supplied text supports is searched on its own, and the two-distinctive-term
+        # match is measured against those terms.
+        return search_commons_for_terms(terms, item)
+    candidate = dict(item)
     candidate.setdefault("id", str(item.get("url") or ""))
     try:
         found = commons.enrich_item(candidate)
