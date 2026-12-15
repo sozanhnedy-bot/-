@@ -228,7 +228,9 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
 
     private String segmentCommand(MediaInput input, VideoExportRequest request, File output) {
         StringBuilder command = new StringBuilder("-y ");
-        if (input.image) command.append("-loop 1 -framerate ").append(FPS).append(" -t ")
+        // A SAF path arrives as an ffmpeg:// URL with no file extension, so the demuxer cannot be
+        // guessed from the name: name the image demuxer explicitly or every still image fails to open.
+        if (input.image) command.append("-f image2 -loop 1 -framerate ").append(FPS).append(" -t ")
                 .append(seconds(input.durationMs)).append(" -i ").append(q(input.path)).append(' ');
         else command.append("-i ").append(q(input.path)).append(" -t ").append(seconds(input.durationMs)).append(' ');
         command.append("-vf ").append(q("scale=" + request.getWidth() + ":" + request.getHeight()
