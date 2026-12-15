@@ -224,6 +224,13 @@ public final class VideoExportEngineCoordinator implements VideoExportEngine {
                 ? new IllegalStateException("Both export engines failed.") : fallbackError;
         if (primaryError != null && primaryError != result) {
             try { result.addSuppressed(primaryError); } catch (Exception ignored) { }
+            // The screen shows one line, and the fallback's reason is usually the less useful of
+            // the two. Keep the primary engine's reason in front so a screenshot is diagnosable.
+            String primary = primaryError.getMessage();
+            String fallback = result.getMessage();
+            if (primary != null && !primary.equals(fallback)) {
+                result = new IllegalStateException(primary + " | " + (fallback == null ? "" : fallback));
+            }
         }
         return result;
     }
