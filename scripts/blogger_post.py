@@ -217,6 +217,17 @@ def normalise_for_match(value: str) -> str:
     return " ".join(text.split())
 
 
+def record_gate_failure(reason: str, detail: str) -> None:
+    """Put the reason a run stopped into the committed report, where it survives."""
+    try:
+        report = json.loads(GATE_REPORT_PATH.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        report = {}
+    report["failure"] = {"reason": reason, "detail": detail}
+    GATE_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    GATE_REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def load_term_cache() -> dict:
     try:
         data = json.loads(TERM_CACHE_PATH.read_text(encoding="utf-8"))
@@ -679,17 +690,24 @@ def main() -> int:
     for attempt in range(1, MAX_ATTEMPTS + 1):
         prompt = article.build_prompt(primary, sources, problems or None)
         raw = ""
-        for call_attempt in (1, 2, 3):
+        for call_attempt in (1, 2):
             try:
                 raw = article.call_model(client, model, prompt)
                 break
             except Exception as exc:
-                # A provider 500 is a bad minute, not a bad story: retry before giving up.
-                print(f"[blogger] model call {call_attempt} failed: {type(exc).__name__}")
-                if call_attempt == 3:
-                    note(f"Model call failed three times ({type(exc).__name__}); nothing published today.")
+                name = type(exc).__name__
+                # A rate limit is not retried inside the run: retrying is what burns the
+                # quota. Record it and let the next scheduled run try.
+                if "RateLimit" in name or "Quota" in name:
+                    record_gate_failure("rate_limited", name)
+                    note(f"Model quota exhausted ({name}); run stopped without retrying.")
                     return 0
-                time.sleep(call_attempt * 5)
+                print(f"[blogger] model call {call_attempt} failed: {name}")
+                if call_attempt == 2:
+                    record_gate_failure("model_error", name)
+                    note(f"Model call failed twice ({name}); nothing published today.")
+                    return 0
+                time.sleep(3)
         draft = article.parse_model_json(raw)
         problems = article.validate_report(draft, sources)
         print(f"[blogger] attempt {attempt} | sources={len(sources)} | problems={len(problems)}")
