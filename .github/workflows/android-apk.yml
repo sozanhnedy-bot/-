@@ -87,6 +87,22 @@ jobs:
         working-directory: android-app
         run: ./gradlew --no-daemon testDebugUnitTest
 
+      - name: Prepare the fixed signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::warning::No signing key configured; the APK will be signed with the debug key."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/world-news.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/world-news.jks" >> "$GITHUB_ENV"
+          test -s "$RUNNER_TEMP/world-news.jks"
+
       - name: Build debug APK
         working-directory: android-app
         run: ./gradlew --no-daemon clean assembleDebug
