@@ -524,6 +524,12 @@ def main() -> int:
         chosen = [item for item in news.get("items", []) if str(item.get("url")) == args.topic_url]
         candidates = chosen + [item for item in candidates if item not in chosen]
     if not candidates:
+        GATE_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        GATE_REPORT_PATH.write_text(json.dumps({
+            "checked_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "candidates": [],
+            "note": "no unused Arabic news item from the last three days",
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         note("No unused Arabic news item from the last three days; nothing published today.")
         return 0
 
