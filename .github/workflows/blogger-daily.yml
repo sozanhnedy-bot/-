@@ -63,11 +63,11 @@ jobs:
 
       - name: Save publication state
         run: |
-          if [ ! -f data/blogger-state.json ]; then
-            echo "Nothing published; no state to save."
+          if [ ! -f data/blogger-state.json ] && [ ! -f data/pending-post.json ]; then
+            echo "Nothing written; no state to save."
             exit 0
           fi
-          git add data/blogger-state.json
+          git add data/blogger-state.json data/pending-post.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No new publication."
             exit 0
