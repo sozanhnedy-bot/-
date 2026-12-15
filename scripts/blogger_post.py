@@ -653,11 +653,18 @@ def main() -> int:
     report: dict | None = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         prompt = article.build_prompt(primary, sources, problems or None)
-        try:
-            raw = article.call_model(client, model, prompt)
-        except Exception as exc:
-            note(f"Model call failed on attempt {attempt}: {type(exc).__name__}; nothing published today.")
-            return 0
+        raw = ""
+        for call_attempt in (1, 2, 3):
+            try:
+                raw = article.call_model(client, model, prompt)
+                break
+            except Exception as exc:
+                # A provider 500 is a bad minute, not a bad story: retry before giving up.
+                print(f"[blogger] model call {call_attempt} failed: {type(exc).__name__}")
+                if call_attempt == 3:
+                    note(f"Model call failed three times ({type(exc).__name__}); nothing published today.")
+                    return 0
+                time.sleep(call_attempt * 5)
         draft = article.parse_model_json(raw)
         problems = article.validate_report(draft, sources)
         print(f"[blogger] attempt {attempt} | sources={len(sources)} | problems={len(problems)}")
