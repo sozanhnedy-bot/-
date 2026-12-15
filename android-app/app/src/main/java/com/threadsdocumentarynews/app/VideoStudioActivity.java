@@ -138,6 +138,9 @@ public final class VideoStudioActivity extends Activity {
         addLabel(form, "عنوان الفيديو");
         titleInput = input("عنوان الخبر أو الترند");
         form.addView(titleInput, params(-1, dp(48), 0, 4, 0, 8));
+        Button fromFeed = button("اختر خبرًا من موقعي");
+        fromFeed.setOnClickListener(v -> loadFeedTopics(fromFeed));
+        form.addView(fromFeed, params(-1, dp(46), 0, 0, 0, 8));
         addLabel(form, "نص الخبر أو التعليق — اختياري");
         captionInput = input("عنوان فرعي قصير يظهر داخل الفيديو");
         captionInput.setGravity(Gravity.TOP | Gravity.RIGHT);
@@ -898,6 +901,71 @@ public final class VideoStudioActivity extends Activity {
             status.setText(message);
             status.setTextColor(color);
         }
+    }
+
+    /** Pulls the newest items from his own site feed, so a story becomes a card with no backend involved. */
+    private void loadFeedTopics(Button trigger) {
+        trigger.setEnabled(false);
+        setStatus("جارٍ تحميل أحدث الأخبار من موقعك…", MUTED);
+        new Thread(() -> {
+            final java.util.List<String> titles = new java.util.ArrayList<>();
+            final java.util.List<String> sources = new java.util.ArrayList<>();
+            String problem = null;
+            java.net.HttpURLConnection connection = null;
+            try {
+                java.net.URL url = new java.net.URL(
+                        "https://sozanhnedy-bot.github.io/-/data/news.json?v=" + System.currentTimeMillis());
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(20000);
+                connection.setRequestProperty("Accept", "application/json");
+                java.io.InputStream stream = connection.getInputStream();
+                java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+                byte[] chunk = new byte[8192];
+                int read;
+                while ((read = stream.read(chunk)) > 0) buffer.write(chunk, 0, read);
+                stream.close();
+                org.json.JSONObject snapshot = new org.json.JSONObject(
+                        new String(buffer.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
+                org.json.JSONArray items = snapshot.optJSONArray("items");
+                if (items != null) {
+                    for (int i = 0; i < items.length() && titles.size() < 15; i++) {
+                        org.json.JSONObject item = items.optJSONObject(i);
+                        if (item == null) continue;
+                        String title = item.optString("title", "").trim();
+                        if (title.isEmpty()) continue;
+                        titles.add(title);
+                        sources.add(item.optString("source_name", "").trim());
+                    }
+                }
+            } catch (Exception failure) {
+                problem = failure.getMessage() == null ? failure.getClass().getSimpleName() : failure.getMessage();
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final String reason = problem;
+            runOnUiThread(() -> {
+                trigger.setEnabled(true);
+                if (titles.isEmpty()) {
+                    setStatus(reason == null ? "لم يرجع الموقع أي خبر الآن." : "تعذر تحميل الأخبار: " + reason, RED);
+                    return;
+                }
+                String[] labels = new String[titles.size()];
+                for (int i = 0; i < titles.size(); i++) {
+                    String source = sources.get(i);
+                    labels[i] = source.isEmpty() ? titles.get(i) : titles.get(i) + "\n— " + source;
+                }
+                new AlertDialog.Builder(this)
+                        .setTitle("اختر خبرًا من موقعك")
+                        .setItems(labels, (dialog, which) -> {
+                            titleInput.setText(titles.get(which));
+                            String source = sources.get(which);
+                            captionInput.setText(source.isEmpty() ? "" : "المصدر: " + source);
+                            setStatus("تم ملء الكارت بالخبر. أضف صورك ثم اضغط تصدير.", GOLD);
+                        })
+                        .show();
+            });
+        }).start();
     }
 
     private LinearLayout card() {
