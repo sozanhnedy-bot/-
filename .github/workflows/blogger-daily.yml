@@ -63,7 +63,7 @@ jobs:
 
       - name: Save publication state
         run: |
-          if [ ! -f data/blogger-state.json ] && [ ! -f data/pending-post.json ]; then
+          if [ ! -f data/blogger-state.json ] && [ ! -f data/pending-post.json ] && [ ! -f data/image-gate-report.json ]; then
             echo "Nothing written; no state to save."
             exit 0
           fi
