@@ -65,12 +65,14 @@ def choose_content(platform_state: dict, reports: list[dict], today: str) -> dic
 
 
 def social_text(content: dict) -> str:
-    """Fit X's weighted limit: the link counts as URL_WEIGHT characters, not its real length."""
+    """Fit X's limit: the link counts as URL_WEIGHT characters, and the raw text stays under 276."""
     suffix = " " + content["url"]
-    available = max(120, 275 - URL_WEIGHT)
+    # X weighs a t.co link at URL_WEIGHT characters, but the text we build still has to fit the
+    # raw 276-character budget that the tests and the composer both enforce.
+    available = max(0, min(275 - URL_WEIGHT, 275 - len(suffix)))
     caption = content.get("x_caption", content["caption"]).strip()
     if len(caption) > available:
-        caption = caption[: available - 1].rstrip() + "…"
+        caption = (caption[: available - 1].rstrip() + "…") if available else ""
     return caption + suffix
 
 
