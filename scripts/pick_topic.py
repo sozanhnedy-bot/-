@@ -47,6 +47,8 @@ EXCLUDE = (
         "طالبان", "جيش", "عسكر", "إرهاب", "تفجير", "قصف", "غارة", "حرب", "حروب",
         "معتقل", "محاكم", "سجون", "لاجئ", "مليشيا", "انفصال", "أسلحة", "سلاح",
         "بيولوجي", "نووي", "صواريخ", "تحالف", "قمة", "مبعوث", "وساطة",
+        "غزة", "غزه", "إسرائيل", "الأقصى", "المقاومة", "احتلال", "تغطية",
+        "مسلمين", "المسلمين", "فلسطين", "لاجئين", "طائفية",
     )),
     ("رياضة", (
         "الدوري", "دوري", "مبارا", "لاعب", "لاعبين", "هداف", "كأس", "منتخب", "ملعب",
@@ -80,6 +82,29 @@ def normalize(text: object) -> str:
     return re.sub(r"\s+", " ", value).strip().casefold()
 
 
+PREFIXES = ("وال", "بال", "كال", "فال", "لل", "ال", "و", "ب", "ك", "ف", "ل")
+
+
+def strip_prefix(word: str) -> str:
+    for prefix in PREFIXES:
+        if word.startswith(prefix) and len(word) > len(prefix) + 2:
+            return word[len(prefix):]
+    return word
+
+
+def words_of(text: str) -> set[str]:
+    """Every word, plus its form without the Arabic prefixes that hide a term
+    ("للحرب" and "بالسلاح" carry "حرب" and "سلاح" but do not contain them as written)."""
+    plain = set()
+    for word in normalize(text).split():
+        word = re.sub(r"^[^\w\u0621-\u064A]+|[^\w\u0621-\u064A]+$", "", word)
+        if not word:
+            continue
+        plain.add(word)
+        plain.add(strip_prefix(word))
+    return plain
+
+
 def _term_pattern(term: str) -> re.Pattern[str]:
     """A term beginning with "=" must match a whole word; anything else may match inside one."""
     word_only = term.startswith("=")
@@ -90,18 +115,26 @@ def _term_pattern(term: str) -> re.Pattern[str]:
 
 
 EXCLUDE_PATTERNS = tuple(
-    (category, tuple(_term_pattern(term) for term in terms)) for category, terms in EXCLUDE
+    (category, tuple((normalize(term.lstrip("=")), term.lstrip("="), _term_pattern(term)) for term in terms))
+    for category, terms in EXCLUDE
 )
 DOCUMENTARY_PATTERNS = tuple(_term_pattern(term) for term in DOCUMENTARY)
 
 
-def excluded_category(text: str) -> str | None:
+def excluded_match(text: str) -> tuple[str, str] | None:
+    """Return the category and the exact term that matched, so the reason can name it."""
     normalized = normalize(text)
+    words = words_of(text)
     for category, patterns in EXCLUDE_PATTERNS:
-        for pattern in patterns:
-            if pattern.search(normalized):
-                return category
+        for stem, shown, pattern in patterns:
+            if pattern.search(normalized) or (stem in words):
+                return category, shown
     return None
+
+
+def excluded_category(text: str) -> str | None:
+    hit = excluded_match(text)
+    return hit[0] if hit else None
 
 
 def documentary_hits(text: str) -> list[str]:
@@ -181,9 +214,10 @@ def score_item(item: dict, now: datetime, recent_categories: list[str], trend_to
     if any(marker in summary for marker in STUB_MARKERS):
         return 0, [], "الملخص نفسه يقول إن نص الخبر منقطع"
 
-    category = excluded_category(item_text(item))
-    if category:
-        return 0, [], f"مستبعد: موضوع {category}"
+    blocked = excluded_match(item_text(item))
+    if blocked:
+        category, term = blocked
+        return 0, [], f"مستبعد: موضوع {category} — الكلمة المطابقة: «{term}»"
 
     score = 0
     reasons: list[str] = []
