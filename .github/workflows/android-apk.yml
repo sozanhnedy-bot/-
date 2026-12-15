@@ -13,7 +13,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 env:
@@ -105,3 +105,16 @@ jobs:
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 90
+
+      - name: Publish the APK as a release asset
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          TAG="world-news-apk-1.6.4"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG"               --title "World News 1.6.4 - installable APK"               --notes "Debug build of the World News Android app, installable straight from this page. The bundled FFmpeg engine is built for arm64-v8a devices only; the app states this on screen when the phone cannot export."
+          fi
+          gh release upload "$TAG" "$APK#World-News-1.6.4-debug.apk" --clobber

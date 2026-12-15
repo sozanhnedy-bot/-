@@ -327,9 +327,37 @@ public final class VideoStudioActivity extends Activity {
     private void addPickedUri(Uri uri, int flags) {
         if (uri == null || mediaUris.contains(uri)) return;
         String type = getContentResolver().getType(uri);
-        if (type == null || (!type.startsWith("image/") && !type.startsWith("video/"))) return;
+        String name = displayName(uri);
+        // Some providers (WhatsApp, Drive, several Samsung pickers) report no MIME type or
+        // application/octet-stream for a perfectly good photo, so fall back to the extension
+        // and say why when a file really cannot be used, instead of dropping it silently.
+        boolean usable = (type != null && (type.startsWith("image/") || type.startsWith("video/")))
+                || looksLikeImage(name) || looksLikeVideo(name);
+        if (!usable) {
+            setStatus("لم يُقبل الملف «" + name + "»: نوعه " + (type == null ? "غير معروف" : type)
+                    + " وامتداده غير مدعوم. اختر صورة أو فيديو.", RED);
+            return;
+        }
         persistReadPermission(uri, flags);
         mediaUris.add(uri);
+    }
+
+    private static String extensionOf(String name) {
+        if (name == null) return "";
+        int dot = name.lastIndexOf('.');
+        return dot < 0 ? "" : name.substring(dot + 1).toLowerCase(java.util.Locale.US);
+    }
+
+    private static boolean looksLikeImage(String name) {
+        String ext = extensionOf(name);
+        return ext.equals("jpg") || ext.equals("jpeg") || ext.equals("png") || ext.equals("webp")
+                || ext.equals("heic") || ext.equals("heif") || ext.equals("bmp") || ext.equals("gif");
+    }
+
+    private static boolean looksLikeVideo(String name) {
+        String ext = extensionOf(name);
+        return ext.equals("mp4") || ext.equals("mov") || ext.equals("m4v") || ext.equals("3gp")
+                || ext.equals("mkv") || ext.equals("webm");
     }
 
     private void persistReadPermission(Uri uri, int flags) {
@@ -423,12 +451,25 @@ public final class VideoStudioActivity extends Activity {
         }
     }
 
+    /** The bundled FFmpeg AAR carries arm64-v8a only, so say so instead of failing deep inside the engine. */
+    private static boolean hasFfmpegAbi() {
+        for (String abi : android.os.Build.SUPPORTED_ABIS) {
+            if ("arm64-v8a".equals(abi)) return true;
+        }
+        return false;
+    }
+
     private VideoExportEngine exportEngine;
 
     private void buildVideo() {
         if (exporting) return;
         if (mediaUris.isEmpty()) {
             setStatus("اختر صورة أو فيديو واحدًا على الأقل.", RED);
+            return;
+        }
+        if (!hasFfmpegAbi()) {
+            setStatus("التصدير غير ممكن على هذا الجهاز: محرّك FFmpeg في هذا البناء يعمل على arm64-v8a فقط، "
+                    + "ومعمارية هاتفك " + android.os.Build.SUPPORTED_ABIS[0] + ".", RED);
             return;
         }
         stopVideo();
