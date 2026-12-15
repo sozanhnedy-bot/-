@@ -265,21 +265,42 @@ def main() -> int:
         note_gate({"passed": False, "reason": "لا يوجد موضوع مختار", "problems": []})
         return 0
 
-    item = {
-        "url": topic.get("url"),
-        "title": topic.get("title") or "",
-        "source_name": topic.get("source_name") or "",
-        "id": topic.get("id") or picker.story_id(topic.get("url") or ""),
-        "published_at": topic.get("published_at") or "",
-    }
-    sources = da.collect_sources(item, [item], da.news_pipeline._fetch_article_content)
-    if not sources:
-        reason = "تعذر جلب نص المصدر من صفحة الناشر، فلا شيء يُنشر"
+    # The first pick is not always readable: some archive links point at a news
+    # aggregator that gives up no article text. Walk the shortlist before giving up.
+    queue = [topic] + [entry for entry in pick.get("shortlist_items") or [] if isinstance(entry, dict)]
+    item = None
+    sources: list[dict] = []
+    tried: list[str] = []
+    for candidate in queue:
+        candidate_url = str(candidate.get("url") or "").strip()
+        if not candidate_url or candidate_url in tried:
+            continue
+        tried.append(candidate_url)
+        candidate_item = {
+            "url": candidate_url,
+            "title": candidate.get("title") or "",
+            "source_name": candidate.get("source_name") or "",
+            "id": candidate.get("id") or picker.story_id(candidate_url),
+            "published_at": candidate.get("published_at") or "",
+        }
+        found = da.collect_sources(candidate_item, [candidate_item], da.news_pipeline._fetch_article_content)
+        if found:
+            item, sources = candidate_item, found
+            break
+        block_topic(str(candidate_item["id"]), "تعذر جلب نص المصدر من صفحة الناشر")
+        print(f"[write] no readable text at {candidate_url[:90]}; trying the next candidate")
+
+    if item is None or not sources:
+        reason = f"تعذر جلب نص المصدر من صفحة الناشر في {len(tried)} محاولة، فلا شيء يُنشر"
         write_empty(reason)
         note_gate({"passed": False, "reason": reason, "problems": []})
-        block_topic(str(item["id"]), reason)
         print(f"[write] {reason}")
         return 0
+    topic = {
+        "title": item["title"],
+        "url": item["url"],
+        "forced": bool(topic.get("forced")),
+    }
 
     url = str(item["url"])
     source_name = sources[0]["name"]
