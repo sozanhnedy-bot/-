@@ -254,11 +254,13 @@ public final class TaskAssistantActivity extends Activity {
         advancedOptions.addView(referenceInput, params(-1, -2, 0, 0, 0, 10));
         card.addView(advancedOptions, params(-1, -2, 0, 0, 0, 5));
 
-        generateButton = primaryButton("إنشاء مسودة السكريبت");
+        // The Gemini script writer needs a Firebase project this build does not have, so the
+        // control is retired: a disabled button with one Arabic line beats a stack trace on screen.
+        generateButton = primaryButton("إنشاء مسودة السكريبت — قيد التجهيز");
         card.addView(generateButton, params(-1, dp(58), 0, dp(8), 0, 4));
-        generateButton.setOnClickListener(v -> generateScript());
+        generateButton.setEnabled(false);
 
-        status = text("سيطلب التطبيق موافقتك قبل إرسال الفكرة إلى Gemini.", 13, GOLD, false);
+        status = text("السكريبت سيكتبه المستودع ويُعيده إلى هنا لتعدّله قبل التصدير. هذا المسار قيد التجهيز.", 13, GOLD, false);
         status.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         card.addView(status, params(-1, -2, 0, dp(6), 0, 0));
         pageContent.addView(card);
