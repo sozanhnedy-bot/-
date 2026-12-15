@@ -199,8 +199,21 @@ def call_terms_model(client, model: str, prompt: str) -> str:
     return str(getattr(message, "content", "") or "")
 
 
+ARABIC_DIACRITICS = "\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed"
+
+
 def normalise_for_match(value: str) -> str:
-    return " ".join(str(value or "").split()).casefold()
+    """Letters and digits only, so a quoted phrase matches despite punctuation.
+
+    The model quotes the Arabic phrase that supports a term, but it varies the
+    punctuation, the spacing and sometimes the diacritics around it. Comparing on
+    letters alone keeps the check honest (the words must be in the text) without
+    throwing away good terms over a comma.
+    """
+    text = str(value or "").casefold()
+    text = re.sub(f"[{ARABIC_DIACRITICS}]", "", text)
+    text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
+    return " ".join(text.split())
 
 
 def english_search_terms(client, model: str, primary: dict, sources: list[dict],
