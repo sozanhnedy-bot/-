@@ -56,6 +56,7 @@ REPORTS_PATH = ROOT / "data" / "reports.json"
 STATE_PATH = ROOT / "data" / "blogger-state.json"
 PENDING_PATH = ROOT / "data" / "pending-post.json"
 GATE_REPORT_PATH = ROOT / "data" / "image-gate-report.json"
+TERM_CACHE_PATH = ROOT / "data" / "english-terms.json"
 
 # Publishing through mail-to-blogger is switched off. That route posts the moment the
 # email leaves and cannot set an image caption or a section label, so anything it sends
@@ -214,6 +215,19 @@ def normalise_for_match(value: str) -> str:
     text = re.sub(f"[{ARABIC_DIACRITICS}]", "", text)
     text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
     return " ".join(text.split())
+
+
+def load_term_cache() -> dict:
+    try:
+        data = json.loads(TERM_CACHE_PATH.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def save_term_cache(cache: dict) -> None:
+    TERM_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    TERM_CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def english_search_terms(client, model: str, primary: dict, sources: list[dict],
@@ -612,6 +626,7 @@ def main() -> int:
     image: dict | None = None
     skipped_for_image = 0
     gate_report: list[dict] = []
+    term_cache = load_term_cache()
     for candidate in candidates[:MAX_GATE_CANDIDATES]:
         entry = {"url": candidate.get("url"), "title": str(candidate.get("title") or "")[:120]}
         candidate_sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
@@ -623,8 +638,18 @@ def main() -> int:
         entry["existing_image"] = bool(candidate_image)
         if not candidate_image:
             # Arabic titles rarely match Commons metadata, so the same search runs again
-            # in English, on terms the supplied text itself supports.
-            terms = english_search_terms(client, model, candidate, candidate_sources)
+            # in English, on terms the supplied text itself supports. Terms that worked
+            # for a story are cached, because the model returns a different set each run
+            # and the pipeline should converge instead of gambling every time.
+            cache_key = str(candidate.get("url") or "")
+            terms = term_cache.get(cache_key) or []
+            if terms:
+                print(f"[blogger] reusing cached English terms for {cache_key}")
+            else:
+                terms = english_search_terms(client, model, candidate, candidate_sources)
+                if terms:
+                    term_cache[cache_key] = terms
+                    save_term_cache(term_cache)
             entry["english_terms"] = terms
             if terms:
                 print(f"[blogger] Commons search in English for {candidate.get('url')}: {', '.join(terms)}")
