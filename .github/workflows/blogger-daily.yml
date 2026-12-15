@@ -1,16 +1,21 @@
 name: Daily Blogger post
 
-# One original Arabic news piece a day, published to the Blogger blog.
-# Nothing is written when the credentials or the AI key are missing, when there is
-# no fresh grounded topic, or when the draft fails its grounding checks.
+# One original Arabic news piece a day. This run writes and validates the piece and
+# commits data/pending-post.json; it is then published through the Blogger editor with
+# its image, its caption and one of the blog's Arabic section labels. Nothing is written
+# when the AI key is missing, when there is no fresh grounded topic, or when the draft
+# fails its grounding checks.
 
-# The daily schedule is OFF until this path publishes posts that carry an image.
-# Blogger email posting embeds attachments, so an image has to be attached to every
-# piece before anything is allowed to go out on its own. Restore the cron below once a
-# post with an image and its credit has been seen on the blog:
-#   schedule:
-#     - cron: "0 6 * * *"
+# Publishing inside scripts/blogger_post.py stays switched off on purpose. The blog's
+# email-posting address cannot carry an image caption or a section label, so that route
+# is closed for good and the editor is the only publishing path.
+
+# 01:45 UTC = 03:45 Cairo in winter, 04:45 Cairo in summer: ahead of the other morning
+# news agent at 06:40, with time to spare if the provider or the image search is slow.
 on:
+  schedule:
+    - cron: "45 1 * * *"
+
   workflow_dispatch:
     inputs:
       topic:
