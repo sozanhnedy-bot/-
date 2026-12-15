@@ -617,13 +617,7 @@ public final class RadarActivity extends Activity {
                 row.addView(openX, margins(-1, dp(40), 0, 0, 0, 4));
                 openX.setOnClickListener(v -> openXSearchUrl(item.sourceUrl));
             }
-            Button makeVideo = new Button(this);
-            makeVideo.setText("ابدأ سكريبت وفيديو عن هذا الموضوع");
-            makeVideo.setAllCaps(false);
-            makeVideo.setTextColor(Color.WHITE);
-            makeVideo.setBackgroundColor(NAVY);
-            row.addView(makeVideo, margins(-1, dp(44), 0, 0, 0, 0));
-            makeVideo.setOnClickListener(v -> startAssistantWithTopic(item));
+            // The assistant entry is gone with the Gemini features; the studio is reached from home.
             feedList.addView(row, margins(-1, -2, 0, 0, 0, 7));
         }
     }
