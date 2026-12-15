@@ -107,14 +107,52 @@ def published_source_urls(state: dict) -> set[str]:
     return urls
 
 
+SECTION_LABELS = {
+    "arab": "عرب",
+    "arabic": "عرب",
+    "arab world": "عرب",
+    "gulf": "عرب",
+    "middle east": "عرب",
+    "middle-east": "عرب",
+    "world": "عالم",
+    "international": "عالم",
+    "global": "عالم",
+    "europe": "عالم",
+    "asia": "عالم",
+    "africa": "عالم",
+    "americas": "عالم",
+    "politics": "سياسة",
+    "political": "سياسة",
+    "economy": "اقتصاد",
+    "economics": "اقتصاد",
+    "business": "اقتصاد",
+    "finance": "اقتصاد",
+    "markets": "اقتصاد",
+    "sports": "رياضة",
+    "sport": "رياضة",
+}
+DEFAULT_SECTION = "عالم"
+ARABIC_LETTERS = re.compile(r"[\u0600-\u06ff]")
+
+
+def section_label(value: str) -> str:
+    """Map a report's category or region code to the blog's Arabic section name."""
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if ARABIC_LETTERS.search(text):
+        return text
+    return SECTION_LABELS.get(text.lower(), "")
+
+
 def blog_labels(report: dict, limit: int = MAX_LABELS) -> list[str]:
-    """Blogger labels: the category, then the region, deduplicated and bounded."""
+    """Blogger labels: the category, then the region, as the blog's Arabic sections."""
     labels: list[str] = []
     for value in (report.get("category"), report.get("region")):
-        text = str(value or "").strip()
-        if text and text not in labels and text.lower() not in {"world", "all"}:
+        text = section_label(value)
+        if text and text not in labels and str(value or "").strip().lower() not in {"world", "all"}:
             labels.append(text)
-    return labels[:limit]
+    return labels[:limit] or [DEFAULT_SECTION]
 
 
 def image_credit_line(image: dict) -> str:
