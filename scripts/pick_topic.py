@@ -1,0 +1,390 @@
+"""Pick the one story worth posting today, and say why.
+
+Runs inside the repository's own GitHub Actions (.github/workflows/publish-social.yml).
+No network: it reads data/news.json, and data/trending.json when the trend radar
+has produced one, then writes data/topic-pick.json.
+
+Hard exclusions come from his standing rules: politics, sectarian material and
+football/sport do not go on this account unless he names that piece himself.
+A forced topic (--url or SOCIAL_TOPIC_URL) skips the topic exclusions, because
+he asked for that specific piece, and still has to pass the source checks.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+NEWS_PATH = DATA / "news.json"
+TRENDS_PATH = DATA / "trending.json"
+REPORTS_PATH = DATA / "reports.json"
+STATE_PATH = DATA / "social-publish-state.json"
+PICK_PATH = DATA / "topic-pick.json"
+
+MAX_AGE_HOURS = 36
+TREND_FRESH_HOURS = 12
+MIN_SUMMARY_CHARS = 70
+SHORTLIST = 5
+HISTORY_KEPT = 40
+STUB_MARKERS = ("انقطاع النص", "غير كافية لتغطية", "تعذر الحصول على")
+
+DIACRITICS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
+LETTER = "\u0621-\u064A"
+
+# (category, terms). Terms of three characters or fewer match on a word boundary
+# so that "سني" does not fire inside "سنين"; longer terms match anywhere.
+EXCLUDE = (
+    ("سياسة", (
+        "سياس", "انتخاب", "برلمان", "معارض", "احتجاج", "مظاهر", "دبلوماس", "انقلاب",
+        "دستور", "استفتاء", "عقوبات", "سفير", "وزير", "حكوم", "رئاس", "=رئيس", "=حزب",
+        "أحزاب", "مجلس النواب", "إخوان", "داعش", "القاعدة", "حماس", "حزب الله",
+        "طالبان", "جيش", "عسكر", "إرهاب", "تفجير", "قصف", "غارة", "حرب", "حروب",
+        "معتقل", "محاكم", "سجون", "لاجئ", "مليشيا", "انفصال",
+    )),
+    ("رياضة", (
+        "الدوري", "دوري", "مبارا", "لاعب", "لاعبين", "هداف", "كأس", "منتخب", "ملعب",
+        "كرة القدم", "انتقالات", "ميركاتو", "أولمبياد", "بطول", "فيفا", "يويفا",
+    )),
+    ("طائفية", ("طائف", "مذهبي", "تكفير", "=سني", "شيعي", "مذهب")),
+)
+
+# What this account is for: documentary, science, history, health, technology.
+DOCUMENTARY = (
+    "اكتشاف", "دراس", "باحث", "علماء", "علمي", "متحف", "آثار", "أثري", "مومياء",
+    "حضار", "تاريخ", "فضاء", "ناسا", "كوكب", "مركبة", "مناخ", "بيئ", "حيوان",
+    "طائر", "بحر", "محيط", "تقني", "ذكاء اصطناعي", "روبوت", "صحة", "طبي", "علاج",
+    "مرض", "فيروس", "لقاح", "طاق", "كهرباء", "مياه", "زراع", "غذاء", "وراث",
+    "خلية", "دماغ", "نفسي", "تعليم", "اقتصاد", "سوق", "سياح", "طيران", "زلزال",
+    "بركان", "فيضان", "جفاف", "حرارة", "ثلوج", "متحجرات", "خرائط", "نقوش",
+    "لغة", "لغات", "ترجم", "كتاب", "مخطوط", "متحف",
+)
+
+STOPWORDS = {
+    "من", "في", "على", "عن", "الى", "إلى", "مع", "هذا", "هذه", "بعد", "قبل", "بين",
+    "التي", "الذي", "كما", "أنه", "أن", "او", "أو", "ثم", "قد", "لا", "ما", "كل",
+    "بعض", "عند", "حتى", "هو", "هي", "يوم", "اليوم", "خلال", "ضد", "حول", "أمام",
+}
+
+
+def normalize(text: object) -> str:
+    value = DIACRITICS.sub("", str(text or ""))
+    for source, target in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه"), ("ؤ", "و"), ("ئ", "ي")):
+        value = value.replace(source, target)
+    return re.sub(r"\s+", " ", value).strip().casefold()
+
+
+def _term_pattern(term: str) -> re.Pattern[str]:
+    """A term beginning with "=" must match a whole word; anything else may match inside one."""
+    word_only = term.startswith("=")
+    normalized = normalize(term.lstrip("="))
+    if word_only or len(normalized) <= 3:
+        return re.compile(r"(?<![%s])ال?%s(?![%s])" % (LETTER, re.escape(normalized), LETTER))
+    return re.compile(re.escape(normalized))
+
+
+EXCLUDE_PATTERNS = tuple(
+    (category, tuple(_term_pattern(term) for term in terms)) for category, terms in EXCLUDE
+)
+DOCUMENTARY_PATTERNS = tuple(_term_pattern(term) for term in DOCUMENTARY)
+
+
+def excluded_category(text: str) -> str | None:
+    normalized = normalize(text)
+    for category, patterns in EXCLUDE_PATTERNS:
+        for pattern in patterns:
+            if pattern.search(normalized):
+                return category
+    return None
+
+
+def documentary_hits(text: str) -> list[str]:
+    normalized = normalize(text)
+    hits = []
+    for term, pattern in zip(DOCUMENTARY, DOCUMENTARY_PATTERNS):
+        if pattern.search(normalized):
+            hits.append(term)
+    return hits
+
+
+def parse_date(value: object) -> datetime | None:
+    raw = str(value or "").strip().replace("Z", "+00:00")
+    if not raw:
+        return None
+    try:
+        parsed = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+def title_key(title: object) -> str:
+    tokens = [token for token in normalize(title).split() if len(token) > 2 and token not in STOPWORDS]
+    return " ".join(sorted(tokens)[:6])
+
+
+def story_id(url: str) -> str:
+    return hashlib.sha1(str(url).encode("utf-8")).hexdigest()[:20]
+
+
+def load_json(path: Path, fallback: dict) -> dict:
+    if not path.is_file():
+        return fallback
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return fallback
+    return loaded if isinstance(loaded, dict) else fallback
+
+
+def save_pick(payload: dict) -> None:
+    """Write only when the pick itself changed; a fresh timestamp alone is not a change."""
+    previous = load_json(PICK_PATH, {})
+    comparable = {key: value for key, value in previous.items() if key != "gate"}
+    if comparable == payload:
+        print("[pick] same pick as the last run; file left as it is")
+        return
+    PICK_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def item_text(item: dict) -> str:
+    return " ".join(str(item.get(key) or "") for key in ("title", "summary", "excerpt"))
+
+
+def score_item(item: dict, now: datetime, recent_categories: list[str], trend_tokens: set[str]) -> tuple[int, list[str], str | None]:
+    """Return (score, Arabic reasons, rejection reason)."""
+    title = str(item.get("title") or "").strip()
+    summary = " ".join(str(item.get("summary") or item.get("excerpt") or "").split())
+    url = str(item.get("url") or item.get("source_url") or "").strip()
+    source = str(item.get("source_name") or "").strip()
+    published = parse_date(item.get("published_at"))
+
+    if not title or not url.startswith(("http://", "https://")) or not source:
+        return 0, [], "بيانات ناقصة: بلا عنوان أو رابط أو اسم مصدر"
+    if published is None:
+        return 0, [], "تاريخ النشر غير مقروء"
+    age_hours = (now - published).total_seconds() / 3600
+    if age_hours > MAX_AGE_HOURS:
+        return 0, [], "أقدم من 36 ساعة"
+    if len(summary) < MIN_SUMMARY_CHARS:
+        return 0, [], "ملخص المصدر أقصر من أن يُكتب منه شيء"
+    if any(marker in summary for marker in STUB_MARKERS):
+        return 0, [], "الملخص نفسه يقول إن نص الخبر منقطع"
+
+    category = excluded_category(item_text(item))
+    if category:
+        return 0, [], f"مستبعد: موضوع {category}"
+
+    score = 0
+    reasons: list[str] = []
+
+    freshness = max(0.0, MAX_AGE_HOURS - age_hours)
+    score += int(freshness)
+    reasons.append(f"حديث: نُشر قبل {int(age_hours)} ساعة" if age_hours >= 1 else "نُشر خلال الساعة الماضية")
+
+    hits = documentary_hits(item_text(item))
+    if hits:
+        bonus = min(18, 3 * len(hits))
+        score += bonus
+        reasons.append("يناسب حساب وثائقي: " + "، ".join(hits[:4]))
+
+    if len(summary) >= 260:
+        score += 12
+        reasons.append(f"المصدر يذكر تفاصيل كافية ({len(summary)} حرفًا)")
+    elif len(summary) >= 140:
+        score += 6
+        reasons.append("المصدر يذكر تفاصيل متوسطة")
+
+    if str(item.get("image_url") or "").strip().startswith("http"):
+        score += 4
+
+    category_name = str(item.get("category") or item.get("region") or "world")
+    if category_name in recent_categories[-2:]:
+        score -= 8
+        reasons.append("تنويع: نفس باب آخر منشور")
+
+    tokens = {token for token in normalize(title).split() if len(token) > 2}
+    overlap = tokens & trend_tokens
+    if len(overlap) >= 2:
+        score += 10
+        reasons.append("موضوع رائج في الرادار الآن")
+
+    return score, reasons, None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Pick today's topic and record why")
+    parser.add_argument("--url", default=os.environ.get("SOCIAL_TOPIC_URL", ""), help="Force this news item URL")
+    args = parser.parse_args()
+
+    now = datetime.now(timezone.utc)
+    news = load_json(NEWS_PATH, {"items": []})
+    items = [item for item in news.get("items", []) if isinstance(item, dict)]
+    reports = load_json(REPORTS_PATH, {"items": []})
+    state = load_json(STATE_PATH, {"platforms": {}})
+    previous = load_json(PICK_PATH, {"history": []})
+
+    used_urls = set()
+    for report in reports.get("items", []) if isinstance(reports.get("items"), list) else []:
+        if isinstance(report, dict):
+            used_urls.update(str(url) for url in report.get("source_urls") or [])
+            if report.get("primary_url"):
+                used_urls.add(str(report["primary_url"]))
+    posted_ids = set()
+    for platform in (state.get("platforms") or {}).values():
+        if isinstance(platform, dict):
+            posted_ids.update(str(value) for value in platform.get("posted_report_ids") or [])
+    history = [entry for entry in previous.get("history", []) if isinstance(entry, dict)]
+    blocked_ids = {str(value) for value in previous.get("blocked_ids") or []}
+
+    today = now.date().isoformat()
+    posted_today = any(
+        isinstance(entry, dict) and entry.get("date") == today and entry.get("post_id")
+        for entry in (state.get("platforms") or {}).values()
+    )
+    if posted_today:
+        previous_chosen = previous.get("chosen") if isinstance(previous.get("chosen"), dict) else None
+        payload = {
+            "schema_version": 1,
+            "picked_at": str(previous.get("picked_at") or now.isoformat(timespec="seconds").replace("+00:00", "Z"))
+            if previous_chosen is None else now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "trend_note": "",
+            "considered": 0,
+            "rejected": {},
+            "chosen": None,
+            "reason": "الحساب نشر بالفعل اليوم",
+            "shortlist": [],
+            "history": history[-HISTORY_KEPT:],
+            "blocked_ids": sorted(blocked_ids)[:50],
+        }
+        save_pick(payload)
+        print("[pick] already posted today; no new topic is chosen")
+        return 0
+
+    trend_tokens: set[str] = set()
+    trend_note = "الرادار لم ينتج ملفًا حديثًا"
+    trends = load_json(TRENDS_PATH, {"items": []})
+    trend_items = [entry for entry in trends.get("items", []) if isinstance(entry, dict)]
+    fresh_trends = [entry for entry in trend_items if (parse_date(entry.get("published_at")) or now) > now - timedelta(hours=TREND_FRESH_HOURS)]
+    if fresh_trends:
+        trend_note = f"الرادار أنتج {len(fresh_trends)} موضوعًا رائجًا خلال {TREND_FRESH_HOURS} ساعة"
+        for entry in fresh_trends:
+            trend_tokens.update(token for token in normalize(entry.get("title")).split() if len(token) > 2)
+
+    rejected: dict[str, int] = {}
+    candidates: list[dict] = []
+
+    forced_url = str(args.url or "").strip()
+    if forced_url:
+        match = next((item for item in items if str(item.get("url")) == forced_url), None)
+        if match is None:
+            match = {
+                "id": story_id(forced_url),
+                "url": forced_url,
+                "title": "",
+                "summary": "",
+                "source_name": "",
+                "published_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            }
+        candidates.append({
+            "item": match,
+            "score": 1000,
+            "reasons": ["موضوع اختاره صاحب الحساب بنفسه"],
+            "forced": True,
+        })
+    else:
+        for item in items:
+            item_id = str(item.get("id") or story_id(str(item.get("url") or "")))
+            url = str(item.get("url") or item.get("source_url") or "").strip()
+            if item_id in posted_ids or url in used_urls:
+                rejected["نُشر أو كُتب عنه من قبل"] = rejected.get("نُشر أو كُتب عنه من قبل", 0) + 1
+                continue
+            if item_id in blocked_ids:
+                rejected["رُفض في الفحص من قبل"] = rejected.get("رُفض في الفحص من قبل", 0) + 1
+                continue
+            score, reasons, why_not = score_item(item, now, [], trend_tokens)
+            if why_not:
+                rejected[why_not] = rejected.get(why_not, 0) + 1
+                continue
+            candidates.append({"item": item, "score": score, "reasons": reasons, "forced": False})
+
+    candidates.sort(key=lambda entry: entry["score"], reverse=True)
+    chosen = candidates[0] if candidates else None
+
+    previous_chosen = previous.get("chosen") if isinstance(previous.get("chosen"), dict) else None
+    new_chosen_id = None
+    if chosen is not None:
+        new_chosen_id = str(chosen["item"].get("id") or story_id(str(chosen["item"].get("url") or "")))
+    same_as_before = (previous_chosen or {}).get("id") == new_chosen_id
+    picked_at = str(previous.get("picked_at") or "") if same_as_before else now.isoformat(timespec="seconds").replace("+00:00", "Z")
+    if not picked_at:
+        picked_at = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+    if chosen is None:
+        payload = {
+            "schema_version": 1,
+            "picked_at": picked_at,
+            "trend_note": trend_note,
+            "considered": len(items),
+            "rejected": rejected,
+            "chosen": None,
+            "reason": "لا يوجد خبر جديد يصلح لمنشور اليوم",
+            "shortlist": [],
+            "history": history[-HISTORY_KEPT:],
+            "blocked_ids": sorted(blocked_ids)[:50],
+        }
+        save_pick(payload)
+        print("[pick] no usable topic; nothing will be written or published")
+        return 0
+
+    item = chosen["item"]
+    chosen_id = new_chosen_id
+    payload = {
+        "schema_version": 1,
+        "picked_at": picked_at,
+        "trend_note": trend_note,
+        "considered": len(items),
+        "rejected": rejected,
+        "chosen": {
+            "id": chosen_id,
+            "title": str(item.get("title") or "").strip(),
+            "url": str(item.get("url") or item.get("source_url") or "").strip(),
+            "source_name": str(item.get("source_name") or "").strip(),
+            "published_at": str(item.get("published_at") or ""),
+            "category": str(item.get("category") or item.get("region") or "world"),
+            "score": chosen["score"],
+            "forced": chosen["forced"],
+            "reasons": chosen["reasons"],
+        },
+        "reason": "؛ ".join(chosen["reasons"]),
+        "shortlist": [
+            {
+                "id": str(entry["item"].get("id") or ""),
+                "title": str(entry["item"].get("title") or "").strip()[:160],
+                "score": entry["score"],
+                "reasons": entry["reasons"][:3],
+            }
+            for entry in candidates[:SHORTLIST]
+        ],
+        "history": history[-HISTORY_KEPT:] if same_as_before else (history + [{
+            "id": chosen_id,
+            "title": str(item.get("title") or "").strip()[:160],
+            "at": picked_at,
+        }])[-HISTORY_KEPT:],
+        "blocked_ids": sorted(blocked_ids)[:50],
+    }
+    save_pick(payload)
+    print(f"[pick] chose {chosen_id} score={chosen['score']}: {payload['reason']}")
+    print(f"[pick] considered={len(items)} rejected={rejected}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
