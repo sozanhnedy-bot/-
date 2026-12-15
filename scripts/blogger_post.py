@@ -170,6 +170,32 @@ TERMS_PROMPT = """أنت محرر صور في غرفة أخبار عربية.
 """
 
 
+TERMS_SYSTEM_PROMPT = (
+    "أنت محرر صور في غرفة أخبار عربية. تلتزم بالتعليمات حرفيًا، وتعيد JSON فقط "
+    "بالشكل المطلوب، دون أي شرح إضافي."
+)
+
+
+def call_terms_model(client, model: str, prompt: str) -> str:
+    """The search-term call needs its own system prompt.
+
+    article.call_model carries the report-writing system prompt, and a model asked for
+    search terms under it tends to answer with a report instead, which fails to parse
+    and silently leaves every story without an image.
+    """
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": TERMS_SYSTEM_PROMPT},
+            {"role": "user", "content": prompt},
+        ],
+        temperature=0.2,
+    )
+    choices = getattr(response, "choices", None) or []
+    message = getattr(choices[0], "message", None) if choices else None
+    return str(getattr(message, "content", "") or "")
+
+
 def normalise_for_match(value: str) -> str:
     return " ".join(str(value or "").split()).casefold()
 
@@ -185,7 +211,7 @@ def english_search_terms(client, model: str, primary: dict, sources: list[dict],
     supplied = "\n\n".join(f"[{source['name']}]\n{source['text'][:4000]}" for source in sources)
     prompt = TERMS_PROMPT.format(title=str(primary.get("title") or ""), sources=supplied[:12000])
     try:
-        raw = article.call_model(client, model, prompt)
+        raw = call_terms_model(client, model, prompt)
     except Exception as exc:
         print(f"[blogger] search-term call failed: {type(exc).__name__}")
         return []
