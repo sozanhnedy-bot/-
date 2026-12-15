@@ -54,6 +54,7 @@ NEWS_PATH = ROOT / "data" / "news.json"
 REPORTS_PATH = ROOT / "data" / "reports.json"
 STATE_PATH = ROOT / "data" / "blogger-state.json"
 PENDING_PATH = ROOT / "data" / "pending-post.json"
+GATE_REPORT_PATH = ROOT / "data" / "image-gate-report.json"
 
 # Publishing through mail-to-blogger is switched off. That route posts the moment the
 # email leaves and cannot set an image caption or a section label, so anything it sends
@@ -67,6 +68,7 @@ SMTP_PORT = 465
 FEED_POLL_SECONDS = 300
 FEED_POLL_INTERVAL = 20
 MAX_STATE_ENTRIES = 200
+MAX_GATE_CANDIDATES = 12
 MAX_LABELS = 3
 MAX_ATTEMPTS = article.MAX_ATTEMPTS
 
@@ -536,18 +538,26 @@ def main() -> int:
     primary: dict | None = None
     image: dict | None = None
     skipped_for_image = 0
-    for candidate in candidates:
+    gate_report: list[dict] = []
+    for candidate in candidates[:MAX_GATE_CANDIDATES]:
+        entry = {"url": candidate.get("url"), "title": str(candidate.get("title") or "")[:120]}
         candidate_sources = article.collect_sources(candidate, candidates, news_pipeline._fetch_article_content)
+        entry["publisher_text"] = bool(candidate_sources)
         if not candidate_sources:
+            gate_report.append(entry)
             continue
         candidate_image = find_cleared_image(candidate)
+        entry["existing_image"] = bool(candidate_image)
         if not candidate_image:
             # Arabic titles rarely match Commons metadata, so the same search runs again
             # in English, on terms the supplied text itself supports.
             terms = english_search_terms(client, model, candidate, candidate_sources)
+            entry["english_terms"] = terms
             if terms:
                 print(f"[blogger] Commons search in English for {candidate.get('url')}: {', '.join(terms)}")
                 candidate_image = find_cleared_image(candidate, terms)
+        entry["image_found"] = bool(candidate_image)
+        gate_report.append(entry)
         if not candidate_image:
             # A post with no licence-cleared image is not published at all: an article
             # with no picture is not the product. Try the next story in the same run.
@@ -556,6 +566,10 @@ def main() -> int:
             continue
         sources, primary, image = candidate_sources, candidate, candidate_image
         break
+    GATE_REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    GATE_REPORT_PATH.write_text(json.dumps({"checked_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                                            "candidates": gate_report}, ensure_ascii=False, indent=2) + "\n",
+                                encoding="utf-8")
     if skipped_for_image:
         note(f"Skipped {skipped_for_image} candidate(s) for lack of a licence-cleared image.")
     if not primary or not sources or not image:
