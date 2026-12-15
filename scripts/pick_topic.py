@@ -166,6 +166,8 @@ def score_item(item: dict, now: datetime, recent_categories: list[str], trend_to
     source = str(item.get("source_name") or "").strip()
     published = parse_date(item.get("published_at"))
 
+    if re.search(r"//news\.google\.com/|/rss/articles/", url):
+        return 0, [], "رابط مجمّع لا يعطي نص الخبر من الناشر"
     if not title or not url.startswith(("http://", "https://")) or not source:
         return 0, [], "بيانات ناقصة: بلا عنوان أو رابط أو اسم مصدر"
     if published is None:
@@ -368,6 +370,19 @@ def main() -> int:
             {
                 "id": str(entry["item"].get("id") or ""),
                 "title": str(entry["item"].get("title") or "").strip()[:160],
+                "score": entry["score"],
+                "reasons": entry["reasons"][:3],
+            }
+            for entry in candidates[:SHORTLIST]
+        ],
+        # The writer walks this list when the first source will not give up its text.
+        "shortlist_items": [
+            {
+                "id": str(entry["item"].get("id") or ""),
+                "title": str(entry["item"].get("title") or "").strip(),
+                "url": str(entry["item"].get("url") or entry["item"].get("source_url") or "").strip(),
+                "source_name": str(entry["item"].get("source_name") or "").strip(),
+                "published_at": str(entry["item"].get("published_at") or ""),
                 "score": entry["score"],
                 "reasons": entry["reasons"][:3],
             }
