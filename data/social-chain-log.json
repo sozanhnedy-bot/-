@@ -1,22 +1,22 @@
 {
-  "run_at": "2026-12-15T21:50:06Z",
-  "attempted_at": "2026-12-15T21:50:06Z",
-  "run_id": "49655127155",
-  "run_number": "67",
-  "event": "push",
+  "run_at": "2026-12-15T21:52:16Z",
+  "attempted_at": "2026-12-15T21:52:16Z",
+  "run_id": "49655185116",
+  "run_number": "68",
+  "event": "workflow_dispatch",
   "topic": {
     "id": "3841c8d1e4b4ecedd773",
     "title": "تغريم \"سي نيوز\" الفرنسية 650 ألف يورو بسبب تغطيتها للحرب في أوكرانيا وتصريحات عن غزة والمسلمين",
     "source_name": "فرانس 24 عربي",
     "url": "https://www.france24.com/ar/%D9%81%D8%B1%D9%86%D8%B3%D8%A7/20261214-%D8%AA%D8%BA%D8%B1%D9%8A%D9%85-%D8%B3%D9%8A-%D9%86%D9%8A%D9%88%D8%B2-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-650-%D8%A3%D9%84%D9%81-%D9%8A%D9%88%D8%B1%D9%88-%D8%AD%D8%B1%D8%A8-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%B5%D8%B1%D9%8A%D8%AD%D8%A7%D8%AA-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85%D9%8A%D9%86",
-    "score": 22,
+    "score": 21,
     "forced": false,
     "reasons": [
-      "حديث: نُشر قبل 23 ساعة",
+      "حديث: نُشر قبل 24 ساعة",
       "المصدر يذكر تفاصيل متوسطة"
     ]
   },
-  "pick_reason": "حديث: نُشر قبل 23 ساعة؛ المصدر يذكر تفاصيل متوسطة",
+  "pick_reason": "حديث: نُشر قبل 24 ساعة؛ المصدر يذكر تفاصيل متوسطة",
   "trend_note": "الرادار لم ينتج ملفًا حديثًا",
   "rejected": {
     "الملخص نفسه يقول إن نص الخبر منقطع": 1,
@@ -27,13 +27,8 @@
     "أقدم من 36 ساعة": 12
   },
   "gate": {
-    "passed": true,
-    "reason": "",
-    "problems": [],
-    "attempted": true,
-    "draft_id": "3841c8d1e4b4ecedd773",
-    "x_chars": 214,
-    "fb_chars": 633
+    "passed": false,
+    "reason": "لم يصل إلى الفحص"
   },
   "drafts_ready": 1,
   "publish": {
@@ -66,6 +61,14 @@
       "at": "2026-12-15T21:50:06Z",
       "topic_id": "3841c8d1e4b4ecedd773",
       "gate": true,
+      "publish_exit": 0,
+      "platforms": {},
+      "error": ""
+    },
+    {
+      "at": "2026-12-15T21:52:16Z",
+      "topic_id": "3841c8d1e4b4ecedd773",
+      "gate": false,
       "publish_exit": 0,
       "platforms": {},
       "error": ""
