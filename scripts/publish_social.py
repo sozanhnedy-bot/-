@@ -19,6 +19,8 @@ REPORTS_FILE = ROOT / "data" / "social-drafts.json"
 STATE_FILE = ROOT / "data" / "social-publish-state.json"
 REPORT_ID_RE = re.compile(r"^[a-f0-9]{20,40}$")
 MAX_X_IMAGE_BYTES = 5 * 1024 * 1024
+URL_WEIGHT = 23  # X wraps every link in a t.co link, which counts as 23 characters
+SECRET_LIKE_RE = re.compile(r"[A-Za-z0-9_\-]{32,}")
 
 
 def short_code(report_id: str, report_ids: list[str]) -> str:
@@ -63,12 +65,39 @@ def choose_content(platform_state: dict, reports: list[dict], today: str) -> dic
 
 
 def social_text(content: dict) -> str:
+    """Fit X's weighted limit: the link counts as URL_WEIGHT characters, not its real length."""
     suffix = " " + content["url"]
-    available = max(40, 275 - len(suffix))
+    available = max(120, 275 - URL_WEIGHT)
     caption = content.get("x_caption", content["caption"]).strip()
     if len(caption) > available:
         caption = caption[: available - 1].rstrip() + "…"
     return caption + suffix
+
+
+def scrub(text: str) -> str:
+    """The run log is committed to a public repository, so nothing token-shaped goes in it."""
+    return SECRET_LIKE_RE.sub("[redacted]", str(text or ""))[:200]
+
+
+def error_detail(exc: urllib.error.HTTPError) -> str:
+    """Say why the platform refused, in words, without echoing anything secret."""
+    try:
+        raw = exc.read(200_000).decode("utf-8", "replace")
+        payload = json.loads(raw)
+    except Exception:
+        return ""
+    if not isinstance(payload, dict):
+        return ""
+    error = payload.get("error") if isinstance(payload.get("error"), dict) else None
+    if error:
+        parts = [f"code {error.get('code')}"]
+        if error.get("error_subcode"):
+            parts.append(f"subcode {error.get('error_subcode')}")
+        if error.get("message"):
+            parts.append(scrub(error.get("message")))
+        return " (" + ", ".join(str(part) for part in parts) + ")"
+    detail = payload.get("detail") or payload.get("title") or payload.get("message")
+    return f" ({scrub(detail)})" if detail else ""
 
 
 def request_json(url: str, body: dict, *, token: str, method: str = "POST") -> dict:
@@ -83,7 +112,7 @@ def request_json(url: str, body: dict, *, token: str, method: str = "POST") -> d
         with urllib.request.urlopen(request, timeout=35) as response:
             payload = response.read(1_000_000)
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"social API returned HTTP {exc.code}") from None
+        raise RuntimeError(f"social API returned HTTP {exc.code}{error_detail(exc)}") from None
     parsed = json.loads(payload.decode("utf-8"))
     if not isinstance(parsed, dict):
         raise RuntimeError("social API returned an unexpected response")
@@ -91,21 +120,24 @@ def request_json(url: str, body: dict, *, token: str, method: str = "POST") -> d
 
 
 def post_to_x(content: dict, token: str) -> str:
+    """Post the text, with the brand image when the token allows media. A media refusal
+    must not cost the post itself, so the text goes out either way."""
+    post_body = {"text": social_text(content)}
     image_path = ROOT / content["image"]
-    if not image_path.is_file():
-        raise RuntimeError("social image is missing")
-    image_bytes = image_path.read_bytes()
-    if len(image_bytes) > MAX_X_IMAGE_BYTES:
-        raise RuntimeError("X image exceeds 5 MB")
-    media_body = {
-        "media": base64.b64encode(image_bytes).decode("ascii"),
-        "media_category": "tweet_image",
-    }
-    media_response = request_json("https://api.x.com/2/media/upload", media_body, token=token)
-    media_id = str((media_response.get("data") or {}).get("id") or "")
-    if not media_id:
-        raise RuntimeError("X media upload returned no media id")
-    post_body = {"text": social_text(content), "media": {"media_ids": [media_id]}}
+    if image_path.is_file():
+        try:
+            image_bytes = image_path.read_bytes()
+            if len(image_bytes) <= MAX_X_IMAGE_BYTES:
+                media_body = {
+                    "media": base64.b64encode(image_bytes).decode("ascii"),
+                    "media_category": "tweet_image",
+                }
+                media_response = request_json("https://api.x.com/2/media/upload", media_body, token=token)
+                media_id = str((media_response.get("data") or {}).get("id") or "")
+                if media_id:
+                    post_body["media"] = {"media_ids": [media_id]}
+        except Exception:
+            print("X media upload was refused; posting the text without the image.")
     post_response = request_json("https://api.x.com/2/tweets", post_body, token=token)
     post_id = str((post_response.get("data") or {}).get("id") or "")
     if not post_id:
@@ -124,7 +156,7 @@ def post_to_facebook(content: dict, page_id: str, token: str, version: str) -> s
         with urllib.request.urlopen(request, timeout=35) as response:
             payload = response.read(1_000_000)
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"Meta API returned HTTP {exc.code}") from None
+        raise RuntimeError(f"Meta API returned HTTP {exc.code}{error_detail(exc)}") from None
     parsed = json.loads(payload.decode("utf-8"))
     post_id = str(parsed.get("id") or "") if isinstance(parsed, dict) else ""
     if not post_id:
