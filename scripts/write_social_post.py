@@ -45,6 +45,15 @@ HASHTAG_RE = re.compile(r"#\S+")
 SENTENCE_END_RE = re.compile(r"[.!؟?]")
 INSULT_TERMS = ("تافه", "فاشل", "كاذب", "خائن", "حقير", "غبي", "أحمق", "ملعون", "حمار", "كلب")
 
+# A backstop behind the topic blocklist, applied to the finished text: a word list
+# will always miss something, so the output itself is checked for the three things
+# his rules keep off this account no matter how the story is worded.
+OUTPUT_BACKSTOPS = (
+    ("عمل عسكري", ("قصف", "غارة", "غارات", "ضربة", "ضربات", "معارك", "اشتباك", "هجوم", "عملية عسكرية", "قوات", "جيش", "عسكري", "عسكرية")),
+    ("جماعة مسلحة", ("حماس", "حزب الله", "داعش", "القاعدة", "طالبان", "الحشد", "كتائب", "مليشيا", "مليشيات", "المقاومة", "مقاتلين", "مسلحين")),
+    ("طائفة أو دين", ("المسلمين", "مسلمين", "المسيحيين", "مسيحيين", "اليهود", "يهود", "السنة", "الشيعة", "الأقباط", "اقباط", "الطائفة", "طائفي")),
+)
+
 SOCIAL_RULES = (
     "أنت تكتب منشورًا قصيرًا لحساب أخبار وثائقي. تكتب جملًا أصلية بصياغتك أنت، وتنسب كل معلومة "
     "إلى المصدر الذي بين يديك باسمه. لا تخترع رقمًا ولا اسمًا ولا اقتباسًا. لا تحكم حكمًا سياسيًا "
@@ -182,6 +191,12 @@ def validate_post(post: dict | None, sources: list[dict], topic: dict, x_budget:
 
     if not any(name in fb_post.casefold() for name in allowed_names):
         problems.append("النص لم ينسب المعلومة إلى المصدر بالاسم")
+
+    # The output backstop runs on the finished text, not on the topic.
+    for label, terms in OUTPUT_BACKSTOPS:
+        hits = [term for term in terms if term in (title + " " + x_post + " " + fb_post)]
+        if hits:
+            problems.append(f"النص يذكر {label} («{hits[0]}») فلا يُنشر")
 
     named = clean(post.get("source_name")).casefold()
     if named and named not in allowed_names:
