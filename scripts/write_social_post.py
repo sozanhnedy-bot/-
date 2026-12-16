@@ -48,6 +48,15 @@ INSULT_TERMS = ("تافه", "فاشل", "كاذب", "خائن", "حقير", "غ�
 # A backstop behind the topic blocklist, applied to the finished text: a word list
 # will always miss something, so the output itself is checked for the three things
 # his rules keep off this account no matter how the story is worded.
+# Alaa's absolute rule, enforced here on the finished text and independent of how
+# the topic was chosen: no politics, no sectarianism, no attack on a named person.
+# It fails closed - a piece that mentions any of this is not published at all.
+ACCUSATION_TERMS = (
+    "يتهم", "اتهم", "متهم", "تهمة", "يدين", "أدان", "إدانة", "فاسد", "فساد",
+    "خائن", "خيانة", "مجرم", "جريمة", "كذب", "كاذب", "اختلس", "اختلاس", "سرق",
+    "استغل", "استغلال", "مزور", "تزوير", "عميل", "مرتزق",
+)
+
 OUTPUT_BACKSTOPS = (
     ("عمل عسكري", ("قصف", "غارة", "غارات", "ضربة", "ضربات", "معارك", "اشتباك", "هجوم", "عملية عسكرية", "قوات", "جيش", "عسكري", "عسكرية")),
     ("جماعة مسلحة", ("حماس", "حزب الله", "داعش", "القاعدة", "طالبان", "الحشد", "كتائب", "مليشيا", "مليشيات", "المقاومة", "مقاتلين", "مسلحين")),
@@ -191,6 +200,23 @@ def validate_post(post: dict | None, sources: list[dict], topic: dict, x_budget:
 
     if not any(name in fb_post.casefold() for name in allowed_names):
         problems.append("النص لم ينسب المعلومة إلى المصدر بالاسم")
+
+    # Alaa's absolute rule, checked on the output itself and failing closed:
+    # no politics, no sectarianism, no attack on a named person. The politics and
+    # sectarian half uses the same prefix-aware matcher as the picker (so "للحرب"
+    # and "الرئيسية" are told apart), and the accusation half is a word check.
+    finished = title + " " + x_post + " " + fb_post
+    blocked = picker.excluded_match(finished)
+    if blocked:
+        category, term = blocked
+        problems.append(f"النص يدخل في باب {category} («{term}») فلا يُنشر")
+    words = picker.words_of(finished)
+    accusation_hit = next(
+        (term for term in ACCUSATION_TERMS if picker.normalize(term) in words or picker.normalize(term) in picker.normalize(finished)),
+        None,
+    )
+    if accusation_hit:
+        problems.append(f"النص يتهم أو يهاجم شخصًا («{accusation_hit}») فلا يُنشر")
 
     # The output backstop runs on the finished text, not on the topic.
     for label, terms in OUTPUT_BACKSTOPS:
