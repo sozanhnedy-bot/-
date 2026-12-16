@@ -104,7 +104,11 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 long durationMs = image ? request.getImageDurationSeconds() * 1000L : probeDurationMs(path);
                 if (durationMs <= 0L) throw new IllegalStateException("Could not determine media duration: " + uri);
                 boolean hasAudio = !image && hasAudio(path);
-                inputs.add(new MediaInput(path, image, durationMs, hasAudio, index++));
+                // Still images are decoded by Android and handed to ffmpeg as raw pixels: this
+                // ffmpeg build has no PNG decoder (it is compiled with --disable-zlib), so a PNG
+                // chosen from the phone would fail exactly like the card overlay did.
+                File rawStill = image ? writeRawStill(work, uri, index, request) : null;
+                inputs.add(new MediaInput(path, image, durationMs, hasAudio, index++, rawStill));
                 totalMs += durationMs;
             }
             if (totalMs <= 0L) throw new IllegalStateException("The selected media has no duration.");
@@ -122,13 +126,17 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             List<String> args = new ArrayList<>();
             args.add("-y");
             for (MediaInput input : inputs) {
-                if (input.image) {
-                    args.add("-f"); args.add("image2");
-                    args.add("-loop"); args.add("1");
+                if (input.rawStill != null) {
+                    args.add("-f"); args.add("rawvideo");
+                    args.add("-pix_fmt"); args.add("rgba");
+                    args.add("-s"); args.add(request.getWidth() + "x" + request.getHeight());
                     args.add("-framerate"); args.add(FPS);
+                    args.add("-stream_loop"); args.add("-1");
                     args.add("-t"); args.add(seconds(input.durationMs));
+                    args.add("-i"); args.add(input.rawStill.getAbsolutePath());
+                } else {
+                    args.add("-i"); args.add(input.path);
                 }
-                args.add("-i"); args.add(input.path);
             }
             int nextInput = inputs.size();
             int narrationIndex = -1;
@@ -320,6 +328,45 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             throw new IllegalStateException("FFmpeg failed during " + stage + ":\n" + lastLines(full, 25)
                     + "\n(الملف الكامل: " + log.getAbsolutePath() + ")");
         }
+    }
+
+    /** Decode a chosen still with Android and write one opaque RGBA frame that ffmpeg can read as rawvideo. */
+    private File writeRawStill(File work, Uri uri, int index, VideoExportRequest request) throws Exception {
+        int width = request.getWidth(), height = request.getHeight();
+        Bitmap source;
+        try (java.io.InputStream in = context.getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new IllegalStateException("Could not open the selected image: " + uri);
+            source = BitmapFactory.decodeStream(in);
+        }
+        if (source == null) throw new IllegalStateException("Could not decode the selected image: " + uri);
+        Bitmap frame = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        try {
+            Canvas canvas = new Canvas(frame);
+            canvas.drawColor(Color.BLACK);
+            float scale = Math.max(width / (float) source.getWidth(), height / (float) source.getHeight());
+            float drawWidth = source.getWidth() * scale, drawHeight = source.getHeight() * scale;
+            RectF target = new RectF((width - drawWidth) / 2f, (height - drawHeight) / 2f,
+                    (width + drawWidth) / 2f, (height + drawHeight) / 2f);
+            canvas.drawBitmap(source, null, target, new Paint(Paint.FILTER_BITMAP_FLAG));
+        } finally {
+            source.recycle();
+        }
+        File raw = new File(work, "still-" + index + ".raw");
+        byte[] pixels = new byte[width * height * 4];
+        try {
+            java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(pixels);
+            frame.copyPixelsToBuffer(buffer);
+        } finally {
+            frame.recycle();
+        }
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(raw)) {
+            out.write(pixels);
+            out.flush();
+        }
+        if (!raw.isFile() || raw.length() < (long) width * height * 4) {
+            throw new IllegalStateException("Could not prepare the selected image: " + raw.getAbsolutePath());
+        }
+        return raw;
     }
 
     private File renderOverlayFrames(File work, VideoExportRequest request) throws Exception {
@@ -538,9 +585,10 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         final long durationMs;
         final boolean hasAudio;
         final int index;
-        MediaInput(String path, boolean image, long durationMs, boolean hasAudio, int index) {
+        final File rawStill;
+        MediaInput(String path, boolean image, long durationMs, boolean hasAudio, int index, File rawStill) {
             this.path = path; this.image = image; this.durationMs = durationMs;
-            this.hasAudio = hasAudio; this.index = index;
+            this.hasAudio = hasAudio; this.index = index; this.rawStill = rawStill;
         }
     }
 }
