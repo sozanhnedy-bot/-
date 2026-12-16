@@ -524,8 +524,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         head.draw(canvas);
         canvas.restore();
         if (cap != null) {
+            float capTop = headTop + head.getHeight() + card.textGap;
+            if (card.textAnchoredTop) {
+                capTop = Math.max(capTop, card.captionBottom - cap.getHeight());
+            }
             canvas.save();
-            canvas.translate(card.textLeft, headTop + head.getHeight() + card.textGap);
+            canvas.translate(card.textLeft, capTop);
             cap.draw(canvas);
             canvas.restore();
         }

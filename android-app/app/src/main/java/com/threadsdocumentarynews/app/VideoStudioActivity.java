@@ -890,6 +890,9 @@ public final class VideoStudioActivity extends Activity {
                     cardLayout.textRight, headlineTop + headlineLayout.getHeight()));
             if (captionHeight > 0f) {
                 float captionTop = headlineTop + headlineLayout.getHeight() + cardLayout.textGap;
+                if (cardLayout.textAnchoredTop) {
+                    captionTop = Math.max(captionTop, cardLayout.captionBottom - captionHeight);
+                }
                 drawCenteredLayout(canvas, lowerThirdLayout, new RectF(cardLayout.textLeft, captionTop,
                         cardLayout.textRight, captionTop + captionHeight));
             }

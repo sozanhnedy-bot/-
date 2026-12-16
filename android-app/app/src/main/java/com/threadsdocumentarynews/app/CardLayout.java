@@ -24,7 +24,7 @@ public final class CardLayout {
     public final float brandLeft, brandTop, brandRight, brandBottom;
     public final float photoLeft, photoTop, photoRight, photoBottom;
     public final float badgeLeft, badgeTop, badgeRight, badgeBottom;
-    public final float textLeft, textRight, textTop, textBottom, textGap;
+    public final float textLeft, textRight, textTop, textBottom, captionBottom, textGap;
     public final boolean textAnchoredTop;
     public final float footerTop;
 
@@ -62,6 +62,7 @@ public final class CardLayout {
             footerTop = cardBottom - 0.075f * s;
             textBottom = footerTop - 0.022f * s;
             textTop = 0f;
+            captionBottom = 0f;
             textAnchoredTop = false;
             textLeft = brandLeft; textRight = brandRight;
 
@@ -89,7 +90,7 @@ public final class CardLayout {
             brandLeft = cardLeft + pad; brandRight = cardRight - pad;
             brandTop = cardTop + pad; brandBottom = brandTop + 0.050f * s;
 
-            headlineSize = 0.056f * s;      // was 0.052s: a 16:9 card is small on a phone
+            headlineSize = 0.062f * s;      // a three-line headline has to fill the column
             captionSize = 0.030f * s;
             tickerSize = 0.026f * s;
             brandSize = 0.024f * s;
@@ -108,7 +109,10 @@ public final class CardLayout {
 
             textLeft = cardLeft + pad;
             textRight = photoLeft - 0.030f * s;
-            textTop = photoTop;             // aligned with the photo, slack falls under the source line
+            // Headline pinned to the top of the column and the credit pinned to its foot, so the
+            // space between them is structural instead of one void under a crowded block.
+            textTop = photoTop;
+            captionBottom = photoBottom;
             textBottom = 0f;
             textAnchoredTop = true;
 
