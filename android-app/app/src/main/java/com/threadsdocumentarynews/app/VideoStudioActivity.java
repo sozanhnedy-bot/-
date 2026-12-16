@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Color;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
@@ -16,6 +18,7 @@ import android.media.AudioAttributes;
 import android.media.MediaMetadataRetriever;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.OpenableColumns;
@@ -43,6 +46,8 @@ import androidx.media3.effect.CanvasOverlay;
 import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -75,6 +80,8 @@ public final class VideoStudioActivity extends Activity {
     private Spinner colorPaletteSpinner;
     private Spinner resolutionSpinner;
     private TextView mediaList;
+    private LinearLayout mediaListBox;
+    private final ExecutorService thumbnails = Executors.newSingleThreadExecutor();
     private TextView audioName;
     private TextView musicName;
     private TextView status;
@@ -166,7 +173,10 @@ public final class VideoStudioActivity extends Activity {
         mediaList = text("لم تُختر صور أو مقاطع بعد.", 13, MUTED, false);
         mediaList.setPadding(dp(12), dp(9), dp(12), dp(9));
         mediaList.setBackgroundColor(Color.rgb(27, 28, 35));
-        form.addView(mediaList, params(-1, -2, 0, 0, 0, 10));
+        form.addView(mediaList, params(-1, -2, 0, 0, 0, 6));
+        mediaListBox = new LinearLayout(this);
+        mediaListBox.setOrientation(LinearLayout.VERTICAL);
+        form.addView(mediaListBox, params(-1, -2, 0, 0, 0, 10));
 
         addLabel(form, "مدة عرض كل صورة");
         String[] durations = new String[29];
@@ -328,9 +338,13 @@ public final class VideoStudioActivity extends Activity {
     }
 
     private void addPickedUri(Uri uri, int flags) {
-        if (uri == null || mediaUris.contains(uri)) return;
-        String type = getContentResolver().getType(uri);
+        if (uri == null) return;
         String name = displayName(uri);
+        if (mediaUris.contains(uri)) {
+            setStatus("«" + name + "» موجود في القائمة بالفعل.", MUTED);
+            return;
+        }
+        String type = getContentResolver().getType(uri);
         // Some providers (WhatsApp, Drive, several Samsung pickers) report no MIME type or
         // application/octet-stream for a perfectly good photo, so fall back to the extension
         // and say why when a file really cannot be used, instead of dropping it silently.
@@ -342,7 +356,61 @@ public final class VideoStudioActivity extends Activity {
             return;
         }
         persistReadPermission(uri, flags);
+        String rejection = unreadableReason(uri, name);
+        if (rejection != null) {
+            setStatus(rejection, RED);
+            return;
+        }
         mediaUris.add(uri);
+    }
+
+    /**
+     * Reads the file once and returns null when it can be used, or a sentence that names the file,
+     * the format and the reason. A file is never dropped silently.
+     */
+    private String unreadableReason(Uri uri, String name) {
+        String ext = extensionOf(name);
+        if (looksLikeImage(name) || (getContentResolver().getType(uri) != null
+                && getContentResolver().getType(uri).startsWith("image/"))) {
+            if ((ext.equals("heic") || ext.equals("heif")) && Build.VERSION.SDK_INT < 28) {
+                return "«" + name + "» بصيغة HEIC، وأندرويد " + Build.VERSION.SDK_INT
+                        + " مش بيفك الصيغة دي. المشكلة في نسخة النظام على الجهاز مش في التطبيق: HEIC محتاج أندرويد 9 أو أحدث.";
+            }
+            if (ext.equals("avif") && Build.VERSION.SDK_INT < 31) {
+                return "«" + name + "» بصيغة AVIF، وأندرويد " + Build.VERSION.SDK_INT
+                        + " مش بيفكها. المشكلة في نسخة النظام: AVIF محتاج أندرويد 12 أو أحدث.";
+            }
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                BitmapFactory.decodeStream(in, null, bounds);
+            } catch (Exception exc) {
+                return "تعذر فتح «" + name + "»: " + exc.getClass().getSimpleName() + ". جرّب تختاره من مكان تاني على الجهاز.";
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+                return "تعذر قراءة «" + name + "» كصورة" + (ext.isEmpty() ? "" : " (" + ext + ")")
+                        + ". الملف تالف أو صيغته مش مدعومة على هذا الجهاز.";
+            }
+            return null;
+        }
+        if (looksLikeVideo(name) || (getContentResolver().getType(uri) != null
+                && getContentResolver().getType(uri).startsWith("video/"))) {
+            MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+            try {
+                retriever.setDataSource(this, uri);
+                String duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+                if (duration == null || Long.parseLong(duration) <= 0L) {
+                    return "«" + name + "» اتفتح لكن من غير مدة معروفة، فمش ممكن يستخدم في الفيديو.";
+                }
+                return null;
+            } catch (Exception exc) {
+                return "تعذر قراءة «" + name + "»" + (ext.isEmpty() ? "" : " (" + ext + ")")
+                        + ": " + exc.getClass().getSimpleName() + ". الملف تالف أو ترميزه مش مدعوم.";
+            } finally {
+                try { retriever.release(); } catch (Exception ignored) { }
+            }
+        }
+        return null;
     }
 
     private static String extensionOf(String name) {
@@ -354,13 +422,14 @@ public final class VideoStudioActivity extends Activity {
     private static boolean looksLikeImage(String name) {
         String ext = extensionOf(name);
         return ext.equals("jpg") || ext.equals("jpeg") || ext.equals("png") || ext.equals("webp")
-                || ext.equals("heic") || ext.equals("heif") || ext.equals("bmp") || ext.equals("gif");
+                || ext.equals("heic") || ext.equals("heif") || ext.equals("bmp") || ext.equals("gif")
+                || ext.equals("avif") || ext.equals("tif") || ext.equals("tiff");
     }
 
     private static boolean looksLikeVideo(String name) {
         String ext = extensionOf(name);
         return ext.equals("mp4") || ext.equals("mov") || ext.equals("m4v") || ext.equals("3gp")
-                || ext.equals("mkv") || ext.equals("webm");
+                || ext.equals("mkv") || ext.equals("webm") || ext.equals("avi") || ext.equals("ts");
     }
 
     private void persistReadPermission(Uri uri, int flags) {
@@ -382,6 +451,100 @@ public final class VideoStudioActivity extends Activity {
         }
         mediaList.setText(names.toString().trim());
         mediaList.setTextColor(WHITE);
+        if (mediaListBox == null) return;
+        mediaListBox.removeAllViews();
+        for (int i = 0; i < mediaUris.size(); i++) {
+            mediaListBox.addView(mediaRow(i, mediaUris.get(i)));
+        }
+    }
+
+    /** One chosen file: a thumbnail, its name and position, and the three things he can do to it. */
+    private View mediaRow(final int position, final Uri uri) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(8), dp(6), dp(8), dp(6));
+        row.setBackground(roundRect(CARD, Color.rgb(52, 54, 63), 12));
+
+        ImageView thumb = new ImageView(this);
+        thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        thumb.setBackgroundColor(Color.rgb(27, 28, 35));
+        row.addView(thumb, new LinearLayout.LayoutParams(dp(44), dp(44)));
+
+        TextView label = new TextView(this);
+        label.setText((position + 1) + ". " + displayName(uri));
+        label.setTextColor(WHITE);
+        label.setTextSize(12);
+        label.setMaxLines(2);
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1f);
+        labelParams.setMargins(dp(8), 0, dp(8), 0);
+        row.addView(label, labelParams);
+
+        Button up = tinyButton("▲");
+        up.setEnabled(position > 0);
+        up.setOnClickListener(v -> moveMedia(position, position - 1));
+        row.addView(up);
+        Button down = tinyButton("▼");
+        down.setEnabled(position < mediaUris.size() - 1);
+        down.setOnClickListener(v -> moveMedia(position, position + 1));
+        row.addView(down);
+        Button remove = tinyButton("✕");
+        remove.setOnClickListener(v -> {
+            if (position < mediaUris.size()) {
+                String name = displayName(mediaUris.get(position));
+                mediaUris.remove(position);
+                updateMediaList();
+                setStatus("تم حذف «" + name + "» من القائمة.", MUTED);
+            }
+        });
+        row.addView(remove);
+
+        loadThumbnail(uri, thumb);
+        return row;
+    }
+
+    private Button tinyButton(String label) {
+        Button button = new Button(this);
+        button.setText(label);
+        button.setTextSize(13);
+        button.setTextColor(WHITE);
+        button.setBackground(roundRect(Color.rgb(31, 33, 41), Color.rgb(52, 54, 63), 8));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(34), dp(34));
+        params.setMargins(dp(2), 0, dp(2), 0);
+        button.setLayoutParams(params);
+        return button;
+    }
+
+    private void moveMedia(int from, int to) {
+        if (from < 0 || to < 0 || from >= mediaUris.size() || to >= mediaUris.size()) return;
+        Uri moved = mediaUris.remove(from);
+        mediaUris.add(to, moved);
+        updateMediaList();
+        setStatus("تم تغيير الترتيب: «" + displayName(moved) + "» بقى رقم " + (to + 1) + ".", MUTED);
+    }
+
+    /** Thumbnails are decoded off the UI thread and downsampled, so a large HEIC cannot stall the screen. */
+    private void loadThumbnail(final Uri uri, final ImageView target) {
+        thumbnails.execute(() -> {
+            Bitmap bitmap = null;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                BitmapFactory.Options bounds = new BitmapFactory.Options();
+                bounds.inJustDecodeBounds = true;
+                BitmapFactory.decodeStream(in, null, bounds);
+                int sample = 1;
+                int longest = Math.max(bounds.outWidth, bounds.outHeight);
+                while (longest / sample > 160) sample *= 2;
+                BitmapFactory.Options options = new BitmapFactory.Options();
+                options.inSampleSize = sample;
+                try (InputStream again = getContentResolver().openInputStream(uri)) {
+                    bitmap = BitmapFactory.decodeStream(again, null, options);
+                }
+            } catch (Exception ignored) {
+                bitmap = null;
+            }
+            final Bitmap loaded = bitmap;
+            runOnUiThread(() -> { if (loaded != null) target.setImageBitmap(loaded); });
+        });
     }
 
     private void previewFirstMedia() {
@@ -1057,11 +1220,22 @@ public final class VideoStudioActivity extends Activity {
 
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
 
+    /** A rounded card background, the same shape the rest of the studio uses. */
+    private android.graphics.drawable.Drawable roundRect(int fill, int stroke, int radiusDp) {
+        android.graphics.drawable.GradientDrawable shape = new android.graphics.drawable.GradientDrawable();
+        shape.setColor(fill);
+        shape.setCornerRadius(dp(radiusDp));
+        shape.setStroke(Math.max(1, dp(1)), stroke);
+        return shape;
+    }
+
+
     @Override protected void onDestroy() {
         if (exporting && exportEngine != null) {
             try { exportEngine.cancel(); } catch (Exception ignored) { }
         }
         stopVideo();
+        thumbnails.shutdownNow();
         if (audioTester != null) { audioTester.release(); audioTester = null; }
         super.onDestroy();
     }
