@@ -107,40 +107,10 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             }
             if (totalMs <= 0L) throw new IllegalStateException("The selected media has no duration.");
 
-            List<File> videoSegments = new ArrayList<>();
-            List<File> audioSegments = new ArrayList<>();
-            long completedDuration = 0L;
-            for (MediaInput input : inputs) {
-                checkCancelled();
-                File video = new File(work, "video-" + input.index + ".mp4");
-                String videoCommand = segmentCommand(input, request, video);
-                execute(videoCommand, "video segment " + (input.index + 1));
-                videoSegments.add(video);
-
-                File audio = new File(work, "audio-" + input.index + ".wav");
-                if (input.hasAudio) {
-                    execute("-y -i " + q(input.path) + " -map 0:a:0 -vn -t "
-                            + seconds(input.durationMs) + " -af "
-                            + q("aresample=48000, aformat=sample_fmts=s16:channel_layouts=stereo,apad,atrim=duration=" + seconds(input.durationMs))
-                            + " -ac 2 -ar 48000 -c:a pcm_s16le " + q(audio.getAbsolutePath()),
-                            "source audio " + (input.index + 1));
-                } else {
-                    execute("-y -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 -t "
-                            + seconds(input.durationMs) + " -c:a pcm_s16le " + q(audio.getAbsolutePath()),
-                            "silent audio " + (input.index + 1));
-                }
-                audioSegments.add(audio);
-                completedDuration += input.durationMs;
-                progress(callback, 5 + (int) (completedDuration * 55L / totalMs));
-            }
-
-            File concatList = new File(work, "video-list.txt");
-            writeConcatList(concatList, videoSegments);
-            File joinedVideo = new File(work, "joined-video.mp4");
-            execute("-y -f concat -safe 0 -i " + q(concatList.getAbsolutePath())
-                    + " -c copy -movflags +faststart " + q(joinedVideo.getAbsolutePath()), "join video segments");
-            progress(callback, 65);
-
+            // One encode, not two: every source goes into a single ffmpeg pass that scales and
+            // trims each input, concatenates them in the filter graph, lays the card overlay on top
+            // and encodes once. The old path encoded every segment, joined them, then re-encoded the
+            // whole video again for the overlay.
             File overlayDirectory = new File(work, "news-overlays");
             renderOverlayFrames(overlayDirectory, request);
             // ffmpeg reads the overlay as an image2 sequence. Prove the frames exist before muxing:
@@ -156,16 +126,20 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 throw new IllegalStateException("Overlay frame " + overlayFrames[0].getName() + " is empty (" + firstFrameBytes + " bytes).");
             }
             String overlayPattern = new File(overlayDirectory, "overlay-%03d.png").getAbsolutePath();
-            File audioList = new File(work, "audio-list.txt");
-            writeConcatList(audioList, audioSegments);
-            File joinedAudio = new File(work, "joined-audio.wav");
-            execute("-y -f concat -safe 0 -i " + q(audioList.getAbsolutePath())
-                    + " -c:a pcm_s16le " + q(joinedAudio.getAbsolutePath()), "join source audio");
+            progress(callback, 15);
 
             List<String> args = new ArrayList<>();
-            args.add("-y"); args.add("-i"); args.add(joinedVideo.getAbsolutePath());
-            args.add("-i"); args.add(joinedAudio.getAbsolutePath());
-            int nextInput = 2;
+            args.add("-y");
+            for (MediaInput input : inputs) {
+                if (input.image) {
+                    args.add("-f"); args.add("image2");
+                    args.add("-loop"); args.add("1");
+                    args.add("-framerate"); args.add(FPS);
+                    args.add("-t"); args.add(seconds(input.durationMs));
+                }
+                args.add("-i"); args.add(input.path);
+            }
+            int nextInput = inputs.size();
             int narrationIndex = -1;
             int musicIndex = -1;
             if (request.getNarrationUri() != null) {
@@ -184,29 +158,50 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             args.add("-stream_loop"); args.add("-1");
             args.add("-i"); args.add(overlayPattern);
 
+            String geometry = "scale=" + request.getWidth() + ":" + request.getHeight()
+                    + ":force_original_aspect_ratio=increase,crop=" + request.getWidth() + ":" + request.getHeight()
+                    + ",setsar=1,fps=" + FPS;
             StringBuilder graph = new StringBuilder();
-            graph.append("[0:v][").append(overlayIndex)
+            for (MediaInput input : inputs) {
+                graph.append('[').append(input.index).append(":v]").append(geometry)
+                        .append(",trim=duration=").append(seconds(input.durationMs))
+                        .append(",setpts=PTS-STARTPTS[v").append(input.index).append("];");
+            }
+            for (MediaInput input : inputs) graph.append("[v").append(input.index).append(']');
+            graph.append("concat=n=").append(inputs.size()).append(":v=1:a=0[vcat];");
+            graph.append("[vcat][").append(overlayIndex)
                     .append(":v]overlay=0:0:shortest=1,format=yuv420p[vout];");
+            for (MediaInput input : inputs) {
+                if (input.hasAudio) {
+                    graph.append('[').append(input.index).append(":a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration=")
+                            .append(seconds(input.durationMs)).append(",asetpts=PTS-STARTPTS[a")
+                            .append(input.index).append("];");
+                } else {
+                    graph.append("anullsrc=channel_layout=stereo:sample_rate=48000,atrim=duration=")
+                            .append(seconds(input.durationMs)).append(",asetpts=PTS-STARTPTS[a")
+                            .append(input.index).append("];");
+                }
+            }
+            for (MediaInput input : inputs) graph.append("[a").append(input.index).append(']');
+            graph.append("concat=n=").append(inputs.size()).append(":v=0:a=1[src];");
+
             List<String> audioLabels = new ArrayList<>();
-            graph.append("[1:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration=")
-                    .append(seconds(totalMs)).append("[src]");
             audioLabels.add("[src]");
             if (narrationIndex >= 0) {
-                graph.append(";[").append(narrationIndex)
+                graph.append('[').append(narrationIndex)
                         .append(":a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration=")
-                        .append(seconds(totalMs)).append("[narr]");
+                        .append(seconds(totalMs)).append("[narr];");
                 audioLabels.add("[narr]");
             }
             if (musicIndex >= 0) {
-                graph.append(";[").append(musicIndex).append(":a]aresample=48000,volume=")
+                graph.append('[').append(musicIndex).append(":a]aresample=48000,volume=")
                         .append(String.format(Locale.US, "%.3f", request.getMusicGain()))
                         .append(",afade=t=out:st=").append(seconds(Math.max(0L, totalMs - 2000L)))
                         .append(":d=").append(seconds(Math.min(2000L, totalMs)))
                         .append(",aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration=")
-                        .append(seconds(totalMs)).append("[music]");
+                        .append(seconds(totalMs)).append("[music];");
                 audioLabels.add("[music]");
             }
-            graph.append(';');
             for (String label : audioLabels) graph.append(label);
             graph.append("amix=inputs=").append(audioLabels.size())
                     .append(":duration=longest:dropout_transition=0,alimiter=limit=0.95,aresample=48000[aout]");
@@ -219,8 +214,9 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     .append(" -c:v libx264 -preset ultrafast -b:v 6M -r ").append(FPS)
                     .append(" -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2")
                     .append(" -movflags +faststart -shortest -f mp4 ").append(q(stagedOutput.getAbsolutePath()));
-            execute(command.toString(), "final MP4 mux (overlay: " + overlayFrames.length
+            execute(command.toString(), "single-pass MP4 export (overlay: " + overlayFrames.length
                     + " frames from " + overlayPattern + ", first frame " + firstFrameBytes + " bytes)");
+            progress(callback, 90);
             checkCancelled();
             if (!stagedOutput.isFile() || stagedOutput.length() < 1024L) {
                 throw new IllegalStateException("FFmpeg completed without producing a valid MP4.");
