@@ -45,7 +45,8 @@ jobs:
             --disable-arch-x86 \
             --disable-arch-x86-64 \
             --enable-gpl \
-            --enable-lib-x264
+            --enable-lib-x264 \
+            --enable-lib-android-media-codec
 
       - name: Verify generated AAR and native ABI
         shell: bash
@@ -56,7 +57,7 @@ jobs:
           unzip -l "$AAR" | grep -q 'jni/arm64-v8a/'
           unzip -p "$AAR" jni/arm64-v8a/libavcodec.so > /tmp/ffmpeg-libavcodec.so
           strings /tmp/ffmpeg-libavcodec.so | grep -Fq -- '--enable-libx264'
-          strings /tmp/ffmpeg-libavcodec.so | grep -Fq -- '--disable-mediacodec'
+          strings /tmp/ffmpeg-libavcodec.so | grep -Fq -- '--enable-mediacodec'
           echo "FFmpegKitNext AAR: $AAR"
           echo "Verified arm64-v8a, libx264 enabled, and MediaCodec disabled."
 
