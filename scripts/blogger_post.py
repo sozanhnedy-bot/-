@@ -614,6 +614,52 @@ def record_publication(state: dict, report: dict, post: dict, now: datetime) -> 
     return state
 
 
+def record_editor_handoff(state: dict, report: dict, prepared_at: str, now: datetime) -> dict:
+    """A staged piece enters the duplicate check here. The editor is the only publishing path now,
+    so without this every piece the editor route produces is invisible to the next run and the same
+    story gets picked again."""
+    entry = {
+        "id": "pending:" + str(prepared_at),
+        "url": "",
+        "title": str(report.get("title") or ""),
+        "primary_url": str(report.get("primary_url") or ""),
+        "source_urls": [url for url in report.get("source_urls") or [] if isinstance(url, str)],
+        "published_at": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+    }
+    published = [item for item in state.get("published", []) if isinstance(item, dict)
+                 and str(item.get("primary_url") or "") != entry["primary_url"]]
+    published.insert(0, entry)
+    state["published"] = published[:MAX_STATE_ENTRIES]
+    state["schema_version"] = state.get("schema_version", 1)
+    state["updated_at"] = entry["published_at"]
+    return state
+
+
+def reconcile_editor_route(state: dict, feed_url: str, now: datetime) -> dict:
+    """A staged piece that has since appeared in the feed gets its real id and url."""
+    staged = [item for item in state.get("published", [])
+              if isinstance(item, dict) and str(item.get("id") or "").startswith("pending:")]
+    if not staged:
+        return state
+    try:
+        entries = fetch_feed_entries(feed_url)
+    except Exception as exc:
+        print(f"[blogger] feed read failed while reconciling: {type(exc).__name__}")
+        return state
+    changed = False
+    for entry in staged:
+        wanted = normalise_title(entry.get("title"))
+        for item in entries:
+            if wanted and normalise_title(item.get("title")) == wanted:
+                entry["id"] = str(item.get("id") or entry["id"])
+                entry["url"] = str(item.get("url") or "")
+                changed = True
+                break
+    if changed:
+        state["updated_at"] = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+    return state
+
+
 def note(message: str) -> None:
     print(message)
     if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -642,6 +688,7 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     news = json.loads(NEWS_PATH.read_text(encoding="utf-8")) if NEWS_PATH.is_file() else {"items": []}
     state = load_state()
+    state = reconcile_editor_route(state, credentials["feed_url"], now)
     used = published_source_urls(state)
     if REPORTS_PATH.is_file():
         try:
@@ -796,6 +843,9 @@ def main() -> int:
         }
         PENDING_PATH.parent.mkdir(parents=True, exist_ok=True)
         PENDING_PATH.write_text(json.dumps(prepared, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        state = record_editor_handoff(state, cleaned, prepared["prepared_at"], now)
+        STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"title": prepared["title"], "labels": prepared["labels"],
                           "image": prepared["image_source_url"], "caption": prepared["image_caption"]},
                          ensure_ascii=False, indent=2))
