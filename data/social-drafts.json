@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-16T09:07:18Z",
+  "generated_at": "2026-12-16T16:10:52Z",
   "gate": "closed",
-  "gate_reason": "محاولة قبل أقل من 45 دقيقة",
+  "gate_reason": "فشل نداء النموذج (RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more)",
   "items": []
 }
