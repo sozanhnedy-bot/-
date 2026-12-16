@@ -11,7 +11,9 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
+import android.graphics.LinearGradient;
 import android.graphics.Path;
+import android.graphics.Shader;
 import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.media.AudioAttributes;
@@ -413,6 +415,14 @@ public final class VideoStudioActivity extends Activity {
         return null;
     }
 
+    /** "تنزيل (3).png" is the name the browser gave the download, not a label worth showing. */
+    private String friendlyName(Uri uri, int position) {
+        String raw = displayName(uri);
+        String ext = extensionOf(raw);
+        String kind = looksLikeVideo(raw) ? "فيديو" : "صورة";
+        return kind + " " + (position + 1) + (ext.isEmpty() ? "" : " · " + ext);
+    }
+
     private static String extensionOf(String name) {
         if (name == null) return "";
         int dot = name.lastIndexOf('.');
@@ -447,7 +457,7 @@ public final class VideoStudioActivity extends Activity {
         }
         StringBuilder names = new StringBuilder("الملفات المختارة بالترتيب:\n");
         for (int i = 0; i < mediaUris.size(); i++) {
-            names.append(i + 1).append(". ").append(displayName(mediaUris.get(i))).append('\n');
+            names.append(i + 1).append(". ").append(friendlyName(mediaUris.get(i), i)).append('\n');
         }
         mediaList.setText(names.toString().trim());
         mediaList.setTextColor(WHITE);
@@ -472,7 +482,7 @@ public final class VideoStudioActivity extends Activity {
         row.addView(thumb, new LinearLayout.LayoutParams(dp(44), dp(44)));
 
         TextView label = new TextView(this);
-        label.setText((position + 1) + ". " + displayName(uri));
+        label.setText((position + 1) + ". " + friendlyName(uri, position));
         label.setTextColor(WHITE);
         label.setTextSize(12);
         label.setMaxLines(2);
@@ -798,6 +808,7 @@ public final class VideoStudioActivity extends Activity {
         private int canvasHeight;
         private StaticLayout headlineLayout;
         private StaticLayout lowerThirdLayout;
+        private CardLayout cardLayout;
         private final Paint shapePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint tickerPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint blackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -823,10 +834,12 @@ public final class VideoStudioActivity extends Activity {
             super.setCanvasSize(width, height);
             canvasWidth = width;
             canvasHeight = height;
-            float shortSide = Math.min(width, height);
-            headlineLayout = makeTextLayout(headline, shortSide * 0.052f, width * 0.74f, 3, palette.ink);
-            lowerThirdLayout = makeTextLayout(lowerThird, shortSide * 0.029f, width * 0.74f, 2, palette.ink);
-            tickerPaint.setTextSize(shortSide * 0.026f);
+            cardLayout = CardLayout.of(width, height);
+            headlineLayout = makeTextLayout(headline, cardLayout.headlineSize, cardLayout.textWidth(),
+                    cardLayout.headlineMaxLines, palette.ink);
+            lowerThirdLayout = makeTextLayout(lowerThird, cardLayout.captionSize, cardLayout.textWidth(),
+                    cardLayout.captionMaxLines, palette.ink);
+            tickerPaint.setTextSize(cardLayout.tickerSize);
         }
 
         @Override public void onDraw(Canvas canvas, long presentationTimeUs) {
@@ -839,44 +852,50 @@ public final class VideoStudioActivity extends Activity {
 
             canvas.drawColor(palette.background);
             drawPulseCircles(canvas, presentationTimeUs, new RectF(0, 0, width, height), shortSide);
-            RectF card = new RectF(width * 0.075f, height * 0.105f, width * 0.925f, height * 0.89f);
+            RectF card = new RectF(cardLayout.cardLeft, cardLayout.cardTop, cardLayout.cardRight, cardLayout.cardBottom);
             shapePaint.setColor(Color.argb(58, 0, 0, 0));
-            canvas.drawRoundRect(new RectF(card.left, card.top + shortSide * 0.018f, card.right, card.bottom + shortSide * 0.018f), shortSide * 0.045f, shortSide * 0.045f, shapePaint);
+            canvas.drawRoundRect(new RectF(card.left, card.top + shortSide * 0.018f, card.right, card.bottom + shortSide * 0.018f), cardLayout.corner, cardLayout.corner, shapePaint);
             shapePaint.setColor(palette.card);
-            canvas.drawRoundRect(card, shortSide * 0.045f, shortSide * 0.045f, shapePaint);
+            canvas.drawRoundRect(card, cardLayout.corner, cardLayout.corner, shapePaint);
 
-            RectF brandBox = new RectF(width * 0.15f, height * 0.14f, width * 0.85f, height * 0.198f);
+            RectF brandBox = new RectF(cardLayout.brandLeft, cardLayout.brandTop, cardLayout.brandRight, cardLayout.brandBottom);
             shapePaint.setColor(palette.softPanel);
             canvas.drawRoundRect(brandBox, shortSide * 0.018f, shortSide * 0.018f, shapePaint);
             tickerPaint.setColor(palette.ink);
             tickerPaint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
             tickerPaint.setTextAlign(Paint.Align.CENTER);
-            tickerPaint.setTextSize(shortSide * 0.028f);
-            canvas.drawText("WORLD NEWS  •  أخبار العالم", brandBox.centerX(), brandBox.centerY() + shortSide * 0.010f, tickerPaint);
+            tickerPaint.setTextSize(cardLayout.brandSize);
+            canvas.drawText("WORLD NEWS  •  أخبار العالم", brandBox.centerX(), brandBox.centerY() + cardLayout.brandSize * 0.36f, tickerPaint);
 
-            RectF photo = new RectF(width * 0.145f, height * 0.218f, width * 0.855f, height * 0.493f);
+            RectF photo = new RectF(cardLayout.photoLeft, cardLayout.photoTop, cardLayout.photoRight, cardLayout.photoBottom);
             canvas.drawRoundRect(photo, shortSide * 0.027f, shortSide * 0.027f, photoClearPaint);
             shapePaint.setColor(palette.accent);
             canvas.drawRoundRect(new RectF(photo.left, photo.top, photo.right, photo.top + shortSide * 0.010f), shortSide * 0.005f, shortSide * 0.005f, shapePaint);
 
-            RectF badge = new RectF(width * 0.395f, height * 0.468f, width * 0.605f, height * 0.525f);
+            RectF badge = new RectF(cardLayout.badgeLeft, cardLayout.badgeTop, cardLayout.badgeRight, cardLayout.badgeBottom);
             shapePaint.setColor(Color.argb(38, 0, 0, 0));
-            canvas.drawRoundRect(new RectF(badge.left, badge.top + shortSide * 0.006f, badge.right, badge.bottom + shortSide * 0.006f), shortSide * 0.03f, shortSide * 0.03f, shapePaint);
+            canvas.drawRoundRect(new RectF(badge.left, badge.top + shortSide * 0.006f, badge.right, badge.bottom + shortSide * 0.006f), shortSide * 0.028f, shortSide * 0.028f, shapePaint);
             shapePaint.setColor(palette.card);
-            canvas.drawRoundRect(badge, shortSide * 0.03f, shortSide * 0.03f, shapePaint);
+            canvas.drawRoundRect(badge, shortSide * 0.028f, shortSide * 0.028f, shapePaint);
             tickerPaint.setColor(palette.ink);
-            tickerPaint.setTextSize(shortSide * 0.033f);
-            canvas.drawText(breakingNews ? "عاجل" : "الآن", badge.centerX(), badge.centerY() + shortSide * 0.011f, tickerPaint);
+            tickerPaint.setTextSize(cardLayout.badgeSize);
+            canvas.drawText(breakingNews ? "عاجل" : "الآن", badge.centerX(), badge.centerY() + cardLayout.badgeSize * 0.36f, tickerPaint);
 
-            drawCenteredLayout(canvas, headlineLayout, new RectF(width * 0.13f, height * 0.545f, width * 0.87f, height * 0.738f));
-            if (!lowerThird.isEmpty()) {
-                RectF captionBounds = new RectF(width * 0.15f, height * 0.742f, width * 0.85f, height * 0.822f);
-                drawCenteredLayout(canvas, lowerThirdLayout, captionBounds);
+            float captionHeight = lowerThird.isEmpty() ? 0f : lowerThirdLayout.getHeight();
+            float blockHeight = headlineLayout.getHeight() + (captionHeight > 0f ? captionHeight + cardLayout.textGap : 0f);
+            float blockBottom = cardLayout.textCentered ? cardLayout.textCenterY + blockHeight / 2f : cardLayout.textBottom;
+            float headlineTop = blockBottom - blockHeight;
+            drawCenteredLayout(canvas, headlineLayout, new RectF(cardLayout.textLeft, headlineTop,
+                    cardLayout.textRight, headlineTop + headlineLayout.getHeight()));
+            if (captionHeight > 0f) {
+                float captionTop = headlineTop + headlineLayout.getHeight() + cardLayout.textGap;
+                drawCenteredLayout(canvas, lowerThirdLayout, new RectF(cardLayout.textLeft, captionTop,
+                        cardLayout.textRight, captionTop + captionHeight));
             }
 
-            float footerTop = height * 0.848f;
+            float footerTop = cardLayout.footerTop;
             Path cardClip = new Path();
-            cardClip.addRoundRect(card, shortSide * 0.045f, shortSide * 0.045f, Path.Direction.CW);
+            cardClip.addRoundRect(card, cardLayout.corner, cardLayout.corner, Path.Direction.CW);
             canvas.save();
             canvas.clipPath(cardClip);
             shapePaint.setColor(palette.footer);
@@ -885,17 +904,25 @@ public final class VideoStudioActivity extends Activity {
             canvas.drawRect(card.left, footerTop, card.right, footerTop + shortSide * 0.007f, shapePaint);
             tickerPaint.setTextAlign(Paint.Align.LEFT);
             tickerPaint.setColor(palette.card);
-            tickerPaint.setTextSize(shortSide * 0.026f);
-            String movingText = "  " + ticker + "   •   WORLD NEWS   •   " + ticker + "  ";
+            tickerPaint.setTextSize(cardLayout.tickerSize);
+            String movingText = ticker + "   •   WORLD NEWS   •   ";
             float textWidth = tickerPaint.measureText(movingText);
-            canvas.save();
-            canvas.clipRect(card.left, footerTop, card.right, card.bottom);
-            if (textWidth > 0f) {
-                float offset = VideoTransitionMath.tickerOffset(presentationTimeUs, textWidth, shortSide * 0.09f);
-                float baseline = footerTop + (card.bottom - footerTop) * 0.68f;
-                for (float x = card.right - offset; x > card.left - textWidth; x -= textWidth) canvas.drawText(movingText, x, baseline, tickerPaint);
+            float period = textWidth + cardLayout.tickerGap;
+            if (period > 0f) {
+                float offset = VideoTransitionMath.tickerOffset(presentationTimeUs, period, shortSide * 0.09f);
+                float baseline = footerTop + (card.bottom - footerTop) * 0.62f;
+                RectF footerRect = new RectF(card.left, footerTop, card.right, card.bottom);
+                int layer = canvas.saveLayer(footerRect, null);
+                for (float x = card.right - offset; x > card.left - period; x -= period) canvas.drawText(movingText, x, baseline, tickerPaint);
+                // A word that reaches the edge dissolves instead of being sliced mid-letter.
+                Paint fade = new Paint();
+                fade.setShader(new LinearGradient(footerRect.left, 0f, footerRect.right, 0f,
+                        new int[]{0x00FFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00FFFFFF},
+                        new float[]{0f, cardLayout.tickerFade, 1f - cardLayout.tickerFade, 1f}, Shader.TileMode.CLAMP));
+                fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+                canvas.drawRect(footerRect, fade);
+                canvas.restoreToCount(layer);
             }
-            canvas.restore();
             canvas.restore();
 
             long localTimeUs = 0L;
