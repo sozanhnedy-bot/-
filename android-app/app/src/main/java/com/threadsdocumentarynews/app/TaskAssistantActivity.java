@@ -276,12 +276,9 @@ public final class TaskAssistantActivity extends Activity {
         testNabraButton = secondaryButton("اختبار صوت Nabra المحلي");
         voiceTestCard.addView(testNabraButton, params(-1, dp(48), 0, 0, 0, 6));
         testNabraButton.setOnClickListener(v -> testNabraVoice());
-        voiceModelButton = secondaryButton(LocalAiMedia.voiceReady(this) ? "Nabra جاهز — محلي ومجاني" : "تنزيل Nabra الاحتياطي المجاني (نحو 83 ميغابايت)");
+        voiceModelButton = secondaryButton("الصوت من Gemini فقط — البديل المحلي اتشال من التطبيق");
         voiceTestCard.addView(voiceModelButton, params(-1, dp(48), 0, 0, 0, 7));
-        voiceModelButton.setOnClickListener(v -> {
-            if (LocalAiMedia.voiceReady(this)) setVoiceTestResult("Nabra جاهز للاختبار المحلي دون إنترنت.", GOLD);
-            else confirmVoiceDownload();
-        });
+        voiceModelButton.setOnClickListener(v -> setVoiceTestResult("البديل المحلي اتشال من التطبيق لتخفيف حجمه. الصوت بييجي من Gemini.", MUTED));
         voiceTestStatus = text("لم يبدأ الاختبار بعد. اختر صوتًا ثم اختبر Gemini أو Nabra.", 13, MUTED, false);
         voiceTestStatus.setPadding(dp(12), dp(10), dp(12), dp(10));
         voiceTestStatus.setBackground(rounded(SURFACE_ALT, LINE, 12));
@@ -408,7 +405,7 @@ public final class TaskAssistantActivity extends Activity {
                 mainHandler.post(() -> {
                     if (continueWithVoiceButton != null) continueWithVoiceButton.setEnabled(true);
                     setStatus("لم ينجح إنشاء الصوت، لذلك لم أفتح الفيديو بصوت ناقص: " + userFriendlyAiError(error)
-                            + (LocalAiMedia.voiceReady(this) ? "" : " — نزّل Nabra من بطاقة اختبار الصوت أو اختر فتح الاستوديو بدون تعليق صوتي."), Color.rgb(255, 130, 115));
+                            + " — الصوت بييجي من Gemini بس دلوقتي؛ لو الخدمة واقفة مفيش صوت بديل.", Color.rgb(255, 130, 115));
                 });
             }
         });
@@ -519,7 +516,7 @@ public final class TaskAssistantActivity extends Activity {
         } else {
             addText(health, "نسخة الإنتاج تستخدم Play Integrity بدل Debug App Check.", 13, MUTED, false, 0, 6);
         }
-        addText(health, (LocalAiMedia.voiceReady(this) ? "✓" : "○") + "  Nabra الاحتياطي: " + (LocalAiMedia.voiceReady(this) ? "جاهز دون إنترنت" : "غير منزّل؛ Gemini هو المسار الأول"), 14, LocalAiMedia.voiceReady(this) ? GOLD : MUTED, false, 0, 6);
+        addText(health, "○  الصوت: Gemini فقط — البديل المحلي اتشال من التطبيق لتخفيف الحجم", 14, MUTED, false, 0, 6);
         String savedTopic = getPreferences(MODE_PRIVATE).getString("last_media_topic", "");
         addText(health, (savedTopic.isEmpty() ? "○ لا يوجد مشروع محفوظ" : "✓ آخر مشروع محفوظ: " + savedTopic), 14, savedTopic.isEmpty() ? MUTED : GOLD, false, 0, 0);
         pageContent.addView(health, params(-1, -2, 0, 0, 0, 12));
@@ -726,8 +723,8 @@ public final class TaskAssistantActivity extends Activity {
 
     private void refreshModelButtons() {
         boolean ready = LocalAiMedia.voiceReady(this);
-        if (voiceModelButton != null) voiceModelButton.setText(ready ? "Nabra جاهز — محلي ومجاني" : "تنزيل Nabra الاحتياطي المجاني (نحو 83 ميغابايت)");
-        if (testNabraButton != null) testNabraButton.setText(ready ? "اختبار صوت Nabra المحلي" : "اختبار Nabra — نزّل النموذج أولًا");
+        if (voiceModelButton != null) voiceModelButton.setText("الصوت من Gemini فقط — البديل المحلي اتشال من التطبيق");
+        if (testNabraButton != null) testNabraButton.setVisibility(android.view.View.GONE);
     }
 
     private void confirmVoiceDownload() {
@@ -892,7 +889,7 @@ public final class TaskAssistantActivity extends Activity {
                 } catch (Exception geminiError) {
                     if (!LocalAiMedia.voiceReady(this)) {
                         String reason = geminiError.getMessage() == null ? "Gemini غير متاح أو انتهت الحصة." : geminiError.getMessage();
-                        throw new IllegalStateException(reason + " نزّل Nabra الاحتياطي من الزر إذا أردت صوتًا محليًا دون اتصال.", geminiError);
+                        throw new IllegalStateException(reason + " مفيش صوت بديل محلي في التطبيق دلوقتي.", geminiError);
                     }
                     mainHandler.post(() -> setStatus("Gemini غير متاح أو انتهت حصته؛ يجري التحويل إلى Nabra المحلي…", GOLD));
                     try {
