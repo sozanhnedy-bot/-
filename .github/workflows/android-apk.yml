@@ -47,20 +47,6 @@ jobs:
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
 
-      - name: Cache sherpa-onnx Android library
-        uses: actions/cache@v6
-        with:
-          path: android-app/app/libs/sherpa-onnx-2.0.1.aar
-          key: sherpa-onnx-2.0.1-a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7
-
-      - name: Download pinned sherpa-onnx AAR
-        working-directory: android-app/app/libs
-        run: |
-          curl --fail --location --retry 3 \
-            https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.1/sherpa-onnx-2.0.1.aar \
-            --output sherpa-onnx-2.0.1.aar
-          echo 'a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7  sherpa-onnx-2.0.1.aar' | sha256sum --check
-
       - name: Restore FFmpegKitNext Maven repository
         uses: dawidd6/action-download-artifact@v6
         with:
