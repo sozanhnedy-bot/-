@@ -32,7 +32,7 @@ import java.util.Locale;
  * Landscape editor shell, built to the shape he sent: top bar with the project name, the format
  * and export; a library on the right with a section strip and a grid of preset tiles; the 9:16
  * preview in the middle carrying the same card the export draws; properties on the left; and the
- * timeline strip underneath with a ruler, four tracks, the tool row and the zoom.
+ * timeline strip underneath with a ruler, four tracks and the tool row.
  *
  * Step 1. Everything that cannot change the export yet is drawn inert and says so when tapped,
  * rather than looking live. The export button builds exactly the request the studio screen builds
@@ -81,7 +81,7 @@ public final class EditorActivity extends Activity {
     private int outputW = 1080, outputH = 1920;
     private int selectedClip = -1;
     private LinearLayout clipRow;
-    private TextView infoLine;
+    private TextView infoLine, formatChip;
 
     private final String headline = "";
     private final String caption = "";
@@ -139,7 +139,8 @@ public final class EditorActivity extends Activity {
         bar.addView(title, titleParams);
 
         TextView format = new TextView(this);
-        format.setText("1080×1920   30fps");
+        formatChip = format;
+        format.setText(outputW + "×" + outputH + "   30fps");
         format.setTextColor(MUTED);
         format.setTextSize(11);
         format.setGravity(Gravity.CENTER);
@@ -456,13 +457,6 @@ public final class EditorActivity extends Activity {
         moveRight.setBackground(round(PANEL, 8));
         moveRight.setOnClickListener(v -> moveSelected(1));
         tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
-        TextView zoom = new TextView(this);
-        zoom.setText("−   ──●──   +");
-        zoom.setTextColor(MUTED);
-        zoom.setTextSize(9);
-        zoom.setGravity(Gravity.CENTER);
-        zoom.setBackground(round(INERT, 6));
-        tools.addView(zoom, new LinearLayout.LayoutParams(dp(92), dp(24)));
         strip.addView(tools);
         return strip;
     }
@@ -636,6 +630,7 @@ public final class EditorActivity extends Activity {
     }
 
     private void updateInfoLine() {
+        if (formatChip != null) formatChip.setText(outputW + "×" + outputH + "   30fps");
         if (infoLine == null) return;
         infoLine.setText(outputW + "×" + outputH + "  ·  " + clips.size() + " مقاطع  ·  مقاس 1.0x");
     }
