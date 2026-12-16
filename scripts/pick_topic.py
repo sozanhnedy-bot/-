@@ -200,6 +200,10 @@ def score_item(item: dict, now: datetime, recent_categories: list[str], trend_to
     source = str(item.get("source_name") or "").strip()
     published = parse_date(item.get("published_at"))
 
+    arabic_chars = len(re.findall(r"[\u0621-\u064A]", title))
+    latin_chars = len(re.findall(r"[A-Za-z]", title))
+    if arabic_chars == 0 or latin_chars > arabic_chars:
+        return 0, [], "عنوان غير عربي"
     if re.search(r"//news\.google\.com/|/rss/articles/", url):
         return 0, [], "رابط مجمّع لا يعطي نص الخبر من الناشر"
     if not title or not url.startswith(("http://", "https://")) or not source:
