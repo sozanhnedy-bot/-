@@ -12,12 +12,15 @@ object LocalAiMedia {
         fun onProgress(percent: Int)
     }
 
+    @JvmStatic
     fun voiceReady(context: Context?): Boolean = false
 
+    @JvmStatic
     fun downloadVoiceModel(context: Context, listener: ProgressListener?) {
         throw IllegalStateException("الصوت المحلي اتشال من التطبيق. الصوت بييجي من Gemini فقط.")
     }
 
+    @JvmStatic
     fun synthesizeArabic(context: Context, text: String?): String {
         throw IllegalStateException("الصوت المحلي اتشال من التطبيق. الصوت بييجي من Gemini فقط.")
     }
