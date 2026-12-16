@@ -148,7 +148,14 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     args.add("-t"); args.add(seconds(input.durationMs));
                     args.add("-i"); args.add(input.rawStill.getAbsolutePath());
                 } else {
+                    // Seek before the input so ffmpeg jumps instead of decoding and discarding, and
+                    // read only the clip's own length from there. This is what makes a video clip
+                    // start where he says rather than always at zero.
+                    if (input.startMs > 0L) {
+                        args.add("-ss"); args.add(seconds(input.startMs));
+                    }
                     args.add("-i"); args.add(input.path);
+                    args.add("-t"); args.add(seconds(input.durationMs));
                 }
             }
             int nextInput = inputs.size();
@@ -797,10 +804,13 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         final boolean hasAudio;
         final int index;
         final File rawStill;
+        /** Where this clip starts inside its file, in milliseconds. 0 is the beginning. */
+        final long startMs;
         /** Duration, photo scale and filter for this clip. Never null; defaults reproduce old output. */
         final VideoExportRequest.ClipSpec spec;
         MediaInput(String path, boolean image, long durationMs, boolean hasAudio, int index, File rawStill,
                 VideoExportRequest.ClipSpec spec) {
+            this.startMs = spec == null ? 0L : spec.startMs;
             this.path = path; this.image = image; this.durationMs = durationMs;
             this.hasAudio = hasAudio; this.index = index; this.rawStill = rawStill;
             this.spec = spec == null ? VideoExportRequest.ClipSpec.defaults() : spec;

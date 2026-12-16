@@ -74,6 +74,7 @@ public final class EditorActivity extends Activity {
     private final List<Uri> clips = new ArrayList<>();
     /** One entry per clip, in the same order as clips. These are the values the export reads. */
     private final List<Long> clipDurations = new ArrayList<>();
+    private final List<Long> clipStarts = new ArrayList<>();
     private final List<Float> clipZooms = new ArrayList<>();
     private final List<String> clipFilters = new ArrayList<>();
     private Uri narrationUri, musicUri;
@@ -353,6 +354,7 @@ public final class EditorActivity extends Activity {
         List<VideoExportRequest.ClipSpec> specs = new ArrayList<>(clips.size());
         for (int i = 0; i < clips.size(); i++) {
             specs.add(new VideoExportRequest.ClipSpec(
+                    i < clipStarts.size() ? clipStarts.get(i) : 0L,
                     i < clipDurations.size() ? clipDurations.get(i) : 0L,
                     i < clipZooms.size() ? clipZooms.get(i) : 1f,
                     i < clipFilters.size() ? clipFilters.get(i) : null));
@@ -562,6 +564,22 @@ public final class EditorActivity extends Activity {
         shorter.setBackground(round(PANEL, 8));
         shorter.setOnClickListener(v -> trimSelected(-1000L));
         tools.addView(shorter, new LinearLayout.LayoutParams(dp(72), dp(26)));
+        Button startBack = new Button(this);
+        startBack.setText("البداية −");
+        startBack.setAllCaps(false);
+        startBack.setTextColor(WHITE);
+        startBack.setTextSize(10);
+        startBack.setBackground(round(PANEL, 8));
+        startBack.setOnClickListener(v -> moveStart(-1000L));
+        tools.addView(startBack, new LinearLayout.LayoutParams(dp(74), dp(26)));
+        Button startForward = new Button(this);
+        startForward.setText("البداية +");
+        startForward.setAllCaps(false);
+        startForward.setTextColor(WHITE);
+        startForward.setTextSize(10);
+        startForward.setBackground(round(PANEL, 8));
+        startForward.setOnClickListener(v -> moveStart(1000L));
+        tools.addView(startForward, new LinearLayout.LayoutParams(dp(74), dp(26)));
         Button longer = new Button(this);
         longer.setText("+ ثانية");
         longer.setAllCaps(false);
@@ -620,6 +638,7 @@ public final class EditorActivity extends Activity {
         } catch (SecurityException ignored) { }
         clips.add(uri);
         clipDurations.add(0L);   // 0 means: use the shared image duration
+        clipStarts.add(0L);
         clipZooms.add(1f);
         clipFilters.add(null);
     }
@@ -769,6 +788,16 @@ public final class EditorActivity extends Activity {
         status("مدة المقطع " + (next / 1000L) + " ثانية، والتصدير هيقف عندها.");
     }
 
+    private void moveStart(long deltaMs) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) {
+            status("اختار مقطع من التايم لاين الأول.");
+            return;
+        }
+        long next = Math.max(0L, Math.min(300000L, clipStarts.get(selectedClip) + deltaMs));
+        clipStarts.set(selectedClip, next);
+        status("المقطع بيبدأ من " + (next / 1000L) + " ثانية جوه الملف، والتصدير هياخد من هنا.");
+    }
+
     private void attachPinch(View target) {
         final android.view.ScaleGestureDetector detector = new android.view.ScaleGestureDetector(this,
                 new android.view.ScaleGestureDetector.SimpleOnScaleGestureListener() {
@@ -826,6 +855,7 @@ public final class EditorActivity extends Activity {
         }
         clips.remove(selectedClip);
         if (selectedClip < clipDurations.size()) clipDurations.remove(selectedClip);
+        if (selectedClip < clipStarts.size()) clipStarts.remove(selectedClip);
         if (selectedClip < clipZooms.size()) clipZooms.remove(selectedClip);
         if (selectedClip < clipFilters.size()) clipFilters.remove(selectedClip);
         selectedClip = -1;
@@ -844,6 +874,7 @@ public final class EditorActivity extends Activity {
         }
         java.util.Collections.swap(clips, from, to);
         java.util.Collections.swap(clipDurations, from, to);
+        java.util.Collections.swap(clipStarts, from, to);
         java.util.Collections.swap(clipZooms, from, to);
         java.util.Collections.swap(clipFilters, from, to);
         selectedClip = to;

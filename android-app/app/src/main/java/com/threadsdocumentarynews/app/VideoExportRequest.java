@@ -21,16 +21,25 @@ public final class VideoExportRequest {
         public final long durationMs;
         public final float scale;
         public final String filter;
+        /** Where the clip starts inside its own file. 0 is the beginning. */
+        public final long startMs;
 
         public ClipSpec(long durationMs, float scale, String filter) {
+            this(0L, durationMs, scale, filter);
+        }
+
+        public ClipSpec(long startMs, long durationMs, float scale, String filter) {
+            this.startMs = Math.max(0L, startMs);
             this.durationMs = Math.max(0L, durationMs);
             this.scale = (scale <= 0f || Float.isNaN(scale)) ? 1f : scale;
             this.filter = filter == null || filter.trim().isEmpty() ? null : filter.trim();
         }
 
-        public static ClipSpec defaults() { return new ClipSpec(0L, 1f, null); }
+        public static ClipSpec defaults() { return new ClipSpec(0L, 0L, 1f, null); }
 
-        public boolean isDefault() { return durationMs == 0L && scale == 1f && filter == null; }
+        public boolean isDefault() {
+            return startMs == 0L && durationMs == 0L && scale == 1f && filter == null;
+        }
     }
     private final List<Uri> mediaUris;
     private final Uri narrationUri;
