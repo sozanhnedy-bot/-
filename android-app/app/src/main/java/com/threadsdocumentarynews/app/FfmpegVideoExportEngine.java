@@ -354,8 +354,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         float shortSide = Math.min(width, height);
         OverlayPalette palette = OverlayPalette.from(request.getColorPalette());
         Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        {
-            Canvas canvas = new Canvas(bitmap);
+        Canvas canvas = new Canvas(bitmap);
             Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
             Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
             canvas.drawColor(palette.background);
