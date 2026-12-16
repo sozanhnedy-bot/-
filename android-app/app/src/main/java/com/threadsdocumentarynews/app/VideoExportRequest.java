@@ -9,6 +9,29 @@ import java.util.List;
 
 /** Immutable input for a local video export. */
 public final class VideoExportRequest {
+
+    /**
+     * What one clip on the timeline contributes beyond its file: how long it stays on screen, how
+     * far the photo is scaled inside its window, and which compiled-in filter runs on it.
+     *
+     * A spec of 0 / 1.0f / null is the old behaviour exactly, so a request without specs renders
+     * what every earlier build rendered.
+     */
+    public static final class ClipSpec {
+        public final long durationMs;
+        public final float scale;
+        public final String filter;
+
+        public ClipSpec(long durationMs, float scale, String filter) {
+            this.durationMs = Math.max(0L, durationMs);
+            this.scale = (scale <= 0f || Float.isNaN(scale)) ? 1f : scale;
+            this.filter = filter == null || filter.trim().isEmpty() ? null : filter.trim();
+        }
+
+        public static ClipSpec defaults() { return new ClipSpec(0L, 1f, null); }
+
+        public boolean isDefault() { return durationMs == 0L && scale == 1f && filter == null; }
+    }
     private final List<Uri> mediaUris;
     private final Uri narrationUri;
     private final Uri musicUri;
@@ -22,6 +45,8 @@ public final class VideoExportRequest {
     private final float musicGain;
     private final boolean breakingNews;
     private final int colorPalette;
+    /** Per-clip values, one entry per media URI, or null when every clip uses the defaults. */
+    private final List<ClipSpec> clipSpecs;
 
     public VideoExportRequest(List<Uri> mediaUris, Uri narrationUri, Uri musicUri,
             String headline, String lowerThird, String ticker, File outputFile,
@@ -42,6 +67,14 @@ public final class VideoExportRequest {
             String headline, String lowerThird, String ticker, File outputFile,
             int width, int height, int imageDurationSeconds, float musicGain,
             boolean breakingNews, int colorPalette) {
+        this(mediaUris, narrationUri, musicUri, headline, lowerThird, ticker, outputFile,
+                width, height, imageDurationSeconds, musicGain, breakingNews, colorPalette, null);
+    }
+
+    public VideoExportRequest(List<Uri> mediaUris, Uri narrationUri, Uri musicUri,
+            String headline, String lowerThird, String ticker, File outputFile,
+            int width, int height, int imageDurationSeconds, float musicGain,
+            boolean breakingNews, int colorPalette, List<ClipSpec> clipSpecs) {
         if (mediaUris == null || mediaUris.isEmpty()) {
             throw new IllegalArgumentException("At least one image or video is required.");
         }
@@ -75,6 +108,32 @@ public final class VideoExportRequest {
         this.musicGain = musicGain;
         this.breakingNews = breakingNews;
         this.colorPalette = colorPalette;
+        this.clipSpecs = normaliseSpecs(clipSpecs, copy.size());
+    }
+
+    private static List<ClipSpec> normaliseSpecs(List<ClipSpec> raw, int count) {
+        if (raw == null || raw.isEmpty()) return null;
+        ArrayList<ClipSpec> fixed = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            ClipSpec spec = i < raw.size() ? raw.get(i) : null;
+            fixed.add(spec == null ? ClipSpec.defaults() : spec);
+        }
+        return Collections.unmodifiableList(fixed);
+    }
+
+    /** One spec per media URI, never null, in the same order as the media list. */
+    public List<ClipSpec> getClipSpecs() {
+        if (clipSpecs != null) return clipSpecs;
+        ArrayList<ClipSpec> fill = new ArrayList<>(mediaUris.size());
+        for (int i = 0; i < mediaUris.size(); i++) fill.add(ClipSpec.defaults());
+        return Collections.unmodifiableList(fill);
+    }
+
+    /** True when no clip carries anything beyond the defaults, so the engine can take the old path. */
+    public boolean hasPerClipValues() {
+        if (clipSpecs == null) return false;
+        for (ClipSpec spec : clipSpecs) if (spec != null && !spec.isDefault()) return true;
+        return false;
     }
 
     static boolean isValidMusicGain(float gain) {

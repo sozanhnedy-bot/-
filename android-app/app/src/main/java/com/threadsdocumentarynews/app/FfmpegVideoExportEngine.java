@@ -98,20 +98,28 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             delete(stagedOutput);
 
             List<MediaInput> inputs = new ArrayList<>();
+            List<VideoExportRequest.ClipSpec> specs = request.getClipSpecs();
             long totalMs = 0L;
             int index = 0;
+            int clip = 0;
             for (Uri uri : request.getMediaUris()) {
                 checkCancelled();
                 String path = readablePath(uri);
                 boolean image = isImage(uri);
-                long durationMs = image ? request.getImageDurationSeconds() * 1000L : probeDurationMs(path);
+                VideoExportRequest.ClipSpec spec = clip < specs.size() ? specs.get(clip) : VideoExportRequest.ClipSpec.defaults();
+                clip++;
+                // A clip's own duration wins over the one-size-fits-all image duration, so trimming
+                // an image on the timeline is a real change to the file and not a preview effect.
+                long durationMs = spec.durationMs > 0L
+                        ? spec.durationMs
+                        : (image ? request.getImageDurationSeconds() * 1000L : probeDurationMs(path));
                 if (durationMs <= 0L) throw new IllegalStateException("Could not determine media duration: " + uri);
                 boolean hasAudio = !image && hasAudio(path);
                 // Still images are decoded by Android and handed to ffmpeg as raw pixels: this
                 // ffmpeg build has no PNG decoder (it is compiled with --disable-zlib), so a PNG
                 // chosen from the phone would fail exactly like the card overlay did.
                 File rawStill = image ? writeRawStill(work, uri, index, request) : null;
-                inputs.add(new MediaInput(path, image, durationMs, hasAudio, index++, rawStill));
+                inputs.add(new MediaInput(path, image, durationMs, hasAudio, index++, rawStill, spec));
                 totalMs += durationMs;
             }
             if (totalMs <= 0L) throw new IllegalStateException("The selected media has no duration.");
@@ -180,8 +188,11 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             String stillGeometry = "setsar=1,fps=" + FPS;
             StringBuilder graph = new StringBuilder();
             for (MediaInput input : inputs) {
+                String chain = input.rawStill != null
+                        ? (input.spec.filter == null ? stillGeometry : stillGeometry + "," + input.spec.filter)
+                        : clipGeometry(geometry, input.spec, windowWidth, windowHeight);
                 graph.append('[').append(input.index).append(":v]")
-                        .append(input.rawStill != null ? stillGeometry : geometry)
+                        .append(chain)
                         .append(",trim=duration=").append(seconds(input.durationMs))
                         .append(",setpts=PTS-STARTPTS[v").append(input.index).append("];");
             }
@@ -365,6 +376,14 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
     }
 
     /** Decode a chosen still with Android and write one opaque RGBA frame that ffmpeg can read as rawvideo. */
+    private static float clipZoom(VideoExportRequest request, int index) {
+        List<VideoExportRequest.ClipSpec> specs = request.getClipSpecs();
+        if (index < 0 || index >= specs.size()) return 1f;
+        float zoom = specs.get(index).scale;
+        if (Float.isNaN(zoom) || zoom <= 0f) return 1f;
+        return Math.max(0.25f, Math.min(4f, zoom));
+    }
+
     private File writeRawStill(File work, Uri uri, int index, VideoExportRequest request) throws Exception {
         int width = request.getWidth(), height = request.getHeight();
         Bitmap source;
@@ -380,7 +399,11 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             canvas.drawColor(Color.WHITE);
             CardLayout card = cardFor(request);
             RectF window = new RectF(card.photoLeft, card.photoTop, card.photoRight, card.photoBottom);
-            float scale = Math.max(window.width() / source.getWidth(), window.height() / source.getHeight());
+            // The clip's own zoom, written by the pinch on the preview. Above 1 it crops closer,
+            // below 1 it lays the whole picture on white inside the window, which is what the
+            // preview draws from the same number.
+            float zoom = clipZoom(request, index);
+            float scale = Math.max(window.width() / source.getWidth(), window.height() / source.getHeight()) * zoom;
             float drawWidth = source.getWidth() * scale, drawHeight = source.getHeight() * scale;
             RectF target = new RectF(window.centerX() - drawWidth / 2f, window.centerY() - drawHeight / 2f,
                     window.centerX() + drawWidth / 2f, window.centerY() + drawHeight / 2f);
@@ -714,6 +737,33 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         delete(file);
     }
 
+    /**
+     * The geometry for one clip: the shared window crop, with the clip's own zoom and filter folded
+     * in. Zoom above 1 crops a smaller region of the source, so it reads as a closer look; zoom
+     * below 1 lays the whole picture on white inside the window, which is what the preview draws.
+     */
+    private static String clipGeometry(String base, VideoExportRequest.ClipSpec spec,
+            int windowWidth, int windowHeight) {
+        StringBuilder chain = new StringBuilder();
+        float zoom = spec.scale;
+        if (zoom > 1.001f) {
+            int zw = Math.max(2, Math.round(windowWidth * zoom / 2f) * 2);
+            int zh = Math.max(2, Math.round(windowHeight * zoom / 2f) * 2);
+            chain.append("scale=").append(zw).append(':').append(zh)
+                    .append(":force_original_aspect_ratio=increase:flags=lanczos,");
+        } else if (zoom < 0.999f) {
+            int zw = Math.max(2, Math.round(windowWidth * zoom / 2f) * 2);
+            int zh = Math.max(2, Math.round(windowHeight * zoom / 2f) * 2);
+            return "scale=" + zw + ':' + zh + ":force_original_aspect_ratio=decrease:flags=lanczos,"
+                    + "pad=" + windowWidth + ':' + windowHeight + ":(ow-iw)/2:(oh-ih)/2:color=white,"
+                    + "setsar=1,fps=" + FPS
+                    + (spec.filter == null ? "" : "," + spec.filter);
+        }
+        chain.append(base);
+        if (spec.filter != null) chain.append(',').append(spec.filter);
+        return chain.toString();
+    }
+
     private static final class MediaInput {
         final String path;
         final boolean image;
@@ -721,9 +771,13 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         final boolean hasAudio;
         final int index;
         final File rawStill;
-        MediaInput(String path, boolean image, long durationMs, boolean hasAudio, int index, File rawStill) {
+        /** Duration, photo scale and filter for this clip. Never null; defaults reproduce old output. */
+        final VideoExportRequest.ClipSpec spec;
+        MediaInput(String path, boolean image, long durationMs, boolean hasAudio, int index, File rawStill,
+                VideoExportRequest.ClipSpec spec) {
             this.path = path; this.image = image; this.durationMs = durationMs;
             this.hasAudio = hasAudio; this.index = index; this.rawStill = rawStill;
+            this.spec = spec == null ? VideoExportRequest.ClipSpec.defaults() : spec;
         }
     }
 }

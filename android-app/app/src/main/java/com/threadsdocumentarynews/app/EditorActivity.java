@@ -53,7 +53,7 @@ public final class EditorActivity extends Activity {
     private static final int DARK = Color.rgb(20, 22, 28);
     private static final int RED = Color.rgb(226, 90, 90);
 
-    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "انتقالات", "ملصقات", "قوالب"};
+    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "قوالب"};
     /** What each library section holds, in his own naming. Items are listed now, wired later. */
     private static final String[][] SECTION_ITEMS = {
             {"فيديو افتتاحي", "صورة غلاف", "فيديو ختامي"},
@@ -72,6 +72,16 @@ public final class EditorActivity extends Activity {
     private static final String[] TRACKS = {"فيديو", "نص", "صوت", "تأثيرات"};
 
     private final List<Uri> clips = new ArrayList<>();
+    /** One entry per clip, in the same order as clips. These are the values the export reads. */
+    private final List<Long> clipDurations = new ArrayList<>();
+    private final List<Float> clipZooms = new ArrayList<>();
+    private final List<String> clipFilters = new ArrayList<>();
+    private Uri narrationUri, musicUri;
+    private int paletteIndex = 1;
+    private boolean breakingNews = true;
+    private LinearLayout libraryControls;
+    private FrameLayout previewFrame;
+    private String headline = "أخبار العالم", lowerThird = "", ticker = "آخر التطورات  |  أخبار العالم";
     private VideoView previewVideo;
     private ImageView previewStill;
     private CardOverlayView cardOverlay;
@@ -202,6 +212,9 @@ public final class EditorActivity extends Activity {
         libraryBody.setTextColor(MUTED);
         libraryBody.setTextSize(11);
         content.addView(libraryBody);
+        libraryControls = new LinearLayout(this);
+        libraryControls.setOrientation(LinearLayout.VERTICAL);
+        content.addView(libraryControls);
         scroll.addView(content);
         body.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
         panel.addView(body, new LinearLayout.LayoutParams(0, -1, 1f));
@@ -247,24 +260,104 @@ public final class EditorActivity extends Activity {
     }
 
     private void showSection(String section) {
+        if (libraryControls == null) return;
+        libraryControls.removeAllViews();
+        libraryBody.setText("");
         if ("وسائط".equals(section)) {
             updateLibrary();
+        } else if ("نصوص".equals(section)) {
+            libraryBody.setText("النص اللي بيتكتب هنا هو اللي بيطلع في الفيديو.");
+            addTextField("العنوان", headline, v -> headline = v);
+            addTextField("السطر التحتي", lowerThird, v -> lowerThird = v);
+            addTextField("الشريط السفلي", ticker, v -> ticker = v);
+        } else if ("صوتيات".equals(section)) {
+            libraryBody.setText("التعليق الصوتي والموسيقى من ملفات الهاتف، ونفس المسار اللي في الاستوديو.");
+            addPickRow("اختار التعليق الصوتي", () -> pickAudio(1), narrationUri == null ? "مفيش تعليق" : "التعليق متحدد");
+            addPickRow("اختار الموسيقى", () -> pickAudio(2), musicUri == null ? "مفيش موسيقى" : "الموسيقى متحددة");
+        } else if ("تأثيرات".equals(section)) {
+            libraryBody.setText("الفلاتر دي متجمعة في المحرك نفسه، وبتتطبق على المقطع المتحدد.");
+            final String[] names = {"بدون", "eq", "hue", "curves", "vignette", "colorbalance"};
+            for (String name : names) {
+                addPickRow(name, () -> setClipFilter("بدون".equals(name) ? null : name), "");
+            }
+        } else if ("قوالب".equals(section)) {
+            libraryBody.setText("القالب بيغير الكارت اللي بيطلع في الفيديو: الألوان وشكل الخبر.");
+            final String[] palettes = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
+            for (int p = 0; p < palettes.length; p++) {
+                final int choice = p;
+                addPickRow(palettes[p], () -> { paletteIndex = choice; status("القالب بقى «" + palettes[choice] + "»."); }, "");
+            }
+            addPickRow(breakingNews ? "خبر عاجل: مفعّل" : "خبر عاجل: مقفول",
+                    () -> { breakingNews = !breakingNews; showSection("قوالب"); }, "");
+        } else if ("انتقالات".equals(section)) {
+            libraryBody.setText("الانتقالات لسه مش في البناء ده. مش هنحط زرار مش شغال.");
+        } else {
+            libraryBody.setText("«" + section + "» لسه مش متفعّل.");
+        }
+    }
+
+    private void addTextField(String label, String value, java.util.function.Consumer<String> onChange) {
+        TextView head = new TextView(this);
+        head.setText(label);
+        head.setTextColor(MUTED);
+        head.setTextSize(10);
+        libraryControls.addView(head);
+        android.widget.EditText field = new android.widget.EditText(this);
+        field.setText(value);
+        field.setTextColor(WHITE);
+        field.setTextSize(11);
+        field.setSingleLine(true);
+        field.setBackground(round(PANEL, 6));
+        field.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+            @Override public void onTextChanged(CharSequence c, int a, int b, int d) { }
+            @Override public void afterTextChanged(android.text.Editable e) {
+                onChange.accept(e.toString());
+                if (cardOverlay != null) cardOverlay.invalidate();
+            }
+        });
+        libraryControls.addView(field, new LinearLayout.LayoutParams(-1, dp(34)));
+    }
+
+    private void addPickRow(String label, Runnable action, String note) {
+        Button b = new Button(this);
+        b.setText(note == null || note.isEmpty() ? label : label + " · " + note);
+        b.setAllCaps(false);
+        b.setTextColor(WHITE);
+        b.setTextSize(10);
+        b.setBackground(round(PANEL, 7));
+        b.setOnClickListener(v -> action.run());
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
+        lp.setMargins(0, dp(2), 0, dp(2));
+        libraryControls.addView(b, lp);
+    }
+
+    private void pickAudio(int requestCode) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("audio/*");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        startActivityForResult(intent, requestCode);
+    }
+
+    private void setClipFilter(String filter) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) {
+            status("اختار مقطع من التايم لاين الأول.");
             return;
         }
-        int index = -1;
-        for (int i = 0; i < SECTIONS.length; i++) {
-            if (SECTIONS[i].equals(section)) { index = i; break; }
+        clipFilters.set(selectedClip, filter);
+        status(filter == null ? "اتشال الفلتر عن المقطع." : "الفلتر «" + filter + "» على المقطع، والتصدير هيطبقه.");
+    }
+
+    private List<VideoExportRequest.ClipSpec> buildClipSpecs() {
+        List<VideoExportRequest.ClipSpec> specs = new ArrayList<>(clips.size());
+        for (int i = 0; i < clips.size(); i++) {
+            specs.add(new VideoExportRequest.ClipSpec(
+                    i < clipDurations.size() ? clipDurations.get(i) : 0L,
+                    i < clipZooms.size() ? clipZooms.get(i) : 1f,
+                    i < clipFilters.size() ? clipFilters.get(i) : null));
         }
-        if (index < 0) {
-            libraryBody.setText("«" + section + "» مش موجود.");
-            return;
-        }
-        StringBuilder text = new StringBuilder();
-        for (String item : SECTION_ITEMS[index]) {
-            text.append("• ").append(item).append('\n');
-        }
-        text.append('\n').append("«").append(section).append("» لسه مش متفعّل. محتاج مسار في التايم لاين الأول.");
-        libraryBody.setText(text.toString().trim());
+        return specs;
     }
 
     private void updateLibrary() {
@@ -286,11 +379,13 @@ public final class EditorActivity extends Activity {
         column.setGravity(Gravity.CENTER_HORIZONTAL);
 
         FrameLayout frame = new FrameLayout(this);
+        previewFrame = frame;
+        attachPinch(frame);
         frame.setBackgroundColor(Color.BLACK);
         previewVideo = new VideoView(this);
         frame.addView(previewVideo, new FrameLayout.LayoutParams(-1, -1));
         previewStill = new ImageView(this);
-        previewStill.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        previewStill.setScaleType(ImageView.ScaleType.FIT_CENTER);
         previewStill.setVisibility(View.GONE);
         frame.addView(previewStill, new FrameLayout.LayoutParams(-1, -1));
         cardOverlay = new CardOverlayView();
@@ -349,8 +444,10 @@ public final class EditorActivity extends Activity {
         ratioHead.setTextSize(10);
         ratioHead.setGravity(Gravity.CENTER);
         panel.addView(ratioHead);
-        final String[] ratioNames = {"9:16", "4:5", "1:1", "16:9"};
-        final int[][] ratioSizes = {{1080, 1920}, {1080, 1350}, {1080, 1080}, {1920, 1080}};
+        final String[] ratioNames = {"9:16", "4:5", "3:4", "2:3", "1:1", "16:9", "21:9"};
+        final int[][] ratioSizes = {
+                {1080, 1920}, {1080, 1350}, {1080, 1440}, {1080, 1620},
+                {1080, 1080}, {1920, 1080}, {2560, 1080}};
         LinearLayout ratios = new LinearLayout(this);
         ratios.setOrientation(LinearLayout.HORIZONTAL);
         for (int i = 0; i < ratioNames.length; i++) {
@@ -457,6 +554,22 @@ public final class EditorActivity extends Activity {
         moveRight.setBackground(round(PANEL, 8));
         moveRight.setOnClickListener(v -> moveSelected(1));
         tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
+        Button shorter = new Button(this);
+        shorter.setText("− ثانية");
+        shorter.setAllCaps(false);
+        shorter.setTextColor(WHITE);
+        shorter.setTextSize(10);
+        shorter.setBackground(round(PANEL, 8));
+        shorter.setOnClickListener(v -> trimSelected(-1000L));
+        tools.addView(shorter, new LinearLayout.LayoutParams(dp(72), dp(26)));
+        Button longer = new Button(this);
+        longer.setText("+ ثانية");
+        longer.setAllCaps(false);
+        longer.setTextColor(WHITE);
+        longer.setTextSize(10);
+        longer.setBackground(round(PANEL, 8));
+        longer.setOnClickListener(v -> trimSelected(1000L));
+        tools.addView(longer, new LinearLayout.LayoutParams(dp(72), dp(26)));
         strip.addView(tools);
         return strip;
     }
@@ -473,6 +586,16 @@ public final class EditorActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if ((requestCode == 1 || requestCode == 2) && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            Uri picked = data.getData();
+            try {
+                getContentResolver().takePersistableUriPermission(picked, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (SecurityException ignored) { }
+            if (requestCode == 1) narrationUri = picked; else musicUri = picked;
+            showSection("صوتيات");
+            status(requestCode == 1 ? "التعليق الصوتي اتحدد." : "الموسيقى اتحددت.");
+            return;
+        }
         if (requestCode != PICK_MEDIA || resultCode != RESULT_OK || data == null) return;
         int flags = data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         if (data.getClipData() != null) {
@@ -496,6 +619,9 @@ public final class EditorActivity extends Activity {
             }
         } catch (SecurityException ignored) { }
         clips.add(uri);
+        clipDurations.add(0L);   // 0 means: use the shared image duration
+        clipZooms.add(1f);
+        clipFilters.add(null);
     }
 
     private void showFirst() {
@@ -545,9 +671,10 @@ public final class EditorActivity extends Activity {
         final File output = new File(outputDir, "world-news-" + System.currentTimeMillis() + ".mp4");
         // Exactly the request the studio screen builds: same formats, same pass, same audio chain.
         VideoExportRequest request = new VideoExportRequest(
-                new ArrayList<>(clips), null, null,
+                new ArrayList<>(clips), narrationUri, musicUri,
                 headline.isEmpty() ? "أخبار العالم" : headline,
-                caption, ticker, output, outputW, outputH, 5, 0.18f, true, 1);
+                lowerThird, ticker, output, outputW, outputH, 5, 0.18f, breakingNews, paletteIndex,
+                buildClipSpecs());
 
         exporting = true;
         status("جارٍ التصدير… 0%");
@@ -629,10 +756,44 @@ public final class EditorActivity extends Activity {
         return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
+    private void trimSelected(long deltaMs) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) {
+            status("اختار مقطع من التايم لاين الأول.");
+            return;
+        }
+        long current = clipDurations.get(selectedClip);
+        if (current <= 0L) current = 5000L;
+        long next = Math.max(1000L, Math.min(30000L, current + deltaMs));
+        clipDurations.set(selectedClip, next);
+        renderClips();
+        status("مدة المقطع " + (next / 1000L) + " ثانية، والتصدير هيقف عندها.");
+    }
+
+    private void attachPinch(View target) {
+        final android.view.ScaleGestureDetector detector = new android.view.ScaleGestureDetector(this,
+                new android.view.ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                    @Override public boolean onScale(android.view.ScaleGestureDetector d) {
+                        if (selectedClip < 0 || selectedClip >= clips.size()) return false;
+                        float next = Math.max(0.5f, Math.min(3f, clipZooms.get(selectedClip) * d.getScaleFactor()));
+                        clipZooms.set(selectedClip, next);
+                        updateInfoLine();
+                        if (previewStill != null) {
+                            previewStill.setScaleX(next);
+                            previewStill.setScaleY(next);
+                        }
+                        if (cardOverlay != null) cardOverlay.invalidate();
+                        return true;
+                    }
+                });
+        target.setOnTouchListener((v, event) -> detector.onTouchEvent(event));
+    }
+
     private void updateInfoLine() {
         if (formatChip != null) formatChip.setText(outputW + "×" + outputH + "   30fps");
         if (infoLine == null) return;
-        infoLine.setText(outputW + "×" + outputH + "  ·  " + clips.size() + " مقاطع  ·  مقاس 1.0x");
+        float zoom = (selectedClip >= 0 && selectedClip < clipZooms.size()) ? clipZooms.get(selectedClip) : 1f;
+        infoLine.setText(outputW + "×" + outputH + "  ·  " + clips.size() + " مقاطع  ·  مقاس "
+                + String.format(Locale.US, "%.1f", zoom) + "x");
     }
 
     private void renderClips() {
@@ -664,6 +825,9 @@ public final class EditorActivity extends Activity {
             return;
         }
         clips.remove(selectedClip);
+        if (selectedClip < clipDurations.size()) clipDurations.remove(selectedClip);
+        if (selectedClip < clipZooms.size()) clipZooms.remove(selectedClip);
+        if (selectedClip < clipFilters.size()) clipFilters.remove(selectedClip);
         selectedClip = -1;
         renderClips();
         updateLibrary();
@@ -679,6 +843,9 @@ public final class EditorActivity extends Activity {
             return;
         }
         java.util.Collections.swap(clips, from, to);
+        java.util.Collections.swap(clipDurations, from, to);
+        java.util.Collections.swap(clipZooms, from, to);
+        java.util.Collections.swap(clipFilters, from, to);
         selectedClip = to;
         renderClips();
         status("المقطع بقى رقم " + (to + 1) + " في الترتيب، والتصدير هيمشي بالترتيب ده.");
@@ -688,8 +855,16 @@ public final class EditorActivity extends Activity {
     private final class CardOverlayView extends View {
         CardOverlayView() { super(EditorActivity.this); }
         @Override protected void onDraw(Canvas canvas) {
-            CardPainter.paint(canvas, getWidth(), getHeight(), headline, caption, ticker, true,
+            // The card is drawn at the export's own size and fitted inside the frame, so the
+            // preview shows the ratio that will come out of the export, not the shape of the panel.
+            float scale = Math.min(getWidth() / (float) outputW, getHeight() / (float) outputH);
+            float w = outputW * scale, h = outputH * scale;
+            canvas.save();
+            canvas.translate((getWidth() - w) / 2f, (getHeight() - h) / 2f);
+            canvas.scale(scale, scale);
+            CardPainter.paint(canvas, outputW, outputH, headline, caption, ticker, true,
                     CardPainter.NAVY_WHITE_RED, 0L, false);
+            canvas.restore();
         }
     }
 
