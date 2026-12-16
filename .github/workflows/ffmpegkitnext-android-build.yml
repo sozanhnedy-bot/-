@@ -48,6 +48,13 @@ jobs:
             --enable-lib-x264 \
             --enable-lib-android-media-codec
 
+      - name: Print the ffmpeg-kit build log when the build fails
+        if: failure()
+        run: |
+          echo "::group::build.log tail"
+          tail -n 250 ffmpeg-kit-next/build.log || echo "no build.log"
+          echo "::endgroup::"
+
       - name: Verify generated AAR and native ABI
         shell: bash
         run: |
