@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,22 @@ ASSET_FILES = (
 )
 
 
+ARABIC_CHAR_RE = re.compile(r"[\u0621-\u064A]")
+LATIN_CHAR_RE = re.compile(r"[A-Za-z]")
+
+
+def is_arabic_title(value: object) -> bool:
+    """The site is Arabic: a Latin-script headline is not rendered next to Arabic ones.
+
+    This is a rule about the site, not about the current feed list, so it holds even
+    if an English feed is added later.
+    """
+    text = str(value or "")
+    arabic = len(ARABIC_CHAR_RE.findall(text))
+    latin = len(LATIN_CHAR_RE.findall(text))
+    return arabic > 0 and arabic >= latin
+
+
 def build(output: Path) -> int:
     output = output.resolve()
     if output in {Path("/"), ROOT, ROOT.parent}:
@@ -46,7 +63,13 @@ def build(output: Path) -> int:
         source = ROOT / "data" / name
         if name == "news.json":
             news = json.loads(source.read_text(encoding="utf-8"))
-            for item in news.get("items", []):
+            kept_items = [item for item in news.get("items", [])
+                          if isinstance(item, dict) and is_arabic_title(item.get("title"))]
+            dropped = len([item for item in news.get("items", []) if isinstance(item, dict)]) - len(kept_items)
+            if dropped:
+                print(f"Skipped {dropped} item(s) with a non-Arabic headline.")
+            news["items"] = kept_items
+            for item in kept_items:
                 if isinstance(item, dict):
                     item.pop("article_content", None)
                     if isinstance(item.get("excerpt"), str):
