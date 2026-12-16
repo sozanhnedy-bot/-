@@ -77,6 +77,11 @@ public final class EditorActivity extends Activity {
     private CardOverlayView cardOverlay;
     private TextView statusText, timeReadout, libraryBody, clipCount;
     private boolean exporting;
+    /** The export size the presets write and the request reads. */
+    private int outputW = 1080, outputH = 1920;
+    private int selectedClip = -1;
+    private LinearLayout clipRow;
+    private TextView infoLine;
 
     private final String headline = "";
     private final String caption = "";
@@ -196,7 +201,6 @@ public final class EditorActivity extends Activity {
         libraryBody.setTextColor(MUTED);
         libraryBody.setTextSize(11);
         content.addView(libraryBody);
-        content.addView(buildPresetGrid());
         scroll.addView(content);
         body.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
         panel.addView(body, new LinearLayout.LayoutParams(0, -1, 1f));
@@ -318,6 +322,12 @@ public final class EditorActivity extends Activity {
         captionView.setTextSize(10);
         captionView.setGravity(Gravity.CENTER);
         column.addView(captionView, new LinearLayout.LayoutParams(-1, dp(18)));
+        infoLine = new TextView(this);
+        infoLine.setTextColor(MUTED);
+        infoLine.setTextSize(10);
+        infoLine.setGravity(Gravity.CENTER);
+        column.addView(infoLine, new LinearLayout.LayoutParams(-1, dp(18)));
+        updateInfoLine();
         return column;
     }
 
@@ -330,41 +340,37 @@ public final class EditorActivity extends Activity {
         head.setGravity(Gravity.CENTER);
         panel.addView(head);
 
-        for (String name : SLIDERS) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(LinearLayout.VERTICAL);
-            TextView label = new TextView(this);
-            label.setText(name);
-            label.setTextColor(MUTED);
-            label.setTextSize(10);
-            row.addView(label);
-            SeekBar bar = new SeekBar(this);
-            bar.setEnabled(false);          // inert until a clip can be selected
-            bar.setMax(100);
-            bar.setProgress(50);
-            bar.setAlpha(0.45f);
-            row.addView(bar, new LinearLayout.LayoutParams(-1, dp(22)));
-            panel.addView(row);
+        // Only the four ratios live here, because they are the properties that reach the export
+        // today. Anything that cannot change the file does not get a control.
+        TextView ratioHead = new TextView(this);
+        ratioHead.setText("مقاس الفيديو");
+        ratioHead.setTextColor(MUTED);
+        ratioHead.setTextSize(10);
+        ratioHead.setGravity(Gravity.CENTER);
+        panel.addView(ratioHead);
+        final String[] ratioNames = {"9:16", "4:5", "1:1", "16:9"};
+        final int[][] ratioSizes = {{1080, 1920}, {1080, 1350}, {1080, 1080}, {1920, 1080}};
+        LinearLayout ratios = new LinearLayout(this);
+        ratios.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < ratioNames.length; i++) {
+            Button b = new Button(this);
+            b.setText(ratioNames[i]);
+            b.setAllCaps(false);
+            b.setTextColor(WHITE);
+            b.setTextSize(11);
+            b.setBackground(round(PANEL, 8));
+            final int w = ratioSizes[i][0], h = ratioSizes[i][1];
+            b.setOnClickListener(v -> {
+                outputW = w;
+                outputH = h;
+                updateInfoLine();
+                status("المقاس بقى " + w + "×" + h + "، والتصدير هيكتب بالمقاس ده.");
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(30), 1f);
+            lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+            ratios.addView(b, lp);
         }
-
-        LinearLayout chips = new LinearLayout(this);
-        chips.setOrientation(LinearLayout.HORIZONTAL);
-        for (String motion : MOTION) {
-            Button chip = inert(motion, 10);
-            final String name = motion;
-            chip.setOnClickListener(v -> status("حركة «" + name + "» لسه مش متفعّلة."));
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(24), 1f);
-            p.setMargins(dp(2), 0, dp(2), 0);
-            chips.addView(chip, p);
-        }
-        panel.addView(chips);
-
-        Button addMotion = inert("إضافة الحركة", 10);
-        addMotion.setOnClickListener(v -> status("إضافة الحركة لسه مش متفعّلة."));
-        panel.addView(addMotion, new LinearLayout.LayoutParams(-1, dp(26)));
-        Button clearMotion = inert("مسح الحركة", 10);
-        clearMotion.setOnClickListener(v -> status("مسح الحركة لسه مش متفعّل."));
-        panel.addView(clearMotion, new LinearLayout.LayoutParams(-1, dp(26)));
+        panel.addView(ratios);
 
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
@@ -406,11 +412,19 @@ public final class EditorActivity extends Activity {
             name.setGravity(Gravity.CENTER);
             name.setBackground(round(INERT, 5));
             line.addView(name, new LinearLayout.LayoutParams(dp(46), dp(18)));
-            View bar = new View(this);
-            bar.setBackground(round(Color.rgb(32, 35, 44), 5));
-            LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(0, dp(12), 1f);
-            barParams.setMargins(dp(6), 0, 0, 0);
-            line.addView(bar, barParams);
+            if (i == 0) {
+                clipRow = new LinearLayout(this);
+                clipRow.setOrientation(LinearLayout.HORIZONTAL);
+                LinearLayout.LayoutParams clipParams = new LinearLayout.LayoutParams(0, dp(18), 1f);
+                clipParams.setMargins(dp(6), 0, 0, 0);
+                line.addView(clipRow, clipParams);
+            } else {
+                View bar = new View(this);
+                bar.setBackground(round(Color.rgb(32, 35, 44), 5));
+                LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(0, dp(12), 1f);
+                barParams.setMargins(dp(6), 0, 0, 0);
+                line.addView(bar, barParams);
+            }
             LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(-1, dp(21));
             strip.addView(line, lineParams);
         }
@@ -418,22 +432,30 @@ public final class EditorActivity extends Activity {
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
         tools.setGravity(Gravity.CENTER_VERTICAL);
-        Button addToTimeline = new Button(this);
-        addToTimeline.setText("إضافة إلى التايم لاين");
-        addToTimeline.setAllCaps(false);
-        addToTimeline.setTextColor(DARK);
-        addToTimeline.setTextSize(10);
-        addToTimeline.setBackground(round(GREEN, 8));
-        addToTimeline.setOnClickListener(v -> status("التايم لاين في الخطوة الجاية."));
-        tools.addView(addToTimeline, new LinearLayout.LayoutParams(dp(150), dp(26)));
-        for (String tool : TOOLS) {
-            Button b = inert(tool, 9);
-            final String name = tool;
-            b.setOnClickListener(v -> status("«" + name + "» لسه مش متفعّل."));
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(24), 1f);
-            p.setMargins(dp(3), 0, dp(3), 0);
-            tools.addView(b, p);
-        }
+        Button deleteClip = new Button(this);
+        deleteClip.setText("حذف المقطع");
+        deleteClip.setAllCaps(false);
+        deleteClip.setTextColor(DARK);
+        deleteClip.setTextSize(10);
+        deleteClip.setBackground(round(RED, 8));
+        deleteClip.setOnClickListener(v -> deleteSelectedClip());
+        tools.addView(deleteClip, new LinearLayout.LayoutParams(dp(110), dp(26)));
+        Button moveLeft = new Button(this);
+        moveLeft.setText("◀");
+        moveLeft.setAllCaps(false);
+        moveLeft.setTextColor(WHITE);
+        moveLeft.setTextSize(11);
+        moveLeft.setBackground(round(PANEL, 8));
+        moveLeft.setOnClickListener(v -> moveSelected(-1));
+        tools.addView(moveLeft, new LinearLayout.LayoutParams(dp(44), dp(26)));
+        Button moveRight = new Button(this);
+        moveRight.setText("▶");
+        moveRight.setAllCaps(false);
+        moveRight.setTextColor(WHITE);
+        moveRight.setTextSize(11);
+        moveRight.setBackground(round(PANEL, 8));
+        moveRight.setOnClickListener(v -> moveSelected(1));
+        tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
         TextView zoom = new TextView(this);
         zoom.setText("−   ──●──   +");
         zoom.setTextColor(MUTED);
@@ -468,6 +490,7 @@ public final class EditorActivity extends Activity {
         }
         updateLibrary();
         updateTimeReadout();
+        renderClips();
         showFirst();
     }
 
@@ -530,7 +553,7 @@ public final class EditorActivity extends Activity {
         VideoExportRequest request = new VideoExportRequest(
                 new ArrayList<>(clips), null, null,
                 headline.isEmpty() ? "أخبار العالم" : headline,
-                caption, ticker, output, 1080, 1920, 5, 0.18f, true, 1);
+                caption, ticker, output, outputW, outputH, 5, 0.18f, true, 1);
 
         exporting = true;
         status("جارٍ التصدير… 0%");
@@ -610,6 +633,60 @@ public final class EditorActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void updateInfoLine() {
+        if (infoLine == null) return;
+        infoLine.setText(outputW + "×" + outputH + "  ·  " + clips.size() + " مقاطع  ·  مقاس 1.0x");
+    }
+
+    private void renderClips() {
+        if (clipRow == null) return;
+        clipRow.removeAllViews();
+        for (int i = 0; i < clips.size(); i++) {
+            TextView block = new TextView(this);
+            block.setText("مقطع " + (i + 1));
+            block.setTextColor(WHITE);
+            block.setTextSize(9);
+            block.setGravity(Gravity.CENTER);
+            block.setBackground(round(i == selectedClip ? GOLD : Color.rgb(64, 96, 150), 6));
+            final int index = i;
+            block.setOnClickListener(v -> {
+                selectedClip = index;
+                renderClips();
+                status("المقطع " + (index + 1) + " متحدد. حذف أو ◀ ▶.");
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(16), 1f);
+            lp.setMargins(dp(2), 0, dp(2), 0);
+            clipRow.addView(block, lp);
+        }
+        updateInfoLine();
+    }
+
+    private void deleteSelectedClip() {
+        if (selectedClip < 0 || selectedClip >= clips.size()) {
+            status("اختار مقطع من التايم لاين الأول.");
+            return;
+        }
+        clips.remove(selectedClip);
+        selectedClip = -1;
+        renderClips();
+        updateLibrary();
+        updateTimeReadout();
+        status("اتحذف من التايم لاين، والتصدير هيطلع من غير.");
+    }
+
+    private void moveSelected(int direction) {
+        int from = selectedClip;
+        int to = from + direction;
+        if (from < 0 || from >= clips.size() || to < 0 || to >= clips.size()) {
+            status("اختار مقطع في النص الأول، أو مفيش مكان في الاتجاه ده.");
+            return;
+        }
+        java.util.Collections.swap(clips, from, to);
+        selectedClip = to;
+        renderClips();
+        status("المقطع بقى رقم " + (to + 1) + " في الترتيب، والتصدير هيمشي بالترتيب ده.");
     }
 
     /** The card over the playing video, from the same painter the export uses. */
