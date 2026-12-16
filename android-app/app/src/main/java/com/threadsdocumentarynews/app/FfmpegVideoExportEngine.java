@@ -131,7 +131,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     args.add("-f"); args.add("rawvideo");
                     args.add("-pix_fmt"); args.add("rgba");
                     args.add("-s"); args.add(request.getWidth() + "x" + request.getHeight());
-                    args.add("-framerate"); args.add(FPS);
+                    args.add("-framerate"); args.add(String.valueOf(FPS));
                     args.add("-stream_loop"); args.add("-1");
                     args.add("-t"); args.add(seconds(input.durationMs));
                     args.add("-i"); args.add(input.rawStill.getAbsolutePath());
@@ -154,7 +154,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             args.add("-f"); args.add("rawvideo");
             args.add("-pix_fmt"); args.add("rgba");
             args.add("-s"); args.add(request.getWidth() + "x" + request.getHeight());
-            args.add("-framerate"); args.add(OVERLAY_FPS);
+            args.add("-framerate"); args.add(String.valueOf(OVERLAY_FPS));
             args.add("-stream_loop"); args.add("-1");
             args.add("-i"); args.add(overlayRaw.getAbsolutePath());
 
@@ -401,7 +401,6 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         int width = request.getWidth(), height = request.getHeight();
         float shortSide = Math.min(width, height);
         OverlayPalette palette = OverlayPalette.from(request.getColorPalette());
-        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
             Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
             Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
