@@ -48,6 +48,8 @@ import java.util.regex.Pattern;
  */
 public final class FfmpegVideoExportEngine implements VideoExportEngine {
     private static final int FPS = 30;
+    private static final int OVERLAY_FPS = 10;
+    private static final int OVERLAY_FRAMES = 10;
     private final Context context;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -304,13 +306,19 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         FFmpegSession session = FFmpegKit.execute(command);
         checkCancelled();
         if (!ReturnCode.isSuccess(session.getReturnCode())) {
-            String detail = session.getOutput();
-            if (detail == null || detail.trim().isEmpty()) detail = session.getFailStackTrace();
-            if (detail != null && detail.length() > 700) {
-                // ffmpeg prints its banner first and the real error last; the banner is not a diagnosis.
-                detail = "…" + detail.substring(detail.length() - 700);
+            // Keep the whole log on disk and quote its last lines. Cutting the tail of the combined
+            // buffer kept showing ffmpeg's banner, which is not a diagnosis.
+            String full = session.getAllLogsAsString();
+            if (full == null || full.trim().isEmpty()) full = session.getOutput();
+            if (full == null || full.trim().isEmpty()) full = session.getFailStackTrace();
+            File log = new File(context.getCacheDir(), "ffmpeg-last-error.txt");
+            try (java.io.FileWriter writer = new java.io.FileWriter(log, false)) {
+                writer.write("stage: " + stage + "\ncommand: " + command + "\n\n" + (full == null ? "(no output)" : full));
+            } catch (Exception ignored) {
+                // The message below still carries the last lines.
             }
-            throw new IllegalStateException("FFmpeg failed during " + stage + ": " + (detail == null ? "unknown error" : detail));
+            throw new IllegalStateException("FFmpeg failed during " + stage + ":\n" + lastLines(full, 25)
+                    + "\n(الملف الكامل: " + log.getAbsolutePath() + ")");
         }
     }
 
@@ -408,15 +416,6 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             for (float x = card.right - offset; x > card.left - textWidth; x -= textWidth) canvas.drawText(moving, x, baseline, text);
             canvas.restore();
 
-            try (FileOutputStream out = new FileOutputStream(file)) {
-                if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) {
-                    throw new IllegalStateException("Could not encode overlay frame " + file.getName());
-                }
-                out.flush();
-            }
-        } finally {
-            bitmap.recycle();
-        }
     }
 
     private void drawPulseCircles(Canvas canvas, float timeSeconds, int width, int height, float shortSide) {
@@ -507,6 +506,16 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
 
     private static String seconds(long millis) {
         return String.format(Locale.US, "%.3f", millis / 1000.0);
+    }
+
+    private static String lastLines(String text, int count) {
+        if (text == null || text.trim().isEmpty()) return "(no output)";
+        String[] lines = text.split("\n");
+        StringBuilder tail = new StringBuilder();
+        for (int i = Math.max(0, lines.length - count); i < lines.length; i++) {
+            tail.append(lines[i]).append('\n');
+        }
+        return tail.toString().trim();
     }
 
     private static String q(String value) {
