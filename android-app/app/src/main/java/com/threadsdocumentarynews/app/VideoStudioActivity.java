@@ -118,6 +118,15 @@ public final class VideoStudioActivity extends Activity {
         header.setPadding(dp(20), dp(12), dp(20), dp(12));
         root.addView(header, new LinearLayout.LayoutParams(-1, dp(58)));
 
+        // The landscape editor shell opens from here while it is still a first version: the studio
+        // below stays exactly as it is, and this button is the only way in until the shell can do
+        // everything the studio can.
+        Button editorButton = secondaryButton("المحرر الأفقي (نسخة أولية)");
+        LinearLayout.LayoutParams editorParams = new LinearLayout.LayoutParams(-1, dp(44));
+        editorParams.setMargins(dp(16), 0, dp(16), dp(6));
+        root.addView(editorButton, editorParams);
+        editorButton.setOnClickListener(v -> startActivity(new Intent(this, EditorActivity.class)));
+
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout content = new LinearLayout(this);
