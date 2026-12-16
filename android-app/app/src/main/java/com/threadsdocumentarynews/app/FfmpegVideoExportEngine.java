@@ -111,21 +111,10 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             // trims each input, concatenates them in the filter graph, lays the card overlay on top
             // and encodes once. The old path encoded every segment, joined them, then re-encoded the
             // whole video again for the overlay.
-            File overlayDirectory = new File(work, "news-overlays");
-            renderOverlayFrames(overlayDirectory, request);
-            // ffmpeg reads the overlay as an image2 sequence. Prove the frames exist before muxing:
-            // an empty or unreadable sequence reports "Could not find codec parameters ... unspecified
-            // size", which names neither the frames nor the real problem.
-            File[] overlayFrames = overlayDirectory.listFiles((dir, name) -> name.startsWith("overlay-") && name.endsWith(".png"));
-            if (overlayFrames == null || overlayFrames.length == 0) {
-                throw new IllegalStateException("Overlay frames were not written to " + overlayDirectory.getAbsolutePath());
-            }
-            java.util.Arrays.sort(overlayFrames);
-            long firstFrameBytes = overlayFrames[0].length();
-            if (firstFrameBytes <= 0L) {
-                throw new IllegalStateException("Overlay frame " + overlayFrames[0].getName() + " is empty (" + firstFrameBytes + " bytes).");
-            }
-            String overlayPattern = new File(overlayDirectory, "overlay-%03d.png").getAbsolutePath();
+            // The card is fed to ffmpeg as raw RGBA frames, not PNG. This ffmpeg build is compiled
+            // without zlib, so it has no PNG decoder at all: a PNG sequence reaches the image2 demuxer
+            // as "Video: png, none: unspecified size" and never decodes. Raw video needs no codec.
+            File overlayRaw = renderOverlayFrames(work, request);
             progress(callback, 15);
 
             List<String> args = new ArrayList<>();
@@ -151,12 +140,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 args.add("-i"); args.add(readablePath(request.getMusicUri()));
             }
             int overlayIndex = nextInput;
-            args.add("-f"); args.add("image2");
-            args.add("-pattern_type"); args.add("sequence");
-            args.add("-start_number"); args.add("0");
-            args.add("-framerate"); args.add("10");
+            args.add("-f"); args.add("rawvideo");
+            args.add("-pix_fmt"); args.add("rgba");
+            args.add("-s"); args.add(request.getWidth() + "x" + request.getHeight());
+            args.add("-framerate"); args.add(OVERLAY_FPS);
             args.add("-stream_loop"); args.add("-1");
-            args.add("-i"); args.add(overlayPattern);
+            args.add("-i"); args.add(overlayRaw.getAbsolutePath());
 
             String geometry = "scale=" + request.getWidth() + ":" + request.getHeight()
                     + ":force_original_aspect_ratio=increase,crop=" + request.getWidth() + ":" + request.getHeight()
@@ -214,8 +203,8 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     .append(" -c:v libx264 -preset ultrafast -b:v 6M -r ").append(FPS)
                     .append(" -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2")
                     .append(" -movflags +faststart -shortest -f mp4 ").append(q(stagedOutput.getAbsolutePath()));
-            execute(command.toString(), "single-pass MP4 export (overlay: " + overlayFrames.length
-                    + " frames from " + overlayPattern + ", first frame " + firstFrameBytes + " bytes)");
+            execute(command.toString(), "single-pass MP4 export (overlay: " + overlayRaw.length()
+                    + " raw bytes from " + overlayRaw.getAbsolutePath() + ")");
             progress(callback, 90);
             checkCancelled();
             if (!stagedOutput.isFile() || stagedOutput.length() < 1024L) {
@@ -325,17 +314,34 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         }
     }
 
-    private void renderOverlayFrames(File directory, VideoExportRequest request) throws Exception {
-        if (!directory.exists() && !directory.mkdirs()) throw new IllegalStateException("Cannot create overlay frame directory.");
-        final int frameCount = 20;
-        for (int frame = 0; frame < frameCount; frame++) {
-            checkCancelled();
-            File output = new File(directory, String.format(Locale.US, "overlay-%03d.png", frame));
-            renderOverlayFrame(output, request, frame / 10f);
+    private File renderOverlayFrames(File work, VideoExportRequest request) throws Exception {
+        int width = request.getWidth(), height = request.getHeight();
+        File raw = new File(work, "overlay.raw");
+        byte[] pixels = new byte[width * height * 4];
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(raw)) {
+            for (int frame = 0; frame < OVERLAY_FRAMES; frame++) {
+                checkCancelled();
+                Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                try {
+                    drawOverlay(bitmap, request, frame / (float) OVERLAY_FPS);
+                    java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(pixels);
+                    bitmap.copyPixelsToBuffer(buffer);
+                } finally {
+                    bitmap.recycle();
+                }
+                out.write(pixels, 0, pixels.length);
+            }
+            out.flush();
         }
+        long expected = (long) width * height * 4 * OVERLAY_FRAMES;
+        if (!raw.isFile() || raw.length() < expected) {
+            throw new IllegalStateException("Overlay frames were not written: expected " + expected
+                    + " bytes in " + raw.getAbsolutePath() + ", found " + raw.length() + ".");
+        }
+        return raw;
     }
 
-    private void renderOverlayFrame(File file, VideoExportRequest request, float timeSeconds) throws Exception {
+    private void drawOverlay(Bitmap bitmap, VideoExportRequest request, float timeSeconds) throws Exception {
         int width = request.getWidth(), height = request.getHeight();
         float shortSide = Math.min(width, height);
         OverlayPalette palette = OverlayPalette.from(request.getColorPalette());
