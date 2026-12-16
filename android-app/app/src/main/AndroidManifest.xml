@@ -16,6 +16,11 @@
             android:name=".VideoStudioActivity"
             android:exported="false" />
         <activity
+            android:name=".EditorActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+        <activity
             android:name=".TaskAssistantActivity"
             android:exported="false" />
         <activity
