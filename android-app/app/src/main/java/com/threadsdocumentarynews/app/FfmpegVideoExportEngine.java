@@ -6,11 +6,13 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.text.Layout;
@@ -142,13 +144,18 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             int nextInput = inputs.size();
             int narrationIndex = -1;
             int musicIndex = -1;
-            if (request.getNarrationUri() != null) {
+            String narrationPath = request.getNarrationUri() == null ? null : readablePath(request.getNarrationUri());
+            String musicPath = request.getMusicUri() == null ? null : readablePath(request.getMusicUri());
+            if (narrationPath != null) {
+                // A silent or empty narration used to reach the mix and produce a video with no voice
+                // in it, which reads as "there is no sound". Refuse it with a sentence he can act on.
+                assertNarrationAudible(narrationPath, displayNameOf(request.getNarrationUri()));
                 narrationIndex = nextInput++;
-                args.add("-i"); args.add(readablePath(request.getNarrationUri()));
+                args.add("-i"); args.add(narrationPath);
             }
-            if (request.getMusicUri() != null) {
+            if (musicPath != null) {
                 musicIndex = nextInput++;
-                args.add("-i"); args.add(readablePath(request.getMusicUri()));
+                args.add("-i"); args.add(musicPath);
             }
             int overlayIndex = nextInput;
             args.add("-f"); args.add("rawvideo");
@@ -158,12 +165,23 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             args.add("-stream_loop"); args.add("-1");
             args.add("-i"); args.add(overlayRaw.getAbsolutePath());
 
-            String geometry = "scale=" + request.getWidth() + ":" + request.getHeight()
-                    + ":force_original_aspect_ratio=increase,crop=" + request.getWidth() + ":" + request.getHeight()
-                    + ",setsar=1,fps=" + FPS;
+            // Each clip is cropped into the photo window, not into the whole frame. Cropping to the
+            // frame and then punching a smaller window in the card showed an arbitrary slice of the
+            // image, with navy bands above and below it inside the card.
+            CardLayout card = CardLayout.of(request.getWidth(), request.getHeight());
+            int windowWidth = card.photoWidth(), windowHeight = card.photoHeight();
+            int windowX = card.photoX(), windowY = card.photoY();
+            String geometry = "scale=" + windowWidth + ":" + windowHeight
+                    + ":force_original_aspect_ratio=increase,crop=" + windowWidth + ":" + windowHeight
+                    + ",setsar=1,fps=" + FPS
+                    + ",pad=" + request.getWidth() + ":" + request.getHeight()
+                    + ":" + windowX + ":" + windowY + ":color=white";
+            // A still is already laid out into the window by Android, so it needs no window crop.
+            String stillGeometry = "setsar=1,fps=" + FPS;
             StringBuilder graph = new StringBuilder();
             for (MediaInput input : inputs) {
-                graph.append('[').append(input.index).append(":v]").append(geometry)
+                graph.append('[').append(input.index).append(":v]")
+                        .append(input.rawStill != null ? stillGeometry : geometry)
                         .append(",trim=duration=").append(seconds(input.durationMs))
                         .append(",setpts=PTS-STARTPTS[v").append(input.index).append("];");
             }
@@ -185,12 +203,20 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             for (MediaInput input : inputs) graph.append("[a").append(input.index).append(']');
             graph.append("concat=n=").append(inputs.size()).append(":v=0:a=1[src];");
 
+            // amix normalises by the number of inputs by default, which divided the narration by
+            // three (clip audio + narration + music) and cost it 9.5 dB. Gains are explicit now:
+            // clip audio is a bed, the narration is the voice at unity, and the music is ducked
+            // under the voice by a sidechain instead of competing with it.
+            boolean hasNarration = narrationIndex >= 0;
+            boolean duckMusic = hasNarration && musicIndex >= 0;
             List<String> audioLabels = new ArrayList<>();
-            audioLabels.add("[src]");
-            if (narrationIndex >= 0) {
+            graph.append("[src]volume=").append(hasNarration ? "0.30" : "0.60").append("[srcmix];");
+            audioLabels.add("[srcmix]");
+            if (hasNarration) {
                 graph.append('[').append(narrationIndex)
                         .append(":a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration=")
-                        .append(seconds(totalMs)).append("[narr];");
+                        .append(seconds(totalMs)).append(",asetpts=PTS-STARTPTS")
+                        .append(duckMusic ? ",asplit=2[narr][narrkey];" : "[narr];");
                 audioLabels.add("[narr]");
             }
             if (musicIndex >= 0) {
@@ -199,12 +225,19 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                         .append(",afade=t=out:st=").append(seconds(Math.max(0L, totalMs - 2000L)))
                         .append(":d=").append(seconds(Math.min(2000L, totalMs)))
                         .append(",aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=duration=")
-                        .append(seconds(totalMs)).append("[music];");
+                        .append(seconds(totalMs));
+                if (duckMusic) {
+                    graph.append("[musicraw];[musicraw][narrkey]sidechaincompress=")
+                            .append("threshold=0.05:ratio=8:attack=20:release=400[music];");
+                } else {
+                    graph.append("[music];");
+                }
                 audioLabels.add("[music]");
             }
             for (String label : audioLabels) graph.append(label);
             graph.append("amix=inputs=").append(audioLabels.size())
-                    .append(":duration=longest:dropout_transition=0,alimiter=limit=0.95,aresample=48000[aout]");
+                    .append(":duration=longest:dropout_transition=0:normalize=0,"
+                            + "loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.95,aresample=48000[aout]");
 
             StringBuilder command = new StringBuilder();
             for (String arg : args) command.append(q(arg)).append(' ');
@@ -343,12 +376,18 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         Bitmap frame = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         try {
             Canvas canvas = new Canvas(frame);
-            canvas.drawColor(Color.BLACK);
-            float scale = Math.max(width / (float) source.getWidth(), height / (float) source.getHeight());
+            // White, so a rounding seam between the window and the clip stays invisible under the card.
+            canvas.drawColor(Color.WHITE);
+            CardLayout card = CardLayout.of(width, height);
+            RectF window = new RectF(card.photoLeft, card.photoTop, card.photoRight, card.photoBottom);
+            float scale = Math.max(window.width() / source.getWidth(), window.height() / source.getHeight());
             float drawWidth = source.getWidth() * scale, drawHeight = source.getHeight() * scale;
-            RectF target = new RectF((width - drawWidth) / 2f, (height - drawHeight) / 2f,
-                    (width + drawWidth) / 2f, (height + drawHeight) / 2f);
+            RectF target = new RectF(window.centerX() - drawWidth / 2f, window.centerY() - drawHeight / 2f,
+                    window.centerX() + drawWidth / 2f, window.centerY() + drawHeight / 2f);
+            canvas.save();
+            canvas.clipRect(window);
             canvas.drawBitmap(source, null, target, new Paint(Paint.FILTER_BITMAP_FLAG));
+            canvas.restore();
         } finally {
             source.recycle();
         }
@@ -407,61 +446,139 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             canvas.drawColor(palette.background);
             drawPulseCircles(canvas, timeSeconds, width, height, shortSide);
 
-            RectF card = new RectF(width * 0.075f, height * 0.105f, width * 0.925f, height * 0.89f);
+            CardLayout card = CardLayout.of(width, height);
+            RectF cardRect = new RectF(card.cardLeft, card.cardTop, card.cardRight, card.cardBottom);
             shape.setColor(Color.argb(58, 0, 0, 0));
-            canvas.drawRoundRect(new RectF(card.left, card.top + shortSide * 0.018f, card.right, card.bottom + shortSide * 0.018f), shortSide * 0.045f, shortSide * 0.045f, shape);
+            canvas.drawRoundRect(new RectF(cardRect.left, cardRect.top + shortSide * 0.018f, cardRect.right, cardRect.bottom + shortSide * 0.018f), card.corner, card.corner, shape);
             shape.setColor(palette.card);
-            canvas.drawRoundRect(card, shortSide * 0.045f, shortSide * 0.045f, shape);
+            canvas.drawRoundRect(cardRect, card.corner, card.corner, shape);
 
-            RectF brand = new RectF(width * 0.15f, height * 0.14f, width * 0.85f, height * 0.198f);
+            RectF brand = new RectF(card.brandLeft, card.brandTop, card.brandRight, card.brandBottom);
             shape.setColor(palette.softPanel);
             canvas.drawRoundRect(brand, shortSide * 0.018f, shortSide * 0.018f, shape);
-            drawText(canvas, "WORLD NEWS  •  أخبار العالم", brand.left, brand.top + shortSide * 0.009f,
-                    brand.width(), shortSide * 0.028f, 1, palette.ink);
+            drawText(canvas, "WORLD NEWS  •  أخبار العالم", brand.left, brand.centerY() - card.brandSize * 0.62f,
+                    brand.width(), card.brandSize, 1, palette.ink);
 
-            RectF photo = new RectF(width * 0.145f, height * 0.218f, width * 0.855f, height * 0.493f);
+            RectF photo = new RectF(card.photoLeft, card.photoTop, card.photoRight, card.photoBottom);
             Paint clear = new Paint(Paint.ANTI_ALIAS_FLAG);
             clear.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
             canvas.drawRoundRect(photo, shortSide * 0.027f, shortSide * 0.027f, clear);
             shape.setColor(palette.accent);
             canvas.drawRoundRect(new RectF(photo.left, photo.top, photo.right, photo.top + shortSide * 0.010f), shortSide * 0.005f, shortSide * 0.005f, shape);
 
-            RectF badge = new RectF(width * 0.395f, height * 0.468f, width * 0.605f, height * 0.525f);
+            RectF badge = new RectF(card.badgeLeft, card.badgeTop, card.badgeRight, card.badgeBottom);
             shape.setColor(Color.argb(38, 0, 0, 0));
-            canvas.drawRoundRect(new RectF(badge.left, badge.top + shortSide * 0.006f, badge.right, badge.bottom + shortSide * 0.006f), shortSide * 0.03f, shortSide * 0.03f, shape);
+            canvas.drawRoundRect(new RectF(badge.left, badge.top + shortSide * 0.006f, badge.right, badge.bottom + shortSide * 0.006f), shortSide * 0.028f, shortSide * 0.028f, shape);
             shape.setColor(palette.card);
-            canvas.drawRoundRect(badge, shortSide * 0.03f, shortSide * 0.03f, shape);
-            drawText(canvas, request.isBreakingNews() ? "عاجل" : "الآن", badge.left, badge.top + shortSide * 0.010f,
-                    badge.width(), shortSide * 0.033f, 1, palette.ink);
+            canvas.drawRoundRect(badge, shortSide * 0.028f, shortSide * 0.028f, shape);
+            drawText(canvas, request.isBreakingNews() ? "عاجل" : "الآن", badge.left, badge.centerY() - card.badgeSize * 0.62f,
+                    badge.width(), card.badgeSize, 1, palette.ink);
 
-            drawText(canvas, request.getHeadline().trim().isEmpty() ? "أخبار العالم" : request.getHeadline(),
-                    width * 0.13f, height * 0.565f, width * 0.74f, shortSide * 0.052f, 3, palette.ink);
-            if (!request.getLowerThird().trim().isEmpty()) {
-                drawText(canvas, request.getLowerThird(), width * 0.15f, height * 0.755f,
-                        width * 0.70f, shortSide * 0.029f, 2, palette.ink);
-            }
+            drawCardText(canvas, request, card, palette);
 
-            float footerTop = height * 0.848f;
             Path cardClip = new Path();
-            cardClip.addRoundRect(card, shortSide * 0.045f, shortSide * 0.045f, Path.Direction.CW);
+            cardClip.addRoundRect(cardRect, card.corner, card.corner, Path.Direction.CW);
             canvas.save();
             canvas.clipPath(cardClip);
             shape.setColor(palette.footer);
-            canvas.drawRect(card.left, footerTop, card.right, card.bottom, shape);
+            canvas.drawRect(cardRect.left, card.footerTop, cardRect.right, cardRect.bottom, shape);
             shape.setColor(palette.accent);
-            canvas.drawRect(card.left, footerTop, card.right, footerTop + shortSide * 0.007f, shape);
+            canvas.drawRect(cardRect.left, card.footerTop, cardRect.right, card.footerTop + shortSide * 0.007f, shape);
 
             text.setColor(palette.card);
-            text.setTextSize(shortSide * 0.026f);
+            text.setTextSize(card.tickerSize);
             text.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+            text.setTextAlign(Paint.Align.LEFT);
             String ticker = request.getTicker().trim().isEmpty() ? "آخر التطورات" : request.getTicker().trim();
-            String moving = "  " + ticker + "   •   WORLD NEWS   •   " + ticker + "  ";
+            String moving = ticker + "   •   WORLD NEWS   •   ";
             float textWidth = text.measureText(moving);
-            float offset = VideoTransitionMath.tickerOffset((long) (timeSeconds * 1_000_000L), textWidth, shortSide * 0.09f);
-            float baseline = footerTop + (card.bottom - footerTop) * 0.68f;
-            for (float x = card.right - offset; x > card.left - textWidth; x -= textWidth) canvas.drawText(moving, x, baseline, text);
+            float period = textWidth + card.tickerGap;
+            float offset = VideoTransitionMath.tickerOffset((long) (timeSeconds * 1_000_000L), period, shortSide * 0.09f);
+            float baseline = card.footerTop + (cardRect.bottom - card.footerTop) * 0.62f;
+            RectF footerRect = new RectF(cardRect.left, card.footerTop, cardRect.right, cardRect.bottom);
+            int layer = canvas.saveLayer(footerRect, null);
+            for (float x = cardRect.right - offset; x > cardRect.left - period; x -= period) canvas.drawText(moving, x, baseline, text);
+            // A word that reaches the edge dissolves instead of being sliced mid-letter.
+            Paint fade = new Paint();
+            fade.setShader(new LinearGradient(footerRect.left, 0f, footerRect.right, 0f,
+                    new int[]{0x00FFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0x00FFFFFF},
+                    new float[]{0f, card.tickerFade, 1f - card.tickerFade, 1f}, Shader.TileMode.CLAMP));
+            fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+            canvas.drawRect(footerRect, fade);
+            canvas.restoreToCount(layer);
             canvas.restore();
 
+    }
+
+
+    /** Headline and source line: bottom-anchored above the footer in 9:16, centred in 16:9. */
+    private void drawCardText(Canvas canvas, VideoExportRequest request, CardLayout card, OverlayPalette palette) {
+        String headline = request.getHeadline().trim().isEmpty() ? "أخبار العالم" : request.getHeadline();
+        StaticLayout head = buildLayout(headline, card.textWidth(), card.headlineSize, card.headlineMaxLines, palette.ink);
+        String lower = request.getLowerThird().trim();
+        StaticLayout cap = lower.isEmpty() ? null : buildLayout(lower, card.textWidth(), card.captionSize, card.captionMaxLines, palette.ink);
+        float blockHeight = head.getHeight() + (cap == null ? 0f : cap.getHeight() + card.textGap);
+        float bottom = card.textCentered ? card.textCenterY + blockHeight / 2f : card.textBottom;
+        float headTop = bottom - blockHeight;
+        canvas.save();
+        canvas.translate(card.textLeft, headTop);
+        head.draw(canvas);
+        canvas.restore();
+        if (cap != null) {
+            canvas.save();
+            canvas.translate(card.textLeft, headTop + head.getHeight() + card.textGap);
+            cap.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    private StaticLayout buildLayout(String value, float maxWidth, float textSize, int maxLines, int color) {
+        TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        textPaint.setColor(color);
+        textPaint.setTextSize(textSize);
+        textPaint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        return StaticLayout.Builder.obtain(value, 0, value.length(), textPaint, Math.max(1, (int) maxWidth))
+                .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                .setTextDirection(TextDirectionHeuristics.RTL)
+                .setIncludePad(false)
+                .setMaxLines(maxLines)
+                .setEllipsize(TextUtils.TruncateAt.END)
+                .build();
+    }
+
+    private String displayNameOf(Uri uri) {
+        String last = uri == null ? null : uri.getLastPathSegment();
+        if (last == null || last.trim().isEmpty()) return "التعليق الصوتي";
+        int slash = last.lastIndexOf('/');
+        return slash >= 0 ? last.substring(slash + 1) : last;
+    }
+
+    /** Refuses a narration file with no audible sound, naming the file and the reason. */
+    private void assertNarrationAudible(String path, String name) {
+        long durationMs = probeDurationMs(path);
+        if (durationMs < 1000L) {
+            throw new IllegalStateException("ملف التعليق الصوتي «" + name + "» مدته أقل من ثانية واحدة، "
+                    + "فمفيش كلام يتسمع. اختَر ملف صوت فيه التعليق كامل.");
+        }
+        FFmpegSession session = FFmpegKit.execute("-hide_banner -nostats -i " + q(path) + " -map 0:a:0 -af volumedetect -f null -");
+        String output = session.getAllLogsAsString();
+        if (output == null || output.trim().isEmpty()) output = session.getOutput();
+        double mean = parseVolumeDb(output, "mean_volume");
+        if (Double.isNaN(mean)) {
+            throw new IllegalStateException("ملف التعليق الصوتي «" + name + "» مفيش فيه مسار صوت، "
+                    + "فمش ممكن يتحط في الفيديو. اختَر ملف صوت تاني.");
+        }
+        if (mean <= -50.0) {
+            throw new IllegalStateException("ملف التعليق الصوتي «" + name + "» مفيش فيه صوت مسموع: متوسط مستواه "
+                    + String.format(Locale.US, "%.1f", mean) + " ديسيبل، يعني الملف صامت أو فاضي. "
+                    + "ده مش عطل في التصدير — اختَر ملف فيه كلام، أو سيب خانة التعليق فاضية.");
+        }
+    }
+
+    private static double parseVolumeDb(String output, String key) {
+        if (output == null) return Double.NaN;
+        Matcher matcher = Pattern.compile(key + ":\\s*(-?\\d+(?:\\.\\d+)?)\\s*dB").matcher(output);
+        return matcher.find() ? Double.parseDouble(matcher.group(1)) : Double.NaN;
     }
 
     private void drawPulseCircles(Canvas canvas, float timeSeconds, int width, int height, float shortSide) {
