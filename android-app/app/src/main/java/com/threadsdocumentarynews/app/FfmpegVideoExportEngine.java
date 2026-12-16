@@ -143,6 +143,19 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
 
             File overlayDirectory = new File(work, "news-overlays");
             renderOverlayFrames(overlayDirectory, request);
+            // ffmpeg reads the overlay as an image2 sequence. Prove the frames exist before muxing:
+            // an empty or unreadable sequence reports "Could not find codec parameters ... unspecified
+            // size", which names neither the frames nor the real problem.
+            File[] overlayFrames = overlayDirectory.listFiles((dir, name) -> name.startsWith("overlay-") && name.endsWith(".png"));
+            if (overlayFrames == null || overlayFrames.length == 0) {
+                throw new IllegalStateException("Overlay frames were not written to " + overlayDirectory.getAbsolutePath());
+            }
+            java.util.Arrays.sort(overlayFrames);
+            long firstFrameBytes = overlayFrames[0].length();
+            if (firstFrameBytes <= 0L) {
+                throw new IllegalStateException("Overlay frame " + overlayFrames[0].getName() + " is empty (" + firstFrameBytes + " bytes).");
+            }
+            String overlayPattern = new File(overlayDirectory, "overlay-%03d.png").getAbsolutePath();
             File audioList = new File(work, "audio-list.txt");
             writeConcatList(audioList, audioSegments);
             File joinedAudio = new File(work, "joined-audio.wav");
@@ -164,9 +177,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 args.add("-i"); args.add(readablePath(request.getMusicUri()));
             }
             int overlayIndex = nextInput;
+            args.add("-f"); args.add("image2");
+            args.add("-pattern_type"); args.add("sequence");
+            args.add("-start_number"); args.add("0");
             args.add("-framerate"); args.add("10");
             args.add("-stream_loop"); args.add("-1");
-            args.add("-i"); args.add(new File(overlayDirectory, "overlay-%03d.png").getAbsolutePath());
+            args.add("-i"); args.add(overlayPattern);
 
             StringBuilder graph = new StringBuilder();
             graph.append("[0:v][").append(overlayIndex)
@@ -203,7 +219,8 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     .append(" -c:v libx264 -preset ultrafast -b:v 6M -r ").append(FPS)
                     .append(" -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -ac 2")
                     .append(" -movflags +faststart -shortest -f mp4 ").append(q(stagedOutput.getAbsolutePath()));
-            execute(command.toString(), "final MP4 mux");
+            execute(command.toString(), "final MP4 mux (overlay: " + overlayFrames.length
+                    + " frames from " + overlayPattern + ", first frame " + firstFrameBytes + " bytes)");
             checkCancelled();
             if (!stagedOutput.isFile() || stagedOutput.length() < 1024L) {
                 throw new IllegalStateException("FFmpeg completed without producing a valid MP4.");
@@ -390,7 +407,9 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             canvas.restore();
 
             try (FileOutputStream out = new FileOutputStream(file)) {
-                bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+                if (!bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) {
+                    throw new IllegalStateException("Could not encode overlay frame " + file.getName());
+                }
                 out.flush();
             }
         } finally {
