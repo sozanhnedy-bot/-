@@ -834,11 +834,13 @@ public final class VideoStudioActivity extends Activity {
             super.setCanvasSize(width, height);
             canvasWidth = width;
             canvasHeight = height;
-            cardLayout = CardLayout.of(width, height);
-            headlineLayout = makeTextLayout(headline, cardLayout.headlineSize, cardLayout.textWidth(),
-                    cardLayout.headlineMaxLines, palette.ink);
-            lowerThirdLayout = makeTextLayout(lowerThird, cardLayout.captionSize, cardLayout.textWidth(),
-                    cardLayout.captionMaxLines, palette.ink);
+            CardLayout base = CardLayout.of(width, height);
+            headlineLayout = makeTextLayout(headline, base.headlineSize, base.textWidth(),
+                    base.headlineMaxLines, palette.ink);
+            lowerThirdLayout = makeTextLayout(lowerThird, base.captionSize, base.textWidth(),
+                    base.captionMaxLines, palette.ink);
+            cardLayout = CardLayout.of(width, height, headlineLayout.getHeight(),
+                    lowerThird.isEmpty() ? 0f : lowerThirdLayout.getHeight());
             tickerPaint.setTextSize(cardLayout.tickerSize);
         }
 
@@ -883,8 +885,7 @@ public final class VideoStudioActivity extends Activity {
 
             float captionHeight = lowerThird.isEmpty() ? 0f : lowerThirdLayout.getHeight();
             float blockHeight = headlineLayout.getHeight() + (captionHeight > 0f ? captionHeight + cardLayout.textGap : 0f);
-            float blockBottom = cardLayout.textCentered ? cardLayout.textCenterY + blockHeight / 2f : cardLayout.textBottom;
-            float headlineTop = blockBottom - blockHeight;
+            float headlineTop = cardLayout.textAnchoredTop ? cardLayout.textTop : cardLayout.textBottom - blockHeight;
             drawCenteredLayout(canvas, headlineLayout, new RectF(cardLayout.textLeft, headlineTop,
                     cardLayout.textRight, headlineTop + headlineLayout.getHeight()));
             if (captionHeight > 0f) {

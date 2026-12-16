@@ -9,11 +9,12 @@ package com.threadsdocumentarynews.app;
  * have their own stack, and both the overlay renderer and the ffmpeg graph read the photo
  * window from here, so the punched hole and the clip placed into it can never drift apart.
  *
+ * The text heights are measured by the caller and passed in, so the photo window can grow into
+ * whatever the text does not need instead of reserving a worst case and leaving a white band.
+ *
  * All sizes marked s are fractions of the short side; positions are fractions of the canvas.
  */
 public final class CardLayout {
-
-    private static final float LINE_HEIGHT = 1.30f;
 
     public final boolean portrait;
     public final int width, height;
@@ -23,15 +24,16 @@ public final class CardLayout {
     public final float brandLeft, brandTop, brandRight, brandBottom;
     public final float photoLeft, photoTop, photoRight, photoBottom;
     public final float badgeLeft, badgeTop, badgeRight, badgeBottom;
-    public final float textLeft, textRight, textBottom, textCenterY, textGap;
-    public final boolean textCentered;
+    public final float textLeft, textRight, textTop, textBottom, textGap;
+    public final boolean textAnchoredTop;
     public final float footerTop;
 
     public final float headlineSize, captionSize, tickerSize, brandSize, badgeSize;
     public final int headlineMaxLines, captionMaxLines;
     public final float tickerFade, tickerGap;
 
-    private CardLayout(boolean portrait, int width, int height) {
+    private CardLayout(boolean portrait, int width, int height,
+            float measuredHeadline, float measuredCaption) {
         this.portrait = portrait;
         this.width = width;
         this.height = height;
@@ -59,17 +61,19 @@ public final class CardLayout {
 
             footerTop = cardBottom - 0.075f * s;
             textBottom = footerTop - 0.022f * s;
+            textTop = 0f;
+            textAnchoredTop = false;
             textLeft = brandLeft; textRight = brandRight;
-            textCentered = false; textCenterY = 0f;
 
-            // The photo takes every pixel the text does not need, so no dead white band is left
-            // anywhere in the card. The text block is bottom-anchored just above the footer.
-            float headlineBlock = headlineMaxLines * headlineSize * LINE_HEIGHT;
-            float captionBlock = captionMaxLines * captionSize * LINE_HEIGHT;
+            // The text is bottom-anchored just above the footer, and the photo takes every pixel
+            // above it. Heights come from the measured text, so a two-line headline leaves no band.
+            float headlineBlock = measuredHeadline > 0f ? measuredHeadline : headlineMaxLines * headlineSize * 1.30f;
+            float captionBlock = measuredCaption > 0f ? measuredCaption + textGap : 0f;
             photoLeft = brandLeft; photoRight = brandRight;
             photoTop = brandBottom + 0.028f * s;
+            // The badge hangs half its height below the window, so leave room for it plus a breath.
             photoBottom = Math.max(photoTop + 0.20f * h,
-                    textBottom - headlineBlock - captionBlock - textGap - 0.020f * s);
+                    textBottom - headlineBlock - captionBlock - 0.040f * s);
 
             float badgeW = 0.34f * (cardRight - cardLeft);
             float badgeH = 0.052f * s;
@@ -77,7 +81,7 @@ public final class CardLayout {
             badgeLeft = cx - badgeW / 2f; badgeRight = cx + badgeW / 2f;
             badgeTop = photoBottom - badgeH / 2f; badgeBottom = photoBottom + badgeH / 2f;
         } else {
-            // 16:9: two columns, RTL, photo on the right, text vertically centred beside it.
+            // 16:9: two columns, RTL, photo on the right, text top-aligned with it on the left.
             cardLeft = 0.045f * w; cardRight = 0.955f * w;
             cardTop = 0.050f * h; cardBottom = 0.950f * h;
             corner = 0.035f * s;
@@ -85,7 +89,7 @@ public final class CardLayout {
             brandLeft = cardLeft + pad; brandRight = cardRight - pad;
             brandTop = cardTop + pad; brandBottom = brandTop + 0.050f * s;
 
-            headlineSize = 0.052f * s;
+            headlineSize = 0.056f * s;      // was 0.052s: a 16:9 card is small on a phone
             captionSize = 0.030f * s;
             tickerSize = 0.026f * s;
             brandSize = 0.024f * s;
@@ -104,9 +108,9 @@ public final class CardLayout {
 
             textLeft = cardLeft + pad;
             textRight = photoLeft - 0.030f * s;
-            textCentered = true;
-            textCenterY = (photoTop + photoBottom) / 2f;
+            textTop = photoTop;             // aligned with the photo, slack falls under the source line
             textBottom = 0f;
+            textAnchoredTop = true;
 
             float badgeW = 0.30f * photoW;
             float badgeH = 0.050f * s;
@@ -121,7 +125,13 @@ public final class CardLayout {
     }
 
     public static CardLayout of(int width, int height) {
-        return new CardLayout(width < height, Math.max(1, width), Math.max(1, height));
+        return of(width, height, 0f, 0f);
+    }
+
+    /** Pass the measured text heights in pixels; 0 falls back to the worst-case reservation. */
+    public static CardLayout of(int width, int height, float headlineHeight, float captionHeight) {
+        return new CardLayout(width < height, Math.max(1, width), Math.max(1, height),
+                Math.max(0f, headlineHeight), Math.max(0f, captionHeight));
     }
 
     public float textWidth() { return Math.max(1f, textRight - textLeft); }

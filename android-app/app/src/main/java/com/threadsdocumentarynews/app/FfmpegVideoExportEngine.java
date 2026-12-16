@@ -168,7 +168,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             // Each clip is cropped into the photo window, not into the whole frame. Cropping to the
             // frame and then punching a smaller window in the card showed an arbitrary slice of the
             // image, with navy bands above and below it inside the card.
-            CardLayout card = CardLayout.of(request.getWidth(), request.getHeight());
+            CardLayout card = cardFor(request);
             int windowWidth = card.photoWidth(), windowHeight = card.photoHeight();
             int windowX = card.photoX(), windowY = card.photoY();
             String geometry = "scale=" + windowWidth + ":" + windowHeight
@@ -378,7 +378,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             Canvas canvas = new Canvas(frame);
             // White, so a rounding seam between the window and the clip stays invisible under the card.
             canvas.drawColor(Color.WHITE);
-            CardLayout card = CardLayout.of(width, height);
+            CardLayout card = cardFor(request);
             RectF window = new RectF(card.photoLeft, card.photoTop, card.photoRight, card.photoBottom);
             float scale = Math.max(window.width() / source.getWidth(), window.height() / source.getHeight());
             float drawWidth = source.getWidth() * scale, drawHeight = source.getHeight() * scale;
@@ -446,7 +446,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             canvas.drawColor(palette.background);
             drawPulseCircles(canvas, timeSeconds, width, height, shortSide);
 
-            CardLayout card = CardLayout.of(width, height);
+            CardLayout card = cardFor(request);
             RectF cardRect = new RectF(card.cardLeft, card.cardTop, card.cardRight, card.cardBottom);
             shape.setColor(Color.argb(58, 0, 0, 0));
             canvas.drawRoundRect(new RectF(cardRect.left, cardRect.top + shortSide * 0.018f, cardRect.right, cardRect.bottom + shortSide * 0.018f), card.corner, card.corner, shape);
@@ -518,8 +518,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         String lower = request.getLowerThird().trim();
         StaticLayout cap = lower.isEmpty() ? null : buildLayout(lower, card.textWidth(), card.captionSize, card.captionMaxLines, palette.ink);
         float blockHeight = head.getHeight() + (cap == null ? 0f : cap.getHeight() + card.textGap);
-        float bottom = card.textCentered ? card.textCenterY + blockHeight / 2f : card.textBottom;
-        float headTop = bottom - blockHeight;
+        float headTop = card.textAnchoredTop ? card.textTop : card.textBottom - blockHeight;
         canvas.save();
         canvas.translate(card.textLeft, headTop);
         head.draw(canvas);
@@ -530,6 +529,21 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             cap.draw(canvas);
             canvas.restore();
         }
+    }
+
+    /**
+     * One measured geometry, used by both the overlay hole and the padded clip. The text is
+     * measured here so the photo window can grow into the space a short headline leaves.
+     */
+    private CardLayout cardFor(VideoExportRequest request) {
+        CardLayout base = CardLayout.of(request.getWidth(), request.getHeight());
+        String headline = request.getHeadline().trim().isEmpty() ? "أخبار العالم" : request.getHeadline();
+        StaticLayout head = buildLayout(headline, base.textWidth(), base.headlineSize, base.headlineMaxLines, 0);
+        String lower = request.getLowerThird().trim();
+        StaticLayout cap = lower.isEmpty() ? null
+                : buildLayout(lower, base.textWidth(), base.captionSize, base.captionMaxLines, 0);
+        return CardLayout.of(request.getWidth(), request.getHeight(),
+                head.getHeight(), cap == null ? 0f : cap.getHeight());
     }
 
     private StaticLayout buildLayout(String value, float maxWidth, float textSize, int maxLines, int color) {
