@@ -1208,14 +1208,6 @@ public final class EditorActivity extends Activity {
         frame.addView(play, playParams);
 
         timeReadout = new TextView(this);
-        timeReadout.setTextColor(WHITE);
-        timeReadout.setTextSize(12);
-        timeReadout.setBackground(round(Color.argb(150, 0, 0, 0), 8));
-        timeReadout.setPadding(dp(6), dp(2), dp(6), dp(2));
-        FrameLayout.LayoutParams timeParams = new FrameLayout.LayoutParams(-2, -2);
-        timeParams.gravity = Gravity.BOTTOM | Gravity.START;
-        timeParams.setMargins(dp(6), 0, 0, dp(6));
-        frame.addView(timeReadout, timeParams);
 
         LinearLayout frameHolder = new LinearLayout(this);
         frameHolder.setOrientation(LinearLayout.HORIZONTAL);
@@ -1953,7 +1945,9 @@ public final class EditorActivity extends Activity {
     private void updateTimeReadout() {
         long totalMs = clips.size() * 5000L;
         long seconds = Math.max(0L, totalMs / 1000L);
-        timeReadout.setText("00:00 / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60));
+        String shown = "00:00 / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
+        if (timeReadout != null) timeReadout.setText(shown);
+        if (transportTime != null) transportTime.setText(shown);
     }
 
     private long clipDurationMs(int index) {
@@ -1993,8 +1987,7 @@ public final class EditorActivity extends Activity {
             float usable = Math.max(1f, area.getWidth() - dp(128));
             playheadView.setTranslationX(-progress * usable);
         }
-        if (transportTime != null) transportTime.setText(timecode(playheadMs));
-        if (timeReadout != null) timeReadout.setText(timecode(playheadMs) + " / " + timecode(total));
+        if (transportTime != null) transportTime.setText(timecode(playheadMs) + " / " + timecode(total));
     }
 
     private void togglePlay() {
@@ -2012,35 +2005,57 @@ public final class EditorActivity extends Activity {
         tickHandler.post(tickRunnable);
     }
 
-    /** A real first clip, drawn from the same card the export draws, so the editor is not empty. */
+    /**
+     * A sample clip that is a real video with sound, generated on the device by the same ffmpeg the
+     * export uses. A still image cannot be a clip: the engine reads a duration from the media, and a
+     * PNG has none, so the export died before it wrote a frame.
+     */
     private void addStarterClip() {
-        try {
-            File dir = new File(getCacheDir(), "starter");
-            if (!dir.exists()) dir.mkdirs();
-            File file = new File(dir, "starter-card.png");
-            android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
-                    1080, 1920, android.graphics.Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmap);
-            String shown = headline.isEmpty() ? "أخبار العالم" : headline;
-            CardPainter.paint(canvas, 1080, 1920, shown, "", "", true,
-                    CardPainter.NAVY_WHITE_RED, 0L, false);
-            java.io.FileOutputStream out = new java.io.FileOutputStream(file);
-            bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
-            out.close();
-            bitmap.recycle();
-            addClipToTimeline(Uri.fromFile(file));
-            int index = clips.size() - 1;
-            clipDurations.set(index, 3000L);
-            selectedClip = index;
-            playheadMs = 0L;
-            renderClips();
-            updateTimeReadout();
-            showClip(selectedClip);
-            paintPlayhead();
-            status("مقطع تجريبي على مسار الفيديو، 3 ثواني.");
-        } catch (Exception error) {
-            status("مقدرتش أضيف المقطع التجريبي: " + error.getClass().getSimpleName());
+        final File dir = new File(getCacheDir(), "starter");
+        final File file = new File(dir, "starter-clip.mp4");
+        if (file.exists() && file.length() > 4096) {
+            attachStarterClip(file);
+            return;
         }
+        status("بجهّز مقطع العيّنة…");
+        new Thread(() -> {
+            String failure = null;
+            try {
+                if (!dir.exists() && !dir.mkdirs()) throw new java.io.IOException("no cache dir");
+                String command = "-y -f lavfi -i testsrc=size=1920x1080:rate=30:duration=3"
+                        + " -f lavfi -i sine=frequency=440:sample_rate=48000:duration=3"
+                        + " -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest "
+                        + file.getAbsolutePath();
+                com.arthenica.ffmpegkit.FFmpegSession session =
+                        com.arthenica.ffmpegkit.FFmpegKit.execute(command);
+                if (!com.arthenica.ffmpegkit.ReturnCode.isSuccess(session.getReturnCode())) {
+                    failure = "ffmpeg " + session.getReturnCode();
+                }
+            } catch (Exception error) {
+                failure = error.getClass().getSimpleName();
+            }
+            final String problem = failure;
+            runOnUiThread(() -> {
+                if (problem != null || !file.exists() || file.length() < 4096) {
+                    status("مقدرتش أجهّز مقطع العيّنة" + (problem == null ? "." : ": " + problem));
+                    return;
+                }
+                attachStarterClip(file);
+            });
+        }).start();
+    }
+
+    private void attachStarterClip(File file) {
+        addClipToTimeline(Uri.fromFile(file));
+        int index = clips.size() - 1;
+        clipDurations.set(index, 3000L);
+        selectedClip = index;
+        playheadMs = 0L;
+        renderClips();
+        updateTimeReadout();
+        showClip(selectedClip);
+        paintPlayhead();
+        status("مقطع عيّنة على مسار الفيديو، 3 ثواني بصوت.");
     }
 
     private void export() {
@@ -2099,10 +2114,33 @@ public final class EditorActivity extends Activity {
 
             @Override public void onError(Exception error) {
                 exporting = false;
-                String message = error == null || error.getMessage() == null ? "خطأ غير معروف" : error.getMessage();
-                status("فشل التصدير: " + message);
+                status(exportFailure(error));
             }
         });
+    }
+
+    /** Turns an engine failure into a sentence he can act on instead of a generic error. */
+    private String exportFailure(Throwable error) {
+        String name = error == null ? "" : error.getClass().getSimpleName();
+        String message = error == null || error.getMessage() == null ? "" : error.getMessage();
+        String all = (name + " " + message).toLowerCase(Locale.US);
+        if (all.contains("codec") || all.contains("mediacodec")) {
+            return "فشل التصدير: المشغّل مش قادر يفك ترميز المقطع. جرّب صيغة تانية.";
+        }
+        if (all.contains("space") || all.contains("enospc")) {
+            return "فشل التصدير: مفيش مساحة كفاية على الهاتف.";
+        }
+        if (all.contains("permission") || all.contains("eacces")) {
+            return "فشل التصدير: التطبيق مش قادر يكتب الملف.";
+        }
+        if (all.contains("ffmpeg") || all.contains("exit code")) {
+            return "فشل التصدير: محرّك الفيديو رجّع خطأ" + (message.isEmpty() ? "." : ": " + message);
+        }
+        if (all.contains("memory") || all.contains("outofmemory")) {
+            return "فشل التصدير: الذاكرة مش كفاية للمقاس ده.";
+        }
+        String detail = message.isEmpty() ? name : name + ": " + message;
+        return "فشل التصدير: " + (detail.isEmpty() ? "المحرّك وقف من غير سبب واضح." : detail);
     }
 
     private void status(String text) {
