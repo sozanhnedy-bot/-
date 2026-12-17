@@ -1499,7 +1499,7 @@ public final class EditorActivity extends Activity {
         LinearLayout ruler = new LinearLayout(this);
         ruler.setOrientation(LinearLayout.HORIZONTAL);
         // The track labels own the right-hand column; keep the tick numbers out of it.
-        ruler.setPadding(0, 0, dp(112), 0);
+        ruler.setPadding(0, 0, dp(128), 0);
         TextView zero = new TextView(this);
         zero.setText("00:00");
         zero.setGravity(Gravity.CENTER);
@@ -2377,4 +2377,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-            }
+                                  }
