@@ -173,9 +173,9 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(0, -1, 1f);
         previewParams.setMargins(dp(6), 0, 0, 0);
         body.addView(buildPreviewColumn(), previewParams);
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.660f));
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.600f));
 
-        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.255f));
+        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.315f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
         sheetScrim = new FrameLayout(this);
@@ -1491,14 +1491,15 @@ public final class EditorActivity extends Activity {
         View playhead = new View(this);
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
         FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), -1);
-        playheadParams.gravity = Gravity.START;
-        playheadParams.setMargins(dp(96), 0, 0, 0);
+        // RTL: zero is on the right, and the time axis starts where the label column ends.
+        playheadParams.gravity = Gravity.END;
+        playheadParams.setMargins(0, 0, dp(120), 0);
         timelineFrame.addView(playhead, playheadParams);
 
         LinearLayout ruler = new LinearLayout(this);
         ruler.setOrientation(LinearLayout.HORIZONTAL);
         // The track labels own the right-hand column; keep the tick numbers out of it.
-        ruler.setPadding(0, 0, dp(92), 0);
+        ruler.setPadding(0, 0, dp(112), 0);
         TextView zero = new TextView(this);
         zero.setText("00:00");
         zero.setTextColor(MUTED);
@@ -1538,7 +1539,12 @@ public final class EditorActivity extends Activity {
             lock.setTextSize(10);
             lock.setBackground(round(INERT, 6));
             lock.setOnClickListener(v -> toggleLock(track));
-            line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(22)));
+            line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(18)));
+            if (i == 1) {
+                // The text track has no eye and no mute, but it keeps their width so the bars line up.
+                View slot = new View(this);
+                line.addView(slot, new LinearLayout.LayoutParams(dp(30), dp(18)));
+            }
             // Only the audio tracks carry a mute, because only they can really be silenced in the
             // export. A visibility toggle for video needs a card-on/off flag the request does not
             // have yet, so it is absent rather than dead.
@@ -1549,7 +1555,7 @@ public final class EditorActivity extends Activity {
                 eye.setTextSize(10);
                 eye.setBackground(round(INERT, 6));
                 eye.setOnClickListener(v -> toggleCardVisible());
-                line.addView(eye, new LinearLayout.LayoutParams(dp(30), dp(22)));
+                line.addView(eye, new LinearLayout.LayoutParams(dp(30), dp(18)));
             }
             if (i >= 2) {
                 Button mute = new Button(this);
@@ -1558,7 +1564,7 @@ public final class EditorActivity extends Activity {
                 mute.setTextSize(10);
                 mute.setBackground(round(INERT, 6));
                 mute.setOnClickListener(v -> toggleTrackMute(track));
-                line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(22)));
+                line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(18)));
             }
             if (i == 0) {
                 clipRow = new LinearLayout(this);
@@ -1573,7 +1579,7 @@ public final class EditorActivity extends Activity {
                 barParams.setMargins(dp(6), 0, 0, 0);
                 line.addView(bar, barParams);
             }
-            LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(-1, dp(21));
+            LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(-1, dp(19));
             strip.addView(line, lineParams);
         }
 
