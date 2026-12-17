@@ -79,21 +79,8 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: |
-            set -eu
-            adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk
-            adb logcat -c
-            adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity || echo "am start reported a non-zero status; photographing the screen anyway"
-            sleep 12
-            adb exec-out screencap -p > shot-1-launch.png
-            adb logcat -d > logcat-launch.txt
-            python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt
-            python3 .github/scripts/assert_not_blank.py shot-1-launch.png
-            adb shell input tap 1500 520 || true
-            sleep 3
-            adb exec-out screencap -p > shot-2-panel.png
-            python3 .github/scripts/assert_not_blank.py shot-2-panel.png
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/capture_editor.sh
 
       - name: Publish the shots in the log
         if: always()
