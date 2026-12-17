@@ -1,34 +1,19 @@
 #!/usr/bin/env bash
-# Boots nothing itself: the emulator is already up when this runs. Installs the debug APK,
-# launches the real EditorActivity, photographs it, and refuses to pass on a blank shot or a
-# crash. It lives in a file rather than inline because the emulator action runs each line of an
-# inline script as a separate shell command, which breaks loops and multi-line blocks.
+# Installs the debug APK, then opens every screen the branch declares, one at a time, and
+# photographs each. A screen that will not come to the front fails the run, so a launcher or the
+# previous screen can never be mistaken for the app.
 set -uo pipefail
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
-COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.VideoStudioActivity"
 PKG="com.worldnews.newsapp"
+BASE="$PKG/com.threadsdocumentarynews.app"
 FAILED=0
 
-timeout 30 adb wait-for-device || true
-adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
-adb logcat -c || true
-adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
-sleep 10
+# name:Activity pairs. Add a screen here and it gets shot on the next run.
+SCREENS="portal:PortalActivity studio:VideoStudioActivity tasks:TaskAssistantActivity radar:RadarActivity"
 
-# A screenshot of the launcher is not a screenshot of the app. The home screen is full of colour,
-# so a blank check alone passes it. This asserts our package is the resumed activity, and fails
-# the run when it is not.
-adb shell dumpsys activity activities > resumed.txt 2>/dev/null || true
-grep -E "topResumedActivity|ResumedActivity:" resumed.txt | head -3 || true
-if ! grep -E "topResumedActivity|ResumedActivity:" resumed.txt | grep -q "$PKG"; then
-  echo "::error::$PKG is not the resumed activity: the app is not in front, so the shot is not the app."
-  FAILED=1
-fi
-if ! grep -E "topResumedActivity|ResumedActivity:" resumed.txt | grep -q "VideoStudioActivity"; then
-  echo "::error::VideoStudioActivity is not the screen in front."
-  FAILED=1
-fi
+adb wait-for-device || true
+adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 
 shoot() {
   local name="$1" attempt
@@ -45,16 +30,59 @@ shoot() {
   return 1
 }
 
-shoot shot-1-launch.png || FAILED=1
-adb logcat -d > logcat-launch.txt 2>/dev/null || true
-python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
-[ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
+dump_ui() {
+  local name="$1"
+  adb shell uiautomator dump "/sdcard/ui-$name.xml" >/dev/null 2>&1 || true
+  adb pull "/sdcard/ui-$name.xml" "ui-$name.xml" >/dev/null 2>&1 || true
+}
 
-if [ -n "${TAP_XY:-}" ]; then
-  adb shell input tap $TAP_XY || true
-  sleep 4
-  shoot shot-2-panel.png || FAILED=1
-  [ -s shot-2-panel.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-panel.png || FAILED=1; }
+for pair in $SCREENS; do
+  name="${pair%%:*}"
+  activity="${pair##*:}"
+  component="$BASE/$activity"
+  echo "=== $activity"
+  adb logcat -c || true
+  adb shell am start -W -n "$component" || echo "am start reported a non-zero status for $activity"
+  sleep 8
+  adb shell dumpsys activity activities > "resumed-$name.txt" 2>/dev/null || true
+  grep -E "topResumedActivity|ResumedActivity:" "resumed-$name.txt" | head -2 || true
+  if ! grep -E "topResumedActivity|ResumedActivity:" "resumed-$name.txt" | grep -q "$activity"; then
+    echo "::error::$activity did not come to the front; its screenshot is not that screen."
+    FAILED=1
+  fi
+  adb logcat -d > "logcat-$name.txt" 2>/dev/null || true
+  python3 .github/scripts/assert_not_blank.py --no-crash "logcat-$name.txt" || FAILED=1
+  shoot "shot-$name.png" || FAILED=1
+  [ -s "shot-$name.png" ] && { python3 .github/scripts/assert_not_blank.py "shot-$name.png" || FAILED=1; }
+  adb shell am force-stop "$PKG" || true
+  sleep 2
+done
+
+# Step 1 of the script-to-media chain: ask the assistant for a script draft and see what comes back.
+adb logcat -c || true
+adb shell am start -W -n "$BASE/TaskAssistantActivity" || true
+sleep 6
+dump_ui "assistant-before"
+shoot "shot-assistant-before.png" || FAILED=1
+POINT=$(python3 .github/scripts/tap_text.py ui-assistant-before.xml "إنشاء مسودة السكريبت" 2> tap-misses.txt || true)
+if [ -n "$POINT" ]; then
+  echo "tapping the script button at $POINT"
+  adb shell input tap $POINT || true
+  sleep 3
+  dump_ui "assistant-confirm"
+  shoot "shot-assistant-confirm.png" || FAILED=1
+  CONFIRM=$(python3 .github/scripts/tap_text.py ui-assistant-confirm.xml "موافق، اكتب المسودة" 2>> tap-misses.txt || true)
+  if [ -n "$CONFIRM" ]; then
+    echo "confirming the send at $CONFIRM"
+    adb shell input tap $CONFIRM || true
+  fi
+  sleep 25
+  dump_ui "assistant-after"
+  shoot "shot-assistant-after.png" || FAILED=1
+  python3 .github/scripts/assert_not_blank.py shot-assistant-after.png || FAILED=1
+else
+  echo "::warning::the script button was not on screen; see tap-misses.txt"
 fi
+adb logcat -d > logcat-assistant.txt 2>/dev/null || true
 
 exit "$FAILED"
