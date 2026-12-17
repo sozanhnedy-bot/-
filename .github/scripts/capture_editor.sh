@@ -61,12 +61,23 @@ shoot shot-2-playing.png || FAILED=1
 
 # Export the two clips, then take the file off the device and measure it. A shot of a screen
 # saying "done" is not proof; a file with duration, aspect, picture and sound is.
+DIR="/sdcard/Android/data/com.worldnews.newsapp/files/Movies/WorldNews"
+adb logcat -c || true
 adb shell input tap 294 105 || true
-sleep 45
+for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
+  if adb shell ls "$DIR" 2>/dev/null | grep -qi 'mp4'; then
+    echo "the export appeared on attempt $attempt"
+    break
+  fi
+  sleep 5
+done
 shoot shot-3-export.png || FAILED=1
 [ -s shot-3-export.png ] && { python3 .github/scripts/assert_not_blank.py shot-3-export.png || FAILED=1; }
+adb logcat -d > logcat-export.txt 2>/dev/null || true
+cp shot-2-playing.png docs/screenshots/editor-playing.png 2>/dev/null || true
+cp shot-3-export.png docs/screenshots/editor-export.png 2>/dev/null || true
+cp logcat-export.txt docs/screenshots/logcat-export.txt 2>/dev/null || true
 
-DIR="/sdcard/Android/data/com.worldnews.newsapp/files/Movies/WorldNews"
 adb shell ls -l "$DIR" > export-listing.txt 2>&1 || true
 cat export-listing.txt
 NEWEST=$(adb shell ls -t "$DIR" 2>/dev/null | head -1 | tr -d '\r')
