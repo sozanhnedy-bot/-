@@ -28,6 +28,8 @@ STATE_PATH = DATA / "social-publish-state.json"
 PICK_PATH = DATA / "topic-pick.json"
 
 MAX_AGE_HOURS = 36
+# A story earns the account by what it is about, not by being the freshest thing left.
+MIN_DOCUMENTARY_HITS = 2
 TREND_FRESH_HOURS = 12
 MIN_SUMMARY_CHARS = 70
 SHORTLIST = 5
@@ -55,6 +57,7 @@ EXCLUDE = (
         "كرة القدم", "انتقالات", "ميركاتو", "أولمبياد", "بطول", "فيفا", "يويفا",
     )),
     ("طائفية", ("طائف", "مذهبي", "تكفير", "=سني", "شيعي", "مذهب")),
+    ("حوادث مرورية", ("تصادم", "حادث مروري", "حادث سير", "مروري")),
 )
 
 # What this account is for: documentary, science, history, health, technology.
@@ -231,10 +234,10 @@ def score_item(item: dict, now: datetime, recent_categories: list[str], trend_to
     reasons.append(f"حديث: نُشر قبل {int(age_hours)} ساعة" if age_hours >= 1 else "نُشر خلال الساعة الماضية")
 
     hits = documentary_hits(item_text(item))
-    if hits:
-        bonus = min(18, 3 * len(hits))
-        score += bonus
-        reasons.append("يناسب حساب وثائقي: " + "، ".join(hits[:4]))
+    if len(hits) < MIN_DOCUMENTARY_HITS:
+        return 0, [], f"لا يرقى إلى الحد الوثائقي ({len(hits)} من {MIN_DOCUMENTARY_HITS} كلمات وثائقية)"
+    score += min(18, 3 * len(hits))
+    reasons.append("يناسب حساب وثائقي: " + "، ".join(hits[:4]))
 
     if len(summary) >= 260:
         score += 12
@@ -376,7 +379,7 @@ def main() -> int:
             "considered": len(items),
             "rejected": rejected,
             "chosen": None,
-            "reason": "لا يوجد خبر جديد يصلح لمنشور اليوم",
+            "reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
             "shortlist": [],
             "history": history[-HISTORY_KEPT:],
             "blocked_ids": sorted(blocked_ids)[:50],
