@@ -94,6 +94,10 @@ else
   adb pull "$NEWEST" exported.mp4 >/dev/null 2>&1 || echo "::error::could not pull $NEWEST"
   if [ -s exported.mp4 ]; then
     echo "exported file: $NEWEST ($(wc -c < exported.mp4) bytes)"
+    if ! command -v ffprobe >/dev/null 2>&1; then
+      sudo apt-get update -qq >/dev/null 2>&1 || true
+      sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+    fi
     ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,sample_rate,channels \
       -of default=noprint_wrappers=1 exported.mp4 > export-probe.txt 2>&1 || true
     cat export-probe.txt
@@ -102,5 +106,26 @@ else
     FAILED=1
   fi
 fi
+
+# He wants the chat to take the order, not a field in وسائط. Open الشات, type the order in Latin
+# (adb cannot type Arabic reliably), send it, and photograph the conversation plus the timeline.
+adb shell input tap 2310 230 || true
+sleep 4
+shoot shot-4-chat.png || FAILED=1
+[ -s shot-4-chat.png ] && { python3 .github/scripts/assert_not_blank.py shot-4-chat.png || FAILED=1; }
+adb shell input tap 2100 470 || true
+sleep 2
+adb shell input text "I%swant%sa%spicture%sof%sa%scalm%ssea%satsunset" || true
+sleep 2
+adb shell input tap 2100 545 || true
+sleep 30
+shoot shot-5-image.png || FAILED=1
+[ -s shot-5-image.png ] && { python3 .github/scripts/assert_not_blank.py shot-5-image.png || FAILED=1; }
+adb logcat -d > logcat-image.txt 2>/dev/null || true
+cp shot-4-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
+cp shot-5-image.png docs/screenshots/editor-image.png 2>/dev/null || true
+cp logcat-image.txt docs/screenshots/logcat-image.txt 2>/dev/null || true
+echo "--- image path, from the app's own log ---"
+grep -a 'WorldNewsEditor' logcat-image.txt | tail -6 || true
 
 exit "$FAILED"
