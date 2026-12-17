@@ -76,7 +76,11 @@ public final class Media3VideoExportEngine implements VideoExportEngine {
 
             for (Uri uri : request.getMediaUris()) {
                 String mime = context.getContentResolver().getType(uri);
-                long duration = mime != null && mime.startsWith("image/")
+                // A file:// still has no mime type, so the extension has to answer too. Otherwise a
+                // PNG is treated as a video, asked for a duration it does not have, and the whole
+                // export dies on a picture that was perfectly valid.
+                boolean image = (mime != null && mime.startsWith("image/")) || looksLikeImage(uri);
+                long duration = image
                         ? request.getImageDurationSeconds() * 1000L : getDurationMs(uri);
                 if (duration <= 0L) {
                     throw new IllegalStateException("Could not read duration for media: " + uri);
@@ -86,7 +90,7 @@ public final class Media3VideoExportEngine implements VideoExportEngine {
 
                 MediaItem item;
                 EditedMediaItem.Builder edited;
-                if (mime != null && mime.startsWith("image/")) {
+                if (image) {
                     item = new MediaItem.Builder().setUri(uri)
                             .setImageDurationMs(request.getImageDurationSeconds() * 1000L).build();
                     edited = new EditedMediaItem.Builder(item).setFrameRate(30);
@@ -240,6 +244,16 @@ public final class Media3VideoExportEngine implements VideoExportEngine {
         if (file != null && file.exists()) {
             try { file.delete(); } catch (Exception ignored) { }
         }
+    }
+
+    private static boolean looksLikeImage(Uri uri) {
+        if (uri == null) return false;
+        String path = uri.getLastPathSegment();
+        if (path == null) return false;
+        String lower = path.toLowerCase(java.util.Locale.US);
+        return lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg")
+                || lower.endsWith(".webp") || lower.endsWith(".bmp") || lower.endsWith(".gif")
+                || lower.endsWith(".heic") || lower.endsWith(".heif");
     }
 
     private long getDurationMs(Uri uri) {
