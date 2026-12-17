@@ -57,6 +57,8 @@ public final class VideoExportRequest {
     /** Optional sticker drawn on the card. Position and size are fractions of the frame, never pixels. */
     private final Uri stickerUri;
     private final float stickerX, stickerY, stickerScale;
+    /** Crossfade length between clips in milliseconds. 0 means a hard cut. */
+    private final long transitionMs;
     /** Per-clip values, one entry per media URI, or null when every clip uses the defaults. */
     private final List<ClipSpec> clipSpecs;
 
@@ -125,6 +127,7 @@ public final class VideoExportRequest {
         this.stickerX = 0.5f;
         this.stickerY = 0.5f;
         this.stickerScale = 0f;
+        this.transitionMs = 400L;
     }
 
     private VideoExportRequest(VideoExportRequest base, Uri stickerUri, float x, float y, float scale) {
@@ -146,7 +149,37 @@ public final class VideoExportRequest {
         this.stickerX = Math.max(0f, Math.min(1f, x));
         this.stickerY = Math.max(0f, Math.min(1f, y));
         this.stickerScale = Math.max(0f, Math.min(1f, scale));
+        this.transitionMs = base.transitionMs;
     }
+
+    private VideoExportRequest(VideoExportRequest base, long transitionMs) {
+        this.mediaUris = base.mediaUris;
+        this.narrationUri = base.narrationUri;
+        this.musicUri = base.musicUri;
+        this.headline = base.headline;
+        this.lowerThird = base.lowerThird;
+        this.ticker = base.ticker;
+        this.outputFile = base.outputFile;
+        this.width = base.width;
+        this.height = base.height;
+        this.imageDurationSeconds = base.imageDurationSeconds;
+        this.musicGain = base.musicGain;
+        this.breakingNews = base.breakingNews;
+        this.colorPalette = base.colorPalette;
+        this.clipSpecs = base.clipSpecs;
+        this.stickerUri = base.stickerUri;
+        this.stickerX = base.stickerX;
+        this.stickerY = base.stickerY;
+        this.stickerScale = base.stickerScale;
+        this.transitionMs = Math.max(0L, Math.min(2000L, transitionMs));
+    }
+
+    /** The same request with a different crossfade length between clips. */
+    public VideoExportRequest withTransition(long transitionMs) {
+        return new VideoExportRequest(this, transitionMs);
+    }
+
+    public long getTransitionMs() { return transitionMs; }
 
     /** The same request with a sticker on the card, positioned and sized as fractions of the frame. */
     public VideoExportRequest withSticker(Uri sticker, float x, float y, float scale) {

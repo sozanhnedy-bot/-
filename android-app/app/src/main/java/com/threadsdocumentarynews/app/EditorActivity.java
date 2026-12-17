@@ -53,7 +53,7 @@ public final class EditorActivity extends Activity {
     private static final int DARK = 0xFF0A0A0A;
     private static final int RED = Color.rgb(226, 90, 90);
 
-    private static final String[] SECTIONS = {"وسائط", "الشات", "أدوات AI", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "قوالب", "إعدادات"};
+    private static final String[] SECTIONS = {"وسائط", "الشات", "أدوات AI", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "انتقالات", "قوالب", "مكتبة", "إعدادات"};
     /** What each library section holds, in his own naming. Items are listed now, wired later. */
     private static final String[][] SECTION_ITEMS = {
             {"فيديو افتتاحي", "صورة غلاف", "فيديو ختامي"},
@@ -88,14 +88,27 @@ public final class EditorActivity extends Activity {
     private boolean breakingNews = true;
     private LinearLayout libraryControls;
     private TextView chatLog;
+    private LinearLayout propBody;
+    private float musicGain = 0.18f;
+    private long transitionMs = 400L;
+    private float timelineZoom = 1f;
+    private boolean videoLocked, textLocked, audioLocked, effectsLocked;
+    private boolean musicMuted;
+    private Uri savedNarration;
+    private float musicGainBeforeMute = 0.18f;
     private String currentSection = "وسائط";
     private static final int MEDIA_GRID_ID = 0x7f0f0001;
+    private String libraryTab = "الوسائط";
+    private String mediaFilter = "الكل";
     private final java.util.ArrayDeque<String[]> history = new java.util.ArrayDeque<>();
     private final java.util.ArrayDeque<String[]> redoStack = new java.util.ArrayDeque<>();
     private final List<Float> clipRotations = new ArrayList<>();
     private final List<Float> clipBrightness = new ArrayList<>();
     private final List<Float> clipContrast = new ArrayList<>();
     private final List<Float> clipSaturation = new ArrayList<>();
+    private final List<Float> clipSharpen = new ArrayList<>();
+    private final List<Float> clipVignette = new ArrayList<>();
+    private final List<Float> clipWarmth = new ArrayList<>();
     private int defaultClipSeconds = 5;
     private List<Long> undoDurations, undoStarts;
     private List<Float> undoZooms;
@@ -174,8 +187,25 @@ public final class EditorActivity extends Activity {
         studioParams.setMargins(0, 0, dp(6), 0);
         bar.addView(studio, studioParams);
 
+        Button undoTop = new Button(this);
+        undoTop.setText("↶");
+        undoTop.setAllCaps(false);
+        undoTop.setTextColor(WHITE);
+        undoTop.setTextSize(15);
+        undoTop.setBackground(round(INERT, 8));
+        undoTop.setOnClickListener(v -> undoStep());
+        bar.addView(undoTop, new LinearLayout.LayoutParams(dp(40), dp(30)));
+        Button redoTop = new Button(this);
+        redoTop.setText("↷");
+        redoTop.setAllCaps(false);
+        redoTop.setTextColor(WHITE);
+        redoTop.setTextSize(15);
+        redoTop.setBackground(round(INERT, 8));
+        redoTop.setOnClickListener(v -> redoStep());
+        bar.addView(redoTop, new LinearLayout.LayoutParams(dp(40), dp(30)));
+
         TextView title = new TextView(this);
-        title.setText("مشروعي - تريند وثائقي");
+        title.setText("مشروعي - ترند وثائقي  ·  محفوظ");
         title.setTextColor(WHITE);
         title.setTextSize(17);
         title.setGravity(Gravity.CENTER_VERTICAL);
@@ -301,6 +331,40 @@ public final class EditorActivity extends Activity {
         libraryBody.setText("");
         if ("وسائط".equals(section)) {
             updateLibrary();
+            LinearLayout tabsRow = new LinearLayout(this);
+            tabsRow.setOrientation(LinearLayout.HORIZONTAL);
+            final String[] tabs = {"الوسائط", "صور AI"};
+            for (String tabName : tabs) {
+                Button tabButton = new Button(this);
+                tabButton.setText(tabName);
+                tabButton.setAllCaps(false);
+                tabButton.setTextColor(WHITE);
+                tabButton.setTextSize(12);
+                tabButton.setBackground(round(tabName.equals(libraryTab) ? GOLD : INERT, 8));
+                tabButton.setOnClickListener(v -> { libraryTab = tabName; showSection("وسائط"); });
+                LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(0, dp(28), 1f);
+                tabParams.setMargins(dp(2), 0, dp(2), dp(2));
+                tabsRow.addView(tabButton, tabParams);
+            }
+            libraryControls.addView(tabsRow);
+
+            LinearLayout chipsRow = new LinearLayout(this);
+            chipsRow.setOrientation(LinearLayout.HORIZONTAL);
+            final String[] chips = {"الكل", "فيديو", "صور"};
+            for (String chipName : chips) {
+                Button chipButton = new Button(this);
+                chipButton.setText(chipName);
+                chipButton.setAllCaps(false);
+                chipButton.setTextColor(WHITE);
+                chipButton.setTextSize(11);
+                chipButton.setBackground(round(chipName.equals(mediaFilter) ? GOLD : INERT, 7));
+                chipButton.setOnClickListener(v -> { mediaFilter = chipName; showSection("وسائط"); });
+                LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(0, dp(26), 1f);
+                chipParams.setMargins(dp(2), dp(2), dp(2), dp(2));
+                chipsRow.addView(chipButton, chipParams);
+            }
+            libraryControls.addView(chipsRow);
+
             TextView imageHead = new TextView(this);
             imageHead.setText("اعمل صورة بكلامك");
             imageHead.setTextColor(MUTED);
@@ -346,6 +410,17 @@ public final class EditorActivity extends Activity {
             addPickRow("التشبع +", () -> adjustSelected(2, 0.05f), "");
             addPickRow("التشبع −", () -> adjustSelected(2, -0.05f), "");
             addPickRow("رجّع الضبط", () -> resetAdjust(), "");
+        } else if ("مكتبة".equals(section)) {
+            libraryBody.setText("صور من مكتبة Pixabay عن طريق السيرفر بتاعنا. اختار واحدة تبقى مقطع.");
+            final android.widget.EditText stockField = new android.widget.EditText(this);
+            stockField.setHint("اكتب الموضوع: شارع في القاهرة بالليل");
+            stockField.setTextColor(WHITE);
+            stockField.setHintTextColor(MUTED);
+            stockField.setTextSize(13);
+            stockField.setSingleLine(true);
+            stockField.setBackground(round(INERT, 10));
+            libraryControls.addView(stockField, new LinearLayout.LayoutParams(-1, dp(36)));
+            addPickRow("ابحث", () -> searchStock(stockField.getText().toString()), "");
         } else if ("إعدادات".equals(section)) {
             libraryBody.setText("المقاس الافتراضي ومدة المقطع الافتراضية. الفيديوهات بتتحفظ في الاستوديو، مجلد World News.");
             addPickRow("مدة المقطع الافتراضية +", () -> { defaultClipSeconds = Math.min(15, defaultClipSeconds + 1); showSection("إعدادات"); }, "");
@@ -369,6 +444,13 @@ public final class EditorActivity extends Activity {
             addPickRow("دوران +15°", () -> rotateSelected(15f), "");
             addPickRow("دوران −15°", () -> rotateSelected(-15f), "");
             addPickRow("دوران صفر", () -> rotateSelected(-999f), "");
+        } else if ("انتقالات".equals(section)) {
+            libraryBody.setText("طول الانتقال بين المقاطع. بيطبق في التصدير على طول.");
+            addPickRow("بدون انتقال (قطع)", () -> setTransition(0L), "");
+            addPickRow("0.2 ثانية", () -> setTransition(200L), "");
+            addPickRow("0.4 ثانية", () -> setTransition(400L), "");
+            addPickRow("0.6 ثانية", () -> setTransition(600L), "");
+            addPickRow("0.8 ثانية", () -> setTransition(800L), "");
         } else if ("قوالب".equals(section)) {
             libraryBody.setText("القالب بيغير الكارت اللي بيطلع في الفيديو: الألوان وشكل الخبر.");
             final String[] palettes = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
@@ -550,7 +632,8 @@ public final class EditorActivity extends Activity {
     private String[] snapshot() {
         return new String[]{joinLongs(clipDurations), joinLongs(clipStarts),
                 joinFloats(clipZooms), joinFloats(clipRotations), joinStrings(clipFilters),
-                joinFloats(clipBrightness), joinFloats(clipContrast), joinFloats(clipSaturation)};
+                joinFloats(clipBrightness), joinFloats(clipContrast), joinFloats(clipSaturation),
+                joinFloats(clipSharpen), joinFloats(clipVignette), joinFloats(clipWarmth)};
     }
 
     private void pushHistory() {
@@ -565,10 +648,13 @@ public final class EditorActivity extends Activity {
         restoreFloats(clipZooms, snap[2]);
         restoreFloats(clipRotations, snap[3]);
         restoreStrings(clipFilters, snap[4]);
-        if (snap.length > 7) {
+        if (snap.length > 10) {
             restoreFloats(clipBrightness, snap[5]);
             restoreFloats(clipContrast, snap[6]);
             restoreFloats(clipSaturation, snap[7]);
+            restoreFloats(clipSharpen, snap[8]);
+            restoreFloats(clipVignette, snap[9]);
+            restoreFloats(clipWarmth, snap[10]);
         }
         renderClips();
     }
@@ -673,6 +759,184 @@ public final class EditorActivity extends Activity {
         }).start();
     }
 
+    /** Five candidates from the Worker's stock endpoint, each one tap from the timeline. */
+    private void searchStock(final String rawQuery) {
+        final String query = rawQuery == null ? "" : rawQuery.trim();
+        if (query.isEmpty()) {
+            status("اكتب موضوع الصورة الأول.");
+            return;
+        }
+        libraryBody.setText("بجيب صور…");
+        new Thread(() -> {
+            String problem = null;
+            org.json.JSONArray results = null;
+            java.net.HttpURLConnection connection = null;
+            try {
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("POST");
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(60000);
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
+                        + "\",\"count\":5,\"orientation\":\"landscape\"}";
+                try (java.io.OutputStream out = connection.getOutputStream()) {
+                    out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+                int code = connection.getResponseCode();
+                if (code == 200) {
+                    String json = readAll(connection.getInputStream());
+                    results = new org.json.JSONObject(json).optJSONArray("results");
+                } else {
+                    problem = readWorkerMessage(connection.getErrorStream());
+                }
+            } catch (Exception error) {
+                problem = "مقدرتش أوصل لمكتبة الصور. جرّب تاني بعد شوية.";
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final String failure = problem;
+            final org.json.JSONArray found = results;
+            runOnUiThread(() -> {
+                if (failure != null) {
+                    libraryBody.setText(failure);
+                    return;
+                }
+                if (found == null || found.length() == 0) {
+                    libraryBody.setText("مفيش نتايج للكلمة دي. جرّب كلمة تانية.");
+                    return;
+                }
+                libraryBody.setText(found.length() + " صورة. دوس على واحدة تبقى مقطع.");
+                for (int i = 0; i < found.length(); i++) {
+                    org.json.JSONObject item = found.optJSONObject(i);
+                    if (item == null) continue;
+                    addStockRow(item);
+                }
+            });
+        }).start();
+    }
+
+    private void addStockRow(final org.json.JSONObject item) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView thumb = new ImageView(this);
+        thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        thumb.setBackground(round(INERT, 8));
+        row.addView(thumb, new LinearLayout.LayoutParams(dp(88), dp(64)));
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        TextView credit = new TextView(this);
+        credit.setText(item.optString("credit_line", ""));
+        credit.setTextColor(MUTED);
+        credit.setTextSize(11);
+        column.addView(credit);
+        TextView use = new TextView(this);
+        use.setText("استخدم الصورة");
+        use.setTextColor(WHITE);
+        use.setTextSize(12);
+        use.setGravity(Gravity.CENTER);
+        use.setBackground(round(GOLD, 8));
+        column.addView(use, new LinearLayout.LayoutParams(-1, dp(30)));
+        row.addView(column, new LinearLayout.LayoutParams(0, -2, 1f));
+        libraryControls.addView(row);
+
+        final String imageUrl = item.optString("image_url", "");
+        final String pageUrl = item.optString("page_url", "");
+        use.setOnClickListener(v -> downloadStockImage(imageUrl, item.optString("credit_line", "")));
+        credit.setOnClickListener(v -> openPage(pageUrl));
+        loadThumb(thumb, item.optString("thumb_url", imageUrl));
+    }
+
+    private void openPage(String pageUrl) {
+        if (pageUrl == null || pageUrl.isEmpty()) return;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(pageUrl)));
+        } catch (Exception ignored) { }
+    }
+
+    private void loadThumb(final ImageView target, final String url) {
+        new Thread(() -> {
+            java.net.HttpURLConnection connection = null;
+            android.graphics.Bitmap bitmap = null;
+            try {
+                connection = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                connection.setConnectTimeout(30000);
+                connection.setReadTimeout(30000);
+                try (java.io.InputStream in = connection.getInputStream()) {
+                    bitmap = android.graphics.BitmapFactory.decodeStream(in);
+                }
+            } catch (Exception ignored) {
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final android.graphics.Bitmap loaded = bitmap;
+            if (loaded != null) runOnUiThread(() -> target.setImageBitmap(loaded));
+        }).start();
+    }
+
+    private void downloadStockImage(final String imageUrl, final String creditLine) {
+        if (imageUrl == null || imageUrl.isEmpty()) {
+            status("الصورة دي ملهاش رابط.");
+            return;
+        }
+        status("بجيب الصورة…");
+        new Thread(() -> {
+            File saved = null;
+            java.net.HttpURLConnection connection = null;
+            try {
+                connection = (java.net.HttpURLConnection) new java.net.URL(imageUrl).openConnection();
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(60000);
+                saved = new File(getCacheDir(), "stock-" + System.currentTimeMillis() + ".jpg");
+                try (java.io.InputStream in = connection.getInputStream();
+                     java.io.FileOutputStream out = new java.io.FileOutputStream(saved)) {
+                    byte[] buffer = new byte[1 << 16];
+                    int read;
+                    while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+                }
+            } catch (Exception error) {
+                saved = null;
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final File result = saved;
+            runOnUiThread(() -> {
+                if (result == null || result.length() == 0) {
+                    status("مقدرتش أنزّل الصورة. جرّب واحدة تانية.");
+                    return;
+                }
+                clips.add(Uri.fromFile(result));
+                clipDurations.add(0L);
+                clipStarts.add(0L);
+                clipZooms.add(1f);
+                clipFilters.add(null);
+                clipRotations.add(0f);
+                clipBrightness.add(0f);
+                clipContrast.add(1f);
+                clipSaturation.add(1f);
+                clipSharpen.add(0f);
+                clipVignette.add(0f);
+                clipWarmth.add(0f);
+                selectedClip = clips.size() - 1;
+                renderClips();
+                updateLibrary();
+                updateTimeReadout();
+                showClip(selectedClip);
+                status("الصورة بقت مقطع. الحقوق: " + creditLine);
+            });
+        }).start();
+    }
+
+    private static String readAll(java.io.InputStream stream) throws java.io.IOException {
+        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        byte[] chunk = new byte[8192];
+        int read;
+        while ((read = stream.read(chunk)) > 0) buffer.write(chunk, 0, read);
+        return buffer.toString("UTF-8");
+    }
+
     private void pickSticker() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -700,6 +964,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void adjustSelected(int which, float delta) {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
         if (selectedClip < 0 || selectedClip >= clips.size()) {
             status("اختار مقطع من التايم لاين الأول.");
             return;
@@ -721,6 +989,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void rotateSelected(float delta) {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
         if (selectedClip < 0 || selectedClip >= clips.size()) {
             status("اختار مقطع من التايم لاين الأول.");
             return;
@@ -755,6 +1027,20 @@ public final class EditorActivity extends Activity {
                         .append(":contrast=").append(String.format(Locale.US, "%.3f", c))
                         .append(":saturation=").append(String.format(Locale.US, "%.3f", sat));
             }
+        }
+        if (index < clipSharpen.size() && clipSharpen.get(index) > 0.01f) {
+            if (chain.length() > 0) chain.append(',');
+            chain.append("unsharp=5:5:").append(String.format(Locale.US, "%.2f", clipSharpen.get(index)));
+        }
+        if (index < clipVignette.size() && clipVignette.get(index) > 0.01f) {
+            if (chain.length() > 0) chain.append(',');
+            chain.append("vignette=PI/5");
+        }
+        if (index < clipWarmth.size() && Math.abs(clipWarmth.get(index)) > 0.01f) {
+            if (chain.length() > 0) chain.append(',');
+            float warmth = clipWarmth.get(index);
+            chain.append("colorbalance=rs=").append(String.format(Locale.US, "%.3f", warmth * 0.15f))
+                    .append(":bs=").append(String.format(Locale.US, "%.3f", -warmth * 0.15f));
         }
         float degrees = index < clipRotations.size() ? clipRotations.get(index) : 0f;
         if (Math.abs(degrees) > 0.5f) {
@@ -836,6 +1122,47 @@ public final class EditorActivity extends Activity {
         captionView.setTextSize(12);
         captionView.setGravity(Gravity.CENTER);
         column.addView(captionView, new LinearLayout.LayoutParams(-1, dp(18)));
+
+        LinearLayout transport = new LinearLayout(this);
+        transport.setOrientation(LinearLayout.HORIZONTAL);
+        transport.setGravity(Gravity.CENTER_VERTICAL);
+        Button prev = new Button(this);
+        prev.setText("⏮");
+        prev.setAllCaps(false);
+        prev.setTextColor(WHITE);
+        prev.setTextSize(14);
+        prev.setBackground(round(INERT, 8));
+        prev.setOnClickListener(v -> stepClip(-1));
+        transport.addView(prev, new LinearLayout.LayoutParams(dp(42), dp(30)));
+        Button next = new Button(this);
+        next.setText("⏭");
+        next.setAllCaps(false);
+        next.setTextColor(WHITE);
+        next.setTextSize(14);
+        next.setBackground(round(INERT, 8));
+        next.setOnClickListener(v -> stepClip(1));
+        transport.addView(next, new LinearLayout.LayoutParams(dp(42), dp(30)));
+        Button volDown = new Button(this);
+        volDown.setText("🔉");
+        volDown.setAllCaps(false);
+        volDown.setTextSize(13);
+        volDown.setBackground(round(INERT, 8));
+        volDown.setOnClickListener(v -> nudgeMusic(-0.05f));
+        transport.addView(volDown, new LinearLayout.LayoutParams(dp(40), dp(30)));
+        Button volUp = new Button(this);
+        volUp.setText("🔊");
+        volUp.setAllCaps(false);
+        volUp.setTextSize(13);
+        volUp.setBackground(round(INERT, 8));
+        volUp.setOnClickListener(v -> nudgeMusic(0.05f));
+        transport.addView(volUp, new LinearLayout.LayoutParams(dp(40), dp(30)));
+        TextView transportInfo = new TextView(this);
+        transportInfo.setText("00:00");
+        transportInfo.setTextColor(MUTED);
+        transportInfo.setTextSize(12);
+        transportInfo.setGravity(Gravity.CENTER);
+        transport.addView(transportInfo, new LinearLayout.LayoutParams(0, -2, 1f));
+        column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         infoLine = new TextView(this);
         infoLine.setTextColor(MUTED);
         infoLine.setTextSize(12);
@@ -854,39 +1181,26 @@ public final class EditorActivity extends Activity {
         head.setGravity(Gravity.CENTER);
         panel.addView(head);
 
-        // Only the four ratios live here, because they are the properties that reach the export
-        // today. Anything that cannot change the file does not get a control.
-        TextView ratioHead = new TextView(this);
-        ratioHead.setText("مقاس الفيديو");
-        ratioHead.setTextColor(MUTED);
-        ratioHead.setTextSize(12);
-        ratioHead.setGravity(Gravity.CENTER);
-        panel.addView(ratioHead);
-        final String[] ratioNames = {"9:16", "4:5", "3:4", "2:3", "1:1", "16:9", "21:9"};
-        final int[][] ratioSizes = {
-                {1080, 1920}, {1080, 1350}, {1080, 1440}, {1080, 1620},
-                {1080, 1080}, {1920, 1080}, {2560, 1080}};
-        LinearLayout ratios = new LinearLayout(this);
-        ratios.setOrientation(LinearLayout.HORIZONTAL);
-        for (int i = 0; i < ratioNames.length; i++) {
+        LinearLayout tabs = new LinearLayout(this);
+        tabs.setOrientation(LinearLayout.HORIZONTAL);
+        final String[] tabNames = {"فيديو", "صوت", "حركة", "AI"};
+        for (String name : tabNames) {
             Button b = new Button(this);
-            b.setText(ratioNames[i]);
+            b.setText(name);
             b.setAllCaps(false);
             b.setTextColor(WHITE);
-            b.setTextSize(13);
+            b.setTextSize(12);
             b.setBackground(round(INERT, 8));
-            final int w = ratioSizes[i][0], h = ratioSizes[i][1];
-            b.setOnClickListener(v -> {
-                outputW = w;
-                outputH = h;
-                updateInfoLine();
-                status("المقاس بقى " + w + "×" + h + "، والتصدير هيكتب بالمقاس ده.");
-            });
+            b.setOnClickListener(v -> renderPropTab(name));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(30), 1f);
             lp.setMargins(dp(2), dp(2), dp(2), dp(2));
-            ratios.addView(b, lp);
+            tabs.addView(b, lp);
         }
-        panel.addView(ratios);
+        panel.addView(tabs);
+
+        propBody = new LinearLayout(this);
+        propBody.setOrientation(LinearLayout.VERTICAL);
+        panel.addView(propBody, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         shareButton = new TextView(this);
         shareButton.setText("مشاركة الفيديو");
@@ -903,7 +1217,137 @@ public final class EditorActivity extends Activity {
         statusText.setTextSize(12);
         statusText.setPadding(0, dp(6), 0, 0);
         panel.addView(statusText);
+        renderPropTab("فيديو");
         return panel;
+    }
+
+    /** The right panel body. Each tab holds only controls whose action exists right now. */
+    private void renderPropTab(String tab) {
+        if (propBody == null) return;
+        propBody.removeAllViews();
+        if ("فيديو".equals(tab)) {
+            addGroupTitle("التحويل");
+            addStepper("المقاس", () -> nudgeZoom(0.1f), () -> nudgeZoom(-0.1f));
+            addStepper("الدوران", () -> rotateSelected(15f), () -> rotateSelected(-15f));
+            addGroupTitle("الضبط");
+            addStepper("الإضاءة", () -> adjustSelected(0, 0.05f), () -> adjustSelected(0, -0.05f));
+            addStepper("التضاد", () -> adjustSelected(1, 0.05f), () -> adjustSelected(1, -0.05f));
+            addStepper("التشبع", () -> adjustSelected(2, 0.05f), () -> adjustSelected(2, -0.05f));
+            addStepper("الحدّة", () -> nudgeExtra(0, 0.1f), () -> nudgeExtra(0, -0.1f));
+            addStepper("التمويه الحافي", () -> nudgeExtra(1, 0.1f), () -> nudgeExtra(1, -0.1f));
+            addStepper("حرارة اللون", () -> nudgeExtra(2, 0.1f), () -> nudgeExtra(2, -0.1f));
+        } else if ("صوت".equals(tab)) {
+            addGroupTitle("الصوت");
+            addStepper("مستوى الموسيقى", () -> nudgeMusic(0.05f), () -> nudgeMusic(-0.05f));
+            addPickRow("اختار الموسيقى", () -> pickAudio(2), musicUri == null ? "مفيش" : "متحددة");
+            addPickRow("اختار التعليق", () -> pickAudio(1), narrationUri == null ? "مفيش" : "متحدد");
+        } else if ("حركة".equals(tab)) {
+            addGroupTitle("حركة المقطع");
+            addPickRow("مقرّب 1.3x", () -> setZoomPreset(1.3f), "");
+            addPickRow("طبيعي 1.0x", () -> setZoomPreset(1f), "");
+            addPickRow("واسع 0.7x", () -> setZoomPreset(0.7f), "");
+        } else {
+            addGroupTitle("تحسين تلقائي");
+            addPickRow("سينمائي", () -> applyCinematic(), "");
+            addPickRow("تحسين تلقائي", () -> applyAutoEnhance(), "");
+            addPickRow("افتح الشات", () -> showSection("الشات"), "");
+        }
+    }
+
+    private void addGroupTitle(String text) {
+        TextView title = new TextView(this);
+        title.setText(text);
+        title.setTextColor(MUTED);
+        title.setTextSize(12);
+        title.setPadding(0, dp(6), 0, dp(2));
+        propBody.addView(title);
+    }
+
+    private void addStepper(String label, Runnable plus, Runnable minus) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = new TextView(this);
+        name.setText(label);
+        name.setTextColor(WHITE);
+        name.setTextSize(12);
+        row.addView(name, new LinearLayout.LayoutParams(0, dp(30), 1f));
+        Button plusButton = new Button(this);
+        plusButton.setText("+");
+        plusButton.setAllCaps(false);
+        plusButton.setTextColor(WHITE);
+        plusButton.setTextSize(13);
+        plusButton.setBackground(round(INERT, 8));
+        plusButton.setOnClickListener(v -> plus.run());
+        row.addView(plusButton, new LinearLayout.LayoutParams(dp(38), dp(28)));
+        Button minusButton = new Button(this);
+        minusButton.setText("−");
+        minusButton.setAllCaps(false);
+        minusButton.setTextColor(WHITE);
+        minusButton.setTextSize(13);
+        minusButton.setBackground(round(INERT, 8));
+        minusButton.setOnClickListener(v -> minus.run());
+        row.addView(minusButton, new LinearLayout.LayoutParams(dp(38), dp(28)));
+        propBody.addView(row);
+    }
+
+    private void nudgeZoom(float delta) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) { status("اختار مقطع الأول."); return; }
+        pushHistory();
+        clipZooms.set(selectedClip, Math.max(0.5f, Math.min(3f, clipZooms.get(selectedClip) + delta)));
+        updateInfoLine();
+        if (cardOverlay != null) cardOverlay.invalidate();
+        status("المقاس " + String.format(Locale.US, "%.1f", clipZooms.get(selectedClip)) + "x");
+    }
+
+    private void setTransition(long ms) {
+        transitionMs = ms;
+        status(ms <= 0L ? "بقى قطع بين المقاطع." : "الانتقال " + (ms / 1000.0) + " ثانية، والتصدير هيطبقه.");
+    }
+
+    private void setZoomPreset(float value) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) { status("اختار مقطع الأول."); return; }
+        pushHistory();
+        clipZooms.set(selectedClip, value);
+        updateInfoLine();
+        status("الحركة بقت " + String.format(Locale.US, "%.1f", value) + "x");
+    }
+
+    private void nudgeExtra(int which, float delta) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) { status("اختار مقطع الأول."); return; }
+        pushHistory();
+        if (which == 0) clipSharpen.set(selectedClip, Math.max(0f, Math.min(2f, clipSharpen.get(selectedClip) + delta)));
+        if (which == 1) clipVignette.set(selectedClip, Math.max(0f, Math.min(1f, clipVignette.get(selectedClip) + delta)));
+        if (which == 2) clipWarmth.set(selectedClip, Math.max(-1f, Math.min(1f, clipWarmth.get(selectedClip) + delta)));
+        status("الضبط اتطبق، والتصدير هيطبقه.");
+    }
+
+    private void nudgeMusic(float delta) {
+        musicGain = Math.max(0f, Math.min(1f, musicGain + delta));
+        status("مستوى الموسيقى " + Math.round(musicGain * 100) + "%");
+    }
+
+    private void applyCinematic() {
+        if (clips.isEmpty()) { status("ضيف مقطع الأول."); return; }
+        pushHistory();
+        for (int i = 0; i < clips.size(); i++) {
+            clipContrast.set(i, 1.08f);
+            clipSaturation.set(i, 1.15f);
+            clipWarmth.set(i, 0.3f);
+        }
+        status("سينمائي على كل المقاطع: تضاد وتشبع وحرارة.");
+    }
+
+    private void applyAutoEnhance() {
+        if (clips.isEmpty()) { status("ضيف مقطع الأول."); return; }
+        pushHistory();
+        for (int i = 0; i < clips.size(); i++) {
+            clipBrightness.set(i, 0.05f);
+            clipContrast.set(i, 1.05f);
+            clipSaturation.set(i, 1.1f);
+            clipSharpen.set(i, 0.4f);
+        }
+        status("تحسين تلقائي على كل المقاطع.");
     }
 
     private LinearLayout buildTimeline() {
@@ -938,6 +1382,21 @@ public final class EditorActivity extends Activity {
             name.setGravity(Gravity.CENTER);
             name.setBackground(round(INERT, 5));
             line.addView(name, new LinearLayout.LayoutParams(dp(46), dp(18)));
+            final int track = i;
+            Button lock = new Button(this);
+            lock.setText("🔒");
+            lock.setAllCaps(false);
+            lock.setTextSize(10);
+            lock.setBackground(round(INERT, 6));
+            lock.setOnClickListener(v -> toggleLock(track));
+            line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(22)));
+            Button mute = new Button(this);
+            mute.setText(track >= 2 ? "🔇" : "👁");
+            mute.setAllCaps(false);
+            mute.setTextSize(10);
+            mute.setBackground(round(INERT, 6));
+            mute.setOnClickListener(v -> toggleTrackMute(track));
+            line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(22)));
             if (i == 0) {
                 clipRow = new LinearLayout(this);
                 clipRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -1030,6 +1489,20 @@ public final class EditorActivity extends Activity {
         longer.setBackground(round(INERT, 8));
         longer.setOnClickListener(v -> trimSelected(1000L));
         tools.addView(longer, new LinearLayout.LayoutParams(dp(72), dp(26)));
+        SeekBar timelineZoomBar = new SeekBar(this);
+        timelineZoomBar.setMax(150);
+        timelineZoomBar.setProgress(50);
+        timelineZoomBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar bar, int value, boolean fromUser) {
+                timelineZoom = 0.5f + value / 100f;
+                renderClips();
+            }
+            @Override public void onStartTrackingTouch(SeekBar bar) { }
+            @Override public void onStopTrackingTouch(SeekBar bar) { }
+        });
+        LinearLayout.LayoutParams zoomParams = new LinearLayout.LayoutParams(dp(120), dp(24));
+        zoomParams.setMargins(dp(8), 0, 0, 0);
+        tools.addView(timelineZoomBar, zoomParams);
         strip.addView(tools);
         return strip;
     }
@@ -1112,6 +1585,9 @@ public final class EditorActivity extends Activity {
         clipBrightness.add(0f);
         clipContrast.add(1f);
         clipSaturation.add(1f);
+        clipSharpen.add(0f);
+        clipVignette.add(0f);
+        clipWarmth.add(0f);
     }
 
     /** Shows one clip in the preview. The clip that just landed is the one that must be shown. */
@@ -1132,6 +1608,57 @@ public final class EditorActivity extends Activity {
     }
 
     private void showFirst() { showClip(0); }
+
+    /** Previous and next move the selection, which is what the preview follows. */
+    private void toggleLock(int track) {
+        if (track == 0) videoLocked = !videoLocked;
+        else if (track == 1) textLocked = !textLocked;
+        else if (track == 2) audioLocked = !audioLocked;
+        else effectsLocked = !effectsLocked;
+        boolean locked = track == 0 ? videoLocked : track == 1 ? textLocked : track == 2 ? audioLocked : effectsLocked;
+        status(locked ? "المسار مقفول: التعديل عليه ممنوع." : "المسار مفتوح للتعديل.");
+    }
+
+    /** A2 is the music bed and A1 the narration, so muting one really removes it from the export. */
+    private void toggleTrackMute(int track) {
+        if (track == 2) {
+            musicMuted = !musicMuted;
+            if (musicMuted) {
+                musicGainBeforeMute = musicGain;
+                musicGain = 0f;
+                status("الموسيقى مقفولة، مش هتطلع في التصدير.");
+            } else {
+                musicGain = musicGainBeforeMute;
+                status("الموسيقى رجعت.");
+            }
+        } else if (track == 3) {
+            if (narrationUri == null) {
+                status("مفيش تعليق صوتي متحدد.");
+                return;
+            }
+            if (savedNarration == null) {
+                savedNarration = narrationUri;
+                narrationUri = null;
+                status("التعليق مقفول، مش هيطلع في التصدير.");
+            } else {
+                narrationUri = savedNarration;
+                savedNarration = null;
+                status("التعليق رجع.");
+            }
+        } else {
+            status("المسار ده مش صوتي.");
+        }
+    }
+
+    private void stepClip(int delta) {
+        if (clips.isEmpty()) return;
+        int next = Math.max(0, Math.min(clips.size() - 1, (selectedClip < 0 ? 0 : selectedClip) + delta));
+        selectedClip = next;
+        renderClips();
+        renderMediaCards();
+        showClip(next);
+        status("المقطع " + (next + 1) + " من " + clips.size());
+    }
 
     private void playFirst() {
         if (clips.isEmpty()) {
@@ -1166,8 +1693,10 @@ public final class EditorActivity extends Activity {
         VideoExportRequest request = new VideoExportRequest(
                 new ArrayList<>(clips), narrationUri, musicUri,
                 headline.isEmpty() ? "أخبار العالم" : headline,
-                lowerThird, ticker, output, outputW, outputH, defaultClipSeconds, 0.18f, breakingNews, paletteIndex,
-                buildClipSpecs()).withSticker(stickerUri, stickerX, stickerY, stickerScale);
+                lowerThird, ticker, output, outputW, outputH, defaultClipSeconds, musicGain, breakingNews, paletteIndex,
+                buildClipSpecs())
+                .withTransition(transitionMs)
+                .withSticker(stickerUri, stickerX, stickerY, stickerScale);
 
         exporting = true;
         status("جارٍ التصدير… 0%");
@@ -1254,6 +1783,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void trimSelected(long deltaMs) {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
         if (selectedClip < 0 || selectedClip >= clips.size()) {
             status("اختار مقطع من التايم لاين الأول.");
             return;
@@ -1268,6 +1801,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void moveStart(long deltaMs) {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
         if (selectedClip < 0 || selectedClip >= clips.size()) {
             status("اختار مقطع من التايم لاين الأول.");
             return;
@@ -1437,18 +1974,21 @@ public final class EditorActivity extends Activity {
     /** The picked files and the generated image as visible cards, each one tap from the preview. */
     private void renderMediaCards() {
         if (libraryControls == null) return;
-        while (libraryControls.getChildCount() > 0) {
-            View child = libraryControls.getChildAt(0);
-            if (child instanceof LinearLayout && child.getId() == MEDIA_GRID_ID) {
-                libraryControls.removeViewAt(0);
-            } else {
-                break;
+        for (int child = libraryControls.getChildCount() - 1; child >= 0; child--) {
+            if (libraryControls.getChildAt(child).getId() == MEDIA_GRID_ID) {
+                libraryControls.removeViewAt(child);
             }
         }
         LinearLayout grid = new LinearLayout(this);
         grid.setId(MEDIA_GRID_ID);
         grid.setOrientation(LinearLayout.HORIZONTAL);
         for (int i = 0; i < clips.size(); i++) {
+            String type = getContentResolver().getType(clips.get(i));
+            boolean isVideo = type != null && type.startsWith("video/");
+            boolean generated = "file".equals(clips.get(i).getScheme());
+            if ("صور AI".equals(libraryTab) && !generated) continue;
+            if ("فيديو".equals(mediaFilter) && !isVideo) continue;
+            if ("صور".equals(mediaFilter) && isVideo) continue;
             FrameLayout cardView = new FrameLayout(this);
             cardView.setBackground(round(i == selectedClip ? GOLD : INERT, 8));
             ImageView thumb = new ImageView(this);
@@ -1477,7 +2017,7 @@ public final class EditorActivity extends Activity {
             cardParams.setMargins(dp(2), dp(2), dp(2), dp(2));
             grid.addView(cardView, cardParams);
         }
-        libraryControls.addView(grid, 0);
+        libraryControls.addView(grid);
     }
 
     private void renderClips() {
@@ -1496,7 +2036,8 @@ public final class EditorActivity extends Activity {
                 renderClips();
                 status("المقطع " + (index + 1) + " متحدد. حذف أو ◀ ▶.");
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(16), 1f);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    0, dp(16), Math.max(0.35f, 1f / timelineZoom));
             lp.setMargins(dp(2), 0, dp(2), 0);
             clipRow.addView(block, lp);
         }
@@ -1504,6 +2045,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void deleteSelectedClip() {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
         if (selectedClip < 0 || selectedClip >= clips.size()) {
             status("اختار مقطع من التايم لاين الأول.");
             return;
@@ -1515,6 +2060,9 @@ public final class EditorActivity extends Activity {
         if (selectedClip < clipBrightness.size()) clipBrightness.remove(selectedClip);
         if (selectedClip < clipContrast.size()) clipContrast.remove(selectedClip);
         if (selectedClip < clipSaturation.size()) clipSaturation.remove(selectedClip);
+        if (selectedClip < clipSharpen.size()) clipSharpen.remove(selectedClip);
+        if (selectedClip < clipVignette.size()) clipVignette.remove(selectedClip);
+        if (selectedClip < clipWarmth.size()) clipWarmth.remove(selectedClip);
         if (selectedClip < clipZooms.size()) clipZooms.remove(selectedClip);
         if (selectedClip < clipFilters.size()) clipFilters.remove(selectedClip);
         selectedClip = -1;
@@ -1525,6 +2073,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void moveSelected(int direction) {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
         int from = selectedClip;
         int to = from + direction;
         if (from < 0 || from >= clips.size() || to < 0 || to >= clips.size()) {

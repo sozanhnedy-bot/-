@@ -210,7 +210,11 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             // derived, the same discipline the overlay window uses: offset(k) = sum(d0..dk) - D*(k+1).
             // Verified on ffmpeg 8.1 with two and five 5 s clips: 9.6 s and 23.4 s, exactly
             // sum(durations) - D*(clips-1).
-            if (inputs.size() == 1) {
+            long transitionMs = request.getTransitionMs();
+            if (inputs.size() == 1 || transitionMs <= 0L) {
+                for (MediaInput input : inputs) graph.append("[v").append(input.index).append(']');
+                graph.append("concat=n=").append(inputs.size()).append(":v=1:a=0[vcat];");
+            } else {
                 graph.append("[v").append(inputs.get(0).index).append("]null[vcat];");
             } else {
                 long cumulativeMs = 0L;
@@ -222,11 +226,11 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                         previous = "v" + input.index;
                         continue;
                     }
-                    long offsetMs = cumulativeMs - TRANSITION_MS * (k + 1L);
+                    long offsetMs = cumulativeMs - transitionMs * (k + 1L);
                     if (offsetMs < 0L) offsetMs = 0L;
                     String out = (k == inputs.size() - 1) ? "vcat" : "xf" + k;
                     graph.append('[').append(previous).append("][v").append(input.index)
-                            .append("]xfade=transition=fade:duration=").append(seconds(TRANSITION_MS))
+                            .append("]xfade=transition=fade:duration=").append(seconds(transitionMs))
                             .append(":offset=").append(seconds(offsetMs)).append('[').append(out).append("];");
                     previous = out;
                 }
