@@ -214,6 +214,7 @@ public final class EditorActivity extends Activity {
         screen.addView(sheetScrim, new FrameLayout.LayoutParams(-1, -1));
 
         setContentView(screen);
+        renderClips();
         status("جاهز. اختر وسائط ثم اضغط تصدير.");
     }
 
@@ -2452,7 +2453,7 @@ public final class EditorActivity extends Activity {
         clipRow.removeAllViews();
         if (clips.isEmpty()) {
             TextView add = new TextView(this);
-            add.setText("+ مقطع تجريبي");
+            add.setText("جرّب بمقطع عيّنة");
             add.setTextColor(WHITE);
             add.setTextSize(11);
             add.setGravity(Gravity.CENTER);
@@ -2482,6 +2483,16 @@ public final class EditorActivity extends Activity {
             lp.setMargins(dp(2), 0, dp(2), 0);
             clipRow.addView(block, lp);
         }
+        TextView more = new TextView(this);
+        more.setText("+");
+        more.setTextColor(WHITE);
+        more.setTextSize(11);
+        more.setGravity(Gravity.CENTER);
+        more.setBackground(round(INERT, 6));
+        more.setOnClickListener(v -> addStarterClip());
+        LinearLayout.LayoutParams moreParams = new LinearLayout.LayoutParams(0, dp(16), 0.12f);
+        moreParams.setMargins(dp(2), 0, dp(2), 0);
+        clipRow.addView(more, moreParams);
         updateInfoLine();
     }
 
