@@ -1,4 +1,5 @@
 name: Android studio screenshot
+# Revision 14: the capture script now opens every activity with the correct component name.
 
 # Boots a real emulator, installs the real debug APK, launches the real EditorActivity and
 # photographs it. This exists because a green build said nothing about whether the screen drew:
