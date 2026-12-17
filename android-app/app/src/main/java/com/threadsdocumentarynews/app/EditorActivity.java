@@ -143,6 +143,19 @@ public final class EditorActivity extends Activity {
         back.setOnClickListener(v -> finish());
         bar.addView(back, new LinearLayout.LayoutParams(dp(34), dp(32)));
 
+        // The studio is still one tap away: the editor opens the app now, but the old screen has the
+        // licence notices and the other tools, so it must stay reachable.
+        Button studio = new Button(this);
+        studio.setText("الاستوديو");
+        studio.setAllCaps(false);
+        studio.setTextColor(WHITE);
+        studio.setTextSize(11);
+        studio.setBackground(round(PANEL, 8));
+        studio.setOnClickListener(v -> startActivity(new Intent(EditorActivity.this, PortalActivity.class)));
+        LinearLayout.LayoutParams studioParams = new LinearLayout.LayoutParams(dp(84), dp(30));
+        studioParams.setMargins(0, 0, dp(6), 0);
+        bar.addView(studio, studioParams);
+
         TextView title = new TextView(this);
         title.setText("مشروعي - تريند وثائقي");
         title.setTextColor(WHITE);
