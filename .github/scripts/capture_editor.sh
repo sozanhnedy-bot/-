@@ -6,7 +6,7 @@
 set -uo pipefail
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
-COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.PortalActivity"
+COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.VideoStudioActivity"
 PKG="com.worldnews.newsapp"
 FAILED=0
 
@@ -20,9 +20,13 @@ sleep 10
 # so a blank check alone passes it. This asserts our package is the resumed activity, and fails
 # the run when it is not.
 adb shell dumpsys activity activities > resumed.txt 2>/dev/null || true
-grep -E "mResumedActivity" resumed.txt | head -3 || true
-if ! grep -E "mResumedActivity" resumed.txt | grep -q "$PKG"; then
+grep -E "topResumedActivity|ResumedActivity:" resumed.txt | head -3 || true
+if ! grep -E "topResumedActivity|ResumedActivity:" resumed.txt | grep -q "$PKG"; then
   echo "::error::$PKG is not the resumed activity: the app is not in front, so the shot is not the app."
+  FAILED=1
+fi
+if ! grep -E "topResumedActivity|ResumedActivity:" resumed.txt | grep -q "VideoStudioActivity"; then
+  echo "::error::VideoStudioActivity is not the screen in front."
   FAILED=1
 fi
 
