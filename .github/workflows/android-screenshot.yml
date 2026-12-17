@@ -88,15 +88,18 @@ jobs:
             sleep 12
             adb exec-out screencap -p > shot-1-launch.png
             adb logcat -d > logcat-launch.txt
-            if grep -E "FATAL EXCEPTION" logcat-launch.txt ; then
-              echo "::error::The editor crashed on launch."
-              exit 1
-            fi
+            python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt
             python3 .github/scripts/assert_not_blank.py shot-1-launch.png
             adb shell input tap 1500 520 || true
             sleep 3
             adb exec-out screencap -p > shot-2-panel.png
             python3 .github/scripts/assert_not_blank.py shot-2-panel.png
+
+      - name: Publish the shots in the log
+        if: always()
+        run: |
+          python3 -m pip install --quiet --user pillow || true
+          python3 .github/scripts/assert_not_blank.py --inline shot-1-launch.png shot-2-panel.png || true
 
       - name: Upload the screenshots
         if: always()
