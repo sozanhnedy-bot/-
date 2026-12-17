@@ -103,6 +103,7 @@ jobs:
           cp shot-1-launch.png docs/screenshots/editor-launch.png 2>/dev/null || true
           cp shot-2-panel.png docs/screenshots/editor-panel.png 2>/dev/null || true
           cp logcat-launch.txt docs/screenshots/logcat-launch.txt 2>/dev/null || true
+          cp resumed.txt docs/screenshots/resumed.txt 2>/dev/null || true
           git config user.name screenshot-bot
           git config user.email screenshot-bot@users.noreply.github.com
           git add docs/screenshots
@@ -117,5 +118,6 @@ jobs:
           path: |
             shot-*.png
             logcat-launch.txt
+            resumed.txt
           if-no-files-found: warn
           retention-days: 30
