@@ -2709,4 +2709,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-}
+                           }
