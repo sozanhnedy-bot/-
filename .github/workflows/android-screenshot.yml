@@ -84,8 +84,7 @@ jobs:
             set -eu
             adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk
             adb logcat -c
-            adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity \
-              || echo "am start reported a non-zero status; photographing the screen anyway"
+            adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity || echo "am start reported a non-zero status; photographing the screen anyway"
             sleep 12
             adb exec-out screencap -p > shot-1-launch.png
             adb logcat -d > logcat-launch.txt
