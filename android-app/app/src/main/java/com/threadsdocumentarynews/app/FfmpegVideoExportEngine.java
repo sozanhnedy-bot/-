@@ -469,12 +469,14 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         int width = request.getWidth(), height = request.getHeight();
         File raw = new File(work, "overlay.raw");
         byte[] pixels = new byte[width * height * 4];
+        Bitmap sticker = loadSticker(request);
         try (java.io.FileOutputStream out = new java.io.FileOutputStream(raw)) {
             for (int frame = 0; frame < OVERLAY_FRAMES; frame++) {
                 checkCancelled();
                 Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
                 try {
                     drawOverlay(bitmap, request, frame / (float) OVERLAY_FPS);
+                    if (sticker != null) drawSticker(new Canvas(bitmap), request, sticker);
                     java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(pixels);
                     bitmap.copyPixelsToBuffer(buffer);
                 } finally {
@@ -483,6 +485,8 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 out.write(pixels, 0, pixels.length);
             }
             out.flush();
+        } finally {
+            if (sticker != null) sticker.recycle();
         }
         long expected = (long) width * height * 4 * OVERLAY_FRAMES;
         if (!raw.isFile() || raw.length() < expected) {
@@ -490,6 +494,33 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     + " bytes in " + raw.getAbsolutePath() + ", found " + raw.length() + ".");
         }
         return raw;
+    }
+
+    private Bitmap loadSticker(VideoExportRequest request) {
+        if (!request.hasSticker()) return null;
+        try (java.io.InputStream in = context.getContentResolver().openInputStream(request.getStickerUri())) {
+            return in == null ? null : BitmapFactory.decodeStream(in);
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    /**
+     * The sticker is drawn on the same canvas as the card, so it travels through the frames the
+     * export already renders. Its position and size are fractions of the frame, which is what makes
+     * it stay where it looks right when the ratio changes rather than drifting off the edge.
+     */
+    private static void drawSticker(Canvas canvas, VideoExportRequest request, Bitmap sticker) {
+        int width = canvas.getWidth(), height = canvas.getHeight();
+        float stickerWidth = request.getStickerScale() * width;
+        if (stickerWidth <= 0f || sticker.getWidth() <= 0) return;
+        float stickerHeight = stickerWidth * sticker.getHeight() / (float) sticker.getWidth();
+        float cx = request.getStickerX() * width;
+        float cy = request.getStickerY() * height;
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        canvas.drawBitmap(sticker, null,
+                new RectF(cx - stickerWidth / 2f, cy - stickerHeight / 2f,
+                        cx + stickerWidth / 2f, cy + stickerHeight / 2f), paint);
     }
 
     private void drawOverlay(Bitmap bitmap, VideoExportRequest request, float timeSeconds) throws Exception {

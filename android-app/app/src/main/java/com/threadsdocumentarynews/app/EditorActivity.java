@@ -78,6 +78,9 @@ public final class EditorActivity extends Activity {
     private final List<Float> clipZooms = new ArrayList<>();
     private final List<String> clipFilters = new ArrayList<>();
     private Uri narrationUri, musicUri;
+    private Uri stickerUri;
+    private android.graphics.Bitmap stickerBitmap;
+    private float stickerX = 0.5f, stickerY = 0.5f, stickerScale = 0f;
     private int paletteIndex = 1;
     private boolean breakingNews = true;
     private LinearLayout libraryControls;
@@ -290,6 +293,23 @@ public final class EditorActivity extends Activity {
             }
             addPickRow(breakingNews ? "خبر عاجل: مفعّل" : "خبر عاجل: مقفول",
                     () -> { breakingNews = !breakingNews; showSection("قوالب"); }, "");
+            libraryBody.setText("القالب بيغير الكارت. والملصق بيتحط على الكارت في مكان ومقاس ثابتين على النسبة، فلو غيرت المقاس يفضل مكانه صح.");
+            addPickRow(stickerUri == null ? "اختار ملصق" : "الملصق متحدد · اختار غيره",
+                    () -> pickSticker(), "");
+            if (stickerUri != null) {
+                addPickRow("أكبر", () -> nudgeSticker(0f, 0f, 0.05f), "");
+                addPickRow("أصغر", () -> nudgeSticker(0f, 0f, -0.05f), "");
+                addPickRow("يمين", () -> nudgeSticker(0.05f, 0f, 0f), "");
+                addPickRow("شمال", () -> nudgeSticker(-0.05f, 0f, 0f), "");
+                addPickRow("فوق", () -> nudgeSticker(0f, -0.05f, 0f), "");
+                addPickRow("تحت", () -> nudgeSticker(0f, 0.05f, 0f), "");
+                addPickRow("مسح الملصق", () -> {
+                    stickerUri = null; stickerScale = 0f;
+                    if (stickerBitmap != null) { stickerBitmap.recycle(); stickerBitmap = null; }
+                    showSection("قوالب");
+                    if (cardOverlay != null) cardOverlay.invalidate();
+                }, "");
+            }
         } else if ("انتقالات".equals(section)) {
             libraryBody.setText("الانتقالات لسه مش في البناء ده. مش هنحط زرار مش شغال.");
         } else {
@@ -331,6 +351,24 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
+    }
+
+    private void pickSticker() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("image/*");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        startActivityForResult(intent, 3);
+    }
+
+    private void nudgeSticker(float dx, float dy, float dScale) {
+        stickerX = Math.max(0f, Math.min(1f, stickerX + dx));
+        stickerY = Math.max(0f, Math.min(1f, stickerY + dy));
+        stickerScale = Math.max(0f, Math.min(0.9f, stickerScale + dScale));
+        showSection("قوالب");
+        if (cardOverlay != null) cardOverlay.invalidate();
+        status("الملصق: مكان " + Math.round(stickerX * 100) + "% / " + Math.round(stickerY * 100)
+                + "%، عرض " + Math.round(stickerScale * 100) + "%.");
     }
 
     private void pickAudio(int requestCode) {
@@ -604,6 +642,29 @@ public final class EditorActivity extends Activity {
 
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 3 && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            Uri picked = data.getData();
+            try {
+                getContentResolver().takePersistableUriPermission(picked, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (SecurityException ignored) { }
+            try (java.io.InputStream in = getContentResolver().openInputStream(picked)) {
+                stickerBitmap = android.graphics.BitmapFactory.decodeStream(in);
+            } catch (Exception error) {
+                stickerBitmap = null;
+            }
+            if (stickerBitmap == null) {
+                status("مقدرتش أقرا الصورة دي كملصق.");
+                return;
+            }
+            stickerUri = picked;
+            stickerX = 0.5f;
+            stickerY = 0.5f;
+            stickerScale = 0.28f;
+            showSection("قوالب");
+            if (cardOverlay != null) cardOverlay.invalidate();
+            status("الملصق اتحط في النص. حركه أو كبره من «قوالب».");
+            return;
+        }
         if ((requestCode == 1 || requestCode == 2) && resultCode == RESULT_OK && data != null && data.getData() != null) {
             Uri picked = data.getData();
             try {
@@ -693,7 +754,7 @@ public final class EditorActivity extends Activity {
                 new ArrayList<>(clips), narrationUri, musicUri,
                 headline.isEmpty() ? "أخبار العالم" : headline,
                 lowerThird, ticker, output, outputW, outputH, 5, 0.18f, breakingNews, paletteIndex,
-                buildClipSpecs());
+                buildClipSpecs()).withSticker(stickerUri, stickerX, stickerY, stickerScale);
 
         exporting = true;
         status("جارٍ التصدير… 0%");
@@ -895,6 +956,14 @@ public final class EditorActivity extends Activity {
             canvas.scale(scale, scale);
             CardPainter.paint(canvas, outputW, outputH, headline, caption, ticker, true,
                     CardPainter.NAVY_WHITE_RED, 0L, false);
+            if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
+                float sw = stickerScale * outputW;
+                float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
+                float cx = stickerX * outputW, cy = stickerY * outputH;
+                canvas.drawBitmap(stickerBitmap, null,
+                        new android.graphics.RectF(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f),
+                        new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
+            }
             canvas.restore();
         }
     }

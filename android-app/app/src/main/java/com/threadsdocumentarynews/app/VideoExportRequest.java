@@ -54,6 +54,9 @@ public final class VideoExportRequest {
     private final float musicGain;
     private final boolean breakingNews;
     private final int colorPalette;
+    /** Optional sticker drawn on the card. Position and size are fractions of the frame, never pixels. */
+    private final Uri stickerUri;
+    private final float stickerX, stickerY, stickerScale;
     /** Per-clip values, one entry per media URI, or null when every clip uses the defaults. */
     private final List<ClipSpec> clipSpecs;
 
@@ -118,7 +121,44 @@ public final class VideoExportRequest {
         this.breakingNews = breakingNews;
         this.colorPalette = colorPalette;
         this.clipSpecs = normaliseSpecs(clipSpecs, copy.size());
+        this.stickerUri = null;
+        this.stickerX = 0.5f;
+        this.stickerY = 0.5f;
+        this.stickerScale = 0f;
     }
+
+    private VideoExportRequest(VideoExportRequest base, Uri stickerUri, float x, float y, float scale) {
+        this.mediaUris = base.mediaUris;
+        this.narrationUri = base.narrationUri;
+        this.musicUri = base.musicUri;
+        this.headline = base.headline;
+        this.lowerThird = base.lowerThird;
+        this.ticker = base.ticker;
+        this.outputFile = base.outputFile;
+        this.width = base.width;
+        this.height = base.height;
+        this.imageDurationSeconds = base.imageDurationSeconds;
+        this.musicGain = base.musicGain;
+        this.breakingNews = base.breakingNews;
+        this.colorPalette = base.colorPalette;
+        this.clipSpecs = base.clipSpecs;
+        this.stickerUri = stickerUri;
+        this.stickerX = Math.max(0f, Math.min(1f, x));
+        this.stickerY = Math.max(0f, Math.min(1f, y));
+        this.stickerScale = Math.max(0f, Math.min(1f, scale));
+    }
+
+    /** The same request with a sticker on the card, positioned and sized as fractions of the frame. */
+    public VideoExportRequest withSticker(Uri sticker, float x, float y, float scale) {
+        return new VideoExportRequest(this, sticker, x, y, scale);
+    }
+
+    public Uri getStickerUri() { return stickerUri; }
+    public float getStickerX() { return stickerX; }
+    public float getStickerY() { return stickerY; }
+    /** Width of the sticker as a fraction of the frame width. 0 means no sticker. */
+    public float getStickerScale() { return stickerScale; }
+    public boolean hasSticker() { return stickerUri != null && stickerScale > 0f; }
 
     private static List<ClipSpec> normaliseSpecs(List<ClipSpec> raw, int count) {
         if (raw == null || raw.isEmpty()) return null;
