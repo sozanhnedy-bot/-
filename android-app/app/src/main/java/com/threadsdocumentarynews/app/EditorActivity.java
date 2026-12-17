@@ -755,61 +755,6 @@ public final class EditorActivity extends Activity {
         runOrder(parseOrder(text));
     }
 
-    private void chatAppend(String line) {
-        if (chatLog == null) return;
-        String previous = chatLog.getText() == null ? "" : chatLog.getText().toString();
-        chatLog.setText(previous.isEmpty() ? line : previous + "\n\n" + line);
-    }
-
-    /**
-     * The chat is a router, not an assistant: the verb decides the action, and anything it cannot
-     * place gets one short question back instead of a guess.
-     */
-    private void routeChat(String raw) {
-        final String text = raw == null ? "" : raw.trim();
-        if (text.isEmpty()) {
-            status("اكتب طلبك الأول.");
-            return;
-        }
-        String lower = text.toLowerCase(Locale.ROOT);
-        if (lower.contains("صورة") || lower.contains("صور") || lower.contains("ارسم")) {
-            chatAppend("• " + text);
-            chatAppend("بجيب الصورة…");
-            generateImage(text);
-            return;
-        }
-        if (lower.contains("سكريبت") || lower.contains("سيناريو")) {
-            chatAppend("• " + text);
-            runChatAction(1, text);
-            return;
-        }
-        if (lower.contains("بوست") || lower.contains("منشور")) {
-            chatAppend("• " + text);
-            // A post in his voice is published as fact, so it needs a source in his own message.
-            // Without one the app asks instead of writing a confident paragraph with numbers in it
-            // that nobody checked.
-            if (!hasSource(text)) {
-                chatAppend("عندك مصدر للخبر ده؟ ابعته (لينك أو نص الخبر) وأنا أكتب البوست منه. "
-                        + "من غير مصدر مش هكتب أرقام أو تفاصيل.");
-                return;
-            }
-            runChatAction(2, text);
-            return;
-        }
-        if (lower.contains("تراجع") || lower.contains("الغاء") || lower.contains("إلغاء")) {
-            chatAppend("• " + text);
-            undoEdits();
-            return;
-        }
-        if (lower.contains("نشر") || lower.contains("انشر")) {
-            chatAppend("• " + text);
-            chatAppend("النشر من التطبيق لسه مش متاح. أقدر أعملك البوست جاهز وتنشره بنفسك.");
-            return;
-        }
-        chatAppend("• " + text);
-        if (runEditCommand(text)) return;
-        chatAppend("عايز إيه بالظبط: صورة، سكريبت، بوست، ولا تعديل على الفيديو؟");
-    }
 
     /**
      * The chat as a command surface: these verbs change the clip model, which is what the export
@@ -2764,4 +2709,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-    }
+}
