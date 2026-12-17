@@ -1494,7 +1494,6 @@ public final class EditorActivity extends Activity {
         // RTL: zero is on the right, and the time axis starts where the label column ends.
         playheadParams.gravity = Gravity.RIGHT;
         playheadParams.setMargins(0, 0, dp(120), 0);
-        timelineFrame.addView(playhead, playheadParams);
 
         LinearLayout ruler = new LinearLayout(this);
         ruler.setOrientation(LinearLayout.HORIZONTAL);
@@ -1523,7 +1522,9 @@ public final class EditorActivity extends Activity {
             ruler.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
         }
         ruler.addView(end, new LinearLayout.LayoutParams(-2, -2));
-        strip.addView(ruler);
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.addView(ruler);
 
         for (int i = 0; i < TRACKS.length; i++) {
             LinearLayout line = new LinearLayout(this);
@@ -1587,8 +1588,14 @@ public final class EditorActivity extends Activity {
                 line.addView(bar, barParams);
             }
             LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(-1, dp(19));
-            strip.addView(line, lineParams);
+            grid.addView(line, lineParams);
         }
+
+        // The playhead spans the ruler and the tracks only, so it never crosses the tools row.
+        FrameLayout tracksArea = new FrameLayout(this);
+        tracksArea.addView(grid, new FrameLayout.LayoutParams(-1, -2));
+        tracksArea.addView(playhead, playheadParams);
+        strip.addView(tracksArea, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
@@ -2377,4 +2384,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-                                  }
+    }
