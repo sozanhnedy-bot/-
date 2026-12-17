@@ -6,7 +6,7 @@ set -uo pipefail
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
 PKG="com.worldnews.newsapp"
-BASE="$PKG/com.threadsdocumentarynews.app"
+BASE="$PKG/com.threadsdocumentarynews.app."
 FAILED=0
 
 # name:Activity pairs. Add a screen here and it gets shot on the next run.
@@ -39,7 +39,7 @@ dump_ui() {
 for pair in $SCREENS; do
   name="${pair%%:*}"
   activity="${pair##*:}"
-  component="$BASE/$activity"
+  component="$BASE$activity"
   echo "=== $activity"
   adb logcat -c || true
   adb shell am start -W -n "$component" || echo "am start reported a non-zero status for $activity"
@@ -60,7 +60,7 @@ done
 
 # Step 1 of the script-to-media chain: ask the assistant for a script draft and see what comes back.
 adb logcat -c || true
-adb shell am start -W -n "$BASE/TaskAssistantActivity" || true
+adb shell am start -W -n "$BASE""TaskAssistantActivity" || true
 sleep 6
 dump_ui "assistant-before"
 shoot "shot-assistant-before.png" || FAILED=1
