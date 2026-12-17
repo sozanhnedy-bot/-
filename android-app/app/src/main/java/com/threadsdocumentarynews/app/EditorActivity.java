@@ -78,6 +78,25 @@ public final class EditorActivity extends Activity {
             "eq=contrast=1.08:saturation=1.15:brightness=-0.02,colorbalance=rs=0.03:bs=-0.03";
     private static final String[] TRACKS = {"فيديو", "نص", "صوت", "تأثيرات"};
 
+    private View playheadView;
+    private TextView transportTime;
+    private long playheadMs;
+    private boolean playing;
+    private final android.os.Handler tickHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable tickRunnable = new Runnable() {
+        @Override public void run() {
+            if (!playing) return;
+            long total = totalTimelineMs();
+            playheadMs = Math.min(total, playheadMs + 33L);
+            paintPlayhead();
+            if (playheadMs >= total) {
+                playing = false;
+                return;
+            }
+            tickHandler.postDelayed(this, 33);
+        }
+    };
     private final List<Uri> clips = new ArrayList<>();
     /** One entry per clip, in the same order as clips. These are the values the export reads. */
     private final List<Long> clipDurations = new ArrayList<>();
@@ -1261,11 +1280,23 @@ public final class EditorActivity extends Activity {
         ratioChip.setOnClickListener(v -> cycleRatio());
         ratioChipRef = ratioChip;
         transport.addView(ratioChip, new LinearLayout.LayoutParams(dp(58), dp(28)));
+        Button play = new Button(this);
+        play.setText("▶");
+        play.setAllCaps(false);
+        play.setTextColor(DARK);
+        play.setTextSize(13);
+        play.setBackground(round(ACCENT, 8));
+        play.setOnClickListener(v -> {
+            togglePlay();
+            play.setText(playing ? "■" : "▶");
+        });
+        transport.addView(play, new LinearLayout.LayoutParams(dp(46), dp(30)));
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
         transportInfo.setTextColor(MUTED);
         transportInfo.setTextSize(12);
         transportInfo.setGravity(Gravity.CENTER);
+        transportTime = transportInfo;
         transport.addView(transportInfo, new LinearLayout.LayoutParams(0, -2, 1f));
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         updateInfoLine();
@@ -1495,6 +1526,7 @@ public final class EditorActivity extends Activity {
         FrameLayout timelineFrame = new FrameLayout(this);
         timelineFrame.addView(strip, new FrameLayout.LayoutParams(-1, -1));
         View playhead = new View(this);
+        playheadView = playhead;
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
         FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(94));
         // RTL: zero is on the right, and the time axis starts where the label column ends.
@@ -1920,6 +1952,93 @@ public final class EditorActivity extends Activity {
         timeReadout.setText("00:00 / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60));
     }
 
+    private long clipDurationMs(int index) {
+        long ms = index < clipDurations.size() ? clipDurations.get(index) : 0L;
+        return ms > 0L ? ms : 5000L;
+    }
+
+    private long totalTimelineMs() {
+        long total = 0L;
+        for (int i = 0; i < clips.size(); i++) total += clipDurationMs(i);
+        return Math.max(1000L, total);
+    }
+
+    private String clipName(int index) {
+        Uri uri = clips.get(index);
+        String last = uri == null ? null : uri.getLastPathSegment();
+        if (last == null) return "مقطع " + (index + 1);
+        int slash = last.lastIndexOf('/');
+        if (slash >= 0) last = last.substring(slash + 1);
+        int dot = last.lastIndexOf('.');
+        if (dot > 0) last = last.substring(0, dot);
+        if (last.length() > 14) last = last.substring(0, 14);
+        return last.isEmpty() ? "مقطع " + (index + 1) : last;
+    }
+
+    private static String timecode(long ms) {
+        long seconds = Math.max(0L, ms / 1000L);
+        return String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
+    }
+
+    /** Moves the existing line and rewrites the clock. It never re-inflates the timeline. */
+    private void paintPlayhead() {
+        long total = totalTimelineMs();
+        float progress = Math.max(0f, Math.min(1f, playheadMs / (float) total));
+        if (playheadView != null && playheadView.getParent() instanceof View) {
+            View area = (View) playheadView.getParent();
+            float usable = Math.max(1f, area.getWidth() - dp(128));
+            playheadView.setTranslationX(-progress * usable);
+        }
+        if (transportTime != null) transportTime.setText(timecode(playheadMs));
+        if (timeReadout != null) timeReadout.setText(timecode(playheadMs) + " / " + timecode(total));
+    }
+
+    private void togglePlay() {
+        if (clips.isEmpty()) {
+            status("ضيف مقطع الأول.");
+            return;
+        }
+        if (playing) {
+            playing = false;
+            tickHandler.removeCallbacks(tickRunnable);
+            return;
+        }
+        if (playheadMs >= totalTimelineMs()) playheadMs = 0L;
+        playing = true;
+        tickHandler.post(tickRunnable);
+    }
+
+    /** A real first clip, drawn from the same card the export draws, so the editor is not empty. */
+    private void addStarterClip() {
+        try {
+            File dir = new File(getCacheDir(), "starter");
+            if (!dir.exists()) dir.mkdirs();
+            File file = new File(dir, "starter-card.png");
+            android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
+                    1080, 1920, android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            String shown = headline.isEmpty() ? "أخبار العالم" : headline;
+            CardPainter.paint(canvas, 1080, 1920, shown, "", "", true,
+                    CardPainter.NAVY_WHITE_RED, 0L, false);
+            java.io.FileOutputStream out = new java.io.FileOutputStream(file);
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+            out.close();
+            bitmap.recycle();
+            addClipToTimeline(Uri.fromFile(file));
+            int index = clips.size() - 1;
+            clipDurations.set(index, 3000L);
+            selectedClip = index;
+            playheadMs = 0L;
+            renderClips();
+            updateTimeReadout();
+            showClip(selectedClip);
+            paintPlayhead();
+            status("مقطع تجريبي على مسار الفيديو، 3 ثواني.");
+        } catch (Exception error) {
+            status("مقدرتش أضيف المقطع التجريبي: " + error.getClass().getSimpleName());
+        }
+    }
+
     private void export() {
         if (exporting) return;
         if (clips.isEmpty()) {
@@ -2331,9 +2450,22 @@ public final class EditorActivity extends Activity {
         normaliseClipLists();
         if (clipRow == null) return;
         clipRow.removeAllViews();
+        if (clips.isEmpty()) {
+            TextView add = new TextView(this);
+            add.setText("+ مقطع تجريبي");
+            add.setTextColor(WHITE);
+            add.setTextSize(11);
+            add.setGravity(Gravity.CENTER);
+            add.setBackground(round(ACCENT, 6));
+            add.setOnClickListener(v -> addStarterClip());
+            clipRow.addView(add, new LinearLayout.LayoutParams(0, dp(16), 1f));
+            updateInfoLine();
+            return;
+        }
+        long totalMs = totalTimelineMs();
         for (int i = 0; i < clips.size(); i++) {
             TextView block = new TextView(this);
-            block.setText("مقطع " + (i + 1));
+            block.setText(clipName(i) + " · " + String.format(Locale.US, "%.1fث", clipDurationMs(i) / 1000f));
             block.setTextColor(WHITE);
             block.setTextSize(11);
             block.setGravity(Gravity.CENTER);
@@ -2344,8 +2476,9 @@ public final class EditorActivity extends Activity {
                 renderClips();
                 status("المقطع " + (index + 1) + " متحدد. حذف أو ◀ ▶.");
             });
+            float share = clipDurationMs(i) / (float) totalMs;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    0, dp(16), Math.max(0.35f, 1f / timelineZoom));
+                    0, dp(16), Math.max(0.2f, share * 3f / timelineZoom));
             lp.setMargins(dp(2), 0, dp(2), 0);
             clipRow.addView(block, lp);
         }
@@ -2443,4 +2576,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-                                                                  }
+    }
