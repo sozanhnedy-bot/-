@@ -11,6 +11,14 @@ FAILED=0
 
 timeout 30 adb wait-for-device || true
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
+
+# Hide the system's own error dialogs before the app starts. An ANR or crash dialog from the
+# launcher would sit over the app in every screenshot. This hides the dialog, not the evidence:
+# logcat is still captured below and the crash check still fails the run.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put secure anr_show_background 0 || true
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+
 adb logcat -c || true
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
 sleep 10
@@ -18,6 +26,7 @@ sleep 10
 shoot() {
   local name="$1" attempt
   for attempt in 1 2 3 4 5; do
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
     if adb exec-out screencap -p > "$name" 2>/dev/null && [ -s "$name" ]; then
       echo "captured $name on attempt $attempt ($(wc -c < "$name") bytes)"
       return 0
