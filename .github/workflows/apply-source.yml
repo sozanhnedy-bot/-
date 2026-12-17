@@ -21,7 +21,9 @@ jobs:
       - name: Overwrite the target from the staged copy
         run: |
           set -e
-          SRC="${{ inputs.source_name }}"
+          # Any staged copy works, whatever suffix the upload page added to its name.
+          SRC=$(ls -1 EditorActivity*.txt 2>/dev/null | head -1 || true)
+          test -n "$SRC"
           test -f "$SRC"
           BASE="${SRC%.txt}"
           BASE="${BASE%% (*}"
