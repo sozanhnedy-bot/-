@@ -252,9 +252,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     long startMs = Math.max(0L, cursorMs - transitionMs * k);
                     long endMs = startMs + segmentMs;
                     String outLabel = (k == inputs.size() - 1) ? "vseg" : "vs" + k;
+                    // No single quotes in the enable expression: the whole graph is one shell-quoted
+                    // argument, and a nested quote ends the quoting early, which is what made ffmpeg
+                    // read "0.000" as a filter name. Escaped commas say the same thing without quotes.
                     graph.append('[').append(previousLabel).append("][").append(firstOverlayIndex + k)
-                            .append(":v]overlay=0:0:enable='between(t,").append(seconds(startMs))
-                            .append(',').append(seconds(endMs)).append(")'[").append(outLabel).append("];");
+                            .append(":v]overlay=0:0:enable=between(t\\,").append(seconds(startMs))
+                            .append("\\,").append(seconds(endMs)).append(")[").append(outLabel).append("];");
                     previousLabel = outLabel;
                     cursorMs += segmentMs;
                 }
@@ -889,4 +892,4 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             this.spec = spec == null ? VideoExportRequest.ClipSpec.defaults() : spec;
         }
     }
-}
+                          }
