@@ -9,7 +9,7 @@ APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
 COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity"
 FAILED=0
 
-adb wait-for-device
+timeout 30 adb wait-for-device || true
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 adb logcat -c || true
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
@@ -17,13 +17,13 @@ sleep 10
 
 shoot() {
   local name="$1" attempt
-  for attempt in 1 2 3 4 5 6; do
+  for attempt in 1 2 3 4 5; do
     if adb exec-out screencap -p > "$name" 2>/dev/null && [ -s "$name" ]; then
       echo "captured $name on attempt $attempt ($(wc -c < "$name") bytes)"
       return 0
     fi
     echo "capture of $name failed on attempt $attempt; waiting for the device"
-    adb wait-for-device || true
+    timeout 30 adb wait-for-device || true
     sleep 5
   done
   echo "::error::could not capture $name: the emulator stopped answering"
