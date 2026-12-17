@@ -35,8 +35,10 @@ adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
 
-adb shell input tap 1500 520 || true
-sleep 3
+# The editor runs landscape (2400x1080). Tap the play control in the centre of the preview,
+# which is the one control that must visibly change the frame if the screen is alive.
+adb shell input tap 1290 338 || true
+sleep 4
 shoot shot-2-panel.png || FAILED=1
 [ -s shot-2-panel.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-panel.png || FAILED=1; }
 
