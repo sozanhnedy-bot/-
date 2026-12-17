@@ -786,7 +786,9 @@ def main() -> int:
                 if "RateLimit" in name or "Quota" in name:
                     record_gate_failure("rate_limited", name)
                     note(f"Model quota exhausted ({name}); run stopped without retrying.")
-                    return 0
+                    print(f"::error::Model quota exhausted ({name}); no piece was written today. "
+                          "This run fails on purpose so a dry day cannot look healthy.")
+                    return 2
                 print(f"[blogger] model call {call_attempt} failed: {name}")
                 if call_attempt == 2:
                     record_gate_failure("model_error", name)
