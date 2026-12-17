@@ -60,7 +60,9 @@ done
 
 # Step 1 of the script-to-media chain: ask the assistant for a script draft and see what comes back.
 adb logcat -c || true
-adb shell am start -W -n "$BASE""TaskAssistantActivity" || true
+# The assistant accepts a topic as an intent extra, which is how Arabic gets in without an IME.
+TOPIC="قناة السويس: قصة الممر الذي يربط الشرق بالغرب"
+adb shell am start -W -n "$BASE""TaskAssistantActivity" --es com.threadsdocumentarynews.app.RADAR_TOPIC "$TOPIC" || true
 sleep 6
 dump_ui "assistant-before"
 shoot "shot-assistant-before.png" || FAILED=1
