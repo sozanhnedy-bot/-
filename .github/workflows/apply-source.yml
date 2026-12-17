@@ -1,0 +1,46 @@
+name: Apply staged source file
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_name:
+        description: Staged text file at the repo root (its .txt suffix is dropped for the target)
+        required: true
+        default: EditorActivity.java.txt
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Overwrite the target from the staged copy
+        run: |
+          set -e
+          SRC="${{ inputs.source_name }}"
+          test -f "$SRC"
+          TARGET="android-app/app/src/main/java/com/threadsdocumentarynews/app/${SRC%.txt}"
+          test -f "$TARGET"
+          cp "$SRC" "$TARGET"
+          rm "$SRC"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update ${SRC%.txt} from the staged copy"
+          git push origin HEAD:main
+          echo "applied to $TARGET"
+      - name: Verify the source tree
+        run: |
+          set -e
+          DIR=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          echo "--- source tree ---"
+          ls -1 "$DIR"
+          ONE=$(ls -1 "$DIR" | grep -cx 'EditorActivity.java' || true)
+          ANY=$(ls -1 "$DIR" | grep -c '^EditorActivity' || true)
+          echo "EditorActivity.java count: $ONE / EditorActivity* total: $ANY"
+          test "$ONE" = "1"
+          test "$ANY" = "1"
