@@ -6,6 +6,9 @@ import android.content.pm.ActivityInfo;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
+import android.view.MotionEvent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -41,15 +44,16 @@ import java.util.Locale;
 public final class EditorActivity extends Activity {
 
     private static final int PICK_MEDIA = 7301;
-    private static final int BG = 0xFF171717;
-    private static final int CHROME = 0xFF1D1D1D;
-    private static final int PANEL = 0xFF1E1E1E;
-    private static final int EDGE = 0xFF2B2B2B;
-    private static final int INERT = 0xFF262626;
+    private static final int BG = 0xFF0D0F14;
+    private static final int CHROME = 0xFF171B23;
+    private static final int PANEL = 0xFF1E232D;
+    private static final int EDGE = 0xFF2C333F;
+    private static final int INERT = 0xFF242A35;
+    private static final int ACCENT = 0xFF2F8BFF;
     private static final int WHITE = 0xFFF2F2F2;
     private static final int MUTED = 0xFF9A9A9A;
-    private static final int GOLD = 0xFF0A84FF;
-    private static final int GREEN = 0xFF0A84FF;
+    private static final int GOLD = ACCENT;
+    private static final int GREEN = ACCENT;
     private static final int DARK = 0xFF0A0A0A;
     private static final int RED = Color.rgb(226, 90, 90);
 
@@ -303,9 +307,11 @@ public final class EditorActivity extends Activity {
         export.setAllCaps(false);
         export.setTextColor(DARK);
         export.setTextSize(15);
-        export.setBackground(round(GREEN, 9));
+        export.setTextColor(DARK);
+        export.setBackground(glowBg(ACCENT, 9));
         export.setOnClickListener(v -> export());
-        LinearLayout.LayoutParams exportParams = new LinearLayout.LayoutParams(dp(88), dp(34));
+        pressFx(export);
+        LinearLayout.LayoutParams exportParams = new LinearLayout.LayoutParams(dp(90), dp(34));
         exportParams.setMargins(dp(10), 0, 0, 0);
         bar.addView(export, exportParams);
         return bar;
@@ -1490,9 +1496,9 @@ public final class EditorActivity extends Activity {
         timelineFrame.addView(strip, new FrameLayout.LayoutParams(-1, -1));
         View playhead = new View(this);
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
-        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), -1);
+        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(94));
         // RTL: zero is on the right, and the time axis starts where the label column ends.
-        playheadParams.gravity = Gravity.RIGHT;
+        playheadParams.gravity = Gravity.TOP | Gravity.RIGHT;
         playheadParams.setMargins(0, 0, dp(120), 0);
 
         LinearLayout ruler = new LinearLayout(this);
@@ -1524,7 +1530,7 @@ public final class EditorActivity extends Activity {
         ruler.addView(end, new LinearLayout.LayoutParams(-2, -2));
         LinearLayout grid = new LinearLayout(this);
         grid.setOrientation(LinearLayout.VERTICAL);
-        grid.addView(ruler);
+        grid.addView(ruler, new LinearLayout.LayoutParams(-1, dp(18)));
 
         for (int i = 0; i < TRACKS.length; i++) {
             LinearLayout line = new LinearLayout(this);
@@ -1542,7 +1548,7 @@ public final class EditorActivity extends Activity {
             lock.setText("قفل");
         lock.setGravity(Gravity.CENTER);
         lock.setPadding(0, 0, 0, 0);
-            lock.setTextSize(9);
+            lock.setTextSize(10);
             lock.setBackground(round(INERT, 6));
             lock.setOnClickListener(v -> toggleLock(track));
             line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1559,7 +1565,7 @@ public final class EditorActivity extends Activity {
                 eye.setText("عرض");
         eye.setGravity(Gravity.CENTER);
         eye.setPadding(0, 0, 0, 0);
-                eye.setTextSize(9);
+                eye.setTextSize(10);
                 eye.setBackground(round(INERT, 6));
                 eye.setOnClickListener(v -> toggleCardVisible());
                 line.addView(eye, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1569,7 +1575,7 @@ public final class EditorActivity extends Activity {
                 mute.setText("كتم");
         mute.setGravity(Gravity.CENTER);
         mute.setPadding(0, 0, 0, 0);
-                mute.setTextSize(9);
+                mute.setTextSize(10);
                 mute.setBackground(round(INERT, 6));
                 mute.setOnClickListener(v -> toggleTrackMute(track));
                 line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1609,6 +1615,7 @@ public final class EditorActivity extends Activity {
         undoButton.setBackground(round(INERT, 8));
         undoButton.setOnClickListener(v -> undoStep());
         tools.addView(undoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
+        pressFx(undoButton);
         TextView redoButton = new TextView(this);
         redoButton.setText("إعادة");
         redoButton.setGravity(Gravity.CENTER);
@@ -1618,15 +1625,17 @@ public final class EditorActivity extends Activity {
         redoButton.setBackground(round(INERT, 8));
         redoButton.setOnClickListener(v -> redoStep());
         tools.addView(redoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
+        pressFx(redoButton);
         TextView deleteClip = new TextView(this);
         deleteClip.setText("حذف المقطع");
         deleteClip.setGravity(Gravity.CENTER);
         deleteClip.setPadding(0, 0, 0, 0);
         deleteClip.setTextColor(DARK);
-        deleteClip.setTextSize(10);
+        deleteClip.setTextSize(11);
         deleteClip.setBackground(round(RED, 8));
         deleteClip.setOnClickListener(v -> deleteSelectedClip());
         tools.addView(deleteClip, new LinearLayout.LayoutParams(dp(110), dp(26)));
+        pressFx(deleteClip);
         TextView moveLeft = new TextView(this);
         moveLeft.setText("◀");
         moveLeft.setGravity(Gravity.CENTER);
@@ -1636,6 +1645,7 @@ public final class EditorActivity extends Activity {
         moveLeft.setBackground(round(INERT, 8));
         moveLeft.setOnClickListener(v -> moveSelected(-1));
         tools.addView(moveLeft, new LinearLayout.LayoutParams(dp(44), dp(26)));
+        pressFx(moveLeft);
         TextView moveRight = new TextView(this);
         moveRight.setText("▶");
         moveRight.setGravity(Gravity.CENTER);
@@ -1645,52 +1655,58 @@ public final class EditorActivity extends Activity {
         moveRight.setBackground(round(INERT, 8));
         moveRight.setOnClickListener(v -> moveSelected(1));
         tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
+        pressFx(moveRight);
         TextView shorter = new TextView(this);
         shorter.setText("− ثانية");
         shorter.setGravity(Gravity.CENTER);
         shorter.setPadding(0, 0, 0, 0);
         shorter.setTextColor(WHITE);
-        shorter.setTextSize(10);
+        shorter.setTextSize(11);
         shorter.setBackground(round(INERT, 8));
         shorter.setOnClickListener(v -> trimSelected(-1000L));
         tools.addView(shorter, new LinearLayout.LayoutParams(dp(72), dp(26)));
+        pressFx(shorter);
         TextView startBack = new TextView(this);
         startBack.setText("البداية −");
         startBack.setGravity(Gravity.CENTER);
         startBack.setPadding(0, 0, 0, 0);
         startBack.setTextColor(WHITE);
-        startBack.setTextSize(10);
+        startBack.setTextSize(11);
         startBack.setBackground(round(INERT, 8));
         startBack.setOnClickListener(v -> moveStart(-1000L));
         tools.addView(startBack, new LinearLayout.LayoutParams(dp(74), dp(26)));
+        pressFx(startBack);
         TextView startForward = new TextView(this);
         startForward.setText("البداية +");
         startForward.setGravity(Gravity.CENTER);
         startForward.setPadding(0, 0, 0, 0);
         startForward.setTextColor(WHITE);
-        startForward.setTextSize(10);
+        startForward.setTextSize(11);
         startForward.setBackground(round(INERT, 8));
         startForward.setOnClickListener(v -> moveStart(1000L));
         tools.addView(startForward, new LinearLayout.LayoutParams(dp(74), dp(26)));
+        pressFx(startForward);
         TextView longer = new TextView(this);
         longer.setText("+ ثانية");
         longer.setGravity(Gravity.CENTER);
         longer.setPadding(0, 0, 0, 0);
         longer.setTextColor(WHITE);
-        longer.setTextSize(10);
+        longer.setTextSize(11);
         longer.setBackground(round(INERT, 8));
         longer.setOnClickListener(v -> trimSelected(1000L));
         tools.addView(longer, new LinearLayout.LayoutParams(dp(72), dp(26)));
+        pressFx(longer);
         SeekBar timelineZoomBar = new SeekBar(this);
         timelineZoomBar.setMax(150);
         timelineZoomBar.setProgress(50);
         timelineZoomBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override public void onProgressChanged(SeekBar bar, int value, boolean fromUser) {
-                timelineZoom = 0.5f + value / 100f;
+            @Override public void onProgressChanged(SeekBar bar, int value, boolean fromUser) { }
+            @Override public void onStartTrackingTouch(SeekBar bar) { }
+            @Override public void onStopTrackingTouch(SeekBar bar) {
+                // Re-lay the clips once, on release, instead of on every pixel of the drag.
+                timelineZoom = 0.5f + bar.getProgress() / 100f;
                 renderClips();
             }
-            @Override public void onStartTrackingTouch(SeekBar bar) { }
-            @Override public void onStopTrackingTouch(SeekBar bar) { }
         });
         LinearLayout.LayoutParams zoomParams = new LinearLayout.LayoutParams(dp(120), dp(24));
         zoomParams.setMargins(dp(8), 0, 0, 0);
@@ -2016,8 +2032,51 @@ public final class EditorActivity extends Activity {
         GradientDrawable drawable = new GradientDrawable();
         drawable.setColor(color);
         drawable.setCornerRadius(dp(radiusDp));
-        drawable.setStroke(1, EDGE);
         return drawable;
+    }
+
+    /**
+     * A soft accent halo behind a view, plus a lit body inside it. The halo is a radial gradient at
+     * low alpha, so it reads as light rather than as a border, and only primary actions get one.
+     */
+    private Drawable glowBg(int color, int radiusDp) {
+        GradientDrawable halo = new GradientDrawable();
+        halo.setShape(GradientDrawable.RECTANGLE);
+        halo.setCornerRadius(dp(radiusDp + 6));
+        halo.setGradientType(GradientDrawable.RADIAL_GRADIENT);
+        halo.setGradientRadius(dp(radiusDp + 12));
+        halo.setGradientCenter(0.5f, 0.5f);
+        halo.setColors(new int[]{withAlpha(color, 120), withAlpha(color, 30), withAlpha(color, 0)});
+        GradientDrawable lit = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{lighten(color, 0.24f), color});
+        lit.setCornerRadius(dp(radiusDp));
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{halo, lit});
+        layers.setLayerInset(1, dp(4), dp(4), dp(4), dp(4));
+        return layers;
+    }
+
+    private static int withAlpha(int color, int alpha) {
+        return (color & 0x00FFFFFF) | (alpha << 24);
+    }
+
+    private static int lighten(int color, float amount) {
+        int r = Math.min(255, Math.round(Color.red(color) + 255 * amount));
+        int g = Math.min(255, Math.round(Color.green(color) + 255 * amount));
+        int b = Math.min(255, Math.round(Color.blue(color) + 255 * amount));
+        return Color.rgb(r, g, b);
+    }
+
+    /** Press lift: the control dips a little under the finger instead of flashing a colour. */
+    private void pressFx(View view) {
+        view.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                v.animate().scaleX(0.95f).scaleY(0.95f).setDuration(80).start();
+            } else if (event.getActionMasked() == MotionEvent.ACTION_UP
+                    || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                v.animate().scaleX(1f).scaleY(1f).setDuration(140).start();
+            }
+            return false;
+        });
     }
 
     private int dp(int value) {
@@ -2384,4 +2443,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-    }
+                      }
