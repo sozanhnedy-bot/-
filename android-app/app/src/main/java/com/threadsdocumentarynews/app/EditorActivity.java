@@ -91,6 +91,8 @@ public final class EditorActivity extends Activity {
     private CardOverlayView cardOverlay;
     private TextView statusText, timeReadout, libraryBody, clipCount;
     private boolean exporting;
+    private Uri lastExportUri;
+    private TextView shareButton;
     /** The export size the presets write and the request reads. */
     private int outputW = 1080, outputH = 1920;
     private int selectedClip = -1;
@@ -159,7 +161,7 @@ public final class EditorActivity extends Activity {
         TextView title = new TextView(this);
         title.setText("مشروعي - تريند وثائقي");
         title.setTextColor(WHITE);
-        title.setTextSize(14);
+        title.setTextSize(17);
         title.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, -1, 1f);
         titleParams.setMargins(dp(8), 0, dp(8), 0);
@@ -169,7 +171,7 @@ public final class EditorActivity extends Activity {
         formatChip = format;
         format.setText(outputW + "×" + outputH + "   30fps");
         format.setTextColor(MUTED);
-        format.setTextSize(11);
+        format.setTextSize(13);
         format.setGravity(Gravity.CENTER);
         format.setBackground(round(INERT, 8));
         format.setPadding(dp(8), 0, dp(8), 0);
@@ -179,7 +181,7 @@ public final class EditorActivity extends Activity {
         export.setText("تصدير");
         export.setAllCaps(false);
         export.setTextColor(DARK);
-        export.setTextSize(13);
+        export.setTextSize(15);
         export.setBackground(round(GREEN, 9));
         export.setOnClickListener(v -> export());
         LinearLayout.LayoutParams exportParams = new LinearLayout.LayoutParams(dp(88), dp(34));
@@ -212,14 +214,14 @@ public final class EditorActivity extends Activity {
         pick.setText("اختيار صور وفيديوهات");
         pick.setAllCaps(false);
         pick.setTextColor(DARK);
-        pick.setTextSize(11);
+        pick.setTextSize(13);
         pick.setBackground(round(GOLD, 9));
         pick.setOnClickListener(v -> openPicker());
         body.addView(pick, new LinearLayout.LayoutParams(-1, dp(32)));
 
         clipCount = new TextView(this);
         clipCount.setTextColor(GOLD);
-        clipCount.setTextSize(11);
+        clipCount.setTextSize(13);
         body.addView(clipCount);
 
         ScrollView scroll = new ScrollView(this);
@@ -227,7 +229,7 @@ public final class EditorActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         libraryBody = new TextView(this);
         libraryBody.setTextColor(MUTED);
-        libraryBody.setTextSize(11);
+        libraryBody.setTextSize(13);
         content.addView(libraryBody);
         libraryControls = new LinearLayout(this);
         libraryControls.setOrientation(LinearLayout.VERTICAL);
@@ -253,7 +255,7 @@ public final class EditorActivity extends Activity {
                 TextView name = new TextView(this);
                 name.setText(preset);
                 name.setTextColor(WHITE);
-                name.setTextSize(11);
+                name.setTextSize(13);
                 name.setGravity(Gravity.CENTER);
                 tile.addView(name, new FrameLayout.LayoutParams(-1, -1));
                 TextView badge = new TextView(this);
@@ -282,6 +284,20 @@ public final class EditorActivity extends Activity {
         libraryBody.setText("");
         if ("وسائط".equals(section)) {
             updateLibrary();
+            TextView imageHead = new TextView(this);
+            imageHead.setText("اعمل صورة بكلامك");
+            imageHead.setTextColor(MUTED);
+            imageHead.setTextSize(13);
+            libraryControls.addView(imageHead);
+            final android.widget.EditText promptField = new android.widget.EditText(this);
+            promptField.setHint("اكتب الصورة اللي عايزها");
+            promptField.setTextColor(WHITE);
+            promptField.setHintTextColor(MUTED);
+            promptField.setTextSize(14);
+            promptField.setSingleLine(true);
+            promptField.setBackground(round(PANEL, 6));
+            libraryControls.addView(promptField, new LinearLayout.LayoutParams(-1, dp(36)));
+            addPickRow("اعمل الصورة", () -> generateImage(promptField.getText().toString()), "");
         } else if ("نصوص".equals(section)) {
             libraryBody.setText("النص اللي بيتكتب هنا هو اللي بيطلع في الفيديو.");
             addTextField("العنوان", headline, v -> headline = v);
@@ -358,7 +374,7 @@ public final class EditorActivity extends Activity {
         b.setText(note == null || note.isEmpty() ? label : label + " · " + note);
         b.setAllCaps(false);
         b.setTextColor(WHITE);
-        b.setTextSize(10);
+        b.setTextSize(12);
         b.setBackground(round(PANEL, 7));
         b.setOnClickListener(v -> action.run());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
@@ -456,7 +472,7 @@ public final class EditorActivity extends Activity {
 
         timeReadout = new TextView(this);
         timeReadout.setTextColor(WHITE);
-        timeReadout.setTextSize(10);
+        timeReadout.setTextSize(12);
         timeReadout.setBackground(round(Color.argb(150, 0, 0, 0), 8));
         timeReadout.setPadding(dp(6), dp(2), dp(6), dp(2));
         FrameLayout.LayoutParams timeParams = new FrameLayout.LayoutParams(-2, -2);
@@ -468,12 +484,12 @@ public final class EditorActivity extends Activity {
         TextView captionView = new TextView(this);
         captionView.setText("المقطع 1  ·  صورة");
         captionView.setTextColor(MUTED);
-        captionView.setTextSize(10);
+        captionView.setTextSize(12);
         captionView.setGravity(Gravity.CENTER);
         column.addView(captionView, new LinearLayout.LayoutParams(-1, dp(18)));
         infoLine = new TextView(this);
         infoLine.setTextColor(MUTED);
-        infoLine.setTextSize(10);
+        infoLine.setTextSize(12);
         infoLine.setGravity(Gravity.CENTER);
         column.addView(infoLine, new LinearLayout.LayoutParams(-1, dp(18)));
         updateInfoLine();
@@ -485,7 +501,7 @@ public final class EditorActivity extends Activity {
         TextView head = new TextView(this);
         head.setText("الخصائص");
         head.setTextColor(WHITE);
-        head.setTextSize(13);
+        head.setTextSize(15);
         head.setGravity(Gravity.CENTER);
         panel.addView(head);
 
@@ -494,7 +510,7 @@ public final class EditorActivity extends Activity {
         TextView ratioHead = new TextView(this);
         ratioHead.setText("مقاس الفيديو");
         ratioHead.setTextColor(MUTED);
-        ratioHead.setTextSize(10);
+        ratioHead.setTextSize(12);
         ratioHead.setGravity(Gravity.CENTER);
         panel.addView(ratioHead);
         final String[] ratioNames = {"9:16", "4:5", "3:4", "2:3", "1:1", "16:9", "21:9"};
@@ -508,7 +524,7 @@ public final class EditorActivity extends Activity {
             b.setText(ratioNames[i]);
             b.setAllCaps(false);
             b.setTextColor(WHITE);
-            b.setTextSize(11);
+            b.setTextSize(13);
             b.setBackground(round(PANEL, 8));
             final int w = ratioSizes[i][0], h = ratioSizes[i][1];
             b.setOnClickListener(v -> {
@@ -523,9 +539,19 @@ public final class EditorActivity extends Activity {
         }
         panel.addView(ratios);
 
+        shareButton = new TextView(this);
+        shareButton.setText("مشاركة الفيديو");
+        shareButton.setTextColor(DARK);
+        shareButton.setTextSize(14);
+        shareButton.setGravity(Gravity.CENTER);
+        shareButton.setBackground(round(GOLD, 8));
+        shareButton.setVisibility(View.GONE);
+        shareButton.setOnClickListener(v -> shareLastExport());
+        panel.addView(shareButton, new LinearLayout.LayoutParams(-1, dp(34)));
+
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
-        statusText.setTextSize(10);
+        statusText.setTextSize(12);
         statusText.setPadding(0, dp(6), 0, 0);
         panel.addView(statusText);
         return panel;
@@ -542,11 +568,11 @@ public final class EditorActivity extends Activity {
         TextView zero = new TextView(this);
         zero.setText("00:00");
         zero.setTextColor(MUTED);
-        zero.setTextSize(9);
+        zero.setTextSize(11);
         TextView end = new TextView(this);
         end.setText("00:05");
         end.setTextColor(MUTED);
-        end.setTextSize(9);
+        end.setTextSize(11);
         end.setGravity(Gravity.END);
         ruler.addView(zero, new LinearLayout.LayoutParams(-2, -2));
         ruler.addView(end, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -559,7 +585,7 @@ public final class EditorActivity extends Activity {
             TextView name = new TextView(this);
             name.setText(TRACKS[i]);
             name.setTextColor(WHITE);
-            name.setTextSize(9);
+            name.setTextSize(11);
             name.setGravity(Gravity.CENTER);
             name.setBackground(round(INERT, 5));
             line.addView(name, new LinearLayout.LayoutParams(dp(46), dp(18)));
@@ -782,6 +808,7 @@ public final class EditorActivity extends Activity {
 
             @Override public void onCompleted(File file) {
                 exporting = false;
+                lastExportUri = publishToGallery(file);
                 boolean fellBack = running.lastExportUsedFallback();
                 String size = file == null ? ""
                         : String.format(Locale.US, "%.1f", file.length() / (1024f * 1024f)) + " ميجا";
@@ -789,8 +816,11 @@ public final class EditorActivity extends Activity {
                     status("اتصدّر بالطريقة القديمة (محرك Media3) لأن المسار الأساسي مقدرش يكمّل. "
                             + "الفيديو جاهز (" + size + ") لكنه ممكن يختلف عن المعاينة.");
                 } else {
-                    status("تم التصدير (" + size + "). " + (file == null ? "" : file.getName()));
+                    status(lastExportUri == null
+                            ? "تم التصدير (" + size + ") لكن مقدرتش أحفظه في الاستوديو، الملف جوه مجلد التطبيق."
+                            : "تم التصدير (" + size + ") وحفظته في الاستوديو، في مجلد World News.");
                 }
+                if (shareButton != null) shareButton.setVisibility(lastExportUri == null ? View.GONE : View.VISIBLE);
             }
 
             @Override public void onError(Exception error) {
@@ -891,6 +921,133 @@ public final class EditorActivity extends Activity {
         target.setOnTouchListener((v, event) -> detector.onTouchEvent(event));
     }
 
+    /**
+     * Copies the finished file into the phone's video library through MediaStore, so it shows in the
+     * gallery and in any file manager instead of only inside the app's private folder. Returns the
+     * content URI, or null if the phone refused.
+     */
+    private Uri publishToGallery(File file) {
+        if (file == null || !file.isFile()) return null;
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.Video.Media.DISPLAY_NAME, file.getName());
+        values.put(android.provider.MediaStore.Video.Media.MIME_TYPE, "video/mp4");
+        values.put(android.provider.MediaStore.Video.Media.RELATIVE_PATH,
+                Environment.DIRECTORY_MOVIES + "/World News");
+        values.put(android.provider.MediaStore.Video.Media.IS_PENDING, 1);
+        Uri target = getContentResolver().insert(android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values);
+        if (target == null) return null;
+        try (java.io.InputStream in = new java.io.FileInputStream(file);
+             java.io.OutputStream out = getContentResolver().openOutputStream(target)) {
+            if (out == null) throw new java.io.IOException("no output stream");
+            byte[] buffer = new byte[1 << 16];
+            int read;
+            while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+        } catch (Exception error) {
+            getContentResolver().delete(target, null, null);
+            return null;
+        }
+        values.clear();
+        values.put(android.provider.MediaStore.Video.Media.IS_PENDING, 0);
+        getContentResolver().update(target, values, null, null);
+        return target;
+    }
+
+    private void shareLastExport() {
+        if (lastExportUri == null) {
+            status("مفيش فيديو متصدّر لسه.");
+            return;
+        }
+        Intent share = new Intent(Intent.ACTION_SEND);
+        share.setType("video/mp4");
+        share.putExtra(Intent.EXTRA_STREAM, lastExportUri);
+        share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        startActivity(Intent.createChooser(share, "مشاركة الفيديو"));
+    }
+
+    /** Asks the Worker for one image and drops it on the timeline as a clip. */
+    private void generateImage(String prompt) {
+        final String text = prompt == null ? "" : prompt.trim();
+        if (text.isEmpty()) {
+            status("اكتب وصف الصورة الأول.");
+            return;
+        }
+        status("بجيب الصورة…");
+        new Thread(() -> {
+            String failure = null;
+            File saved = null;
+            java.net.HttpURLConnection connection = null;
+            try {
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("POST");
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(60000);
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                String body = "{\"prompt\":\"" + text.replace("\\", "\\\\").replace("\"", "\\\"")
+                        + ", no text, no watermark\",\"steps\":4}";
+                try (java.io.OutputStream out = connection.getOutputStream()) {
+                    out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+                int code = connection.getResponseCode();
+                if (code == 200) {
+                    File dir = getCacheDir();
+                    saved = new File(dir, "generated-" + System.currentTimeMillis() + ".jpg");
+                    try (java.io.InputStream in = connection.getInputStream();
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(saved)) {
+                        byte[] buffer = new byte[1 << 16];
+                        int read;
+                        while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+                    }
+                } else {
+                    failure = readWorkerMessage(connection.getErrorStream());
+                }
+            } catch (Exception error) {
+                failure = "مقدرتش أوصل لخدمة الصور. جرّب تاني بعد شوية.";
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final String problem = failure;
+            final File result = saved;
+            runOnUiThread(() -> {
+                if (problem != null) {
+                    status(problem);
+                    return;
+                }
+                if (result == null || result.length() == 0) {
+                    status("رجعت صورة فاضية، جرّب تاني.");
+                    return;
+                }
+                Uri uri = Uri.fromFile(result);
+                clips.add(uri);
+                clipDurations.add(0L);
+                clipStarts.add(0L);
+                clipZooms.add(1f);
+                clipFilters.add(null);
+                renderClips();
+                updateLibrary();
+                updateTimeReadout();
+                status("الصورة اتضافت على التايم لاين كآخر مقطع.");
+            });
+        }).start();
+    }
+
+    /** The Worker answers with JSON carrying message_ar; that sentence is what he should see. */
+    private String readWorkerMessage(java.io.InputStream stream) {
+        if (stream == null) return "خدمة الصور رجعت خطأ. جرّب تاني.";
+        try (java.io.InputStream in = stream) {
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int read;
+            while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            org.json.JSONObject json = new org.json.JSONObject(buffer.toString("UTF-8"));
+            String message = json.optString("message_ar", "");
+            return message.isEmpty() ? "خدمة الصور رجعت خطأ. جرّب تاني." : message;
+        } catch (Exception error) {
+            return "خدمة الصور رجعت خطأ. جرّب تاني.";
+        }
+    }
+
     private void updateInfoLine() {
         if (formatChip != null) formatChip.setText(outputW + "×" + outputH + "   30fps");
         if (infoLine == null) return;
@@ -906,7 +1063,7 @@ public final class EditorActivity extends Activity {
             TextView block = new TextView(this);
             block.setText("مقطع " + (i + 1));
             block.setTextColor(WHITE);
-            block.setTextSize(9);
+            block.setTextSize(11);
             block.setGravity(Gravity.CENTER);
             block.setBackground(round(i == selectedClip ? GOLD : Color.rgb(64, 96, 150), 6));
             final int index = i;
