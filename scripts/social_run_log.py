@@ -56,6 +56,15 @@ def main() -> int:
         if isinstance(entry, dict):
             platforms[name] = {"date": entry.get("date"), "post_id": entry.get("post_id")}
 
+    # The pick file carries the verdict only when the writer made a model attempt.
+    # When it reuses an older passed draft, the drafts file is the truth.
+    draft_items = [item for item in drafts.get("items") or [] if isinstance(item, dict)]
+    gate_verdict = pick.get("gate")
+    if not gate_verdict and drafts.get("gate") == "passed" and draft_items:
+        gate_verdict = {"passed": True, "reason": "", "problems": [], "from": "drafts"}
+    if not gate_verdict:
+        gate_verdict = {"passed": False, "reason": "لم يصل إلى الفحص"}
+
     chosen = pick.get("chosen") if isinstance(pick.get("chosen"), dict) else None
     record = {
         "run_at": stamp,
@@ -75,7 +84,7 @@ def main() -> int:
         "pick_reason": pick.get("reason"),
         "trend_note": pick.get("trend_note"),
         "rejected": pick.get("rejected") or {},
-        "gate": pick.get("gate") or {"passed": False, "reason": "لم يصل إلى الفحص"},
+        "gate": gate_verdict,
         "drafts_ready": len([item for item in drafts.get("items") or [] if isinstance(item, dict)]),
         "publish": {
             "exit_code": args.publish_exit,
