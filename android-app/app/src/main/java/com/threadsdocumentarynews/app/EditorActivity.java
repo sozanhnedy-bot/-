@@ -2119,28 +2119,30 @@ public final class EditorActivity extends Activity {
         });
     }
 
-    /** Turns an engine failure into a sentence he can act on instead of a generic error. */
+    /**
+     * An Arabic sentence he can act on, with the engine's own words kept after it so the cause is
+     * never hidden. The technical part is isolated with bidi controls so it cannot reorder the
+     * Arabic around it.
+     */
     private String exportFailure(Throwable error) {
         String name = error == null ? "" : error.getClass().getSimpleName();
         String message = error == null || error.getMessage() == null ? "" : error.getMessage();
         String all = (name + " " + message).toLowerCase(Locale.US);
-        if (all.contains("codec") || all.contains("mediacodec")) {
-            return "فشل التصدير: المشغّل مش قادر يفك ترميز المقطع. جرّب صيغة تانية.";
-        }
-        if (all.contains("space") || all.contains("enospc")) {
-            return "فشل التصدير: مفيش مساحة كفاية على الهاتف.";
-        }
-        if (all.contains("permission") || all.contains("eacces")) {
-            return "فشل التصدير: التطبيق مش قادر يكتب الملف.";
-        }
-        if (all.contains("ffmpeg") || all.contains("exit code")) {
-            return "فشل التصدير: محرّك الفيديو رجّع خطأ" + (message.isEmpty() ? "." : ": " + message);
-        }
-        if (all.contains("memory") || all.contains("outofmemory")) {
-            return "فشل التصدير: الذاكرة مش كفاية للمقاس ده.";
+        String arabic;
+        if (all.contains("no space") || all.contains("enospc")) {
+            arabic = "فشل التصدير: مفيش مساحة كفاية على الهاتف.";
+        } else if (all.contains("permission") || all.contains("eacces")) {
+            arabic = "فشل التصدير: التطبيق مش قادر يكتب الملف.";
+        } else if (all.contains("memory")) {
+            arabic = "فشل التصدير: الذاكرة مش كفاية للمقاس ده.";
+        } else if (all.contains("codec") || all.contains("decoder")) {
+            arabic = "فشل التصدير: المشغّل مش قادر يفك ترميز المقطع.";
+        } else {
+            arabic = "فشل التصدير: المحرّك وقف قبل ما يكتب الملف.";
         }
         String detail = message.isEmpty() ? name : name + ": " + message;
-        return "فشل التصدير: " + (detail.isEmpty() ? "المحرّك وقف من غير سبب واضح." : detail);
+        if (detail.isEmpty()) return arabic;
+        return arabic + " التفاصيل: \u2066" + detail + "\u2069";
     }
 
     private void status(String text) {
@@ -2629,4 +2631,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-    }
+}
