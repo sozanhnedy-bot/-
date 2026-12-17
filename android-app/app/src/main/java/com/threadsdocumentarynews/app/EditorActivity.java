@@ -79,6 +79,7 @@ public final class EditorActivity extends Activity {
     private static final String[] TRACKS = {"فيديو", "نص", "صوت", "تأثيرات"};
 
     private View playheadView;
+    private Button playButtonRef;
     private TextView transportTime;
     private long playheadMs;
     private boolean playing;
@@ -92,6 +93,7 @@ public final class EditorActivity extends Activity {
             paintPlayhead();
             if (playheadMs >= total) {
                 playing = false;
+                if (playButtonRef != null) playButtonRef.setText("▶");
                 return;
             }
             tickHandler.postDelayed(this, 33);
@@ -1291,6 +1293,7 @@ public final class EditorActivity extends Activity {
             togglePlay();
             playButton.setText(playing ? "■" : "▶");
         });
+        playButtonRef = playButton;
         transport.addView(playButton, new LinearLayout.LayoutParams(dp(46), dp(30)));
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
@@ -1300,6 +1303,11 @@ public final class EditorActivity extends Activity {
         transportTime = transportInfo;
         transport.addView(transportInfo, new LinearLayout.LayoutParams(0, -2, 1f));
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
+        statusText = new TextView(this);
+        statusText.setTextColor(MUTED);
+        statusText.setTextSize(11);
+        statusText.setGravity(Gravity.CENTER);
+        column.addView(statusText, new LinearLayout.LayoutParams(-1, dp(16)));
         updateInfoLine();
         return column;
     }
@@ -1344,11 +1352,6 @@ public final class EditorActivity extends Activity {
         shareButton.setOnClickListener(v -> shareLastExport());
         panel.addView(shareButton, new LinearLayout.LayoutParams(-1, dp(34)));
 
-        statusText = new TextView(this);
-        statusText.setTextColor(MUTED);
-        statusText.setTextSize(12);
-        statusText.setPadding(0, dp(6), 0, 0);
-        panel.addView(statusText);
         renderPropTab("فيديو");
         return panel;
     }
@@ -2103,6 +2106,7 @@ public final class EditorActivity extends Activity {
     }
 
     private void status(String text) {
+        android.util.Log.i("WorldNewsEditor", text);
         if (statusText == null) return;
         statusText.setTextColor(text.startsWith("فشل") ? RED : MUTED);
         statusText.setText(text);
@@ -2587,4 +2591,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-            }
+    }
