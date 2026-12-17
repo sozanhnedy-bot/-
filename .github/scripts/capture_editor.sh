@@ -62,11 +62,16 @@ shoot shot-2-playing.png || FAILED=1
 # Export the two clips, then take the file off the device and measure it. A shot of a screen
 # saying "done" is not proof; a file with duration, aspect, picture and sound is.
 DIR="/sdcard/Android/data/com.worldnews.newsapp/files/Movies/WorldNews"
+# The app publishes the finished file to the gallery as well as writing it privately, so look in
+# both places: a file that exists only in the app's sandbox has not reached the user.
+FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 /sdcard/Android/data/com.worldnews.newsapp/files/Movies/*/world-news-*.mp4 2>/dev/null | head -1'
 adb logcat -c || true
 adb shell input tap 294 105 || true
-for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24; do
-  if adb shell ls "$DIR" 2>/dev/null | grep -qi 'mp4'; then
-    echo "the export appeared on attempt $attempt"
+FOUND=""
+for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30; do
+  FOUND=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+  if [ -n "$FOUND" ]; then
+    echo "the export appeared on attempt $attempt: $FOUND"
     break
   fi
   sleep 5
@@ -79,13 +84,14 @@ cp shot-3-export.png docs/screenshots/editor-export.png 2>/dev/null || true
 cp logcat-export.txt docs/screenshots/logcat-export.txt 2>/dev/null || true
 
 adb shell ls -l "$DIR" > export-listing.txt 2>&1 || true
+adb shell "ls -l /sdcard/Movies/ /sdcard/Movies/*/ 2>/dev/null" >> export-listing.txt 2>&1 || true
 cat export-listing.txt
-NEWEST=$(adb shell ls -t "$DIR" 2>/dev/null | head -1 | tr -d '\r')
+NEWEST="$FOUND"
 if [ -z "$NEWEST" ]; then
   echo "::error::the export produced no file on the device"
   FAILED=1
 else
-  adb pull "$DIR/$NEWEST" exported.mp4 >/dev/null 2>&1 || echo "::error::could not pull $NEWEST"
+  adb pull "$NEWEST" exported.mp4 >/dev/null 2>&1 || echo "::error::could not pull $NEWEST"
   if [ -s exported.mp4 ]; then
     echo "exported file: $NEWEST ($(wc -c < exported.mp4) bytes)"
     ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,sample_rate,channels \
