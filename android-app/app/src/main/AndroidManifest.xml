@@ -14,7 +14,7 @@
             android:value="${firebaseAppCheckDebugToken}" />
         <activity
             android:name=".VideoStudioActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".TaskAssistantActivity"
             android:exported="false" />
