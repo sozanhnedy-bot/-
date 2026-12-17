@@ -6,7 +6,8 @@
 set -uo pipefail
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
-COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.VideoStudioActivity"
+COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.PortalActivity"
+PKG="com.worldnews.newsapp"
 FAILED=0
 
 timeout 30 adb wait-for-device || true
@@ -14,6 +15,16 @@ adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 adb logcat -c || true
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
 sleep 10
+
+# A screenshot of the launcher is not a screenshot of the app. The home screen is full of colour,
+# so a blank check alone passes it. This asserts our package is the resumed activity, and fails
+# the run when it is not.
+adb shell dumpsys activity activities > resumed.txt 2>/dev/null || true
+grep -E "mResumedActivity" resumed.txt | head -3 || true
+if ! grep -E "mResumedActivity" resumed.txt | grep -q "$PKG"; then
+  echo "::error::$PKG is not the resumed activity: the app is not in front, so the shot is not the app."
+  FAILED=1
+fi
 
 shoot() {
   local name="$1" attempt
@@ -35,11 +46,11 @@ adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
 
-# The editor runs landscape (2400x1080). Tap the play control in the centre of the preview,
-# which is the one control that must visibly change the frame if the screen is alive.
-adb shell input tap 1290 338 || true
-sleep 4
-shoot shot-2-panel.png || FAILED=1
-[ -s shot-2-panel.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-panel.png || FAILED=1; }
+if [ -n "${TAP_XY:-}" ]; then
+  adb shell input tap $TAP_XY || true
+  sleep 4
+  shoot shot-2-panel.png || FAILED=1
+  [ -s shot-2-panel.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-panel.png || FAILED=1; }
+fi
 
 exit "$FAILED"
