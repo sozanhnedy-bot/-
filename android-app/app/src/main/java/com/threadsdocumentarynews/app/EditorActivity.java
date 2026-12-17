@@ -80,6 +80,7 @@ public final class EditorActivity extends Activity {
 
     private View playheadView;
     private Button playButtonRef;
+    private LinearLayout chatImages;
     private TextView transportTime;
     private long playheadMs;
     private boolean playing;
@@ -490,6 +491,9 @@ public final class EditorActivity extends Activity {
             chatLog.setLineSpacing(dp(3), 1f);
             chatLog.setTextIsSelectable(true);
             libraryControls.addView(chatLog);
+            chatImages = new LinearLayout(this);
+            chatImages.setOrientation(LinearLayout.VERTICAL);
+            libraryControls.addView(chatImages);
             final android.widget.EditText chatField = new android.widget.EditText(this);
             chatField.setHint("اعمل لي سكريبت عن…");
             chatField.setTextColor(WHITE);
@@ -630,6 +634,125 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
+    }
+
+    private void chatAppend(String line) {
+        if (chatLog == null) return;
+        String previous = chatLog.getText() == null ? "" : chatLog.getText().toString();
+        chatLog.setText(previous.isEmpty() ? line : previous + "\n\n" + line);
+    }
+
+    /**
+     * The chat is a router, not an assistant: the verb decides the action, and anything it cannot
+     * place gets one short question back instead of a guess.
+     */
+    /** One order from the chat: what to make, and the parameters that came with it. */
+    private static final class ChatOrder {
+        static final String IMAGE = "image";
+        static final String SCRIPT = "script";
+        static final String POST = "post";
+        static final String UNDO = "undo";
+        static final String PUBLISH = "publish";
+        static final String UNKNOWN = "unknown";
+
+        final String kind;
+        final String text;
+        final int width, height, seconds;
+
+        ChatOrder(String kind, String text, int width, int height, int seconds) {
+            this.kind = kind;
+            this.text = text;
+            this.width = width;
+            this.height = height;
+            this.seconds = seconds;
+        }
+    }
+
+    /**
+     * The chat is a command surface, not an assistant: one sentence in, one order out. Adding a
+     * command means adding a kind here and a case in runOrder, never another branch in the middle.
+     * The size and duration are read here so a later video order already carries them.
+     */
+    private ChatOrder parseOrder(String raw) {
+        String text = raw == null ? "" : raw.trim();
+        String lower = text.toLowerCase(Locale.ROOT);
+        String kind = ChatOrder.UNKNOWN;
+        if (lower.contains("صورة") || lower.contains("صور") || lower.contains("ارسم")
+                || lower.contains("image") || lower.contains("picture")) {
+            kind = ChatOrder.IMAGE;
+        } else if (lower.contains("سكريبت") || lower.contains("سيناريو")) {
+            kind = ChatOrder.SCRIPT;
+        } else if (lower.contains("بوست") || lower.contains("منشور")) {
+            kind = ChatOrder.POST;
+        } else if (lower.contains("تراجع") || lower.contains("الغاء") || lower.contains("إلغاء")) {
+            kind = ChatOrder.UNDO;
+        } else if (lower.contains("نشر") || lower.contains("انشر")) {
+            kind = ChatOrder.PUBLISH;
+        }
+        int[] size = ratioIn(lower);
+        return new ChatOrder(kind, text, size[0], size[1], secondsIn(lower));
+    }
+
+    private static int[] ratioIn(String text) {
+        String[] known = {"16:9", "9:16", "1:1", "4:5", "21:9"};
+        for (String ratio : known) {
+            if (text.contains(ratio)) {
+                String[] parts = ratio.split(":");
+                return new int[]{Integer.parseInt(parts[0]), Integer.parseInt(parts[1])};
+            }
+        }
+        return new int[]{0, 0};
+    }
+
+    private static int secondsIn(String text) {
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("(\\d{1,2})\\s*(ثانية|ثواني|s\\b|sec)").matcher(text);
+        if (matcher.find()) {
+            try {
+                return Math.max(1, Math.min(60, Integer.parseInt(matcher.group(1))));
+            } catch (NumberFormatException ignored) { }
+        }
+        return 0;
+    }
+
+    private void runOrder(ChatOrder order) {
+        switch (order.kind) {
+            case ChatOrder.IMAGE:
+                chatAppend("بجيب الصورة…");
+                generateImage(order.text);
+                return;
+            case ChatOrder.SCRIPT:
+                runChatAction(1, order.text);
+                return;
+            case ChatOrder.POST:
+                // A post in his voice is published as fact, so it needs a source in his own message.
+                if (!hasSource(order.text)) {
+                    chatAppend("عندك مصدر للخبر ده؟ ابعته (لينك أو نص الخبر) وأنا أكتب البوست منه. "
+                            + "من غير مصدر مش هكتب أرقام أو تفاصيل.");
+                    return;
+                }
+                runChatAction(2, order.text);
+                return;
+            case ChatOrder.UNDO:
+                undoEdits();
+                return;
+            case ChatOrder.PUBLISH:
+                chatAppend("النشر من التطبيق لسه مش متاح. أقدر أعملك البوست جاهز وتنشره بنفسك.");
+                return;
+            default:
+                if (runEditCommand(order.text)) return;
+                chatAppend("عايز إيه بالظبط: صورة، سكريبت، بوست، ولا تعديل على الفيديو؟");
+        }
+    }
+
+    private void routeChat(String raw) {
+        String text = raw == null ? "" : raw.trim();
+        if (text.isEmpty()) {
+            status("اكتب طلبك الأول.");
+            return;
+        }
+        chatAppend("• " + text);
+        runOrder(parseOrder(text));
     }
 
     private void chatAppend(String line) {
@@ -2402,6 +2525,16 @@ public final class EditorActivity extends Activity {
                 updateLibrary();
                 updateTimeReadout();
                 showClip(selectedClip);
+                if (chatImages != null) {
+                    ImageView thumb = new ImageView(this);
+                    thumb.setImageURI(Uri.fromFile(result));
+                    thumb.setAdjustViewBounds(true);
+                    thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    LinearLayout.LayoutParams thumbParams = new LinearLayout.LayoutParams(-1, dp(170));
+                    thumbParams.setMargins(0, dp(4), 0, dp(6));
+                    chatImages.addView(thumb, thumbParams);
+                    chatAppend("• الصورة جاهزة، وبقت آخر مقطع على التايم لاين.");
+                }
                 status("الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.");
             });
         }).start();
@@ -2631,4 +2764,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-}
+    }
