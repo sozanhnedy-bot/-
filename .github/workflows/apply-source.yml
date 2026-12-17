@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_name:
-        description: Staged text file at the repo root (its .txt suffix is dropped for the target)
+        description: Staged text file at the repo root
         required: true
         default: EditorActivity.java.txt
 
@@ -23,21 +23,22 @@ jobs:
           set -e
           SRC="${{ inputs.source_name }}"
           test -f "$SRC"
-          TARGET="android-app/app/src/main/java/com/threadsdocumentarynews/app/${SRC%.txt}"
+          BASE="${SRC%.txt}"
+          BASE="${BASE%% (*}"
+          TARGET="android-app/app/src/main/java/com/threadsdocumentarynews/app/${BASE}.java"
           test -f "$TARGET"
           cp "$SRC" "$TARGET"
-          rm "$SRC"
+          rm -f "$SRC"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update ${SRC%.txt} from the staged copy"
+          git commit -m "Update ${BASE}.java from the staged copy"
           git push origin HEAD:main
           echo "applied to $TARGET"
       - name: Verify the source tree
         run: |
           set -e
           DIR=android-app/app/src/main/java/com/threadsdocumentarynews/app
-          echo "--- source tree ---"
           ls -1 "$DIR"
           ONE=$(ls -1 "$DIR" | grep -cx 'EditorActivity.java' || true)
           ANY=$(ls -1 "$DIR" | grep -c '^EditorActivity' || true)
