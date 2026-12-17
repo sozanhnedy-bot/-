@@ -167,7 +167,7 @@ public final class EditorActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, 0, 0.080f));
+        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, 0, 0.092f));
 
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.HORIZONTAL);
@@ -177,7 +177,7 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(0, -1, 1f);
         previewParams.setMargins(dp(6), 0, 0, 0);
         body.addView(buildPreviewColumn(), previewParams);
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.600f));
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.588f));
 
         root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.315f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
@@ -311,7 +311,7 @@ public final class EditorActivity extends Activity {
         export.setBackground(glowBg(ACCENT, 9));
         export.setOnClickListener(v -> export());
         pressFx(export);
-        LinearLayout.LayoutParams exportParams = new LinearLayout.LayoutParams(dp(90), dp(34));
+        LinearLayout.LayoutParams exportParams = new LinearLayout.LayoutParams(dp(94), dp(40));
         exportParams.setMargins(dp(10), 0, 0, 0);
         bar.addView(export, exportParams);
         return bar;
@@ -2042,16 +2042,16 @@ public final class EditorActivity extends Activity {
     private Drawable glowBg(int color, int radiusDp) {
         GradientDrawable halo = new GradientDrawable();
         halo.setShape(GradientDrawable.RECTANGLE);
-        halo.setCornerRadius(dp(radiusDp + 6));
+        halo.setCornerRadius(dp(radiusDp + 10));
         halo.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        halo.setGradientRadius(dp(radiusDp + 12));
+        halo.setGradientRadius(dp(radiusDp + 26));
         halo.setGradientCenter(0.5f, 0.5f);
-        halo.setColors(new int[]{withAlpha(color, 120), withAlpha(color, 30), withAlpha(color, 0)});
+        halo.setColors(new int[]{withAlpha(color, 210), withAlpha(color, 90), withAlpha(color, 26), withAlpha(color, 0)});
         GradientDrawable lit = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{lighten(color, 0.24f), color});
         lit.setCornerRadius(dp(radiusDp));
         LayerDrawable layers = new LayerDrawable(new Drawable[]{halo, lit});
-        layers.setLayerInset(1, dp(4), dp(4), dp(4), dp(4));
+        layers.setLayerInset(1, dp(6), dp(5), dp(6), dp(5));
         return layers;
     }
 
@@ -2443,4 +2443,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-                      }
+                                                                  }
