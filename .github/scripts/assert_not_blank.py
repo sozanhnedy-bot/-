@@ -1,8 +1,15 @@
-"""Fails when a screenshot is blank, which is what a dead screen looks like from a runner.
+"""Screenshots and crash checks for the emulator workflow.
 
-A picture of a working editor has more than one colour and more than one brightness level.
-A picture of nothing is one colour, or almost one. This refuses to call that a pass.
+Three jobs, all chosen so the workflow can call them as one-line commands (the emulator action
+runs each line of its script separately, so multi-line shell blocks break there).
+
+  assert_not_blank.py shot.png [shot2.png ...]   fail if a screenshot is blank
+  assert_not_blank.py --no-crash logcat.txt      fail and print the trace if the app crashed
+  assert_not_blank.py --inline shot.png ...      print a downscaled base64 JPEG between markers,
+                                                 so the picture can be read out of the job log
 """
+import base64
+import io
 import struct
 import sys
 import zlib
@@ -60,11 +67,9 @@ def read_png(path):
     return width, height, len(colours)
 
 
-def main():
-    if len(sys.argv) < 2:
-        raise SystemExit("usage: assert_not_blank.py <png> [<png> ...]")
+def check_blank(paths):
     failed = False
-    for path in sys.argv[1:]:
+    for path in paths:
         width, height, colours = read_png(path)
         print(f"{path}: {width}x{height}, {colours} distinct sampled colours")
         if colours < 3:
@@ -72,6 +77,59 @@ def main():
             failed = True
     if failed:
         raise SystemExit(1)
+
+
+def check_crash(path):
+    try:
+        with open(path, "r", errors="replace") as handle:
+            lines = handle.readlines()
+    except OSError as error:
+        print(f"{path}: could not be read ({error}); no crash evidence either way.")
+        return
+    hits = [line.rstrip() for line in lines if "FATAL EXCEPTION" in line]
+    if not hits:
+        print(f"{path}: no FATAL EXCEPTION in {len(lines)} log lines.")
+        return
+    for line in hits[:10]:
+        print(line)
+    print("::error::The editor crashed on launch.")
+    raise SystemExit(1)
+
+
+def inline(paths):
+    try:
+        from PIL import Image
+    except ImportError:
+        print(f"Pillow is missing; cannot downscale {paths}.")
+        return
+    for path in paths:
+        try:
+            image = Image.open(path).convert("RGB")
+        except OSError as error:
+            print(f"{path}: could not be opened ({error}).")
+            continue
+        width, height = image.size
+        scale = 480.0 / float(width)
+        image = image.resize((480, max(1, int(height * scale))))
+        buffer = io.BytesIO()
+        image.save(buffer, format="JPEG", quality=62, optimize=True)
+        payload = base64.b64encode(buffer.getvalue()).decode("ascii")
+        print(f"SHOT-BEGIN {path} {width}x{height} {len(payload)}")
+        for start in range(0, len(payload), 200):
+            print(payload[start:start + 200])
+        print(f"SHOT-END {path}")
+
+
+def main():
+    args = sys.argv[1:]
+    if not args:
+        raise SystemExit(__doc__)
+    if args[0] == "--no-crash":
+        check_crash(args[1])
+    elif args[0] == "--inline":
+        inline(args[1:])
+    else:
+        check_blank(args)
 
 
 if __name__ == "__main__":
