@@ -23,6 +23,11 @@ adb logcat -c || true
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
 sleep 10
 
+# Put a real clip on the video track first, so the shot shows a project and not an empty editor.
+# The empty state offers one tile across the video track; tapping it builds the starter clip.
+adb shell input tap 1200 785 || true
+sleep 3
+
 shoot() {
   local name="$1" attempt
   for attempt in 1 2 3 4 5; do
