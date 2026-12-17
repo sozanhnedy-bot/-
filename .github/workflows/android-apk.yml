@@ -126,3 +126,23 @@ jobs:
             gh release create "$TAG"               --title "World News 1.6.4 - installable APK"               --notes "Debug build of the World News Android app, installable straight from this page. The bundled FFmpeg engine is built for arm64-v8a devices only; the app states this on screen when the phone cannot export."
           fi
           gh release upload "$TAG" "$APK#World-News-1.6.4-debug.apk" --clobber
+
+      - name: Verify the published file is the file this build produced
+        run: |
+          set -euo pipefail
+          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          URL="https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.6.4/app-debug.apk"
+          BUILT=$(sha256sum "$APK" | cut -d' ' -f1)
+          PUBLISHED=""
+          for attempt in 1 2 3 4 5; do
+            sleep 6
+            curl -fsSL "$URL" -o /tmp/published.apk || continue
+            PUBLISHED=$(sha256sum /tmp/published.apk | cut -d' ' -f1)
+            if [ "$BUILT" = "$PUBLISHED" ]; then break; fi
+          done
+          echo "built:     $BUILT"
+          echo "published: $PUBLISHED"
+          if [ "$BUILT" != "$PUBLISHED" ]; then
+            echo "The release asset does not match the APK this build produced."
+            exit 1
+          fi
