@@ -1,0 +1,62 @@
+name: Clean duplicate files
+
+# The GitHub upload page saves a second copy of an existing file as "Name (2).ext", and a Java
+# file with a parenthesised name fails the build with "class X is public, should be declared in a
+# file named X.java". Parentheses are a problem for a URL, not for git, so the cleanup happens
+# here. Dispatch it, read the commit, delete the workflow when the tree is clean.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pattern:
+        description: 'Files to remove, quoted glob (default: the EditorActivity duplicates)'
+        required: false
+        default: 'android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity (*).java'
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Remove the duplicates and prove one file is left
+        run: |
+          set -euo pipefail
+          DIR=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          echo "Before:"
+          ls -1 "$DIR" | grep -i '^EditorActivity' || true
+          git config user.name duplicate-cleaner
+          git config user.email duplicate-cleaner@users.noreply.github.com
+          shopt -s nullglob
+          found=0
+          for f in $DIR/EditorActivity\ \(*\).java; do
+            echo "removing $f"
+            git rm -f -- "$f"
+            found=1
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "no duplicate found; nothing to do"
+            exit 0
+          fi
+          git commit -m "Remove duplicate EditorActivity copies saved by the upload page"
+          git push origin HEAD:main
+          echo "After:"
+          ls -1 "$DIR" | grep -i '^EditorActivity' || true
+
+      - name: Fail unless exactly one EditorActivity.java remains
+        run: |
+          set -euo pipefail
+          DIR=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          count=$(ls -1 "$DIR" | grep -c '^EditorActivity\.java$' || true)
+          echo "EditorActivity.java count: $count"
+          test "$count" -eq 1
+          other=$(ls -1 "$DIR" | grep -i '^EditorActivity' | grep -vc '^EditorActivity\.java$' || true)
+          echo "other EditorActivity files: $other"
+          test "$other" -eq 0
