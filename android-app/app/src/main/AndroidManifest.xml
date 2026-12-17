@@ -17,10 +17,10 @@
             android:exported="true" />
         <activity
             android:name=".TaskAssistantActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".RadarActivity"
-            android:exported="false" />
+            android:exported="true" />
         <activity
             android:name=".PortalActivity"
             android:exported="true">
