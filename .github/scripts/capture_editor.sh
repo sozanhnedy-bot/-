@@ -23,9 +23,12 @@ adb logcat -c || true
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
 sleep 10
 
-# Put a real clip on the video track first, so the shot shows a project and not an empty editor.
-# The empty state offers one tile across the video track; tapping it builds the starter clip.
+# Put two sample clips on the video track, so the shot shows a project and the export has
+# something real to blend. The empty state offers one labelled test tile across the video track;
+# the "+" at the far end of the track adds the next one.
 adb shell input tap 1200 785 || true
+sleep 3
+adb shell input tap 170 785 || true
 sleep 3
 
 shoot() {
@@ -49,11 +52,38 @@ adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
 
-# The editor runs landscape (2400x1080). Tap the play control in the centre of the preview,
-# which is the one control that must visibly change the frame if the screen is alive.
-adb shell input tap 1290 338 || true
-sleep 4
-shoot shot-2-panel.png || FAILED=1
-[ -s shot-2-panel.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-panel.png || FAILED=1; }
+# The editor runs landscape (2400x1080). Play moves the line and the clock; the shot after it
+# proves the transport runs, not just that the button exists.
+adb shell input tap 1620 655 || true
+sleep 3
+shoot shot-2-playing.png || FAILED=1
+[ -s shot-2-playing.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-playing.png || FAILED=1; }
+
+# Export the two clips, then take the file off the device and measure it. A shot of a screen
+# saying "done" is not proof; a file with duration, aspect, picture and sound is.
+adb shell input tap 294 105 || true
+sleep 45
+shoot shot-3-export.png || FAILED=1
+[ -s shot-3-export.png ] && { python3 .github/scripts/assert_not_blank.py shot-3-export.png || FAILED=1; }
+
+DIR="/sdcard/Android/data/com.worldnews.newsapp/files/Movies/WorldNews"
+adb shell ls -l "$DIR" > export-listing.txt 2>&1 || true
+cat export-listing.txt
+NEWEST=$(adb shell ls -t "$DIR" 2>/dev/null | head -1 | tr -d '\r')
+if [ -z "$NEWEST" ]; then
+  echo "::error::the export produced no file on the device"
+  FAILED=1
+else
+  adb pull "$DIR/$NEWEST" exported.mp4 >/dev/null 2>&1 || echo "::error::could not pull $NEWEST"
+  if [ -s exported.mp4 ]; then
+    echo "exported file: $NEWEST ($(wc -c < exported.mp4) bytes)"
+    ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,sample_rate,channels \
+      -of default=noprint_wrappers=1 exported.mp4 > export-probe.txt 2>&1 || true
+    cat export-probe.txt
+    python3 .github/scripts/assert_export.py export-probe.txt || FAILED=1
+  else
+    FAILED=1
+  fi
+fi
 
 exit "$FAILED"
