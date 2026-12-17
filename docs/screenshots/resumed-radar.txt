@@ -1,17 +1,68 @@
 ACTIVITY MANAGER ACTIVITIES (dumpsys activity activities)
 Display #0 (activities from top to bottom):
-  * Task{42a5f60 #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-    * Task{f47e468 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
-      mLastPausedActivity: ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  * Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+    mLastNonFullscreenBounds=Rect(276, 692 - 804, 1772)
+    isSleeping=false
+    topResumedActivity=ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
+    * Hist  #0: ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
+      packageName=com.worldnews.newsapp processName=com.worldnews.newsapp
+      launchedFromUid=2000 launchedFromPackage=com.android.shell launchedFromFeature=null userId=0
+      app=ProcessRecord{d15b1cf 5722:com.worldnews.newsapp/u0a192}
+      Intent { flg=0x10000000 cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity }
+      rootOfTask=true task=Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp}
+      taskAffinity=10192:com.worldnews.newsapp
+      mActivityComponent=com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity
+      baseDir=/data/app/~~b_nWlnztVjY2nDk5ywfDQA==/com.worldnews.newsapp-X_H2t-Mj8i5YtBaL2qS_Mw==/base.apk
+      dataDir=/data/user/0/com.worldnews.newsapp
+      stateNotNeeded=false componentSpecified=false mActivityType=standard
+      compat={420dpi} labelRes=0x7f0d001c icon=0x7f070084 theme=0x7f0e0005
+      mLastReportedConfigurations:
+        mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.144 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.2 fontWeightAdjustment=0}
+      CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.2 fontWeightAdjustment=0}
+      RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=standard mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
+      ResolvedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} s.2 ?fontWeightAdjustment}
+      taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=fff5f5f5
+        backgroundColor=fffafafa statusBarColor=ff14283f navigationBarColor=ff14283f
+       backgroundColorFloating=ffffffff
+      launchFailed=false launchCount=1 lastLaunchTime=-9s46ms
+      mHaveState=false mIcicle=null
+      state=RESUMED delayedResume=false finishing=false
+      keysPaused=false inHistory=true idle=true
+      occludesParent=true noDisplay=false immersive=false launchMode=0
+      frozenBeforeDestroy=false forceNewConfig=false
+      mActivityType=standard
+      mImeInsetsFrozenUntilStartInput=false
+      windows=[Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}]
+      windowType=2 waitingToShow=true
+      mOccludesParent=true
+      overrideOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      requestedOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+      mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+      mNumInterestingWindows=1 mNumDrawnWindows=1 allDrawn=true lastAllDrawn=true)
+      startingData=null firstWindowDrawn=true mIsExiting=false
+      nowVisible=true lastVisibleTime=-7s985ms
+      resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
+      configChanges=0x3
+      neverSandboxDisplayApis=false
+      alwaysSandboxDisplayApis=false
+      areBoundsLetterboxed=false
+      mCameraCompatControlState=hidden
+      mCameraCompatControlEnabled=true
+
+  * Task{d5a23f4 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+    * Task{1dcd3f6 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+      mLastPausedActivity: ActivityRecord{ff01891 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
       mLastNonFullscreenBounds=Rect(277, 628 - 804, 1708)
       isSleeping=false
-      topResumedActivity=ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-      * Hist  #0: ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+      * Hist  #0: ActivityRecord{ff01891 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
         packageName=com.google.android.apps.nexuslauncher processName=com.google.android.apps.nexuslauncher
         launchedFromUid=0 launchedFromPackage=null launchedFromFeature=null userId=0
-        app=ProcessRecord{e7663cb 1077:com.google.android.apps.nexuslauncher/u0a169}
+        app=ProcessRecord{9d50193 1087:com.google.android.apps.nexuslauncher/u0a168}
         Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras) }
-        rootOfTask=true task=Task{f47e468 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+        rootOfTask=true task=Task{1dcd3f6 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
         taskAffinity=null
         mActivityComponent=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
         baseDir=/system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk
@@ -19,31 +70,31 @@ Display #0 (activities from top to bottom):
         stateNotNeeded=true componentSpecified=false mActivityType=home
         compat={420dpi} labelRes=0x7f130067 icon=0x7f080291 theme=0x7f140014
         mLastReportedConfigurations:
-          mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.187 fontWeightAdjustment=0}
+          mGlobalConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.188 fontWeightAdjustment=0}
           mOverrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.7 fontWeightAdjustment=0}
         CurrentConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=home mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.7 fontWeightAdjustment=0}
         RequestedOverrideConfiguration={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=undefined mDisplayWindowingMode=undefined mActivityType=home mAlwaysOnTop=undefined mRotation=undefined} as.3 ?fontWeightAdjustment}
         taskDescription: label="null" icon=null iconResource=/0 iconFilename=null primaryColor=fff0f0f3
           backgroundColor=fff0f0f3 statusBarColor=0 navigationBarColor=0
          backgroundColorFloating=fff0f0f3
-        launchFailed=false launchCount=0 lastLaunchTime=-57s598ms
-        mHaveState=false mIcicle=null
-        state=RESUMED delayedResume=false finishing=false
+        launchFailed=false launchCount=0 lastLaunchTime=-1m3s828ms
+        mHaveState=true mIcicle=Bundle[mParcelledData.dataSize=8544]
+        state=STOPPED delayedResume=false finishing=false
         keysPaused=false inHistory=true idle=true
         occludesParent=true noDisplay=false immersive=false launchMode=2
         frozenBeforeDestroy=false forceNewConfig=false
         mActivityType=home
-        mImeInsetsFrozenUntilStartInput=false
-        windows=[Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}, Window{f062565 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
-        windowType=2 waitingToShow=true
+        mImeInsetsFrozenUntilStartInput=true
+        windows=[Window{7c215ec u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}, Window{64aa333 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}]
+        windowType=2
         mOccludesParent=true
         overrideOrientation=SCREEN_ORIENTATION_NOSENSOR
         requestedOrientation=SCREEN_ORIENTATION_NOSENSOR
-        mVisibleRequested=true mVisible=true mClientVisible=true reportedDrawn=true reportedVisible=true
+        mVisibleRequested=false mVisible=false mClientVisible=false reportedDrawn=false reportedVisible=false
+        mAppStopped=true
         mNumInterestingWindows=2 mNumDrawnWindows=2 allDrawn=true lastAllDrawn=true)
-        startingData=null firstWindowDrawn=true mIsExiting=false
-        nowVisible=true lastVisibleTime=-21s372ms
-        connections={ConnectionRecord{5db03ec u0 CR IMP com.google.android.googlequicksearchbox/com.google.android.apps.gsa.nowoverlayservice.DrawerOverlayService:@605d69f flags=0x41}, ConnectionRecord{f38614b u0 com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@838e21a flags=0x0}}
+        nowVisible=false lastVisibleTime=-11s511ms
+        connections={ConnectionRecord{3c1b551 u0 com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService:@ede8a78 flags=0x0}}
         resizeMode=RESIZE_MODE_RESIZEABLE
         mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
         supportsSizeChanges=SIZE_CHANGES_UNSUPPORTED_METADATA
@@ -54,41 +105,41 @@ Display #0 (activities from top to bottom):
         mCameraCompatControlState=hidden
         mCameraCompatControlEnabled=true
 
-  * Task{3efc379 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+  * Task{e7dcb0d #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
     mCreatedByOrganizer=true
-    * Task{bed76a0 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{9d430d3 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
       mBounds=Rect(0, 2400 - 1080, 3600)
       mCreatedByOrganizer=true
       isSleeping=false
-    * Task{33b48be #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+    * Task{87b9ac2 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
       mCreatedByOrganizer=true
       isSleeping=false
 
   Resumed activities in task display areas (from top to bottom):
-    Resumed: ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+    Resumed: ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
 
-  ResumedActivity: ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  ResumedActivity: ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
 
 ActivityTaskSupervisor state:
-  topDisplayFocusedRootTask=Task{42a5f60 #1 type=home}
+  topDisplayFocusedRootTask=Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp}
   Display: mDisplayId=0 (organized)
     init=1080x2400 420dpi mMinSizeOfResizeableTaskDp=220 cur=1080x2400 app=1080x2209 rng=1080x954-2272x2209
-    deferred=false mLayoutNeeded=false mTouchExcludeRegion=SkRegion((0,0,1080,128))
+    deferred=false mLayoutNeeded=true mTouchExcludeRegion=SkRegion((0,0,1080,2400))
 
-  mLastOrientationSource=WindowedMagnification:0:31@169824658
-  deepestLastOrientationSource=ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+  mLastOrientationSource=WindowedMagnification:0:31@259462918
+  deepestLastOrientationSource=ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
   overrideConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.144 fontWeightAdjustment=0}
-  mLayoutSeq=181
-  mCurrentFocus=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-  mFocusedApp=null
+  mLayoutSeq=212
+  mCurrentFocus=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
+  mFocusedApp=ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
 
   mHoldScreenWindow=null
-  mObscuringWindow=Window{a28a47 u0 com.android.systemui.wallpapers.ImageWallpaper}
+  mObscuringWindow=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
   mLastWakeLockHoldingWindow=null
   mLastWakeLockObscuringWindow=null
 
   displayId=0
-  mWallpaperTarget=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mWallpaperTarget=null
   mLastWallpaperX=0.0 mLastWallpaperY=0.5
 
   mSystemGestureExclusion=SkRegion()
@@ -138,18 +189,22 @@ ActivityTaskSupervisor state:
   Task display areas in top down Z order:
     TaskDisplayArea DefaultTaskDisplayArea
       overrideConfig={0.0 ?mcc0mnc ?localeList ?layoutDir ?swdp ?wdp ?hdp ?density ?lsize ?long ?ldr ?wideColorGamut ?orien ?uimode ?night ?touch ?keyb/?/? ?nav/? winConfig={ mBounds=Rect(0, 0 - 0, 0) mAppBounds=null mMaxBounds=Rect(0, 0 - 0, 0) mDisplayRotation=undefined mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=undefined} ?fontWeightAdjustment}
-      mLastFocusedRootTask=Task{42a5f60 #1 type=home}
+      mPreferredTopFocusableRootTask=Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp}
+      mLastFocusedRootTask=Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp}
       Application tokens in top down Z order:
-      * Task{42a5f60 #1 type=home U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+      * Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp U=0 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
         bounds=[0,0][1080,2400]
-        * Task{f47e468 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=true visibleRequested=true mode=fullscreen translucent=false sz=1}
+        * ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}
+      * Task{d5a23f4 #1 type=home U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
+        bounds=[0,0][1080,2400]
+        * Task{1dcd3f6 #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity U=0 rootTaskId=1 visible=false visibleRequested=false mode=fullscreen translucent=true sz=1}
           bounds=[0,0][1080,2400]
-          * ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
-      * Task{3efc379 #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
+          * ActivityRecord{ff01891 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+      * Task{e7dcb0d #2 type=undefined U=0 visible=false visibleRequested=false mode=fullscreen translucent=true sz=2}
         bounds=[0,0][1080,2400]
-        * Task{bed76a0 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+        * Task{9d430d3 #4 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
           bounds=[0,2400][1080,3600]
-        * Task{33b48be #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
+        * Task{87b9ac2 #3 type=undefined U=0 rootTaskId=2 visible=false visibleRequested=false mode=multi-window translucent=true sz=0}
           bounds=[0,0][1080,2400]
 
   no ScreenRotationAnimation 
@@ -172,27 +227,27 @@ ActivityTaskSupervisor state:
     mHdmiPlugged=false
     mLastBehavior=DEFAULT
     mShowingDream=false mDreamingLockscreen=false
-    mStatusBar=Window{6ed34fc u0 StatusBar}
-    mExpandedPanel=Window{72ddf93 u0 NotificationShade}
+    mStatusBar=Window{57cf0d9 u0 StatusBar}
+    mExpandedPanel=Window{8b3bbb4 u0 NotificationShade}
     isKeyguardShowing=false
-    mNavigationBar=Window{f4d4c9e u0 NavigationBar0}
+    mNavigationBar=Window{40c9af5 u0 NavigationBar0}
     mNavBarOpacityMode=2
     mNavigationBarCanMove=false
     mNavigationBarPosition=4
-    mLeftGestureHost=Window{f4d4c9e u0 NavigationBar0}
-    mTopGestureHost=Window{6ed34fc u0 StatusBar}
-    mRightGestureHost=Window{f4d4c9e u0 NavigationBar0}
-    mBottomGestureHost=Window{f4d4c9e u0 NavigationBar0}
-    mFocusedWindow=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mTopFullscreenOpaqueWindowState=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mSystemBarColorApps={ActivityRecord{1a83b8b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}}
-    mNavBarColorWindowCandidate=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-    mNavBarBackgroundWindow=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+    mLeftGestureHost=Window{40c9af5 u0 NavigationBar0}
+    mTopGestureHost=Window{57cf0d9 u0 StatusBar}
+    mRightGestureHost=Window{40c9af5 u0 NavigationBar0}
+    mBottomGestureHost=Window{40c9af5 u0 NavigationBar0}
+    mFocusedWindow=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
+    mTopFullscreenOpaqueWindowState=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
+    mSystemBarColorApps={ActivityRecord{e068830 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity t11}}
+    mNavBarColorWindowCandidate=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
+    mNavBarBackgroundWindow=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
     mLastStatusBarAppearanceRegions=
       AppearanceRegion{ bounds=[0,0][1080,2400]}
     mLastLetterboxDetails=
     mStatusBarBackgroundWindows=
-      Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+      Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
     mTopIsFullscreen=false
     mForceShowNavigationBarEnabled=false mAllowLockscreenWhenOn=false
     mRemoteInsetsControllerControlsSystemBars=false
@@ -206,12 +261,12 @@ ActivityTaskSupervisor state:
       mSwipeStartThreshold=Rect(63, 160 - 63, 63)
       mSwipeDistanceThreshold=63
     Looper state:
-      Looper (android.ui, tid 22) {ce0ddb5}
+      Looper (android.ui, tid 22) {8e546f9}
         (Total messages: 0, polling=true, quitting=false)
 
   DisplayRotation
-    mCurrentAppOrientation=SCREEN_ORIENTATION_NOSENSOR
-    mLastOrientation=5
+    mCurrentAppOrientation=SCREEN_ORIENTATION_UNSPECIFIED
+    mLastOrientation=-1
     mRotation=0 mDeferredRotationPauseCount=0
     mLandscapeRotation=ROTATION_90 mSeascapeRotation=ROTATION_270
     mPortraitRotation=ROTATION_0 mUpsideDownRotation=ROTATION_180
@@ -228,7 +283,7 @@ ActivityTaskSupervisor state:
         mLastFilteredX=0.0
         mLastFilteredY=9.776321
         mLastFilteredZ=0.812345
-        mLastFilteredTimestampNanos=87078361542 (22.854824ms ago)
+        mLastFilteredTimestampNanos=97521114959 (2.440499ms ago)
         mTiltHistory={last: 5.0}
         mFlat=false
         mSwinging=false
@@ -244,7 +299,7 @@ ActivityTaskSupervisor state:
     mFixedToUserRotation=false
 
   InputConsumers:
-    name=recents_animation_input_consumer pid=1077 user=UserHandle{0}
+    name=recents_animation_input_consumer pid=1087 user=UserHandle{0}
 
   WindowInsetsStateController
     InsetsState
@@ -254,78 +309,78 @@ ActivityTaskSupervisor state:
       mRoundedCornerFrame=Rect(0, 0 - 0, 0)
       mPrivacyIndicatorBounds=PrivacyIndicatorBounds {static bounds=Rect(827, 0 - 1043, 128) rotation=0}
       mDisplayShape=DisplayShape{ spec=-1893857183 displayWidth=1080 displayHeight=2400 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}
-        InsetsSource id=d3ab0001 type=navigationBars frame=[0,2337][1080,2400] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
-        InsetsSource id=d3ab0004 type=systemGestures frame=[0,0][78,2400] visible=true flags= insetsRoundedCornerFrame=false
-        InsetsSource id=d3ab0005 type=mandatorySystemGestures frame=[0,2316][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
-        InsetsSource id=d3ab0006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
-        InsetsSource id=d3ab0024 type=systemGestures frame=[1002,0][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
-        InsetsSource id=efae0000 type=statusBars frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
-        InsetsSource id=efae0005 type=mandatorySystemGestures frame=[0,0][1080,160] visible=true flags= insetsRoundedCornerFrame=false
-        InsetsSource id=efae0006 type=tappableElement frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=edfa0001 type=navigationBars frame=[0,2337][1080,2400] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+        InsetsSource id=edfa0004 type=systemGestures frame=[0,0][78,2400] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=edfa0005 type=mandatorySystemGestures frame=[0,2316][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=edfa0006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=edfa0024 type=systemGestures frame=[1002,0][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
         InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
         InsetsSource id=27 type=displayCutout frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=35b00000 type=statusBars frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=35b00005 type=mandatorySystemGestures frame=[0,0][1080,160] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=35b00006 type=tappableElement frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
     Control map:
-      Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}:
+      Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}:
         InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0}}
-        InsetsSourceControl: {d3ab0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2274) mInsetsHint=Insets{left=0, top=0, right=0, bottom=63}}
-        InsetsSourceControl: {efae0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=128, right=0, bottom=0}}
+        InsetsSourceControl: {edfa0001 mType=navigationBars initiallyVisible mSurfacePosition=Point(0, 2274) mInsetsHint=Insets{left=0, top=0, right=0, bottom=63}}
+        InsetsSourceControl: {35b00000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=128, right=0, bottom=0}}
     InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=35b00006 type=tappableElement frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 1080, 128)
+        mIsLeashReadyForDispatching=true
+        mWindowContainer=Window{57cf0d9 u0 StatusBar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=35b00005 type=mandatorySystemGestures frame=[0,0][1080,160] visible=true flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 1080, 160)
+        mIsLeashReadyForDispatching=true
+        mWindowContainer=Window{57cf0d9 u0 StatusBar}
+      InsetsSourceProvider
+        mSource=InsetsSource id=35b00000 type=statusBars frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
+        mSourceFrame=Rect(0, 0 - 1080, 128)
+        mControl=InsetsSourceControl mId=35b00000 mType=statusBars mLeash=Surface(name=Surface(name=57cf0d9 StatusBar)/@0x242c195 - animation-leash of insets_animation)/@0xe11841b mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=128, right=0, bottom=0} mSkipAnimationOnce=false
+        mIsLeashReadyForDispatching=true
+        mWindowContainer=Window{57cf0d9 u0 StatusBar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=57cf0d9 StatusBar)/@0x242c195 - animation-leash of insets_animation)/@0xe11841b
+        mControlTarget=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
       ImeInsetsSourceProvider
         mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
         mSourceFrame=Rect(0, 2274 - 1080, 2400)
-        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=1616c2d InputMethod)/@0xe5e86f3 - animation-leash of insets_animation)/@0xbdc7242 mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=a44240d InputMethod)/@0xe043110 - animation-leash of insets_animation)/@0xb97a9b8 mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
         mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{1616c2d u0 InputMethod}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=1616c2d InputMethod)/@0xe5e86f3 - animation-leash of insets_animation)/@0xbdc7242
-        mControlTarget=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+        mWindowContainer=Window{a44240d u0 InputMethod}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=a44240d InputMethod)/@0xe043110 - animation-leash of insets_animation)/@0xb97a9b8
+        mControlTarget=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
         mImeShowing=false
       InsetsSourceProvider
-        mSource=InsetsSource id=efae0006 type=tappableElement frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
-        mSourceFrame=Rect(0, 0 - 1080, 128)
-        mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{6ed34fc u0 StatusBar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=efae0005 type=mandatorySystemGestures frame=[0,0][1080,160] visible=true flags= insetsRoundedCornerFrame=false
-        mSourceFrame=Rect(0, 0 - 1080, 160)
-        mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{6ed34fc u0 StatusBar}
-      InsetsSourceProvider
-        mSource=InsetsSource id=efae0000 type=statusBars frame=[0,0][1080,128] visible=true flags= insetsRoundedCornerFrame=false
-        mSourceFrame=Rect(0, 0 - 1080, 128)
-        mControl=InsetsSourceControl mId=efae0000 mType=statusBars mLeash=Surface(name=Surface(name=6ed34fc StatusBar)/@0x5372900 - animation-leash of insets_animation)/@0x8b8f253 mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=128, right=0, bottom=0} mSkipAnimationOnce=false
-        mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{6ed34fc u0 StatusBar}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=6ed34fc StatusBar)/@0x5372900 - animation-leash of insets_animation)/@0x8b8f253
-        mControlTarget=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-      InsetsSourceProvider
-        mSource=InsetsSource id=d3ab0024 type=systemGestures frame=[1002,0][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
+        mSource=InsetsSource id=edfa0024 type=systemGestures frame=[1002,0][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
         mSourceFrame=Rect(1002, 0 - 1080, 2400)
         mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{f4d4c9e u0 NavigationBar0}
+        mWindowContainer=Window{40c9af5 u0 NavigationBar0}
       InsetsSourceProvider
-        mSource=InsetsSource id=d3ab0006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
+        mSource=InsetsSource id=edfa0006 type=tappableElement frame=[0,0][0,0] visible=true flags= insetsRoundedCornerFrame=false
         mSourceFrame=Rect(0, 0 - 0, 0)
         mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{f4d4c9e u0 NavigationBar0}
+        mWindowContainer=Window{40c9af5 u0 NavigationBar0}
       InsetsSourceProvider
-        mSource=InsetsSource id=d3ab0005 type=mandatorySystemGestures frame=[0,2316][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
+        mSource=InsetsSource id=edfa0005 type=mandatorySystemGestures frame=[0,2316][1080,2400] visible=true flags= insetsRoundedCornerFrame=false
         mSourceFrame=Rect(0, 2316 - 1080, 2400)
         mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{f4d4c9e u0 NavigationBar0}
+        mWindowContainer=Window{40c9af5 u0 NavigationBar0}
       InsetsSourceProvider
-        mSource=InsetsSource id=d3ab0004 type=systemGestures frame=[0,0][78,2400] visible=true flags= insetsRoundedCornerFrame=false
+        mSource=InsetsSource id=edfa0004 type=systemGestures frame=[0,0][78,2400] visible=true flags= insetsRoundedCornerFrame=false
         mSourceFrame=Rect(0, 0 - 78, 2400)
         mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{f4d4c9e u0 NavigationBar0}
+        mWindowContainer=Window{40c9af5 u0 NavigationBar0}
       InsetsSourceProvider
-        mSource=InsetsSource id=d3ab0001 type=navigationBars frame=[0,2337][1080,2400] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
+        mSource=InsetsSource id=edfa0001 type=navigationBars frame=[0,2337][1080,2400] visible=true flags=SUPPRESS_SCRIM insetsRoundedCornerFrame=false
         mSourceFrame=Rect(0, 2337 - 1080, 2400)
         mOverrideFrames={2011=Rect(0, 2274 - 1080, 2400)}
-        mControl=InsetsSourceControl mId=d3ab0001 mType=navigationBars mLeash=Surface(name=Surface(name=f4d4c9e NavigationBar0)/@0xe1dc2d6 - animation-leash of insets_animation)/@0xfc6a790 mInitiallyVisible=true mSurfacePosition=Point(0, 2274) mInsetsHint=Insets{left=0, top=0, right=0, bottom=63} mSkipAnimationOnce=false
+        mControl=InsetsSourceControl mId=edfa0001 mType=navigationBars mLeash=Surface(name=Surface(name=40c9af5 NavigationBar0)/@0xe3a33ad - animation-leash of insets_animation)/@0x1998391 mInitiallyVisible=true mSurfacePosition=Point(0, 2274) mInsetsHint=Insets{left=0, top=0, right=0, bottom=63} mSkipAnimationOnce=false
         mIsLeashReadyForDispatching=true
-        mWindowContainer=Window{f4d4c9e u0 NavigationBar0}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=f4d4c9e NavigationBar0)/@0xe1dc2d6 - animation-leash of insets_animation)/@0xfc6a790
-        mControlTarget=Window{87cd7df u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+        mWindowContainer=Window{40c9af5 u0 NavigationBar0}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=40c9af5 NavigationBar0)/@0xe3a33ad - animation-leash of insets_animation)/@0x1998391
+        mControlTarget=Window{b7943a9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}
 
   KeyguardController:
     mKeyguardShowing=false
@@ -339,18 +394,19 @@ ActivityTaskSupervisor state:
     mLockTaskModeTasks=
     mLockTaskPackages (userId:packages)=
 
-  mCurTaskIdForUser={0=9}
+  mCurTaskIdForUser={0=11}
   mUserRootTaskInFront={}
   mVisibilityTransactionDepth=0
   isHomeRecentsComponent=true
   mNoHistoryActivities=[]
 
   TaskOrganizerController:
-      android.window.ITaskOrganizer$Stub$Proxy@c977dd6 uid=10168:
-        (fullscreen) Task{42a5f60 #1 type=home}
-        (fullscreen) Task{3efc379 #2 type=undefined}
-        (multi-window) Task{33b48be #3 type=undefined}
-        (multi-window) Task{bed76a0 #4 type=undefined}
+      android.window.ITaskOrganizer$Stub$Proxy@a50001b uid=10169:
+        (fullscreen) Task{d5a23f4 #1 type=home}
+        (fullscreen) Task{e7dcb0d #2 type=undefined}
+        (multi-window) Task{87b9ac2 #3 type=undefined}
+        (multi-window) Task{9d430d3 #4 type=undefined}
+        (fullscreen) Task{b66cca9 #11 type=standard A=10192:com.worldnews.newsapp}
 
-  VisibleActivityProcess:[ ProcessRecord{e7663cb 1077:com.google.android.apps.nexuslauncher/u0a169}]
-  NumNonAppVisibleWindowUidMap:[ 10168:5]
+  VisibleActivityProcess:[ ProcessRecord{d15b1cf 5722:com.worldnews.newsapp/u0a192}]
+  NumNonAppVisibleWindowUidMap:[ 10169:4]
