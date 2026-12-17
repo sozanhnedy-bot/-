@@ -53,7 +53,7 @@ public final class EditorActivity extends Activity {
     private static final int DARK = Color.rgb(20, 22, 28);
     private static final int RED = Color.rgb(226, 90, 90);
 
-    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "قوالب"};
+    private static final String[] SECTIONS = {"وسائط", "الشات", "صوتيات", "نصوص", "تأثيرات", "قوالب"};
     /** What each library section holds, in his own naming. Items are listed now, wired later. */
     private static final String[][] SECTION_ITEMS = {
             {"فيديو افتتاحي", "صورة غلاف", "فيديو ختامي"},
@@ -84,6 +84,7 @@ public final class EditorActivity extends Activity {
     private int paletteIndex = 1;
     private boolean breakingNews = true;
     private LinearLayout libraryControls;
+    private TextView chatLog;
     private FrameLayout previewFrame;
     private String lowerThird = "";
     private VideoView previewVideo;
@@ -298,6 +299,24 @@ public final class EditorActivity extends Activity {
             promptField.setBackground(round(PANEL, 6));
             libraryControls.addView(promptField, new LinearLayout.LayoutParams(-1, dp(36)));
             addPickRow("اعمل الصورة", () -> generateImage(promptField.getText().toString()), "");
+        } else if ("الشات".equals(section)) {
+            libraryBody.setText("اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.");
+            chatLog = new TextView(this);
+            chatLog.setTextColor(WHITE);
+            chatLog.setTextSize(13);
+            chatLog.setLineSpacing(dp(3), 1f);
+            chatLog.setTextIsSelectable(true);
+            libraryControls.addView(chatLog);
+            final android.widget.EditText chatField = new android.widget.EditText(this);
+            chatField.setHint("اعمل لي سكريبت عن…");
+            chatField.setTextColor(WHITE);
+            chatField.setHintTextColor(MUTED);
+            chatField.setTextSize(14);
+            chatField.setSingleLine(false);
+            chatField.setMaxLines(3);
+            chatField.setBackground(round(PANEL, 6));
+            libraryControls.addView(chatField, new LinearLayout.LayoutParams(-1, dp(52)));
+            addPickRow("ابعت", () -> routeChat(chatField.getText().toString()), "");
         } else if ("نصوص".equals(section)) {
             libraryBody.setText("النص اللي بيتكتب هنا هو اللي بيطلع في الفيديو.");
             addTextField("العنوان", headline, v -> headline = v);
@@ -380,6 +399,72 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
+    }
+
+    private void chatAppend(String line) {
+        if (chatLog == null) return;
+        String previous = chatLog.getText() == null ? "" : chatLog.getText().toString();
+        chatLog.setText(previous.isEmpty() ? line : previous + "\n\n" + line);
+    }
+
+    /**
+     * The chat is a router, not an assistant: the verb decides the action, and anything it cannot
+     * place gets one short question back instead of a guess.
+     */
+    private void routeChat(String raw) {
+        final String text = raw == null ? "" : raw.trim();
+        if (text.isEmpty()) {
+            status("اكتب طلبك الأول.");
+            return;
+        }
+        String lower = text.toLowerCase(Locale.ROOT);
+        if (lower.contains("صورة") || lower.contains("صور") || lower.contains("ارسم")) {
+            chatAppend("• " + text);
+            chatAppend("بجيب الصورة…");
+            generateImage(text);
+            return;
+        }
+        if (lower.contains("سكريبت") || lower.contains("سيناريو")) {
+            chatAppend("• " + text);
+            runChatAction(1, text);
+            return;
+        }
+        if (lower.contains("بوست") || lower.contains("منشور")) {
+            chatAppend("• " + text);
+            runChatAction(2, text);
+            return;
+        }
+        if (lower.contains("نشر") || lower.contains("انشر")) {
+            chatAppend("• " + text);
+            chatAppend("النشر من التطبيق لسه مش متاح. أقدر أعملك البوست جاهز وتنشره بنفسك.");
+            return;
+        }
+        chatAppend("• " + text);
+        chatAppend("عايز إيه بالظبط: صورة، سكريبت، ولا بوست؟");
+    }
+
+    private void runChatAction(final int kind, final String topic) {
+        chatAppend("بكتب…");
+        new Thread(() -> {
+            String answer = null;
+            String problem = null;
+            try {
+                answer = kind == 1 ? ChatRouter.script(this, topic) : ChatRouter.post(this, topic);
+            } catch (Exception error) {
+                problem = error.getMessage() == null || error.getMessage().trim().isEmpty()
+                        ? "مقدرتش أكلم Gemini دلوقتي. جرّب تاني."
+                        : error.getMessage();
+            }
+            final String result = answer;
+            final String failure = problem;
+            runOnUiThread(() -> {
+                if (failure != null) {
+                    chatAppend(failure);
+                    return;
+                }
+                chatAppend(result == null || result.trim().isEmpty() ? "مفيش رد. جرّب تاني." : result.trim());
+            });
+        }).start();
     }
 
     private void pickSticker() {
