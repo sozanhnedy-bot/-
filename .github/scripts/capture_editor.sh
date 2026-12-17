@@ -27,9 +27,9 @@ sleep 10
 # something real to blend. The empty state offers one labelled test tile across the video track;
 # the "+" at the far end of the track adds the next one.
 adb shell input tap 1200 785 || true
-sleep 3
+sleep 12
 adb shell input tap 170 785 || true
-sleep 3
+sleep 12
 
 shoot() {
   local name="$1" attempt
