@@ -1492,7 +1492,7 @@ public final class EditorActivity extends Activity {
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
         FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), -1);
         // RTL: zero is on the right, and the time axis starts where the label column ends.
-        playheadParams.gravity = Gravity.END;
+        playheadParams.gravity = Gravity.RIGHT;
         playheadParams.setMargins(0, 0, dp(120), 0);
         timelineFrame.addView(playhead, playheadParams);
 
@@ -1502,10 +1502,14 @@ public final class EditorActivity extends Activity {
         ruler.setPadding(0, 0, dp(112), 0);
         TextView zero = new TextView(this);
         zero.setText("00:00");
+        zero.setGravity(Gravity.CENTER);
+        zero.setPadding(0, 0, 0, 0);
         zero.setTextColor(MUTED);
         zero.setTextSize(11);
         TextView end = new TextView(this);
         end.setText("00:05");
+        end.setGravity(Gravity.CENTER);
+        end.setPadding(0, 0, 0, 0);
         end.setTextColor(MUTED);
         end.setTextSize(11);
         end.setGravity(Gravity.END);
@@ -1533,10 +1537,11 @@ public final class EditorActivity extends Activity {
             name.setBackground(round(INERT, 5));
             line.addView(name, new LinearLayout.LayoutParams(dp(46), dp(18)));
             final int track = i;
-            Button lock = new Button(this);
-            lock.setText("🔒");
-            lock.setAllCaps(false);
-            lock.setTextSize(10);
+            TextView lock = new TextView(this);
+            lock.setText("قفل");
+        lock.setGravity(Gravity.CENTER);
+        lock.setPadding(0, 0, 0, 0);
+            lock.setTextSize(9);
             lock.setBackground(round(INERT, 6));
             lock.setOnClickListener(v -> toggleLock(track));
             line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1549,19 +1554,21 @@ public final class EditorActivity extends Activity {
             // export. A visibility toggle for video needs a card-on/off flag the request does not
             // have yet, so it is absent rather than dead.
             if (i == 0) {
-                Button eye = new Button(this);
-                eye.setText("👁");
-                eye.setAllCaps(false);
-                eye.setTextSize(10);
+                TextView eye = new TextView(this);
+                eye.setText("عرض");
+        eye.setGravity(Gravity.CENTER);
+        eye.setPadding(0, 0, 0, 0);
+                eye.setTextSize(9);
                 eye.setBackground(round(INERT, 6));
                 eye.setOnClickListener(v -> toggleCardVisible());
                 line.addView(eye, new LinearLayout.LayoutParams(dp(30), dp(18)));
             }
             if (i >= 2) {
-                Button mute = new Button(this);
-                mute.setText("🔇");
-                mute.setAllCaps(false);
-                mute.setTextSize(10);
+                TextView mute = new TextView(this);
+                mute.setText("كتم");
+        mute.setGravity(Gravity.CENTER);
+        mute.setPadding(0, 0, 0, 0);
+                mute.setTextSize(9);
                 mute.setBackground(round(INERT, 6));
                 mute.setOnClickListener(v -> toggleTrackMute(track));
                 line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1586,73 +1593,82 @@ public final class EditorActivity extends Activity {
         LinearLayout tools = new LinearLayout(this);
         tools.setOrientation(LinearLayout.HORIZONTAL);
         tools.setGravity(Gravity.CENTER_VERTICAL);
-        Button undoButton = new Button(this);
+        TextView undoButton = new TextView(this);
         undoButton.setText("تراجع");
-        undoButton.setAllCaps(false);
+        undoButton.setGravity(Gravity.CENTER);
+        undoButton.setPadding(0, 0, 0, 0);
         undoButton.setTextColor(WHITE);
         undoButton.setTextSize(12);
         undoButton.setBackground(round(INERT, 8));
         undoButton.setOnClickListener(v -> undoStep());
         tools.addView(undoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
-        Button redoButton = new Button(this);
+        TextView redoButton = new TextView(this);
         redoButton.setText("إعادة");
-        redoButton.setAllCaps(false);
+        redoButton.setGravity(Gravity.CENTER);
+        redoButton.setPadding(0, 0, 0, 0);
         redoButton.setTextColor(WHITE);
         redoButton.setTextSize(12);
         redoButton.setBackground(round(INERT, 8));
         redoButton.setOnClickListener(v -> redoStep());
         tools.addView(redoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
-        Button deleteClip = new Button(this);
+        TextView deleteClip = new TextView(this);
         deleteClip.setText("حذف المقطع");
-        deleteClip.setAllCaps(false);
+        deleteClip.setGravity(Gravity.CENTER);
+        deleteClip.setPadding(0, 0, 0, 0);
         deleteClip.setTextColor(DARK);
         deleteClip.setTextSize(10);
         deleteClip.setBackground(round(RED, 8));
         deleteClip.setOnClickListener(v -> deleteSelectedClip());
         tools.addView(deleteClip, new LinearLayout.LayoutParams(dp(110), dp(26)));
-        Button moveLeft = new Button(this);
+        TextView moveLeft = new TextView(this);
         moveLeft.setText("◀");
-        moveLeft.setAllCaps(false);
+        moveLeft.setGravity(Gravity.CENTER);
+        moveLeft.setPadding(0, 0, 0, 0);
         moveLeft.setTextColor(WHITE);
         moveLeft.setTextSize(11);
         moveLeft.setBackground(round(INERT, 8));
         moveLeft.setOnClickListener(v -> moveSelected(-1));
         tools.addView(moveLeft, new LinearLayout.LayoutParams(dp(44), dp(26)));
-        Button moveRight = new Button(this);
+        TextView moveRight = new TextView(this);
         moveRight.setText("▶");
-        moveRight.setAllCaps(false);
+        moveRight.setGravity(Gravity.CENTER);
+        moveRight.setPadding(0, 0, 0, 0);
         moveRight.setTextColor(WHITE);
         moveRight.setTextSize(11);
         moveRight.setBackground(round(INERT, 8));
         moveRight.setOnClickListener(v -> moveSelected(1));
         tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
-        Button shorter = new Button(this);
+        TextView shorter = new TextView(this);
         shorter.setText("− ثانية");
-        shorter.setAllCaps(false);
+        shorter.setGravity(Gravity.CENTER);
+        shorter.setPadding(0, 0, 0, 0);
         shorter.setTextColor(WHITE);
         shorter.setTextSize(10);
         shorter.setBackground(round(INERT, 8));
         shorter.setOnClickListener(v -> trimSelected(-1000L));
         tools.addView(shorter, new LinearLayout.LayoutParams(dp(72), dp(26)));
-        Button startBack = new Button(this);
+        TextView startBack = new TextView(this);
         startBack.setText("البداية −");
-        startBack.setAllCaps(false);
+        startBack.setGravity(Gravity.CENTER);
+        startBack.setPadding(0, 0, 0, 0);
         startBack.setTextColor(WHITE);
         startBack.setTextSize(10);
         startBack.setBackground(round(INERT, 8));
         startBack.setOnClickListener(v -> moveStart(-1000L));
         tools.addView(startBack, new LinearLayout.LayoutParams(dp(74), dp(26)));
-        Button startForward = new Button(this);
+        TextView startForward = new TextView(this);
         startForward.setText("البداية +");
-        startForward.setAllCaps(false);
+        startForward.setGravity(Gravity.CENTER);
+        startForward.setPadding(0, 0, 0, 0);
         startForward.setTextColor(WHITE);
         startForward.setTextSize(10);
         startForward.setBackground(round(INERT, 8));
         startForward.setOnClickListener(v -> moveStart(1000L));
         tools.addView(startForward, new LinearLayout.LayoutParams(dp(74), dp(26)));
-        Button longer = new Button(this);
+        TextView longer = new TextView(this);
         longer.setText("+ ثانية");
-        longer.setAllCaps(false);
+        longer.setGravity(Gravity.CENTER);
+        longer.setPadding(0, 0, 0, 0);
         longer.setTextColor(WHITE);
         longer.setTextSize(10);
         longer.setBackground(round(INERT, 8));
@@ -2361,4 +2377,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-}
+            }
