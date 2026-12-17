@@ -1280,17 +1280,17 @@ public final class EditorActivity extends Activity {
         ratioChip.setOnClickListener(v -> cycleRatio());
         ratioChipRef = ratioChip;
         transport.addView(ratioChip, new LinearLayout.LayoutParams(dp(58), dp(28)));
-        Button play = new Button(this);
-        play.setText("▶");
-        play.setAllCaps(false);
-        play.setTextColor(DARK);
-        play.setTextSize(13);
-        play.setBackground(round(ACCENT, 8));
-        play.setOnClickListener(v -> {
+        Button playButton = new Button(this);
+        playButton.setText("▶");
+        playButton.setAllCaps(false);
+        playButton.setTextColor(DARK);
+        playButton.setTextSize(13);
+        playButton.setBackground(round(ACCENT, 8));
+        playButton.setOnClickListener(v -> {
             togglePlay();
-            play.setText(playing ? "■" : "▶");
+            playButton.setText(playing ? "■" : "▶");
         });
-        transport.addView(play, new LinearLayout.LayoutParams(dp(46), dp(30)));
+        transport.addView(playButton, new LinearLayout.LayoutParams(dp(46), dp(30)));
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
         transportInfo.setTextColor(MUTED);
@@ -2576,4 +2576,4 @@ public final class EditorActivity extends Activity {
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
         }
     }
-    }
+            }
