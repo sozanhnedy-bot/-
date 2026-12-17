@@ -107,11 +107,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
 
             List<File> videoSegments = new ArrayList<>();
             List<File> audioSegments = new ArrayList<>();
+            String overlayPath = request.getOverlayUri() == null ? null : readablePath(request.getOverlayUri());
             long completedDuration = 0L;
             for (MediaInput input : inputs) {
                 checkCancelled();
                 File video = new File(work, "video-" + input.index + ".mp4");
-                String videoCommand = segmentCommand(input, request, video);
+                String videoCommand = segmentCommand(input, request, video, overlayPath);
                 execute(videoCommand, "video segment " + (input.index + 1));
                 videoSegments.add(video);
 
@@ -226,15 +227,43 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         }
     }
 
-    private String segmentCommand(MediaInput input, VideoExportRequest request, File output) {
+    private String segmentCommand(MediaInput input, VideoExportRequest request, File output, String overlayPath) {
         StringBuilder command = new StringBuilder("-y ");
         if (input.image) command.append("-loop 1 -framerate ").append(FPS).append(" -t ")
                 .append(seconds(input.durationMs)).append(" -i ").append(q(input.path)).append(' ');
         else command.append("-i ").append(q(input.path)).append(" -t ").append(seconds(input.durationMs)).append(' ');
-        command.append("-vf ").append(q("scale=" + request.getWidth() + ":" + request.getHeight()
+        boolean applyOverlay = overlayPath != null && input.index == request.getOverlayTargetMediaIndex();
+        String base = "scale=" + request.getWidth() + ":" + request.getHeight()
                 + ":force_original_aspect_ratio=increase,crop=" + request.getWidth() + ":" + request.getHeight()
-                + ",setsar=1,fps=" + FPS + ",format=yuv420p"))
-                .append(" -an -c:v libx264 -preset ultrafast -b:v 6M -r ").append(FPS)
+                + ",setsar=1,fps=" + FPS + ",format=yuv420p";
+        if (applyOverlay) {
+            boolean overlayImage = isImage(request.getOverlayUri());
+            if (overlayImage) command.append("-loop 1 -framerate ").append(FPS).append(" -t ")
+                    .append(seconds(input.durationMs)).append(" -i ").append(q(overlayPath)).append(' ');
+            else command.append("-stream_loop -1 -i ").append(q(overlayPath)).append(' ');
+            String opacity = String.format(Locale.US, "%.3f", request.getOverlayOpacity() / 100.0);
+            String overlayFilter;
+            if (request.getOverlayBlendMode() == VideoExportRequest.OverlayBlendMode.NORMAL) {
+                overlayFilter = "[1:v]scale=" + request.getWidth() + ":" + request.getHeight()
+                        + ":force_original_aspect_ratio=decrease,setsar=1,fps=" + FPS
+                        + ",format=rgba,colorchannelmixer=aa=" + opacity + "[ov];[0:v]" + base
+                        + "[base];[base][ov]overlay=(W-w)/2:(H-h)/2:shortest=1,format=yuv420p[vout]";
+            } else {
+                String mode = request.getOverlayBlendMode().name().toLowerCase(Locale.ROOT);
+                overlayFilter = "[0:v]" + base + ",format=rgba,split[baseblend][baseout];[1:v]format=rgba,scale="
+                        + request.getWidth() + ":" + request.getHeight()
+                        + ":force_original_aspect_ratio=decrease,pad=" + request.getWidth() + ":" + request.getHeight()
+                        + ":(ow-iw)/2:(oh-ih)/2:color=black@0,format=rgba,setsar=1,fps=" + FPS
+                        + ",split[ovcolor][ovalpha];[baseblend]format=rgb24[base_rgb];[ovcolor]format=rgb24[ov_rgb];"
+                        + "[base_rgb][ov_rgb]blend=all_mode=" + mode + ":all_opacity=1[mixed];"
+                        + "[ovalpha]alphaextract,lut=val*" + opacity + "[mask];[mixed][mask]alphamerge[blendrgba];"
+                        + "[baseout][blendrgba]overlay=0:0:shortest=1,format=yuv420p[vout]";
+            }
+            command.append("-filter_complex ").append(q(overlayFilter)).append(" -map ").append(q("[vout]")).append(' ');
+        } else {
+            command.append("-vf ").append(q(base)).append(' ');
+        }
+        command.append("-an -c:v libx264 -preset ultrafast -b:v 6M -r ").append(FPS)
                 .append(" -t ").append(seconds(input.durationMs))
                 .append(" -movflags +faststart ").append(q(output.getAbsolutePath()));
         return command.toString();

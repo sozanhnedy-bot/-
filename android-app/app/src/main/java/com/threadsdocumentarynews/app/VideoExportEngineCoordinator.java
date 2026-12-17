@@ -102,6 +102,11 @@ public final class VideoExportEngineCoordinator implements VideoExportEngine {
 
     private void startFallback(long jobGeneration, Exception primaryError) {
         if (!isCurrent(jobGeneration) || fallbackStarted) return;
+        if (activeRequest.getOverlayUri() != null) {
+            fail(jobGeneration, combineErrors(primaryError,
+                    new IllegalStateException("Blend export requires FFmpegKit; the Media3 fallback does not support image layers.")));
+            return;
+        }
         fallbackStarted = true;
         deleteQuietly(primaryOutput);
         primaryOutput = null;

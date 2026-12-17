@@ -1,6 +1,12 @@
 name: Android pull request checks
 
 on:
+  push:
+    branches:
+      - youtube-lab-cloud-management
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android-build.yml'
   pull_request:
     paths:
       - 'android-app/**'
@@ -29,13 +35,17 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download FFmpegKitNext Maven repository
-        uses: actions/download-artifact@v8
+        uses: dawidd6/action-download-artifact@v6
         with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
           name: ffmpeg-kit-next-9.0.2-android-arm64
+          check_artifacts: true
+          search_artifacts: true
           path: android-app/ffmpegkitnext-maven
-          repository: ${{ github.repository }}
-          run-id: 43064503988
-          github-token: ${{ github.token }}
+          if_no_artifact_found: fail
 
       - name: Set up Java 21
         uses: actions/setup-java@v6
@@ -65,3 +75,11 @@ jobs:
       - name: Assemble debug APK for compile verification
         working-directory: android-app
         run: ./gradlew --no-daemon assembleDebug
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: World-News-Android-debug
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 90

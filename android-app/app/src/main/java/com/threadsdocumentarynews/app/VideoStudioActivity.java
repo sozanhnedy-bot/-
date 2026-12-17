@@ -29,6 +29,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -58,6 +59,7 @@ public final class VideoStudioActivity extends Activity {
     private static final int PICK_AUDIO = 5202;
     private static final int SAVE_VIDEO = 5203;
     private static final int PICK_MUSIC = 5204;
+    private static final int PICK_BLEND_OVERLAY = 5205;
     private static final int GOLD = Color.rgb(255, 187, 54);
     private static final int BG = Color.rgb(8, 9, 13);
     private static final int CARD = Color.rgb(20, 21, 27);
@@ -66,6 +68,8 @@ public final class VideoStudioActivity extends Activity {
     private static final int RED = Color.rgb(255, 130, 115);
 
     private final ArrayList<Uri> mediaUris = new ArrayList<>();
+    private LinearLayout clipTrack;
+    private int selectedMediaIndex = -1;
     private EditText titleInput;
     private EditText captionInput;
     private EditText tickerInput;
@@ -85,11 +89,16 @@ public final class VideoStudioActivity extends Activity {
     private Button testAudioButton;
     private Button testMusicButton;
     private Spinner musicVolumeSpinner;
+    private Spinner blendModeSpinner;
+    private Spinner blendTargetSpinner;
+    private Spinner blendOpacitySpinner;
+    private TextView blendOverlayName;
     private FrameLayout previewFrame;
     private VideoView videoView;
     private ImageView imageView;
     private Uri audioUri;
     private Uri musicUri;
+    private Uri blendOverlayUri;
     private File outputFile;
     private boolean exporting;
     private MediaPlayer audioTester;
@@ -104,10 +113,35 @@ public final class VideoStudioActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
-        TextView header = text("استوديو الفيديو", 21, WHITE, true);
-        header.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        header.setPadding(dp(20), dp(12), dp(20), dp(12));
-        root.addView(header, new LinearLayout.LayoutParams(-1, dp(58)));
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(14), dp(5), dp(14), dp(5));
+        TextView title = text("استوديو الفيديو", 20, WHITE, true);
+        title.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        header.addView(title, new LinearLayout.LayoutParams(0, dp(50), 1f));
+        Button topExport = button("تصدير MP4");
+        topExport.setOnClickListener(v -> buildVideo());
+        header.addView(topExport, params(-2, dp(42), 0, 0, 0, 0));
+        root.addView(header, new LinearLayout.LayoutParams(-1, dp(56)));
+
+        HorizontalScrollView toolScroll = new HorizontalScrollView(this);
+        toolScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout toolRail = new LinearLayout(this);
+        toolRail.setPadding(dp(10), dp(4), dp(10), dp(8));
+        String[][] tools = {
+                {"وسائط", "media"}, {"صوت", "audio"}, {"نص", "text"},
+                {"كابشنز", "captions"}, {"Blend", "blend"},
+                {"قوالب حركة", "motion"}, {"تصدير", "export"}
+        };
+        for (String[] tool : tools) {
+            Button item = secondaryButton(tool[0]);
+            item.setPadding(dp(15), 0, dp(15), 0);
+            LinearLayout.LayoutParams itemParams = params(-2, dp(40), 0, 0, 6, 0);
+            toolRail.addView(item, itemParams);
+            item.setOnClickListener(v -> activateTool(tool[1]));
+        }
+        toolScroll.addView(toolRail);
+        root.addView(toolScroll, new LinearLayout.LayoutParams(-1, dp(50)));
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
@@ -124,7 +158,7 @@ public final class VideoStudioActivity extends Activity {
         form.addView(licenseButton, params(-1, dp(42), 0, 0, 0, 8));
         licenseButton.setOnClickListener(v -> showFfmpegLicenseNotice());
         addLabel(form, "نوع النشرة");
-        templateModeSpinner = spinner(new String[]{"أخبار عاجلة", "أخبار عادية"});
+        templateModeSpinner = spinner(new String[]{"موشن عاجل — نبضات وشريط متحرك", "موشن إخباري — بطاقة وشريط متحرك"});
         form.addView(templateModeSpinner, params(-1, dp(48), 0, 4, 0, 8));
         addLabel(form, "ألوان القالب");
         colorPaletteSpinner = spinner(new String[]{
@@ -156,7 +190,9 @@ public final class VideoStudioActivity extends Activity {
         form.addView(clearMedia, params(-1, dp(44), 0, 0, 0, 6));
         clearMedia.setOnClickListener(v -> {
             mediaUris.clear();
+            selectedMediaIndex = -1;
             updateMediaList();
+            refreshBlendTargets();
             clearPreview();
             setStatus("تم مسح الوسائط المحددة.", MUTED);
         });
@@ -164,6 +200,19 @@ public final class VideoStudioActivity extends Activity {
         mediaList.setPadding(dp(12), dp(9), dp(12), dp(9));
         mediaList.setBackgroundColor(Color.rgb(27, 28, 35));
         form.addView(mediaList, params(-1, -2, 0, 0, 0, 10));
+
+        addLabel(form, "Blend — طبقة صورة أو ملصق فوق المقطع");
+        Button pickBlendOverlay = secondaryButton("اختيار صورة/ملصق للطبقة");
+        form.addView(pickBlendOverlay, params(-1, dp(46), 0, 4, 0, 4));
+        pickBlendOverlay.setOnClickListener(v -> openBlendOverlayPicker());
+        blendOverlayName = text("لم تُضف طبقة مزج بعد.", 12, MUTED, false);
+        form.addView(blendOverlayName, params(-1, -2, 0, 0, 0, 5));
+        blendTargetSpinner = spinner(new String[]{"اختر المقطع بعد إضافة الوسائط"});
+        form.addView(blendTargetSpinner, params(-1, dp(44), 0, 0, 0, 5));
+        blendModeSpinner = spinner(new String[]{"Normal — عادي", "Multiply — أغمق", "Screen — أفتح", "Overlay — تباين"});
+        form.addView(blendModeSpinner, params(-1, dp(44), 0, 0, 0, 5));
+        blendOpacitySpinner = spinner(new String[]{"شفافية الطبقة 100%", "شفافية الطبقة 75%", "شفافية الطبقة 50%", "شفافية الطبقة 25%"});
+        form.addView(blendOpacitySpinner, params(-1, dp(44), 0, 0, 0, 8));
 
         addLabel(form, "مدة عرض كل صورة");
         String[] durations = new String[29];
@@ -201,8 +250,6 @@ public final class VideoStudioActivity extends Activity {
         testMusicButton.setEnabled(false);
         form.addView(testMusicButton, params(-1, dp(44), 0, 0, 0, 0));
         testMusicButton.setOnClickListener(v -> testSelectedMusic());
-        content.addView(form, params(-1, -2, 0, 0, 0, 12));
-
         LinearLayout previewCard = card();
         addText(previewCard, "اختبار ومعاينة الفيديو", 18, WHITE, true, 0, 5);
         addText(previewCard, "اختبر أول ملف محدد، ثم راجع الفيديو النهائي هنا بعد التصدير.", 13, MUTED, false, 0, 8);
@@ -242,7 +289,9 @@ public final class VideoStudioActivity extends Activity {
         saveButton.setEnabled(false);
         previewCard.addView(saveButton, params(-1, dp(50), 0, 0, 0, 0));
         saveButton.setOnClickListener(v -> saveOutput());
-        content.addView(previewCard, params(-1, -2, 0, 0, 0, 0));
+        content.addView(previewCard, params(-1, -2, 0, 0, 0, 10));
+        content.addView(buildTimelineCard(), params(-1, -2, 0, 0, 0, 10));
+        content.addView(form, params(-1, -2, 0, 0, 0, 12));
         setContentView(root);
         String incomingTitle = getIntent().getStringExtra(EXTRA_TREND_TITLE);
         if (incomingTitle != null && !incomingTitle.trim().isEmpty()) titleInput.setText(incomingTitle.trim());
@@ -290,6 +339,14 @@ public final class VideoStudioActivity extends Activity {
         startActivityForResult(intent, PICK_MUSIC);
     }
 
+    private void openBlendOverlayPicker() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("image/*");
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        startActivityForResult(intent, PICK_BLEND_OVERLAY);
+    }
+
     @Override protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode != RESULT_OK || data == null) return;
@@ -301,6 +358,19 @@ public final class VideoStudioActivity extends Activity {
                 addPickedUri(data.getData(), flags);
             }
             updateMediaList();
+            refreshBlendTargets();
+        } else if (requestCode == PICK_BLEND_OVERLAY && data.getData() != null) {
+            Uri picked = data.getData();
+            String mime = getContentResolver().getType(picked);
+            if (mime != null && mime.startsWith("image/")) {
+                blendOverlayUri = picked;
+                persistReadPermission(picked, data.getFlags());
+                blendOverlayName.setText("طبقة المزج: " + displayName(picked));
+                blendOverlayName.setTextColor(GOLD);
+                setStatus("اخترت طبقة المزج. حدّد المقطع ووضع المزج قبل التصدير.", GOLD);
+            } else {
+                setStatus("طبقة Blend تحتاج ملف صورة أو ملصق.", RED);
+            }
         } else if (requestCode == PICK_AUDIO) {
             audioUri = data.getData();
             if (audioUri != null) {
@@ -329,6 +399,7 @@ public final class VideoStudioActivity extends Activity {
         String type = getContentResolver().getType(uri);
         if (type == null || (!type.startsWith("image/") && !type.startsWith("video/"))) return;
         persistReadPermission(uri, flags);
+        if (mediaUris.isEmpty()) selectedMediaIndex = 0;
         mediaUris.add(uri);
     }
 
@@ -339,10 +410,31 @@ public final class VideoStudioActivity extends Activity {
         } catch (SecurityException ignored) { }
     }
 
+    private void refreshBlendTargets() {
+        if (blendTargetSpinner == null) return;
+        String[] targets;
+        if (mediaUris.isEmpty()) {
+            targets = new String[]{"اختر المقاطع أولًا"};
+        } else {
+            targets = new String[mediaUris.size()];
+            for (int i = 0; i < mediaUris.size(); i++) {
+                targets[i] = (i + 1) + " — " + displayName(mediaUris.get(i));
+            }
+        }
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, targets);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        blendTargetSpinner.setAdapter(adapter);
+        if (!mediaUris.isEmpty()) {
+            int target = selectedMediaIndex >= 0 ? selectedMediaIndex : 0;
+            blendTargetSpinner.setSelection(Math.min(target, mediaUris.size() - 1));
+        }
+    }
+
     private void updateMediaList() {
         if (mediaUris.isEmpty()) {
             mediaList.setText("لم تُختر صور أو مقاطع بعد.");
             mediaList.setTextColor(MUTED);
+            if (clipTrack != null) clipTrack.removeAllViews();
             return;
         }
         StringBuilder names = new StringBuilder("الملفات المختارة بالترتيب:\n");
@@ -351,6 +443,78 @@ public final class VideoStudioActivity extends Activity {
         }
         mediaList.setText(names.toString().trim());
         mediaList.setTextColor(WHITE);
+        if (clipTrack != null) {
+            clipTrack.removeAllViews();
+            for (int i = 0; i < mediaUris.size(); i++) {
+                final int index = i;
+                Button clip = secondaryButton((i == selectedMediaIndex ? "● " : "") + displayName(mediaUris.get(i)));
+                clip.setTextColor(i == selectedMediaIndex ? Color.BLACK : WHITE);
+                clip.setBackgroundColor(i == selectedMediaIndex ? GOLD : Color.rgb(47, 53, 75));
+                clip.setMaxWidth(dp(180));
+                clip.setSingleLine(true);
+                clip.setEllipsize(TextUtils.TruncateAt.END);
+                clipTrack.addView(clip, params(dp(150), dp(46), 0, 0, 7, 0));
+                clip.setOnClickListener(v -> previewMediaAt(index));
+            }
+        }
+    }
+
+    private LinearLayout buildTimelineCard() {
+        LinearLayout timeline = card();
+        LinearLayout heading = new LinearLayout(this);
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        TextView label = text("المسارات", 17, WHITE, true);
+        heading.addView(label, new LinearLayout.LayoutParams(0, dp(32), 1f));
+        heading.addView(text("اسحب أفقيًا للتنقل بين المقاطع", 11, MUTED, false));
+        timeline.addView(heading);
+        addText(timeline, "V1  •  فيديو / صور", 12, MUTED, true, 5, 3);
+        HorizontalScrollView clipsScroll = new HorizontalScrollView(this);
+        clipsScroll.setHorizontalScrollBarEnabled(false);
+        clipTrack = new LinearLayout(this);
+        clipTrack.setOrientation(LinearLayout.HORIZONTAL);
+        clipsScroll.addView(clipTrack);
+        timeline.addView(clipsScroll, params(-1, dp(52), 0, 0, 0, 6));
+        addTimelineLabel(timeline, "T1", "نص وكابشنز", "#6c58a5");
+        addTimelineLabel(timeline, "A1", "موسيقى خلفية", "#155c91");
+        addTimelineLabel(timeline, "A2", "تعليق الراوي", "#087f5b");
+        updateMediaList();
+        return timeline;
+    }
+
+    private void addTimelineLabel(LinearLayout parent, String track, String title, String color) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView trackName = text(track, 11, MUTED, true);
+        trackName.setGravity(Gravity.CENTER);
+        row.addView(trackName, params(dp(34), dp(28), 0, 0, 7, 0));
+        TextView block = text(title, 12, WHITE, true);
+        block.setSingleLine(true);
+        block.setPadding(dp(10), 0, dp(10), 0);
+        block.setBackgroundColor(Color.parseColor(color));
+        row.addView(block, new LinearLayout.LayoutParams(0, dp(28), 1f));
+        parent.addView(row, params(-1, dp(28), 0, 3, 0, 3));
+    }
+
+    private void activateTool(String tool) {
+        switch (tool) {
+            case "media": openMediaPicker(); break;
+            case "audio": openAudioPicker(); break;
+            case "text":
+                titleInput.requestFocus();
+                titleInput.setSelection(titleInput.length());
+                break;
+            case "captions":
+                captionInput.requestFocus();
+                captionInput.setSelection(captionInput.length());
+                break;
+            case "motion": templateModeSpinner.performClick(); break;
+            case "export": buildVideo(); break;
+            case "blend":
+                if (blendOverlayUri == null) openBlendOverlayPicker();
+                else blendModeSpinner.performClick();
+                break;
+            default: break;
+        }
     }
 
     private void previewFirstMedia() {
@@ -358,7 +522,15 @@ public final class VideoStudioActivity extends Activity {
             setStatus("اختر صورة أو فيديو أولًا لاختباره.", RED);
             return;
         }
-        Uri uri = mediaUris.get(0);
+        previewMediaAt(0);
+    }
+
+    private void previewMediaAt(int index) {
+        if (index < 0 || index >= mediaUris.size()) return;
+        selectedMediaIndex = index;
+        updateMediaList();
+        refreshBlendTargets();
+        Uri uri = mediaUris.get(index);
         String type = getContentResolver().getType(uri);
         stopVideo();
         if (type != null && type.startsWith("image/")) {
@@ -451,6 +623,9 @@ public final class VideoStudioActivity extends Activity {
             String lowerThird = captionInput == null ? "" : compactText(captionInput.getText().toString(), 120);
             String ticker = tickerInput == null ? "" : compactText(tickerInput.getText().toString(), 120);
             int colorPalette = colorPaletteSpinner == null ? 0 : colorPaletteSpinner.getSelectedItemPosition();
+            int overlayTarget = blendTargetSpinner == null ? -1 : blendTargetSpinner.getSelectedItemPosition();
+            VideoExportRequest.OverlayBlendMode blendMode = selectedBlendMode();
+            int blendOpacity = selectedBlendOpacity();
 
             File directory = getExternalFilesDir(Environment.DIRECTORY_MOVIES);
             if (directory == null) directory = getFilesDir();
@@ -462,7 +637,8 @@ public final class VideoStudioActivity extends Activity {
 
             VideoExportRequest request = new VideoExportRequest(
                     mediaUris, audioUri, musicUri, headline, lowerThird, ticker,
-                    outputFile, width, height, imageSeconds, selectedMusicGain(), breakingNews, colorPalette);
+                    outputFile, width, height, imageSeconds, selectedMusicGain(), breakingNews, colorPalette,
+                    blendOverlayUri, overlayTarget, blendMode, blendOpacity);
 
             VideoExportEngine media3Fallback = new Media3VideoExportEngine(this, durationsUs ->
                     new NewsroomCanvasOverlay(headline, lowerThird, ticker, durationsUs, breakingNews, colorPalette));
@@ -538,6 +714,26 @@ public final class VideoStudioActivity extends Activity {
     private float selectedMusicGain() {
         int position = musicVolumeSpinner == null ? 1 : musicVolumeSpinner.getSelectedItemPosition();
         return position == 0 ? 0.10f : position == 2 ? 0.28f : 0.18f;
+    }
+
+    private VideoExportRequest.OverlayBlendMode selectedBlendMode() {
+        int position = blendModeSpinner == null ? 0 : blendModeSpinner.getSelectedItemPosition();
+        switch (position) {
+            case 1: return VideoExportRequest.OverlayBlendMode.MULTIPLY;
+            case 2: return VideoExportRequest.OverlayBlendMode.SCREEN;
+            case 3: return VideoExportRequest.OverlayBlendMode.OVERLAY;
+            default: return VideoExportRequest.OverlayBlendMode.NORMAL;
+        }
+    }
+
+    private int selectedBlendOpacity() {
+        int position = blendOpacitySpinner == null ? 0 : blendOpacitySpinner.getSelectedItemPosition();
+        switch (position) {
+            case 1: return 75;
+            case 2: return 50;
+            case 3: return 25;
+            default: return 100;
+        }
     }
 
     private long getMediaDurationMs(Uri uri) {
