@@ -24,6 +24,17 @@ API = "https://commons.wikimedia.org/w/api.php"
 USER_AGENT = "WorldNewsImageResearch/1.1 (https://sozanhnedy-bot.github.io/-/; editorial image licensing contact)"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 ALLOWED_MIMES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
+# A valid licence proves the file may be reused, not that it shows the story. Files whose
+# own title or description say they show a stand-in, a likeness or an artwork are rejected:
+# a lookalike credited correctly still misleads the reader about who is in the picture.
+DISQUALIFYING_TOKENS = {
+    "impersonator", "impersonators", "impersonation", "lookalike", "lookalikes",
+    "lookalike", "imitator", "cosplay", "costume", "costumed", "mask", "masks",
+    "statue", "statues", "waxwork", "waxworks", "caricature", "caricatures",
+    "cartoon", "cartoons", "puppet", "puppets", "doll", "dolls", "toy", "toys",
+    "lego", "graffiti", "mural", "murals", "painting", "paintings", "drawing",
+    "sketch", "illustration", "reenactment", "re-enactment", "replica",
+}
 STOP_WORDS = {
     "من", "في", "على", "إلى", "عن", "مع", "هذا", "هذه", "ذلك", "التي", "الذي",
     "بعد", "قبل", "بين", "خلال", "حول", "أمام", "ضمن", "عبر", "أكثر", "أقل",
@@ -155,6 +166,10 @@ def candidate_metadata(page: dict, story_tokens: set[str], query_tokens: set[str
     description = value("ImageDescription")
     object_name = value("ObjectName")
     searchable = tokens(file_title + " " + description + " " + object_name)
+    # Licence and subject are separate tests: reject anything whose own metadata says it
+    # is a stand-in or an artwork, then require the subject match below.
+    if DISQUALIFYING_TOKENS & searchable:
+        return None
     overlap = story_tokens & searchable
     query_overlap = (query_tokens or set()) & searchable
     # Two independent subject terms are required; a shared surname alone is not enough.
