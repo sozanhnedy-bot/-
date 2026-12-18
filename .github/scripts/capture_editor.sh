@@ -204,10 +204,6 @@ chat_order() {
   for _ in $(seq 1 60); do adb shell input keyevent 67 || true; done
   adb shell input text "$text" || true
   sleep 2
-  # ESC dismisses the IME without the activity handling BACK. It is the one dismissal path that
-  # cannot leave the app, which is what a BACK press did (the avatar shot came back as the launcher).
-  adb shell input keyevent 111 || true
-  sleep 2
   sleep 2
   sleep 2
   # The send button sits just above the keyboard at this point. A BACK press to "close the keyboard"
@@ -224,7 +220,9 @@ chat_order() {
   coords=$(python3 /tmp/find_text.py "ابعت" 2>/dev/null)
   echo "field before send: [$before_text] button at: [${coords:-not found}]"
   [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-before-send.xml
-  # Enter sends now (IME_ACTION_SEND plus an editor-action listener), so the tap is only a fallback.
+  # Enter sends: the field is single-line with IME_ACTION_SEND and an editor-action listener, so
+  # no tap and no keyboard dismissal is needed. ESC is gone from this script on purpose: on Android
+  # it behaves as BACK and closed the activity, which is why the blend shot came back portrait.
   adb shell input keyevent 66 || true
   sleep 3
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
@@ -260,8 +258,10 @@ chat_order() {
     echo "after ENTER: [$after_text]"
   fi
   [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-after-send.xml
-  if [ -z "$after_text" ]; then
-    echo "the field is empty, so the order went out"
+  if [ -z "$after_text" ] && [ -n "$before_text" ]; then
+    echo "the field went from [$before_text] to empty, so the order went out"
+  elif [ -z "$before_text" ]; then
+    echo "::warning::the field was already empty before the send, so this proves nothing"
   else
     echo "::warning::the field still holds [$after_text], so this order did not go out"
   fi
@@ -305,6 +305,8 @@ adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -6 || true
 
 # The blend proof: pick the second clip as a full-frame layer, set screen mode, export again. Same
 # two clips, same duration, different bytes - that is what proves two layers were really mixed.
+tap_text "✕  إغلاق" || true
+sleep 2
 tap_text "تأثيرات" || true
 sleep 3
 tap_text "دمج: المقطع ده طبقة" || true
