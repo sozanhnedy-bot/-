@@ -12,6 +12,25 @@ FAILED=0
 timeout 30 adb wait-for-device || true
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 
+# Prove the thing on the device is the same bytes that were published: pull the installed APK
+# back and compare its hash with the file we built and released.
+INSTALLED_PATH=$(adb shell pm path com.worldnews.newsapp 2>/dev/null | sed 's/package://' | tr -d '\r' | head -1)
+if [ -n "$INSTALLED_PATH" ]; then
+  adb pull "$INSTALLED_PATH" installed.apk >/dev/null 2>&1 || true
+  if [ -s installed.apk ]; then
+    BUILT=$(sha256sum "$APK" | cut -d' ' -f1)
+    ON_DEVICE=$(sha256sum installed.apk | cut -d' ' -f1)
+    echo "APK sha256 built:     $BUILT"
+    echo "APK sha256 on device: $ON_DEVICE"
+    if [ "$BUILT" = "$ON_DEVICE" ]; then
+      echo "the installed app is exactly the published file"
+    else
+      echo "::error::the installed app is not the published file"
+      FAILED=1
+    fi
+  fi
+fi
+
 # Hide the system's own error dialogs before the app starts. An ANR or crash dialog from the
 # launcher would sit over the app in every screenshot. This hides the dialog, not the evidence:
 # logcat is still captured below and the crash check still fails the run.
