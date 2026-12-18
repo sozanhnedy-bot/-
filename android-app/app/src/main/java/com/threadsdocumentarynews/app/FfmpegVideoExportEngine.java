@@ -125,6 +125,17 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 totalMs += durationMs;
             }
             if (totalMs <= 0L) throw new IllegalStateException("The selected media has no duration.");
+            // One line, so the device's own log answers what the engine was actually handed: how many
+            // clips, which files, and how long the graph should run. Three clips exported as one
+            // 3.07s file with three clips on the timeline, and this is the number that settles why.
+            android.util.Log.i("WorldNewsEditor", "export inputs=" + inputs.size()
+                    + " uris=" + request.getMediaUris().size()
+                    + " totalMs=" + totalMs
+                    + " transitionMs=" + request.getTransitionMs());
+            for (MediaInput logged : inputs) {
+                android.util.Log.i("WorldNewsEditor", "export input " + logged.index + " -> " + logged.path
+                        + " (" + logged.durationMs + "ms, image=" + logged.image + ")");
+            }
 
             // One encode, not two: every source goes into a single ffmpeg pass that scales and
             // trims each input, concatenates them in the filter graph, lays the card overlay on top
