@@ -103,6 +103,8 @@ public final class EditorActivity extends Activity {
     /** A voice note recorded in the chat, used as the audio for an avatar order. */
     private Uri chatAudioUri;
     private TextView transportTime;
+    private TextView timeStartLabel;
+    private TextView timeEndLabel;
     private long playheadMs;
     private boolean playing;
     private final android.os.Handler tickHandler =
@@ -834,6 +836,15 @@ public final class EditorActivity extends Activity {
             if (stickerUri == null) {
                 libraryBody.setText("التراكب دلوقتي بيشتغل بصورة فوق الفيديو. تراكب فيديو على فيديو محتاج شغل في المحرك ولسه مش في البناء ده.");
             }
+        } else if ("قص".equals(section)) {
+            libraryBody.setText("المقطع المتحدد: الطول والبداية والترتيب. اضغط مطوّلاً على أي مقطع في الشريط.");
+            addPickRow("أطول ثانية", () -> trimSelected(1000L), "");
+            addPickRow("أقصر ثانية", () -> trimSelected(-1000L), "");
+            addPickRow("البداية بعد ثانية", () -> moveStart(1000L), "");
+            addPickRow("البداية قبل ثانية", () -> moveStart(-1000L), "");
+            addPickRow("قدّم المقطع", () -> moveSelected(1), "");
+            addPickRow("أخّر المقطع", () -> moveSelected(-1), "");
+            addPickRow("حذف المقطع", () -> deleteSelectedClip(), "");
         } else if ("انتقالات".equals(section)) {
             libraryBody.setText("الانتقالات لسه مش في البناء ده. مش هنحط زرار مش شغال.");
         } else {
@@ -1948,232 +1959,53 @@ public final class EditorActivity extends Activity {
         status("تحسين تلقائي على كل المقاطع.");
     }
 
+    /**
+     * One strip, the way his picture has it: a time line above, then a single row of the clip's own
+     * thumbnails with the playhead drawn over it and a «+» tile at the end. The four labelled track
+     * rows, the lock chips and the row of trim buttons are gone; trimming moved to a long press on
+     * the clip, which opens a sheet, because his screen has no room for a button row under the strip.
+     */
     private android.view.View buildTimeline() {
-        LinearLayout strip = new LinearLayout(this);
-        strip.setOrientation(LinearLayout.VERTICAL);
-        strip.setBackground(round(CHROME, 10));
-        strip.setPadding(dp(8), dp(4), dp(8), dp(4));
         FrameLayout timelineFrame = new FrameLayout(this);
-        timelineFrame.addView(strip, new FrameLayout.LayoutParams(-1, -1));
-        View playhead = new View(this);
-        playheadView = playhead;
-        playhead.setBackgroundColor(Color.rgb(255, 82, 82));
-        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(94));
-        // RTL: zero is on the right, and the time axis starts where the label column ends.
-        playheadParams.gravity = Gravity.TOP | Gravity.RIGHT;
-        playheadParams.setMargins(0, 0, dp(120), 0);
+        timelineFrame.setBackground(round(CHROME, 10));
+
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setPadding(dp(10), dp(5), dp(10), dp(7));
 
         LinearLayout ruler = new LinearLayout(this);
         ruler.setOrientation(LinearLayout.HORIZONTAL);
-        // The track labels own the right-hand column; keep the tick numbers out of it.
-        ruler.setPadding(0, 0, dp(128), 0);
-        TextView zero = new TextView(this);
-        zero.setText("00:00");
-        zero.setGravity(Gravity.CENTER);
-        zero.setPadding(0, 0, 0, 0);
-        zero.setTextColor(MUTED);
-        zero.setTextSize(13);
-        TextView end = new TextView(this);
-        end.setText("00:05");
-        end.setGravity(Gravity.CENTER);
-        end.setPadding(0, 0, 0, 0);
-        end.setTextColor(MUTED);
-        end.setTextSize(13);
-        end.setGravity(Gravity.END);
-        ruler.addView(zero, new LinearLayout.LayoutParams(-2, -2));
-        for (String tick : new String[]{"00:02", "00:03", "00:04"}) {
-            TextView label = new TextView(this);
-            label.setText(tick);
-            label.setTextColor(MUTED);
-            label.setTextSize(13);
-            label.setGravity(Gravity.CENTER);
-            ruler.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
-        }
-        ruler.addView(end, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout grid = new LinearLayout(this);
-        grid.setOrientation(LinearLayout.VERTICAL);
-        grid.addView(ruler, new LinearLayout.LayoutParams(-1, dp(18)));
+        ruler.setGravity(Gravity.CENTER_VERTICAL);
+        timeStartLabel = new TextView(this);
+        timeStartLabel.setText("00:00");
+        timeStartLabel.setTextColor(MUTED);
+        timeStartLabel.setTextSize(12);
+        ruler.addView(timeStartLabel, new LinearLayout.LayoutParams(-2, -2));
+        TextView rulerSpacer = new TextView(this);
+        ruler.addView(rulerSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
+        timeEndLabel = new TextView(this);
+        timeEndLabel.setText("00:00");
+        timeEndLabel.setTextColor(MUTED);
+        timeEndLabel.setTextSize(12);
+        ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(-2, -2));
+        column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(16)));
 
-        for (int i = 0; i < TRACKS.length; i++) {
-            LinearLayout line = new LinearLayout(this);
-            line.setOrientation(LinearLayout.HORIZONTAL);
-            line.setGravity(Gravity.CENTER_VERTICAL);
-            TextView name = new TextView(this);
-            name.setText(TRACKS[i]);
-            name.setTextColor(WHITE);
-            name.setTextSize(13);
-            name.setGravity(Gravity.CENTER);
-            name.setBackground(round(INERT, 5));
-            line.addView(name, new LinearLayout.LayoutParams(dp(46), dp(18)));
-            final int track = i;
-            TextView lock = new TextView(this);
-            lock.setText("قفل");
-        lock.setGravity(Gravity.CENTER);
-        lock.setPadding(0, 0, 0, 0);
-            lock.setTextSize(12);
-            lock.setBackground(round(INERT, 6));
-            lock.setOnClickListener(v -> toggleLock(track));
-            line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(18)));
-            if (i == 1) {
-                // The text track has no eye and no mute, but it keeps their width so the bars line up.
-                View slot = new View(this);
-                line.addView(slot, new LinearLayout.LayoutParams(dp(30), dp(18)));
-            }
-            // Only the audio tracks carry a mute, because only they can really be silenced in the
-            // export. A visibility toggle for video needs a card-on/off flag the request does not
-            // have yet, so it is absent rather than dead.
-            if (i == 0) {
-                TextView eye = new TextView(this);
-                eye.setText("عرض");
-        eye.setGravity(Gravity.CENTER);
-        eye.setPadding(0, 0, 0, 0);
-                eye.setTextSize(12);
-                eye.setBackground(round(INERT, 6));
-                eye.setOnClickListener(v -> toggleCardVisible());
-                line.addView(eye, new LinearLayout.LayoutParams(dp(30), dp(18)));
-            }
-            if (i >= 2) {
-                TextView mute = new TextView(this);
-                mute.setText("كتم");
-        mute.setGravity(Gravity.CENTER);
-        mute.setPadding(0, 0, 0, 0);
-                mute.setTextSize(12);
-                mute.setBackground(round(INERT, 6));
-                mute.setOnClickListener(v -> toggleTrackMute(track));
-                line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(18)));
-            }
-            if (i == 0) {
-                clipRow = new LinearLayout(this);
-                clipRow.setOrientation(LinearLayout.HORIZONTAL);
-                LinearLayout.LayoutParams clipParams = new LinearLayout.LayoutParams(0, dp(18), 1f);
-                clipParams.setMargins(dp(6), 0, 0, 0);
-                line.addView(clipRow, clipParams);
-            } else {
-                View bar = new View(this);
-                bar.setBackground(round(Color.rgb(32, 35, 44), 5));
-                LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(0, dp(12), 1f);
-                barParams.setMargins(dp(6), 0, 0, 0);
-                line.addView(bar, barParams);
-            }
-            LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(-1, dp(19));
-            grid.addView(line, lineParams);
-        }
+        FrameLayout stripArea = new FrameLayout(this);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        clipRow = row;
+        stripArea.addView(row, new FrameLayout.LayoutParams(-1, dp(62)));
 
-        // The playhead spans the ruler and the tracks only, so it never crosses the tools row.
-        FrameLayout tracksArea = new FrameLayout(this);
-        tracksArea.addView(grid, new FrameLayout.LayoutParams(-1, -2));
-        tracksArea.addView(playhead, playheadParams);
-        strip.addView(tracksArea, new LinearLayout.LayoutParams(-1, -2));
+        View playhead = new View(this);
+        playheadView = playhead;
+        playhead.setBackgroundColor(Color.rgb(255, 82, 82));
+        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(62));
+        playheadParams.gravity = Gravity.TOP | Gravity.RIGHT;
+        stripArea.addView(playhead, playheadParams);
 
-        LinearLayout tools = new LinearLayout(this);
-        tools.setOrientation(LinearLayout.HORIZONTAL);
-        tools.setGravity(Gravity.CENTER_VERTICAL);
-        TextView undoButton = new TextView(this);
-        undoButton.setText("تراجع");
-        undoButton.setGravity(Gravity.CENTER);
-        undoButton.setPadding(0, 0, 0, 0);
-        undoButton.setTextColor(WHITE);
-        undoButton.setTextSize(14);
-        undoButton.setBackground(round(INERT, 8));
-        undoButton.setOnClickListener(v -> undoStep());
-        tools.addView(undoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
-        pressFx(undoButton);
-        TextView redoButton = new TextView(this);
-        redoButton.setText("إعادة");
-        redoButton.setGravity(Gravity.CENTER);
-        redoButton.setPadding(0, 0, 0, 0);
-        redoButton.setTextColor(WHITE);
-        redoButton.setTextSize(14);
-        redoButton.setBackground(round(INERT, 8));
-        redoButton.setOnClickListener(v -> redoStep());
-        tools.addView(redoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
-        pressFx(redoButton);
-        TextView deleteClip = new TextView(this);
-        deleteClip.setText("حذف المقطع");
-        deleteClip.setGravity(Gravity.CENTER);
-        deleteClip.setPadding(0, 0, 0, 0);
-        deleteClip.setTextColor(DARK);
-        deleteClip.setTextSize(13);
-        deleteClip.setBackground(round(RED, 8));
-        deleteClip.setOnClickListener(v -> deleteSelectedClip());
-        tools.addView(deleteClip, new LinearLayout.LayoutParams(dp(110), dp(26)));
-        pressFx(deleteClip);
-        TextView moveLeft = new TextView(this);
-        moveLeft.setText("◀");
-        moveLeft.setGravity(Gravity.CENTER);
-        moveLeft.setPadding(0, 0, 0, 0);
-        moveLeft.setTextColor(WHITE);
-        moveLeft.setTextSize(13);
-        moveLeft.setBackground(round(INERT, 8));
-        moveLeft.setOnClickListener(v -> moveSelected(-1));
-        tools.addView(moveLeft, new LinearLayout.LayoutParams(dp(44), dp(26)));
-        pressFx(moveLeft);
-        TextView moveRight = new TextView(this);
-        moveRight.setText("▶");
-        moveRight.setGravity(Gravity.CENTER);
-        moveRight.setPadding(0, 0, 0, 0);
-        moveRight.setTextColor(WHITE);
-        moveRight.setTextSize(13);
-        moveRight.setBackground(round(INERT, 8));
-        moveRight.setOnClickListener(v -> moveSelected(1));
-        tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
-        pressFx(moveRight);
-        TextView shorter = new TextView(this);
-        shorter.setText("− ثانية");
-        shorter.setGravity(Gravity.CENTER);
-        shorter.setPadding(0, 0, 0, 0);
-        shorter.setTextColor(WHITE);
-        shorter.setTextSize(13);
-        shorter.setBackground(round(INERT, 8));
-        shorter.setOnClickListener(v -> trimSelected(-1000L));
-        tools.addView(shorter, new LinearLayout.LayoutParams(dp(72), dp(26)));
-        pressFx(shorter);
-        TextView startBack = new TextView(this);
-        startBack.setText("البداية −");
-        startBack.setGravity(Gravity.CENTER);
-        startBack.setPadding(0, 0, 0, 0);
-        startBack.setTextColor(WHITE);
-        startBack.setTextSize(13);
-        startBack.setBackground(round(INERT, 8));
-        startBack.setOnClickListener(v -> moveStart(-1000L));
-        tools.addView(startBack, new LinearLayout.LayoutParams(dp(74), dp(26)));
-        pressFx(startBack);
-        TextView startForward = new TextView(this);
-        startForward.setText("البداية +");
-        startForward.setGravity(Gravity.CENTER);
-        startForward.setPadding(0, 0, 0, 0);
-        startForward.setTextColor(WHITE);
-        startForward.setTextSize(13);
-        startForward.setBackground(round(INERT, 8));
-        startForward.setOnClickListener(v -> moveStart(1000L));
-        tools.addView(startForward, new LinearLayout.LayoutParams(dp(74), dp(26)));
-        pressFx(startForward);
-        TextView longer = new TextView(this);
-        longer.setText("+ ثانية");
-        longer.setGravity(Gravity.CENTER);
-        longer.setPadding(0, 0, 0, 0);
-        longer.setTextColor(WHITE);
-        longer.setTextSize(13);
-        longer.setBackground(round(INERT, 8));
-        longer.setOnClickListener(v -> trimSelected(1000L));
-        tools.addView(longer, new LinearLayout.LayoutParams(dp(72), dp(26)));
-        pressFx(longer);
-        SeekBar timelineZoomBar = new SeekBar(this);
-        timelineZoomBar.setMax(150);
-        timelineZoomBar.setProgress(50);
-        timelineZoomBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override public void onProgressChanged(SeekBar bar, int value, boolean fromUser) { }
-            @Override public void onStartTrackingTouch(SeekBar bar) { }
-            @Override public void onStopTrackingTouch(SeekBar bar) {
-                // Re-lay the clips once, on release, instead of on every pixel of the drag.
-                timelineZoom = 0.5f + bar.getProgress() / 100f;
-                renderClips();
-            }
-        });
-        LinearLayout.LayoutParams zoomParams = new LinearLayout.LayoutParams(dp(120), dp(24));
-        zoomParams.setMargins(dp(8), 0, 0, 0);
-        tools.addView(timelineZoomBar, zoomParams);
-        strip.addView(tools);
+        column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(62)));
+        timelineFrame.addView(column, new FrameLayout.LayoutParams(-1, -1));
         return timelineFrame;
     }
 
@@ -2449,6 +2281,10 @@ public final class EditorActivity extends Activity {
                 + " / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
         if (timeReadout != null) timeReadout.setText(shown);
         if (transportTime != null) transportTime.setText(shown);
+        if (timeStartLabel != null) timeStartLabel.setText("00:00");
+        if (timeEndLabel != null) {
+            timeEndLabel.setText(String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60));
+        }
     }
 
     private long clipDurationMs(int index) {
@@ -2485,7 +2321,7 @@ public final class EditorActivity extends Activity {
         float progress = Math.max(0f, Math.min(1f, playheadMs / (float) total));
         if (playheadView != null && playheadView.getParent() instanceof View) {
             View area = (View) playheadView.getParent();
-            float usable = Math.max(1f, area.getWidth() - dp(128));
+            float usable = Math.max(1f, area.getWidth());
             playheadView.setTranslationX(-progress * usable);
         }
         if (transportTime != null) transportTime.setText(timecode(playheadMs) + " / " + timecode(total));
@@ -3292,54 +3128,103 @@ public final class EditorActivity extends Activity {
         if (clipRow == null) return;
         clipRow.removeAllViews();
         if (clips.isEmpty()) {
-            // An empty track has to LOOK empty. This used to be a solid blue bar the width of the
-            // timeline, labelled «جرّب بمقطع عيّنة», which reads as a clip already on the track -
-            // so an empty project got exported and the app was blamed for refusing. It is now a
-            // thin outline with a quiet hint, and the tap target for the sample clip is the text.
+            // An empty strip has to LOOK empty: a hint that reads as a placeholder, not as a clip.
             TextView hint = new TextView(this);
-            hint.setText("التايم لاين فاضي · اضغط هنا لمقطع عيّنة");
+            hint.setText("التايم لاين فاضي · اضغط + لإضافة مقطع");
             hint.setTextColor(MUTED);
             hint.setTextSize(12);
             hint.setGravity(Gravity.CENTER);
             GradientDrawable outline = round(0x00000000, 6);
-            outline.setStroke(dp(1), 0x66FFFFFF);
+            outline.setStroke(dp(1), 0x55FFFFFF);
             hint.setBackground(outline);
-            hint.setOnClickListener(v -> addStarterClip());
-            clipRow.addView(hint, new LinearLayout.LayoutParams(0, dp(16), 1f));
+            hint.setOnClickListener(v -> openPicker());
+            clipRow.addView(hint, new LinearLayout.LayoutParams(0, dp(56), 1f));
             updateInfoLine();
+            updateTimeReadout();
             return;
         }
         long totalMs = totalTimelineMs();
         for (int i = 0; i < clips.size(); i++) {
-            TextView block = new TextView(this);
-            block.setText(clipName(i) + " · " + String.format(Locale.US, "%.1fث", clipDurationMs(i) / 1000f));
-            block.setTextColor(WHITE);
-            block.setTextSize(13);
-            block.setGravity(Gravity.CENTER);
-            block.setBackground(round(i == selectedClip ? GOLD : Color.rgb(64, 96, 150), 6));
+            FrameLayout chip = new FrameLayout(this);
+            android.graphics.Bitmap frame = clipThumb(clips.get(i));
+            ImageView image = new ImageView(this);
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            if (frame != null) {
+                image.setImageBitmap(frame);
+            } else {
+                image.setBackgroundColor(Color.rgb(40, 44, 52));
+            }
+            chip.addView(image, new FrameLayout.LayoutParams(-1, -1));
+
+            TextView badge = new TextView(this);
+            badge.setText(String.format(Locale.US, "%.1fث", clipDurationMs(i) / 1000f));
+            badge.setTextColor(WHITE);
+            badge.setTextSize(10);
+            badge.setBackground(round(0x99000000, 4));
+            badge.setPadding(dp(4), 0, dp(4), 0);
+            FrameLayout.LayoutParams badgeParams =
+                    new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
+            badgeParams.setMargins(dp(3), 0, 0, dp(3));
+            chip.addView(badge, badgeParams);
+
+            GradientDrawable edge = round(0x00000000, 7);
+            edge.setStroke(dp(i == selectedClip ? 3 : 1), i == selectedClip ? GOLD : 0x44FFFFFF);
+            chip.setBackground(edge);
+            chip.setClipToOutline(true);
             final int index = i;
-            block.setOnClickListener(v -> {
+            chip.setOnClickListener(v -> {
                 selectedClip = index;
                 renderClips();
-                status("المقطع " + (index + 1) + " متحدد. حذف أو ◀ ▶.");
+                showClip(index);
+            });
+            // Trimming has no button row any more; it lives behind a long press on the clip.
+            chip.setOnLongClickListener(v -> {
+                selectedClip = index;
+                renderClips();
+                showSection("قص");
+                return true;
             });
             float share = clipDurationMs(i) / (float) totalMs;
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    0, dp(16), Math.max(0.2f, share * 3f / timelineZoom));
+                    0, dp(56), Math.max(0.25f, share * 3f / timelineZoom));
             lp.setMargins(dp(2), 0, dp(2), 0);
-            clipRow.addView(block, lp);
+            clipRow.addView(chip, lp);
         }
-        TextView more = new TextView(this);
-        more.setText("+ مقطع");
-        more.setTextColor(WHITE);
-        more.setTextSize(13);
-        more.setGravity(Gravity.CENTER);
-        more.setBackground(round(INERT, 6));
-        more.setOnClickListener(v -> addStarterClip());
-        LinearLayout.LayoutParams moreParams = new LinearLayout.LayoutParams(0, dp(16), 0.5f);
-        moreParams.setMargins(dp(2), 0, dp(2), 0);
-        clipRow.addView(more, moreParams);
+
+        // The «+» tile at the end of the strip, as in his picture.
+        TextView addTile = new TextView(this);
+        addTile.setText("+");
+        addTile.setTextColor(WHITE);
+        addTile.setTextSize(24);
+        addTile.setGravity(Gravity.CENTER);
+        addTile.setBackground(round(INERT, 7));
+        addTile.setOnClickListener(v -> openPicker());
+        LinearLayout.LayoutParams addParams = new LinearLayout.LayoutParams(dp(52), dp(56));
+        addParams.setMargins(dp(4), 0, dp(2), 0);
+        clipRow.addView(addTile, addParams);
         updateInfoLine();
+        updateTimeReadout();
+    }
+
+    /** One frame from a clip, decoded once and kept: the strip must not decode on every redraw. */
+    private final java.util.Map<String, android.graphics.Bitmap> thumbCache = new java.util.HashMap<>();
+
+    private android.graphics.Bitmap clipThumb(Uri uri) {
+        if (uri == null) return null;
+        String key = uri.toString();
+        if (thumbCache.containsKey(key)) return thumbCache.get(key);
+        android.graphics.Bitmap bitmap = null;
+        try {
+            android.media.MediaMetadataRetriever reader = new android.media.MediaMetadataRetriever();
+            reader.setDataSource(this, uri);
+            bitmap = reader.getFrameAtTime(200000L,
+                    android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            reader.release();
+        } catch (Exception ignored) {
+            // A clip that will not yield a frame still gets a chip, just without a picture.
+        }
+        thumbCache.put(key, bitmap);
+        return bitmap;
     }
 
     private void deleteSelectedClip() {
