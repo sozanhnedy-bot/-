@@ -223,12 +223,22 @@ chat_order() {
   # Enter sends: the field is single-line with IME_ACTION_SEND and an editor-action listener, so
   # no tap and no keyboard dismissal is needed. ESC is gone from this script on purpose: on Android
   # it behaves as BACK and closed the activity, which is why the blend shot came back portrait.
-  adb shell input keyevent 66 || true
+  # ENTER alone does not send on this build (measured twice: the field keeps its text), so tap the
+  # button at the centre the dump reports. adjustResize is in this build now, so that centre is the
+  # one above the keyboard rather than a key on it.
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+  fresh=$(python3 /tmp/find_text.py "ابعت" 2>/dev/null)
+  echo "send button now at: [${fresh:-not found}]"
+  if [ -n "${fresh:-}" ]; then
+    FX=${fresh% *}; FY=${fresh#* }
+    adb shell input tap "$FX" "$FY" || true
+  fi
   sleep 3
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
   after_text=$(python3 /tmp/field_text.py 2>/dev/null)
-  echo "after ENTER as the send: [$after_text]"
+  echo "after tapping send at [${fresh:-none}]: [$after_text]"
   if [ -n "$after_text" ] && [ -n "${coords:-}" ]; then
     SX=${coords% *}
     SY=${coords#* }
@@ -309,6 +319,11 @@ tap_text "✕  إغلاق" || true
 sleep 2
 tap_text "تأثيرات" || true
 sleep 3
+# The blend rows sit below the fold in the panel's scrolling area.
+adb shell input swipe 1930 800 1930 300 300 || true
+sleep 2
+adb shell input swipe 1930 800 1930 300 300 || true
+sleep 2
 tap_text "دمج: المقطع ده طبقة" || true
 sleep 3
 tap_text "دمج سكري (screen)" || true
