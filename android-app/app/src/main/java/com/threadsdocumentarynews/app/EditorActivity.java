@@ -2606,13 +2606,13 @@ public final class EditorActivity extends Activity {
             clipRow.addView(block, lp);
         }
         TextView more = new TextView(this);
-        more.setText("+");
+        more.setText("+ مقطع");
         more.setTextColor(WHITE);
         more.setTextSize(11);
         more.setGravity(Gravity.CENTER);
         more.setBackground(round(INERT, 6));
         more.setOnClickListener(v -> addStarterClip());
-        LinearLayout.LayoutParams moreParams = new LinearLayout.LayoutParams(0, dp(16), 0.12f);
+        LinearLayout.LayoutParams moreParams = new LinearLayout.LayoutParams(0, dp(16), 0.5f);
         moreParams.setMargins(dp(2), 0, dp(2), 0);
         clipRow.addView(more, moreParams);
         updateInfoLine();
