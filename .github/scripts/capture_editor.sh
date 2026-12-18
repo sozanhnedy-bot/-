@@ -195,11 +195,17 @@ chat_order() {
   # backed out of the app instead and left the launcher in the avatar shot, so nothing presses BACK
   # here any more: tap the button where it actually is, twice, and let the app's own log say whether
   # the order went out.
-  # The device's own dump puts the send button at [1523,609][2184,693], centre 1853,651.
-  adb shell input tap 1853 651 || true
-  sleep 3
-  adb shell input tap 1853 651 || true
-  sleep 3
+  # With the keyboard open the panel is resized and the send button moves up; with it closed the
+  # dump puts it at centre 1853,651. Ask the device where it is, and only fall back to the two
+  # coordinates the dumps have shown if the dump cannot see it.
+  if tap_text "ابعت"; then
+    :
+  else
+    adb shell input tap 1853 878 || true
+    sleep 2
+    adb shell input tap 1853 651 || true
+  fi
+  sleep 4
   # Keep one dump of the chat as it actually is on the device: every send attempt so far has been a
   # guess at a label or a coordinate, and this file says what the controls are really called.
   if [ "$text" = "make%san%savatar" ]; then
