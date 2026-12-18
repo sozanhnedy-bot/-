@@ -340,6 +340,21 @@ echo "--- export with the logo, and keep the file ---"
 # when the loop below walks it.
 BEFORE_LIST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
 tap_text "تصدير" || true
+# The app creates its output file when it starts writing, so a new name on the device is not a
+# finished file: wait for the app's own completion line before pulling anything.
+LOGO_DONE=0
+for i in $(seq 1 30); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -qE "تم التصدير|فشل التصدير"; then
+    echo "the app finished the logo export after $((i * 5))s"
+    LOGO_DONE=1
+    break
+  fi
+  sleep 5
+done
+if [ "$LOGO_DONE" != "1" ]; then
+  echo "::error::the app never reported a finished logo export"
+  FAILED=1
+fi
 LOGO_NEWEST=""
 for i in $(seq 1 24); do
   NOW=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
