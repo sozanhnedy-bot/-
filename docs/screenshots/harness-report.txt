@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     a784f384a357c57fdf7db8d37f50f85b1abc4c0aa2f6365a411960b3a89fd14f
-APK sha256 on device: a784f384a357c57fdf7db8d37f50f85b1abc4c0aa2f6365a411960b3a89fd14f
+APK sha256 built:     efb1dfa1adb2c023f228522632e7633bc133f696ab4db7966272b6f6cebc0c1d
+APK sha256 on device: efb1dfa1adb2c023f228522632e7633bc133f696ab4db7966272b6f6cebc0c1d
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 3557
-WaitTime: 3582
+TotalTime: 2948
+WaitTime: 3213
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (126349 bytes)
+captured shot-1-launch.png on attempt 1 (127948 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -38,36 +38,25 @@ captured shot-1-launch.png on attempt 1 (126349 bytes)
 ⚙
 إعدادات الفيديو
 ◉
-logcat-launch.txt: no FATAL EXCEPTION in 13116 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 10805 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
-/tmp/sample.mp4: 1 file pushed, 0 skipped. 72.4 MB/s (335892 bytes in 0.004s)
--rw-r--r-- 1 shell ext_data_rw 335892 2026-12-18 17:52 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2664
-WaitTime: 2666
+TotalTime: 4274
+WaitTime: 4287
 Complete
 in front: EditorActivity
-captured shot-1b-editor.png on attempt 1 (152881 bytes)
+waiting for the app's own clip to be generated
+captured shot-1b-editor.png on attempt 1 (168459 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
---- the clip the editor was handed ---
--rw-r--r-- 1 shell ext_data_rw 335892 2026-12-18 17:52 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
-No result found.
---- what the app says about the clip and the preview ---
---------- beginning of main
-12-18 17:52:03.105  5795  5795 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-18 17:52:03.268  5795  5795 I WorldNewsEditor: preview surface laid out 1048x1016
-12-18 17:52:03.270  5795  5795 I WorldNewsEditor: preview surface laid out 1048x590
-12-18 17:52:03.608  5795  5795 I WorldNewsEditor: player source: file:///sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4 scheme=file exists=false canRead=false
-12-18 17:52:03.696  5795  5795 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:52:03.696  5795  5795 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
-12-18 17:52:03.698  5795  5795 I WorldNewsEditor: player source: file:///sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4 scheme=file exists=false canRead=false
-12-18 17:52:03.719  5795  5795 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:52:03.719  5795  5795 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
-12-18 17:52:03.720  5795  5795 I WorldNewsEditor: المقاطع اتضافت على التايم لاين (1).
-12-18 17:52:03.774  5795  5795 I WorldNewsEditor: preview surface laid out 1048x590
+--- the app's own clip on the device ---
+total 220
+-rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-18 18:10 starter-clip.mp4
+--- what the player was handed, and whether it could read it ---
+12-18 18:10:15.197  4742  4742 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-18 18:10:15.430  4742  4742 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- every text on the editor screen ---
 ✕
 ⌕
@@ -76,8 +65,8 @@ No result found.
 ↶
 ↷
 ▶
-00:00 / 00:05
-المقاطع اتضافت على التايم لاين (1).
+00:00 / 00:03
+مقطع عيّنة على مسار الفيديو، 3 ثواني بصوت.
 00:00
 00:02
 00:03
@@ -86,7 +75,7 @@ No result found.
 فيديو
 قفل
 عرض
-sample · 5.0ث
+starter-clip · 3.0ث
 + مقطع
 نص
 قفل
@@ -99,39 +88,38 @@ sample · 5.0ث
 تراجع
 إعادة
 حذف المقطع
-◀
-▶
-− ثانية
-＋
-إضافة صوت
-＋
-إضافة نص
-▤
-ملصقات
-▦
---- playback ---
-captured shot-2a-before.png on attempt 1 (152833 bytes)
+--- playback: three frames and the transport readout ---
+captured shot-2a-before.png on attempt 1 (167696 bytes)
 tapping ▶ at 522,1360
+captured shot-2b-playing.png on attempt 1 (168387 bytes)
+captured shot-2c-later.png on attempt 1 (168387 bytes)
 --- the player's own line after play ---
-12-18 17:52:03.696  5795  5795 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:52:03.719  5795  5795 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:52:24.263  5795  5795 I WorldNewsEditor: play pressed: visible=true size=1048x590 playing=false position=0
-captured shot-2b-playing.png on attempt 1 (152318 bytes)
-captured shot-2c-later.png on attempt 1 (152318 bytes)
-::warning::no control with the text ⏸ on screen
+12-18 18:10:15.430  4742  4742 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-18 18:11:02.600  4742  4742 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
+::warning::no control with the text ■ on screen
 tapping ▶ at 522,1360
-readout before:    00:00 / 00:05 00:00 00:02 
-readout 2s in:     00:05 / 00:05 00:00 00:02 
-readout 4s in:     00:05 / 00:05 00:00 00:02 
-play label before: ▶   while playing: ▶
-the readout changed, so the playhead moved
-playback: shot-2a-before.png and shot-2b-playing.png differ
+readout before: 00:00 / 00:03 00:00 00:02 
+readout 2s in:  00:03 / 00:03 00:00 00:02 
+readout 4s in:  00:03 / 00:03 00:00 00:02 
+playback: shot-2a-before.png and shot-2b-playing.png differ, so the picture moved
 ::warning::shot-2b-playing.png and shot-2c-later.png are identical, so the picture did not move
+PLAYBACK PROVEN: the preview produced different pictures while playing
+/tmp/sample.mp4: 1 file pushed, 0 skipped. 7.9 MB/s (335892 bytes in 0.041s)
+-rw-r--r-- 1 shell ext_data_rw 335892 2026-12-18 18:11 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 3032
+WaitTime: 3034
+Complete
+in front: EditorActivity
+captured shot-1c-export-editor.png on attempt 1 (153213 bytes)
 --- export ---
 newest export before: none
 tapping تصدير at 170,208
-the export appeared on attempt 7: /sdcard/Movies/World News/world-news-1797616378486.mp4
-captured shot-3-export.png on attempt 1 (160100 bytes)
+the export appeared on attempt 9: /sdcard/Movies/World News/world-news-1797617524930.mp4
+captured shot-3-export.png on attempt 1 (160815 bytes)
 codec_name=h264
 codec_type=video
 width=1920
@@ -141,60 +129,14 @@ codec_type=audio
 duration=6.000000
 size=1347173
 exported bytes: 1347173
-exported file name on the device: /sdcard/Movies/World News/world-news-1797616378486.mp4
-exported file written at: 2026-12-18T17:53:29Z
+exported file name on the device: /sdcard/Movies/World News/world-news-1797617524930.mp4
+exported file written at: 2026-12-18T18:12:46Z
 --- the app's own export line ---
-12-18 17:53:23.945  5795  5795 I WorldNewsEditor: تم التصدير (1.3 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-18 18:12:42.289  6544  6544 I WorldNewsEditor: تم التصدير (1.3 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- tool sheets ---
 tapping الخلفية at 117,2308
-captured shot-4-tools.png on attempt 1 (133811 bytes)
---- the الخلفية sheet's own rows ---
-✕
-⌕
-16:9
-تصدير
-↶
-↷
-▶
-00:05 / 00:05
-تم التصدير (1.3 ميجا) وحفظته في الاستوديو، في مجلد World News.
-00:00
-00:02
-00:03
-00:04
-00:05
-فيديو
-قفل
-عرض
-sample · 5.0ث
-+ مقطع
-نص
+captured shot-4-tools.png on attempt 1 (133654 bytes)
 tapping التراكب: صورة فوق الفيديو at 533,633
-captured shot-5-overlay.png on attempt 1 (133088 bytes)
---- the preview's own error line, if it refused the clip ---
-12-18 17:52:03.696  5795  5795 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:52:03.719  5795  5795 W WorldNewsEditor: preview failed what=1 extra=0
---- the media framework's line, if the player refused the file ---
-12-18 17:52:03.699  5795  5795 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
-12-18 17:52:03.699  5795  5795 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
-12-18 17:52:03.719  5795  5795 W VideoView: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1235)
-12-18 17:52:03.719  5795  5795 W VideoView: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1213)
-12-18 17:52:03.719  5795  5795 W VideoView: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1178)
-12-18 17:52:03.719  5795  5795 W VideoView: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1103)
-12-18 17:52:03.719  5795  5795 W VideoView: 	at android.media.MediaPlayer.setDataSource(MediaPlayer.java:1145)
-12-18 17:52:17.354  1025  1025 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-18 17:52:17.354  1025  1025 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-18 17:52:18.480  1025  1025 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-18 17:52:18.481  1025  1025 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
-12-18 17:52:58.772  5795  6222 I ffmpeg-kit-next:   configuration: --cross-prefix=aarch64-linux-android- --sysroot=/nix/store/6sd6s3z4zc0cv300biwa1gq66b1p8kg7-androidsdk/libexec/android-sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/linux-x86_64/sysroot --prefix=/home/runner/work/-/-/ffmpeg-kit-next/prebuilt/android-arm64-24/ffmpeg --pkg-config=/nix/store/h5rj7l2nxnhwz88jj5ljkpr1dz3x0p0f-pkg-config-wrapper-0.29.2/bin/pkg-config --enable-version3 --arch=aarch64 --cpu=armv8-a --target-os=android --enable-neon --enable-asm --enable-inline-asm --ar=llvm-ar --cc=aarch64-linux-android24-clang --cxx=aarch64-linux-android24-clang++ --host-cc=/nix/store/41zf34cqqaqxcd6q4706vpvd51gwf4gf-clang-wrapper-19.1.7/bin/clang --ranlib=llvm-ranlib --strip=llvm-strip --nm=llvm-nm --extra-libs='-L/home/runner/work/-/-/ffmpeg-kit-next/prebuilt/android-arm64-24/cpu-features/lib -lndk_compat' --disable-autodetect --enable-cross-compile --enable-pic --enable-jni --enable-optimizations --enable-swscale --disable-static --enable-shared --enable-pthreads --enable-v4l2-m2m --disable-outdev=fbdev --disable-indev=fbdev --enable-small --disable-xmm-clobber-test --disable-debug --enable-lto --disable-neon-clobber-test --disable-programs --disable-doc --disable-htmlpages --disable-manpages --disable-podpages --disable-txtpages --disable-sndio --disable-schannel --disable-securetransport --disable-xlib --disable-cuda --disable-cuvid --disable-nvenc --disable-vaapi --disable-vdpau --disable-videotoolbox --disable-audiotoolbox --disable-appkit --disable-alsa --disable-cuda --disable-cuvid --disable-nvenc --disable-vaapi --disable-vdpau --enable-libx264 --disable-sdl2 --disable-openssl --disable-zlib --enable-mediacodec --enable-gpl
+captured shot-5-overlay.png on attempt 1 (132924 bytes)
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 8496 log lines.
---- final state ---
--rw-r--r-- 1 runner runner 126349 Dec 18 17:51 shot-1-launch.png
--rw-r--r-- 1 runner runner 152881 Dec 18 17:52 shot-1b-editor.png
--rw-r--r-- 1 runner runner 152833 Dec 18 17:52 shot-2a-before.png
--rw-r--r-- 1 runner runner 152318 Dec 18 17:52 shot-2b-playing.png
--rw-r--r-- 1 runner runner 152318 Dec 18 17:52 shot-2c-later.png
--rw-r--r-- 1 runner runner 160100 Dec 18 17:53 shot-3-export.png
--rw-r--r-- 1 runner runner 133811 Dec 18 17:53 shot-4-tools.png
--rw-r--r-- 1 runner runner 133088 Dec 18 17:53 shot-5-overlay.png
+logcat-launch.txt: no FATAL EXCEPTION in 1608 log lines.
