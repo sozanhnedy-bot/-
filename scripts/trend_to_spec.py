@@ -69,6 +69,23 @@ VISUAL = {
 }
 
 
+def label(sentence: str, card: str) -> str:
+    """A beat's title: two or three words, never the sentence that sits in the card.
+    If there is nothing short enough to be a title, the card stands alone."""
+    text = clean(sentence)
+    # drop the reporting frame: "وتفيد سكاي نيوز عربية بأن ..." is not a title
+    if " بأن " in text[:60]:
+        text = text.split(" بأن ", 1)[1]
+    words = text.split()
+    for verb in ("بدأت", "بدأ", "وتفيد", "وقال", "وأوضح", "أفادت", "وأضاف", "كشف", "أظهر", "تشير", "تقول"):
+        if words and words[0] == verb:
+            words = words[1:]
+            break
+    if len(card.split()) <= 4 or len(words) < 2:
+        return ""
+    return " ".join(words[:3]).strip(" ،؛.")
+
+
 def visual_subject(text: str) -> str | None:
     for key, prompt in VISUAL.items():
         if key in text:
@@ -165,9 +182,10 @@ def build(record: dict, allow_stills: bool = False) -> dict:
         subject = visual_subject(sentence) if allow_stills else None
         picture = {"picture": "generated_still", "still_subject": subject,
                    "still_motion": {"type": "push", "amount": 0.09}} if subject else {"picture": "ground"}
-        scenes.append({"kind": "step", "chip": f"{i}", "headline": short(sentence, 5),
+        card_text = card_line(sentence, 95)
+        scenes.append({"kind": "step", "chip": f"{i}", "headline": label(sentence, card_text),
                        "caption": "", **picture,
-                       "card": {"type": "quote", "lines": [card_line(sentence, 95)], "source": source}})
+                       "card": {"type": "quote", "lines": [card_text], "source": source}})
         narration.append(spoken(sentence) + ".")
 
     if place:
