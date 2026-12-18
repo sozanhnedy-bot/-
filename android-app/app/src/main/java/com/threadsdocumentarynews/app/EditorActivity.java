@@ -83,6 +83,17 @@ public final class EditorActivity extends Activity {
     private LinearLayout chatImages;
     /** The last picture that landed in the conversation, so an avatar order can use it as the face. */
     private Uri lastChatImageUri;
+
+    /**
+     * The avatar route on the Worker. The pipeline is proven end to end, but the served route is
+     * not deployed yet, so this stays false and the order keeps answering honestly. Flipping it on
+     * is one line, and only once the route answers and the multipart field names are confirmed.
+     */
+    private static final boolean AVATAR_ROUTE_LIVE = false;
+    private static final String WORKER_BASE = "https://image-gen.sozanhnedy.workers.dev";
+    private static final String AVATAR_JOB_PREF = "avatar_job";
+    /** The job this screen is already polling, so coming back to the app cannot start a second poll. */
+    private String avatarPollingJob;
     /** A voice note recorded in the chat, used as the audio for an avatar order. */
     private Uri chatAudioUri;
     private TextView transportTime;
@@ -171,6 +182,12 @@ public final class EditorActivity extends Activity {
     private String headline = "أخبار العالم";
     private final String caption = "";
     private String ticker = "آخر التطورات  |  أخبار العالم";
+
+    /** A job that was still running when he left the app is picked up again when he comes back. */
+    @Override protected void onResume() {
+        super.onResume();
+        resumeAvatarJobIfAny();
+    }
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -760,8 +777,12 @@ public final class EditorActivity extends Activity {
                     chatAppend("وصلت صورة الوش. ناقص الصوت اللي هيتقال.");
                     return;
                 }
-                chatAppend("خدمة الأفاتار لسه مش متصلة بالتطبيق، فمش هينفع أطلع الفيديو ده دلوقتي. "
-                        + "الطلب محفوظ في الشات زي ما هو.");
+                if (!AVATAR_ROUTE_LIVE) {
+                    chatAppend("خدمة الأفاتار لسه مش متاحة من التطبيق، فمش هينفع أطلع الفيديو ده دلوقتي. "
+                            + "الطلب محفوظ في الشات زي ما هو.");
+                    return;
+                }
+                startAvatarOrder(order);
                 return;
             case ChatOrder.PUBLISH:
                 chatAppend("النشر من التطبيق لسه مش متاح. أقدر أعملك البوست جاهز وتنشره بنفسك.");
@@ -2446,6 +2467,253 @@ public final class EditorActivity extends Activity {
         share.putExtra(Intent.EXTRA_STREAM, lastExportUri);
         share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(share, "مشاركة الفيديو"));
+    }
+
+    /**
+     * Sends an avatar order to the Worker: the face, the voice and the size, then polls the job and
+     * keeps the conversation honest while it runs. A one-minute clip takes minutes, so queued and
+     * running are said in words, and the job id is on disk so leaving the app does not lose it.
+     */
+    private void startAvatarOrder(ChatOrder order) {
+        final File face = copyUriToFile(order.face, "avatar-face-");
+        final File voice = copyUriToFile(order.audio, "avatar-voice-");
+        if (face == null || voice == null) {
+            chatAppend("مقدرتش أقرا الصورة أو الصوت من الشات. ابعتهم تاني وأنا أعيد الطلب.");
+            return;
+        }
+        final String size = avatarSizeOf(order);
+        chatAppend("بعت الطلب للمحرك… (" + ("square".equals(size) ? "مربع" : "طولي") + ")");
+        new Thread(() -> {
+            String id = null;
+            String failure = null;
+            try {
+                id = postAvatar(face, voice, size);
+            } catch (Exception error) {
+                failure = error.getMessage() == null || error.getMessage().isEmpty()
+                        ? "مقدرتش أبعت الطلب للمحرك. جرّب تاني بعد شوية." : error.getMessage();
+            }
+            final String jobId = id;
+            final String problem = failure;
+            runOnUiThread(() -> {
+                if (problem != null || jobId == null) {
+                    chatAppend(problem == null ? "المحرك مارجعش رقم طلب. جرّب تاني." : problem);
+                    return;
+                }
+                saveAvatarJob(jobId);
+                chatAppend("الطلب وصل المحرك، وهستنى النتيجة وأحطها هنا أول ما تجهز.");
+                pollAvatar(jobId);
+            });
+        }).start();
+    }
+
+    /** POST /avatar with the face, the voice and the size as multipart, as the engine expects. */
+    private String postAvatar(File face, File voice, String size) throws Exception {
+        String boundary = "----worldnews" + System.currentTimeMillis();
+        java.net.HttpURLConnection connection = (java.net.HttpURLConnection)
+                new java.net.URL(WORKER_BASE + "/avatar").openConnection();
+        connection.setRequestMethod("POST");
+        connection.setConnectTimeout(30000);
+        connection.setReadTimeout(180000);
+        connection.setDoOutput(true);
+        connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + boundary);
+        try (java.io.OutputStream out = connection.getOutputStream()) {
+            writePart(out, boundary, "size", null, null, size.getBytes("UTF-8"));
+            writePart(out, boundary, "face", face.getName(), "image/jpeg", readBytes(face));
+            writePart(out, boundary, "audio", voice.getName(), "audio/wav", readBytes(voice));
+            out.write(("--" + boundary + "--\r\n").getBytes("UTF-8"));
+        }
+        int code = connection.getResponseCode();
+        java.io.InputStream in = code >= 200 && code < 300
+                ? connection.getInputStream() : connection.getErrorStream();
+        String body = in == null ? "" : new String(readBytes(in), "UTF-8");
+        if (code < 200 || code >= 300) {
+            throw new IllegalStateException(readMessage(body, "المحرك رفض طلب الأفاتار."));
+        }
+        String id = "";
+        try {
+            id = new org.json.JSONObject(body).optString("job_id", "");
+        } catch (Exception ignored) { }
+        if (id.isEmpty()) throw new IllegalStateException("المحرك مارجعش رقم طلب. جرّب تاني.");
+        return id;
+    }
+
+    /** GET /avatar/{job_id} until it lands. Returns nothing; it reports through the chat. */
+    private void pollAvatar(String jobId) {
+        avatarPollingJob = jobId;
+        new Thread(() -> {
+            String lastLine = "";
+            int lastShown = -100;
+            long deadline = System.currentTimeMillis() + 20L * 60L * 1000L;
+            while (System.currentTimeMillis() < deadline) {
+                String state = null, clipUrl = "", message = "";
+                int progress = -1;
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection)
+                            new java.net.URL(WORKER_BASE + "/avatar/" + jobId).openConnection();
+                    c.setConnectTimeout(20000);
+                    c.setReadTimeout(30000);
+                    int code = c.getResponseCode();
+                    java.io.InputStream in = code == 200 ? c.getInputStream() : c.getErrorStream();
+                    String body = in == null ? "" : new String(readBytes(in), "UTF-8");
+                    if (code == 200) {
+                        org.json.JSONObject json = new org.json.JSONObject(body);
+                        state = json.optString("state", "");
+                        clipUrl = json.optString("clip_url", "");
+                        message = json.optString("message_ar", "");
+                        progress = json.optInt("progress", -1);
+                    }
+                } catch (Exception ignored) { }
+                if (state != null) {
+                    final String clip = clipUrl, note = message;
+                    if ("done".equals(state)) {
+                        runOnUiThread(() -> finishAvatar(jobId, clip, note));
+                        return;
+                    }
+                    if ("failed".equals(state)) {
+                        runOnUiThread(() -> {
+                            clearAvatarJob();
+                            chatAppend(note == null || note.isEmpty()
+                                    ? "المحرك ماقدرش يطلع الفيديو ده." : note);
+                        });
+                        return;
+                    }
+                    String line = "queued".equals(state)
+                            ? "الطلب في الانتظار عند المحرك…"
+                            : ("جارٍ التجهيز" + (progress >= 0 ? "… " + progress + "%" : "…"));
+                    if (!line.equals(lastLine) && (progress < 0 || progress - lastShown >= 10)) {
+                        lastLine = line;
+                        lastShown = progress;
+                        runOnUiThread(() -> chatAppend(line));
+                    }
+                }
+                try {
+                    Thread.sleep(8000L);
+                } catch (InterruptedException stop) {
+                    return;
+                }
+            }
+            runOnUiThread(() -> chatAppend("المحرك خد وقت أطول من المتوقع، وهفضل أراجع عليه وأقولك أول ما تجهز."));
+        }).start();
+    }
+
+    /** Downloads the finished clip and puts it where every other result goes: the chat and the track. */
+    private void finishAvatar(String jobId, String clipUrl, String message) {
+        new Thread(() -> {
+            File saved = null;
+            String failure = null;
+            try {
+                if (clipUrl == null || clipUrl.isEmpty()) throw new IllegalStateException("no clip url");
+                java.net.HttpURLConnection c = (java.net.HttpURLConnection)
+                        new java.net.URL(clipUrl).openConnection();
+                c.setConnectTimeout(30000);
+                c.setReadTimeout(180000);
+                if (c.getResponseCode() == 200) {
+                    saved = new File(getCacheDir(), "avatar-" + System.currentTimeMillis() + ".mp4");
+                    try (java.io.InputStream in = c.getInputStream();
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(saved)) {
+                        byte[] buffer = new byte[1 << 16];
+                        int read;
+                        while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+                    }
+                }
+            } catch (Exception error) {
+                failure = "الفيديو اتجهز بس مقدرتش أنزّله على الجهاز.";
+            }
+            final File result = saved;
+            final String problem = failure;
+            runOnUiThread(() -> {
+                clearAvatarJob();
+                if (problem != null || result == null || result.length() == 0) {
+                    chatAppend(problem == null ? "الفيديو اتجهز بس مقدرتش أنزّله على الجهاز." : problem);
+                    return;
+                }
+                addClipToTimeline(Uri.fromFile(result));
+                selectedClip = clips.size() - 1;
+                renderClips();
+                updateLibrary();
+                updateTimeReadout();
+                showClip(selectedClip);
+                chatAppend(message == null || message.isEmpty()
+                        ? "فيديو الأفاتار جاهز، وحطيته على التايم لاين." : message);
+                chatAppend("• " + result.getName() + " · " + Math.round(secondsOf(selectedClip)) + "ث");
+            });
+        }).start();
+    }
+
+    private String avatarSizeOf(ChatOrder order) {
+        if (order.width > 0 && order.width == order.height) return "square";
+        return "vertical";
+    }
+
+    private void writePart(java.io.OutputStream out, String boundary, String name,
+                           String filename, String mime, byte[] data) throws Exception {
+        StringBuilder head = new StringBuilder();
+        head.append("--").append(boundary).append("\r\n");
+        head.append("Content-Disposition: form-data; name=\"").append(name).append('"');
+        if (filename != null) head.append("; filename=\"").append(filename).append('"');
+        head.append("\r\n");
+        if (mime != null) head.append("Content-Type: ").append(mime).append("\r\n");
+        head.append("\r\n");
+        out.write(head.toString().getBytes("UTF-8"));
+        out.write(data);
+        out.write("\r\n".getBytes("UTF-8"));
+    }
+
+    private static byte[] readBytes(java.io.InputStream in) throws Exception {
+        java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+        byte[] chunk = new byte[1 << 16];
+        int read;
+        while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+        return buffer.toByteArray();
+    }
+
+    private static byte[] readBytes(File file) throws Exception {
+        try (java.io.InputStream in = new java.io.FileInputStream(file)) {
+            return readBytes(in);
+        }
+    }
+
+    private static String readMessage(String body, String fallback) {
+        try {
+            String message = new org.json.JSONObject(body).optString("message_ar", "");
+            return message == null || message.isEmpty() ? fallback : message;
+        } catch (Exception error) {
+            return fallback;
+        }
+    }
+
+    private File copyUriToFile(Uri uri, String prefix) {
+        if (uri == null) return null;
+        try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) return null;
+            File out = new File(getCacheDir(), prefix + System.currentTimeMillis() + ".bin");
+            try (java.io.FileOutputStream os = new java.io.FileOutputStream(out)) {
+                byte[] buffer = new byte[1 << 16];
+                int read;
+                while ((read = in.read(buffer)) > 0) os.write(buffer, 0, read);
+            }
+            return out.length() > 0 ? out : null;
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    private void saveAvatarJob(String jobId) {
+        getSharedPreferences("world_news", MODE_PRIVATE).edit().putString(AVATAR_JOB_PREF, jobId).apply();
+    }
+
+    private void clearAvatarJob() {
+        avatarPollingJob = null;
+        getSharedPreferences("world_news", MODE_PRIVATE).edit().remove(AVATAR_JOB_PREF).apply();
+    }
+
+    private void resumeAvatarJobIfAny() {
+        if (!AVATAR_ROUTE_LIVE) return;
+        String jobId = getSharedPreferences("world_news", MODE_PRIVATE).getString(AVATAR_JOB_PREF, "");
+        if (jobId == null || jobId.isEmpty()) return;
+        if (jobId.equals(avatarPollingJob)) return;
+        chatAppend("براجع على طلب الأفاتار اللي كان شغال…");
+        pollAvatar(jobId);
     }
 
     /** Asks the Worker for one image and drops it on the timeline as a clip. */
