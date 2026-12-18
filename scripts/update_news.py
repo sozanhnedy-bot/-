@@ -43,6 +43,8 @@ ALLOWED_FEED_HOSTS = {
     "www.france24.com",
     "aawsat.com",
     "www.almasryalyoum.com",
+    "rss.dw.com",
+    "arabic.cnn.com",
     "alroeya-news.com",
 }
 GENERIC_IMAGE_PATH_MARKERS = ("logo", "social-preview", "primary-color", "newsgroup-logos", "news-slate-stream", "/seo/", "business_standard_1_685x385.jpg", "default.jpg", "poster-image-")
@@ -1026,7 +1028,11 @@ def main() -> int:
         total = 0
         for feed in feeds:
             if feed.get("enabled", True):
-                items = limited_fetch(feed["url"], feed["region"], feed["name"], feed.get("source_url", ""))
+                try:
+                    items = limited_fetch(feed["url"], feed["region"], feed["name"], feed.get("source_url", ""))
+                except Exception as exc:
+                    print(f"{feed['name']}: failed ({type(exc).__name__})")
+                    continue
                 total += len(items)
                 print(f"{feed['name']}: {len(items)} RSS entries")
         print(f"Dry run complete; {total} entries fetched, no summaries or uploads made.")
