@@ -43,6 +43,7 @@ ALLOWED_FEED_HOSTS = {
     "www.france24.com",
     "aawsat.com",
     "www.almasryalyoum.com",
+    "alroeya-news.com",
 }
 GENERIC_IMAGE_PATH_MARKERS = ("logo", "social-preview", "primary-color", "newsgroup-logos", "news-slate-stream", "/seo/", "business_standard_1_685x385.jpg", "default.jpg", "poster-image-")
 RSS_NO_DETAILS = "لا تتوفر تفاصيل كافية بعد لإعداد تقرير موثق داخل الموقع؛ سيظل الخبر ضمن قائمة الرصد فقط."
