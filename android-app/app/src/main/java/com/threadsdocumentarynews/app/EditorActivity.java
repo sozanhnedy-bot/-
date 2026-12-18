@@ -360,7 +360,7 @@ public final class EditorActivity extends Activity {
             cell.setOnClickListener(v -> openSheet(section));
 
             TextView icon = new TextView(this);
-            icon.setText(tool[0]);
+            icon.setText(tools[t][0]);
             icon.setTextSize(17);
             icon.setTextColor(WHITE);
             icon.setGravity(Gravity.CENTER);
@@ -1748,9 +1748,9 @@ public final class EditorActivity extends Activity {
             playButton.setText(playing ? "\u25A0" : "\u25B6");
         });
         playButtonRef = playButton;
-        LinearLayout.LayoutParams playParams = new LinearLayout.LayoutParams(dp(96), dp(48));
-        playParams.setMargins(dp(6), 0, dp(6), 0);
-        transport.addView(playButton, playParams);
+        LinearLayout.LayoutParams playPrimaryParams = new LinearLayout.LayoutParams(dp(96), dp(48));
+        playPrimaryParams.setMargins(dp(6), 0, dp(6), 0);
+        transport.addView(playButton, playPrimaryParams);
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
         transportInfo.setTextColor(MUTED);
@@ -3382,10 +3382,10 @@ public final class EditorActivity extends Activity {
             // painted here permanently, which reads as a frame baked into the editor - he asked for
             // it to be one of the clips, so an empty timeline shows a hint and no card.
             if (clips.isEmpty()) {
-                Paint hint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                android.graphics.Paint hint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
                 hint.setColor(MUTED);
                 hint.setTextSize(Math.max(24f, getHeight() * 0.045f));
-                hint.setTextAlign(Paint.Align.CENTER);
+                hint.setTextAlign(android.graphics.Paint.Align.CENTER);
                 canvas.drawText("التايم لاين فاضي · اضغط «مقطع عيّنة» تحت", getWidth() / 2f,
                         getHeight() / 2f, hint);
                 return;
