@@ -15,10 +15,12 @@ on:
   workflow_run:
     workflows: ["Refresh news archive"]
     types: [completed]
+  # No data/news.json path here on purpose: the news refresh reaching publish is
+  # the workflow_run trigger above. A push path on news.json would fire a second
+  # publish run for the same refresh.
   push:
     branches: [main]
     paths:
-      - "data/news.json"
       - "scripts/pick_topic.py"
       - "scripts/write_social_post.py"
       - "scripts/publish_social.py"
