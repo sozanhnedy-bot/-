@@ -204,6 +204,11 @@ chat_order() {
   for _ in $(seq 1 60); do adb shell input keyevent 67 || true; done
   adb shell input text "$text" || true
   sleep 2
+  # ESC dismisses the IME without the activity handling BACK. It is the one dismissal path that
+  # cannot leave the app, which is what a BACK press did (the avatar shot came back as the launcher).
+  adb shell input keyevent 111 || true
+  sleep 2
+  sleep 2
   sleep 2
   # The send button sits just above the keyboard at this point. A BACK press to "close the keyboard"
   # backed out of the app instead and left the launcher in the avatar shot, so nothing presses BACK
