@@ -129,16 +129,20 @@ jobs:
           gh release upload "$TAG" "$APK#$ASSET" --clobber
 
       - name: Verify the published file is the file this build produced
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           APK=android-app/app/build/outputs/apk/debug/app-debug.apk
-          ASSET="World-News-1.6.4-debug.apk"
-          URL="https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.6.4/$ASSET"
+          TAG="world-news-apk-1.6.4"
+          ASSET_URL=$(gh release view "$TAG" --json assets --jq '.assets[0].url')
+          echo "asset api url: $ASSET_URL"
           BUILT=$(sha256sum "$APK" | cut -d' ' -f1)
           PUBLISHED=""
           for attempt in 1 2 3 4 5; do
             sleep 6
-            curl -fsSL "$URL" -o /tmp/published.apk || continue
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+                 -H "Accept: application/octet-stream" "$ASSET_URL" -o /tmp/published.apk || continue
             PUBLISHED=$(sha256sum /tmp/published.apk | cut -d' ' -f1)
             if [ "$BUILT" = "$PUBLISHED" ]; then break; fi
           done
