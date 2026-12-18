@@ -282,8 +282,8 @@ public final class EditorActivity extends Activity {
                 showSection(wantedSection);
                 // An order typed on the home screen runs here, with no project open: the chat is
                 // the front door, and an order can create a piece from nothing.
-                if (wantedOrder != null && !wantedOrder.trim().isEmpty() && chatField != null) {
-                    chatField.setText(wantedOrder);
+                if (wantedOrder != null && !wantedOrder.trim().isEmpty() && chatFieldRef != null) {
+                    chatFieldRef.setText(wantedOrder);
                     routeChat(wantedOrder);
                 }
             });
@@ -566,6 +566,7 @@ public final class EditorActivity extends Activity {
             chatImages.setOrientation(LinearLayout.VERTICAL);
             libraryControls.addView(chatImages);
             final android.widget.EditText chatField = new android.widget.EditText(this);
+            chatFieldRef = chatField;
             chatField.setHint("اعمل لي سكريبت عن…");
             chatField.setTextColor(WHITE);
             chatField.setHintTextColor(MUTED);
@@ -756,6 +757,9 @@ public final class EditorActivity extends Activity {
         return b;
     }
 
+    /** The chat input, kept at field level so an order or a transcript can reach it from anywhere. */
+    private android.widget.EditText chatFieldRef;
+
     private android.speech.SpeechRecognizer voice;
     private boolean voiceBusy;
 
@@ -790,7 +794,7 @@ public final class EditorActivity extends Activity {
                 @Override public void onError(int error) {
                     voiceBusy = false;
                     status(voiceErrorInArabic(error));
-                    if (chatField != null) chatField.requestFocus();
+                    if (chatFieldRef != null) chatFieldRef.requestFocus();
                 }
 
                 @Override public void onResults(Bundle results) {
@@ -802,7 +806,7 @@ public final class EditorActivity extends Activity {
                         status("مسمعتش حاجة. جرّب تاني أو اكتب طلبك.");
                         return;
                     }
-                    if (chatField != null) chatField.setText(text);
+                    if (chatFieldRef != null) chatFieldRef.setText(text);
                     routeChat(text);
                 }
 
