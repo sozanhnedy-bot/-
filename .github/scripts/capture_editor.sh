@@ -195,7 +195,15 @@ chat_order() {
   adb shell input tap 1860 878 || true
   sleep 3
   adb shell input tap 1860 878 || true
-  sleep 4
+  sleep 3
+  # Keep one dump of the chat as it actually is on the device: every send attempt so far has been a
+  # guess at a label or a coordinate, and this file says what the controls are really called.
+  if [ "$text" = "make%san%savatar" ]; then
+    adb shell uiautomator dump /sdcard/ui-chat.xml >/dev/null 2>&1 || true
+    adb pull /sdcard/ui-chat.xml ui-chat.xml >/dev/null 2>&1 || true
+    [ -s ui-chat.xml ] && cp ui-chat.xml docs/screenshots/ui-chat.xml
+  fi
+  sleep 2
   echo "--- sent: $text ---"
 }
 
