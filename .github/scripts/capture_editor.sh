@@ -77,6 +77,10 @@ adb logcat -c || true
 for perm in android.permission.READ_MEDIA_VIDEO android.permission.READ_MEDIA_IMAGES android.permission.RECORD_AUDIO; do
   adb shell pm grant com.worldnews.newsapp "$perm" 2>/dev/null || echo "could not grant $perm"
 done
+# Start from a clean task. Without the force-stop, `am start` brought the previous run's task
+# forward and the "launch" shot was whatever screen that task was left on - the picker, last time.
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
 sleep 10
 
