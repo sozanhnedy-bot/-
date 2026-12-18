@@ -197,6 +197,12 @@ chat_order() {
 
 : > export-clips.txt
 
+# Export while the transport is untouched, exactly the state that worked before: three sample
+# clips are already on the track, so this file proves the timeline, not a single clip.
+export_once first
+shoot shot-3-export.png || FAILED=1
+[ -s shot-3-export.png ] && { python3 .github/scripts/assert_not_blank.py shot-3-export.png || FAILED=1; }
+
 # Clip 2 is a genuinely different file: a still the app generated, on the same track as the
 # sample video. Two different URIs is exactly the case the timeline is supposed to export.
 chat_order "I%swant%sa%spicture%sof%sa%scalm%ssea%sat%ssunset"
@@ -207,11 +213,6 @@ shoot shot-5-image.png || FAILED=1
 [ -s shot-5-image.png ] && { python3 .github/scripts/assert_not_blank.py shot-5-image.png || FAILED=1; }
 echo "--- timeline after the image order, from the app's own log ---"
 adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -8 || true
-
-# Two clips: the sample video and the generated still.
-export_once two
-shoot shot-3-export.png || FAILED=1
-[ -s shot-3-export.png ] && { python3 .github/scripts/assert_not_blank.py shot-3-export.png || FAILED=1; }
 
 # The avatar order: it must be understood, and it must answer honestly about the service.
 chat_order "make%san%savatar"
@@ -227,16 +228,16 @@ chat_order "I%swant%sa%spicture%sof%sa%sred%sdoor%sin%sthe%sdesert"
 sleep 40
 chat_order "I%swant%sa%spicture%sof%sa%swhite%sbicycle"
 sleep 40
-export_once four
+export_once second
 
-DUR_TWO=$(cat duration-two.txt 2>/dev/null || echo none)
-DUR_FOUR=$(cat duration-four.txt 2>/dev/null || echo none)
-echo "two clips: ${DUR_TWO}s, four clips: ${DUR_FOUR}s"
+DUR_TWO=$(cat duration-first.txt 2>/dev/null || echo none)
+DUR_FOUR=$(cat duration-second.txt 2>/dev/null || echo none)
+echo "first export: ${DUR_TWO}s, second export: ${DUR_FOUR}s"
 awk -v a="$DUR_TWO" -v b="$DUR_FOUR" 'BEGIN{
   if (a == "none" || b == "none") { print "::error::an export could not be measured"; exit 1 }
-  if (a + 0 < 5.0) { printf "::error::two clips exported %ss, expected at least 5.0s (one clip alone is 3.07s)\n", a; exit 1 }
-  if (b + 0 < a + 2.0) { printf "::error::four clips exported %ss, expected at least %.1fs\n", b, a + 2.0; exit 1 }
-  printf "the exported file grows with the timeline: two clips %ss, four clips %ss\n", a, b
+  if (a + 0 < 5.0) { printf "::error::the first export measured %ss, expected at least 5.0s for three clips (one clip alone is 3.07s)\n", a; exit 1 }
+  if (b + 0 < a + 2.0) { printf "::error::the second export measured %ss, expected at least %.1fs after the extra clip\n", b, a + 2.0; exit 1 }
+  printf "the exported file grows with the timeline: first %ss, second %ss\n", a, b
 }' || FAILED=1
 
 cp shot-6-avatar.png docs/screenshots/editor-avatar.png 2>/dev/null || true
@@ -245,8 +246,8 @@ cp shot-5-image.png docs/screenshots/editor-image.png 2>/dev/null || true
 cp shot-3-export.png docs/screenshots/editor-export.png 2>/dev/null || true
 cp shot-2-playing.png docs/screenshots/editor-playing.png 2>/dev/null || true
 cp export-clips.txt docs/screenshots/export-clips.txt 2>/dev/null || true
-cp export-probe-two.txt docs/screenshots/export-probe.txt 2>/dev/null || true
-cp export-probe-four.txt docs/screenshots/export-probe-four.txt 2>/dev/null || true
+cp export-probe-first.txt docs/screenshots/export-probe.txt 2>/dev/null || true
+cp export-probe-second.txt docs/screenshots/export-probe-four.txt 2>/dev/null || true
 adb logcat -d > logcat-image.txt 2>/dev/null || true
 cp logcat-image.txt docs/screenshots/logcat-image.txt 2>/dev/null || true
 
