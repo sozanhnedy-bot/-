@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     250e898ae9395da5daf7ed81e88e5db1d2cd667bca55f86fb1c00021347df775
-APK sha256 on device: 250e898ae9395da5daf7ed81e88e5db1d2cd667bca55f86fb1c00021347df775
+APK sha256 built:     adaf3633275666cf51a21ab9e309a6c323fb4c53797569fa9e600ef33d93fbca
+APK sha256 on device: adaf3633275666cf51a21ab9e309a6c323fb4c53797569fa9e600ef33d93fbca
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 4046
-WaitTime: 4080
+TotalTime: 4782
+WaitTime: 4790
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (127575 bytes)
+captured shot-1-launch.png on attempt 1 (127873 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -38,34 +38,37 @@ captured shot-1-launch.png on attempt 1 (127575 bytes)
 ⚙
 إعدادات الفيديو
 ◉
-logcat-launch.txt: no FATAL EXCEPTION in 11802 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 13306 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
-/tmp/sample.mp4: 1 file pushed, 0 skipped. 4.3 MB/s (72742 bytes in 0.016s)
--rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 17:21 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+screenrecord bytes: 26264
+cp: cache/sample.mp4: Permission denied
+::error::run-as could not place the clip in the app's cache
+clip the editor will open: /data/user/0/com.worldnews.newsapp/cache/sample.mp4
+ls: cache/sample.mp4: No such file or directory
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3460
-WaitTime: 3466
+TotalTime: 2936
+WaitTime: 2942
 Complete
 in front: EditorActivity
-captured shot-1b-editor.png on attempt 1 (152986 bytes)
+captured shot-1b-editor.png on attempt 1 (153487 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- the sample clip on the device ---
--rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 17:21 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+ls: cache/sample.mp4: No such file or directory
 No result found.
 --- what the app says about the clip and the preview ---
 --------- beginning of main
-12-18 17:21:31.032  5915  5915 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-18 17:21:31.215  5915  5915 I WorldNewsEditor: preview surface laid out 1048x1016
-12-18 17:21:31.220  5915  5915 I WorldNewsEditor: preview surface laid out 1048x590
-12-18 17:21:32.000  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:21:32.000  5915  5915 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
-12-18 17:21:32.029  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:21:32.029  5915  5915 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
-12-18 17:21:32.031  5915  5915 I WorldNewsEditor: المقاطع اتضافت على التايم لاين (1).
-12-18 17:21:32.040  5915  5915 I WorldNewsEditor: preview surface laid out 1048x590
+12-18 17:39:53.072  5682  5682 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-18 17:39:53.290  5682  5682 I WorldNewsEditor: preview surface laid out 1048x1016
+12-18 17:39:53.292  5682  5682 I WorldNewsEditor: preview surface laid out 1048x590
+12-18 17:39:53.855  5682  5682 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:39:53.855  5682  5682 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
+12-18 17:39:53.956  5682  5682 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:39:53.956  5682  5682 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
+12-18 17:39:53.957  5682  5682 I WorldNewsEditor: المقاطع اتضافت على التايم لاين (1).
+12-18 17:39:53.980  5682  5682 I WorldNewsEditor: preview surface laid out 1048x590
 --- every text on the editor screen ---
 ✕
 ⌕
@@ -108,14 +111,14 @@ sample · 5.0ث
 ملصقات
 ▦
 --- playback ---
-captured shot-2a-before.png on attempt 1 (152986 bytes)
+captured shot-2a-before.png on attempt 1 (153417 bytes)
 tapping ▶ at 522,1360
 --- the player's own line after play ---
-12-18 17:21:32.000  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:21:32.029  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:21:52.346  5915  5915 I WorldNewsEditor: play pressed: visible=true size=1048x590 playing=false position=0
-captured shot-2b-playing.png on attempt 1 (152298 bytes)
-captured shot-2c-later.png on attempt 1 (152298 bytes)
+12-18 17:39:53.855  5682  5682 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:39:53.956  5682  5682 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:40:14.282  5682  5682 I WorldNewsEditor: play pressed: visible=true size=1048x590 playing=false position=0
+captured shot-2b-playing.png on attempt 1 (152907 bytes)
+captured shot-2c-later.png on attempt 1 (152907 bytes)
 ::warning::no control with the text ⏸ on screen
 tapping ▶ at 522,1360
 readout before:    00:00 / 00:05 00:00 00:02 
@@ -128,22 +131,13 @@ playback: shot-2a-before.png and shot-2b-playing.png differ
 --- export ---
 newest export before: none
 tapping تصدير at 170,208
-the export appeared on attempt 6: /sdcard/Movies/World News/world-news-1797614548552.mp4
-captured shot-3-export.png on attempt 1 (159473 bytes)
-codec_name=h264
-codec_type=video
-width=1920
-height=1080
-codec_name=aac
-codec_type=audio
-duration=6.000000
-size=1415731
-exported bytes: 1415731
+captured shot-3-export.png on attempt 1 (159709 bytes)
+::error::the export produced no new file on the device
 --- the app's own export line ---
-12-18 17:22:51.072  5915  5915 I WorldNewsEditor: تم التصدير (1.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-18 17:40:48.132  5682  5682 I WorldNewsEditor: فشل التصدير: المحرّك وقف قبل ما يكتب الملف. التفاصيل: ⁦IllegalStateException: FFprobe could not read media duration: /data/user/0/com.worldnews.newsapp/cache/sample.mp4: No such file or directory
 --- tool sheets ---
 tapping الخلفية at 117,2308
-captured shot-4-tools.png on attempt 1 (133724 bytes)
+captured shot-4-tools.png on attempt 1 (135297 bytes)
 --- the الخلفية sheet's own rows ---
 ✕
 ⌕
@@ -153,7 +147,8 @@ captured shot-4-tools.png on attempt 1 (133724 bytes)
 ↷
 ▶
 00:05 / 00:05
-تم التصدير (1.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+فشل التصدير: المحرّك وقف قبل ما يكتب الملف. التفاصيل: ⁦IllegalStateException: FFprobe could not read media duration: /data/user/0/com.worldnews.newsapp/cache/sample.mp4: No such file or directory
+ | Could not read duration for media: file:///data/user/0/com.worldnews.newsapp/cache/sample.mp4⁩
 00:00
 00:02
 00:03
@@ -164,20 +159,32 @@ captured shot-4-tools.png on attempt 1 (133724 bytes)
 عرض
 sample · 5.0ث
 + مقطع
-نص
 tapping التراكب: صورة فوق الفيديو at 533,633
-captured shot-5-overlay.png on attempt 1 (133794 bytes)
+captured shot-5-overlay.png on attempt 1 (134681 bytes)
 --- the preview's own error line, if it refused the clip ---
-12-18 17:21:32.000  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
-12-18 17:21:32.029  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:39:53.855  5682  5682 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:39:53.956  5682  5682 W WorldNewsEditor: preview failed what=1 extra=0
+--- the media framework's line, if the player refused the file ---
+12-18 17:40:16.717  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:16.717  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:18.030  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:18.030  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:47.102  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:47.102  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:48.123  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:48.123  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:49.712  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:49.716  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:59.734  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 17:40:59.734  1019  1019 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 5596 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 18979 log lines.
 --- final state ---
--rw-r--r-- 1 runner runner 127575 Dec 18 17:20 shot-1-launch.png
--rw-r--r-- 1 runner runner 152986 Dec 18 17:21 shot-1b-editor.png
--rw-r--r-- 1 runner runner 152986 Dec 18 17:21 shot-2a-before.png
--rw-r--r-- 1 runner runner 152298 Dec 18 17:22 shot-2b-playing.png
--rw-r--r-- 1 runner runner 152298 Dec 18 17:22 shot-2c-later.png
--rw-r--r-- 1 runner runner 159473 Dec 18 17:22 shot-3-export.png
--rw-r--r-- 1 runner runner 133724 Dec 18 17:22 shot-4-tools.png
--rw-r--r-- 1 runner runner 133794 Dec 18 17:23 shot-5-overlay.png
+-rw-r--r-- 1 runner runner 127873 Dec 18 17:39 shot-1-launch.png
+-rw-r--r-- 1 runner runner 153487 Dec 18 17:40 shot-1b-editor.png
+-rw-r--r-- 1 runner runner 153417 Dec 18 17:40 shot-2a-before.png
+-rw-r--r-- 1 runner runner 152907 Dec 18 17:40 shot-2b-playing.png
+-rw-r--r-- 1 runner runner 152907 Dec 18 17:40 shot-2c-later.png
+-rw-r--r-- 1 runner runner 159709 Dec 18 17:42 shot-3-export.png
+-rw-r--r-- 1 runner runner 135297 Dec 18 17:42 shot-4-tools.png
+-rw-r--r-- 1 runner runner 134681 Dec 18 17:43 shot-5-overlay.png
