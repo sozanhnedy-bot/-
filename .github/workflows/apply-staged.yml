@@ -35,8 +35,15 @@ jobs:
               continue
             fi
             if [ ! -f "$TARGET" ]; then
-              echo "::error::$SRC names $TARGET, which is not a file in this repo"
-              exit 1
+              # A new source file is allowed, but only inside a directory that already exists:
+              # a typo in the header must not create a stray tree, and it must not be silently
+              # turned into a modification of something else.
+              DIR=$(dirname "$TARGET")
+              if [ ! -d "$DIR" ]; then
+                echo "::error::$SRC names $TARGET, and its directory $DIR does not exist"
+                exit 1
+              fi
+              echo "creating $TARGET (it does not exist yet)"
             fi
             tail -n +2 "$SRC" > "$TARGET"
             echo "applied $SRC -> $TARGET"
