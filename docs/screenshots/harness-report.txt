@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     5a65dfe3651044a18b125d7c1122f456bffbab5d2d3742bbb3ee8fb50060c653
-APK sha256 on device: 5a65dfe3651044a18b125d7c1122f456bffbab5d2d3742bbb3ee8fb50060c653
+APK sha256 built:     250e898ae9395da5daf7ed81e88e5db1d2cd667bca55f86fb1c00021347df775
+APK sha256 on device: 250e898ae9395da5daf7ed81e88e5db1d2cd667bca55f86fb1c00021347df775
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 3886
-WaitTime: 3913
+TotalTime: 4046
+WaitTime: 4080
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (127137 bytes)
+captured shot-1-launch.png on attempt 1 (127575 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -38,36 +38,39 @@ captured shot-1-launch.png on attempt 1 (127137 bytes)
 ⚙
 إعدادات الفيديو
 ◉
-logcat-launch.txt: no FATAL EXCEPTION in 8109 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 11802 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
-/tmp/sample.mp4: 1 file pushed, 0 skipped. 25.5 MB/s (72742 bytes in 0.003s)
--rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 17:02 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+/tmp/sample.mp4: 1 file pushed, 0 skipped. 4.3 MB/s (72742 bytes in 0.016s)
+-rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 17:21 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2400
-WaitTime: 2457
+TotalTime: 3460
+WaitTime: 3466
 Complete
 in front: EditorActivity
-captured shot-1b-editor.png on attempt 1 (158314 bytes)
+captured shot-1b-editor.png on attempt 1 (152986 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- the sample clip on the device ---
--rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 17:02 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+-rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 17:21 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
 No result found.
 --- what the app says about the clip and the preview ---
 --------- beginning of main
-12-18 17:02:15.105  5836  5836 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-18 17:02:15.212  5836  5836 I WorldNewsEditor: preview surface laid out 1048x1016
-12-18 17:02:15.222  5836  5836 I WorldNewsEditor: preview surface laid out 1048x590
-12-18 17:02:15.782  5836  5836 I WorldNewsEditor: المقاطع اتضافت على التايم لاين (1).
-12-18 17:02:15.820  5836  5836 I WorldNewsEditor: preview surface laid out 1048x590
+12-18 17:21:31.032  5915  5915 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-18 17:21:31.215  5915  5915 I WorldNewsEditor: preview surface laid out 1048x1016
+12-18 17:21:31.220  5915  5915 I WorldNewsEditor: preview surface laid out 1048x590
+12-18 17:21:32.000  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:21:32.000  5915  5915 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
+12-18 17:21:32.029  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:21:32.029  5915  5915 I WorldNewsEditor: المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.
+12-18 17:21:32.031  5915  5915 I WorldNewsEditor: المقاطع اتضافت على التايم لاين (1).
+12-18 17:21:32.040  5915  5915 I WorldNewsEditor: preview surface laid out 1048x590
 --- every text on the editor screen ---
 ✕
 ⌕
 16:9
 تصدير
-▶
 ↶
 ↷
 ▶
@@ -103,25 +106,30 @@ sample · 5.0ث
 إضافة نص
 ▤
 ملصقات
+▦
 --- playback ---
-captured shot-2a-before.png on attempt 1 (158314 bytes)
-tapping ▶ at 540,808
-captured shot-2b-playing.png on attempt 1 (158314 bytes)
-captured shot-2c-later.png on attempt 1 (158314 bytes)
+captured shot-2a-before.png on attempt 1 (152986 bytes)
+tapping ▶ at 522,1360
+--- the player's own line after play ---
+12-18 17:21:32.000  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:21:32.029  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:21:52.346  5915  5915 I WorldNewsEditor: play pressed: visible=true size=1048x590 playing=false position=0
+captured shot-2b-playing.png on attempt 1 (152298 bytes)
+captured shot-2c-later.png on attempt 1 (152298 bytes)
 ::warning::no control with the text ⏸ on screen
-tapping ▶ at 540,808
+tapping ▶ at 522,1360
 readout before:    00:00 / 00:05 00:00 00:02 
-readout 2s in:     00:00 / 00:05 00:00 00:02 
-readout 4s in:     00:00 / 00:05 00:00 00:02 
+readout 2s in:     00:05 / 00:05 00:00 00:02 
+readout 4s in:     00:05 / 00:05 00:00 00:02 
 play label before: ▶   while playing: ▶
-::error::the transport readout never changed, so the playhead did not move
-::warning::shot-2a-before.png and shot-2b-playing.png are identical, so the picture did not move
+the readout changed, so the playhead moved
+playback: shot-2a-before.png and shot-2b-playing.png differ
 ::warning::shot-2b-playing.png and shot-2c-later.png are identical, so the picture did not move
 --- export ---
 newest export before: none
 tapping تصدير at 170,208
-the export appeared on attempt 5: /sdcard/Movies/World News/world-news-1797613382115.mp4
-captured shot-3-export.png on attempt 1 (165237 bytes)
+the export appeared on attempt 6: /sdcard/Movies/World News/world-news-1797614548552.mp4
+captured shot-3-export.png on attempt 1 (159473 bytes)
 codec_name=h264
 codec_type=video
 width=1920
@@ -132,20 +140,19 @@ duration=6.000000
 size=1415731
 exported bytes: 1415731
 --- the app's own export line ---
-12-18 17:03:22.139  5836  5836 I WorldNewsEditor: تم التصدير (1.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-18 17:22:51.072  5915  5915 I WorldNewsEditor: تم التصدير (1.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- tool sheets ---
 tapping الخلفية at 117,2308
-captured shot-4-tools.png on attempt 1 (134186 bytes)
+captured shot-4-tools.png on attempt 1 (133724 bytes)
 --- the الخلفية sheet's own rows ---
 ✕
 ⌕
 16:9
 تصدير
-▶
 ↶
 ↷
 ▶
-00:00 / 00:05
+00:05 / 00:05
 تم التصدير (1.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
 00:00
 00:02
@@ -157,17 +164,20 @@ captured shot-4-tools.png on attempt 1 (134186 bytes)
 عرض
 sample · 5.0ث
 + مقطع
+نص
 tapping التراكب: صورة فوق الفيديو at 533,633
-captured shot-5-overlay.png on attempt 1 (133407 bytes)
+captured shot-5-overlay.png on attempt 1 (133794 bytes)
 --- the preview's own error line, if it refused the clip ---
+12-18 17:21:32.000  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
+12-18 17:21:32.029  5915  5915 W WorldNewsEditor: preview failed what=1 extra=0
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 16559 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 5596 log lines.
 --- final state ---
--rw-r--r-- 1 runner runner 127137 Dec 18 17:01 shot-1-launch.png
--rw-r--r-- 1 runner runner 158314 Dec 18 17:02 shot-1b-editor.png
--rw-r--r-- 1 runner runner 158314 Dec 18 17:02 shot-2a-before.png
--rw-r--r-- 1 runner runner 158314 Dec 18 17:02 shot-2b-playing.png
--rw-r--r-- 1 runner runner 158314 Dec 18 17:02 shot-2c-later.png
--rw-r--r-- 1 runner runner 165237 Dec 18 17:03 shot-3-export.png
--rw-r--r-- 1 runner runner 134186 Dec 18 17:03 shot-4-tools.png
--rw-r--r-- 1 runner runner 133407 Dec 18 17:03 shot-5-overlay.png
+-rw-r--r-- 1 runner runner 127575 Dec 18 17:20 shot-1-launch.png
+-rw-r--r-- 1 runner runner 152986 Dec 18 17:21 shot-1b-editor.png
+-rw-r--r-- 1 runner runner 152986 Dec 18 17:21 shot-2a-before.png
+-rw-r--r-- 1 runner runner 152298 Dec 18 17:22 shot-2b-playing.png
+-rw-r--r-- 1 runner runner 152298 Dec 18 17:22 shot-2c-later.png
+-rw-r--r-- 1 runner runner 159473 Dec 18 17:22 shot-3-export.png
+-rw-r--r-- 1 runner runner 133724 Dec 18 17:22 shot-4-tools.png
+-rw-r--r-- 1 runner runner 133794 Dec 18 17:23 shot-5-overlay.png
