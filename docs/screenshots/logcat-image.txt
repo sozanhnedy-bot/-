@@ -1,212 +1,327 @@
 --------- beginning of main
-12-18 14:32:17.707  3670  3670 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=478108, downTime=478108, deviceId=-1, source=0x1002, displayId=0, eventId=-985187900 }
-12-18 14:32:17.710  3670  3670 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=478108, downTime=478108, deviceId=-1, source=0x1002, displayId=0, eventId=-1022302014 }
-12-18 14:32:17.729  3693  3789 D EGL_emulation: app_time_stats: avg=19403.34ms min=23.52ms max=58154.51ms count=3
-12-18 14:32:17.786   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:32:17.789   843   895 D EGL_emulation: app_time_stats: avg=17745.14ms min=17745.14ms max=17745.14ms count=1
-12-18 14:32:21.430  1731  2702 I WorkerManager: dispose()
-12-18 14:32:21.430  1731  2702 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-18 15:07:44.500  1092  1092 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=456955, downTime=456955, deviceId=-1, source=0x1002, displayId=0, eventId=-716347943 }
+12-18 15:07:44.503  1092  1092 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=456955, downTime=456955, deviceId=-1, source=0x1002, displayId=0, eventId=-951097908 }
+12-18 15:07:44.523  3897  3986 D EGL_emulation: app_time_stats: avg=18943.13ms min=12.30ms max=56798.95ms count=3
+12-18 15:07:45.778   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:07:48.370  1735  2383 I WorkerManager: dispose()
+12-18 15:07:48.370  1735  2383 W A       : Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
 --------- beginning of system
-12-18 14:32:21.467   521   616 D ActivityManager: freezing 1731 com.google.android.googlequicksearchbox:search
-12-18 14:32:21.468   521   616 D ActivityManager: freezing 5461 com.google.android.gms
-12-18 14:32:26.469   521  2271 D OomAdjuster: Not killing cached processes
-12-18 14:32:27.769   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:32:28.115   521   550 D ActivityManager: sync unfroze 5461 com.google.android.gms for 3
-12-18 14:32:28.143  5461  7739 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
-12-18 14:32:28.155  5461  7739 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
-12-18 14:32:28.162  5461  7739 I GmsDebugLogger: [73] 1801
-12-18 14:32:28.163  5461  7739 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
-12-18 14:32:28.163  5461  7739 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-18 14:32:28.164  5461  7739 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
-12-18 14:32:28.164  5461  7739 I GmsDebugLogger: [83] 1 [vision.ocr]
-12-18 14:32:28.165  5461  7738 W Vision  : Request for optional module download of ocr failed. Request again.
-12-18 14:32:28.166  5461  7738 W Vision  : Would have logged:
-12-18 14:32:28.166  5461  7738 W Vision  : # dsae@37884fe7
-12-18 14:32:28.166  5461  7738 I Vision  : Schedule retrying download ocr at 488567 with backoff 40 seconds
+12-18 15:07:53.406   519  2121 D OomAdjuster: Not killing cached processes
+12-18 15:07:55.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:07:55.788   833   910 D EGL_emulation: app_time_stats: avg=55745.59ms min=55745.59ms max=55745.59ms count=1
+12-18 15:08:00.024  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:08:00.025  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:08:00.025  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:08:00.025  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:08:00.026  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:08:00.026   833   910 D EGL_emulation: app_time_stats: avg=4237.97ms min=4237.97ms max=4237.97ms count=1
+12-18 15:08:00.035   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:08:05.778   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:08:08.351  1735  1735 E A       : disposing SearchServiceClient after timeout []
+12-18 15:08:15.778   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
 --------- beginning of kernel
-12-18 14:32:30.148     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-18 14:32:30.368   521   762 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
-12-18 14:32:33.095   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:32:35.177   521   534 D OomAdjuster: Not killing cached processes
-12-18 14:32:36.100   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:32:37.770   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:32:43.158   521   534 D OomAdjuster: Not killing cached processes
-12-18 14:32:45.184   521   616 D ActivityManager: freezing 5461 com.google.android.gms
-12-18 14:32:47.785   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:32:47.787   843   895 D EGL_emulation: app_time_stats: avg=29997.90ms min=29997.90ms max=29997.90ms count=1
-12-18 14:32:57.347   521  1698 D WifiNl80211Manager: Scan result ready event
-12-18 14:32:57.347   521  1698 D WifiNative: Scan result ready event
-12-18 14:32:57.771   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:33:00.043   843   895 D EGL_emulation: app_time_stats: avg=12256.13ms min=12256.13ms max=12256.13ms count=1
-12-18 14:33:00.044  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:33:00.044  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:33:00.044  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:33:00.044  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:33:00.044  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:33:00.052   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:33:07.770   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:33:11.417   521  1698 D OomAdjuster: Not killing cached processes
-12-18 14:33:17.771   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:33:26.449   521  1698 D OomAdjuster: Not killing cached processes
-12-18 14:33:27.771   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:33:30.148     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-18 14:33:32.958  5377  5621 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1113360]
-12-18 14:33:32.959  5377  5621 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1113361]
-12-18 14:33:32.960   521  1687 D OomAdjuster: Not killing cached processes
-12-18 14:33:33.188   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:33:36.193   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:33:37.771   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:33:38.167   521   550 D ActivityManager: sync unfroze 5461 com.google.android.gms for 3
-12-18 14:33:38.168   521   550 D OomAdjuster: Not killing cached processes
-12-18 14:33:38.184   521   609 D ActivityManager: sync unfroze 3037 com.google.android.dialer for 6
-12-18 14:33:38.193   521   534 D ConnectivityService: requestNetwork for uid/pid:10128/3037 activeRequest: null callbackRequest: 146 [NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-18 14:33:38.194   521   762 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 14:33:38.194   521   762 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 14:33:38.194   521   762 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 14:33:38.194   521   762 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 14:33:38.194   521   769 D ConnectivityService: NetReassign [147 : null → 100] [c 0] [a 1] [i 1]
-12-18 14:33:38.199  3037  3037 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
-12-18 14:33:38.201  3037  3181 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
-12-18 14:33:38.201  3037  3181 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
-12-18 14:33:38.206   521   534 W ProcessStats: Tracking association SourceState{b31bef7 com.google.android.dialer/10128 ImpBg #14313} whose proc state 6 is better than process ProcessState{d20c00e com.google.android.gms/10131 pkg=com.google.android.gms} proc state 8 (13 skipped)
-12-18 14:33:38.214  5461  7802 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
-12-18 14:33:38.223  5461  5461 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-18 14:33:38.223  5461  5461 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-18 14:33:38.226  5461  5461 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-18 14:33:38.228  5461  5543 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
-12-18 14:33:38.228  5461  5543 E constellation: acwp: Stored private key deleted
-12-18 14:33:38.228  5461  5543 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
-12-18 14:33:38.228  5461  5543 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
-12-18 14:33:38.228  5461  5543 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
-12-18 14:33:38.228  5461  5543 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
-12-18 14:33:38.228  5461  5543 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
-12-18 14:33:38.228  5461  5543 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
-12-18 14:33:38.228  5461  5543 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
-12-18 14:33:38.228  5461  5543 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
-12-18 14:33:38.228  5461  5543 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
-12-18 14:33:38.228  5461  5543 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-18 14:33:38.228  5461  5543 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-18 14:33:38.228  5461  5543 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
-12-18 14:33:38.228  5461  5543 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: nkq: 5004: 
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-18 14:33:38.229  3037  3213 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
-12-18 14:33:38.231  5461  7802 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
-12-18 14:33:38.232  3037  3181 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
-12-18 14:33:38.234  3037  3166 I WM-WorkerWrapper: Worker result RETRY for Work [ id=7ed4fbdc-1d5e-4d75-a5bf-495b8cc67c5b, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
-12-18 14:33:38.239  5461  7802 I GmsDebugLogger: [73] 1801
-12-18 14:33:38.245  5461  7802 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
-12-18 14:33:38.245  5461  7802 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-18 14:33:38.248  5461  7802 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
-12-18 14:33:38.248  5461  7802 I GmsDebugLogger: [83] 1 [vision.ocr]
-12-18 14:33:38.251  5461  7800 W Vision  : Request for optional module download of ocr failed. Request again.
-12-18 14:33:38.251  5461  7800 W Vision  : Would have logged:
-12-18 14:33:38.251  5461  7800 W Vision  : # dsae@37884fe7
-12-18 14:33:38.251  5461  7800 I Vision  : Schedule retrying download ocr at 558652 with backoff 80 seconds
-12-18 14:33:39.195   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:33:42.200   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:33:43.240   521   550 D ActivityManager: sync unfroze 3274 com.google.android.gms.unstable for 3
-12-18 14:33:43.241   521   550 D ActivityManager: sync unfroze 5602 com.google.android.gms.ui for 3
-12-18 14:33:43.257   521  1698 D OomAdjuster: Not killing cached processes
-12-18 14:33:43.260  5377  5377 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.gmscompliance.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
-12-18 14:33:43.275  5602  6542 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
-12-18 14:33:45.436  3037  3176 W TimedProcessReaper: Memory state is: 400
-12-18 14:33:45.436  3037  3176 W TimedProcessReaper: Killing process to refresh configuration
-12-18 14:33:45.436  3037  3176 I Process : Sending signal. PID: 3037 SIG: 9
-12-18 14:33:45.443   521   534 I ActivityManager: Process com.google.android.dialer (pid 3037) has died: cch+15 CEM 
-12-18 14:33:45.444   521   552 I libprocessgroup: Successfully killed process cgroup uid 10128 pid 3037 in 0ms
-12-18 14:33:45.444   521   539 D DisplayManagerService: Drop pending events for gone uid 10128
-12-18 14:33:45.446   336   336 I Zygote  : Process 3037 exited due to signal 9 (Killed)
-12-18 14:33:45.449  4519  4596 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
-12-18 14:33:47.772   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:33:48.208   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:33:51.213   843   843 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 14:33:53.253   521   616 D ActivityManager: freezing 3274 com.google.android.gms.unstable
-12-18 14:33:53.254   521   616 D ActivityManager: freezing 5602 com.google.android.gms.ui
-12-18 14:33:53.254   521   534 D OomAdjuster: Not killing cached processes
-12-18 14:33:55.268   521   616 D ActivityManager: freezing 5461 com.google.android.gms
-12-18 14:33:55.446   521   616 D ActivityManager: freezing 1463 android.process.acore
-12-18 14:33:55.447   521   616 D ActivityManager: freezing 4519 com.google.android.apps.messaging
-12-18 14:33:57.772   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:34:00.043  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:00.043  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:00.043  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:00.044  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:00.044  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:00.046   843   895 D EGL_emulation: app_time_stats: avg=60002.16ms min=60002.16ms max=60002.16ms count=1
-12-18 14:34:00.046  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:00.046  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:00.051  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:00.051  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:00.052   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:34:00.052  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:00.052   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:34:07.772   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:34:17.772   843   843 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 14:34:18.317  1620  2371 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_input_methods
-12-18 14:34:18.317  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.317  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.317  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.317  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.317  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.317  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.317  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.318  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.318  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:18.318  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-18 14:34:18.319   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:34:18.321  1620  2371 I AiAiEcho: Settings changed for uri: content://settings/secure/input_methods_subtype_history
-12-18 14:34:18.322  1620  2371 I AiAiEcho: Settings changed for uri: content://settings/secure/default_input_method
-12-18 14:34:18.322  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.322  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.322  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.322  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.322  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.322  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.322  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.323  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.323  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.323  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.323  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.323  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.323  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.323   521   633 W InputMethodManagerService: Illegal subtype state: old subtype = null, new subtype = android.view.inputmethod.InputMethodSubtype@70bfcd7e
-12-18 14:34:18.324  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.324  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.324  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.325  1620  1632 I AiAiEcho: Settings changed for uri: content://settings/secure/default_input_method
-12-18 14:34:18.326  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:18.326   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:34:18.327  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-18 14:34:18.327  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:18.327   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:34:18.327  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-18 14:34:18.327  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.327  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.327  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.328  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.328  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.328  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.328  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.328  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.328  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:18.328   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 14:34:18.330  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-18 14:34:18.350  1620  1632 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_input_methods
-12-18 14:34:18.350  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.350  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.350  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.350  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.350  1620  1907 I AiAiEcho: Predicting[0]: 
-12-18 14:34:18.351  1620  1907 I AiAiEcho: EchoTargets: 
-12-18 14:34:18.351  1620  1907 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 14:34:18.351  1620  1907 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 14:34:18.351  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 14:34:18.351  1620  1907 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
-12-18 14:34:18.351   843   843 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:08:16.828     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 15:08:25.785   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:08:25.786   833   910 D EGL_emulation: app_time_stats: avg=25760.07ms min=25760.07ms max=25760.07ms count=1
+12-18 15:08:29.389   519   752 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-18 15:08:30.024   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 15:08:33.028   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 15:08:35.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:08:36.689   519  2556 D WifiNl80211Manager: Scan result ready event
+12-18 15:08:36.689   519  2556 D WifiNative: Scan result ready event
+12-18 15:08:37.294   519  2556 D OomAdjuster: Not killing cached processes
+12-18 15:08:42.804   519   549 D ActivityManager: sync unfroze 3099 com.google.android.gms.unstable for 3
+12-18 15:08:42.804   519   549 D ActivityManager: sync unfroze 5563 com.google.android.gms.ui for 3
+12-18 15:08:42.825   519  2556 D OomAdjuster: Not killing cached processes
+12-18 15:08:42.831  5563  7718 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-18 15:08:45.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:08:52.315   519  2588 D OomAdjuster: Not killing cached processes
+12-18 15:08:52.853   519   608 D ActivityManager: freezing 3099 com.google.android.gms.unstable
+12-18 15:08:52.853   519   608 D ActivityManager: freezing 5563 com.google.android.gms.ui
+12-18 15:08:55.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:09:00.039  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:00.039  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:00.039  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:00.039  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:00.039  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:09:00.043   833   910 D EGL_emulation: app_time_stats: avg=34256.64ms min=34256.64ms max=34256.64ms count=1
+12-18 15:09:00.052   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:09:02.133   519   601 D ActivityManager: sync unfroze 2799 com.google.android.dialer for 6
+12-18 15:09:02.133   519   601 D OomAdjuster: Not killing cached processes
+12-18 15:09:02.137   519  2588 D ConnectivityService: requestNetwork for uid/pid:10128/2799 activeRequest: null callbackRequest: 150 [NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 15:09:02.139   519   752 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 15:09:02.140   519   759 D ConnectivityService: NetReassign [151 : null → 101] [c 0] [a 0] [i 1]
+12-18 15:09:02.141   519   752 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 15:09:02.141   519   752 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 15:09:02.141   519   752 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=151, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 15:09:02.144  2799  2799 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-18 15:09:02.145  2799  3094 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-18 15:09:02.146  2799  3094 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-18 15:09:02.146  1735  1735 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-18 15:09:02.151   519  2121 D ActivityManager: sync unfroze 5394 com.google.android.gms for 6
+12-18 15:09:02.155  1735  2383 I A       : Using proto config with mendel
+12-18 15:09:02.155  1735  2383 I A       : Using proto config with mendel
+12-18 15:09:02.156  1735  2383 I A       : Using proto config with mendel
+12-18 15:09:02.156  1735  2383 I A       : Merging legacy hotword config map with new proto.
+12-18 15:09:02.156  1735  2383 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 15:09:02.156  1735  2383 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 15:09:02.156  1735  2383 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 15:09:02.156  1735  2383 I A       : Skipping. Expected model: 2 Found: 1
+12-18 15:09:02.156  1735  2383 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 15:09:02.156  1735  2383 I A       : Using proto config with mendel
+12-18 15:09:02.156  1735  2383 I A       : Using proto config with mendel
+12-18 15:09:02.156  1735  2383 I A       : Using proto config with mendel
+12-18 15:09:02.157  5394  5394 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-18 15:09:02.157  5394  5394 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-18 15:09:02.157  1735  2383 I MicroDetectionState: Should stop hotword detection immediately - true
+12-18 15:09:02.159  1735  3054 W LocationOracle: getBestLocation(): no location is available
+12-18 15:09:02.159  1735  7742 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 15:09:02.161  1735  2390 I A       : [Upload] Connected
+12-18 15:09:02.168  1735  2297 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-18 15:09:02.170  1735  2217 W LocationOracle: No location returned by GMS core getLastLocation()
+12-18 15:09:02.171  1735  1735 E A       : onError
+12-18 15:09:02.171  1735  1735 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 15:09:02.171  1735  1735 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 15:09:02.171  1735  1735 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 15:09:02.171  1735  1735 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 15:09:02.171  1735  1735 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 15:09:02.171  1735  1735 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 15:09:02.171  1735  1735 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-18 15:09:02.171  1735  1735 E A       : 	... 15 more
+12-18 15:09:02.171  1735  1735 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-18 15:09:02.171  1735  1735 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-18 15:09:02.171  1735  1735 E A       : 	... 12 more
+12-18 15:09:02.172  1735  2390 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 15:09:02.176  1735  3054 I A       : [Upload] Connected
+12-18 15:09:02.176  1735  1735 W A       : Failed to sync device settings.
+12-18 15:09:02.177  1735  1735 I A       : Retrying to sync device settings.
+12-18 15:09:02.182   519  2121 W JobScheduler: Job didn't exist in JobStore: f6f496a #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 15:09:02.191  5394  5394 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 15:09:02.191  5394  5394 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 15:09:02.193  5394  5394 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 15:09:02.193  5394  5442 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-18 15:09:02.193  5394  5442 E constellation: acwp: Stored private key deleted
+12-18 15:09:02.193  5394  5442 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 15:09:02.193  5394  5442 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 15:09:02.193  5394  5442 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 15:09:02.193  5394  5442 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-18 15:09:02.193  5394  5442 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 15:09:02.193  5394  5442 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 15:09:02.193  5394  5442 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 15:09:02.193  5394  5442 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 15:09:02.193  5394  5442 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 15:09:02.193  5394  5442 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 15:09:02.193  5394  5442 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 15:09:02.193  5394  5442 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 15:09:02.193  5394  5442 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-18 15:09:02.193  2799  3049 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-18 15:09:02.195  2799  3049 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-18 15:09:02.195  2799  3048 I WM-WorkerWrapper: Worker result RETRY for Work [ id=72621d1c-50f8-4fa9-be2c-f6f63559dac1, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-18 15:09:03.065   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 15:09:04.186   519  2147 D ConnectivityService: requestNetwork for uid/pid:10132/1735 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=152, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 15:09:04.188   334   370 I netd    : networkSetPermissionForNetwork(100, 0) <1.03ms>
+12-18 15:09:04.190   519   759 D ConnectivityService: NetReassign [152 : null → 100] [c 0] [a 3] [i 0]
+12-18 15:09:04.190   519   759 D ConnectivityService: reportNetworkConnectivity(101, false) by 10132
+12-18 15:09:04.191   999  2743 D NetworkMonitor/101: Forcing reevaluation for UID 10132. Dns signal count: 0
+12-18 15:09:04.194   999  7747 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 15:09:04.194   999  7746 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-18 15:09:04.194   999  7747 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 15:09:04.195   999  7746 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-18 15:09:04.195   334  7748 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-18 15:09:04.195   334  7749 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-18 15:09:04.195   334  7749 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a4b8b820ed0
+12-18 15:09:04.195   334  7748 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a499b816630
+12-18 15:09:04.197   334  7750 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-18 15:09:04.197   334  7751 I resolv  : ResNSendHandler::run: 0 / {101 983141 101 983141 1073 1}
+12-18 15:09:04.205   334  7750 I resolv  : res_nsend: used send_dg 63 terrno: 0
+12-18 15:09:04.206   999   999 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.206   999   999 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.207   999  7747 D NetworkMonitor/101: PROBE_DNS connectivitycheck.gstatic.com 13ms OK 142.251.150.120,2001:4860:4826:7800::
+12-18 15:09:04.207   334  7751 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-18 15:09:04.207   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.208   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.208   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.208   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.208   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.209   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.209   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.209   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.209   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.209   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.210   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.210   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.210   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.210   334  7752 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-18 15:09:04.210   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.211   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.211   334  7753 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 15:09:04.211   334  7753 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a499b816630
+12-18 15:09:04.211   334  7753 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-18 15:09:04.211   334  7754 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 15:09:04.211   334  7754 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a499b818770
+12-18 15:09:04.211   334  7754 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 15:09:04.211   999   999 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-18 15:09:04.212   999  7746 D NetworkMonitor/101: PROBE_DNS www.google.com 17ms OK 142.251.151.119,142.251.150.119,142.251.155.119,142.251.156.119,142.251.154.119,142.251.153.119,142.251.157.119,142.251.152.119,2001:4860:4829:7700::,2001:4860:4827:7700::,2001:4860:4828:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::,2001:4860:482d:7700::,2001:4860:4826:7700::,2001:4860:482b:7700::
+12-18 15:09:04.212   999  7747 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 15:09:04.212   334  7756 I resolv  : GetAddrInfoHandler::run: {101 983141 101 983141 1073 1}
+12-18 15:09:04.213   334  7758 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 15:09:04.213   334  7757 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 15:09:04.213   334  7757 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a4b8b820ed0
+12-18 15:09:04.213   334  7757 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-18 15:09:04.213   334  7758 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a4a6b81be70
+12-18 15:09:04.213   334  7758 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 15:09:04.214   999  7746 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-18 15:09:04.233   999  7747 D NetworkMonitor/101: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=24ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 15:09:04 GMT], X-Android-Received-Millis=[1797606544233], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797606544223]}
+12-18 15:09:04.265   999  7746 D NetworkMonitor/101: PROBE_HTTPS https://www.google.com/generate_204 time=52ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 15:09:04 GMT], X-Android-Received-Millis=[1797606544264], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797606544253]}
+12-18 15:09:04.265   999  7745 D NetworkMonitor/101: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=72ms
+12-18 15:09:04.267   519   759 D ConnectivityService: [101 WIFI] validation passed
+12-18 15:09:05.766  1735  2398 W A       : [Download] response code: 400
+12-18 15:09:05.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:09:07.140   519  1531 D OomAdjuster: Not killing cached processes
+12-18 15:09:09.072   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 15:09:12.076   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 15:09:12.229   519   608 D ActivityManager: freezing 2799 com.google.android.dialer
+12-18 15:09:12.230   519   608 D ActivityManager: freezing 5394 com.google.android.gms
+12-18 15:09:12.727  1576  1729 W TimedProcessReaper: Memory state is: 400
+12-18 15:09:12.727  1576  1729 W TimedProcessReaper: Killing process to refresh configuration
+12-18 15:09:12.727  1576  1729 I Process : Sending signal. PID: 1576 SIG: 9
+12-18 15:09:12.741   519  2147 I ActivityManager: Process com.google.android.apps.wellbeing (pid 1576) has died: prev LAST
+12-18 15:09:12.742   519   539 D DisplayManagerService: Drop pending events for gone uid 10121
+12-18 15:09:12.743   519   551 I libprocessgroup: Successfully killed process cgroup uid 10121 pid 1576 in 0ms
+12-18 15:09:12.744   335   335 I Zygote  : Process 1576 exited due to signal 9 (Killed)
+12-18 15:09:12.745   519  2147 D OomAdjuster: Not killing cached processes
+12-18 15:09:12.753  4385  4474 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 15:09:12.771  1457  1465 D StrictMode: StrictMode policy violation: android.os.strictmode.SqliteObjectLeakedViolation: Finalizing a Cursor that has not been deactivated or closed. database = /data/user/0/com.android.providers.contacts/databases/contacts2.db, table = raw_contacts, query = SELECT contacts_view._id AS _id, contacts_view.display_name AS display_name, contacts_view.photo_thumb_uri AS photo_thumb_uri, data1 AS number, data2 AS type, data3 AS label, contacts_view.lookup AS lookup FROM raw_contacts JOIN view_contacts as contacts_view ON (contacts_view._id = raw_contacts.contact_id) JOIN (SELECT data_id,normalized_number FROM phone_lookup WHERE (phone_lookup.min_match = '7654321')) AS lookup ON lookup.data_id=data._id JOIN data ON data.raw_contact_id=raw_contacts._id WHERE (PHONE_NUMBERS_EQUAL(data.data1, '+15551234567', 0, 7)) ORDER BY  length(lookup.normalized_number) DESC
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at android.os.StrictMode.onSqliteObjectLeaked(StrictMode.java:2222)
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:282)
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-18 15:09:12.771  1457  1465 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 15:09:12.773  1457  1465 D StrictMode: StrictMode policy violation: android.os.strictmode.LeakedClosableViolation: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.os.StrictMode$AndroidCloseGuardReporter.report(StrictMode.java:1994)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at dalvik.system.CloseGuard.warnIfOpen(CloseGuard.java:336)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.AbstractCursor.finalize(AbstractCursor.java:531)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:291)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 15:09:12.773  1457  1465 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.AbstractCursor.<init>(AbstractCursor.java:227)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.AbstractWindowedCursor.<init>(AbstractWindowedCursor.java:39)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.sqlite.SQLiteCursor.<init>(SQLiteCursor.java:98)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:52)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1714)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:592)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.doQuery(ContactsProvider2.java:7543)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7249)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryCorpLookupIfNecessary(ContactsProvider2.java:7728)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLookupEnterprise(ContactsProvider2.java:7867)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryPhoneLookupEnterprise(ContactsProvider2.java:7838)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7172)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryDirectoryIfNecessary(ContactsProvider2.java:5883)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryInternal(ContactsProvider2.java:5728)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.query(ContactsProvider2.java:5673)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-18 15:09:12.773  1457  1465 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-18 15:09:15.080   833   833 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 15:09:15.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:09:16.828     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 15:09:22.784   519   608 D ActivityManager: freezing 1457 android.process.acore
+12-18 15:09:22.784   519   608 D ActivityManager: freezing 4385 com.google.android.apps.messaging
+12-18 15:09:22.784   519   608 D ActivityManager: freezing 1712 com.google.process.gservices
+12-18 15:09:25.780   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:09:35.779   833   833 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 15:09:44.187   519   759 D ConnectivityService: releasing NetworkRequest [ REQUEST id=152, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-18 15:09:44.187   519   759 I ConnectivityService: Update capabilities for net 100 : -FOREGROUND
+12-18 15:09:44.189   334   370 I netd    : networkSetPermissionForNetwork(100, 1) <1.87ms>
+12-18 15:09:44.928  1618  2734 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_input_methods
+12-18 15:09:44.929  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.929  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 15:09:44.929  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:09:44.930   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:09:44.931  1618  2734 I AiAiEcho: Settings changed for uri: content://settings/secure/input_methods_subtype_history
+12-18 15:09:44.931  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.931  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 15:09:44.931  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:09:44.932  1618  2734 I AiAiEcho: Settings changed for uri: content://settings/secure/default_input_method
+12-18 15:09:44.932   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:09:44.932   519   625 W InputMethodManagerService: Illegal subtype state: old subtype = null, new subtype = android.view.inputmethod.InputMethodSubtype@70bfcd7e
+12-18 15:09:44.933  1618  2734 I AiAiEcho: Settings changed for uri: content://settings/secure/default_input_method
+12-18 15:09:44.933  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.933  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.933  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.933  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.934  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.934  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.934  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.934  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.935  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 15:09:44.936  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:09:44.936  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 15:09:44.936  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:09:44.936   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:09:44.936   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 15:09:44.951  1618  2734 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_input_methods
+12-18 15:09:44.951  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: Predicting[0]: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: EchoTargets: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 15:09:44.951  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 15:09:44.951  1618  1880 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 15:09:44.952   833   833 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
