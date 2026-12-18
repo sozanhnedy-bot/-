@@ -171,6 +171,24 @@ adb logcat -d -s WorldNewsEditor | grep -E "player source|preview ready|preview 
 echo "--- every text on the editor screen ---"
 texts | head -30
 
+# ---- the same stage with the card added back, which is the other half of his acceptance ----
+echo "--- the card added from the add rows ---"
+tap_text "إضافة كارت" || echo "::warning::the إضافة كارت row was not found"
+sleep 3
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
+shoot shot-1d-card.png || FAILED=1
+cp shot-1d-card.png docs/screenshots/app-editor-card.png 2>/dev/null || true
+echo "--- what the editor says with the card on ---"
+texts | head -20
+echo "--- back to no card for the playback proof ---"
+tap_text "إضافة كارت" || true
+sleep 2
+tap_text "حذف الكارت من التايم لاين" || true
+sleep 2
+adb shell input keyevent KEYCODE_BACK || true
+sleep 2
+
 echo "--- playback: a screen recording, three frames and the readout ---"
 BEFORE_TIME=$(texts time | head -3 | tr '\n' ' ')
 shoot shot-2a-before.png || FAILED=1
@@ -226,24 +244,15 @@ else
   FAILED=1
 fi
 
-# ---- B. export, and keep the file itself ----
-if ! command -v ffmpeg >/dev/null 2>&1; then
-  sudo apt-get update -qq >/dev/null 2>&1 || true
-  sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
-fi
-ffmpeg -y -loglevel error -f lavfi -i "testsrc=size=720x1280:rate=30:duration=6" \
-  -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=6" \
-  -pix_fmt yuv420p -c:v libx264 -preset ultrafast -c:a aac -shortest /tmp/sample.mp4 \
-  || echo "::error::could not make the sample clip"
-adb shell mkdir -p /sdcard/Android/data/com.worldnews.newsapp/files || true
-adb push /tmp/sample.mp4 "$SAMPLE" || echo "::error::could not push the sample clip"
-adb shell ls -l "$SAMPLE" || true
-
+# ---- B. export, from a clip the app can actually read ----
+# The pushed 6-second file was the reason the export frame came out with a black window and a
+# blank thumbnail: the app cannot see that path (the log said exists=false canRead=false). The
+# export is measured from the app's own clip instead, so the frame and the file agree.
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-adb shell am start -W -n "$LAUNCHER" --esa clips "file://$SAMPLE" || echo "am start reported a non-zero status"
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
-sleep 10
+sleep 12
 shoot shot-1c-export-editor.png || FAILED=1
 
 echo "--- export ---"
