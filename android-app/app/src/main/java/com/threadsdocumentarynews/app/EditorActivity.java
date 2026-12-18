@@ -252,6 +252,12 @@ public final class EditorActivity extends Activity {
             android.view.View focused = getCurrentFocus();
             if (focused != null) focused.clearFocus();
         });
+        // The home screen opens the editor on a named section; with no extra it opens on وسائط,
+        // which is what it always did.
+        String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
+        if (wantedSection != null && !wantedSection.isEmpty()) {
+            screen.post(() -> showSection(wantedSection));
+        }
         renderClips();
         status("جاهز. اختر وسائط ثم اضغط تصدير.");
     }

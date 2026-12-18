@@ -1,4 +1,3 @@
-// target: android-app/app/src/main/java/com/threadsdocumentarynews/app/PickerActivity.java
 package com.threadsdocumentarynews.app;
 
 import android.Manifest;

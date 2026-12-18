@@ -1,4 +1,3 @@
-// target: android-app/app/src/main/java/com/threadsdocumentarynews/app/HomeActivity.java
 package com.threadsdocumentarynews.app;
 
 import android.app.Activity;
@@ -98,7 +97,7 @@ public class HomeActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
 
-        LinearLayout newVideo = card("فيديو جديد", "\uFF0B", CARD_ALT, this::openPicker);
+        LinearLayout newVideo = card("فيديو جديد", "\uFF0B", CARD_ALT, () -> openEditor("وسائط"));
         LinearLayout imageCard = card("تعديل الصورة", "\u25A3", CARD, () -> openEditor("مكتبة"));
 
         TextView pill = new TextView(this);
@@ -317,11 +316,6 @@ public class HomeActivity extends Activity {
             bar.addView(cell, new LinearLayout.LayoutParams(0, -2, 1f));
         }
         return bar;
-    }
-
-    /** «فيديو جديد» opens the picker first: choose what goes in, then the editor. */
-    private void openPicker() {
-        startActivity(new Intent(this, PickerActivity.class));
     }
 
     private void openEditor(String section) {
