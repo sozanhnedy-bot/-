@@ -76,9 +76,11 @@ public class HomeActivity extends Activity {
         // exported, so a clip handed to the launcher is forwarded straight to the editor. The
         // picker hands the editor the same extra under the same name.
         String[] harnessClips = getIntent() == null ? null : getIntent().getStringArrayExtra("clips");
-        if (harnessClips != null && harnessClips.length > 0) {
+        boolean harnessStarter = getIntent() != null && getIntent().getBooleanExtra("starter", false);
+        if ((harnessClips != null && harnessClips.length > 0) || harnessStarter) {
             Intent harnessEditor = new Intent(this, EditorActivity.class);
-            harnessEditor.putExtra("clips", harnessClips);
+            if (harnessClips != null) harnessEditor.putExtra("clips", harnessClips);
+            if (harnessStarter) harnessEditor.putExtra("starter", true);
             startActivity(harnessEditor);
         }
     }

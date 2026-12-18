@@ -154,27 +154,17 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
   sudo apt-get update -qq >/dev/null 2>&1 || true
   sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
 fi
-# The clip the editor opens has to be one this device can decode and this app can read. Both
-# were wrong before: an ffmpeg encode the emulator's player refused with error 1, sitting in the
-# external data dir. The device's own screen recorder produces a file it can certainly decode,
-# and run-as puts it in the app's own internal cache, which no storage rule can block.
-adb shell rm -f /data/local/tmp/sample.mp4 || true
-adb shell screenrecord --time-limit 4 --size 720x1280 /data/local/tmp/sample.mp4 || true
-sleep 2
-RECORDED=$(adb shell "ls -l /data/local/tmp/sample.mp4 2>/dev/null | awk '{print \$5}'" | tr -d '\r')
-echo "screenrecord bytes: ${RECORDED:-none}"
-if [ -z "${RECORDED:-}" ] || [ "${RECORDED:-0}" -lt 4096 ]; then
-  echo "screenrecord produced nothing usable; falling back to the ffmpeg clip"
-  ffmpeg -y -loglevel error -f lavfi -i "testsrc=size=720x1280:rate=30:duration=6" \
-    -pix_fmt yuv420p -profile:v baseline -level 3.1 /tmp/sample.mp4 \
-    || echo "::error::could not make the sample clip"
-  adb push /tmp/sample.mp4 /data/local/tmp/sample.mp4 || echo "::error::could not push the sample clip"
-fi
-adb shell run-as com.worldnews.newsapp mkdir -p cache || true
-adb shell run-as com.worldnews.newsapp cp /data/local/tmp/sample.mp4 cache/sample.mp4 || echo "::error::run-as could not place the clip in the app's cache"
-SAMPLE="/data/user/0/com.worldnews.newsapp/cache/sample.mp4"
-echo "clip the editor will open: $SAMPLE"
-adb shell run-as com.worldnews.newsapp ls -l cache/sample.mp4 || true
+# The clip this run hands the editor is the same 6-second file the earlier export was measured
+# on, so the file this run exports can be handed to a person and compared with that measurement.
+ffmpeg -y -loglevel error -f lavfi -i "testsrc=size=720x1280:rate=30:duration=6" \
+  -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=6" \
+  -pix_fmt yuv420p -c:v libx264 -preset ultrafast -c:a aac -shortest /tmp/sample.mp4 \
+  || echo "::error::could not make the sample clip"
+adb shell mkdir -p /sdcard/Android/data/com.worldnews.newsapp/files || true
+adb push /tmp/sample.mp4 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4 \
+  || echo "::error::could not push the sample clip"
+SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
+adb shell ls -l "$SAMPLE" || true
 
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
@@ -190,8 +180,8 @@ fi
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
-echo "--- the sample clip on the device ---"
-adb shell run-as com.worldnews.newsapp ls -l cache/sample.mp4 || true
+echo "--- the clip the editor was handed ---"
+adb shell ls -l "$SAMPLE" || true
 adb shell "content query --uri content://media/external/video/media --projection _id:_display_name" 2>/dev/null | head -3 || true
 echo "--- what the app says about the clip and the preview ---"
 adb logcat -d -s WorldNewsEditor | tail -25 || true
@@ -264,6 +254,10 @@ else
     ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height \
       -of default=noprint_wrappers=1 exported.mp4 || true
     echo "exported bytes: $(wc -c < exported.mp4)"
+    # The artefact itself, untouched, into the repo so it can be handed to a person.
+    cp exported.mp4 docs/screenshots/exported-proof.mp4 2>/dev/null || true
+    echo "exported file name on the device: $NEWEST"
+    echo "exported file written at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   else
     echo "::error::the export pulled to an empty file"
     FAILED=1

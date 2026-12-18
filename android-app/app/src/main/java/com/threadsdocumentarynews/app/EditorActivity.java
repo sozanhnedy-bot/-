@@ -286,6 +286,12 @@ public final class EditorActivity extends Activity {
                 status("المقاطع اتضافت على التايم لاين (" + pickedClips.length + ").");
             });
         }
+        // A clip this app writes itself, for a harness that has no way to hand one in: the file is
+        // then owned by the app, in its own cache, so nothing about storage or ownership is in the
+        // way of the question "does the preview play".
+        if (getIntent() != null && getIntent().getBooleanExtra("starter", false)) {
+            screen.post(this::addStarterClip);
+        }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
         if (wantedSection != null && !wantedSection.isEmpty()) {
@@ -2344,6 +2350,19 @@ public final class EditorActivity extends Activity {
                 status("المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.");
                 return true;
             });
+            // Exactly what the player is handed, and whether the app may read it: a permission
+            // refusal and a codec refusal both arrive as MediaPlayer error 1, so the source has to
+            // be on the record before the player sees it.
+            String scheme = uri.getScheme();
+            boolean fileExists = true;
+            boolean fileReadable = true;
+            if ("file".equals(scheme) && uri.getPath() != null) {
+                java.io.File source = new java.io.File(uri.getPath());
+                fileExists = source.exists();
+                fileReadable = source.canRead();
+            }
+            android.util.Log.i("WorldNewsEditor", "player source: " + uri + " scheme=" + scheme
+                    + " exists=" + fileExists + " canRead=" + fileReadable);
             previewVideo.setVideoURI(uri);
         } else {
             previewStill.setImageURI(uri);
