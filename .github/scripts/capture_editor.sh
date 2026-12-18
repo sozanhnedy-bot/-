@@ -35,7 +35,10 @@ for node in root.iter('node'):
 FIELDTEXT
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
-COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity"
+# The app's launcher is HomeActivity now, and EditorActivity is no longer exported, so naming the
+# editor here is refused by the system and the app never opens at all - which is exactly what the
+# last three runs photographed: the Android home screen, not our app.
+COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
 FAILED=0
 
 timeout 30 adb wait-for-device || true
