@@ -81,6 +81,10 @@ public final class EditorActivity extends Activity {
     private View playheadView;
     private Button playButtonRef;
     private LinearLayout chatImages;
+    /** The last picture that landed in the conversation, so an avatar order can use it as the face. */
+    private Uri lastChatImageUri;
+    /** A voice note recorded in the chat, used as the audio for an avatar order. */
+    private Uri chatAudioUri;
     private TextView transportTime;
     private long playheadMs;
     private boolean playing;
@@ -653,18 +657,24 @@ public final class EditorActivity extends Activity {
         static final String POST = "post";
         static final String UNDO = "undo";
         static final String PUBLISH = "publish";
+        static final String AVATAR = "avatar";
         static final String UNKNOWN = "unknown";
 
         final String kind;
         final String text;
         final int width, height, seconds;
+        /** Files this order needs, with their role: the face to animate and the voice to say it. */
+        final Uri face;
+        final Uri audio;
 
-        ChatOrder(String kind, String text, int width, int height, int seconds) {
+        ChatOrder(String kind, String text, int width, int height, int seconds, Uri face, Uri audio) {
             this.kind = kind;
             this.text = text;
             this.width = width;
             this.height = height;
             this.seconds = seconds;
+            this.face = face;
+            this.audio = audio;
         }
     }
 
@@ -688,9 +698,14 @@ public final class EditorActivity extends Activity {
             kind = ChatOrder.UNDO;
         } else if (lower.contains("نشر") || lower.contains("انشر")) {
             kind = ChatOrder.PUBLISH;
+        } else if (lower.contains("افاتار") || lower.contains("أفاتار") || lower.contains("avatar")
+                || lower.contains("وش بيتكلم") || lower.contains("كلام على الصورة")) {
+            kind = ChatOrder.AVATAR;
         }
         int[] size = ratioIn(lower);
-        return new ChatOrder(kind, text, size[0], size[1], secondsIn(lower));
+        return new ChatOrder(kind, text, size[0], size[1], secondsIn(lower),
+                ChatOrder.AVATAR.equals(kind) ? lastChatImageUri : null,
+                ChatOrder.AVATAR.equals(kind) ? chatAudioUri : null);
     }
 
     private static int[] ratioIn(String text) {
@@ -735,6 +750,18 @@ public final class EditorActivity extends Activity {
                 return;
             case ChatOrder.UNDO:
                 undoEdits();
+                return;
+            case ChatOrder.AVATAR:
+                if (order.face == null) {
+                    chatAppend("الأفاتار محتاج صورة وش الأول. اعمل صورة هنا في الشات وأنا آخدها كوش.");
+                    return;
+                }
+                if (order.audio == null) {
+                    chatAppend("وصلت صورة الوش. ناقص الصوت اللي هيتقال.");
+                    return;
+                }
+                chatAppend("خدمة الأفاتار لسه مش متصلة بالتطبيق، فمش هينفع أطلع الفيديو ده دلوقتي. "
+                        + "الطلب محفوظ في الشات زي ما هو.");
                 return;
             case ChatOrder.PUBLISH:
                 chatAppend("النشر من التطبيق لسه مش متاح. أقدر أعملك البوست جاهز وتنشره بنفسك.");
@@ -2470,6 +2497,7 @@ public final class EditorActivity extends Activity {
                 updateLibrary();
                 updateTimeReadout();
                 showClip(selectedClip);
+                lastChatImageUri = Uri.fromFile(result);
                 if (chatImages != null) {
                     ImageView thumb = new ImageView(this);
                     thumb.setImageURI(Uri.fromFile(result));
