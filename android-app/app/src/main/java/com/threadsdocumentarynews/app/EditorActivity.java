@@ -313,9 +313,9 @@ public final class EditorActivity extends Activity {
 
         // Only the tools that do something are here: the ones with no code behind them are absent.
         String[][] tools = {
-                {"\u25A6", "وسائط"}, {"\u2726", "الشات"}, {"\u266A", "صوتيات"},
-                {"\u270E", "نصوص"}, {"\u25D0", "تأثيرات"}, {"\u2692", "ضبط"},
-                {"\u21C4", "انتقالات"}, {"\u2699", "إعدادات"},
+                {"\u25F1", "التراكب"}, {"\u25A6", "وسائط"}, {"\u2726", "الشات"},
+                {"\u266A", "صوتيات"}, {"\u270E", "نصوص"}, {"\u25D0", "تأثيرات"},
+                {"\u2692", "ضبط"}, {"\u2699", "إعدادات"},
         };
         for (String[] tool : tools) {
             final String section = tool[1];
@@ -781,6 +781,32 @@ public final class EditorActivity extends Activity {
                     showSection("قوالب");
                     if (cardOverlay != null) cardOverlay.invalidate();
                 }, "");
+            }
+        } else if ("التراكب".equals(section)) {
+            // A layer over the clip: an image laid on the video, moved and scaled by hand. The export
+            // composites it on the same canvas as the card, so what is placed here is what comes out.
+            libraryBody.setText(stickerUri == null
+                    ? "التراكب: حط صورة فوق الفيديو، وحرّكها وكبّرها."
+                    : "التراكب متحدد. حرّكه وكبّره من الأزرار، وبيطلع في التصدير بنفس المكان.");
+            addPickRow(stickerUri == null ? "اختار صورة للتراكب" : "التراكب متحدد · اختار غيره",
+                    () -> pickSticker(), "");
+            if (stickerUri != null) {
+                addPickRow("أكبر", () -> nudgeSticker(0f, 0f, 0.05f), "");
+                addPickRow("أصغر", () -> nudgeSticker(0f, 0f, -0.05f), "");
+                addPickRow("يمين", () -> nudgeSticker(0.05f, 0f, 0f), "");
+                addPickRow("شمال", () -> nudgeSticker(-0.05f, 0f, 0f), "");
+                addPickRow("فوق", () -> nudgeSticker(0f, -0.05f, 0f), "");
+                addPickRow("تحت", () -> nudgeSticker(0f, 0.05f, 0f), "");
+                addPickRow("شيل التراكب", () -> {
+                    stickerUri = null;
+                    stickerScale = 0f;
+                    if (stickerBitmap != null) { stickerBitmap.recycle(); stickerBitmap = null; }
+                    showSection("التراكب");
+                    if (cardOverlay != null) cardOverlay.invalidate();
+                }, "");
+            }
+            if (stickerUri == null) {
+                libraryBody.setText("التراكب دلوقتي بيشتغل بصورة فوق الفيديو. تراكب فيديو على فيديو محتاج شغل في المحرك ولسه مش في البناء ده.");
             }
         } else if ("انتقالات".equals(section)) {
             libraryBody.setText("الانتقالات لسه مش في البناء ده. مش هنحط زرار مش شغال.");
