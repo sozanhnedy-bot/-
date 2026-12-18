@@ -1667,7 +1667,7 @@ public final class EditorActivity extends Activity {
         LinearLayout frameHolder = new LinearLayout(this);
         frameHolder.setOrientation(LinearLayout.HORIZONTAL);
         frameHolder.setGravity(Gravity.CENTER);
-        frameHolder.addView(frame, new LinearLayout.LayoutParams(-2, -1));
+        frameHolder.addView(frame, new LinearLayout.LayoutParams(-1, -1));
         column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
         frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             int availableWidth = r - l;
@@ -3301,8 +3301,9 @@ public final class EditorActivity extends Activity {
             // preview shows the ratio that will come out of the export, not the shape of the panel.
             float scale = Math.min(getWidth() / (float) outputW, getHeight() / (float) outputH);
             float w = outputW * scale, h = outputH * scale;
+            float offsetX = (getWidth() - w) / 2f, offsetY = (getHeight() - h) / 2f;
             canvas.save();
-            canvas.translate((getWidth() - w) / 2f, (getHeight() - h) / 2f);
+            canvas.translate(offsetX, offsetY);
             canvas.scale(scale, scale);
             String shownCaption = selectedClip >= 0 && selectedClip < clipCaptions.size()
                     && !clipCaptions.get(selectedClip).isEmpty() ? clipCaptions.get(selectedClip) : caption;
@@ -3321,6 +3322,36 @@ public final class EditorActivity extends Activity {
                         new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
             }
             canvas.restore();
+            // The player is moved into the card's own photo window instead of filling the frame:
+            // the picture then sits inside the card, as in his reference, and nothing shows around
+            // it. Done after drawing so the geometry is the one the card was just painted with.
+            final android.graphics.RectF painted =
+                    CardPainter.photoWindow(outputW, outputH, shownHeadline, shownCaption);
+            final int left = Math.round(offsetX + painted.left * scale);
+            final int top = Math.round(offsetY + painted.top * scale);
+            final int width = Math.round(painted.width() * scale);
+            final int height = Math.round(painted.height() * scale);
+            placePlayer(left, top, width, height);
+        }
+
+        private void placePlayer(final int left, final int top, final int width, final int height) {
+            if (previewVideo == null || width <= 0 || height <= 0) return;
+            if (!(previewVideo.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
+            final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) previewVideo.getLayoutParams();
+            if (params.leftMargin == left && params.topMargin == top
+                    && params.width == width && params.height == height) {
+                return;
+            }
+            // Laying out from inside a draw pass is not allowed, so it goes on the next loop.
+            previewVideo.post(() -> {
+                FrameLayout.LayoutParams current = (FrameLayout.LayoutParams) previewVideo.getLayoutParams();
+                current.leftMargin = left;
+                current.topMargin = top;
+                current.width = width;
+                current.height = height;
+                current.gravity = Gravity.TOP | Gravity.LEFT;
+                previewVideo.setLayoutParams(current);
+            });
         }
     }
 

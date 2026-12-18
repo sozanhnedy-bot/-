@@ -60,6 +60,25 @@ public final class CardPainter {
         paint(canvas, width, height, headline, caption, ticker, breaking, palette, timeUs, true);
     }
 
+    /**
+     * The window the card leaves clear for the picture, in the card's own coordinates. The editor
+     * needs it to put the player inside the window instead of behind the whole card.
+     */
+    public static RectF photoWindow(int width, int height, String headline, String caption) {
+        if (width <= 0 || height <= 0) return new RectF();
+        String head = headline == null || headline.trim().isEmpty() ? "أخبار العالم" : headline;
+        String lower = caption == null ? "" : caption.trim();
+        CardLayout base = CardLayout.of(width, height);
+        StaticLayout headLayout = layout(head, base.textWidth(), base.headlineSize,
+                base.headlineMaxLines, Color.BLACK);
+        StaticLayout capLayout = lower.isEmpty() ? null
+                : layout(lower, base.textWidth(), base.captionSize, base.captionMaxLines, Color.BLACK);
+        CardLayout cardLayout = CardLayout.of(width, height, headLayout.getHeight(),
+                capLayout == null ? 0f : capLayout.getHeight());
+        return new RectF(cardLayout.photoLeft, cardLayout.photoTop,
+                cardLayout.photoRight, cardLayout.photoBottom);
+    }
+
     /** withBackground=false leaves the frame clear so a video underneath shows through the window. */
     public static void paint(Canvas canvas, int width, int height, String headline, String caption,
             String ticker, boolean breaking, int[] palette, long timeUs, boolean withBackground) {
