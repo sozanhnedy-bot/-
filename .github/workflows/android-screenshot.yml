@@ -116,10 +116,23 @@ jobs:
           git config user.email screenshot-bot@users.noreply.github.com
           git add docs/screenshots
           git commit -m "Update editor screenshots" || exit 0
-          # main can move while the emulator runs, and a rejected push here threw away a whole
-          # run's pictures. Rebase onto whatever landed, then push, then retry once.
-          git pull --rebase --autostash origin main || true
-          git push || { sleep 5; git pull --rebase --autostash origin main || true; git push; }
+          # main moves while the emulator runs (scheduled workflows and his own commits), and a
+          # rebase here conflicts on the binary pictures. Keep our files, reset onto origin, put
+          # them back, push. Three tries, because a run's pictures are the whole point of the run.
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Update editor screenshots" || exit 0
+            if git push; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push the screenshots after three attempts"
+          exit 1
 
       - name: Upload the screenshots
         if: always()
