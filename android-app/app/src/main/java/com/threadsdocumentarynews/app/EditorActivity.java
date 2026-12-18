@@ -111,7 +111,12 @@ public final class EditorActivity extends Activity {
         @Override public void run() {
             if (!playing) return;
             long total = totalTimelineMs();
-            playheadMs = Math.min(total, playheadMs + 33L);
+            if (previewVideo != null && previewVideo.getVisibility() == View.VISIBLE
+                    && previewVideo.isPlaying()) {
+                playheadMs = Math.min(total, previewVideo.getCurrentPosition());
+            } else {
+                playheadMs = Math.min(total, playheadMs + 33L);
+            }
             paintPlayhead();
             if (playheadMs >= total) {
                 playing = false;
@@ -1498,6 +1503,13 @@ public final class EditorActivity extends Activity {
 
         FrameLayout frame = new FrameLayout(this);
         previewFrame = frame;
+        frame.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or_, ob) -> {
+            int w = r - l, h = b - t;
+            android.util.Log.i("WorldNewsEditor", "preview surface laid out " + w + "x" + h);
+            if (w == 0 || h == 0) {
+                status("المعاينة مالهاش مساحة على الشاشة دي.");
+            }
+        });
         attachPinch(frame);
         frame.setBackgroundColor(Color.BLACK);
         previewVideo = new VideoView(this);
@@ -2188,8 +2200,19 @@ public final class EditorActivity extends Activity {
         previewStill.setVisibility(video ? View.GONE : View.VISIBLE);
         previewVideo.setVisibility(video ? View.VISIBLE : View.GONE);
         if (video) {
+            // seekTo before preparation is dropped by VideoView, which is one reason the preview
+            // sat on a black first frame. Seek in the prepared callback instead.
+            previewVideo.setOnPreparedListener(mp -> {
+                previewVideo.seekTo(1);
+                android.util.Log.i("WorldNewsEditor", "preview ready: " + mp.getVideoWidth() + "x"
+                        + mp.getVideoHeight() + " duration=" + mp.getDuration() + "ms");
+            });
+            previewVideo.setOnErrorListener((mp, what, extra) -> {
+                android.util.Log.w("WorldNewsEditor", "preview failed what=" + what + " extra=" + extra);
+                status("المعاينة مش قادرة تشغل المقطع ده. التصدير لسه شغال.");
+                return true;
+            });
             previewVideo.setVideoURI(uri);
-            previewVideo.seekTo(1);
         } else {
             previewStill.setImageURI(uri);
         }
@@ -2266,7 +2289,9 @@ public final class EditorActivity extends Activity {
     }
 
     private void updateTimeReadout() {
-        long totalMs = clips.size() * 5000L;
+        // The real timeline total, not five seconds per clip: with the fake number, lengthening a
+        // clip changed nothing on screen and read as a broken trim.
+        long totalMs = clips.isEmpty() ? 0L : totalTimelineMs();
         long seconds = Math.max(0L, totalMs / 1000L);
         String shown = "00:00 / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
         if (timeReadout != null) timeReadout.setText(shown);
@@ -2321,10 +2346,20 @@ public final class EditorActivity extends Activity {
         if (playing) {
             playing = false;
             tickHandler.removeCallbacks(tickRunnable);
+            if (previewVideo != null && previewVideo.isPlaying()) previewVideo.pause();
+            if (playButtonRef != null) playButtonRef.setText("\u25B6");
             return;
         }
         if (playheadMs >= totalTimelineMs()) playheadMs = 0L;
         playing = true;
+        // The picture has to move, not only the playhead: the transport used to animate the line
+        // while the preview stayed on its first frame, which reads as "press play and nothing runs".
+        if (previewVideo != null && previewVideo.getVisibility() == View.VISIBLE) {
+            if (!previewVideo.isPlaying()) {
+                previewVideo.seekTo((int) Math.max(0L, playheadMs));
+                previewVideo.start();
+            }
+        }
         tickHandler.post(tickRunnable);
     }
 
@@ -2602,6 +2637,7 @@ public final class EditorActivity extends Activity {
         long next = Math.max(1000L, Math.min(30000L, current + deltaMs));
         clipDurations.set(selectedClip, next);
         renderClips();
+        updateTimeReadout();
         status("مدة المقطع " + (next / 1000L) + " ثانية، والتصدير هيقف عندها.");
     }
 
