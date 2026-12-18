@@ -2110,12 +2110,6 @@ public final class EditorActivity extends Activity {
         ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(-2, -2));
         column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(16)));
 
-        overlayRow = new LinearLayout(this);
-        overlayRow.setOrientation(LinearLayout.HORIZONTAL);
-        overlayRow.setGravity(Gravity.CENTER_VERTICAL);
-        overlayRow.setVisibility(View.GONE);
-        column.addView(overlayRow, new LinearLayout.LayoutParams(-1, dp(34)));
-
         FrameLayout stripArea = new FrameLayout(this);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -2131,6 +2125,16 @@ public final class EditorActivity extends Activity {
         stripArea.addView(playhead, playheadParams);
 
         column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(62)));
+
+        // The overlay layer's own row sits UNDER the main strip, as he described it: the picture
+        // track first, then whatever is laid over it.
+        overlayRow = new LinearLayout(this);
+        overlayRow.setOrientation(LinearLayout.HORIZONTAL);
+        overlayRow.setGravity(Gravity.CENTER_VERTICAL);
+        overlayRow.setVisibility(View.GONE);
+        LinearLayout.LayoutParams overlayParams = new LinearLayout.LayoutParams(-1, dp(34));
+        overlayParams.setMargins(0, dp(4), 0, 0);
+        column.addView(overlayRow, overlayParams);
         timelineFrame.addView(column, new FrameLayout.LayoutParams(-1, -1));
         return timelineFrame;
     }
@@ -3492,8 +3496,10 @@ public final class EditorActivity extends Activity {
         span.setPadding(dp(6), 0, dp(6), 0);
         chip.addView(span, new LinearLayout.LayoutParams(-2, -2));
         chip.setOnClickListener(v -> showSection("التراكب"));
-        LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(0, dp(30), 1f);
-        chipParams.setMargins(dp(4), 0, 0, 0);
+        // A short chip that hugs its own content, not a bar across the whole row: a full-width
+        // strip of grey reads as another track instead of as one item laid on top.
+        LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(-2, dp(30));
+        chipParams.setMargins(dp(4), 0, dp(4), 0);
         overlayRow.addView(chip, chipParams);
     }
 
@@ -3691,6 +3697,16 @@ public final class EditorActivity extends Activity {
         @Override public void onDraw(Canvas canvas, long presentationTimeUs) {
             CardPainter.paint(canvas, canvas.getWidth(), canvas.getHeight(), headline, caption, ticker, true,
                     CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
+            // The overlay layer travels through this path too: a sticker that shows in the preview
+            // and is missing from the exported file is the one failure he would call a lie.
+            if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
+                float sw = stickerScale * canvas.getWidth();
+                float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
+                float cx = stickerX * canvas.getWidth(), cy = stickerY * canvas.getHeight();
+                canvas.drawBitmap(stickerBitmap, null,
+                        new android.graphics.RectF(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f),
+                        new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
+            }
         }
     }
                                                                   }

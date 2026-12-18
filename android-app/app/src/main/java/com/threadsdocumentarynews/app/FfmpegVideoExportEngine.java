@@ -583,8 +583,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
     private Bitmap loadSticker(VideoExportRequest request) {
         if (!request.hasSticker()) return null;
         try (java.io.InputStream in = context.getContentResolver().openInputStream(request.getStickerUri())) {
-            return in == null ? null : BitmapFactory.decodeStream(in);
+            Bitmap loaded = in == null ? null : BitmapFactory.decodeStream(in);
+            android.util.Log.i("WorldNewsEditor", "export sticker " + request.getStickerUri()
+                    + " loaded=" + (loaded != null));
+            return loaded;
         } catch (Exception error) {
+            android.util.Log.w("WorldNewsEditor", "export sticker failed: " + error);
             return null;
         }
     }

@@ -44,6 +44,9 @@ APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
 LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
 SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
 FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null | head -1'
+# Every export on the device, so a new one is found by name and not by "newest": the newest at
+# the moment of asking can still be the previous pass's file.
+FINDER_ALL='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null'
 FAILED=0
 
 shoot() {
@@ -320,23 +323,29 @@ sleep 2
 echo "--- the overlay layer ---"
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-adb shell am start -W -n "$LAUNCHER" --ez starter true --ez logo true || echo "am start reported a non-zero status"
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true --ez logo true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 14
 shoot shot-6-logo.png || FAILED=1
 cp shot-6-logo.png docs/screenshots/app-overlay.png 2>/dev/null || true
 echo "--- the app's own line about the logo layer ---"
 adb logcat -d -s WorldNewsEditor | grep -E "logo layer|preview ready" | tail -4 || true
+echo "--- which export engine ran, and did it load the sticker ---"
+adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|الطريقة القديمة|export sticker" | tail -6 || true
 echo "--- the overlay rows on the strip ---"
 texts | head -20
 
 echo "--- export with the logo, and keep the file ---"
-BEFORE_LOGO=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+BEFORE_LIST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
 tap_text "تصدير" || true
 LOGO_NEWEST=""
 for i in $(seq 1 24); do
-  LOGO_NEWEST=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
-  if [ -n "$LOGO_NEWEST" ] && [ "$LOGO_NEWEST" != "$BEFORE_LOGO" ]; then
+  NOW=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
+  LOGO_NEWEST=""
+  for cand in $NOW; do
+    if ! printf '%s\n' "$BEFORE_LIST" | grep -qx "$cand"; then LOGO_NEWEST="$cand"; break; fi
+  done
+  if [ -n "$LOGO_NEWEST" ]; then
     echo "the logo export appeared on attempt $i: $LOGO_NEWEST"
     break
   fi
