@@ -3130,14 +3130,20 @@ public final class EditorActivity extends Activity {
         if (clipRow == null) return;
         clipRow.removeAllViews();
         if (clips.isEmpty()) {
-            TextView add = new TextView(this);
-            add.setText("جرّب بمقطع عيّنة");
-            add.setTextColor(WHITE);
-            add.setTextSize(13);
-            add.setGravity(Gravity.CENTER);
-            add.setBackground(round(ACCENT, 6));
-            add.setOnClickListener(v -> addStarterClip());
-            clipRow.addView(add, new LinearLayout.LayoutParams(0, dp(16), 1f));
+            // An empty track has to LOOK empty. This used to be a solid blue bar the width of the
+            // timeline, labelled «جرّب بمقطع عيّنة», which reads as a clip already on the track -
+            // so an empty project got exported and the app was blamed for refusing. It is now a
+            // thin outline with a quiet hint, and the tap target for the sample clip is the text.
+            TextView hint = new TextView(this);
+            hint.setText("التايم لاين فاضي · اضغط هنا لمقطع عيّنة");
+            hint.setTextColor(MUTED);
+            hint.setTextSize(12);
+            hint.setGravity(Gravity.CENTER);
+            GradientDrawable outline = round(0x00000000, 6);
+            outline.setStroke(dp(1), 0x66FFFFFF);
+            hint.setBackground(outline);
+            hint.setOnClickListener(v -> addStarterClip());
+            clipRow.addView(hint, new LinearLayout.LayoutParams(0, dp(16), 1f));
             updateInfoLine();
             return;
         }
