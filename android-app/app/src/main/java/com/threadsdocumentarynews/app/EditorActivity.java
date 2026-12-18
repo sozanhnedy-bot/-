@@ -239,8 +239,12 @@ public final class EditorActivity extends Activity {
 
         root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.175f));
         // Two full-width rows, exactly as the reference has them: sound, then text.
-        root.addView(buildAddRow("إضافة صوت", "صوتيات"), new LinearLayout.LayoutParams(-1, 0, 0.052f));
-        root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, 0, 0.052f));
+        // Two rows, at the height his picture gives them: shorter than the preview, taller than a
+        // chip, with the same gap between them.
+        root.addView(buildAddRow("إضافة صوت", "صوتيات"), new LinearLayout.LayoutParams(-1, dp(42)));
+        LinearLayout.LayoutParams addGap = new LinearLayout.LayoutParams(-1, dp(3));
+        root.addView(new View(this), addGap);
+        root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, dp(42)));
         root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.13f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
@@ -367,11 +371,7 @@ public final class EditorActivity extends Activity {
             cell.setGravity(Gravity.CENTER);
             cell.setOnClickListener(v -> openSheet(section));
 
-            TextView icon = new TextView(this);
-            icon.setText(tools[t][0]);
-            icon.setTextSize(17);
-            icon.setTextColor(WHITE);
-            icon.setGravity(Gravity.CENTER);
+            ToolIcon icon = new ToolIcon(t);
             cell.addView(icon, new LinearLayout.LayoutParams(-1, 0, 1f));
 
             TextView label = new TextView(this);
@@ -385,6 +385,67 @@ public final class EditorActivity extends Activity {
             bar.addView(cell, new LinearLayout.LayoutParams(0, -1, 1f));
         }
         return bar;
+    }
+
+    /**
+     * The bottom tools' icons, drawn as thin outlines rather than borrowed from the font: his set is
+     * line art, and the glyphs that stood in for it read as placeholders.
+     */
+    private final class ToolIcon extends View {
+        private final int kind;
+        ToolIcon(int kind) { super(EditorActivity.this); this.kind = kind; }
+
+        @Override protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight();
+            float s = Math.min(w, h);
+            if (s <= 0) return;
+            float cx = w / 2f, cy = h / 2f, r = s * 0.30f;
+            android.graphics.Paint line = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            line.setStyle(android.graphics.Paint.Style.STROKE);
+            line.setStrokeWidth(Math.max(dp(1), s * 0.05f));
+            line.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            line.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+            line.setColor(0xFFE9EFF7);
+            if (kind == 0) {
+                // A sticker: a square with one corner folded over.
+                android.graphics.Path p = new android.graphics.Path();
+                p.moveTo(cx - r, cy - r);
+                p.lineTo(cx + r * 0.15f, cy - r);
+                p.lineTo(cx + r, cy - r * 0.15f);
+                p.lineTo(cx + r, cy + r);
+                p.lineTo(cx - r, cy + r);
+                p.close();
+                canvas.drawPath(p, line);
+            } else if (kind == 1) {
+                // Create media: a frame with a mountain in it.
+                canvas.drawRoundRect(new android.graphics.RectF(cx - r, cy - r * 0.78f, cx + r, cy + r * 0.78f),
+                        s * 0.07f, s * 0.07f, line);
+                canvas.drawLine(cx - r * 0.45f, cy + r * 0.42f, cx + r * 0.02f, cy - r * 0.18f, line);
+                canvas.drawLine(cx + r * 0.02f, cy - r * 0.18f, cx + r * 0.45f, cy + r * 0.42f, line);
+            } else if (kind == 2) {
+                // Ideas: a four-point star.
+                android.graphics.Path p = new android.graphics.Path();
+                p.moveTo(cx, cy - r);
+                p.lineTo(cx + r * 0.26f, cy - r * 0.26f);
+                p.lineTo(cx + r, cy);
+                p.lineTo(cx + r * 0.26f, cy + r * 0.26f);
+                p.lineTo(cx, cy + r);
+                p.lineTo(cx - r * 0.26f, cy + r * 0.26f);
+                p.lineTo(cx - r, cy);
+                p.lineTo(cx - r * 0.26f, cy - r * 0.26f);
+                p.close();
+                canvas.drawPath(p, line);
+            } else if (kind == 3) {
+                // Aspect ratio: a wide frame with its corner marks.
+                canvas.drawRect(new android.graphics.RectF(cx - r, cy - r * 0.6f, cx + r, cy + r * 0.6f), line);
+                canvas.drawLine(cx - r * 0.4f, cy - r * 0.6f, cx - r * 0.4f, cy - r * 0.18f, line);
+                canvas.drawLine(cx - r * 0.4f, cy - r * 0.6f, cx + r * 0.1f, cy - r * 0.6f, line);
+            } else {
+                // Background: a disc with one half open, the way his picture draws it.
+                canvas.drawCircle(cx, cy, r, line);
+                canvas.drawLine(cx - r, cy, cx + r, cy, line);
+            }
+        }
     }
 
     private LinearLayout buildRail() {
@@ -2411,7 +2472,7 @@ public final class EditorActivity extends Activity {
         updateTimeReadout();
         showClip(selectedClip);
         paintPlayhead();
-        status("مقطع عيّنة على مسار الفيديو، 3 ثواني بصوت.");
+        // No permanent sentence here: the strip already shows the clip and its length.
     }
 
     private void export() {
@@ -2503,11 +2564,20 @@ public final class EditorActivity extends Activity {
         return arabic + " التفاصيل: \u2066" + detail + "\u2069";
     }
 
+    private final android.os.Handler statusHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+
     private void status(String text) {
         android.util.Log.i("WorldNewsEditor", text);
         if (statusText == null) return;
         statusText.setTextColor(text.startsWith("فشل") ? RED : MUTED);
         statusText.setText(text);
+        // The line clears itself. His picture has no permanent sentence under the transport, and a
+        // message that stays on screen reads as part of the layout instead of as a reply.
+        statusHandler.removeCallbacksAndMessages(null);
+        statusHandler.postDelayed(() -> {
+            if (statusText != null) statusText.setText("");
+        }, 4500);
     }
 
     private String label(Uri uri) {
