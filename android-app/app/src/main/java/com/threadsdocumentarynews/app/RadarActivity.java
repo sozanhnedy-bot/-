@@ -62,6 +62,10 @@ public final class RadarActivity extends Activity {
     private TextView result;
     private ProgressBar progress;
     private Button analyzeButton;
+    private Button scriptButton;
+    private TextView scriptResult;
+    private TrendItem selectedTrend;
+    private LinearLayout selectedTrendRow;
     private Button apiDirectKeyButton;
     private Button xTrendsButton;
     private Button xHashtagSearchButton;
@@ -210,6 +214,23 @@ public final class RadarActivity extends Activity {
         analyzeButton.setBackgroundColor(NAVY);
         content.addView(analyzeButton, margins(-1, dp(54), 0, 0, 0, 8));
         analyzeButton.setOnClickListener(v -> confirmAndAnalyze());
+
+        scriptButton = new Button(this);
+        scriptButton.setText("حوّل الترند إلى سكريبت");
+        scriptButton.setAllCaps(false);
+        scriptButton.setTextColor(Color.WHITE);
+        scriptButton.setTextSize(15);
+        scriptButton.setBackgroundColor(Color.rgb(72, 55, 130));
+        scriptButton.setEnabled(false);
+        content.addView(scriptButton, margins(-1, dp(54), 0, 0, 0, 8));
+        scriptButton.setOnClickListener(v -> confirmScriptConsent());
+
+        scriptResult = bodyText("", 14, INK);
+        scriptResult.setVisibility(View.GONE);
+        scriptResult.setPadding(dp(12), dp(12), dp(12), dp(12));
+        scriptResult.setBackgroundColor(Color.rgb(249, 248, 245));
+        content.addView(scriptResult, margins(-1, -2, 0, 0, 0, 8));
+        scriptResult.setOnClickListener(v -> openStudioWithScript());
 
         progress = new ProgressBar(this);
         progress.setVisibility(View.GONE);
@@ -617,9 +638,73 @@ public final class RadarActivity extends Activity {
                 row.addView(openX, margins(-1, dp(40), 0, 0, 0, 4));
                 openX.setOnClickListener(v -> openXSearchUrl(item.sourceUrl));
             }
-            // The assistant entry is gone with the Gemini features; the studio is reached from home.
+            row.setOnClickListener(v -> selectTrend(item, row));
             feedList.addView(row, margins(-1, -2, 0, 0, 0, 7));
         }
+    }
+
+    /** One tap picks the trend the script will be written from. */
+    private void selectTrend(TrendItem item, LinearLayout row) {
+        selectedTrend = item;
+        if (selectedTrendRow != null) selectedTrendRow.setBackgroundColor(Color.rgb(249, 248, 245));
+        selectedTrendRow = row;
+        row.setBackgroundColor(Color.rgb(232, 236, 245));
+        scriptButton.setEnabled(true);
+        feedStatus.setText("اخترت: " + item.title);
+    }
+
+    private void confirmScriptConsent() {
+        if (selectedTrend == null) {
+            feedStatus.setText("اختار ترند من القائمة الأول.");
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("إرسال الترند إلى Google Gemini؟")
+                .setMessage("سيُرسل عنوان الترند ومصدره وتفاصيله القصيرة إلى Gemini لكتابة سكريبت. في الخطة المجانية قد تستخدم Google الطلبات لتحسين منتجاتها. تابع فقط إذا كنت موافقًا.")
+                .setNegativeButton("إلغاء", null)
+                .setPositiveButton("أوافق واكتب السكريبت", (dialog, which) -> startScript(selectedTrend))
+                .show();
+    }
+
+    private void startScript(final TrendItem item) {
+        scriptButton.setEnabled(false);
+        scriptResult.setVisibility(View.GONE);
+        feedStatus.setText("بكتب السكريبت…");
+        executor.execute(() -> {
+            String problem = null;
+            String script = null;
+            try {
+                String references = (item.detail == null ? "" : item.detail)
+                        + "\nالمصدر: " + item.source
+                        + (item.sourceUrl.isEmpty() ? "" : "\n" + item.sourceUrl);
+                script = GeminiNewsAnalyzer.generateScriptBlocking(
+                        this, item.title, "60 ثانية", "وثائقي", "يوتيوب شورتس", references);
+            } catch (Exception error) {
+                problem = safeError(error, "تعذر كتابة السكريبت. تحقق من الإنترنت وإعداد Firebase/App Check ثم أعد المحاولة.");
+            }
+            final String text = script;
+            final String failure = problem;
+            runOnUiThread(() -> {
+                scriptButton.setEnabled(selectedTrend != null);
+                if (failure != null) {
+                    feedStatus.setText("لم يكتمل السكريبت: " + failure);
+                    return;
+                }
+                scriptResult.setText(text + "\n\nاضغط هنا لفتح الاستوديو بالترند والسكريبت.");
+                scriptResult.setVisibility(View.VISIBLE);
+                feedStatus.setText("السكريبت جاهز. اضغط عليه لفتح الاستوديو.");
+            });
+        });
+    }
+
+    /** The chosen script goes to the studio with the trend it came from already filled. */
+    private void openStudioWithScript() {
+        if (selectedTrend == null || scriptResult.getText().length() == 0) return;
+        Intent intent = new Intent(this, VideoStudioActivity.class);
+        intent.putExtra(VideoStudioActivity.EXTRA_TREND_TITLE, selectedTrend.title);
+        intent.putExtra(VideoStudioActivity.EXTRA_SCRIPT_TEXT, scriptResult.getText().toString());
+        intent.putExtra(VideoStudioActivity.EXTRA_TREND_SOURCE, selectedTrend.source);
+        startActivity(intent);
     }
 
     private void startAssistantWithTopic(TrendItem item) {
