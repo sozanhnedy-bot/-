@@ -143,7 +143,7 @@ texts | head -25
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
-cp shot-1-launch.png docs/screenshots/editor-launch.png 2>/dev/null || true
+cp shot-1-launch.png docs/screenshots/app-home.png 2>/dev/null || true
 
 # ---- A. playback, on a clip the app writes itself ----
 adb shell run-as com.worldnews.newsapp rm -rf cache/starter 2>/dev/null || true
@@ -159,10 +159,11 @@ for i in $(seq 1 20); do
   fi
   sleep 3
 done
-sleep 4
+# The status line clears itself after 4.5 seconds; the frame for a person must be the quiet one.
+sleep 8
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
-cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
+cp shot-1b-editor.png docs/screenshots/app-editor.png 2>/dev/null || true
 echo "--- the app's own clip on the device ---"
 adb shell run-as com.worldnews.newsapp ls -l cache/starter 2>/dev/null || true
 echo "--- what the player was handed, and whether it could read it ---"
@@ -219,8 +220,7 @@ if [ "$BEFORE_TIME" = "$LATE_TIME" ]; then
 fi
 if [ "$PICTURE_MOVED" -eq 1 ]; then
   echo "PLAYBACK PROVEN: the preview produced different pictures while playing"
-  cp shot-2a-before.png docs/screenshots/editor-playing-a.png 2>/dev/null || true
-  cp shot-2b-playing.png docs/screenshots/editor-playing-b.png 2>/dev/null || true
+  cp shot-2b-playing.png docs/screenshots/app-playing.png 2>/dev/null || true
 else
   echo "::error::the preview picture never changed, so playback is still unproven"
   FAILED=1
@@ -260,7 +260,7 @@ for i in $(seq 1 24); do
   sleep 5
 done
 shoot shot-3-export.png || FAILED=1
-cp shot-3-export.png docs/screenshots/editor-export.png 2>/dev/null || true
+cp shot-3-export.png docs/screenshots/app-export.png 2>/dev/null || true
 if [ -z "$NEWEST" ] || [ "$NEWEST" = "$BEFORE_EXPORT" ]; then
   echo "::error::the export produced no new file on the device"
   FAILED=1
@@ -280,6 +280,23 @@ else
 fi
 echo "--- the app's own export line ---"
 adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|فشل التصدير" | tail -3 || true
+
+# ---- the picker, once the app's own export is in the gallery ----
+echo "--- the picker ---"
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n "$LAUNCHER" || true
+wait_activity HomeActivity || true
+sleep 5
+tap_text "فيديو جديد" || true
+sleep 5
+shoot shot-1p-picker.png || FAILED=1
+cp shot-1p-picker.png docs/screenshots/app-picker.png 2>/dev/null || true
+echo "--- what the picker shows ---"
+texts | head -15
+adb shell input keyevent KEYCODE_BACK || true
+sleep 2
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
