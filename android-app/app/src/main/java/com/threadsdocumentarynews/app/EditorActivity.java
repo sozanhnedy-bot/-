@@ -94,6 +94,10 @@ public final class EditorActivity extends Activity {
     private static final String AVATAR_JOB_PREF = "avatar_job";
     /** A stable id for the chat's send button, so it can be found by name rather than by pixels. */
     private static final int ID_CHAT_SEND = 0x0A1B2C3D;
+
+    /** The clip used as a second full-frame layer, and how it is mixed over the timeline. */
+    private int blendLayerClip = -1;
+    private String blendMode = null;
     /** The job this screen is already polling, so coming back to the app cannot start a second poll. */
     private String avatarPollingJob;
     /** A voice note recorded in the chat, used as the audio for an avatar order. */
@@ -599,6 +603,26 @@ public final class EditorActivity extends Activity {
             for (String name : names) {
                 addPickRow(name, () -> setClipFilter("بدون".equals(name) ? null : name), "");
             }
+            // A real second layer, not another filter on the same frame: the selected clip is mixed
+            // over the whole piece with one of ffmpeg's blend modes, and the export says which.
+            addPickRow("دمج: المقطع ده طبقة", () -> {
+                if (selectedClip < 0 || selectedClip >= clips.size()) {
+                    status("اختار المقطع اللي هيبقى طبقة الأول.");
+                    return;
+                }
+                blendLayerClip = selectedClip;
+                if (blendMode == null) blendMode = "screen";
+                status("المقطع " + (selectedClip + 1) + " بقى طبقة دمج بطور " + blendMode + ".");
+            }, "");
+            addPickRow("دمج سكري (screen)", () -> setBlendMode("screen"), "");
+            addPickRow("دمج تراكب (overlay)", () -> setBlendMode("overlay"), "");
+            addPickRow("دمج ضرب (multiply)", () -> setBlendMode("multiply"), "");
+            addPickRow("دمج ضوء ناعم (softlight)", () -> setBlendMode("softlight"), "");
+            addPickRow("إلغاء الدمج", () -> {
+                blendLayerClip = -1;
+                blendMode = null;
+                status("الدمج اتلغى، التصدير رجع لطبقة واحدة.");
+            }, "");
             addPickRow("دوران +15°", () -> rotateSelected(15f), "");
             addPickRow("دوران −15°", () -> rotateSelected(-15f), "");
             addPickRow("دوران صفر", () -> rotateSelected(-999f), "");
@@ -677,6 +701,16 @@ public final class EditorActivity extends Activity {
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
         return b;
+    }
+
+    /** Sets the blend mode, and says so in the status line the export screen already shows. */
+    private void setBlendMode(String mode) {
+        blendMode = mode;
+        if (blendLayerClip < 0) {
+            status("طور الدمج " + mode + ". اختار المقطع اللي هيبقى طبقة من فوق.");
+            return;
+        }
+        status("الدمج بقى " + mode + " على المقطع " + (blendLayerClip + 1) + ".");
     }
 
     private void chatAppend(String line) {
@@ -2231,7 +2265,9 @@ public final class EditorActivity extends Activity {
                 .withSegmentCaptions(new ArrayList<>(clipCaptions))
                 .withSegmentHeadlines(new ArrayList<>(clipHeadlines))
                 .withCardVisible(cardVisible)
-                .withSticker(stickerUri, stickerX, stickerY, stickerScale);
+                .withSticker(stickerUri, stickerX, stickerY, stickerScale)
+                .withBlend(blendLayerClip >= 0 && blendLayerClip < clips.size()
+                        ? clips.get(blendLayerClip) : null, blendMode, 0.6f);
 
         exporting = true;
         status("جارٍ التصدير… 0%");
