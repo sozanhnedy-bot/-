@@ -2577,6 +2577,11 @@ public final class EditorActivity extends Activity {
                         ? clips.get(blendLayerClip) : null, blendMode, 0.6f);
 
         exporting = true;
+        // One line that says exactly what the engine was asked to draw: without it, "the logo is
+        // missing from the file" is a guess about which of three paths went wrong.
+        android.util.Log.i("WorldNewsEditor", "export request card=" + cardVisible
+                + " sticker=" + stickerUri + " scale=" + stickerScale
+                + " x=" + stickerX + " y=" + stickerY);
         status("جارٍ التصدير… 0%");
         final EditorCardOverlay fallbackOverlay = new EditorCardOverlay();
         final VideoExportEngineCoordinator running = new VideoExportEngineCoordinator(
@@ -2591,6 +2596,8 @@ public final class EditorActivity extends Activity {
                 exporting = false;
                 lastExportUri = publishToGallery(file);
                 boolean fellBack = running.lastExportUsedFallback();
+                android.util.Log.i("WorldNewsEditor", "export engine fallback=" + fellBack
+                        + " file=" + (file == null ? "none" : file.getName()));
                 String size = file == null ? ""
                         : String.format(Locale.US, "%.1f", file.length() / (1024f * 1024f)) + " ميجا";
                 if (fellBack) {

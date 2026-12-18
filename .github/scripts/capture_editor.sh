@@ -330,8 +330,7 @@ shoot shot-6-logo.png || FAILED=1
 cp shot-6-logo.png docs/screenshots/app-overlay.png 2>/dev/null || true
 echo "--- the app's own line about the logo layer ---"
 adb logcat -d -s WorldNewsEditor | grep -E "logo layer|preview ready" | tail -4 || true
-echo "--- which export engine ran, and did it load the sticker ---"
-adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|الطريقة القديمة|export sticker" | tail -6 || true
+
 echo "--- the overlay rows on the strip ---"
 texts | head -20
 
@@ -376,6 +375,8 @@ if [ -n "$LOGO_NEWEST" ]; then
     python3 -c "import struct;d=open('exported-logo.mp4','rb').read();i=d.find(b'mvhd');ts=struct.unpack('>I',d[i+12:i+16])[0];du=struct.unpack('>I',d[i+16:i+20])[0];print('logo export duration %.3fs'%(du/ts))" || true
     cp exported-logo.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true
     echo "logo export bytes: $(wc -c < exported-logo.mp4)"
+    echo "--- what the app was asked to draw, which engine ran, and did the sticker load ---"
+    adb logcat -d -s WorldNewsEditor | grep -E "export request|export engine|export sticker|تم التصدير" | tail -8 || true
   fi
 else
   echo "::warning::the logo export produced no new file"
