@@ -1,566 +1,689 @@
 --------- beginning of main
-12-18 05:27:41.932  3634  3634 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=495781, downTime=495781, deviceId=-1, source=0x1002, displayId=0, eventId=-1051955234 }
-12-18 05:27:41.934  3634  3634 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=495781, downTime=495781, deviceId=-1, source=0x1002, displayId=0, eventId=-957401712 }
-12-18 05:27:41.934  1554  1554 I ImeTracker: com.google.android.inputmethod.latin:b97230bd: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
-12-18 05:27:41.934  1554  1554 I ImeTracker: com.google.android.inputmethod.latin:b97230bd: onFailed at PHASE_CLIENT_VIEW_SERVED
-12-18 05:27:41.934  1554  1554 W InputMethodManager: Ignoring showSoftInput() as view=android.inputmethodservice.ExtractEditText{cd3975b VFED.VCL. .F.P..ID 0,0-1999,331 #1020025 android:id/inputExtractEditText aid=0} is not served.
-12-18 05:27:41.935  1554  1554 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@29de109
+12-18 07:01:15.674  4281  4281 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=464005, downTime=464005, deviceId=-1, source=0x1002, displayId=0, eventId=-313770363 }
+12-18 07:01:15.675  4281  4281 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=294.0, y[0]=105.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=464005, downTime=464005, deviceId=-1, source=0x1002, displayId=0, eventId=-312704957 }
+12-18 07:01:15.676  1559  1559 I ImeTracker: com.google.android.inputmethod.latin:5290588: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-18 07:01:15.676  1559  1559 I ImeTracker: com.google.android.inputmethod.latin:5290588: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-18 07:01:15.676  1559  1559 W InputMethodManager: Ignoring showSoftInput() as view=android.inputmethodservice.ExtractEditText{fdc5cd4 VFED.VCL. .F.P..ID 0,0-1999,331 #1020025 android:id/inputExtractEditText aid=0} is not served.
+12-18 07:01:15.676  1559  1559 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b0dfcca
 --------- beginning of system
-12-18 05:27:41.935   521  2051 D CoreBackPreview: Window{a625fe5 u0 PopupWindow:7b8d8c2}: Setting back callback null
-12-18 05:27:41.936   521  1725 W InputManager-JNI: Input channel object 'a625fe5 PopupWindow:7b8d8c2 (client)' was disposed without first being removed with the input manager!
-12-18 05:27:41.937   836   869 W Looper  : Drained
-12-18 05:27:41.996  1554  1628 D EGL_emulation: app_time_stats: avg=509.75ms min=499.00ms max=520.51ms count=2
-12-18 05:27:42.020   521   824 D CoreBackPreview: Window{b840c55 u0 PopupWindow:7b8d8c2}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@80e6f36, mPriority=0, mIsAnimationCallback=false}
-12-18 05:27:42.214  1554  1554 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
-12-18 05:27:42.394  1554  1554 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
-12-18 05:27:42.395  1554  1554 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
-12-18 05:27:42.758  3866  3993 D EGL_emulation: app_time_stats: avg=413.91ms min=364.34ms max=492.55ms count=3
-12-18 05:27:43.461  1554  1628 D EGL_emulation: app_time_stats: avg=244.03ms min=86.80ms max=499.80ms count=6
-12-18 05:27:44.257  3866  3993 D EGL_emulation: app_time_stats: avg=499.86ms min=499.48ms max=500.16ms count=3
-12-18 05:27:44.312   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:27:44.461  1554  1628 D EGL_emulation: app_time_stats: avg=499.88ms min=499.23ms max=500.53ms count=2
-12-18 05:27:45.258  3866  3993 D EGL_emulation: app_time_stats: avg=500.02ms min=499.93ms max=500.11ms count=2
-12-18 05:27:45.938  1554  1554 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@2f7dac3
-12-18 05:27:45.938   521   929 D CoreBackPreview: Window{b840c55 u0 PopupWindow:7b8d8c2}: Setting back callback null
-12-18 05:27:45.939   521   929 W InputManager-JNI: Input channel object 'b840c55 PopupWindow:7b8d8c2 (client)' was disposed without first being removed with the input manager!
-12-18 05:27:45.985  1554  1628 D EGL_emulation: app_time_stats: avg=508.03ms min=499.34ms max=524.20ms count=3
-12-18 05:27:46.774  3866  3993 D EGL_emulation: app_time_stats: avg=505.42ms min=499.58ms max=516.90ms count=3
-12-18 05:27:46.777   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:27:47.461  1554  1628 D EGL_emulation: app_time_stats: avg=491.89ms min=473.98ms max=501.76ms count=3
-12-18 05:27:48.274  3866  3993 D EGL_emulation: app_time_stats: avg=499.94ms min=499.26ms max=500.49ms count=3
-12-18 05:27:48.976  1554  1628 D EGL_emulation: app_time_stats: avg=505.02ms min=499.88ms max=515.24ms count=3
-12-18 05:27:49.776  3866  3993 D EGL_emulation: app_time_stats: avg=500.44ms min=499.83ms max=501.51ms count=3
-12-18 05:27:49.781   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:27:49.977  1554  1628 D EGL_emulation: app_time_stats: avg=500.41ms min=500.14ms max=500.69ms count=2
-12-18 05:27:51.274  3866  3993 D EGL_emulation: app_time_stats: avg=499.54ms min=498.68ms max=500.08ms count=3
-12-18 05:27:51.477  1554  1628 D EGL_emulation: app_time_stats: avg=500.16ms min=498.88ms max=500.87ms count=3
-12-18 05:27:51.812   521  2511 D OomAdjuster: Not killing cached processes
-12-18 05:27:52.774  3866  3993 D EGL_emulation: app_time_stats: avg=500.03ms min=499.61ms max=500.42ms count=3
-12-18 05:27:52.794   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:27:52.976  1554  1628 D EGL_emulation: app_time_stats: avg=499.42ms min=499.02ms max=499.90ms count=3
-12-18 05:27:53.976  1554  1628 D EGL_emulation: app_time_stats: avg=500.20ms min=499.83ms max=500.58ms count=2
-12-18 05:27:54.274  3866  3993 D EGL_emulation: app_time_stats: avg=499.89ms min=499.84ms max=499.97ms count=3
-12-18 05:27:54.336   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:27:54.337   836   902 D EGL_emulation: app_time_stats: avg=30016.53ms min=30016.53ms max=30016.53ms count=1
-12-18 05:27:54.977  1554  1628 D EGL_emulation: app_time_stats: avg=500.57ms min=500.08ms max=501.07ms count=2
-12-18 05:27:55.275  3866  3993 D EGL_emulation: app_time_stats: avg=500.50ms min=500.00ms max=501.00ms count=2
-12-18 05:27:56.477  1554  1628 D EGL_emulation: app_time_stats: avg=499.70ms min=498.29ms max=500.85ms count=3
-12-18 05:27:56.774  3866  3993 D EGL_emulation: app_time_stats: avg=499.60ms min=498.60ms max=500.55ms count=3
-12-18 05:27:57.977  1554  1628 D EGL_emulation: app_time_stats: avg=500.18ms min=498.97ms max=501.77ms count=3
-12-18 05:27:58.294  3866  3993 D EGL_emulation: app_time_stats: avg=506.68ms min=499.80ms max=520.35ms count=3
-12-18 05:27:58.801   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:27:59.476  1554  1628 D EGL_emulation: app_time_stats: avg=499.59ms min=498.66ms max=500.83ms count=3
-12-18 05:27:59.791  3866  3993 D EGL_emulation: app_time_stats: avg=498.77ms min=496.18ms max=500.60ms count=3
-12-18 05:28:00.031   836   902 D EGL_emulation: app_time_stats: avg=5694.01ms min=5694.01ms max=5694.01ms count=1
-12-18 05:28:00.032  1668  1940 I AiAiEcho: Predicting[0]: 
-12-18 05:28:00.032  1668  1940 I AiAiEcho: EchoTargets: 
-12-18 05:28:00.032  1668  1940 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 05:28:00.032  1668  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 05:28:00.032  1668  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 05:28:00.040   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 05:28:00.476  1554  1628 D EGL_emulation: app_time_stats: avg=500.00ms min=499.88ms max=500.11ms count=2
-12-18 05:28:01.295  3866  3993 D EGL_emulation: app_time_stats: avg=501.12ms min=499.48ms max=503.60ms count=3
-12-18 05:28:01.977  1554  1628 D EGL_emulation: app_time_stats: avg=500.00ms min=498.95ms max=500.80ms count=3
-12-18 05:28:02.791  3866  3993 D EGL_emulation: app_time_stats: avg=498.80ms min=496.13ms max=500.24ms count=3
-12-18 05:28:03.452   521  2511 D WifiNl80211Manager: Scan result ready event
-12-18 05:28:03.452   521  2511 D WifiNative: Scan result ready event
-12-18 05:28:03.477  1554  1628 D EGL_emulation: app_time_stats: avg=499.95ms min=498.74ms max=501.03ms count=3
-12-18 05:28:04.291  3866  3993 D EGL_emulation: app_time_stats: avg=499.79ms min=499.44ms max=500.28ms count=3
-12-18 05:28:04.315   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:28:04.478  1554  1628 D EGL_emulation: app_time_stats: avg=500.42ms min=500.17ms max=500.67ms count=2
-12-18 05:28:05.291  3866  3993 D EGL_emulation: app_time_stats: avg=499.89ms min=497.53ms max=502.25ms count=2
-12-18 05:28:05.976  1554  1628 D EGL_emulation: app_time_stats: avg=499.30ms min=498.88ms max=500.12ms count=3
-12-18 05:28:06.291  3866  3993 D EGL_emulation: app_time_stats: avg=499.99ms min=499.92ms max=500.07ms count=2
-12-18 05:28:06.842   521  2511 D OomAdjuster: Not killing cached processes
-12-18 05:28:06.977  1554  1628 D EGL_emulation: app_time_stats: avg=500.87ms min=500.72ms max=501.02ms count=2
-12-18 05:28:07.807  3866  3993 D EGL_emulation: app_time_stats: avg=505.45ms min=497.32ms max=516.52ms count=3
-12-18 05:28:08.478  1554  1628 D EGL_emulation: app_time_stats: avg=500.08ms min=499.23ms max=500.55ms count=3
-12-18 05:28:08.808  3866  3993 D EGL_emulation: app_time_stats: avg=500.10ms min=500.04ms max=500.16ms count=2
-12-18 05:28:09.977  1554  1628 D EGL_emulation: app_time_stats: avg=499.82ms min=497.72ms max=501.23ms count=3
-12-18 05:28:10.308  3866  3993 D EGL_emulation: app_time_stats: avg=499.99ms min=499.77ms max=500.10ms count=3
-12-18 05:28:11.308  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=499.71ms max=500.22ms count=2
-12-18 05:28:11.476  1554  1628 D EGL_emulation: app_time_stats: avg=499.66ms min=498.26ms max=500.84ms count=3
-12-18 05:28:12.478  1554  1628 D EGL_emulation: app_time_stats: avg=500.87ms min=500.18ms max=501.55ms count=2
-12-18 05:28:12.808  3866  3993 D EGL_emulation: app_time_stats: avg=499.92ms min=499.72ms max=500.10ms count=3
-12-18 05:28:13.976  1554  1628 D EGL_emulation: app_time_stats: avg=499.37ms min=498.90ms max=500.08ms count=3
-12-18 05:28:14.308  3866  3993 D EGL_emulation: app_time_stats: avg=499.97ms min=499.78ms max=500.34ms count=3
-12-18 05:28:14.318   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:28:15.308  3866  3993 D EGL_emulation: app_time_stats: avg=500.00ms min=497.27ms max=502.73ms count=2
-12-18 05:28:15.476  1554  1628 D EGL_emulation: app_time_stats: avg=499.98ms min=499.57ms max=500.67ms count=3
-12-18 05:28:16.308  3866  3993 D EGL_emulation: app_time_stats: avg=500.03ms min=497.43ms max=502.64ms count=2
-12-18 05:28:16.493  1554  1628 D EGL_emulation: app_time_stats: avg=507.97ms min=496.16ms max=519.79ms count=2
-12-18 05:28:17.310  3866  3993 D EGL_emulation: app_time_stats: avg=501.27ms min=500.10ms max=502.43ms count=2
-12-18 05:28:17.493  1554  1628 D EGL_emulation: app_time_stats: avg=500.37ms min=499.77ms max=500.96ms count=2
-12-18 05:28:18.808  3866  3993 D EGL_emulation: app_time_stats: avg=499.00ms min=497.03ms max=500.19ms count=3
-12-18 05:28:18.992  1554  1628 D EGL_emulation: app_time_stats: avg=499.64ms min=499.21ms max=500.07ms count=3
-12-18 05:28:19.808  3866  3993 D EGL_emulation: app_time_stats: avg=500.03ms min=499.64ms max=500.42ms count=2
-12-18 05:28:20.492  1554  1628 D EGL_emulation: app_time_stats: avg=499.93ms min=498.96ms max=500.75ms count=3
-12-18 05:28:20.810  3866  3993 D EGL_emulation: app_time_stats: avg=501.18ms min=499.63ms max=502.73ms count=2
-12-18 05:28:21.493  1554  1628 D EGL_emulation: app_time_stats: avg=500.36ms min=500.05ms max=500.67ms count=2
-12-18 05:28:22.324  3866  3993 D EGL_emulation: app_time_stats: avg=504.58ms min=497.29ms max=516.52ms count=3
-12-18 05:28:22.494  1554  1628 D EGL_emulation: app_time_stats: avg=500.14ms min=499.88ms max=500.40ms count=2
-12-18 05:28:23.324  3866  3993 D EGL_emulation: app_time_stats: avg=500.08ms min=499.80ms max=500.37ms count=2
-12-18 05:28:23.993  1554  1628 D EGL_emulation: app_time_stats: avg=499.74ms min=499.49ms max=500.09ms count=3
-12-18 05:28:24.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:28:24.824  3866  3993 D EGL_emulation: app_time_stats: avg=499.85ms min=499.75ms max=499.95ms count=3
-12-18 05:28:24.994  1554  1628 D EGL_emulation: app_time_stats: avg=500.26ms min=499.97ms max=500.54ms count=2
-12-18 05:28:25.824  3866  3993 D EGL_emulation: app_time_stats: avg=500.00ms min=499.73ms max=500.27ms count=2
-12-18 05:28:26.401   521   606 D ActivityManager: sync unfroze 2819 com.google.android.dialer for 6
-12-18 05:28:26.402   521   606 D OomAdjuster: Not killing cached processes
-12-18 05:28:26.404   521  1725 D ConnectivityService: requestNetwork for uid/pid:10130/2819 activeRequest: null callbackRequest: 152 [NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-18 05:28:26.405   521   765 D ConnectivityService: NetReassign [153 : null → 100] [c 1] [a 0] [i 0]
-12-18 05:28:26.406   521   758 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 05:28:26.407   521   758 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 05:28:26.407   521   758 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 05:28:26.407   521   758 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=153, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
-12-18 05:28:26.409  2819  2819 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
-12-18 05:28:26.409  2819  3007 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
-12-18 05:28:26.410  2819  3056 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
-12-18 05:28:26.411   521  2511 D ActivityManager: sync unfroze 5615 com.google.android.gms for 6
-12-18 05:28:26.417  5615  5615 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
-12-18 05:28:26.417  5615  5615 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
-12-18 05:28:26.430  5615  5615 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-18 05:28:26.430  5615  5615 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-18 05:28:26.431  5615  5615 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
-12-18 05:28:26.432  5615  5710 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
-12-18 05:28:26.432  5615  5710 E constellation: acwp: Stored private key deleted
-12-18 05:28:26.432  5615  5710 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
-12-18 05:28:26.432  5615  5710 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
-12-18 05:28:26.432  5615  5710 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
-12-18 05:28:26.432  5615  5710 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
-12-18 05:28:26.432  5615  5710 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
-12-18 05:28:26.432  5615  5710 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
-12-18 05:28:26.432  5615  5710 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
-12-18 05:28:26.432  5615  5710 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
-12-18 05:28:26.432  5615  5710 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
-12-18 05:28:26.432  5615  5710 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-18 05:28:26.432  5615  5710 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-18 05:28:26.432  5615  5710 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
-12-18 05:28:26.432  5615  5710 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: nkq: 5004: 
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
-12-18 05:28:26.432  2819  3007 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
-12-18 05:28:26.435  2819  3007 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
-12-18 05:28:26.435  2819  2990 I WM-WorkerWrapper: Worker result RETRY for Work [ id=8659d021-98b9-48f9-884c-406e85d3e8e0, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
-12-18 05:28:26.438   521   926 W JobScheduler: Job didn't exist in JobStore: 33e1fbb #u0a130/18 com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-12-18 05:28:26.492  1554  1628 D EGL_emulation: app_time_stats: avg=499.52ms min=498.95ms max=499.90ms count=3
-12-18 05:28:27.324  3866  3993 D EGL_emulation: app_time_stats: avg=499.89ms min=499.68ms max=500.05ms count=3
-12-18 05:28:27.493  1554  1628 D EGL_emulation: app_time_stats: avg=500.30ms min=499.95ms max=500.65ms count=2
-12-18 05:28:28.324  3866  3993 D EGL_emulation: app_time_stats: avg=500.06ms min=499.95ms max=500.16ms count=2
-12-18 05:28:28.494  1554  1628 D EGL_emulation: app_time_stats: avg=500.52ms min=497.84ms max=503.21ms count=2
-12-18 05:28:29.327  3866  3993 D EGL_emulation: app_time_stats: avg=501.53ms min=500.16ms max=502.90ms count=2
-12-18 05:28:29.494  1554  1628 D EGL_emulation: app_time_stats: avg=499.97ms min=498.79ms max=501.15ms count=2
-12-18 05:28:30.824  3866  3993 D EGL_emulation: app_time_stats: avg=499.01ms min=496.76ms max=500.49ms count=3
-12-18 05:28:30.993  1554  1628 D EGL_emulation: app_time_stats: avg=499.57ms min=498.93ms max=500.22ms count=3
-12-18 05:28:31.993  1554  1628 D EGL_emulation: app_time_stats: avg=500.00ms min=499.97ms max=500.03ms count=2
-12-18 05:28:32.324  3866  3993 D EGL_emulation: app_time_stats: avg=499.90ms min=499.62ms max=500.27ms count=3
-12-18 05:28:32.993  1554  1628 D EGL_emulation: app_time_stats: avg=499.97ms min=499.43ms max=500.51ms count=2
-12-18 05:28:33.824  3866  3993 D EGL_emulation: app_time_stats: avg=499.93ms min=499.76ms max=500.04ms count=3
-12-18 05:28:34.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:28:34.493  1554  1628 D EGL_emulation: app_time_stats: avg=499.95ms min=499.02ms max=500.89ms count=3
-12-18 05:28:34.842  3866  3993 D EGL_emulation: app_time_stats: avg=508.65ms min=500.71ms max=516.60ms count=2
-12-18 05:28:35.494  1554  1628 D EGL_emulation: app_time_stats: avg=500.54ms min=500.02ms max=501.05ms count=2
+12-18 07:01:15.676   520   593 D CoreBackPreview: Window{e695a21 u0 PopupWindow:3f7ef1f}: Setting back callback null
+12-18 07:01:15.677   520   593 W InputManager-JNI: Input channel object 'e695a21 PopupWindow:3f7ef1f (client)' was disposed without first being removed with the input manager!
+12-18 07:01:15.778   520   593 D CoreBackPreview: Window{cd2f1cd u0 PopupWindow:3f7ef1f}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9909593, mPriority=0, mIsAnimationCallback=false}
+12-18 07:01:16.037  1559  1559 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():159 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+12-18 07:01:16.047  1559  1559 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-18 07:01:16.047  1559  1559 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-18 07:01:16.148  1559  1723 D EGL_emulation: app_time_stats: avg=292.06ms min=156.66ms max=499.66ms count=4
+12-18 07:01:16.357   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:01:16.561  3624  3773 D EGL_emulation: app_time_stats: avg=338.92ms min=167.23ms max=468.67ms count=3
+12-18 07:01:17.230  1559  1723 D EGL_emulation: app_time_stats: avg=360.48ms min=139.05ms max=500.00ms count=3
+12-18 07:01:17.562  3624  3773 D EGL_emulation: app_time_stats: avg=500.29ms min=499.78ms max=500.79ms count=2
+12-18 07:01:18.230  1559  1723 D EGL_emulation: app_time_stats: avg=499.93ms min=499.87ms max=499.98ms count=2
+12-18 07:01:19.061  3624  3773 D EGL_emulation: app_time_stats: avg=499.53ms min=499.15ms max=499.83ms count=3
+12-18 07:01:19.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:01:19.680  1559  1559 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@e214e9c
+12-18 07:01:19.680   520  2514 D CoreBackPreview: Window{cd2f1cd u0 PopupWindow:3f7ef1f}: Setting back callback null
+12-18 07:01:19.681   520  2514 W InputManager-JNI: Input channel object 'cd2f1cd PopupWindow:3f7ef1f (client)' was disposed without first being removed with the input manager!
+12-18 07:01:19.760  1559  1723 D EGL_emulation: app_time_stats: avg=509.90ms min=499.46ms max=530.50ms count=3
+12-18 07:01:20.061  3624  3773 D EGL_emulation: app_time_stats: avg=500.14ms min=500.11ms max=500.18ms count=2
+12-18 07:01:21.249  1559  1723 D EGL_emulation: app_time_stats: avg=496.31ms min=469.50ms max=516.68ms count=3
+12-18 07:01:21.578  3624  3773 D EGL_emulation: app_time_stats: avg=505.37ms min=499.51ms max=516.64ms count=3
+12-18 07:01:22.249  1559  1723 D EGL_emulation: app_time_stats: avg=499.88ms min=497.11ms max=502.65ms count=2
+12-18 07:01:23.078  3624  3773 D EGL_emulation: app_time_stats: avg=499.92ms min=499.73ms max=500.07ms count=3
+12-18 07:01:23.746  1559  1723 D EGL_emulation: app_time_stats: avg=499.01ms min=497.26ms max=500.08ms count=3
+12-18 07:01:24.080  3624  3773 D EGL_emulation: app_time_stats: avg=500.96ms min=499.81ms max=502.11ms count=2
+12-18 07:01:24.746  1559  1723 D EGL_emulation: app_time_stats: avg=499.89ms min=499.64ms max=500.14ms count=2
+12-18 07:01:25.578  3624  3773 D EGL_emulation: app_time_stats: avg=499.21ms min=497.56ms max=500.11ms count=3
+12-18 07:01:25.746  1559  1723 D EGL_emulation: app_time_stats: avg=499.95ms min=499.78ms max=500.12ms count=2
+12-18 07:01:26.749  1559  1723 D EGL_emulation: app_time_stats: avg=501.12ms min=499.70ms max=502.54ms count=2
+12-18 07:01:27.078  3624  3773 D EGL_emulation: app_time_stats: avg=500.00ms min=499.52ms max=500.26ms count=3
+12-18 07:01:28.080  3624  3773 D EGL_emulation: app_time_stats: avg=500.88ms min=500.09ms max=501.67ms count=2
+12-18 07:01:28.247  1559  1723 D EGL_emulation: app_time_stats: avg=499.23ms min=497.66ms max=500.31ms count=3
+12-18 07:01:28.333   520   547 D ActivityManager: sync unfroze 5463 com.google.android.gms for 3
+12-18 07:01:28.334   520   547 D OomAdjuster: Not killing cached processes
+12-18 07:01:28.357  5463  7948 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-18 07:01:28.363  5463  7948 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-18 07:01:28.368  5463  7948 I GmsDebugLogger: [73] 1801
+12-18 07:01:28.369  5463  7948 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-18 07:01:28.369  5463  7948 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-18 07:01:28.371  5463  7948 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-18 07:01:28.371  5463  7948 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-18 07:01:28.373  5463  7947 W Vision  : Request for optional module download of ocr failed. Request again.
+12-18 07:01:28.373  5463  7947 W Vision  : Would have logged:
+12-18 07:01:28.373  5463  7947 W Vision  : # dsae@37884fe7
+12-18 07:01:28.373  5463  7947 I Vision  : Schedule retrying download ocr at 476704 with backoff 40 seconds
+12-18 07:01:29.439   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:01:29.441   832   914 D EGL_emulation: app_time_stats: avg=29415.60ms min=29415.60ms max=29415.60ms count=1
+12-18 07:01:29.578  3624  3773 D EGL_emulation: app_time_stats: avg=499.10ms min=497.66ms max=500.84ms count=3
+12-18 07:01:29.746  1559  1723 D EGL_emulation: app_time_stats: avg=499.69ms min=499.34ms max=499.99ms count=3
+12-18 07:01:30.595  3624  3773 D EGL_emulation: app_time_stats: avg=508.59ms min=500.18ms max=516.99ms count=2
+12-18 07:01:30.763  1559  1723 D EGL_emulation: app_time_stats: avg=508.26ms min=497.34ms max=519.18ms count=2
+12-18 07:01:31.763  1559  1723 D EGL_emulation: app_time_stats: avg=500.03ms min=499.78ms max=500.28ms count=2
+12-18 07:01:32.095  3624  3773 D EGL_emulation: app_time_stats: avg=499.84ms min=499.32ms max=500.13ms count=3
+12-18 07:01:32.763  1559  1723 D EGL_emulation: app_time_stats: avg=499.97ms min=499.28ms max=500.65ms count=2
+12-18 07:01:33.095  3624  3773 D EGL_emulation: app_time_stats: avg=500.05ms min=499.90ms max=500.20ms count=2
+12-18 07:01:33.763  1559  1723 D EGL_emulation: app_time_stats: avg=500.08ms min=499.14ms max=501.01ms count=2
+12-18 07:01:34.597  3624  3773 D EGL_emulation: app_time_stats: avg=500.62ms min=499.49ms max=502.23ms count=3
+12-18 07:01:35.263  1559  1723 D EGL_emulation: app_time_stats: avg=499.86ms min=499.46ms max=500.12ms count=3
+12-18 07:01:35.380   520  1336 D OomAdjuster: Not killing cached processes
+12-18 07:01:35.598  3624  3773 D EGL_emulation: app_time_stats: avg=500.36ms min=497.75ms max=502.97ms count=2
+12-18 07:01:36.263  1559  1723 D EGL_emulation: app_time_stats: avg=499.99ms min=499.61ms max=500.38ms count=2
+12-18 07:01:37.094  3624  3773 D EGL_emulation: app_time_stats: avg=498.84ms min=497.11ms max=499.87ms count=3
+12-18 07:01:37.263  1559  1723 D EGL_emulation: app_time_stats: avg=499.96ms min=499.70ms max=500.21ms count=2
+12-18 07:01:38.095  3624  3773 D EGL_emulation: app_time_stats: avg=500.18ms min=499.48ms max=500.87ms count=2
+12-18 07:01:38.763  1559  1723 D EGL_emulation: app_time_stats: avg=499.85ms min=499.61ms max=500.27ms count=3
+12-18 07:01:39.111  3624  3773 D EGL_emulation: app_time_stats: avg=508.23ms min=500.57ms max=515.89ms count=2
+12-18 07:01:39.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:01:39.783  1559  1723 D EGL_emulation: app_time_stats: avg=509.88ms min=500.19ms max=519.56ms count=2
+12-18 07:01:40.613  3624  3773 D EGL_emulation: app_time_stats: avg=500.51ms min=496.50ms max=502.92ms count=3
+12-18 07:01:41.280  1559  1723 D EGL_emulation: app_time_stats: avg=499.01ms min=496.77ms max=500.59ms count=3
 --------- beginning of kernel
-12-18 05:28:36.448     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-18 05:28:36.341  3866  3993 D EGL_emulation: app_time_stats: avg=499.80ms min=499.45ms max=500.04ms count=3
-12-18 05:28:36.457   521   613 D ActivityManager: freezing 2819 com.google.android.dialer
-12-18 05:28:36.458   521   613 D ActivityManager: freezing 5615 com.google.android.gms
-12-18 05:28:36.992  1554  1628 D EGL_emulation: app_time_stats: avg=499.29ms min=497.54ms max=501.21ms count=3
-12-18 05:28:37.841  3866  3993 D EGL_emulation: app_time_stats: avg=499.86ms min=499.64ms max=500.24ms count=3
-12-18 05:28:37.993  1554  1628 D EGL_emulation: app_time_stats: avg=500.31ms min=500.14ms max=500.48ms count=2
-12-18 05:28:39.341  3866  3993 D EGL_emulation: app_time_stats: avg=499.90ms min=499.57ms max=500.16ms count=3
-12-18 05:28:39.493  1554  1628 D EGL_emulation: app_time_stats: avg=499.90ms min=498.68ms max=500.96ms count=3
-12-18 05:28:40.341  3866  3993 D EGL_emulation: app_time_stats: avg=500.04ms min=499.84ms max=500.23ms count=2
-12-18 05:28:40.510  1554  1628 D EGL_emulation: app_time_stats: avg=508.28ms min=499.85ms max=516.71ms count=2
-12-18 05:28:41.342  3866  3993 D EGL_emulation: app_time_stats: avg=500.42ms min=499.78ms max=501.05ms count=2
-12-18 05:28:42.010  1554  1628 D EGL_emulation: app_time_stats: avg=499.93ms min=499.61ms max=500.20ms count=3
-12-18 05:28:42.343  3866  3993 D EGL_emulation: app_time_stats: avg=500.59ms min=498.76ms max=502.42ms count=2
-12-18 05:28:43.010  1554  1628 D EGL_emulation: app_time_stats: avg=499.90ms min=499.70ms max=500.10ms count=2
-12-18 05:28:43.860  3866  3993 D EGL_emulation: app_time_stats: avg=505.58ms min=497.15ms max=519.93ms count=3
-12-18 05:28:44.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:28:44.510  1554  1628 D EGL_emulation: app_time_stats: avg=499.88ms min=499.76ms max=500.06ms count=3
-12-18 05:28:45.357  3866  3993 D EGL_emulation: app_time_stats: avg=499.01ms min=497.26ms max=500.04ms count=3
-12-18 05:28:46.010  1554  1628 D EGL_emulation: app_time_stats: avg=499.93ms min=498.95ms max=500.46ms count=3
-12-18 05:28:46.357  3866  3993 D EGL_emulation: app_time_stats: avg=499.90ms min=499.44ms max=500.36ms count=2
-12-18 05:28:46.885   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:28:47.358  3866  3993 D EGL_emulation: app_time_stats: avg=499.94ms min=499.73ms max=500.14ms count=2
-12-18 05:28:47.511  1554  1628 D EGL_emulation: app_time_stats: avg=500.20ms min=498.90ms max=501.29ms count=3
-12-18 05:28:48.358  3866  3993 D EGL_emulation: app_time_stats: avg=500.28ms min=500.05ms max=500.51ms count=2
-12-18 05:28:49.010  1554  1628 D EGL_emulation: app_time_stats: avg=499.71ms min=499.43ms max=500.27ms count=3
-12-18 05:28:49.857  3866  3993 D EGL_emulation: app_time_stats: avg=499.63ms min=499.15ms max=500.05ms count=3
-12-18 05:28:49.888   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:28:50.509  1554  1628 D EGL_emulation: app_time_stats: avg=499.73ms min=499.14ms max=500.65ms count=3
-12-18 05:28:50.858  3866  3993 D EGL_emulation: app_time_stats: avg=500.09ms min=499.83ms max=500.35ms count=2
-12-18 05:28:51.510  1554  1628 D EGL_emulation: app_time_stats: avg=500.40ms min=499.89ms max=500.90ms count=2
-12-18 05:28:51.858  3866  3993 D EGL_emulation: app_time_stats: avg=499.99ms min=499.90ms max=500.08ms count=2
-12-18 05:28:52.526  1554  1628 D EGL_emulation: app_time_stats: avg=507.92ms min=498.73ms max=517.10ms count=2
-12-18 05:28:52.892   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:28:53.358  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=499.83ms max=500.14ms count=3
-12-18 05:28:53.527  1554  1628 D EGL_emulation: app_time_stats: avg=500.42ms min=499.78ms max=501.05ms count=2
-12-18 05:28:54.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:28:54.374  3866  3993 D EGL_emulation: app_time_stats: avg=508.16ms min=499.91ms max=516.41ms count=2
-12-18 05:28:54.530  1554  1628 D EGL_emulation: app_time_stats: avg=501.66ms min=501.02ms max=502.31ms count=2
-12-18 05:28:55.374  3866  3993 D EGL_emulation: app_time_stats: avg=500.21ms min=500.11ms max=500.31ms count=2
-12-18 05:28:55.898   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:28:56.027  1554  1628 D EGL_emulation: app_time_stats: avg=498.71ms min=496.60ms max=500.34ms count=3
-12-18 05:28:56.874  3866  3993 D EGL_emulation: app_time_stats: avg=499.85ms min=497.85ms max=501.60ms count=3
-12-18 05:28:57.027  1554  1628 D EGL_emulation: app_time_stats: avg=500.34ms min=497.06ms max=503.62ms count=2
-12-18 05:28:57.874  3866  3993 D EGL_emulation: app_time_stats: avg=500.03ms min=497.02ms max=503.03ms count=2
-12-18 05:28:58.030  1554  1628 D EGL_emulation: app_time_stats: avg=501.48ms min=499.09ms max=503.88ms count=2
-12-18 05:28:59.374  3866  3993 D EGL_emulation: app_time_stats: avg=500.00ms min=499.42ms max=500.46ms count=3
-12-18 05:28:59.527  1554  1628 D EGL_emulation: app_time_stats: avg=498.97ms min=496.85ms max=500.19ms count=3
-12-18 05:29:00.050   836   902 D EGL_emulation: app_time_stats: avg=60019.70ms min=60019.70ms max=60019.70ms count=1
-12-18 05:29:00.053  1668  1940 I AiAiEcho: Predicting[0]: 
-12-18 05:29:00.053  1668  1940 I AiAiEcho: EchoTargets: 
-12-18 05:29:00.053  1668  1940 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 05:29:00.053  1668  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 05:29:00.054  1668  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 05:29:00.055   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 05:29:00.375  3866  3993 D EGL_emulation: app_time_stats: avg=500.06ms min=498.45ms max=501.67ms count=2
-12-18 05:29:00.426  5552  5604 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1134276]
-12-18 05:29:00.427  5552  5604 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 1134277]
-12-18 05:29:00.428   521   924 D OomAdjuster: Not killing cached processes
-12-18 05:29:01.027  1554  1628 D EGL_emulation: app_time_stats: avg=499.98ms min=499.38ms max=501.04ms count=3
-12-18 05:29:01.874  3866  3993 D EGL_emulation: app_time_stats: avg=499.84ms min=499.46ms max=500.11ms count=3
-12-18 05:29:01.905   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:02.542  1554  1628 D EGL_emulation: app_time_stats: avg=504.91ms min=499.69ms max=515.30ms count=3
-12-18 05:29:02.892  3866  3993 D EGL_emulation: app_time_stats: avg=508.79ms min=499.56ms max=518.03ms count=2
-12-18 05:29:03.544  1554  1628 D EGL_emulation: app_time_stats: avg=500.60ms min=500.11ms max=501.09ms count=2
-12-18 05:29:04.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:29:04.391  3866  3993 D EGL_emulation: app_time_stats: avg=499.63ms min=498.58ms max=500.19ms count=3
-12-18 05:29:04.546  1554  1628 D EGL_emulation: app_time_stats: avg=501.15ms min=499.63ms max=502.66ms count=2
-12-18 05:29:04.909   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:05.891  3866  3993 D EGL_emulation: app_time_stats: avg=499.86ms min=499.78ms max=499.96ms count=3
-12-18 05:29:06.042  1554  1628 D EGL_emulation: app_time_stats: avg=498.77ms min=498.08ms max=499.67ms count=3
-12-18 05:29:06.891  3866  3993 D EGL_emulation: app_time_stats: avg=500.04ms min=499.93ms max=500.15ms count=2
-12-18 05:29:07.043  1554  1628 D EGL_emulation: app_time_stats: avg=500.20ms min=499.79ms max=500.61ms count=2
-12-18 05:29:07.893  3866  3993 D EGL_emulation: app_time_stats: avg=501.09ms min=500.28ms max=501.90ms count=2
-12-18 05:29:07.913   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:08.046  1554  1628 D EGL_emulation: app_time_stats: avg=501.48ms min=500.46ms max=502.50ms count=2
-12-18 05:29:09.391  3866  3993 D EGL_emulation: app_time_stats: avg=499.18ms min=497.61ms max=500.18ms count=3
-12-18 05:29:09.543  1554  1628 D EGL_emulation: app_time_stats: avg=499.01ms min=497.47ms max=499.90ms count=3
-12-18 05:29:10.391  3866  3993 D EGL_emulation: app_time_stats: avg=500.02ms min=499.80ms max=500.23ms count=2
-12-18 05:29:10.543  1554  1628 D EGL_emulation: app_time_stats: avg=500.09ms min=499.53ms max=500.66ms count=2
-12-18 05:29:10.919   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:11.891  3866  3993 D EGL_emulation: app_time_stats: avg=499.89ms min=499.51ms max=500.11ms count=3
-12-18 05:29:12.042  1554  1628 D EGL_emulation: app_time_stats: avg=499.62ms min=499.08ms max=499.99ms count=3
-12-18 05:29:12.908  3866  3993 D EGL_emulation: app_time_stats: avg=508.61ms min=499.71ms max=517.50ms count=2
-12-18 05:29:13.060  1554  1628 D EGL_emulation: app_time_stats: avg=508.84ms min=499.75ms max=517.92ms count=2
-12-18 05:29:14.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:29:14.407  3866  3993 D EGL_emulation: app_time_stats: avg=499.70ms min=499.38ms max=499.92ms count=3
-12-18 05:29:14.560  1554  1628 D EGL_emulation: app_time_stats: avg=499.85ms min=499.57ms max=500.13ms count=3
-12-18 05:29:15.408  3866  3993 D EGL_emulation: app_time_stats: avg=500.01ms min=499.88ms max=500.14ms count=2
-12-18 05:29:15.460   521  2511 D OomAdjuster: Not killing cached processes
-12-18 05:29:15.560  1554  1628 D EGL_emulation: app_time_stats: avg=500.08ms min=499.91ms max=500.24ms count=2
-12-18 05:29:16.908  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=499.75ms max=500.22ms count=3
-12-18 05:29:16.927   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:17.060  1554  1628 D EGL_emulation: app_time_stats: avg=500.03ms min=499.26ms max=501.24ms count=3
-12-18 05:29:17.908  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=499.79ms max=500.14ms count=2
-12-18 05:29:18.560  1554  1628 D EGL_emulation: app_time_stats: avg=499.79ms min=499.30ms max=500.66ms count=3
-12-18 05:29:18.910  3866  3993 D EGL_emulation: app_time_stats: avg=501.22ms min=499.92ms max=502.52ms count=2
-12-18 05:29:19.560  1554  1628 D EGL_emulation: app_time_stats: avg=500.09ms min=499.39ms max=500.80ms count=2
-12-18 05:29:19.931   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:20.410  3866  3993 D EGL_emulation: app_time_stats: avg=499.93ms min=497.60ms max=502.31ms count=3
-12-18 05:29:21.060  1554  1628 D EGL_emulation: app_time_stats: avg=499.85ms min=499.23ms max=500.47ms count=3
-12-18 05:29:21.424  3866  3993 D EGL_emulation: app_time_stats: avg=507.09ms min=499.94ms max=514.24ms count=2
-12-18 05:29:22.060  1554  1628 D EGL_emulation: app_time_stats: avg=500.03ms min=499.26ms max=500.80ms count=2
-12-18 05:29:22.925  3866  3993 D EGL_emulation: app_time_stats: avg=500.18ms min=499.65ms max=500.72ms count=3
-12-18 05:29:22.935   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:23.061  1554  1628 D EGL_emulation: app_time_stats: avg=500.43ms min=499.86ms max=501.01ms count=2
-12-18 05:29:24.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:29:24.428  3866  3993 D EGL_emulation: app_time_stats: avg=501.00ms min=498.24ms max=503.74ms count=3
-12-18 05:29:24.577  1554  1628 D EGL_emulation: app_time_stats: avg=505.49ms min=498.58ms max=517.01ms count=3
-12-18 05:29:25.924  3866  3993 D EGL_emulation: app_time_stats: avg=498.70ms min=496.02ms max=500.39ms count=3
-12-18 05:29:25.937   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:26.077  1554  1628 D EGL_emulation: app_time_stats: avg=499.98ms min=498.51ms max=500.72ms count=3
-12-18 05:29:27.424  3866  3993 D EGL_emulation: app_time_stats: avg=499.86ms min=499.22ms max=500.57ms count=3
-12-18 05:29:27.577  1554  1628 D EGL_emulation: app_time_stats: avg=499.83ms min=499.64ms max=500.08ms count=3
-12-18 05:29:28.424  3866  3993 D EGL_emulation: app_time_stats: avg=500.16ms min=499.07ms max=501.24ms count=2
-12-18 05:29:28.941   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:29.077  1554  1628 D EGL_emulation: app_time_stats: avg=499.90ms min=499.10ms max=500.89ms count=3
-12-18 05:29:29.441  3866  3993 D EGL_emulation: app_time_stats: avg=508.14ms min=499.96ms max=516.31ms count=2
-12-18 05:29:30.441  3866  3993 D EGL_emulation: app_time_stats: avg=500.11ms min=500.06ms max=500.17ms count=2
-12-18 05:29:30.580  1554  1628 D EGL_emulation: app_time_stats: avg=501.07ms min=496.47ms max=503.63ms count=3
-12-18 05:29:31.442  3866  3993 D EGL_emulation: app_time_stats: avg=500.32ms min=499.72ms max=500.93ms count=2
-12-18 05:29:31.948   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:32.077  1554  1628 D EGL_emulation: app_time_stats: avg=499.02ms min=496.45ms max=501.04ms count=3
-12-18 05:29:32.942  3866  3993 D EGL_emulation: app_time_stats: avg=500.04ms min=498.47ms max=501.27ms count=3
-12-18 05:29:33.577  1554  1628 D EGL_emulation: app_time_stats: avg=499.92ms min=499.56ms max=500.17ms count=3
-12-18 05:29:34.319   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:29:34.320   836   902 D EGL_emulation: app_time_stats: avg=34269.41ms min=34269.41ms max=34269.41ms count=1
-12-18 05:29:34.441  3866  3993 D EGL_emulation: app_time_stats: avg=499.43ms min=498.44ms max=500.24ms count=3
-12-18 05:29:34.593  1554  1628 D EGL_emulation: app_time_stats: avg=507.89ms min=499.01ms max=516.77ms count=2
-12-18 05:29:35.441  3866  3993 D EGL_emulation: app_time_stats: avg=499.98ms min=499.88ms max=500.07ms count=2
-12-18 05:29:35.450  4765  4826 W TimedProcessReaper: Memory state is: 400
-12-18 05:29:35.450  4765  4826 W TimedProcessReaper: Killing process to refresh configuration
-12-18 05:29:35.450  4765  4826 I Process : Sending signal. PID: 4765 SIG: 9
-12-18 05:29:35.475   336   336 I Zygote  : Process 4765 exited due to signal 9 (Killed)
-12-18 05:29:35.476   521  2376 I ActivityManager: Process com.google.android.apps.messaging (pid 4765) has died: prev LAST
-12-18 05:29:35.477   521  2376 D OomAdjuster: Not killing cached processes
-12-18 05:29:35.480   521   765 D ConnectivityService: releasing NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.apps.messaging UnderlyingNetworks: Null] ] (release request)
-12-18 05:29:35.485   521   554 I libprocessgroup: Successfully killed process cgroup uid 10131 pid 4765 in 0ms
-12-18 05:29:35.594  1554  1628 D EGL_emulation: app_time_stats: avg=500.03ms min=500.00ms max=500.06ms count=2
-12-18 05:29:36.448     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-18 05:29:36.441  3866  3993 D EGL_emulation: app_time_stats: avg=499.94ms min=499.73ms max=500.16ms count=2
-12-18 05:29:36.594  1554  1628 D EGL_emulation: app_time_stats: avg=500.29ms min=499.59ms max=500.98ms count=2
-12-18 05:29:37.941  3866  3993 D EGL_emulation: app_time_stats: avg=499.91ms min=499.72ms max=500.02ms count=3
-12-18 05:29:37.953   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:38.093  1554  1628 D EGL_emulation: app_time_stats: avg=499.63ms min=499.02ms max=499.96ms count=3
-12-18 05:29:38.958  3866  3993 D EGL_emulation: app_time_stats: avg=508.41ms min=499.82ms max=517.00ms count=2
-12-18 05:29:39.094  1554  1628 D EGL_emulation: app_time_stats: avg=500.49ms min=500.23ms max=500.76ms count=2
-12-18 05:29:39.958  3866  3993 D EGL_emulation: app_time_stats: avg=500.00ms min=499.91ms max=500.08ms count=2
-12-18 05:29:40.593  1554  1628 D EGL_emulation: app_time_stats: avg=499.57ms min=498.49ms max=500.19ms count=3
-12-18 05:29:40.957   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:40.958  3866  3993 D EGL_emulation: app_time_stats: avg=500.07ms min=500.03ms max=500.11ms count=2
-12-18 05:29:41.593  1554  1628 D EGL_emulation: app_time_stats: avg=500.09ms min=498.70ms max=501.47ms count=2
-12-18 05:29:41.960  3866  3993 D EGL_emulation: app_time_stats: avg=500.97ms min=499.52ms max=502.42ms count=2
-12-18 05:29:42.597  1554  1628 D EGL_emulation: app_time_stats: avg=501.82ms min=500.89ms max=502.74ms count=2
-12-18 05:29:43.458  3866  3993 D EGL_emulation: app_time_stats: avg=499.08ms min=497.48ms max=499.99ms count=3
-12-18 05:29:43.609  1554  1628 D EGL_emulation: app_time_stats: avg=505.88ms min=496.79ms max=514.97ms count=2
-12-18 05:29:43.965   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:44.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:29:44.610  1554  1628 D EGL_emulation: app_time_stats: avg=500.39ms min=499.46ms max=501.33ms count=2
-12-18 05:29:44.957  3866  3993 D EGL_emulation: app_time_stats: avg=499.86ms min=499.69ms max=499.96ms count=3
-12-18 05:29:45.501   521   613 D ActivityManager: freezing 1489 android.process.acore
-12-18 05:29:45.501   521   613 D ActivityManager: freezing 1062 com.android.settings
-12-18 05:29:45.960  3866  3993 D EGL_emulation: app_time_stats: avg=501.28ms min=499.93ms max=502.63ms count=2
-12-18 05:29:46.109  1554  1628 D EGL_emulation: app_time_stats: avg=499.78ms min=499.51ms max=500.11ms count=3
-12-18 05:29:46.974  3866  3993 D EGL_emulation: app_time_stats: avg=507.06ms min=497.09ms max=517.02ms count=2
-12-18 05:29:47.110  1554  1628 D EGL_emulation: app_time_stats: avg=500.05ms min=499.75ms max=500.35ms count=2
-12-18 05:29:47.541   521   552 D ActivityManager: sync unfroze 5615 com.google.android.gms for 3
-12-18 05:29:47.541   521   552 D OomAdjuster: Not killing cached processes
-12-18 05:29:47.547  1769  1769 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
-12-18 05:29:47.553  1769  2494 I A       : Using proto config with mendel
-12-18 05:29:47.553  1769  2494 I A       : Using proto config with mendel
-12-18 05:29:47.553  1769  2494 I A       : Using proto config with mendel
-12-18 05:29:47.553  1769  2494 I A       : Merging legacy hotword config map with new proto.
-12-18 05:29:47.553  1769  2494 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
-12-18 05:29:47.553  1769  2494 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
-12-18 05:29:47.553  1769  2494 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
-12-18 05:29:47.553  1769  2494 I A       : Skipping. Expected model: 2 Found: 1
-12-18 05:29:47.553  1769  2494 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
-12-18 05:29:47.554  1769  2494 I A       : Using proto config with mendel
-12-18 05:29:47.554  1769  2494 I A       : Using proto config with mendel
-12-18 05:29:47.554  1769  2494 I A       : Using proto config with mendel
-12-18 05:29:47.554  1769  2494 I MicroDetectionState: Should stop hotword detection immediately - true
-12-18 05:29:47.558  1769  3253 W LocationOracle: getBestLocation(): no location is available
-12-18 05:29:47.559  1769  8331 I NetworkRecognitionRnr: Using pair HTTP connection
-12-18 05:29:47.563  1769  2580 I A       : [Upload] Connected
-12-18 05:29:47.564  1769  2288 W LocationOracle: No location returned by GMS core getLastLocation()
-12-18 05:29:47.564  1769  1769 E A       : onError
-12-18 05:29:47.564  1769  1769 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.cd.g.a.f.e(PG:2)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
-12-18 05:29:47.564  1769  1769 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
-12-18 05:29:47.564  1769  1769 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
-12-18 05:29:47.564  1769  1769 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-18 05:29:47.564  1769  1769 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-18 05:29:47.564  1769  1769 E A       : 	at java.lang.Thread.run(Thread.java:1012)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
-12-18 05:29:47.564  1769  1769 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
-12-18 05:29:47.564  1769  1769 E A       : 	... 15 more
-12-18 05:29:47.564  1769  1769 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
-12-18 05:29:47.564  1769  1769 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
-12-18 05:29:47.564  1769  1769 E A       : 	... 12 more
-12-18 05:29:47.565  5615  8333 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
-12-18 05:29:47.565  1769  2502 W CronetNetworkRqstWrppr: Upload request without a content type.
-12-18 05:29:47.577  5615  8333 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
-12-18 05:29:47.577  1769  2580 I NetworkRecognitionRnr: Using pair HTTP connection
-12-18 05:29:47.578  1769  3253 I A       : [Upload] Connected
-12-18 05:29:47.582  1769  1769 W A       : Failed to sync device settings.
-12-18 05:29:47.582  1769  1769 I A       : Retrying to sync device settings.
-12-18 05:29:47.587   521  2262 W JobScheduler: Job didn't exist in JobStore: f36704d #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
-12-18 05:29:47.589  5615  8333 I GmsDebugLogger: [73] 1801
-12-18 05:29:47.590  5615  8333 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
-12-18 05:29:47.590  5615  8333 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
-12-18 05:29:47.592  5615  8333 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
-12-18 05:29:47.592  5615  8333 I GmsDebugLogger: [83] 1 [vision.ocr]
-12-18 05:29:47.594  5615  8330 W Vision  : Request for optional module download of ocr failed. Request again.
-12-18 05:29:47.594  5615  8330 W Vision  : Would have logged:
-12-18 05:29:47.594  5615  8330 W Vision  : # dsae@37884fe7
-12-18 05:29:47.594  5615  8330 I Vision  : Schedule retrying download ocr at 621443 with backoff 320 seconds
-12-18 05:29:48.110  1554  1628 D EGL_emulation: app_time_stats: avg=500.12ms min=496.87ms max=503.37ms count=2
-12-18 05:29:48.474  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=499.64ms max=500.18ms count=3
-12-18 05:29:49.111  1554  1628 D EGL_emulation: app_time_stats: avg=500.06ms min=499.73ms max=500.39ms count=2
-12-18 05:29:49.586   521  1750 D ConnectivityService: requestNetwork for uid/pid:10132/1769 activeRequest: null callbackRequest: 154 [NetworkRequest [ REQUEST id=154, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
-12-18 05:29:49.588   335   335 I netd    : networkSetPermissionForNetwork(101, 0) <0.88ms>
-12-18 05:29:49.589   521   765 D ConnectivityService: NetReassign [154 : null → 101] [c 0] [a 2] [i 1]
-12-18 05:29:49.589   521   765 D ConnectivityService: reportNetworkConnectivity(100, false) by 10132
-12-18 05:29:49.589  1010  2165 D NetworkMonitor/100: Forcing reevaluation for UID 10132. Dns signal count: 0
-12-18 05:29:49.591  1010  8347 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
-12-18 05:29:49.592  1010  8347 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
-12-18 05:29:49.592   335  8349 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
-12-18 05:29:49.594   335  8349 I resolv  : res_nsend: used send_dg 256 terrno: 0
-12-18 05:29:49.596  1010  8348 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
-12-18 05:29:49.596   335  8350 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
-12-18 05:29:49.597  1010  8348 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
-12-18 05:29:49.597   335  8350 I resolv  : res_nsend: used send_dg 160 terrno: 0
-12-18 05:29:49.597  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.598  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.598  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.599   335  8351 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
-12-18 05:29:49.599  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.599   335  8351 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79e7f311ec10
-12-18 05:29:49.599  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.600  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.600  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.601  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.601   335  8352 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
-12-18 05:29:49.601  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.601   335  8352 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79e7f311e510
-12-18 05:29:49.601  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.602  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.603  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.603  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.607  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.607  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.608  1010  1010 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.608  1010  1010 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.608  1010  8347 D NetworkMonitor/100: PROBE_DNS www.google.com 17ms OK 142.251.150.119,142.251.155.119,142.251.157.119,142.251.153.119,142.251.154.119,142.251.152.119,142.251.156.119,142.251.151.119,2001:4860:482b:7700::,2001:4860:4829:7700::,2001:4860:482c:7700::,2001:4860:482d:7700::,2001:4860:4826:7700::,2001:4860:4827:7700::,2001:4860:482a:7700::,2001:4860:4828:7700::
-12-18 05:29:49.610  1010  1010 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
-12-18 05:29:49.611   335  8353 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
-12-18 05:29:49.611  1010  8348 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 15ms OK 142.251.150.120,2001:4860:4826:7800::
-12-18 05:29:49.611   335  8354 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
-12-18 05:29:49.611   335  8354 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79e663124e10
-12-18 05:29:49.611   335  8354 I resolv  : doQuery: rcode=0, ancount=8, return value=256
-12-18 05:29:49.613   335  8355 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-18 05:29:49.613   335  8355 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79e72311e330
-12-18 05:29:49.613   335  8355 I resolv  : doQuery: rcode=0, ancount=8, return value=160
-12-18 05:29:49.614  1010  8347 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
-12-18 05:29:49.615   335  8356 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
-12-18 05:29:49.615   335  8358 I resolv  : res_nmkquery: (QUERY, IN, A)
-12-18 05:29:49.615   335  8358 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79e7f311e510
-12-18 05:29:49.615   335  8358 I resolv  : doQuery: rcode=0, ancount=1, return value=63
-12-18 05:29:49.616   335  8357 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
-12-18 05:29:49.616   335  8357 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x79e7f311ec10
-12-18 05:29:49.616   335  8357 I resolv  : doQuery: rcode=0, ancount=1, return value=75
-12-18 05:29:49.616  1010  8348 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
-12-18 05:29:49.664  1010  8348 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=52ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 05:29:49 GMT], X-Android-Received-Millis=[1797571789663], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797571789627]}
-12-18 05:29:49.670  1010  8347 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=60ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 05:29:49 GMT], X-Android-Received-Millis=[1797571789670], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797571789665]}
-12-18 05:29:49.671  1010  8346 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=81ms
-12-18 05:29:49.672   521   765 D ConnectivityService: [100 WIFI] validation passed
-12-18 05:29:49.969   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:49.975  3866  3993 D EGL_emulation: app_time_stats: avg=499.99ms min=499.36ms max=500.39ms count=3
-12-18 05:29:50.111  1554  1628 D EGL_emulation: app_time_stats: avg=500.09ms min=499.43ms max=500.75ms count=2
-12-18 05:29:51.140  1769  3290 W A       : [Download] response code: 400
-12-18 05:29:51.474  3866  3993 D EGL_emulation: app_time_stats: avg=499.82ms min=499.47ms max=500.00ms count=3
-12-18 05:29:51.609  1554  1628 D EGL_emulation: app_time_stats: avg=499.39ms min=498.85ms max=500.35ms count=3
-12-18 05:29:52.474  3866  3993 D EGL_emulation: app_time_stats: avg=500.04ms min=499.63ms max=500.46ms count=2
-12-18 05:29:52.550   521   537 D OomAdjuster: Not killing cached processes
-12-18 05:29:53.110  1554  1628 D EGL_emulation: app_time_stats: avg=500.15ms min=499.21ms max=500.65ms count=3
-12-18 05:29:53.974  3866  3993 D EGL_emulation: app_time_stats: avg=499.86ms min=499.49ms max=500.25ms count=3
-12-18 05:29:54.126  1554  1628 D EGL_emulation: app_time_stats: avg=508.00ms min=499.92ms max=516.08ms count=2
-12-18 05:29:54.318   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:29:54.991  3866  3993 D EGL_emulation: app_time_stats: avg=508.21ms min=499.83ms max=516.59ms count=2
-12-18 05:29:55.127  1554  1628 D EGL_emulation: app_time_stats: avg=500.31ms min=500.04ms max=500.58ms count=2
-12-18 05:29:55.978   836   836 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
-12-18 05:29:55.994  3866  3993 D EGL_emulation: app_time_stats: avg=501.52ms min=500.20ms max=502.83ms count=2
-12-18 05:29:56.127  1554  1628 D EGL_emulation: app_time_stats: avg=499.96ms min=499.64ms max=500.27ms count=2
-12-18 05:29:57.491  3866  3993 D EGL_emulation: app_time_stats: avg=498.87ms min=496.74ms max=499.95ms count=3
-12-18 05:29:57.627  1554  1628 D EGL_emulation: app_time_stats: avg=499.79ms min=499.45ms max=500.24ms count=3
-12-18 05:29:58.991  3866  3993 D EGL_emulation: app_time_stats: avg=500.12ms min=499.61ms max=500.47ms count=3
-12-18 05:29:59.127  1554  1628 D EGL_emulation: app_time_stats: avg=500.10ms min=499.36ms max=500.48ms count=3
-12-18 05:29:59.993  3866  3993 D EGL_emulation: app_time_stats: avg=500.85ms min=499.71ms max=501.98ms count=2
-12-18 05:30:00.049   836   902 D EGL_emulation: app_time_stats: avg=25729.01ms min=25729.01ms max=25729.01ms count=1
-12-18 05:30:00.050  1668  1940 I AiAiEcho: Predicting[0]: 
-12-18 05:30:00.050  1668  1940 I AiAiEcho: EchoTargets: 
-12-18 05:30:00.050  1668  1940 I AiAiEcho: Filtered by AiAi flag check: 
-12-18 05:30:00.050  1668  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
-12-18 05:30:00.051  1668  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
-12-18 05:30:00.052   836   836 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
-12-18 05:30:00.626  1554  1628 D EGL_emulation: app_time_stats: avg=499.82ms min=499.66ms max=500.02ms count=3
-12-18 05:30:01.491  3866  3993 D EGL_emulation: app_time_stats: avg=499.37ms min=497.84ms max=500.64ms count=3
-12-18 05:30:01.627  1554  1628 D EGL_emulation: app_time_stats: avg=500.17ms min=500.16ms max=500.18ms count=2
-12-18 05:30:02.573   521  2262 D OomAdjuster: Not killing cached processes
-12-18 05:30:02.627  1554  1628 D EGL_emulation: app_time_stats: avg=500.02ms min=499.62ms max=500.42ms count=2
-12-18 05:30:02.991  3866  3993 D EGL_emulation: app_time_stats: avg=499.71ms min=498.65ms max=500.85ms count=3
-12-18 05:30:03.644  1554  1628 D EGL_emulation: app_time_stats: avg=508.37ms min=499.77ms max=516.96ms count=2
-12-18 05:30:04.008  3866  3993 D EGL_emulation: app_time_stats: avg=508.28ms min=500.01ms max=516.56ms count=2
-12-18 05:30:04.319   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:30:04.320   836   902 D EGL_emulation: app_time_stats: avg=4270.88ms min=4270.88ms max=4270.88ms count=1
-12-18 05:30:04.675   521   613 D ActivityManager: freezing 5615 com.google.android.gms
-12-18 05:30:05.143  1554  1628 D EGL_emulation: app_time_stats: avg=499.64ms min=498.54ms max=500.64ms count=3
-12-18 05:30:05.511  3866  3993 D EGL_emulation: app_time_stats: avg=501.05ms min=499.67ms max=503.25ms count=3
-12-18 05:30:06.643  1554  1628 D EGL_emulation: app_time_stats: avg=499.87ms min=498.55ms max=500.99ms count=3
-12-18 05:30:07.008  3866  3993 D EGL_emulation: app_time_stats: avg=498.80ms min=496.48ms max=501.00ms count=3
-12-18 05:30:07.643  1554  1628 D EGL_emulation: app_time_stats: avg=499.98ms min=499.06ms max=500.91ms count=2
-12-18 05:30:08.011  3866  3993 D EGL_emulation: app_time_stats: avg=501.53ms min=500.01ms max=503.05ms count=2
-12-18 05:30:09.144  1554  1628 D EGL_emulation: app_time_stats: avg=500.26ms min=499.22ms max=501.17ms count=3
-12-18 05:30:09.507  3866  3993 D EGL_emulation: app_time_stats: avg=498.76ms min=496.57ms max=502.27ms count=3
-12-18 05:30:10.144  1554  1628 D EGL_emulation: app_time_stats: avg=499.93ms min=498.69ms max=501.17ms count=2
-12-18 05:30:10.508  3866  3993 D EGL_emulation: app_time_stats: avg=500.01ms min=499.99ms max=500.03ms count=2
-12-18 05:30:11.508  3866  3993 D EGL_emulation: app_time_stats: avg=499.88ms min=499.78ms max=499.98ms count=2
-12-18 05:30:11.644  1554  1628 D EGL_emulation: app_time_stats: avg=499.90ms min=498.47ms max=502.05ms count=3
-12-18 05:30:12.524  3866  3993 D EGL_emulation: app_time_stats: avg=508.06ms min=499.60ms max=516.51ms count=2
-12-18 05:30:13.143  1554  1628 D EGL_emulation: app_time_stats: avg=499.39ms min=499.30ms max=499.47ms count=3
-12-18 05:30:13.190  1554  2813 I PhenotypeProcessReaper: Memory state is: 125
-12-18 05:30:13.524  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=499.34ms max=500.59ms count=2
-12-18 05:30:14.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:30:14.643  1554  1628 D EGL_emulation: app_time_stats: avg=499.96ms min=498.91ms max=500.83ms count=3
-12-18 05:30:15.027  3866  3993 D EGL_emulation: app_time_stats: avg=500.89ms min=499.71ms max=502.93ms count=3
-12-18 05:30:15.660  1554  1628 D EGL_emulation: app_time_stats: avg=508.43ms min=499.99ms max=516.87ms count=2
-12-18 05:30:16.524  3866  3993 D EGL_emulation: app_time_stats: avg=498.94ms min=497.20ms max=500.06ms count=3
-12-18 05:30:16.660  1554  1628 D EGL_emulation: app_time_stats: avg=499.98ms min=499.91ms max=500.06ms count=2
-12-18 05:30:18.024  3866  3993 D EGL_emulation: app_time_stats: avg=500.09ms min=499.54ms max=500.38ms count=3
-12-18 05:30:18.160  1554  1628 D EGL_emulation: app_time_stats: avg=499.89ms min=499.53ms max=500.22ms count=3
-12-18 05:30:18.653   836   893 D ControlsListingControllerImpl: Subscribing callback, service count: 0
-12-18 05:30:18.654   836   893 D ControlsListingControllerImpl: Unsubscribing callback
-12-18 05:30:19.163  1554  1628 D EGL_emulation: app_time_stats: avg=501.46ms min=501.28ms max=501.63ms count=2
-12-18 05:30:19.524  3866  3993 D EGL_emulation: app_time_stats: avg=499.73ms min=499.57ms max=499.88ms count=3
-12-18 05:30:20.542  3866  3993 D EGL_emulation: app_time_stats: avg=508.93ms min=500.32ms max=517.55ms count=2
-12-18 05:30:20.660  1554  1628 D EGL_emulation: app_time_stats: avg=499.13ms min=496.78ms max=500.52ms count=3
-12-18 05:30:22.041  3866  3993 D EGL_emulation: app_time_stats: avg=499.73ms min=498.77ms max=500.22ms count=3
-12-18 05:30:22.161  1554  1628 D EGL_emulation: app_time_stats: avg=500.04ms min=498.91ms max=500.72ms count=3
-12-18 05:30:23.541  3866  3993 D EGL_emulation: app_time_stats: avg=499.92ms min=499.59ms max=500.10ms count=3
-12-18 05:30:23.659  1554  1628 D EGL_emulation: app_time_stats: avg=499.49ms min=499.08ms max=499.98ms count=3
-12-18 05:30:24.318   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:30:24.542  3866  3993 D EGL_emulation: app_time_stats: avg=500.34ms min=499.52ms max=501.17ms count=2
-12-18 05:30:24.676  1554  1628 D EGL_emulation: app_time_stats: avg=508.51ms min=500.46ms max=516.56ms count=2
-12-18 05:30:26.044  3866  3993 D EGL_emulation: app_time_stats: avg=500.64ms min=498.68ms max=502.69ms count=3
-12-18 05:30:26.177  1554  1628 D EGL_emulation: app_time_stats: avg=499.99ms min=499.58ms max=500.68ms count=3
-12-18 05:30:27.044  3866  3993 D EGL_emulation: app_time_stats: avg=500.01ms min=496.93ms max=503.08ms count=2
-12-18 05:30:27.677  1554  1628 D EGL_emulation: app_time_stats: avg=500.11ms min=499.26ms max=501.29ms count=3
-12-18 05:30:28.543  3866  3993 D EGL_emulation: app_time_stats: avg=499.65ms min=496.74ms max=501.78ms count=3
-12-18 05:30:29.177  1554  1628 D EGL_emulation: app_time_stats: avg=500.08ms min=499.08ms max=501.48ms count=3
-12-18 05:30:29.560  3866  3993 D EGL_emulation: app_time_stats: avg=508.29ms min=502.41ms max=514.17ms count=2
-12-18 05:30:29.589   521   765 D ConnectivityService: releasing NetworkRequest [ REQUEST id=154, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
-12-18 05:30:29.589   521   765 I ConnectivityService: Update capabilities for net 101 : -FOREGROUND
-12-18 05:30:29.592   335   335 I netd    : networkSetPermissionForNetwork(101, 1) <3.35ms>
-12-18 05:30:30.676  1554  1628 D EGL_emulation: app_time_stats: avg=499.61ms min=497.75ms max=501.47ms count=3
-12-18 05:30:31.059  3866  3993 D EGL_emulation: app_time_stats: avg=499.56ms min=497.37ms max=501.47ms count=3
-12-18 05:30:31.676  1554  1628 D EGL_emulation: app_time_stats: avg=499.85ms min=499.45ms max=500.25ms count=2
-12-18 05:30:32.558  3866  3993 D EGL_emulation: app_time_stats: avg=499.55ms min=498.54ms max=500.21ms count=3
-12-18 05:30:32.677  1554  1628 D EGL_emulation: app_time_stats: avg=500.14ms min=498.03ms max=502.24ms count=2
-12-18 05:30:33.693  1554  1628 D EGL_emulation: app_time_stats: avg=507.97ms min=500.19ms max=515.74ms count=2
-12-18 05:30:34.058  3866  3993 D EGL_emulation: app_time_stats: avg=499.95ms min=499.68ms max=500.15ms count=3
-12-18 05:30:34.317   836   836 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
-12-18 05:30:34.694  1554  1628 D EGL_emulation: app_time_stats: avg=500.44ms min=500.38ms max=500.51ms count=2
-12-18 05:30:35.558  3866  3993 D EGL_emulation: app_time_stats: avg=499.90ms min=499.50ms max=500.63ms count=3
-12-18 05:30:36.194  1554  1628 D EGL_emulation: app_time_stats: avg=499.82ms min=499.62ms max=500.00ms count=3
-12-18 05:30:36.448     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
-12-18 05:30:37.057  3866  3993 D EGL_emulation: app_time_stats: avg=499.78ms min=499.30ms max=500.48ms count=3
-12-18 05:30:37.194  1554  1628 D EGL_emulation: app_time_stats: avg=500.04ms min=499.97ms max=500.12ms count=2
-12-18 05:30:38.074  3866  3993 D EGL_emulation: app_time_stats: avg=508.32ms min=498.95ms max=517.69ms count=2
-12-18 05:30:38.694  1554  1628 D EGL_emulation: app_time_stats: avg=499.80ms min=499.61ms max=499.96ms count=3
-12-18 05:30:39.074  3866  3993 D EGL_emulation: app_time_stats: avg=499.96ms min=496.26ms max=503.66ms count=2
-12-18 05:30:40.193  1554  1628 D EGL_emulation: app_time_stats: avg=499.81ms min=498.89ms max=500.53ms count=3
-12-18 05:30:40.574  3866  3993 D EGL_emulation: app_time_stats: avg=500.02ms min=499.65ms max=500.31ms count=3
-12-18 05:30:41.194  1554  1628 D EGL_emulation: app_time_stats: avg=500.35ms min=499.77ms max=500.92ms count=2
-12-18 05:30:42.075  3866  3993 D EGL_emulation: app_time_stats: avg=500.06ms min=499.62ms max=500.49ms count=3
-12-18 05:30:42.213  1554  1628 D EGL_emulation: app_time_stats: avg=509.35ms min=498.99ms max=519.71ms count=2
+12-18 07:01:42.321     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 07:01:42.114  3624  3773 D EGL_emulation: app_time_stats: avg=500.21ms min=497.99ms max=501.68ms count=3
+12-18 07:01:42.780  1559  1723 D EGL_emulation: app_time_stats: avg=500.04ms min=499.61ms max=500.30ms count=3
+12-18 07:01:43.385   520  1336 D OomAdjuster: Not killing cached processes
+12-18 07:01:43.611  3624  3773 D EGL_emulation: app_time_stats: avg=499.14ms min=497.06ms max=500.46ms count=3
+12-18 07:01:43.783  1559  1723 D EGL_emulation: app_time_stats: avg=501.22ms min=499.18ms max=503.26ms count=2
+12-18 07:01:44.612  3624  3773 D EGL_emulation: app_time_stats: avg=500.07ms min=499.64ms max=500.50ms count=2
+12-18 07:01:45.280  1559  1723 D EGL_emulation: app_time_stats: avg=498.93ms min=496.90ms max=499.98ms count=3
+12-18 07:01:45.396   520   613 D ActivityManager: freezing 5463 com.google.android.gms
+12-18 07:01:45.612  3624  3773 D EGL_emulation: app_time_stats: avg=499.97ms min=499.10ms max=500.84ms count=2
+12-18 07:01:46.280  1559  1723 D EGL_emulation: app_time_stats: avg=500.00ms min=499.97ms max=500.03ms count=2
+12-18 07:01:47.111  3624  3773 D EGL_emulation: app_time_stats: avg=499.81ms min=496.72ms max=503.03ms count=3
+12-18 07:01:47.280  1559  1723 D EGL_emulation: app_time_stats: avg=499.99ms min=499.78ms max=500.20ms count=2
+12-18 07:01:48.112  3624  3773 D EGL_emulation: app_time_stats: avg=500.07ms min=499.73ms max=500.40ms count=2
+12-18 07:01:48.280  1559  1723 D EGL_emulation: app_time_stats: avg=500.01ms min=499.81ms max=500.22ms count=2
+12-18 07:01:49.128  3624  3773 D EGL_emulation: app_time_stats: avg=507.96ms min=496.96ms max=518.96ms count=2
+12-18 07:01:49.282  1559  1723 D EGL_emulation: app_time_stats: avg=500.89ms min=499.66ms max=502.12ms count=2
+12-18 07:01:49.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:01:50.128  3624  3773 D EGL_emulation: app_time_stats: avg=500.13ms min=499.70ms max=500.56ms count=2
+12-18 07:01:50.282  1559  1723 D EGL_emulation: app_time_stats: avg=500.35ms min=497.37ms max=503.33ms count=2
+12-18 07:01:51.296  1559  1723 D EGL_emulation: app_time_stats: avg=506.79ms min=499.66ms max=513.91ms count=2
+12-18 07:01:51.628  3624  3773 D EGL_emulation: app_time_stats: avg=499.91ms min=499.85ms max=499.97ms count=3
+12-18 07:01:52.296  1559  1723 D EGL_emulation: app_time_stats: avg=499.89ms min=496.72ms max=503.06ms count=2
+12-18 07:01:52.628  3624  3773 D EGL_emulation: app_time_stats: avg=499.93ms min=497.37ms max=502.48ms count=2
+12-18 07:01:53.631  3624  3773 D EGL_emulation: app_time_stats: avg=501.40ms min=500.00ms max=502.81ms count=2
+12-18 07:01:53.797  1559  1723 D EGL_emulation: app_time_stats: avg=500.02ms min=499.49ms max=500.44ms count=3
+12-18 07:01:54.797  1559  1723 D EGL_emulation: app_time_stats: avg=500.18ms min=499.39ms max=500.97ms count=2
+12-18 07:01:55.128  3624  3773 D EGL_emulation: app_time_stats: avg=499.03ms min=497.14ms max=500.27ms count=3
+12-18 07:01:56.297  1559  1723 D EGL_emulation: app_time_stats: avg=499.76ms min=496.36ms max=502.28ms count=3
+12-18 07:01:56.647  3624  3773 D EGL_emulation: app_time_stats: avg=506.11ms min=496.86ms max=519.02ms count=3
+12-18 07:01:57.301  1559  1723 D EGL_emulation: app_time_stats: avg=501.93ms min=499.72ms max=504.14ms count=2
+12-18 07:01:58.145  3624  3773 D EGL_emulation: app_time_stats: avg=499.32ms min=498.22ms max=499.98ms count=3
+12-18 07:01:58.796  1559  1723 D EGL_emulation: app_time_stats: avg=497.50ms min=495.59ms max=499.90ms count=3
+12-18 07:01:59.145  3624  3773 D EGL_emulation: app_time_stats: avg=500.01ms min=499.88ms max=500.14ms count=2
+12-18 07:01:59.440   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:01:59.441   832   914 D EGL_emulation: app_time_stats: avg=29999.60ms min=29999.60ms max=29999.60ms count=1
+12-18 07:01:59.797  1559  1723 D EGL_emulation: app_time_stats: avg=500.06ms min=499.89ms max=500.24ms count=2
+12-18 07:02:00.012  1619  1839 I AiAiEcho: Predicting[0]: 
+12-18 07:02:00.013  1619  1839 I AiAiEcho: EchoTargets: 
+12-18 07:02:00.013  1619  1839 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 07:02:00.013  1619  1839 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 07:02:00.013  1619  1839 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 07:02:00.023   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 07:02:00.645  3624  3773 D EGL_emulation: app_time_stats: avg=499.92ms min=499.62ms max=500.16ms count=3
+12-18 07:02:01.296  1559  1723 D EGL_emulation: app_time_stats: avg=499.88ms min=496.71ms max=502.97ms count=3
+12-18 07:02:02.145  3624  3773 D EGL_emulation: app_time_stats: avg=500.01ms min=499.48ms max=500.36ms count=3
+12-18 07:02:02.313  1559  1723 D EGL_emulation: app_time_stats: avg=508.29ms min=498.59ms max=518.00ms count=2
+12-18 07:02:03.313  1559  1723 D EGL_emulation: app_time_stats: avg=500.07ms min=500.04ms max=500.11ms count=2
+12-18 07:02:03.645  3624  3773 D EGL_emulation: app_time_stats: avg=499.87ms min=499.34ms max=500.19ms count=3
+12-18 07:02:04.760   520  1336 D WifiNl80211Manager: Scan result ready event
+12-18 07:02:04.760   520  1336 D WifiNative: Scan result ready event
+12-18 07:02:04.816  1559  1723 D EGL_emulation: app_time_stats: avg=500.67ms min=499.79ms max=502.23ms count=3
+12-18 07:02:05.145  3624  3773 D EGL_emulation: app_time_stats: avg=500.08ms min=499.68ms max=500.44ms count=3
+12-18 07:02:06.162  3624  3773 D EGL_emulation: app_time_stats: avg=508.10ms min=495.20ms max=520.99ms count=2
+12-18 07:02:06.313  1559  1723 D EGL_emulation: app_time_stats: avg=499.00ms min=497.56ms max=500.23ms count=3
+12-18 07:02:07.163  3624  3773 D EGL_emulation: app_time_stats: avg=500.31ms min=499.29ms max=501.34ms count=2
+12-18 07:02:07.313  1559  1723 D EGL_emulation: app_time_stats: avg=500.13ms min=496.53ms max=503.74ms count=2
+12-18 07:02:07.427   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:02:08.165  3624  3773 D EGL_emulation: app_time_stats: avg=500.86ms min=498.59ms max=503.14ms count=2
+12-18 07:02:08.816  1559  1723 D EGL_emulation: app_time_stats: avg=500.84ms min=497.16ms max=502.79ms count=3
+12-18 07:02:09.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:02:09.662  3624  3773 D EGL_emulation: app_time_stats: avg=499.01ms min=496.93ms max=500.07ms count=3
+12-18 07:02:10.313  1559  1723 D EGL_emulation: app_time_stats: avg=499.11ms min=497.36ms max=500.44ms count=3
+12-18 07:02:11.162  3624  3773 D EGL_emulation: app_time_stats: avg=499.94ms min=499.63ms max=500.54ms count=3
+12-18 07:02:11.330  1559  1723 D EGL_emulation: app_time_stats: avg=508.19ms min=499.69ms max=516.70ms count=2
+12-18 07:02:12.334  1559  1723 D EGL_emulation: app_time_stats: avg=502.01ms min=500.01ms max=504.00ms count=2
+12-18 07:02:12.661  3624  3773 D EGL_emulation: app_time_stats: avg=499.86ms min=499.50ms max=500.25ms count=3
+12-18 07:02:13.661  3624  3773 D EGL_emulation: app_time_stats: avg=499.99ms min=499.73ms max=500.24ms count=2
+12-18 07:02:13.829  1559  1723 D EGL_emulation: app_time_stats: avg=498.49ms min=495.29ms max=500.23ms count=3
+12-18 07:02:14.369   520   547 D ActivityManager: sync unfroze 5463 com.google.android.gms for 3
+12-18 07:02:14.372   520   547 D OomAdjuster: Not killing cached processes
+12-18 07:02:14.374   520   606 D ActivityManager: sync unfroze 1755 com.google.android.googlequicksearchbox:search for 6
+12-18 07:02:14.388  1755  2444 W A       : Task Watchdog was queued for 73751ms before starting on executor TimerThread
+12-18 07:02:14.404   520   606 D ActivityManager: sync unfroze 3023 com.google.android.dialer for 6
+12-18 07:02:14.408   520  2514 D ConnectivityService: requestNetwork for uid/pid:10131/3023 activeRequest: null callbackRequest: 149 [NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 07:02:14.411   520   762 D ConnectivityService: NetReassign [150 : null → 100] [c 0] [a 2] [i 1]
+12-18 07:02:14.411   520   755 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 07:02:14.411   520   755 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 07:02:14.411   520   755 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 07:02:14.411   520   755 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=150, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10131 RequestorUid: 10131 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 07:02:14.417  1755  1755 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
+12-18 07:02:14.421  3023  3023 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-18 07:02:14.422  3023  3155 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-18 07:02:14.422  3023  3155 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-18 07:02:14.431  5463  5463 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-18 07:02:14.431  5463  5463 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-18 07:02:14.434  5463  7991 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-18 07:02:14.436  1755  2431 I A       : Using proto config with mendel
+12-18 07:02:14.437  1755  2431 I A       : Using proto config with mendel
+12-18 07:02:14.439  1755  2431 I A       : Using proto config with mendel
+12-18 07:02:14.439  1755  2431 I A       : Merging legacy hotword config map with new proto.
+12-18 07:02:14.439  1755  2431 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 07:02:14.439  1755  2431 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 07:02:14.439  1755  2431 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 07:02:14.439  1755  2431 I A       : Skipping. Expected model: 2 Found: 1
+12-18 07:02:14.439  1755  2431 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 07:02:14.440  1755  2431 I A       : Using proto config with mendel
+12-18 07:02:14.441  1755  2431 I A       : Using proto config with mendel
+12-18 07:02:14.441  1755  2431 I A       : Using proto config with mendel
+12-18 07:02:14.443  1755  2431 I MicroDetectionState: Should stop hotword detection immediately - true
+12-18 07:02:14.445  5463  7991 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-18 07:02:14.448  5463  7991 I GmsDebugLogger: [73] 1801
+12-18 07:02:14.448  5463  7991 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-18 07:02:14.448  5463  7991 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-18 07:02:14.451  5463  7991 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-18 07:02:14.451  5463  7991 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-18 07:02:14.453  5463  7990 W Vision  : Request for optional module download of ocr failed. Request again.
+12-18 07:02:14.453  5463  7990 W Vision  : Would have logged:
+12-18 07:02:14.453  5463  7990 W Vision  : # dsae@37884fe7
+12-18 07:02:14.453  5463  7990 I Vision  : Schedule retrying download ocr at 522784 with backoff 80 seconds
+12-18 07:02:14.459  1755  1755 I BgTaskExecutorImpl: Starting PERIODIC background task OPA_ASSISTANT_LANGUAGE_TRANSITION_TASK.
+12-18 07:02:14.460  5463  5463 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 07:02:14.460  5463  5463 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 07:02:14.462  1755  2431 W SearchServiceCore: Abort, client detached.
+12-18 07:02:14.463   520  1336 W JobScheduler: Job didn't exist in JobStore: 5f94e44 #u0a132/-49 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 07:02:14.465  5463  5560 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-18 07:02:14.465  5463  5560 E constellation: acwp: Stored private key deleted
+12-18 07:02:14.465  5463  5560 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 07:02:14.465  5463  5560 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 07:02:14.465  5463  5560 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 07:02:14.465  5463  5560 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-18 07:02:14.465  5463  5560 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 07:02:14.465  5463  5560 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 07:02:14.465  5463  5560 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 07:02:14.465  5463  5560 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 07:02:14.465  5463  5560 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 07:02:14.465  5463  5560 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 07:02:14.465  5463  5560 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 07:02:14.465  5463  5560 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:02:14.465  5463  5560 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 07:02:14.466  5463  5463 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-18 07:02:14.466  3023  3145 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-18 07:02:14.469  3023  3145 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-18 07:02:14.469  3023  3141 I WM-WorkerWrapper: Worker result RETRY for Work [ id=715311f5-e5b8-4a1c-8ac9-de1a3dbc7d8f, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-18 07:02:14.678  3624  3773 D EGL_emulation: app_time_stats: avg=508.24ms min=499.90ms max=516.59ms count=2
+12-18 07:02:14.830  1559  1723 D EGL_emulation: app_time_stats: avg=500.10ms min=499.80ms max=500.40ms count=2
+12-18 07:02:16.178  3624  3773 D EGL_emulation: app_time_stats: avg=499.92ms min=499.27ms max=500.39ms count=3
+12-18 07:02:16.331  1559  1723 D EGL_emulation: app_time_stats: avg=500.50ms min=499.10ms max=501.88ms count=3
+12-18 07:02:16.438   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:02:17.178  3624  3773 D EGL_emulation: app_time_stats: avg=500.07ms min=497.57ms max=502.58ms count=2
+12-18 07:02:17.830  1559  1723 D EGL_emulation: app_time_stats: avg=499.49ms min=498.45ms max=500.02ms count=3
+12-18 07:02:18.678  3624  3773 D EGL_emulation: app_time_stats: avg=499.92ms min=499.59ms max=500.23ms count=3
+12-18 07:02:19.330  1559  1723 D EGL_emulation: app_time_stats: avg=499.84ms min=499.54ms max=500.15ms count=3
+12-18 07:02:19.408   520  1336 D OomAdjuster: Not killing cached processes
+12-18 07:02:19.456   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:02:19.678  3624  3773 D EGL_emulation: app_time_stats: avg=500.02ms min=499.87ms max=500.16ms count=2
+12-18 07:02:20.330  1559  1723 D EGL_emulation: app_time_stats: avg=500.06ms min=499.91ms max=500.22ms count=2
+12-18 07:02:21.180  3624  3773 D EGL_emulation: app_time_stats: avg=500.74ms min=499.62ms max=502.44ms count=3
+12-18 07:02:21.347  1559  1723 D EGL_emulation: app_time_stats: avg=508.44ms min=499.71ms max=517.16ms count=2
+12-18 07:02:22.678  3624  3773 D EGL_emulation: app_time_stats: avg=499.19ms min=497.52ms max=500.31ms count=3
+12-18 07:02:22.847  1559  1723 D EGL_emulation: app_time_stats: avg=499.91ms min=499.49ms max=500.20ms count=3
+12-18 07:02:23.696  3624  3773 D EGL_emulation: app_time_stats: avg=508.70ms min=499.85ms max=517.55ms count=2
+12-18 07:02:24.347  1559  1723 D EGL_emulation: app_time_stats: avg=499.90ms min=499.50ms max=500.41ms count=3
+12-18 07:02:24.523   520   613 D ActivityManager: freezing 3023 com.google.android.dialer
+12-18 07:02:24.698  3624  3773 D EGL_emulation: app_time_stats: avg=501.25ms min=498.58ms max=503.91ms count=2
+12-18 07:02:25.347  1559  1723 D EGL_emulation: app_time_stats: avg=499.99ms min=499.77ms max=500.21ms count=2
+12-18 07:02:26.198  3624  3773 D EGL_emulation: app_time_stats: avg=499.68ms min=497.01ms max=502.40ms count=3
+12-18 07:02:26.846  1559  1723 D EGL_emulation: app_time_stats: avg=499.87ms min=499.76ms max=500.01ms count=3
+12-18 07:02:27.198  3624  3773 D EGL_emulation: app_time_stats: avg=499.99ms min=497.32ms max=502.67ms count=2
+12-18 07:02:27.847  1559  1723 D EGL_emulation: app_time_stats: avg=499.96ms min=499.80ms max=500.12ms count=2
+12-18 07:02:28.198  3624  3773 D EGL_emulation: app_time_stats: avg=500.25ms min=498.70ms max=501.80ms count=2
+12-18 07:02:29.347  1559  1723 D EGL_emulation: app_time_stats: avg=499.89ms min=496.97ms max=502.49ms count=3
+12-18 07:02:29.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:02:29.477   520   594 D OomAdjuster: Not killing cached processes
+12-18 07:02:29.695  3624  3773 D EGL_emulation: app_time_stats: avg=498.68ms min=496.21ms max=500.29ms count=3
+12-18 07:02:30.695  3624  3773 D EGL_emulation: app_time_stats: avg=500.15ms min=500.10ms max=500.20ms count=2
+12-18 07:02:30.846  1559  1723 D EGL_emulation: app_time_stats: avg=499.89ms min=499.72ms max=500.16ms count=3
+12-18 07:02:31.498   520   613 D ActivityManager: freezing 5463 com.google.android.gms
+12-18 07:02:31.847  1559  1723 D EGL_emulation: app_time_stats: avg=500.03ms min=499.52ms max=500.54ms count=2
+12-18 07:02:32.212  3624  3773 D EGL_emulation: app_time_stats: avg=505.48ms min=499.22ms max=516.84ms count=3
+12-18 07:02:33.363  1559  1723 D EGL_emulation: app_time_stats: avg=505.55ms min=499.69ms max=517.02ms count=3
+12-18 07:02:33.712  3624  3773 D EGL_emulation: app_time_stats: avg=499.90ms min=499.78ms max=500.06ms count=3
+12-18 07:02:34.864  1559  1723 D EGL_emulation: app_time_stats: avg=500.00ms min=499.42ms max=500.42ms count=3
+12-18 07:02:35.212  3624  3773 D EGL_emulation: app_time_stats: avg=500.04ms min=499.18ms max=500.61ms count=3
+12-18 07:02:35.882   520   547 D ActivityManager: sync unfroze 3166 com.google.android.gms.unstable for 3
+12-18 07:02:35.889   520   547 D ActivityManager: sync unfroze 5609 com.google.android.gms.ui for 3
+12-18 07:02:35.924   520   594 D OomAdjuster: Not killing cached processes
+12-18 07:02:35.930  5609  8021 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-18 07:02:36.363  1559  1723 D EGL_emulation: app_time_stats: avg=499.74ms min=499.42ms max=499.93ms count=3
+12-18 07:02:36.715  3624  3773 D EGL_emulation: app_time_stats: avg=500.90ms min=499.61ms max=503.30ms count=3
+12-18 07:02:37.363  1559  1723 D EGL_emulation: app_time_stats: avg=500.12ms min=500.09ms max=500.16ms count=2
+12-18 07:02:38.215  3624  3773 D EGL_emulation: app_time_stats: avg=499.97ms min=496.76ms max=503.42ms count=3
+12-18 07:02:38.366  1559  1723 D EGL_emulation: app_time_stats: avg=501.43ms min=499.58ms max=503.28ms count=2
+12-18 07:02:39.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:02:39.712  3624  3773 D EGL_emulation: app_time_stats: avg=499.14ms min=496.96ms max=500.40ms count=3
+12-18 07:02:39.863  1559  1723 D EGL_emulation: app_time_stats: avg=498.95ms min=496.94ms max=500.25ms count=3
+12-18 07:02:40.728  3624  3773 D EGL_emulation: app_time_stats: avg=507.94ms min=500.01ms max=515.87ms count=2
+12-18 07:02:40.863  1559  1723 D EGL_emulation: app_time_stats: avg=499.98ms min=499.75ms max=500.21ms count=2
+12-18 07:02:41.731  3624  3773 D EGL_emulation: app_time_stats: avg=501.44ms min=499.85ms max=503.04ms count=2
+12-18 07:02:42.321     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 07:02:42.363  1559  1723 D EGL_emulation: app_time_stats: avg=499.86ms min=499.52ms max=500.21ms count=3
+12-18 07:02:42.731  3624  3773 D EGL_emulation: app_time_stats: avg=500.01ms min=496.84ms max=503.19ms count=2
+12-18 07:02:43.863  1559  1723 D EGL_emulation: app_time_stats: avg=499.94ms min=499.65ms max=500.27ms count=3
+12-18 07:02:44.228  3624  3773 D EGL_emulation: app_time_stats: avg=498.92ms min=496.84ms max=500.38ms count=3
+12-18 07:02:44.880  1559  1723 D EGL_emulation: app_time_stats: avg=508.36ms min=500.06ms max=516.67ms count=2
+12-18 07:02:45.728  3624  3773 D EGL_emulation: app_time_stats: avg=499.89ms min=499.70ms max=500.10ms count=3
+12-18 07:02:45.922   520   613 D ActivityManager: freezing 3166 com.google.android.gms.unstable
+12-18 07:02:45.922   520   613 D ActivityManager: freezing 5609 com.google.android.gms.ui
+12-18 07:02:46.380  1559  1723 D EGL_emulation: app_time_stats: avg=499.97ms min=499.78ms max=500.10ms count=3
+12-18 07:02:46.728  3624  3773 D EGL_emulation: app_time_stats: avg=500.02ms min=499.73ms max=500.32ms count=2
+12-18 07:02:47.880  1559  1723 D EGL_emulation: app_time_stats: avg=499.95ms min=499.71ms max=500.12ms count=3
+12-18 07:02:48.228  3624  3773 D EGL_emulation: app_time_stats: avg=500.01ms min=499.54ms max=500.33ms count=3
+12-18 07:02:49.380  1559  1723 D EGL_emulation: app_time_stats: avg=499.95ms min=499.61ms max=500.22ms count=3
+12-18 07:02:49.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:02:49.745  3624  3773 D EGL_emulation: app_time_stats: avg=505.44ms min=499.78ms max=516.64ms count=3
+12-18 07:02:50.745  3624  3773 D EGL_emulation: app_time_stats: avg=499.97ms min=499.39ms max=500.55ms count=2
+12-18 07:02:50.882  1559  1723 D EGL_emulation: app_time_stats: avg=500.77ms min=499.55ms max=502.66ms count=3
+12-18 07:02:51.746  3624  3773 D EGL_emulation: app_time_stats: avg=500.40ms min=499.78ms max=501.03ms count=2
+12-18 07:02:52.382  1559  1723 D EGL_emulation: app_time_stats: avg=499.98ms min=497.21ms max=502.72ms count=3
+12-18 07:02:52.748  3624  3773 D EGL_emulation: app_time_stats: avg=500.90ms min=498.64ms max=503.16ms count=2
+12-18 07:02:53.880  1559  1723 D EGL_emulation: app_time_stats: avg=499.05ms min=497.17ms max=500.16ms count=3
+12-18 07:02:54.245  3624  3773 D EGL_emulation: app_time_stats: avg=499.01ms min=497.25ms max=499.93ms count=3
+12-18 07:02:55.380  1559  1723 D EGL_emulation: app_time_stats: avg=500.06ms min=499.93ms max=500.30ms count=3
+12-18 07:02:55.745  3624  3773 D EGL_emulation: app_time_stats: avg=500.07ms min=494.53ms max=505.32ms count=3
+12-18 07:02:56.745  3624  3773 D EGL_emulation: app_time_stats: avg=499.95ms min=499.94ms max=499.96ms count=2
+12-18 07:02:56.880  1559  1723 D EGL_emulation: app_time_stats: avg=499.96ms min=499.68ms max=500.12ms count=3
+12-18 07:02:58.245  3624  3773 D EGL_emulation: app_time_stats: avg=499.83ms min=499.56ms max=500.28ms count=3
+12-18 07:02:58.381  1559  1723 D EGL_emulation: app_time_stats: avg=500.39ms min=499.70ms max=501.48ms count=3
+12-18 07:02:59.261  3624  3773 D EGL_emulation: app_time_stats: avg=508.32ms min=499.73ms max=516.91ms count=2
+12-18 07:02:59.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:02:59.882  1559  1723 D EGL_emulation: app_time_stats: avg=500.16ms min=497.98ms max=501.63ms count=3
+12-18 07:03:00.013   832   914 D EGL_emulation: app_time_stats: avg=30286.24ms min=573.23ms max=59999.25ms count=2
+12-18 07:03:00.014  1619  1839 I AiAiEcho: Predicting[0]: 
+12-18 07:03:00.014  1619  1839 I AiAiEcho: EchoTargets: 
+12-18 07:03:00.014  1619  1839 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 07:03:00.014  1619  1839 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 07:03:00.014  1619  1839 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 07:03:00.023   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 07:03:00.262  3624  3773 D EGL_emulation: app_time_stats: avg=500.27ms min=499.87ms max=500.67ms count=2
+12-18 07:03:01.380  1559  1723 D EGL_emulation: app_time_stats: avg=499.12ms min=497.71ms max=499.85ms count=3
+12-18 07:03:01.761  3624  3773 D EGL_emulation: app_time_stats: avg=499.69ms min=499.27ms max=500.06ms count=3
+12-18 07:03:02.380  1559  1723 D EGL_emulation: app_time_stats: avg=500.02ms min=499.69ms max=500.34ms count=2
+12-18 07:03:02.762  3624  3773 D EGL_emulation: app_time_stats: avg=500.03ms min=499.81ms max=500.25ms count=2
+12-18 07:03:03.380  1559  1723 D EGL_emulation: app_time_stats: avg=500.08ms min=499.79ms max=500.37ms count=2
+12-18 07:03:03.762  3624  3773 D EGL_emulation: app_time_stats: avg=500.31ms min=500.00ms max=500.61ms count=2
+12-18 07:03:04.380  1559  1723 D EGL_emulation: app_time_stats: avg=500.06ms min=499.88ms max=500.24ms count=2
+12-18 07:03:05.261  3624  3773 D EGL_emulation: app_time_stats: avg=499.62ms min=499.38ms max=499.98ms count=3
+12-18 07:03:05.880  1559  1723 D EGL_emulation: app_time_stats: avg=499.91ms min=499.28ms max=500.44ms count=3
+12-18 07:03:06.262  3624  3773 D EGL_emulation: app_time_stats: avg=500.13ms min=499.83ms max=500.42ms count=2
+12-18 07:03:06.880  1559  1723 D EGL_emulation: app_time_stats: avg=500.13ms min=499.61ms max=500.65ms count=2
+12-18 07:03:07.263  3624  3773 D EGL_emulation: app_time_stats: avg=500.87ms min=499.99ms max=501.76ms count=2
+12-18 07:03:08.380  1559  1723 D EGL_emulation: app_time_stats: avg=499.75ms min=498.95ms max=500.37ms count=3
+12-18 07:03:08.761  3624  3773 D EGL_emulation: app_time_stats: avg=499.28ms min=497.59ms max=500.31ms count=3
+12-18 07:03:09.380  1559  1723 D EGL_emulation: app_time_stats: avg=499.88ms min=499.46ms max=500.30ms count=2
+12-18 07:03:09.438   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:03:09.764  3624  3773 D EGL_emulation: app_time_stats: avg=501.24ms min=499.65ms max=502.84ms count=2
+12-18 07:03:10.480     0     0 I         : kworker/dying (242) used greatest stack depth: 10648 bytes left
+12-18 07:03:10.380  1559  1723 D EGL_emulation: app_time_stats: avg=500.02ms min=497.95ms max=502.08ms count=2
+12-18 07:03:11.261  3624  3773 D EGL_emulation: app_time_stats: avg=499.08ms min=496.32ms max=500.78ms count=3
+12-18 07:03:11.880  1559  1723 D EGL_emulation: app_time_stats: avg=499.78ms min=499.28ms max=500.16ms count=3
+12-18 07:03:12.278  3624  3773 D EGL_emulation: app_time_stats: avg=508.33ms min=499.76ms max=516.90ms count=2
+12-18 07:03:12.880  1559  1723 D EGL_emulation: app_time_stats: avg=500.12ms min=500.11ms max=500.13ms count=2
+12-18 07:03:13.778  3624  3773 D EGL_emulation: app_time_stats: avg=499.98ms min=499.62ms max=500.37ms count=3
+12-18 07:03:14.380  1559  1723 D EGL_emulation: app_time_stats: avg=499.97ms min=499.42ms max=500.25ms count=3
+12-18 07:03:15.278  3624  3773 D EGL_emulation: app_time_stats: avg=499.83ms min=499.76ms max=499.90ms count=3
+12-18 07:03:15.880  1559  1723 D EGL_emulation: app_time_stats: avg=499.85ms min=499.53ms max=500.18ms count=3
+12-18 07:03:16.278  3624  3773 D EGL_emulation: app_time_stats: avg=499.94ms min=499.41ms max=500.48ms count=2
+12-18 07:03:16.880  1559  1723 D EGL_emulation: app_time_stats: avg=500.09ms min=499.70ms max=500.47ms count=2
+12-18 07:03:17.778  3624  3773 D EGL_emulation: app_time_stats: avg=500.07ms min=499.86ms max=500.32ms count=3
+12-18 07:03:18.396  1559  1723 D EGL_emulation: app_time_stats: avg=505.34ms min=499.55ms max=516.60ms count=3
+12-18 07:03:18.785  3624  3773 D EGL_emulation: app_time_stats: avg=503.34ms min=500.54ms max=506.13ms count=2
+12-18 07:03:19.396  1559  1723 D EGL_emulation: app_time_stats: avg=500.04ms min=499.99ms max=500.09ms count=2
+12-18 07:03:19.440   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:03:20.281  3624  3773 D EGL_emulation: app_time_stats: avg=498.69ms min=493.25ms max=503.12ms count=3
+12-18 07:03:20.897  1559  1723 D EGL_emulation: app_time_stats: avg=500.16ms min=499.79ms max=500.63ms count=3
+12-18 07:03:21.778  3624  3773 D EGL_emulation: app_time_stats: avg=499.03ms min=496.78ms max=500.21ms count=3
+12-18 07:03:22.396  1559  1723 D EGL_emulation: app_time_stats: avg=499.81ms min=496.43ms max=503.12ms count=3
+12-18 07:03:23.278  3624  3773 D EGL_emulation: app_time_stats: avg=500.00ms min=499.53ms max=500.45ms count=3
+12-18 07:03:23.903  1559  1723 D EGL_emulation: app_time_stats: avg=502.17ms min=499.83ms max=506.72ms count=3
+12-18 07:03:24.795  3624  3773 D EGL_emulation: app_time_stats: avg=505.40ms min=498.02ms max=516.77ms count=3
+12-18 07:03:25.396  1559  1723 D EGL_emulation: app_time_stats: avg=497.50ms min=493.40ms max=499.73ms count=3
+12-18 07:03:25.798  3624  3773 D EGL_emulation: app_time_stats: avg=501.34ms min=499.47ms max=503.22ms count=2
+12-18 07:03:26.192   520   547 D OomAdjuster: Not killing cached processes
+12-18 07:03:26.195  1755  1755 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-18 07:03:26.197  1755  8066 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 07:03:26.198  1755  3015 I A       : [Upload] Connected
+12-18 07:03:26.199  1755  3017 W LocationOracle: getBestLocation(): no location is available
+12-18 07:03:26.204  1755  2322 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-18 07:03:26.209  5373  7818 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 594 [CONTEXT service_id=218 ]
+12-18 07:03:26.210  5373  5587 V NFC     : this device does not have NFC support
+12-18 07:03:26.211  5373  5587 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-18 07:03:26.211  5373  5587 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.211  5373  5587 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 07:03:26.211  1755  2286 W LocationOracle: No location returned by GMS core getLastLocation()
+12-18 07:03:26.212  1755  1755 E A       : onError
+12-18 07:03:26.212  1755  1755 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 07:03:26.212  1755  1755 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 07:03:26.212  1755  1755 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 07:03:26.212  1755  1755 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 07:03:26.212  1755  1755 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 07:03:26.212  1755  1755 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 07:03:26.212  1755  1755 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-18 07:03:26.212  1755  1755 E A       : 	... 15 more
+12-18 07:03:26.212  1755  1755 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-18 07:03:26.212  1755  1755 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-18 07:03:26.212  1755  1755 E A       : 	... 12 more
+12-18 07:03:26.213  5373  7818 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 594 [CONTEXT service_id=218 ]
+12-18 07:03:26.213  1755  3015 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 07:03:26.213  1755  3017 I A       : [Upload] Connected
+12-18 07:03:26.214  1755  2311 W A       : Failed to get connectivityLock in 4000 ms
+12-18 07:03:26.214  1755  2311 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-18 07:03:26.215  1755  1755 W A       : Failed to sync device settings.
+12-18 07:03:26.215  1755  1755 I A       : Retrying to sync device settings.
+12-18 07:03:26.220   520   594 W JobScheduler: Job didn't exist in JobStore: 7d94c89 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 07:03:26.231  5373  5587 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService started execution. cause:5 exec_start_elapsed_seconds: 594 [CONTEXT service_id=218 ]
+12-18 07:03:26.235   520  2502 D ActivityManager: sync unfroze 3166 com.google.android.gms.unstable for 6
+12-18 07:03:26.236   520  2502 W ProcessStats: Tracking association SourceState{ec7ca00 com.google.android.gms.persistent/10130 BFgs #11588} whose proc state 4 is better than process ProcessState{986ff6f com.google.android.gms.unstable/10130 pkg=com.google.android.gms} proc state 14 (165 skipped)
+12-18 07:03:26.259   334  8070 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10130 0}
+12-18 07:03:26.260  3166  3641 D TrafficStats: tagSocket(104) with statsTag=0x1809, statsUid=-1
+12-18 07:03:26.263  3166  3166 W binder:3166_5: type=1400 audit(0.0:77): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 07:03:26.263  3166  3641 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-18 07:03:26.263  3166  3641 W libc    : Access denied finding property "service.adb.tls.port"
+12-18 07:03:26.268  5373  5428 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-18 07:03:26.270   334  8071 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10130 0}
+12-18 07:03:26.271   334  8072 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 07:03:26.272   334  8072 I resolv  : res_nsend: used send_dg 264 terrno: 0
+12-18 07:03:26.273   334  8072 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 07:03:26.275   334  8073 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 07:03:26.263  3166  3166 W binder:3166_5: type=1400 audit(0.0:78): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=60 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 07:03:26.279   334  8073 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-18 07:03:26.279   334  8073 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 07:03:26.280  5373  5676 D TrafficStats: tagSocket(183) with statsTag=0x401, statsUid=10130
+12-18 07:03:26.338  5373  5428 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-18 07:03:26.338  5373  5428 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dlnv.s(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at oub.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):78)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at otz.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at otu.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at otx.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at lzq.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 07:03:26.338  5373  5428 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at avxk.onSucceeded(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at ie.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):4)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	... 6 more
+12-18 07:03:26.338  5373  5428 W GLSUser : Caused by: dzfz: Protocol message contained an invalid tag (zero).
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzdb.k(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzha.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):47)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzha.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):45)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzfd.A(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzex.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzcx.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzcx.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at dzcx.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at avwn.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	at avwn.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 07:03:26.338  5373  5428 W GLSUser : 	... 9 more
+12-18 07:03:26.342  5373  5587 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:5 result: 3 elapsed_millis: 113 uptime_millis: 113 exec_start_elapsed_seconds: 594 [CONTEXT service_id=218 ]
+12-18 07:03:26.396  1559  1723 D EGL_emulation: app_time_stats: avg=500.19ms min=500.16ms max=500.22ms count=2
+12-18 07:03:27.294  3624  3773 D EGL_emulation: app_time_stats: avg=498.80ms min=496.51ms max=499.95ms count=3
+12-18 07:03:27.346  4440  4533 W TimedProcessReaper: Memory state is: 400
+12-18 07:03:27.346  4440  4533 W TimedProcessReaper: Killing process to refresh configuration
+12-18 07:03:27.346  4440  4533 I Process : Sending signal. PID: 4440 SIG: 9
+12-18 07:03:27.356   520   593 I ActivityManager: Process com.google.android.apps.messaging (pid 4440) has died: prev LAST
+12-18 07:03:27.357   520   549 I libprocessgroup: Successfully killed process cgroup uid 10128 pid 4440 in 0ms
+12-18 07:03:27.357   520   762 D ConnectivityService: releasing NetworkRequest [ REQUEST id=119, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.apps.messaging UnderlyingNetworks: Null] ] (release request)
+12-18 07:03:27.357   335   335 I Zygote  : Process 4440 exited due to signal 9 (Killed)
+12-18 07:03:27.367  1484  1497 D StrictMode: StrictMode policy violation: android.os.strictmode.SqliteObjectLeakedViolation: Finalizing a Cursor that has not been deactivated or closed. database = /data/user/0/com.android.providers.contacts/databases/contacts2.db, table = raw_contacts, query = SELECT contacts_view._id AS _id, contacts_view.display_name AS display_name, contacts_view.photo_thumb_uri AS photo_thumb_uri, data1 AS number, data2 AS type, data3 AS label, contacts_view.lookup AS lookup FROM raw_contacts JOIN view_contacts as contacts_view ON (contacts_view._id = raw_contacts.contact_id) JOIN (SELECT data_id,normalized_number FROM phone_lookup WHERE (phone_lookup.min_match = '7654321')) AS lookup ON lookup.data_id=data._id JOIN data ON data.raw_contact_id=raw_contacts._id WHERE (PHONE_NUMBERS_EQUAL(data.data1, '+15551234567', 0, 7)) ORDER BY  length(lookup.normalized_number) DESC
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at android.os.StrictMode.onSqliteObjectLeaked(StrictMode.java:2222)
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:282)
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-18 07:03:27.367  1484  1497 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 07:03:27.368  1484  1497 D StrictMode: StrictMode policy violation: android.os.strictmode.LeakedClosableViolation: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.os.StrictMode$AndroidCloseGuardReporter.report(StrictMode.java:1994)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at dalvik.system.CloseGuard.warnIfOpen(CloseGuard.java:336)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.AbstractCursor.finalize(AbstractCursor.java:531)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.sqlite.SQLiteCursor.finalize(SQLiteCursor.java:291)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:339)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:324)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:300)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at java.lang.Daemons$Daemon.run(Daemons.java:145)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 07:03:27.368  1484  1497 D StrictMode: Caused by: java.lang.Throwable: Explicit termination method 'AbstractCursor.close' not called
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at dalvik.system.CloseGuard.openWithCallSite(CloseGuard.java:288)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:257)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.AbstractCursor.<init>(AbstractCursor.java:227)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.AbstractWindowedCursor.<init>(AbstractWindowedCursor.java:39)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.sqlite.SQLiteCursor.<init>(SQLiteCursor.java:98)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.sqlite.SQLiteDirectCursorDriver.query(SQLiteDirectCursorDriver.java:52)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.sqlite.SQLiteDatabase.rawQueryWithFactory(SQLiteDatabase.java:1714)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.database.sqlite.SQLiteQueryBuilder.query(SQLiteQueryBuilder.java:592)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.doQuery(ContactsProvider2.java:7543)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7249)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryCorpLookupIfNecessary(ContactsProvider2.java:7728)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLookupEnterprise(ContactsProvider2.java:7867)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryPhoneLookupEnterprise(ContactsProvider2.java:7838)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryLocal(ContactsProvider2.java:7172)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryDirectoryIfNecessary(ContactsProvider2.java:5883)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.queryInternal(ContactsProvider2.java:5728)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at com.android.providers.contacts.ContactsProvider2.query(ContactsProvider2.java:5673)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.content.ContentProvider.query(ContentProvider.java:1692)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.content.ContentProvider$Transport.query(ContentProvider.java:292)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:107)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-18 07:03:27.368  1484  1497 D StrictMode: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-18 07:03:27.397  1559  1723 D EGL_emulation: app_time_stats: avg=500.03ms min=499.63ms max=500.43ms count=2
+12-18 07:03:28.220   520   593 D ConnectivityService: requestNetwork for uid/pid:10132/1755 activeRequest: null callbackRequest: 151 [NetworkRequest [ REQUEST id=151, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 07:03:28.222   334   334 I netd    : networkSetPermissionForNetwork(101, 0) <0.92ms>
+12-18 07:03:28.223   520   762 D ConnectivityService: NetReassign [151 : null → 101] [c 0] [a 2] [i 1]
+12-18 07:03:28.223   520   762 D ConnectivityService: reportNetworkConnectivity(100, false) by 10132
+12-18 07:03:28.224  1003  2645 D NetworkMonitor/100: Forcing reevaluation for UID 10132. Dns signal count: 0
+12-18 07:03:28.226  1003  8080 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 07:03:28.226  1003  8079 D TrafficStats: tagSocket(108) with statsTag=0xffffff81, statsUid=-1
+12-18 07:03:28.227  1003  8080 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-18 07:03:28.227   334  8081 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 07:03:28.228  1003  8079 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 07:03:28.228   334  8082 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 07:03:28.229   334  8081 I resolv  : res_nsend: used send_dg 75 terrno: 0
+12-18 07:03:28.230   334  8082 I resolv  : res_nsend: used send_dg 256 terrno: 0
+12-18 07:03:28.230   334  8083 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 07:03:28.230   334  8083 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x781a30281470
+12-18 07:03:28.230  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.231   334  8084 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-18 07:03:28.231  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.232  1003  8080 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 5ms OK 142.251.150.120,2001:4860:4826:7800::
+12-18 07:03:28.232   334  8084 I resolv  : res_nsend: used send_dg 160 terrno: 0
+12-18 07:03:28.232   334  8085 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 07:03:28.233  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.233   334  8086 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 07:03:28.233   334  8086 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x781a302826d0
+12-18 07:03:28.233   334  8086 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-18 07:03:28.233   334  8087 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 07:03:28.233   334  8087 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x781a30281470
+12-18 07:03:28.233   334  8087 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-18 07:03:28.233  1003  8080 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-18 07:03:28.234  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.234  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.235  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.235  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.236  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.236  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.236  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.237  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.237  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.238  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.238  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.238  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.239  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.239  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.240  1003  1003 D TrafficStats: tagSocket(68) with statsTag=0xffffffff, statsUid=-1
+12-18 07:03:28.240  1003  8079 D NetworkMonitor/100: PROBE_DNS www.google.com 14ms OK 142.251.153.119,142.251.157.119,142.251.156.119,142.251.150.119,142.251.151.119,142.251.154.119,142.251.155.119,142.251.152.119,2001:4860:4829:7700::,2001:4860:4826:7700::,2001:4860:4828:7700::,2001:4860:482a:7700::,2001:4860:482c:7700::,2001:4860:4827:7700::,2001:4860:482b:7700::,2001:4860:482d:7700::
+12-18 07:03:28.241   334  8089 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-18 07:03:28.241   334  8091 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 07:03:28.241   334  8091 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x781aa02807f0
+12-18 07:03:28.241   334  8091 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-18 07:03:28.242   334  8090 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 07:03:28.242   334  8090 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x781a80288d10
+12-18 07:03:28.242   334  8090 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-18 07:03:28.242  1003  8079 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-18 07:03:28.251  1003  8080 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=19ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 07:03:28 GMT], X-Android-Received-Millis=[1797577408251], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797577408241]}
+12-18 07:03:28.350  1003  8079 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=110ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 18 Dec 2026 07:03:28 GMT], X-Android-Received-Millis=[1797577408350], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1797577408343]}
+12-18 07:03:28.351  1003  8078 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=126ms
+12-18 07:03:28.352   520   762 D ConnectivityService: [100 WIFI] validation passed
+12-18 07:03:28.402  1559  1723 D EGL_emulation: app_time_stats: avg=502.73ms min=499.63ms max=505.83ms count=2
+12-18 07:03:28.534   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:03:28.795  3624  3773 D EGL_emulation: app_time_stats: avg=500.05ms min=499.25ms max=500.67ms count=3
+12-18 07:03:29.443   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:03:29.795  3624  3773 D EGL_emulation: app_time_stats: avg=500.11ms min=500.06ms max=500.16ms count=2
+12-18 07:03:29.841  1755  3016 W A       : [Download] response code: 400
+12-18 07:03:29.913  1559  1723 D EGL_emulation: app_time_stats: avg=503.60ms min=494.19ms max=516.91ms count=3
+12-18 07:03:31.272   520  2519 D OomAdjuster: Not killing cached processes
+12-18 07:03:31.295  3624  3773 D EGL_emulation: app_time_stats: avg=499.97ms min=499.69ms max=500.12ms count=3
+12-18 07:03:31.415  1559  1723 D EGL_emulation: app_time_stats: avg=500.61ms min=499.77ms max=501.96ms count=3
+12-18 07:03:32.795  3624  3773 D EGL_emulation: app_time_stats: avg=499.92ms min=499.56ms max=500.18ms count=3
+12-18 07:03:32.913  1559  1723 D EGL_emulation: app_time_stats: avg=499.08ms min=497.51ms max=500.21ms count=3
+12-18 07:03:33.795  3624  3773 D EGL_emulation: app_time_stats: avg=499.87ms min=499.53ms max=500.21ms count=2
+12-18 07:03:33.913  1559  1723 D EGL_emulation: app_time_stats: avg=500.21ms min=500.08ms max=500.33ms count=2
+12-18 07:03:34.544   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:03:35.295  3624  3773 D EGL_emulation: app_time_stats: avg=499.86ms min=499.41ms max=500.11ms count=3
+12-18 07:03:35.413  1559  1723 D EGL_emulation: app_time_stats: avg=499.82ms min=499.62ms max=499.92ms count=3
+12-18 07:03:36.311  3624  3773 D EGL_emulation: app_time_stats: avg=508.21ms min=502.07ms max=514.35ms count=2
+12-18 07:03:36.413  1559  1723 D EGL_emulation: app_time_stats: avg=500.02ms min=499.37ms max=500.66ms count=2
+12-18 07:03:37.406   520   613 D ActivityManager: freezing 1484 android.process.acore
+12-18 07:03:37.406   520   613 D ActivityManager: freezing 2722 com.android.chrome
+12-18 07:03:37.416  1559  1723 D EGL_emulation: app_time_stats: avg=501.27ms min=499.48ms max=503.06ms count=2
+12-18 07:03:37.811  3624  3773 D EGL_emulation: app_time_stats: avg=499.92ms min=499.77ms max=500.06ms count=3
+12-18 07:03:38.812  3624  3773 D EGL_emulation: app_time_stats: avg=500.14ms min=500.09ms max=500.19ms count=2
+12-18 07:03:38.912  1559  1723 D EGL_emulation: app_time_stats: avg=498.87ms min=497.05ms max=499.86ms count=3
+12-18 07:03:39.439   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:03:39.463   832   914 D EGL_emulation: app_time_stats: avg=39449.70ms min=39449.70ms max=39449.70ms count=1
+12-18 07:03:39.930  1559  1723 D EGL_emulation: app_time_stats: avg=508.48ms min=499.43ms max=517.53ms count=2
+12-18 07:03:40.312  3624  3773 D EGL_emulation: app_time_stats: avg=499.88ms min=499.46ms max=500.43ms count=3
+12-18 07:03:40.930  1559  1723 D EGL_emulation: app_time_stats: avg=500.02ms min=499.96ms max=500.09ms count=2
+12-18 07:03:41.267   520  2519 D OomAdjuster: Not killing cached processes
+12-18 07:03:41.285   520   613 D ActivityManager: freezing 3166 com.google.android.gms.unstable
+12-18 07:03:41.312  3624  3773 D EGL_emulation: app_time_stats: avg=500.20ms min=499.42ms max=500.99ms count=2
+12-18 07:03:41.930  1559  1723 D EGL_emulation: app_time_stats: avg=499.98ms min=499.53ms max=500.43ms count=2
+12-18 07:03:42.321     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-18 07:03:42.314  3624  3773 D EGL_emulation: app_time_stats: avg=500.91ms min=499.15ms max=502.67ms count=2
+12-18 07:03:43.430  1559  1723 D EGL_emulation: app_time_stats: avg=499.83ms min=499.08ms max=500.53ms count=3
+12-18 07:03:43.812  3624  3773 D EGL_emulation: app_time_stats: avg=499.19ms min=497.25ms max=500.36ms count=3
+12-18 07:03:44.828  3624  3773 D EGL_emulation: app_time_stats: avg=508.17ms min=499.47ms max=516.88ms count=2
+12-18 07:03:44.930  1559  1723 D EGL_emulation: app_time_stats: avg=500.00ms min=499.36ms max=500.78ms count=3
+12-18 07:03:45.828  3624  3773 D EGL_emulation: app_time_stats: avg=500.00ms min=499.67ms max=500.32ms count=2
+12-18 07:03:46.430  1559  1723 D EGL_emulation: app_time_stats: avg=499.95ms min=499.31ms max=500.38ms count=3
+12-18 07:03:47.328  3624  3773 D EGL_emulation: app_time_stats: avg=499.83ms min=498.20ms max=501.31ms count=3
+12-18 07:03:47.930  1559  1723 D EGL_emulation: app_time_stats: avg=499.83ms min=499.56ms max=500.02ms count=3
+12-18 07:03:48.331  3624  3773 D EGL_emulation: app_time_stats: avg=501.39ms min=499.73ms max=503.04ms count=2
+12-18 07:03:49.335  3624  3773 D EGL_emulation: app_time_stats: avg=501.94ms min=497.21ms max=506.66ms count=2
+12-18 07:03:49.429  1559  1723 D EGL_emulation: app_time_stats: avg=499.92ms min=499.89ms max=499.98ms count=3
+12-18 07:03:49.439   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:03:50.447  1559  1723 D EGL_emulation: app_time_stats: avg=508.51ms min=500.72ms max=516.29ms count=2
+12-18 07:03:50.828  3624  3773 D EGL_emulation: app_time_stats: avg=497.66ms min=492.80ms max=500.62ms count=3
+12-18 07:03:51.828  3624  3773 D EGL_emulation: app_time_stats: avg=500.08ms min=500.04ms max=500.12ms count=2
+12-18 07:03:51.946  1559  1723 D EGL_emulation: app_time_stats: avg=499.93ms min=499.77ms max=500.23ms count=3
+12-18 07:03:52.845  3624  3773 D EGL_emulation: app_time_stats: avg=508.23ms min=503.46ms max=513.00ms count=2
+12-18 07:03:53.446  1559  1723 D EGL_emulation: app_time_stats: avg=499.95ms min=499.63ms max=500.42ms count=3
+12-18 07:03:53.845  3624  3773 D EGL_emulation: app_time_stats: avg=500.03ms min=497.01ms max=503.04ms count=2
+12-18 07:03:54.447  1559  1723 D EGL_emulation: app_time_stats: avg=499.98ms min=499.77ms max=500.20ms count=2
+12-18 07:03:55.345  3624  3773 D EGL_emulation: app_time_stats: avg=499.90ms min=499.47ms max=500.31ms count=3
+12-18 07:03:55.950  1559  1723 D EGL_emulation: app_time_stats: avg=501.02ms min=496.79ms max=503.16ms count=3
+12-18 07:03:56.345  3624  3773 D EGL_emulation: app_time_stats: avg=499.99ms min=497.16ms max=502.82ms count=2
+12-18 07:03:57.446  1559  1723 D EGL_emulation: app_time_stats: avg=498.73ms min=496.81ms max=500.05ms count=3
+12-18 07:03:57.845  3624  3773 D EGL_emulation: app_time_stats: avg=499.85ms min=499.54ms max=500.14ms count=3
+12-18 07:03:58.447  1559  1723 D EGL_emulation: app_time_stats: avg=500.09ms min=500.04ms max=500.14ms count=2
+12-18 07:03:59.344  3624  3773 D EGL_emulation: app_time_stats: avg=499.77ms min=496.81ms max=502.82ms count=3
+12-18 07:03:59.439   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:03:59.463  1559  1723 D EGL_emulation: app_time_stats: avg=507.86ms min=499.58ms max=516.15ms count=2
+12-18 07:04:00.026  1619  1839 I AiAiEcho: Predicting[0]: 
+12-18 07:04:00.026  1619  1839 I AiAiEcho: EchoTargets: 
+12-18 07:04:00.026  1619  1839 I AiAiEcho: Filtered by AiAi flag check: 
+12-18 07:04:00.026  1619  1839 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 07:04:00.027  1619  1839 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-18 07:04:00.027   832   914 D EGL_emulation: app_time_stats: avg=20564.23ms min=20564.23ms max=20564.23ms count=1
+12-18 07:04:00.043   832   832 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-18 07:04:00.345  3624  3773 D EGL_emulation: app_time_stats: avg=500.03ms min=500.02ms max=500.04ms count=2
+12-18 07:04:00.463  1559  1723 D EGL_emulation: app_time_stats: avg=500.22ms min=500.18ms max=500.26ms count=2
+12-18 07:04:01.362  3624  3773 D EGL_emulation: app_time_stats: avg=508.35ms min=499.96ms max=516.74ms count=2
+12-18 07:04:01.466  1559  1723 D EGL_emulation: app_time_stats: avg=501.12ms min=499.23ms max=503.01ms count=2
+12-18 07:04:02.364  3624  3773 D EGL_emulation: app_time_stats: avg=501.06ms min=500.42ms max=501.69ms count=2
+12-18 07:04:02.828   520   547 D OomAdjuster: Not killing cached processes
+12-18 07:04:02.864   520  2390 D ActivityManager: sync unfroze 1664 com.google.process.gservices for 7
+12-18 07:04:02.866  5373  5587 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_HB_ALARM type: 2 triggerAtMillis: 691196]
+12-18 07:04:02.963  1559  1723 D EGL_emulation: app_time_stats: avg=498.96ms min=497.64ms max=500.01ms count=3
+12-18 07:04:03.862  3624  3773 D EGL_emulation: app_time_stats: avg=499.22ms min=497.36ms max=500.52ms count=3
+12-18 07:04:03.963  1559  1723 D EGL_emulation: app_time_stats: avg=500.12ms min=499.99ms max=500.26ms count=2
+12-18 07:04:04.585   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:04:05.361  3624  3773 D EGL_emulation: app_time_stats: avg=499.70ms min=497.40ms max=501.76ms count=3
+12-18 07:04:05.463  1559  1723 D EGL_emulation: app_time_stats: avg=499.74ms min=499.62ms max=499.93ms count=3
+12-18 07:04:06.362  3624  3773 D EGL_emulation: app_time_stats: avg=500.16ms min=499.84ms max=500.49ms count=2
+12-18 07:04:06.463  1559  1723 D EGL_emulation: app_time_stats: avg=500.10ms min=500.07ms max=500.14ms count=2
+12-18 07:04:07.362  3624  3773 D EGL_emulation: app_time_stats: avg=500.04ms min=499.43ms max=500.64ms count=2
+12-18 07:04:07.466  1559  1723 D EGL_emulation: app_time_stats: avg=501.41ms min=499.83ms max=502.99ms count=2
+12-18 07:04:07.589   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:04:08.222   520   762 D ConnectivityService: releasing NetworkRequest [ REQUEST id=151, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10132 RequestorUid: 10132 RequestorPkg: com.google.android.googlequicksearchbox UnderlyingNetworks: Null] ] (release request)
+12-18 07:04:08.222   520   762 I ConnectivityService: Update capabilities for net 101 : -FOREGROUND
+12-18 07:04:08.224   334   334 I netd    : networkSetPermissionForNetwork(101, 1) <1.66ms>
+12-18 07:04:08.861  3624  3773 D EGL_emulation: app_time_stats: avg=499.79ms min=499.38ms max=500.04ms count=3
+12-18 07:04:08.963  1559  1723 D EGL_emulation: app_time_stats: avg=499.00ms min=497.18ms max=500.38ms count=3
+12-18 07:04:09.440   832   832 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-18 07:04:09.457   832   914 D EGL_emulation: app_time_stats: avg=9429.65ms min=9429.65ms max=9429.65ms count=1
+12-18 07:04:09.862  3624  3773 D EGL_emulation: app_time_stats: avg=500.12ms min=499.71ms max=500.53ms count=2
+12-18 07:04:09.980  1559  1723 D EGL_emulation: app_time_stats: avg=508.40ms min=482.99ms max=533.82ms count=2
+12-18 07:04:10.594   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:04:10.878  3624  3773 D EGL_emulation: app_time_stats: avg=508.22ms min=500.20ms max=516.23ms count=2
+12-18 07:04:11.479  1559  1723 D EGL_emulation: app_time_stats: avg=499.81ms min=499.49ms max=500.29ms count=3
+12-18 07:04:11.881  3624  3773 D EGL_emulation: app_time_stats: avg=501.15ms min=499.47ms max=502.83ms count=2
+12-18 07:04:12.480  1559  1723 D EGL_emulation: app_time_stats: avg=500.09ms min=499.94ms max=500.25ms count=2
+12-18 07:04:13.379  3624  3773 D EGL_emulation: app_time_stats: avg=499.28ms min=497.86ms max=500.82ms count=3
+12-18 07:04:13.597   832   832 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-18 07:04:13.982  1559  1723 D EGL_emulation: app_time_stats: avg=500.64ms min=499.83ms max=502.09ms count=3
+12-18 07:04:14.878  3624  3773 D EGL_emulation: app_time_stats: avg=499.72ms min=499.49ms max=500.15ms count=3
+12-18 07:04:14.960  1559  2889 I PhenotypeProcessReaper: Memory state is: 125
+12-18 07:04:15.480  1559  1723 D EGL_emulation: app_time_stats: avg=499.26ms min=497.28ms max=500.48ms count=3
+12-18 07:04:16.384  3624  3773 D EGL_emulation: app_time_stats: avg=501.85ms min=499.81ms max=505.86ms count=3
+12-18 07:04:16.480  1559  1723 D EGL_emulation: app_time_stats: avg=500.04ms min=499.92ms max=500.16ms count=2
