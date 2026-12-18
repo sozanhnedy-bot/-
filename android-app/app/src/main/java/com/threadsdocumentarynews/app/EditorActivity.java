@@ -176,6 +176,15 @@ public final class EditorActivity extends Activity {
     private final List<Float> clipVignette = new ArrayList<>();
     private final List<Float> clipWarmth = new ArrayList<>();
     private int defaultClipSeconds = 5;
+    /** Where he dragged each picture to, as a fraction of the window. 0,0 is centred. */
+    private final List<Float> clipPanX = new ArrayList<>();
+    private final List<Float> clipPanY = new ArrayList<>();
+    private float dragLastX, dragLastY;
+    /** One finger on the corner handle resizes, so the picture can be scaled without a second finger. */
+    private boolean resizingHandle;
+    private float resizeStartDistance, resizeStartZoom;
+    /** The picture's rect on the stage, so the selection chrome can be drawn around it. */
+    private float pictureLeft, pictureTop, pictureWidth, pictureHeight;
     private List<Long> undoDurations, undoStarts;
     private List<Float> undoZooms;
     private List<String> undoFilters;
@@ -246,17 +255,22 @@ public final class EditorActivity extends Activity {
         body.addView(buildPreviewColumn(), new LinearLayout.LayoutParams(-1, -1));
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.545f));
 
-        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.175f));
+        // The strip was taking nearly a fifth of the screen for one row of clips.
+        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.125f));
         // Two full-width rows, exactly as the reference has them: sound, then text.
         // Two rows, at the height his picture gives them: shorter than the preview, taller than a
         // chip, with the same gap between them.
-        root.addView(buildAddRow("إضافة صوت", "صوتيات"), new LinearLayout.LayoutParams(-1, dp(42)));
-        LinearLayout.LayoutParams addGap = new LinearLayout.LayoutParams(-1, dp(3));
+        // Air between the three rows. He asked for them spread out and a 3dp gap reads as one block
+        // of buttons, which is exactly what he complained about twice.
+        LinearLayout.LayoutParams firstAdd = new LinearLayout.LayoutParams(-1, dp(40));
+        firstAdd.setMargins(0, dp(8), 0, 0);
+        root.addView(buildAddRow("إضافة صوت", "صوتيات"), firstAdd);
+        LinearLayout.LayoutParams addGap = new LinearLayout.LayoutParams(-1, dp(12));
         root.addView(new View(this), addGap);
-        root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, dp(42)));
-        LinearLayout.LayoutParams addGap2 = new LinearLayout.LayoutParams(-1, dp(3));
+        root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, dp(40)));
+        LinearLayout.LayoutParams addGap2 = new LinearLayout.LayoutParams(-1, dp(12));
         root.addView(new View(this), addGap2);
-        root.addView(buildAddRow("إضافة كارت", "الكارت"), new LinearLayout.LayoutParams(-1, dp(42)));
+        root.addView(buildAddRow("إضافة كارت", "الكارت"), new LinearLayout.LayoutParams(-1, dp(40)));
         root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.13f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
@@ -1762,7 +1776,7 @@ public final class EditorActivity extends Activity {
                 status("المعاينة مالهاش مساحة على الشاشة دي.");
             }
         });
-        attachPinch(frame);
+        attachStageGestures(frame);
         frame.setBackgroundColor(Color.BLACK);
         // The player sits inside a clipping window: pinching scales the picture inside the window
         // instead of letting it spill over the card, which is what two fingers have to do.
@@ -1862,7 +1876,7 @@ public final class EditorActivity extends Activity {
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
-        statusText.setTextSize(13);
+        statusText.setTextSize(11);
         statusText.setGravity(Gravity.CENTER);
         column.addView(statusText, new LinearLayout.LayoutParams(-1, dp(16)));
         updateInfoLine();
@@ -2108,7 +2122,7 @@ public final class EditorActivity extends Activity {
         timeEndLabel.setTextColor(MUTED);
         timeEndLabel.setTextSize(12);
         ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(-2, -2));
-        column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(16)));
+        column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(13)));
 
         FrameLayout stripArea = new FrameLayout(this);
         LinearLayout row = new LinearLayout(this);
@@ -2261,6 +2275,8 @@ public final class EditorActivity extends Activity {
         while (clipWarmth.size() < size) clipWarmth.add(0f);
         while (clipCaptions.size() < size) clipCaptions.add("");
         while (clipHeadlines.size() < size) clipHeadlines.add("");
+        while (clipPanX.size() < size) clipPanX.add(0f);
+        while (clipPanY.size() < size) clipPanY.add(0f);
     }
 
     /**
@@ -2804,7 +2820,12 @@ public final class EditorActivity extends Activity {
         status("المقطع بيبدأ من " + (next / 1000L) + " ثانية جوه الملف، والتصدير هياخد من هنا.");
     }
 
-    private void attachPinch(View target) {
+    /**
+     * The picture on the stage is an object, not a picture in a frame: one finger drags it anywhere,
+     * two fingers resize it, and the selection outline follows it. This is what he asked for by name
+     * - «مش عارف أمسك الصورة أكبرها» - so the gesture lives on the stage itself.
+     */
+    private void attachStageGestures(View target) {
         final android.view.ScaleGestureDetector detector = new android.view.ScaleGestureDetector(this,
                 new android.view.ScaleGestureDetector.SimpleOnScaleGestureListener() {
                     @Override public boolean onScale(android.view.ScaleGestureDetector d) {
@@ -2821,7 +2842,81 @@ public final class EditorActivity extends Activity {
                         return true;
                     }
                 });
-        target.setOnTouchListener((v, event) -> detector.onTouchEvent(event));
+        target.setOnTouchListener((v, event) -> {
+            detector.onTouchEvent(event);
+            switch (event.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    dragLastX = event.getX();
+                    dragLastY = event.getY();
+                    resizingHandle = false;
+                    if (selectedClip >= 0 && selectedClip < clips.size() && pictureWidth > 0f) {
+                        float handleX = pictureLeft + pictureWidth;
+                        float handleY = pictureTop + pictureHeight;
+                        if (Math.hypot(event.getX() - handleX, event.getY() - handleY) <= dp(36)) {
+                            resizingHandle = true;
+                            float cx = pictureLeft + pictureWidth / 2f;
+                            float cy = pictureTop + pictureHeight / 2f;
+                            resizeStartDistance = (float) Math.hypot(event.getX() - cx, event.getY() - cy);
+                            resizeStartZoom = clipZooms.get(selectedClip);
+                        }
+                    }
+                    if (!clips.isEmpty() && (selectedClip < 0 || selectedClip >= clips.size())) {
+                        selectedClip = 0;
+                        renderClips();
+                    }
+                    if (cardOverlay != null) cardOverlay.invalidate();
+                    return true;
+                case android.view.MotionEvent.ACTION_MOVE: {
+                    if (event.getPointerCount() > 1) {
+                        dragLastX = event.getX();
+                        dragLastY = event.getY();
+                        return true;
+                    }
+                    if (selectedClip < 0 || selectedClip >= clips.size()) return true;
+                    if (resizingHandle) {
+                        float cx = pictureLeft + pictureWidth / 2f;
+                        float cy = pictureTop + pictureHeight / 2f;
+                        float distance = (float) Math.hypot(event.getX() - cx, event.getY() - cy);
+                        if (resizeStartDistance > 4f) {
+                            float next = Math.max(0.5f, Math.min(3f,
+                                    resizeStartZoom * (distance / resizeStartDistance)));
+                            clipZooms.set(selectedClip, next);
+                            updateInfoLine();
+                            applyZoom();
+                            if (cardOverlay != null) cardOverlay.invalidate();
+                        }
+                        return true;
+                    }
+                    float dx = event.getX() - dragLastX;
+                    float dy = event.getY() - dragLastY;
+                    dragLastX = event.getX();
+                    dragLastY = event.getY();
+                    int w = target.getWidth(), h = target.getHeight();
+                    if (w <= 0 || h <= 0) return true;
+                    setPan(selectedClip,
+                            clipPanX.get(selectedClip) + dx / w,
+                            clipPanY.get(selectedClip) + dy / h);
+                    applyZoom();
+                    if (cardOverlay != null) cardOverlay.invalidate();
+                    return true;
+                }
+                case android.view.MotionEvent.ACTION_UP:
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    if (selectedClip >= 0 && selectedClip < clips.size()
+                            && (clipPanX.get(selectedClip) != 0f || clipPanY.get(selectedClip) != 0f)) {
+                        status("حرّكت الصورة. اسحب تاني أو اضغط عليها مرتين لترجّعها في النص.");
+                    }
+                    return true;
+            }
+            return true;
+        });
+    }
+
+    /** Keeps the picture reachable: it can be moved, not thrown off the stage. */
+    private void setPan(int index, float x, float y) {
+        if (index < 0 || index >= clipPanX.size()) return;
+        clipPanX.set(index, Math.max(-0.9f, Math.min(0.9f, x)));
+        clipPanY.set(index, Math.max(-0.9f, Math.min(0.9f, y)));
     }
 
     /**
@@ -3432,6 +3527,24 @@ public final class EditorActivity extends Activity {
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(width, height);
         params.gravity = Gravity.CENTER;
         previewVideo.setLayoutParams(params);
+        float panX = 0f, panY = 0f;
+        if (selectedClip >= 0 && selectedClip < clipPanX.size()) {
+            panX = clipPanX.get(selectedClip) * windowW;
+            panY = clipPanY.get(selectedClip) * windowH;
+        }
+        previewVideo.setTranslationX(panX);
+        previewVideo.setTranslationY(panY);
+        // The same rect, in the stage's own coordinates, for the selection outline.
+        int windowLeft = 0, windowTop = 0;
+        if (playerWindow.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+            FrameLayout.LayoutParams windowParams = (FrameLayout.LayoutParams) playerWindow.getLayoutParams();
+            windowLeft = windowParams.leftMargin;
+            windowTop = windowParams.topMargin;
+        }
+        pictureWidth = width;
+        pictureHeight = height;
+        pictureLeft = windowLeft + (windowW - width) / 2f + panX;
+        pictureTop = windowTop + (windowH - height) / 2f + panY;
         android.util.Log.i("WorldNewsEditor", "pinch zoom: " + zoom + " window=" + windowW + "x"
                 + windowH + " picture=" + width + "x" + height);
     }
@@ -3641,6 +3754,7 @@ public final class EditorActivity extends Activity {
                 // No card on the timeline: the picture fills the stage on its own, and the overlay
                 // layer still draws on top of it.
                 placePlayer(0, 0, getWidth(), getHeight());
+                drawSelectionChrome(canvas);
                 float stageScale = getWidth() / (float) outputW;
                 canvas.save();
                 canvas.scale(stageScale, stageScale);
@@ -3677,6 +3791,33 @@ public final class EditorActivity extends Activity {
             final int width = Math.round(painted.width() * scale);
             final int height = Math.round(painted.height() * scale);
             placePlayer(left, top, width, height);
+            drawSelectionChrome(canvas);
+        }
+
+        /**
+         * The selected picture shows its own edge and one handle, on the object, instead of a bar of
+         * controls somewhere else on the screen.
+         */
+        private void drawSelectionChrome(Canvas canvas) {
+            if (selectedClip < 0 || selectedClip >= clips.size()) return;
+            if (pictureWidth <= 0f || pictureHeight <= 0f) return;
+            android.graphics.Paint edge = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            edge.setStyle(android.graphics.Paint.Style.STROKE);
+            edge.setStrokeWidth(Math.max(2f, getHeight() * 0.004f));
+            edge.setColor(GOLD);
+            android.graphics.RectF box = new android.graphics.RectF(pictureLeft, pictureTop,
+                    pictureLeft + pictureWidth, pictureTop + pictureHeight);
+            canvas.drawRect(box, edge);
+            float handle = Math.max(14f, getHeight() * 0.022f);
+            android.graphics.Paint fill = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            fill.setColor(GOLD);
+            canvas.drawCircle(box.right, box.bottom, handle, fill);
+            android.graphics.Paint grip = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            grip.setStyle(android.graphics.Paint.Style.STROKE);
+            grip.setStrokeWidth(Math.max(1.5f, getHeight() * 0.0025f));
+            grip.setColor(0xFF10233A);
+            canvas.drawLine(box.right - handle * 0.45f, box.bottom + handle * 0.45f,
+                    box.right + handle * 0.45f, box.bottom - handle * 0.45f, grip);
         }
 
         /** The overlay image, in the card's own coordinates, drawn after whatever is underneath. */

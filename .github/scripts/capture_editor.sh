@@ -178,6 +178,21 @@ sleep 8
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/app-editor.png 2>/dev/null || true
+
+# ---- the picture as an object: drag it, then pull its corner handle ----
+echo "--- direct manipulation on the stage ---"
+adb shell input swipe 540 765 760 640 700 || echo "::warning::the drag swipe did not run"
+sleep 2
+shoot shot-gesture-drag.png || FAILED=1
+cp shot-gesture-drag.png docs/screenshots/app-stage-drag.png 2>/dev/null || true
+echo "--- pull the corner handle in, so the picture gets smaller ---"
+adb shell input swipe 1050 1040 880 900 700 || echo "::warning::the handle swipe did not run"
+sleep 2
+shoot shot-gesture-resize.png || FAILED=1
+cp shot-gesture-resize.png docs/screenshots/app-stage-resize.png 2>/dev/null || true
+echo "--- what the app says about the zoom after the handle drag ---"
+adb logcat -d -s WorldNewsEditor | grep -E "pinch zoom" | tail -3 || true
+
 echo "--- the app's own clip on the device ---"
 adb shell run-as com.worldnews.newsapp ls -l cache/starter 2>/dev/null || true
 echo "--- what the player was handed, and whether it could read it ---"
