@@ -1,0 +1,176 @@
+"""Turn one trend record into a scene spec the render engine can draw.
+
+Input: a trend or news record with title, summary, source, url, published_at.
+Output: {"intent", "style", "narration": [...], "content": {...}} where content is
+the same JSON render_style.py already eats.
+
+Two rules only, and both are plain field decisions, not model calls:
+  - a record that names a place gets the map treatment as well as the explainer
+  - anything else is the fast explainer shape
+
+Nothing is invented: every line is either the record's own sentence, its title,
+or the source name. Numbers are never generated here.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+# Places the map can actually show: Arabic name -> (lon, lat) and the feature to highlight.
+GAZETTEER = {
+    "مصر": ((30.8, 26.8), "Egypt"),
+    "السعودية": ((45.0, 24.0), "Saudi Arabia"),
+    "الرياض": ((46.7, 24.6), "Saudi Arabia"),
+    "جدة": ((39.2, 21.5), "Saudi Arabia"),
+    "مكة": ((39.8, 21.4), "Saudi Arabia"),
+    "المدينة": ((39.6, 24.5), "Saudi Arabia"),
+    "الإمارات": ((54.0, 24.0), "United Arab Emirates"),
+    "دبي": ((55.3, 25.2), "United Arab Emirates"),
+    "قطر": ((51.2, 25.3), "Qatar"),
+    "الكويت": ((47.9, 29.4), "Kuwait"),
+    "العراق": ((44.0, 33.0), "Iraq"),
+    "سوريا": ((38.0, 35.0), "Syria"),
+    "الأردن": ((36.0, 31.3), "Jordan"),
+    "لبنان": ((35.9, 33.9), "Lebanon"),
+    "فلسطين": ((35.2, 31.9), "Palestine"),
+    "اليمن": ((47.0, 15.5), "Yemen"),
+    "السودان": ((30.0, 15.6), "Sudan"),
+    "ليبيا": ((17.0, 27.0), "Libya"),
+    "المغرب": ((-6.0, 32.0), "Morocco"),
+    "الجزائر": ((2.6, 28.0), "Algeria"),
+    "تونس": ((9.5, 34.0), "Tunisia"),
+    "تركيا": ((35.0, 39.0), "Turkey"),
+    "إيران": ((53.0, 32.0), "Iran"),
+    "أفريقيا": ((20.0, 3.0), None),
+    "أوروبا": ((15.0, 50.0), None),
+    "آسيا": ((90.0, 34.0), None),
+}
+
+SENT_SPLIT = re.compile(r"(?<=[.!؟؛])\s+")
+STOP_START = re.compile(r"^(و|ثم|كما|إذ|لكن|بينما|وفي|وأوضح|وأضاف|وقال)\b")
+
+
+def sentences(text: str, limit: int = 6) -> list[str]:
+    text = re.sub(r"\s+", " ", (text or "").strip())
+    parts = [p.strip(" .") for p in SENT_SPLIT.split(text) if len(p.strip()) > 30]
+    return parts[:limit]
+
+
+def clean(sentence: str) -> str:
+    """Strip dangling punctuation and a leading conjunction, so a line can stand alone."""
+    s = re.sub(r"\s+", " ", (sentence or "").strip())
+    s = s.strip(" .؛،:")
+    s = re.sub(r"^(و|ثم|كما|إذ|لكن|بينما|وفي|وأوضح|وأضاف|وقال)\s+", "", s)
+    return s.strip(" .؛،:")
+
+
+def short(text: str, words: int = 6) -> str:
+    """A headline: the first natural clause, never cut in the middle of a phrase."""
+    text = clean(text)
+    for sep in ("..", ":", " - ", " وتطور", " وتحول", " الذي", " التي", " في ", " عبر ", " بين "):
+        head = text.split(sep)[0]
+        if 3 <= len(head.split()) <= words:
+            return head.strip(" ،.")
+    parts = text.split()
+    return " ".join(parts[:words]).strip(" ،.")
+
+
+def clip(text: str, limit: int = 120) -> str:
+    """A card line that fits: cut at a comma, never in the middle of a word."""
+    text = clean(text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    if "،" in cut:
+        cut = cut[:cut.rfind("،")]
+    else:
+        cut = cut[:cut.rfind(" ")]
+    return cut.strip(" ،") + "…"
+
+
+def spoken(sentence: str, max_words: int = 14) -> str:
+    """What the voice says: one clause, cut at a comma so it never breaks mid-thought."""
+    s = clean(sentence)
+    for sep in ("،", "؛", ":"):
+        head = s.split(sep)[0]
+        if 5 <= len(head.split()) <= max_words:
+            return head.strip(" ،")
+    parts = s.split()
+    return " ".join(parts[:max_words]).strip(" ،")
+
+
+def find_place(text: str):
+    for name, (centre, feature) in GAZETTEER.items():
+        if name in text:
+            return name, centre, feature
+    return None
+
+
+def build(record: dict) -> dict:
+    title = record.get("title", "")
+    summary = record.get("summary") or record.get("excerpt") or ""
+    source = record.get("source") or record.get("source_name") or ""
+    url = record.get("url", "")
+    place = find_place(title + " " + summary)
+    intent = "map-led-explainer" if place else "fast-explainer"
+    style = "venus-tutorial"  # the explainer shape in the library
+
+    beats = [clean(x) for x in sentences(summary)][:3]
+    scenes, narration = [], []
+
+    hook_line = short(title, 7) or source
+    scenes.append({"kind": "hook", "headline": hook_line, "caption": source,
+                   "picture": "diagram",
+                   "diagram": {"type": "counter", "y": 1080, "size": 150,
+                               "items": [{"from": 0, "to": len(beats) or 1,
+                                          "label": "محطات"}]}})
+    narration.append(clean(hook_line) + ".")
+
+    for i, sentence in enumerate(beats, start=1):
+        scenes.append({"kind": "step", "chip": f"{i}", "headline": short(sentence, 5),
+                       "caption": "", "picture": "generated_still",
+                       "still_subject": sentence[:220],
+                       "card": {"type": "quote", "lines": [clip(sentence, 95)], "source": source},
+                       "still_motion": {"type": "push", "amount": 0.09}})
+        narration.append(spoken(sentence) + ".")
+
+    if place:
+        name, centre, feature = place
+        scenes.append({"kind": "step", "chip": "", "headline": name, "caption": source,
+                       "picture": "map",
+                       "map": {"center": [centre[0], centre[1]], "zoom_start": 16.0,
+                               "zoom_end": 5.5, "highlight": feature,
+                               "hl_at_s": 0.6, "hold_s": 1.4, "push_s": 3.4,
+                               "pin": [centre[0], centre[1]], "pin_label": name,
+                               "pin_at_s": 2.2}})
+        narration.append(f"على الخريطة: {name}.")
+
+    scenes.append({"kind": "close", "headline": f"المصدر: {source}", "caption": url.split("//")[-1].split("/")[0],
+                   "picture": "diagram",
+                   "diagram": {"type": "callout", "y": 980, "num": "",
+                               "label": source, "source": "المصدر"}})
+    narration.append(f"المصدر: {source}.")
+
+    return {"intent": intent, "style": style, "place": place[0] if place else None,
+            "narration": narration, "content": {"title": hook_line, "scenes": scenes}}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--record", required=True, help="JSON file holding one trend record")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    record = json.loads(Path(a.record).read_text())
+    if isinstance(record, list):
+        record = record[0]
+    spec = build(record)
+    Path(a.out).write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n")
+    print(f"[spec] intent={spec['intent']} style={spec['style']} scenes={len(spec['content']['scenes'])} "
+          f"lines={len(spec['narration'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
