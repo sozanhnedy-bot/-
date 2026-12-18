@@ -204,6 +204,13 @@ chat_order() {
   for _ in $(seq 1 60); do adb shell input keyevent 67 || true; done
   adb shell input text "$text" || true
   sleep 2
+  # The keyboard is up and sits ON TOP of the panel, so a tap at the button's own reported centre
+  # lands on a key and types a "k" onto the order. The dump cannot show that: it reports the app's
+  # views, including the ones the IME covers. One BACK closes the keyboard here (a second BACK
+  # would leave the app), so press it once, before any tap.
+  adb shell input keyevent 4 || true
+  sleep 3
+  sleep 2
   # The send button sits just above the keyboard at this point. A BACK press to "close the keyboard"
   # backed out of the app instead and left the launcher in the avatar shot, so nothing presses BACK
   # here any more: tap the button where it actually is, twice, and let the app's own log say whether
