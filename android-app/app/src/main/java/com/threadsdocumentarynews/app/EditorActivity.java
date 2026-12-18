@@ -315,6 +315,15 @@ public final class EditorActivity extends Activity {
         if (getIntent() != null && getIntent().getBooleanExtra("logo", false)) {
             screen.post(this::installHarnessLogo);
         }
+        // The same project with the card on, added without a tap: the harness photographs the stage
+        // twice, empty and with the card, and no navigation sits between the two frames.
+        if (getIntent() != null && getIntent().getBooleanExtra("card", false)) {
+            screen.post(() -> {
+                cardVisible = true;
+                if (cardOverlay != null) cardOverlay.invalidate();
+                renderClips();
+            });
+        }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
         if (wantedSection != null && !wantedSection.isEmpty()) {

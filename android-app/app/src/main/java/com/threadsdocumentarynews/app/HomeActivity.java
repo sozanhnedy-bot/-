@@ -77,10 +77,17 @@ public class HomeActivity extends Activity {
         // picker hands the editor the same extra under the same name.
         String[] harnessClips = getIntent() == null ? null : getIntent().getStringArrayExtra("clips");
         boolean harnessStarter = getIntent() != null && getIntent().getBooleanExtra("starter", false);
-        if ((harnessClips != null && harnessClips.length > 0) || harnessStarter) {
+        boolean harnessCard = getIntent() != null && getIntent().getBooleanExtra("card", false);
+        boolean harnessLogo = getIntent() != null && getIntent().getBooleanExtra("logo", false);
+        if ((harnessClips != null && harnessClips.length > 0) || harnessStarter
+                || harnessCard || harnessLogo) {
             Intent harnessEditor = new Intent(this, EditorActivity.class);
             if (harnessClips != null) harnessEditor.putExtra("clips", harnessClips);
             if (harnessStarter) harnessEditor.putExtra("starter", true);
+            // Forwarded so a harness can photograph the card on and the overlay layer without a tap:
+            // the launcher is the only entry point that is exported.
+            if (harnessCard) harnessEditor.putExtra("card", true);
+            if (harnessLogo) harnessEditor.putExtra("logo", true);
             startActivity(harnessEditor);
         }
     }

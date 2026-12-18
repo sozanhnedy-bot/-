@@ -171,23 +171,32 @@ adb logcat -d -s WorldNewsEditor | grep -E "player source|preview ready|preview 
 echo "--- every text on the editor screen ---"
 texts | head -30
 
-# ---- the same stage with the card added back, which is the other half of his acceptance ----
-echo "--- the card added from the add rows ---"
-tap_text "إضافة كارت" || echo "::warning::the إضافة كارت row was not found"
-sleep 3
-adb shell input keyevent KEYCODE_BACK || true
-sleep 3
+# ---- the same stage with the card on, which is the other half of his acceptance ----
+# A fresh launch with the card in the intent, not a tap and a BACK: the BACK used to leave the
+# editor entirely and the "card" frame was the home screen.
+echo "--- the card on the stage, same starter clip ---"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+for i in $(seq 1 20); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+    echo "the card build's clip landed on the timeline after ${i}0s"
+    break
+  fi
+  sleep 3
+done
+sleep 8
 shoot shot-1d-card.png || FAILED=1
+[ -s shot-1d-card.png ] && { python3 .github/scripts/assert_not_blank.py shot-1d-card.png || FAILED=1; }
 cp shot-1d-card.png docs/screenshots/app-editor-card.png 2>/dev/null || true
 echo "--- what the editor says with the card on ---"
-texts | head -20
-echo "--- back to no card for the playback proof ---"
-tap_text "إضافة كارت" || true
-sleep 2
-tap_text "حذف الكارت من التايم لاين" || true
-sleep 2
-adb shell input keyevent KEYCODE_BACK || true
-sleep 2
+texts | head -26
+echo "--- a fresh no-card stage for the playback proof ---"
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 10
 
 echo "--- playback: a screen recording, three frames and the readout ---"
 BEFORE_TIME=$(texts time | head -3 | tr '\n' ' ')
@@ -336,7 +345,8 @@ done
 if [ -n "$LOGO_NEWEST" ] && [ "$LOGO_NEWEST" != "$BEFORE_LOGO" ]; then
   adb pull "$LOGO_NEWEST" exported-logo.mp4 >/dev/null 2>&1 || true
   if [ -s exported-logo.mp4 ]; then
-    ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 exported-logo.mp4 || true
+    # ffprobe is not installed on this runner; read the duration out of the file itself.
+    python3 -c "import struct;d=open('exported-logo.mp4','rb').read();i=d.find(b'mvhd');ts=struct.unpack('>I',d[i+12:i+16])[0];du=struct.unpack('>I',d[i+16:i+20])[0];print('logo export duration %.3fs'%(du/ts))" || true
     cp exported-logo.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true
     echo "logo export bytes: $(wc -c < exported-logo.mp4)"
   fi
