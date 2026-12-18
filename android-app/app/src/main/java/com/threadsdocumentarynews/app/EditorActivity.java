@@ -233,10 +233,13 @@ public final class EditorActivity extends Activity {
         body.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         body.setPadding(dp(6), dp(4), dp(6), dp(4));
         body.addView(buildPreviewColumn(), new LinearLayout.LayoutParams(-1, -1));
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.60f));
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.545f));
 
-        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.25f));
-        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.105f));
+        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.175f));
+        // Two full-width rows, exactly as the reference has them: sound, then text.
+        root.addView(buildAddRow("إضافة صوت", "صوتيات"), new LinearLayout.LayoutParams(-1, 0, 0.052f));
+        root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, 0, 0.052f));
+        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.13f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
         sheetScrim = new FrameLayout(this);
@@ -300,6 +303,36 @@ public final class EditorActivity extends Activity {
         status("جاهز. اختر وسائط ثم اضغط تصدير.");
     }
 
+    /** A full-width row that opens a sheet: «إضافة صوت» and «إضافة نص» in the reference. */
+    private LinearLayout buildAddRow(String label, String section) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(round(INERT, 8));
+        row.setPadding(dp(10), 0, dp(10), 0);
+        row.setOnClickListener(v -> openSheet(section));
+
+        TextView plus = new TextView(this);
+        plus.setText("\uFF0B");
+        plus.setTextSize(15);
+        plus.setTextColor(WHITE);
+        plus.setGravity(Gravity.CENTER);
+        row.addView(plus, new LinearLayout.LayoutParams(dp(28), -2));
+
+        TextView text = new TextView(this);
+        text.setText(label);
+        text.setTextSize(13);
+        text.setTextColor(WHITE);
+        text.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(text, new LinearLayout.LayoutParams(0, -1, 1f));
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.setMargins(dp(6), dp(2), dp(6), dp(2));
+        row.setLayoutParams(params);
+        return row;
+    }
+
     /**
      * The tools, along the bottom. Each one opens its own sheet over the editor, which is the shape
      * he described: press a tool at the bottom and a window opens over the picture.
@@ -312,13 +345,15 @@ public final class EditorActivity extends Activity {
         bar.setPadding(dp(4), dp(3), dp(4), dp(3));
 
         // Only the tools that do something are here: the ones with no code behind them are absent.
+        // The reference shows five tools, so there are five. Each maps to something that exists;
+        // «التراكب» lives inside «الخلفية» rather than adding a sixth item that is not in the picture.
         String[][] tools = {
-                {"\u25F1", "التراكب"}, {"\u25A6", "وسائط"}, {"\u2726", "الشات"},
-                {"\u266A", "صوتيات"}, {"\u270E", "نصوص"}, {"\u25D0", "تأثيرات"},
-                {"\u2692", "ضبط"}, {"\u2699", "إعدادات"},
+                {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
+                {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"},
         };
-        for (String[] tool : tools) {
-            final String section = tool[1];
+        String[] targets = {"التراكب", "وسائط", "الشات", "ضبط", "الخلفية"};
+        for (int t = 0; t < tools.length; t++) {
+            final String section = targets[t];
             LinearLayout cell = new LinearLayout(this);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
@@ -332,11 +367,11 @@ public final class EditorActivity extends Activity {
             cell.addView(icon, new LinearLayout.LayoutParams(-1, 0, 1f));
 
             TextView label = new TextView(this);
-            label.setText(section);
+            label.setText(tools[t][1]);
             label.setTextSize(11);
             label.setTextColor(MUTED);
             label.setGravity(Gravity.CENTER);
-            label.setMaxLines(1);
+            label.setMaxLines(2);
             cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
 
             bar.addView(cell, new LinearLayout.LayoutParams(0, -1, 1f));
@@ -782,6 +817,11 @@ public final class EditorActivity extends Activity {
                     if (cardOverlay != null) cardOverlay.invalidate();
                 }, "");
             }
+        } else if ("الخلفية".equals(section)) {
+            libraryBody.setText("خلفية الفيديو، والتراكب فوقها.");
+            addPickRow("التراكب: صورة فوق الفيديو", () -> showSection("التراكب"), "");
+            addPickRow("خلفية سادة", () -> { cardVisible = false; status("الكارت مقفول: الخلفية هي المقطع نفسه."); }, "");
+            addPickRow("رجّع الكارت", () -> { cardVisible = true; status("الكارت رجع في التصدير."); }, "");
         } else if ("التراكب".equals(section)) {
             // A layer over the clip: an image laid on the video, moved and scaled by hand. The export
             // composites it on the same canvas as the card, so what is placed here is what comes out.
