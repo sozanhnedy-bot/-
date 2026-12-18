@@ -330,10 +330,45 @@ public final class VideoExportRequest {
     public boolean isBreakingNews() { return breakingNews; }
     public int getColorPalette() { return colorPalette; }
 
+    /**
+     * The same request writing to a different file.
+     *
+     * It copies every field. Rebuilding the request from the main constructor reset the sticker,
+     * the card switch, the crossfade and the per-clip values, which is how an export that showed a
+     * logo on screen came out of the encoder without one, and how a project with no card still
+     * exported a card.
+     */
     public VideoExportRequest withOutputFile(File replacementOutputFile) {
-        return new VideoExportRequest(mediaUris, narrationUri, musicUri, headline, lowerThird,
-                ticker, replacementOutputFile, width, height, imageDurationSeconds,
-                musicGain, breakingNews, colorPalette);
+        return new VideoExportRequest(this, replacementOutputFile);
+    }
+
+    private VideoExportRequest(VideoExportRequest base, File outputFile) {
+        if (outputFile == null) throw new IllegalArgumentException("An output file is required.");
+        this.mediaUris = base.mediaUris;
+        this.narrationUri = base.narrationUri;
+        this.musicUri = base.musicUri;
+        this.headline = base.headline;
+        this.lowerThird = base.lowerThird;
+        this.ticker = base.ticker;
+        this.outputFile = outputFile;
+        this.width = base.width;
+        this.height = base.height;
+        this.imageDurationSeconds = base.imageDurationSeconds;
+        this.musicGain = base.musicGain;
+        this.breakingNews = base.breakingNews;
+        this.colorPalette = base.colorPalette;
+        this.clipSpecs = base.clipSpecs;
+        this.stickerUri = base.stickerUri;
+        this.stickerX = base.stickerX;
+        this.stickerY = base.stickerY;
+        this.stickerScale = base.stickerScale;
+        this.transitionMs = base.transitionMs;
+        this.cardVisible = base.cardVisible;
+        this.segmentCaptions = base.segmentCaptions;
+        this.segmentHeadlines = base.segmentHeadlines;
+        this.blendUri = base.blendUri;
+        this.blendMode = base.blendMode;
+        this.blendOpacity = base.blendOpacity;
     }
 
     /** The layer to mix over the whole piece, or null when the export has only one layer. */
