@@ -243,7 +243,15 @@ public final class EditorActivity extends Activity {
         sheetScrim.addView(sheetBody, sheetParams);
         screen.addView(sheetScrim, new FrameLayout.LayoutParams(-1, -1));
 
+        // Nothing in the editor takes focus on open: a focused field would slide the keyboard up
+        // over half a landscape screen before the person has done anything.
+        screen.setFocusableInTouchMode(true);
+        screen.requestFocus();
         setContentView(screen);
+        screen.post(() -> {
+            android.view.View focused = getCurrentFocus();
+            if (focused != null) focused.clearFocus();
+        });
         renderClips();
         status("جاهز. اختر وسائط ثم اضغط تصدير.");
     }
@@ -271,7 +279,7 @@ public final class EditorActivity extends Activity {
         close.setText("✕  إغلاق");
         close.setAllCaps(false);
         close.setTextColor(WHITE);
-        close.setTextSize(12);
+        close.setTextSize(14);
         close.setBackground(round(INERT, 8));
         close.setOnClickListener(v -> closeSheet());
         LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(-1, dp(30));
@@ -308,7 +316,7 @@ public final class EditorActivity extends Activity {
         studio.setText("الاستوديو");
         studio.setAllCaps(false);
         studio.setTextColor(WHITE);
-        studio.setTextSize(11);
+        studio.setTextSize(13);
         studio.setBackground(round(INERT, 8));
         studio.setOnClickListener(v -> startActivity(new Intent(EditorActivity.this, PortalActivity.class)));
         LinearLayout.LayoutParams studioParams = new LinearLayout.LayoutParams(dp(84), dp(30));
@@ -318,7 +326,7 @@ public final class EditorActivity extends Activity {
         TextView undoTop = new TextView(this);
         undoTop.setText("تراجع");
         undoTop.setTextColor(WHITE);
-        undoTop.setTextSize(12);
+        undoTop.setTextSize(14);
         undoTop.setGravity(Gravity.CENTER);
         undoTop.setBackground(round(INERT, 8));
         undoTop.setOnClickListener(v -> undoStep());
@@ -326,7 +334,7 @@ public final class EditorActivity extends Activity {
         TextView redoTop = new TextView(this);
         redoTop.setText("إعادة");
         redoTop.setTextColor(WHITE);
-        redoTop.setTextSize(12);
+        redoTop.setTextSize(14);
         redoTop.setGravity(Gravity.CENTER);
         redoTop.setBackground(round(INERT, 8));
         redoTop.setOnClickListener(v -> redoStep());
@@ -335,7 +343,7 @@ public final class EditorActivity extends Activity {
         TextView title = new TextView(this);
         title.setText("مشروعي - ترند وثائقي  ·  محفوظ");
         title.setTextColor(WHITE);
-        title.setTextSize(17);
+        title.setTextSize(18);
         title.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, -1, 1f);
         titleParams.setMargins(dp(8), 0, dp(8), 0);
@@ -346,7 +354,7 @@ public final class EditorActivity extends Activity {
         format.setText(outputW + "×" + outputH + "   30fps");
         format.setOnClickListener(v -> cycleRatio());
         format.setTextColor(MUTED);
-        format.setTextSize(13);
+        format.setTextSize(14);
         format.setGravity(Gravity.CENTER);
         format.setBackground(round(INERT, 8));
         format.setPadding(dp(8), 0, dp(8), 0);
@@ -356,7 +364,7 @@ public final class EditorActivity extends Activity {
         export.setText("تصدير");
         export.setAllCaps(false);
         export.setTextColor(DARK);
-        export.setTextSize(15);
+        export.setTextSize(16);
         export.setTextColor(DARK);
         export.setBackground(glowBg(ACCENT, 9));
         export.setOnClickListener(v -> export());
@@ -391,14 +399,14 @@ public final class EditorActivity extends Activity {
         pick.setText("اختيار صور وفيديوهات");
         pick.setAllCaps(false);
         pick.setTextColor(DARK);
-        pick.setTextSize(13);
+        pick.setTextSize(14);
         pick.setBackground(round(GOLD, 9));
         pick.setOnClickListener(v -> openPicker());
         body.addView(pick, new LinearLayout.LayoutParams(-1, dp(32)));
 
         clipCount = new TextView(this);
         clipCount.setTextColor(GOLD);
-        clipCount.setTextSize(13);
+        clipCount.setTextSize(14);
         body.addView(clipCount);
 
         ScrollView scroll = new ScrollView(this);
@@ -406,7 +414,7 @@ public final class EditorActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         libraryBody = new TextView(this);
         libraryBody.setTextColor(MUTED);
-        libraryBody.setTextSize(13);
+        libraryBody.setTextSize(14);
         content.addView(libraryBody);
         libraryControls = new LinearLayout(this);
         libraryControls.setOrientation(LinearLayout.VERTICAL);
@@ -432,13 +440,13 @@ public final class EditorActivity extends Activity {
                 TextView name = new TextView(this);
                 name.setText(preset);
                 name.setTextColor(WHITE);
-                name.setTextSize(13);
+                name.setTextSize(14);
                 name.setGravity(Gravity.CENTER);
                 tile.addView(name, new FrameLayout.LayoutParams(-1, -1));
                 TextView badge = new TextView(this);
                 badge.setText(PRESET_LENGTHS[row + col]);
                 badge.setTextColor(WHITE);
-                badge.setTextSize(9);
+                badge.setTextSize(12);
                 badge.setGravity(Gravity.CENTER);
                 badge.setBackground(round(Color.argb(180, 0, 0, 0), 5));
                 FrameLayout.LayoutParams badgeParams = new FrameLayout.LayoutParams(dp(38), dp(16));
@@ -470,7 +478,7 @@ public final class EditorActivity extends Activity {
                 tabButton.setText(tabName);
                 tabButton.setAllCaps(false);
                 tabButton.setTextColor(WHITE);
-                tabButton.setTextSize(12);
+                tabButton.setTextSize(14);
                 tabButton.setBackground(round(tabName.equals(libraryTab) ? GOLD : INERT, 8));
                 tabButton.setOnClickListener(v -> { libraryTab = tabName; showSection("وسائط"); });
                 LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(0, dp(28), 1f);
@@ -487,7 +495,7 @@ public final class EditorActivity extends Activity {
                 chipButton.setText(chipName);
                 chipButton.setAllCaps(false);
                 chipButton.setTextColor(WHITE);
-                chipButton.setTextSize(11);
+                chipButton.setTextSize(13);
                 chipButton.setBackground(round(chipName.equals(mediaFilter) ? GOLD : INERT, 7));
                 chipButton.setOnClickListener(v -> { mediaFilter = chipName; showSection("وسائط"); });
                 LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(0, dp(26), 1f);
@@ -499,13 +507,13 @@ public final class EditorActivity extends Activity {
             TextView imageHead = new TextView(this);
             imageHead.setText("اعمل صورة بكلامك");
             imageHead.setTextColor(MUTED);
-            imageHead.setTextSize(13);
+            imageHead.setTextSize(14);
             libraryControls.addView(imageHead);
             final android.widget.EditText promptField = new android.widget.EditText(this);
             promptField.setHint("اكتب الصورة اللي عايزها");
             promptField.setTextColor(WHITE);
             promptField.setHintTextColor(MUTED);
-            promptField.setTextSize(14);
+            promptField.setTextSize(15);
             promptField.setSingleLine(true);
             promptField.setBackground(round(INERT, 10));
             libraryControls.addView(promptField, new LinearLayout.LayoutParams(-1, dp(36)));
@@ -514,7 +522,7 @@ public final class EditorActivity extends Activity {
             libraryBody.setText("اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.");
             chatLog = new TextView(this);
             chatLog.setTextColor(WHITE);
-            chatLog.setTextSize(13);
+            chatLog.setTextSize(14);
             chatLog.setLineSpacing(dp(3), 1f);
             chatLog.setTextIsSelectable(true);
             libraryControls.addView(chatLog);
@@ -525,7 +533,7 @@ public final class EditorActivity extends Activity {
             chatField.setHint("اعمل لي سكريبت عن…");
             chatField.setTextColor(WHITE);
             chatField.setHintTextColor(MUTED);
-            chatField.setTextSize(14);
+            chatField.setTextSize(15);
             // Enter sends the order. The field used to be multi-line with no IME action, so the only
             // way to send was to tap a button that sat under the keyboard - which is what the emulator
             // harness could never hit, and what a person with the keyboard open cannot see either.
@@ -569,7 +577,7 @@ public final class EditorActivity extends Activity {
             stockField.setHint("اكتب الموضوع: شارع في القاهرة بالليل");
             stockField.setTextColor(WHITE);
             stockField.setHintTextColor(MUTED);
-            stockField.setTextSize(13);
+            stockField.setTextSize(14);
             stockField.setSingleLine(true);
             stockField.setBackground(round(INERT, 10));
             libraryControls.addView(stockField, new LinearLayout.LayoutParams(-1, dp(36)));
@@ -670,12 +678,12 @@ public final class EditorActivity extends Activity {
         TextView head = new TextView(this);
         head.setText(label);
         head.setTextColor(MUTED);
-        head.setTextSize(10);
+        head.setTextSize(12);
         libraryControls.addView(head);
         android.widget.EditText field = new android.widget.EditText(this);
         field.setText(value);
         field.setTextColor(WHITE);
-        field.setTextSize(11);
+        field.setTextSize(13);
         field.setSingleLine(true);
         field.setBackground(round(INERT, 10));
         field.addTextChangedListener(new android.text.TextWatcher() {
@@ -694,10 +702,16 @@ public final class EditorActivity extends Activity {
         b.setText(note == null || note.isEmpty() ? label : label + " · " + note);
         b.setAllCaps(false);
         b.setTextColor(WHITE);
-        b.setTextSize(12);
+        b.setTextSize(14);
         b.setBackground(round(INERT, 7));
         b.setOnClickListener(v -> action.run());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
+        // 44dp: the Android minimum for a touch target, and enough height for Arabic ascenders
+        // and descenders at 13sp, which a 32dp row clipped.
+        b.setSingleLine(false);
+        b.setMaxLines(2);
+        b.setEllipsize(null);
+        b.setPadding(dp(6), dp(2), dp(6), dp(2));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(44));
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
         return b;
@@ -1114,12 +1128,12 @@ public final class EditorActivity extends Activity {
         TextView credit = new TextView(this);
         credit.setText(item.optString("credit_line", ""));
         credit.setTextColor(MUTED);
-        credit.setTextSize(11);
+        credit.setTextSize(13);
         column.addView(credit);
         TextView use = new TextView(this);
         use.setText("استخدم الصورة");
         use.setTextColor(WHITE);
-        use.setTextSize(12);
+        use.setTextSize(14);
         use.setGravity(Gravity.CENTER);
         use.setBackground(round(GOLD, 8));
         column.addView(use, new LinearLayout.LayoutParams(-1, dp(30)));
@@ -1371,7 +1385,7 @@ public final class EditorActivity extends Activity {
 
         Button play = new Button(this);
         play.setText("▶");
-        play.setTextSize(16);
+        play.setTextSize(17);
         play.setTextColor(WHITE);
         play.setBackground(round(Color.argb(170, 0, 0, 0), 40));
         play.setOnClickListener(v -> playFirst());
@@ -1409,7 +1423,7 @@ public final class EditorActivity extends Activity {
         prev.setText("⏮");
         prev.setAllCaps(false);
         prev.setTextColor(WHITE);
-        prev.setTextSize(14);
+        prev.setTextSize(15);
         prev.setBackground(round(INERT, 8));
         prev.setOnClickListener(v -> stepClip(-1));
         transport.addView(prev, new LinearLayout.LayoutParams(dp(42), dp(30)));
@@ -1417,21 +1431,21 @@ public final class EditorActivity extends Activity {
         next.setText("⏭");
         next.setAllCaps(false);
         next.setTextColor(WHITE);
-        next.setTextSize(14);
+        next.setTextSize(15);
         next.setBackground(round(INERT, 8));
         next.setOnClickListener(v -> stepClip(1));
         transport.addView(next, new LinearLayout.LayoutParams(dp(42), dp(30)));
         Button volDown = new Button(this);
         volDown.setText("🔉");
         volDown.setAllCaps(false);
-        volDown.setTextSize(13);
+        volDown.setTextSize(14);
         volDown.setBackground(round(INERT, 8));
         volDown.setOnClickListener(v -> nudgeMusic(-0.05f));
         transport.addView(volDown, new LinearLayout.LayoutParams(dp(40), dp(30)));
         Button volUp = new Button(this);
         volUp.setText("🔊");
         volUp.setAllCaps(false);
-        volUp.setTextSize(13);
+        volUp.setTextSize(14);
         volUp.setBackground(round(INERT, 8));
         volUp.setOnClickListener(v -> nudgeMusic(0.05f));
         transport.addView(volUp, new LinearLayout.LayoutParams(dp(40), dp(30)));
@@ -1439,7 +1453,7 @@ public final class EditorActivity extends Activity {
         ratioChip.setText("16:9");
         ratioChip.setAllCaps(false);
         ratioChip.setTextColor(WHITE);
-        ratioChip.setTextSize(12);
+        ratioChip.setTextSize(14);
         ratioChip.setPadding(0, 0, 0, 0);
         ratioChip.setMinWidth(0);
         ratioChip.setMinimumWidth(0);
@@ -1451,7 +1465,7 @@ public final class EditorActivity extends Activity {
         playButton.setText("▶");
         playButton.setAllCaps(false);
         playButton.setTextColor(DARK);
-        playButton.setTextSize(13);
+        playButton.setTextSize(14);
         playButton.setBackground(round(ACCENT, 8));
         playButton.setOnClickListener(v -> {
             togglePlay();
@@ -1462,14 +1476,14 @@ public final class EditorActivity extends Activity {
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
         transportInfo.setTextColor(MUTED);
-        transportInfo.setTextSize(12);
+        transportInfo.setTextSize(14);
         transportInfo.setGravity(Gravity.CENTER);
         transportTime = transportInfo;
         transport.addView(transportInfo, new LinearLayout.LayoutParams(0, -2, 1f));
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
-        statusText.setTextSize(11);
+        statusText.setTextSize(13);
         statusText.setGravity(Gravity.CENTER);
         column.addView(statusText, new LinearLayout.LayoutParams(-1, dp(16)));
         updateInfoLine();
@@ -1481,7 +1495,7 @@ public final class EditorActivity extends Activity {
         TextView head = new TextView(this);
         head.setText("الخصائص");
         head.setTextColor(WHITE);
-        head.setTextSize(15);
+        head.setTextSize(16);
         head.setGravity(Gravity.CENTER);
         panel.addView(head);
 
@@ -1493,7 +1507,7 @@ public final class EditorActivity extends Activity {
             b.setText(name);
             b.setAllCaps(false);
             b.setTextColor(WHITE);
-            b.setTextSize(12);
+            b.setTextSize(14);
             b.setBackground(round(INERT, 8));
             b.setOnClickListener(v -> renderPropTab(name));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(30), 1f);
@@ -1509,7 +1523,7 @@ public final class EditorActivity extends Activity {
         shareButton = new TextView(this);
         shareButton.setText("مشاركة الفيديو");
         shareButton.setTextColor(DARK);
-        shareButton.setTextSize(14);
+        shareButton.setTextSize(15);
         shareButton.setGravity(Gravity.CENTER);
         shareButton.setBackground(round(GOLD, 8));
         shareButton.setVisibility(View.GONE);
@@ -1534,7 +1548,7 @@ public final class EditorActivity extends Activity {
                 ratioButton.setText(RATIO_NAMES[r]);
                 ratioButton.setAllCaps(false);
                 ratioButton.setTextColor(WHITE);
-                ratioButton.setTextSize(11);
+                ratioButton.setTextSize(13);
                 ratioButton.setBackground(round(outputW == RATIO_SIZES[r][0] && outputH == RATIO_SIZES[r][1] ? GOLD : INERT, 8));
                 ratioButton.setOnClickListener(v -> setRatio(index));
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(0, dp(28), 1f);
@@ -1574,7 +1588,7 @@ public final class EditorActivity extends Activity {
         TextView title = new TextView(this);
         title.setText(text);
         title.setTextColor(MUTED);
-        title.setTextSize(12);
+        title.setTextSize(14);
         title.setPadding(0, dp(6), 0, dp(2));
         propBody.addView(title);
     }
@@ -1586,13 +1600,13 @@ public final class EditorActivity extends Activity {
         TextView name = new TextView(this);
         name.setText(label);
         name.setTextColor(WHITE);
-        name.setTextSize(12);
+        name.setTextSize(14);
         row.addView(name, new LinearLayout.LayoutParams(0, dp(30), 1f));
         Button plusButton = new Button(this);
         plusButton.setText("+");
         plusButton.setAllCaps(false);
         plusButton.setTextColor(WHITE);
-        plusButton.setTextSize(13);
+        plusButton.setTextSize(14);
         plusButton.setBackground(round(INERT, 8));
         plusButton.setOnClickListener(v -> plus.run());
         row.addView(plusButton, new LinearLayout.LayoutParams(dp(38), dp(28)));
@@ -1600,7 +1614,7 @@ public final class EditorActivity extends Activity {
         minusButton.setText("−");
         minusButton.setAllCaps(false);
         minusButton.setTextColor(WHITE);
-        minusButton.setTextSize(13);
+        minusButton.setTextSize(14);
         minusButton.setBackground(round(INERT, 8));
         minusButton.setOnClickListener(v -> minus.run());
         row.addView(minusButton, new LinearLayout.LayoutParams(dp(38), dp(28)));
@@ -1710,20 +1724,20 @@ public final class EditorActivity extends Activity {
         zero.setGravity(Gravity.CENTER);
         zero.setPadding(0, 0, 0, 0);
         zero.setTextColor(MUTED);
-        zero.setTextSize(11);
+        zero.setTextSize(13);
         TextView end = new TextView(this);
         end.setText("00:05");
         end.setGravity(Gravity.CENTER);
         end.setPadding(0, 0, 0, 0);
         end.setTextColor(MUTED);
-        end.setTextSize(11);
+        end.setTextSize(13);
         end.setGravity(Gravity.END);
         ruler.addView(zero, new LinearLayout.LayoutParams(-2, -2));
         for (String tick : new String[]{"00:02", "00:03", "00:04"}) {
             TextView label = new TextView(this);
             label.setText(tick);
             label.setTextColor(MUTED);
-            label.setTextSize(11);
+            label.setTextSize(13);
             label.setGravity(Gravity.CENTER);
             ruler.addView(label, new LinearLayout.LayoutParams(0, -2, 1f));
         }
@@ -1739,7 +1753,7 @@ public final class EditorActivity extends Activity {
             TextView name = new TextView(this);
             name.setText(TRACKS[i]);
             name.setTextColor(WHITE);
-            name.setTextSize(11);
+            name.setTextSize(13);
             name.setGravity(Gravity.CENTER);
             name.setBackground(round(INERT, 5));
             line.addView(name, new LinearLayout.LayoutParams(dp(46), dp(18)));
@@ -1748,7 +1762,7 @@ public final class EditorActivity extends Activity {
             lock.setText("قفل");
         lock.setGravity(Gravity.CENTER);
         lock.setPadding(0, 0, 0, 0);
-            lock.setTextSize(10);
+            lock.setTextSize(12);
             lock.setBackground(round(INERT, 6));
             lock.setOnClickListener(v -> toggleLock(track));
             line.addView(lock, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1765,7 +1779,7 @@ public final class EditorActivity extends Activity {
                 eye.setText("عرض");
         eye.setGravity(Gravity.CENTER);
         eye.setPadding(0, 0, 0, 0);
-                eye.setTextSize(10);
+                eye.setTextSize(12);
                 eye.setBackground(round(INERT, 6));
                 eye.setOnClickListener(v -> toggleCardVisible());
                 line.addView(eye, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1775,7 +1789,7 @@ public final class EditorActivity extends Activity {
                 mute.setText("كتم");
         mute.setGravity(Gravity.CENTER);
         mute.setPadding(0, 0, 0, 0);
-                mute.setTextSize(10);
+                mute.setTextSize(12);
                 mute.setBackground(round(INERT, 6));
                 mute.setOnClickListener(v -> toggleTrackMute(track));
                 line.addView(mute, new LinearLayout.LayoutParams(dp(30), dp(18)));
@@ -1811,7 +1825,7 @@ public final class EditorActivity extends Activity {
         undoButton.setGravity(Gravity.CENTER);
         undoButton.setPadding(0, 0, 0, 0);
         undoButton.setTextColor(WHITE);
-        undoButton.setTextSize(12);
+        undoButton.setTextSize(14);
         undoButton.setBackground(round(INERT, 8));
         undoButton.setOnClickListener(v -> undoStep());
         tools.addView(undoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
@@ -1821,7 +1835,7 @@ public final class EditorActivity extends Activity {
         redoButton.setGravity(Gravity.CENTER);
         redoButton.setPadding(0, 0, 0, 0);
         redoButton.setTextColor(WHITE);
-        redoButton.setTextSize(12);
+        redoButton.setTextSize(14);
         redoButton.setBackground(round(INERT, 8));
         redoButton.setOnClickListener(v -> redoStep());
         tools.addView(redoButton, new LinearLayout.LayoutParams(dp(64), dp(26)));
@@ -1831,7 +1845,7 @@ public final class EditorActivity extends Activity {
         deleteClip.setGravity(Gravity.CENTER);
         deleteClip.setPadding(0, 0, 0, 0);
         deleteClip.setTextColor(DARK);
-        deleteClip.setTextSize(11);
+        deleteClip.setTextSize(13);
         deleteClip.setBackground(round(RED, 8));
         deleteClip.setOnClickListener(v -> deleteSelectedClip());
         tools.addView(deleteClip, new LinearLayout.LayoutParams(dp(110), dp(26)));
@@ -1841,7 +1855,7 @@ public final class EditorActivity extends Activity {
         moveLeft.setGravity(Gravity.CENTER);
         moveLeft.setPadding(0, 0, 0, 0);
         moveLeft.setTextColor(WHITE);
-        moveLeft.setTextSize(11);
+        moveLeft.setTextSize(13);
         moveLeft.setBackground(round(INERT, 8));
         moveLeft.setOnClickListener(v -> moveSelected(-1));
         tools.addView(moveLeft, new LinearLayout.LayoutParams(dp(44), dp(26)));
@@ -1851,7 +1865,7 @@ public final class EditorActivity extends Activity {
         moveRight.setGravity(Gravity.CENTER);
         moveRight.setPadding(0, 0, 0, 0);
         moveRight.setTextColor(WHITE);
-        moveRight.setTextSize(11);
+        moveRight.setTextSize(13);
         moveRight.setBackground(round(INERT, 8));
         moveRight.setOnClickListener(v -> moveSelected(1));
         tools.addView(moveRight, new LinearLayout.LayoutParams(dp(44), dp(26)));
@@ -1861,7 +1875,7 @@ public final class EditorActivity extends Activity {
         shorter.setGravity(Gravity.CENTER);
         shorter.setPadding(0, 0, 0, 0);
         shorter.setTextColor(WHITE);
-        shorter.setTextSize(11);
+        shorter.setTextSize(13);
         shorter.setBackground(round(INERT, 8));
         shorter.setOnClickListener(v -> trimSelected(-1000L));
         tools.addView(shorter, new LinearLayout.LayoutParams(dp(72), dp(26)));
@@ -1871,7 +1885,7 @@ public final class EditorActivity extends Activity {
         startBack.setGravity(Gravity.CENTER);
         startBack.setPadding(0, 0, 0, 0);
         startBack.setTextColor(WHITE);
-        startBack.setTextSize(11);
+        startBack.setTextSize(13);
         startBack.setBackground(round(INERT, 8));
         startBack.setOnClickListener(v -> moveStart(-1000L));
         tools.addView(startBack, new LinearLayout.LayoutParams(dp(74), dp(26)));
@@ -1881,7 +1895,7 @@ public final class EditorActivity extends Activity {
         startForward.setGravity(Gravity.CENTER);
         startForward.setPadding(0, 0, 0, 0);
         startForward.setTextColor(WHITE);
-        startForward.setTextSize(11);
+        startForward.setTextSize(13);
         startForward.setBackground(round(INERT, 8));
         startForward.setOnClickListener(v -> moveStart(1000L));
         tools.addView(startForward, new LinearLayout.LayoutParams(dp(74), dp(26)));
@@ -1891,7 +1905,7 @@ public final class EditorActivity extends Activity {
         longer.setGravity(Gravity.CENTER);
         longer.setPadding(0, 0, 0, 0);
         longer.setTextColor(WHITE);
-        longer.setTextSize(11);
+        longer.setTextSize(13);
         longer.setBackground(round(INERT, 8));
         longer.setOnClickListener(v -> trimSelected(1000L));
         tools.addView(longer, new LinearLayout.LayoutParams(dp(72), dp(26)));
@@ -2914,7 +2928,7 @@ public final class EditorActivity extends Activity {
             TextView label = new TextView(this);
             label.setText("مقطع " + (i + 1));
             label.setTextColor(WHITE);
-            label.setTextSize(11);
+            label.setTextSize(13);
             label.setGravity(Gravity.CENTER);
             label.setBackground(round(Color.argb(150, 0, 0, 0), 5));
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, dp(18));
@@ -2942,7 +2956,7 @@ public final class EditorActivity extends Activity {
             TextView add = new TextView(this);
             add.setText("جرّب بمقطع عيّنة");
             add.setTextColor(WHITE);
-            add.setTextSize(11);
+            add.setTextSize(13);
             add.setGravity(Gravity.CENTER);
             add.setBackground(round(ACCENT, 6));
             add.setOnClickListener(v -> addStarterClip());
@@ -2955,7 +2969,7 @@ public final class EditorActivity extends Activity {
             TextView block = new TextView(this);
             block.setText(clipName(i) + " · " + String.format(Locale.US, "%.1fث", clipDurationMs(i) / 1000f));
             block.setTextColor(WHITE);
-            block.setTextSize(11);
+            block.setTextSize(13);
             block.setGravity(Gravity.CENTER);
             block.setBackground(round(i == selectedClip ? GOLD : Color.rgb(64, 96, 150), 6));
             final int index = i;
@@ -2973,7 +2987,7 @@ public final class EditorActivity extends Activity {
         TextView more = new TextView(this);
         more.setText("+ مقطع");
         more.setTextColor(WHITE);
-        more.setTextSize(11);
+        more.setTextSize(13);
         more.setGravity(Gravity.CENTER);
         more.setBackground(round(INERT, 6));
         more.setOnClickListener(v -> addStarterClip());

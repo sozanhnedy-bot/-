@@ -1,6 +1,8 @@
 <resources>
     <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:fontFamily">sans</item>
+        <!-- No forced font family. "sans" is a Latin-first face, so Arabic fell back to Noto Naskh at
+             9-13sp and read thin and clipped. The system picks the right Arabic face by itself. -->
+        <item name="android:textDirection">locale</item>
         <item name="android:colorAccent">#C56C52</item>
         <item name="android:statusBarColor">#14283F</item>
         <item name="android:navigationBarColor">#14283F</item>
