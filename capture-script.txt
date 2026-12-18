@@ -1,3 +1,4 @@
+# target: .github/scripts/capture_editor.sh
 #!/usr/bin/env bash
 # Boots nothing itself: the emulator is already up when this runs. Installs the debug APK,
 # launches the real EditorActivity, photographs it, and refuses to pass on a blank shot or a
