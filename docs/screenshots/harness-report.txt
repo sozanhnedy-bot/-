@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     3d1ca6761d35eda9811aa99ea65105f94e550677cb74efd022ece371b6f66446
-APK sha256 on device: 3d1ca6761d35eda9811aa99ea65105f94e550677cb74efd022ece371b6f66446
+APK sha256 built:     f3e2b51d51d239a912ccd00bf418af1f227660bcd156f229caa9e9a06286dc6e
+APK sha256 on device: f3e2b51d51d239a912ccd00bf418af1f227660bcd156f229caa9e9a06286dc6e
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 4461
-WaitTime: 4489
+TotalTime: 3478
+WaitTime: 3499
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (127791 bytes)
+captured shot-1-launch.png on attempt 1 (126047 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -38,25 +38,25 @@ captured shot-1-launch.png on attempt 1 (127791 bytes)
 ⚙
 إعدادات الفيديو
 ◉
-logcat-launch.txt: no FATAL EXCEPTION in 12324 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 11937 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4420
-WaitTime: 4480
+TotalTime: 3083
+WaitTime: 3086
 Complete
 in front: EditorActivity
 waiting for the app's own clip to be generated
-captured shot-1b-editor.png on attempt 1 (126678 bytes)
+captured shot-1b-editor.png on attempt 1 (122863 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- the app's own clip on the device ---
 total 220
--rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-18 18:48 starter-clip.mp4
+-rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-18 19:11 starter-clip.mp4
 --- what the player was handed, and whether it could read it ---
-12-18 18:48:44.093  4750  4750 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-18 18:48:44.310  4750  4750 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-18 19:11:45.765  4736  4736 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-18 19:11:45.852  4736  4736 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- every text on the editor screen ---
 ✕
 ⌕
@@ -86,15 +86,15 @@ total 220
 ▨
 الخلفية
 --- playback: a screen recording, three frames and the readout ---
-captured shot-2a-before.png on attempt 1 (126678 bytes)
+captured shot-2a-before.png on attempt 1 (122863 bytes)
 tapping ▶ at 522,1360
-captured shot-2b-playing.png on attempt 1 (127517 bytes)
-captured shot-2c-later.png on attempt 1 (127517 bytes)
+captured shot-2b-playing.png on attempt 1 (122165 bytes)
+captured shot-2c-later.png on attempt 1 (122165 bytes)
 --- the player's own line after play ---
-12-18 18:48:44.310  4750  4750 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-18 18:49:32.603  4750  4750 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
+12-18 19:11:45.852  4736  4736 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-18 19:12:44.362  4736  4736 I WorldNewsEditor: play pressed: visible=true size=420x236 playing=true position=0
 .github/scripts/capture_editor.sh: line 194: ffprobe: command not found
-recording bytes: 257925
+recording bytes: 301141
 ::warning::no control with the text ■ on screen
 tapping ▶ at 522,1360
 readout before: 00:00 / 00:03 00:00 00:03 
@@ -103,22 +103,22 @@ readout 4s in:  00:03 / 00:03 00:00 00:03
 playback: shot-2a-before.png and shot-2b-playing.png differ, so the picture moved
 ::warning::shot-2b-playing.png and shot-2c-later.png are identical, so the picture did not move
 PLAYBACK PROVEN: the preview produced different pictures while playing
-/tmp/sample.mp4: 1 file pushed, 0 skipped. 6.3 MB/s (335892 bytes in 0.051s)
--rw-r--r-- 1 shell ext_data_rw 335892 2026-12-18 18:50 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+/tmp/sample.mp4: 1 file pushed, 0 skipped. 66.7 MB/s (335892 bytes in 0.005s)
+-rw-r--r-- 1 shell ext_data_rw 335892 2026-12-18 19:13 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2719
-WaitTime: 2903
+TotalTime: 2211
+WaitTime: 2214
 Complete
 in front: EditorActivity
-captured shot-1c-export-editor.png on attempt 1 (111152 bytes)
+captured shot-1c-export-editor.png on attempt 1 (110782 bytes)
 --- export ---
 newest export before: none
 tapping تصدير at 170,208
-the export appeared on attempt 8: /sdcard/Movies/World News/world-news-1797619833558.mp4
-captured shot-3-export.png on attempt 1 (118771 bytes)
+the export appeared on attempt 6: /sdcard/Movies/World News/world-news-1797621241452.mp4
+captured shot-3-export.png on attempt 1 (118457 bytes)
 codec_name=h264
 codec_type=video
 width=1920
@@ -128,14 +128,14 @@ codec_type=audio
 duration=6.000000
 size=1347173
 exported bytes: 1347173
-exported file name on the device: /sdcard/Movies/World News/world-news-1797619833558.mp4
-exported file written at: 2026-12-18T18:51:09Z
+exported file name on the device: /sdcard/Movies/World News/world-news-1797621241452.mp4
+exported file written at: 2026-12-18T19:14:27Z
 --- the app's own export line ---
-12-18 18:51:08.472  6890  6890 I WorldNewsEditor: تم التصدير (1.3 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-18 19:14:26.153  6420  6420 I WorldNewsEditor: تم التصدير (1.3 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- tool sheets ---
 tapping الخلفية at 117,2308
-captured shot-4-tools.png on attempt 1 (128992 bytes)
+captured shot-4-tools.png on attempt 1 (128433 bytes)
 tapping التراكب: صورة فوق الفيديو at 533,633
-captured shot-5-overlay.png on attempt 1 (128259 bytes)
+captured shot-5-overlay.png on attempt 1 (127752 bytes)
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 2127 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 1343 log lines.
