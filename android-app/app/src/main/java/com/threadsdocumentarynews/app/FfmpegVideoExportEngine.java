@@ -242,7 +242,13 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                         previous = "v" + input.index;
                         continue;
                     }
-                    long offsetMs = cumulativeMs - transitionMs * (k + 1L);
+                    // The crossfade starts one transition before the next clip's own start, so the
+                    // offset is the length of everything before this clip minus one transition per
+                    // join so far. cumulativeMs already includes this clip, so take it back out:
+                    // offset(k) = sum(d0..d(k-1)) - D*k. The old form left this clip's length in and
+                    // pushed the offset past the end of the first clip, so ffmpeg blended nothing and
+                    // the file came out one clip long: three 3.0s clips exported as 3.07s.
+                    long offsetMs = cumulativeMs - input.durationMs - transitionMs * (long) k;
                     if (offsetMs < 0L) offsetMs = 0L;
                     String out = (k == inputs.size() - 1) ? "vcat" : "xf" + k;
                     graph.append('[').append(previous).append("][v").append(input.index)
