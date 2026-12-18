@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     e433b07dbb55ea20c9dcb17fe41f3f90be351cd28c9a7cc0d0f978457583dc48
-APK sha256 on device: e433b07dbb55ea20c9dcb17fe41f3f90be351cd28c9a7cc0d0f978457583dc48
+APK sha256 built:     b087418f0e7e32f4fb99db8522f534bc54a387760be4d74d3f0b2c43ba98b50a
+APK sha256 on device: b087418f0e7e32f4fb99db8522f534bc54a387760be4d74d3f0b2c43ba98b50a
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 3056
-WaitTime: 3091
+TotalTime: 3193
+WaitTime: 3204
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (127782 bytes)
+captured shot-1-launch.png on attempt 1 (126886 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -38,25 +38,25 @@ captured shot-1-launch.png on attempt 1 (127782 bytes)
 ⚙
 إعدادات الفيديو
 ◉
-logcat-launch.txt: no FATAL EXCEPTION in 11171 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 10119 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3943
-WaitTime: 3949
+TotalTime: 4311
+WaitTime: 4320
 Complete
 in front: EditorActivity
 waiting for the app's own clip to be generated
-captured shot-1b-editor.png on attempt 1 (124578 bytes)
+captured shot-1b-editor.png on attempt 1 (124498 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- the app's own clip on the device ---
 total 220
--rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-18 21:51 starter-clip.mp4
+-rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-18 22:04 starter-clip.mp4
 --- what the player was handed, and whether it could read it ---
-12-18 21:51:05.655  4739  4739 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-18 21:51:05.886  4739  4739 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-18 22:04:40.367  4928  4928 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-18 22:04:40.573  4928  4928 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- every text on the editor screen ---
 ✕
 ⌕
@@ -86,11 +86,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2499
-WaitTime: 2506
+TotalTime: 2590
+WaitTime: 2686
 Complete
 in front: EditorActivity
-captured shot-1d-card.png on attempt 1 (118744 bytes)
+captured shot-1d-card.png on attempt 1 (118245 bytes)
 shot-1d-card.png: 1080x2400, 25 distinct sampled colours
 --- what the editor says with the card on ---
 ✕
@@ -123,21 +123,21 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2084
-WaitTime: 2085
+TotalTime: 2012
+WaitTime: 2015
 Complete
 in front: EditorActivity
 --- playback: a screen recording, three frames and the readout ---
-captured shot-2a-before.png on attempt 1 (125361 bytes)
+captured shot-2a-before.png on attempt 1 (124257 bytes)
 tapping ▶ at 522,1278
-captured shot-2b-playing.png on attempt 1 (126264 bytes)
-captured shot-2c-later.png on attempt 1 (126264 bytes)
+captured shot-2b-playing.png on attempt 1 (125127 bytes)
+captured shot-2c-later.png on attempt 1 (125127 bytes)
 --- the player's own line after play ---
-12-18 21:52:01.653  6139  6139 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-18 21:53:14.818  6449  6449 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-18 21:53:29.994  6449  6449 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
+12-18 22:05:37.222  6190  6190 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-18 22:06:50.015  6426  6426 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-18 22:07:05.342  6426  6426 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
 .github/scripts/capture_editor.sh: line 225: ffprobe: command not found
-recording bytes: 290628
+recording bytes: 256607
 ::warning::no control with the text ■ on screen
 tapping ▶ at 522,1278
 readout before: 00:00 / 00:03 00:00 00:03 
@@ -150,37 +150,37 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2075
-WaitTime: 2078
+TotalTime: 2015
+WaitTime: 2016
 Complete
 in front: EditorActivity
-captured shot-1c-export-editor.png on attempt 1 (124896 bytes)
+captured shot-1c-export-editor.png on attempt 1 (124198 bytes)
 --- export ---
 newest export before: none
 tapping تصدير at 170,203
-the export appeared on attempt 4: /sdcard/Movies/World News/world-news-1797630849614.mp4
-captured shot-3-export.png on attempt 1 (142239 bytes)
+the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797631664268.mp4
+captured shot-3-export.png on attempt 1 (141512 bytes)
 .github/scripts/capture_editor.sh: line 291: ffprobe: command not found
 exported bytes: 743633
-exported file name on the device: /sdcard/Movies/World News/world-news-1797630849614.mp4
-exported file written at: 2026-12-18T21:54:25Z
+exported file name on the device: /sdcard/Movies/World News/world-news-1797631664268.mp4
+exported file written at: 2026-12-18T22:07:54Z
 --- the app's own export line ---
-12-18 21:54:20.788  6790  6790 I WorldNewsEditor: تم التصدير (0.7 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-18 22:07:54.016  6769  6769 I WorldNewsEditor: تم التصدير (0.7 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- the picker ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 1769
-WaitTime: 1774
+TotalTime: 1396
+WaitTime: 1418
 Complete
 in front: HomeActivity
 tapping فيديو جديد at 283,765
-captured shot-1p-picker.png on attempt 1 (185259 bytes)
+captured shot-1p-picker.png on attempt 1 (185134 bytes)
 --- what the picker shows ---
 مقاطع الفيديو
 الصور
-00:03  world-news-1797630849614.mp4
+00:03  world-news-1797631664268.mp4
 00:08  play.mp4
 مفيش اختيار
 إضافة
@@ -189,15 +189,14 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2236
-WaitTime: 2272
+TotalTime: 2394
+WaitTime: 2407
 Complete
 in front: EditorActivity
-captured shot-6-logo.png on attempt 1 (135873 bytes)
+captured shot-6-logo.png on attempt 1 (136240 bytes)
 --- the app's own line about the logo layer ---
-12-18 21:54:49.589  7121  7121 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
-12-18 21:54:49.630  7121  7121 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
---- which export engine ran, and did it load the sticker ---
+12-18 22:08:18.949  7079  7079 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-18 22:08:19.379  7079  7079 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- the overlay rows on the strip ---
 ✕
 ⌕
@@ -222,15 +221,19 @@ captured shot-6-logo.png on attempt 1 (135873 bytes)
 --- export with the logo, and keep the file ---
 tapping تصدير at 170,203
 the app finished the logo export after 20s
-the logo export appeared on attempt 1: /sdcard/Movies/World News/world-news-1797630907919.mp4
+the logo export appeared on attempt 1: /sdcard/Movies/World News/world-news-1797631717436.mp4
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
 ZeroDivisionError: division by zero
 logo export bytes: 743633
+--- what the app was asked to draw, which engine ran, and did the sticker load ---
+12-18 22:08:37.438  7079  7079 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.3 x=0.8 y=0.16
+12-18 22:08:48.043  7079  7079 I WorldNewsEditor: export engine fallback=false file=world-news-1797631717436.mp4
+12-18 22:08:48.044  7079  7079 I WorldNewsEditor: تم التصدير (0.7 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- tool sheets ---
 tapping الخلفية at 117,2246
-captured shot-4-tools.png on attempt 1 (132426 bytes)
+captured shot-4-tools.png on attempt 1 (132781 bytes)
 tapping التراكب: صورة فوق الفيديو at 533,633
-captured shot-5-overlay.png on attempt 1 (149424 bytes)
+captured shot-5-overlay.png on attempt 1 (149680 bytes)
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 2897 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 3047 log lines.
