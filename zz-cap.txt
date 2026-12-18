@@ -155,19 +155,23 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
   sudo apt-get update -qq >/dev/null 2>&1 || true
   sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
 fi
-# The clip is made by the app itself. Everything the harness tried before this put a file where
-# the app could not read it - the external data dir refused it with MediaPlayer error 1, and
-# run-as refused to copy into the app's cache at all. The app's own generator writes into its own
-# cache with its own hands, so the only question left is whether the player plays.
-adb shell rm -f /data/local/tmp/sample.mp4 || true
-adb shell run-as com.worldnews.newsapp rm -f cache/sample.mp4 || true
-SAMPLE="the app's own starter clip"
+# The clip this run hands the editor is the same 6-second file the earlier export was measured
+# on, so the file this run exports can be handed to a person and compared with that measurement.
+ffmpeg -y -loglevel error -f lavfi -i "testsrc=size=720x1280:rate=30:duration=6" \
+  -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=6" \
+  -pix_fmt yuv420p -c:v libx264 -preset ultrafast -c:a aac -shortest /tmp/sample.mp4 \
+  || echo "::error::could not make the sample clip"
+adb shell mkdir -p /sdcard/Android/data/com.worldnews.newsapp/files || true
+adb push /tmp/sample.mp4 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4 \
+  || echo "::error::could not push the sample clip"
+SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
+adb shell ls -l "$SAMPLE" || true
 
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+adb shell am start -W -n "$LAUNCHER" --esa clips "file://$SAMPLE" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
-sleep 18
+sleep 10
 if ! adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*EditorActivity"; then
   echo "::error::the editor is not in front after the clip launch"
   echo "--- crash buffer ---"
@@ -177,8 +181,8 @@ fi
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
-echo "--- the starter clip the app wrote ---"
-adb shell run-as com.worldnews.newsapp ls -l cache/starter/starter-clip.mp4 || true
+echo "--- the clip the editor was handed ---"
+adb shell ls -l "$SAMPLE" || true
 adb shell "content query --uri content://media/external/video/media --projection _id:_display_name" 2>/dev/null | head -3 || true
 echo "--- what the app says about the clip and the preview ---"
 adb logcat -d -s WorldNewsEditor | tail -25 || true
@@ -251,6 +255,10 @@ else
     ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height \
       -of default=noprint_wrappers=1 exported.mp4 || true
     echo "exported bytes: $(wc -c < exported.mp4)"
+    # The artefact itself, untouched, into the repo so it can be handed to a person.
+    cp exported.mp4 docs/screenshots/exported-proof.mp4 2>/dev/null || true
+    echo "exported file name on the device: $NEWEST"
+    echo "exported file written at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   else
     echo "::error::the export pulled to an empty file"
     FAILED=1
