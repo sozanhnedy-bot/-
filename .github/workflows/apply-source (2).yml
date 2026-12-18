@@ -1,0 +1,50 @@
+name: Apply staged source file
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_path:
+        description: Path in the repo to overwrite with the staged file
+        required: true
+        default: android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Copy the staged file over the target
+        run: |
+          set -e
+          # The upload page renames files, so nothing here depends on the staged name. There is
+          # exactly one .txt at the repo root; that is the file to apply.
+          # Newest staged copy wins, and requirements.txt is never a source file.
+          SRC=$(ls -1t *.txt 2>/dev/null | grep -v '^requirements.txt$' | head -1 || true)
+          echo "staged file: ${SRC:-none}"
+          test -n "$SRC"
+          TARGET="${{ inputs.target_path }}"
+          echo "target: $TARGET"
+          test -f "$TARGET"
+          cp "$SRC" "$TARGET"
+          rm -f EditorActivity*.txt
+          echo "target bytes: $(wc -c < "$TARGET")"
+          echo "first line: $(head -1 "$TARGET")"
+          echo "last line: $(tail -1 "$TARGET")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply the staged file to $TARGET"
+          git push origin HEAD:main
+      - name: Show what the tree looks like now
+        run: |
+          set -e
+          DIR=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          echo "--- $DIR ---"
+          ls -1 "$DIR"
+          echo "--- scripts ---"
+          ls -1 .github/scripts
