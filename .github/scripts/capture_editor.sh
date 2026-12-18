@@ -188,10 +188,12 @@ chat_order() {
   for _ in 1 2 3 4 5 6 7 8 9 10; do adb shell input keyevent 67 || true; done
   adb shell input text "$text" || true
   sleep 2
-  tap_text "ابعت" || { adb shell input keyevent 4 || true; sleep 2; adb shell input tap 1835 651 || true; }
-  sleep 3
+  # The keyboard covers the send button, so the UI dump cannot see it and every order after the
+  # first was silently unsent. Close the keyboard first, then press send by its own label.
   adb shell input keyevent 4 || true
   sleep 2
+  tap_text "ابعت" || adb shell input tap 1835 651 || true
+  sleep 4
   echo "--- sent: $text ---"
 }
 
