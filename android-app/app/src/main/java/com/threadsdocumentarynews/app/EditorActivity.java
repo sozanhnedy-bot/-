@@ -1642,15 +1642,8 @@ public final class EditorActivity extends Activity {
         cardOverlay = new CardOverlayView();
         frame.addView(cardOverlay, new FrameLayout.LayoutParams(-1, -1));
 
-        Button play = new Button(this);
-        play.setText("▶");
-        play.setTextSize(17);
-        play.setTextColor(WHITE);
-        play.setBackground(round(Color.argb(170, 0, 0, 0), 40));
-        play.setOnClickListener(v -> playFirst());
-        FrameLayout.LayoutParams playParams = new FrameLayout.LayoutParams(dp(48), dp(48));
-        playParams.gravity = Gravity.CENTER;
-        frame.addView(play, playParams);
+        // No play button is drawn over the preview: his picture has none, and the one that was
+        // here took every tap meant for the transport's play, so play looked dead.
 
         timeReadout = new TextView(this);
 
@@ -2302,11 +2295,36 @@ public final class EditorActivity extends Activity {
         while (clipHeadlines.size() < size) clipHeadlines.add("");
     }
 
+    /**
+     * The MIME type of a clip, including the ones this app writes itself. A generated sample clip,
+     * and anything handed in as a file path, has no content-resolver type at all, so the preview
+     * read it as a still picture: the player stayed hidden and play had nothing to start. That is
+     * why the picture never moved while the playhead did.
+     */
+    private String getTypeFor(Uri uri) {
+        if (uri == null) return null;
+        String type = null;
+        try {
+            type = getContentResolver().getType(uri);
+        } catch (Exception ignored) {
+            // A file uri has no provider behind it; the extension below is the answer.
+        }
+        if (type != null && type.startsWith("video/")) return type;
+        String name = uri.getLastPathSegment();
+        if (name == null) return type;
+        String lower = name.toLowerCase(Locale.US);
+        if (lower.endsWith(".mp4") || lower.endsWith(".m4v") || lower.endsWith(".mov")
+                || lower.endsWith(".webm") || lower.endsWith(".mkv") || lower.endsWith(".3gp")) {
+            return "video/mp4";
+        }
+        return type;
+    }
+
     /** Shows one clip in the preview. The clip that just landed is the one that must be shown. */
     private void showClip(int index) {
         if (clips.isEmpty() || index < 0 || index >= clips.size()) return;
         Uri uri = clips.get(index);
-        String type = getContentResolver().getType(uri);
+        String type = getTypeFor(uri);
         boolean video = type != null && type.startsWith("video/");
         previewStill.setVisibility(video ? View.GONE : View.VISIBLE);
         previewVideo.setVisibility(video ? View.VISIBLE : View.GONE);
@@ -2315,8 +2333,11 @@ public final class EditorActivity extends Activity {
             // sat on a black first frame. Seek in the prepared callback instead.
             previewVideo.setOnPreparedListener(mp -> {
                 previewVideo.seekTo(1);
+                // The surface's own size at the moment it prepares, not the frame's: a surface that
+                // prepares at zero size never delivers a frame and reports no error at all.
                 android.util.Log.i("WorldNewsEditor", "preview ready: " + mp.getVideoWidth() + "x"
-                        + mp.getVideoHeight() + " duration=" + mp.getDuration() + "ms");
+                        + mp.getVideoHeight() + " duration=" + mp.getDuration() + "ms surface="
+                        + previewVideo.getWidth() + "x" + previewVideo.getHeight());
             });
             previewVideo.setOnErrorListener((mp, what, extra) -> {
                 android.util.Log.w("WorldNewsEditor", "preview failed what=" + what + " extra=" + extra);
@@ -2404,7 +2425,9 @@ public final class EditorActivity extends Activity {
         // clip changed nothing on screen and read as a broken trim.
         long totalMs = clips.isEmpty() ? 0L : totalTimelineMs();
         long seconds = Math.max(0L, totalMs / 1000L);
-        String shown = "00:00 / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
+        long nowSeconds = Math.max(0L, playheadMs / 1000L);
+        String shown = String.format(Locale.US, "%02d:%02d", nowSeconds / 60, nowSeconds % 60)
+                + " / " + String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60);
         if (timeReadout != null) timeReadout.setText(shown);
         if (transportTime != null) transportTime.setText(shown);
     }
@@ -2470,6 +2493,15 @@ public final class EditorActivity extends Activity {
                 previewVideo.seekTo((int) Math.max(0L, playheadMs));
                 previewVideo.start();
             }
+            android.util.Log.i("WorldNewsEditor", "play pressed: visible="
+                    + (previewVideo.getVisibility() == View.VISIBLE) + " size="
+                    + previewVideo.getWidth() + "x" + previewVideo.getHeight()
+                    + " playing=" + previewVideo.isPlaying() + " position="
+                    + previewVideo.getCurrentPosition());
+        } else {
+            android.util.Log.w("WorldNewsEditor", "play pressed with no player on screen: visible="
+                    + (previewVideo != null && previewVideo.getVisibility() == View.VISIBLE)
+                    + " clips=" + clips.size());
         }
         tickHandler.post(tickRunnable);
     }

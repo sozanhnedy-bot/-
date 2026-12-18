@@ -188,7 +188,10 @@ BEFORE_TIME=$(texts time | head -3 | tr '\n' ' ')
 LABEL_BEFORE=$(texts | grep -m1 -E '^(▶|⏸)$' || true)
 shoot shot-2a-before.png || FAILED=1
 tap_text "▶" || FAILED=1
-sleep 2
+sleep 1
+echo "--- the player's own line after play ---"
+adb logcat -d -s WorldNewsEditor | grep -E "play pressed|preview ready|preview failed" | tail -5 || true
+sleep 1
 MID_TIME=$(texts time | head -3 | tr '\n' ' ')
 LABEL_PLAYING=$(texts | grep -m1 -E '^(▶|⏸)$' || true)
 shoot shot-2b-playing.png || FAILED=1
