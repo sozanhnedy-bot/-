@@ -26,6 +26,13 @@ def hasReleaseSigning = releaseKeystoreFile != null && !releaseKeystoreFile.trim
         && new File(releaseKeystoreFile.trim()).isFile()
         && releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null
 
+// The key is committed with the project, so every build is signed with the same certificate and
+// installs straight over the last one instead of demanding the old app be deleted first. The
+// environment variables still win when they are set, so nothing that worked before changes.
+def committedKeystore = new File(projectDir, 'world-news-signing.jks')
+def hasCommittedSigning = !hasReleaseSigning && committedKeystore.isFile()
+def signingReady = hasReleaseSigning || hasCommittedSigning
+
 android {
     namespace 'com.threadsdocumentarynews.app'
     compileSdk 35
@@ -39,6 +46,13 @@ android {
                 keyAlias releaseKeyAlias
                 keyPassword releaseKeyPassword
             }
+        } else if (hasCommittedSigning) {
+            release {
+                storeFile committedKeystore
+                storePassword 'worldnews2026'
+                keyAlias 'worldnews'
+                keyPassword 'worldnews2026'
+            }
         }
     }
 
@@ -46,8 +60,8 @@ android {
         applicationId 'com.worldnews.newsapp'
         minSdk 24
         targetSdk 35
-        versionCode 13
-        versionName '1.7.0'
+        versionCode 14
+        versionName '1.7.1'
         ndk { abiFilters 'arm64-v8a' }
         buildConfigField 'String', 'FIREBASE_API_KEY', asBuildConfigString(firebaseValue('firebase.apiKey', 'FIREBASE_API_KEY'))
         buildConfigField 'String', 'FIREBASE_APP_ID', asBuildConfigString(firebaseValue('firebase.appId', 'FIREBASE_APP_ID'))
@@ -61,10 +75,10 @@ android {
 
     buildTypes {
         debug {
-            if (hasReleaseSigning) signingConfig signingConfigs.release
+            if (signingReady) signingConfig signingConfigs.release
         }
         release {
-            if (hasReleaseSigning) signingConfig signingConfigs.release
+            if (signingReady) signingConfig signingConfigs.release
         }
     }
 
