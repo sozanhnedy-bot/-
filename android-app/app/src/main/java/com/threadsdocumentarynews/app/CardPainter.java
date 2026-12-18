@@ -46,7 +46,9 @@ public final class CardPainter {
     /** The measured card for this size and text, shared with anything that needs the window rect. */
     public static CardLayout cardFor(int width, int height, String headline, String caption) {
         CardLayout base = CardLayout.of(width, height);
-        String head = headline == null || headline.trim().isEmpty() ? "أخبار العالم" : headline;
+        // No sample headline: an empty field stays empty and holds its line, it does not fill itself
+        // in with someone else's words.
+        String head = headline == null || headline.trim().isEmpty() ? " " : headline;
         String lower = caption == null ? "" : caption.trim();
         StaticLayout headLayout = layout(head, base.textWidth(), base.headlineSize, base.headlineMaxLines, 0);
         StaticLayout capLayout = lower.isEmpty() ? null
@@ -66,7 +68,7 @@ public final class CardPainter {
      */
     public static RectF photoWindow(int width, int height, String headline, String caption) {
         if (width <= 0 || height <= 0) return new RectF();
-        String head = headline == null || headline.trim().isEmpty() ? "أخبار العالم" : headline;
+        String head = headline == null || headline.trim().isEmpty() ? " " : headline;
         String lower = caption == null ? "" : caption.trim();
         CardLayout base = CardLayout.of(width, height);
         StaticLayout headLayout = layout(head, base.textWidth(), base.headlineSize,
@@ -86,9 +88,10 @@ public final class CardPainter {
         int background = palette[0], card = palette[1], ink = palette[2];
         int accent = palette[3], footer = palette[4], soft = palette[5];
         float s = Math.min(width, height);
-        String head = headline == null || headline.trim().isEmpty() ? "أخبار العالم" : headline;
+        boolean headEmpty = headline == null || headline.trim().isEmpty();
+        String head = headEmpty ? " " : headline;
         String lower = caption == null ? "" : caption.trim();
-        String band = ticker == null || ticker.trim().isEmpty() ? "آخر التطورات" : ticker.trim();
+        String band = ticker == null ? "" : ticker.trim();
 
         CardLayout base = CardLayout.of(width, height);
         StaticLayout headLayout = layout(head, base.textWidth(), base.headlineSize, base.headlineMaxLines, ink);
@@ -157,15 +160,18 @@ public final class CardPainter {
         text.setTextSize(cardLayout.tickerSize);
         text.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         text.setTextAlign(Paint.Align.LEFT);
-        String moving = band + "   •   WORLD NEWS   •   ";
+        // An empty ticker is an empty band: the strip is part of the card, the words in it are his.
+        String moving = band.isEmpty() ? "" : band + "   •   WORLD NEWS   •   ";
         float textWidth = text.measureText(moving);
         float period = textWidth + cardLayout.tickerGap;
         float offset = VideoTransitionMath.tickerOffset(timeUs, period, s * 0.09f);
         float baseline = cardLayout.footerTop + (cardRect.bottom - cardLayout.footerTop) * 0.62f;
         RectF footerRect = new RectF(cardRect.left, cardLayout.footerTop, cardRect.right, cardRect.bottom);
         int layer = canvas.saveLayer(footerRect, null);
-        for (float x = cardRect.right - offset; x > cardRect.left - period; x -= period) {
-            canvas.drawText(moving, x, baseline, text);
+        if (!moving.isEmpty()) {
+            for (float x = cardRect.right - offset; x > cardRect.left - period; x -= period) {
+                canvas.drawText(moving, x, baseline, text);
+            }
         }
         Paint fade = new Paint();
         fade.setShader(new LinearGradient(footerRect.left, 0f, footerRect.right, 0f,

@@ -145,7 +145,8 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             // without zlib, so it has no PNG decoder at all: a PNG sequence reaches the image2 demuxer
             // as "Video: png, none: unspecified size" and never decodes. Raw video needs no codec.
             // No card means the clips are exported as they are, with no overlay input at all.
-            java.util.List<File> overlayFiles = request.isCardVisible()
+            // A sticker is a layer on its own: it has to reach the file whether or not the card is on.
+            java.util.List<File> overlayFiles = request.isCardVisible() || request.hasSticker()
                     ? renderSegmentOverlays(work, request, inputs, request.getTransitionMs())
                     : java.util.Collections.emptyList();
             progress(callback, 15);
@@ -571,7 +572,9 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 try {
                     java.util.List<String> headlines = request.getSegmentHeadlines();
                     String headline = headlines != null && i < headlines.size() ? headlines.get(i) : null;
-                    drawOverlay(bitmap, request, 0f, caption, headline);
+                    if (request.isCardVisible()) {
+                        drawOverlay(bitmap, request, 0f, caption, headline);
+                    }
                     if (sticker != null) drawSticker(new Canvas(bitmap), request, sticker);
                     byte[] pixels = new byte[width * height * 4];
                     bitmap.copyPixelsToBuffer(java.nio.ByteBuffer.wrap(pixels));
