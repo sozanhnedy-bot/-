@@ -170,9 +170,15 @@ adb logcat -d -s WorldNewsEditor | grep -E "player source|preview ready|preview 
 echo "--- every text on the editor screen ---"
 texts | head -30
 
-echo "--- playback: three frames and the transport readout ---"
+echo "--- playback: a screen recording, three frames and the readout ---"
 BEFORE_TIME=$(texts time | head -3 | tr '\n' ' ')
 shoot shot-2a-before.png || FAILED=1
+# A recording of the app itself playing, so the proof can be a video and not an argument about
+# two stills. It starts before the tap so the first frame is the paused screen.
+adb shell rm -f /sdcard/play.mp4 || true
+adb shell screenrecord --time-limit 9 --bit-rate 4000000 /sdcard/play.mp4 &
+RECORDER=$!
+sleep 1
 tap_text "▶" || FAILED=1
 sleep 2
 MID_TIME=$(texts time | head -3 | tr '\n' ' ')
@@ -182,6 +188,14 @@ LATE_TIME=$(texts time | head -3 | tr '\n' ' ')
 shoot shot-2c-later.png || FAILED=1
 echo "--- the player's own line after play ---"
 adb logcat -d -s WorldNewsEditor | grep -E "play pressed|preview ready|preview failed" | tail -6 || true
+wait "$RECORDER" 2>/dev/null || true
+adb pull /sdcard/play.mp4 playback.mp4 >/dev/null 2>&1 || echo "::warning::could not pull the screen recording"
+if [ -s playback.mp4 ]; then
+  ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height \
+    -of default=noprint_wrappers=1 playback.mp4 || true
+  echo "recording bytes: $(wc -c < playback.mp4)"
+  cp playback.mp4 docs/screenshots/playback-proof.mp4 2>/dev/null || true
+fi
 tap_text "■" || tap_text "▶" || true
 echo "readout before: ${BEFORE_TIME:-none}"
 echo "readout 2s in:  ${MID_TIME:-none}"
