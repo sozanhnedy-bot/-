@@ -1810,24 +1810,20 @@ public final class EditorActivity extends Activity {
         transport.setGravity(Gravity.CENTER_VERTICAL);
         // Undo and redo sit in the transport row, as they do in his picture: quiet, at the leading
         // edge, with play alone in the middle and nothing crowding it.
-        Button undoButton = new Button(this);
-        undoButton.setText("\u21B6");
-        undoButton.setAllCaps(false);
-        undoButton.setTextColor(WHITE);
-        undoButton.setTextSize(17);
-        undoButton.setBackground(round(INERT, 8));
-        undoButton.setOnClickListener(v -> undoStep());
-        transport.addView(undoButton, new LinearLayout.LayoutParams(dp(44), dp(32)));
-        Button redoButton = new Button(this);
-        redoButton.setText("\u21B7");
-        redoButton.setAllCaps(false);
-        redoButton.setTextColor(WHITE);
-        redoButton.setTextSize(17);
-        redoButton.setBackground(round(INERT, 8));
-        redoButton.setOnClickListener(v -> redoStep());
+        // The arrow characters rendered as a faint fallback shape and both buttons read as empty.
+        // They are drawn as line art now, at the same weight as the tool icons.
+        FrameLayout undoWrap = new FrameLayout(this);
+        undoWrap.setBackground(round(INERT, 8));
+        undoWrap.addView(new ArrowIcon(false), new FrameLayout.LayoutParams(-1, -1));
+        undoWrap.setOnClickListener(v -> undoStep());
+        transport.addView(undoWrap, new LinearLayout.LayoutParams(dp(44), dp(32)));
+        FrameLayout redoWrap = new FrameLayout(this);
+        redoWrap.setBackground(round(INERT, 8));
+        redoWrap.addView(new ArrowIcon(true), new FrameLayout.LayoutParams(-1, -1));
+        redoWrap.setOnClickListener(v -> redoStep());
         LinearLayout.LayoutParams redoParams = new LinearLayout.LayoutParams(dp(44), dp(32));
         redoParams.setMargins(dp(6), 0, 0, 0);
-        transport.addView(redoButton, redoParams);
+        transport.addView(redoWrap, redoParams);
 
         TextView leftSpacer = new TextView(this);
         transport.addView(leftSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
@@ -3352,7 +3348,9 @@ public final class EditorActivity extends Activity {
             badge.setPadding(dp(4), 0, dp(4), 0);
             FrameLayout.LayoutParams badgeParams =
                     new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
-            badgeParams.setMargins(dp(3), 0, 0, dp(3));
+            // Further in than it was: at 3dp the chip's own rounded outline cut the last letter
+            // of «3.0ث» at the tile's edge.
+            badgeParams.setMargins(dp(7), 0, 0, dp(7));
             chip.addView(badge, badgeParams);
 
             GradientDrawable edge = round(0x00000000, 7);
@@ -3485,7 +3483,9 @@ public final class EditorActivity extends Activity {
         edge.setStroke(dp(1), 0x66FFFFFF);
         chip.setBackground(edge);
         ImageView thumb = new ImageView(this);
-        thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        // Fit, not crop: the chip is small, and a cropped thumbnail cut the word in the picture
+        // down to «/ORLD NEW».
+        thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
         if (stickerBitmap != null) {
             thumb.setImageBitmap(stickerBitmap);
         } else if (stickerUri != null) {
@@ -3495,7 +3495,7 @@ public final class EditorActivity extends Activity {
                 // No picture is a blank chip, not a crash.
             }
         }
-        chip.addView(thumb, new LinearLayout.LayoutParams(dp(46), dp(28)));
+        chip.addView(thumb, new LinearLayout.LayoutParams(dp(56), dp(24)));
         TextView span = new TextView(this);
         span.setText("لآخر الفيديو");
         span.setTextColor(WHITE);
@@ -3695,6 +3695,33 @@ public final class EditorActivity extends Activity {
                     });
                 }
             }
+        }
+    }
+
+    /** Undo and redo, drawn: an arc with a head, at the weight of the tool icons. */
+    private final class ArrowIcon extends View {
+        private final boolean redo;
+        ArrowIcon(boolean redo) { super(EditorActivity.this); this.redo = redo; }
+        @Override protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight();
+            float cx = w / 2f, cy = h / 2f;
+            float r = Math.min(w, h) * 0.30f;
+            android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            paint.setStyle(android.graphics.Paint.Style.STROKE);
+            paint.setStrokeWidth(Math.max(2f, h * 0.08f));
+            paint.setColor(WHITE);
+            paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            android.graphics.RectF arc = new android.graphics.RectF(cx - r, cy - r, cx + r, cy + r);
+            float startDegrees = redo ? 200f : -70f;
+            canvas.drawArc(arc, startDegrees, 250f, false, paint);
+            float hx = cx + r * (float) Math.cos(Math.toRadians(startDegrees));
+            float hy = cy + r * (float) Math.sin(Math.toRadians(startDegrees));
+            android.graphics.Path head = new android.graphics.Path();
+            float dir = redo ? -1f : 1f;
+            head.moveTo(hx + dir * r * 0.55f, hy - r * 0.15f);
+            head.lineTo(hx, hy);
+            head.lineTo(hx - dir * r * 0.15f, hy + r * 0.55f);
+            canvas.drawPath(head, paint);
         }
     }
 

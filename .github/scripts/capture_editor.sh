@@ -319,68 +319,88 @@ texts | head -15
 adb shell input keyevent KEYCODE_BACK || true
 sleep 2
 
-# ---- the «التراكب» logo test: one image pinned above the picture, carried to the last frame ----
-echo "--- the overlay layer ---"
-adb shell am force-stop com.worldnews.newsapp || true
-adb logcat -c || true
-adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true --ez logo true || echo "am start reported a non-zero status"
-wait_activity EditorActivity || FAILED=1
-sleep 14
-shoot shot-6-logo.png || FAILED=1
-cp shot-6-logo.png docs/screenshots/app-overlay.png 2>/dev/null || true
-echo "--- the app's own line about the logo layer ---"
-adb logcat -d -s WorldNewsEditor | grep -E "logo layer|preview ready" | tail -4 || true
-
-echo "--- the overlay rows on the strip ---"
-texts | head -20
-
-echo "--- export with the logo, and keep the file ---"
-# Names only: the gallery folder is "World News", and a path with a space splits into two words
-# when the loop below walks it.
-BEFORE_LIST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
-tap_text "تصدير" || true
-# The app creates its output file when it starts writing, so a new name on the device is not a
-# finished file: wait for the app's own completion line before pulling anything.
-LOGO_DONE=0
-for i in $(seq 1 30); do
-  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -qE "تم التصدير|فشل التصدير"; then
-    echo "the app finished the logo export after $((i * 5))s"
-    LOGO_DONE=1
-    break
-  fi
-  sleep 5
-done
-if [ "$LOGO_DONE" != "1" ]; then
-  echo "::error::the app never reported a finished logo export"
-  FAILED=1
-fi
-LOGO_NEWEST=""
-for i in $(seq 1 24); do
-  NOW=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
-  LOGO_NEWEST=""
-  for cand in $NOW; do
-    if ! printf '%s\n' "$BEFORE_LIST" | grep -qx "$cand"; then LOGO_NEWEST="$cand"; break; fi
+# One export of one project, pulled and measured: the file, its size, its duration and its hash,
+# so "these two files differ" is shown with numbers instead of asserted.
+export_case() {
+  CASE_NAME="$1"
+  CASE_CARD="$2"
+  CASE_LOGO="$3"
+  EXTRAS="--ez starter true"
+  [ "$CASE_CARD" = "true" ] && EXTRAS="$EXTRAS --ez card true"
+  [ "$CASE_LOGO" = "true" ] && EXTRAS="$EXTRAS --ez logo true"
+  echo "=== export case $CASE_NAME (card=$CASE_CARD logo=$CASE_LOGO) ==="
+  adb shell am force-stop com.worldnews.newsapp || true
+  adb logcat -c || true
+  adb shell am start -W -n "$LAUNCHER" $EXTRAS || echo "am start reported a non-zero status"
+  wait_activity EditorActivity || FAILED=1
+  for i in $(seq 1 20); do
+    if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+      echo "case $CASE_NAME: the clip landed after ${i}0s"
+      break
+    fi
+    sleep 3
   done
-  if [ -n "$LOGO_NEWEST" ]; then
-    LOGO_NEWEST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | grep -m1 -- "$LOGO_NEWEST" || true)
-    echo "the logo export appeared on attempt $i: $LOGO_NEWEST"
-    break
+  sleep 8
+  shoot "shot-$CASE_NAME.png" || FAILED=1
+  cp "shot-$CASE_NAME.png" "docs/screenshots/app-$CASE_NAME.png" 2>/dev/null || true
+  echo "case $CASE_NAME: what the app was asked to draw"
+  adb logcat -d -s WorldNewsEditor | grep -E "logo layer installed" | tail -2 || true
+  BEFORE_NAMES=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
+  tap_text "تصدير" || echo "::warning::case $CASE_NAME could not find تصدير"
+  CASE_DONE=0
+  for i in $(seq 1 30); do
+    if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -qE "تم التصدير|فشل التصدير"; then
+      CASE_DONE=1
+      echo "case $CASE_NAME: the app reported a finished export after $((i * 5))s"
+      break
+    fi
+    sleep 5
+  done
+  if [ "$CASE_DONE" != "1" ]; then
+    echo "::error::case $CASE_NAME never reported a finished export"
+    FAILED=1
   fi
-  sleep 5
-done
-if [ -n "$LOGO_NEWEST" ]; then
-  adb pull "$LOGO_NEWEST" exported-logo.mp4 >/dev/null 2>&1 || true
-  if [ -s exported-logo.mp4 ]; then
-    # ffprobe is not installed on this runner; read the duration out of the file itself.
-    python3 -c "import struct;d=open('exported-logo.mp4','rb').read();i=d.find(b'mvhd');ts=struct.unpack('>I',d[i+12:i+16])[0];du=struct.unpack('>I',d[i+16:i+20])[0];print('logo export duration %.3fs'%(du/ts))" || true
-    cp exported-logo.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true
-    echo "logo export bytes: $(wc -c < exported-logo.mp4)"
-    echo "--- what the app was asked to draw, which engine ran, and did the sticker load ---"
-    adb logcat -d -s WorldNewsEditor | grep -E "export request|export engine|export sticker|تم التصدير" | tail -8 || true
+  adb logcat -d -s WorldNewsEditor | grep -E "export request|export engine|export sticker" | tail -4 || true
+  NEW_NAME=""
+  NOW_NAMES=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
+  for cand in $NOW_NAMES; do
+    if ! printf '%s\n' "$BEFORE_NAMES" | grep -qx "$cand"; then NEW_NAME="$cand"; break; fi
+  done
+  if [ -z "$NEW_NAME" ]; then
+    echo "::error::case $CASE_NAME produced no new export file"
+    FAILED=1
+    return 0
   fi
-else
-  echo "::warning::the logo export produced no new file"
-fi
+  NEW_PATH=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | grep -m1 -- "$NEW_NAME" || true)
+  adb pull "$NEW_PATH" "export-$CASE_NAME.mp4" >/dev/null 2>&1 || true
+  if [ ! -s "export-$CASE_NAME.mp4" ]; then
+    echo "::error::case $CASE_NAME pulled to an empty file"
+    FAILED=1
+    return 0
+  fi
+  python3 - "export-$CASE_NAME.mp4" <<'PYCASE'
+import hashlib, struct, sys
+path = sys.argv[1]
+data = open(path, 'rb').read()
+i = data.find(b'mvhd')
+ts = struct.unpack('>I', data[i + 12:i + 16])[0] if i >= 0 else 0
+du = struct.unpack('>I', data[i + 16:i + 20])[0] if i >= 0 else 0
+print('case file %s bytes=%d duration=%.3fs sha256=%s' % (
+    path, len(data), (du / ts) if ts else 0.0, hashlib.sha256(data).hexdigest()))
+PYCASE
+  cp "export-$CASE_NAME.mp4" "docs/screenshots/exported-$CASE_NAME.mp4" 2>/dev/null || true
+}
+
+# ---- three exports of the same starter project: card off, card on, card on with the overlay ----
+# Card off vs card on shows the card switch reaches the file. Card on with and without the overlay
+# shows the sticker reaches the file. Same clip, same duration, only one thing changed each time.
+export_case card0-logo0 false false
+export_case card1-logo0 true false
+export_case card1-logo1 true true
+cp export-card1-logo1.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true
+cp shot-card1-logo1.png docs/screenshots/app-overlay.png 2>/dev/null || true
+cp shot-card1-logo0.png docs/screenshots/app-editor-card.png 2>/dev/null || true
+cp shot-card0-logo0.png docs/screenshots/app-editor.png 2>/dev/null || true
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
