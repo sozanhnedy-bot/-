@@ -183,6 +183,8 @@ public final class EditorActivity extends Activity {
     private String lowerThird = "";
     private VideoView previewVideo;
     private FrameLayout playerWindow;
+    /** The clip's own width over height, so the stage never stretches it. */
+    private float videoAspect = 16f / 9f;
     private ImageView previewStill;
     private CardOverlayView cardOverlay;
     private TextView statusText, timeReadout, libraryBody, clipCount, previewCaption;
@@ -2274,6 +2276,10 @@ public final class EditorActivity extends Activity {
                 previewVideo.seekTo(1);
                 // The surface's own size at the moment it prepares, not the frame's: a surface that
                 // prepares at zero size never delivers a frame and reports no error at all.
+                if (mp.getVideoWidth() > 0 && mp.getVideoHeight() > 0) {
+                    videoAspect = mp.getVideoWidth() / (float) mp.getVideoHeight();
+                    applyZoom();
+                }
                 android.util.Log.i("WorldNewsEditor", "preview ready: " + mp.getVideoWidth() + "x"
                         + mp.getVideoHeight() + " duration=" + mp.getDuration() + "ms surface="
                         + previewVideo.getWidth() + "x" + previewVideo.getHeight());
@@ -3368,8 +3374,17 @@ public final class EditorActivity extends Activity {
         if (selectedClip >= 0 && selectedClip < clipZooms.size()) {
             zoom = Math.max(0.5f, Math.min(3f, clipZooms.get(selectedClip)));
         }
-        int width = Math.round(windowW * zoom);
-        int height = Math.round(windowH * zoom);
+        // Fit the picture inside the window by its own shape, then scale it by the pinch. Sizing the
+        // player straight to the window stretched the video to the window's ratio.
+        float aspect = videoAspect > 0.01f ? videoAspect : windowW / (float) windowH;
+        int fitW = windowW;
+        int fitH = Math.round(windowW / aspect);
+        if (fitH > windowH) {
+            fitH = windowH;
+            fitW = Math.round(windowH * aspect);
+        }
+        int width = Math.max(1, Math.round(fitW * zoom));
+        int height = Math.max(1, Math.round(fitH * zoom));
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(width, height);
         params.gravity = Gravity.CENTER;
         previewVideo.setLayoutParams(params);
