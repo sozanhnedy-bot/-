@@ -1,0 +1,182 @@
+Performing Streamed Install
+Success
+APK sha256 built:     af2fc9e0813c39dfb51782c3e0747759a6d5f09db10be5045e55dfdc92f8e7f6
+APK sha256 on device: af2fc9e0813c39dfb51782c3e0747759a6d5f09db10be5045e55dfdc92f8e7f6
+the installed app is exactly the published file
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
+TotalTime: 2679
+WaitTime: 2803
+Complete
+::warning::HomeActivity never came to the front
+captured shot-1-launch.png on attempt 1 (127269 bytes)
+--- home screen texts ---
+ورلد نيوز
+حوّل فكرتك لفيديو
+اكتب اللي عايزه… صورة، سكريبت، بوست
+ابعت
+＋
+فيديو جديد
+▣
+تعديل الصورة
+قوالب مجانية
+فيديوهاتك
+لسه مفيش فيديو. اضغط «فيديو جديد» وابدأ.
+أدوات
+✦
+الشات
+▦
+مكتبة صور
+✎
+نصوص وتعليقات
+◐
+تأثيرات ودمج
+♪
+صوتيات
+⚙
+إعدادات الفيديو
+◉
+logcat-launch.txt: no FATAL EXCEPTION in 26692 log lines.
+shot-1-launch.png: 1080x2400, 25 distinct sampled colours
+/tmp/sample.mp4: 1 file pushed, 0 skipped. 18.4 MB/s (72742 bytes in 0.004s)
+-rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 16:37 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2328
+WaitTime: 2332
+Complete
+::warning::EditorActivity never came to the front
+::error::the editor is not in front after the clip launch
+--- crash buffer ---
+--------- beginning of crash
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: Process: com.worldnews.newsapp, PID: 5776
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.widget.TextView.setText(java.lang.CharSequence)' on a null object reference
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.updateLibrary(EditorActivity.java:1602)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.lambda$buildUi$2$com-threadsdocumentarynews-app-EditorActivity(EditorActivity.java:280)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity$$ExternalSyntheticLambda52.run(D8$$SyntheticClass:0)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: Process: com.worldnews.newsapp, PID: 5818
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.widget.TextView.setText(java.lang.CharSequence)' on a null object reference
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.updateLibrary(EditorActivity.java:1602)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.lambda$buildUi$2$com-threadsdocumentarynews-app-EditorActivity(EditorActivity.java:280)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity$$ExternalSyntheticLambda52.run(D8$$SyntheticClass:0)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+captured shot-1b-editor.png on attempt 1 (1375418 bytes)
+shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
+--- the sample clip on the device ---
+-rw-r--r-- 1 shell ext_data_rw 72742 2026-12-18 16:37 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4
+No result found.
+--- what the app says about the clip and the preview ---
+--------- beginning of main
+12-18 16:37:41.218  5776  5776 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-18 16:37:41.296  5776  5776 I WorldNewsEditor: preview surface laid out 1048x1016
+12-18 16:37:41.300  5776  5776 I WorldNewsEditor: preview surface laid out 1048x590
+12-18 16:37:42.934  5818  5818 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-18 16:37:42.995  5818  5818 I WorldNewsEditor: preview surface laid out 1048x1016
+12-18 16:37:42.999  5818  5818 I WorldNewsEditor: preview surface laid out 1048x590
+--- every text on the editor screen ---
+Fri, Dec 18
+Gmail
+Photos
+YouTube
+Phone
+Messages
+Chrome
+World News — أخبار العالم
+--- playback ---
+captured shot-2a-before.png on attempt 1 (1375418 bytes)
+::warning::no control with the text ▶ on screen
+captured shot-2b-playing.png on attempt 1 (1375418 bytes)
+captured shot-2c-later.png on attempt 1 (1375418 bytes)
+::warning::no control with the text ⏸ on screen
+::warning::no control with the text ▶ on screen
+readout before:    none
+readout 2s in:     none
+readout 4s in:     none
+play label before: none   while playing: none
+::error::the transport readout never changed, so the playhead did not move
+::warning::shot-2a-before.png and shot-2b-playing.png are identical, so the picture did not move
+::warning::shot-2b-playing.png and shot-2c-later.png are identical, so the picture did not move
+--- export ---
+newest export before: none
+::warning::no control with the text تصدير on screen
+captured shot-3-export.png on attempt 1 (1374392 bytes)
+::error::the export produced no new file on the device
+--- the app's own export line ---
+--- tool sheets ---
+::warning::no control with the text الخلفية on screen
+captured shot-4-tools.png on attempt 1 (1374392 bytes)
+--- the الخلفية sheet's own rows ---
+Fri, Dec 18
+Gmail
+Photos
+YouTube
+Phone
+Messages
+Chrome
+World News — أخبار العالم
+::warning::no control with the text التراكب: صورة فوق الفيديو on screen
+captured shot-5-overlay.png on attempt 1 (1374392 bytes)
+--- the preview's own error line, if it refused the clip ---
+--- crash buffer at the end ---
+--------- beginning of crash
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: Process: com.worldnews.newsapp, PID: 5776
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.widget.TextView.setText(java.lang.CharSequence)' on a null object reference
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.updateLibrary(EditorActivity.java:1602)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.lambda$buildUi$2$com-threadsdocumentarynews-app-EditorActivity(EditorActivity.java:280)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity$$ExternalSyntheticLambda52.run(D8$$SyntheticClass:0)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: Process: com.worldnews.newsapp, PID: 5818
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'void android.widget.TextView.setText(java.lang.CharSequence)' on a null object reference
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.updateLibrary(EditorActivity.java:1602)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.lambda$buildUi$2$com-threadsdocumentarynews-app-EditorActivity(EditorActivity.java:280)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity$$ExternalSyntheticLambda52.run(D8$$SyntheticClass:0)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-18 16:37:41.604  5776  5776 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 16:37:43.300  5818  5818 E AndroidRuntime: FATAL EXCEPTION: main
+::error::The editor crashed on launch.
+--- final state ---
+-rw-r--r-- 1 runner runner  127269 Dec 18 16:37 shot-1-launch.png
+-rw-r--r-- 1 runner runner 1375418 Dec 18 16:38 shot-1b-editor.png
+-rw-r--r-- 1 runner runner 1375418 Dec 18 16:38 shot-2a-before.png
+-rw-r--r-- 1 runner runner 1375418 Dec 18 16:38 shot-2b-playing.png
+-rw-r--r-- 1 runner runner 1375418 Dec 18 16:38 shot-2c-later.png
+-rw-r--r-- 1 runner runner 1374392 Dec 18 16:41 shot-3-export.png
+-rw-r--r-- 1 runner runner 1374392 Dec 18 16:41 shot-4-tools.png
+-rw-r--r-- 1 runner runner 1374392 Dec 18 16:41 shot-5-overlay.png
