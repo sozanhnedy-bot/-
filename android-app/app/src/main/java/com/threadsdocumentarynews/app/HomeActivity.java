@@ -59,6 +59,7 @@ public class HomeActivity extends Activity {
         body.setPadding(dp(16), dp(14), dp(16), dp(18));
 
         body.addView(header());
+        body.addView(orderBox());
         body.addView(primaryCards());
         body.addView(recentTitle());
         body.addView(recentRow());
@@ -93,11 +94,58 @@ public class HomeActivity extends Activity {
         return row;
     }
 
+    /**
+     * The chat, on the home screen. Everything he has asked for tonight comes out of a typed
+     * order, so the order box sits above the cards rather than inside a project: a typed order
+     * works with nothing open, which is what the image order already does.
+     */
+    private View orderBox() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setBackground(round(CARD, 14));
+        box.setPadding(dp(10), dp(6), dp(10), dp(6));
+
+        final android.widget.EditText field = new android.widget.EditText(this);
+        field.setHint("اكتب اللي عايزه… صورة، سكريبت، بوست");
+        field.setTextSize(14);
+        field.setTextColor(INK);
+        field.setHintTextColor(MUTED);
+        field.setSingleLine(true);
+        field.setBackground(null);
+        box.addView(field, new LinearLayout.LayoutParams(0, dp(46), 1f));
+
+        TextView send = new TextView(this);
+        send.setText("ابعت");
+        send.setTextSize(14);
+        send.setTextColor(0xFF06121F);
+        send.setGravity(Gravity.CENTER);
+        send.setBackground(round(ACCENT, 10));
+        send.setOnClickListener(v -> {
+            String order = field.getText().toString().trim();
+            if (order.isEmpty()) {
+                field.setHint("اكتب الطلب الأول");
+                return;
+            }
+            Intent intent = new Intent(this, EditorActivity.class);
+            intent.putExtra(EXTRA_SECTION, "الشات");
+            intent.putExtra("order", order);
+            startActivity(intent);
+            field.setText("");
+        });
+        box.addView(send, new LinearLayout.LayoutParams(dp(72), dp(42)));
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.setMargins(0, 0, 0, dp(12));
+        box.setLayoutParams(params);
+        return box;
+    }
+
     private View primaryCards() {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
 
-        LinearLayout newVideo = card("فيديو جديد", "\uFF0B", CARD_ALT, () -> openEditor("وسائط"));
+        LinearLayout newVideo = card("فيديو جديد", "\uFF0B", CARD_ALT, this::openPicker);
         LinearLayout imageCard = card("تعديل الصورة", "\u25A3", CARD, () -> openEditor("مكتبة"));
 
         TextView pill = new TextView(this);
@@ -316,6 +364,11 @@ public class HomeActivity extends Activity {
             bar.addView(cell, new LinearLayout.LayoutParams(0, -2, 1f));
         }
         return bar;
+    }
+
+    /** «فيديو جديد» opens the picker first: choose what goes in, then the editor. */
+    private void openPicker() {
+        startActivity(new Intent(this, PickerActivity.class));
     }
 
     private void openEditor(String section) {

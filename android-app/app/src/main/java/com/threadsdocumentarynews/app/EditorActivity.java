@@ -255,8 +255,17 @@ public final class EditorActivity extends Activity {
         // The home screen opens the editor on a named section; with no extra it opens on وسائط,
         // which is what it always did.
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
+        String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
         if (wantedSection != null && !wantedSection.isEmpty()) {
-            screen.post(() -> showSection(wantedSection));
+            screen.post(() -> {
+                showSection(wantedSection);
+                // An order typed on the home screen runs here, with no project open: the chat is
+                // the front door, and an order can create a piece from nothing.
+                if (wantedOrder != null && !wantedOrder.trim().isEmpty() && chatField != null) {
+                    chatField.setText(wantedOrder);
+                    routeChat(wantedOrder);
+                }
+            });
         }
         renderClips();
         status("جاهز. اختر وسائط ثم اضغط تصدير.");
