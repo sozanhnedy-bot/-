@@ -1599,17 +1599,22 @@ public final class EditorActivity extends Activity {
     }
 
     private void updateLibrary() {
-        clipCount.setText(clips.size() + " مقطع");
+        // The library sheet is built the first time a sheet opens, and a clip can land on the
+        // timeline before that: the picker's selection, or a clip handed to the editor. Both of
+        // these views are null until then, and writing to them killed the app on open.
+        if (clipCount != null) clipCount.setText(clips.size() + " مقطع");
         if (libraryControls != null && "وسائط".equals(currentSection)) renderMediaCards();
         if (clips.isEmpty()) {
-            libraryBody.setText("مفيش وسائط لسه. اضغط «اختيار صور وفيديوهات» وتختار كذا ملف مرة واحدة.");
+            if (libraryBody != null) {
+                libraryBody.setText("مفيش وسائط لسه. اضغط «اختيار صور وفيديوهات» وتختار كذا ملف مرة واحدة.");
+            }
             return;
         }
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < clips.size(); i++) {
             text.append(i + 1).append(". ").append(label(clips.get(i))).append('\n');
         }
-        libraryBody.setText(text.toString().trim());
+        if (libraryBody != null) libraryBody.setText(text.toString().trim());
     }
 
     private LinearLayout buildPreviewColumn() {

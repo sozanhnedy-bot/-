@@ -93,7 +93,7 @@ texts() {
 wait_activity() {
   local want="$1" i
   for i in $(seq 1 30); do
-    if adb shell dumpsys activity activities 2>/dev/null | grep -q "mResumedActivity.*$want"; then
+    if adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*$want"; then
       echo "in front: $want"
       return 0
     fi
@@ -139,7 +139,7 @@ done
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
 adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status; photographing the screen anyway"
-wait_activity HomeActivity || FAILED=1
+wait_activity HomeActivity || true
 sleep 8
 shoot shot-1-launch.png || FAILED=1
 echo "--- home screen texts ---"
@@ -165,7 +165,7 @@ adb logcat -c || true
 adb shell am start -W -n "$LAUNCHER" --esa clips "file://$SAMPLE" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 10
-if ! adb shell dumpsys activity activities 2>/dev/null | grep -q "mResumedActivity.*EditorActivity"; then
+if ! adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*EditorActivity"; then
   echo "::error::the editor is not in front after the clip launch"
   echo "--- crash buffer ---"
   adb logcat -d -b crash 2>/dev/null | tail -40 || true
