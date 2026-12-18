@@ -148,6 +148,17 @@ python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAIL
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
 cp shot-1-launch.png docs/screenshots/app-home.png 2>/dev/null || true
 
+# ---- the portal page, opened from the home grid, as it is ----
+echo "--- the portal page from the home grid ---"
+tap_text "البوابة" || echo "::warning::the البوابة tile was not found on the home screen"
+sleep 6
+shoot shot-1-portal.png || FAILED=1
+cp shot-1-portal.png docs/screenshots/app-portal.png 2>/dev/null || true
+echo "--- what the portal shows ---"
+texts | head -14
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
+
 # ---- A. playback, on a clip the app writes itself ----
 adb shell run-as com.worldnews.newsapp rm -rf cache/starter 2>/dev/null || true
 adb shell am force-stop com.worldnews.newsapp || true
