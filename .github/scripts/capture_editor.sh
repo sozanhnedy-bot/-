@@ -336,22 +336,25 @@ echo "--- the overlay rows on the strip ---"
 texts | head -20
 
 echo "--- export with the logo, and keep the file ---"
-BEFORE_LIST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
+# Names only: the gallery folder is "World News", and a path with a space splits into two words
+# when the loop below walks it.
+BEFORE_LIST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
 tap_text "تصدير" || true
 LOGO_NEWEST=""
 for i in $(seq 1 24); do
-  NOW=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
+  NOW=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
   LOGO_NEWEST=""
   for cand in $NOW; do
     if ! printf '%s\n' "$BEFORE_LIST" | grep -qx "$cand"; then LOGO_NEWEST="$cand"; break; fi
   done
   if [ -n "$LOGO_NEWEST" ]; then
+    LOGO_NEWEST=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | grep -m1 -- "$LOGO_NEWEST" || true)
     echo "the logo export appeared on attempt $i: $LOGO_NEWEST"
     break
   fi
   sleep 5
 done
-if [ -n "$LOGO_NEWEST" ] && [ "$LOGO_NEWEST" != "$BEFORE_LOGO" ]; then
+if [ -n "$LOGO_NEWEST" ]; then
   adb pull "$LOGO_NEWEST" exported-logo.mp4 >/dev/null 2>&1 || true
   if [ -s exported-logo.mp4 ]; then
     # ffprobe is not installed on this runner; read the duration out of the file itself.
