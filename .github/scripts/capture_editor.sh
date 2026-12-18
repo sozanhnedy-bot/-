@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Installs the debug APK, photographs the home screen, opens the real editor on a real clip, and
-# proves playback and export from the device's own text and files. The editor draws its preview,
-# transport and timeline on a canvas, so it is opened by handing a clip to the launcher (which
-# forwards it to the editor) instead of tapping a coordinate remembered from an older layout:
-# the last run photographed the picker that way and called it the editor.
+# Installs the debug APK, then does two passes on the real device:
+#   A. playback: the app generates its own clip into its own cache, so no storage rule and no
+#      file-ownership question can hide the answer to "does the picture move".
+#   B. export: the same 6-second clip the earlier measurement used, and the exported file itself
+#      is committed, so a person can be handed the app's own output.
+# Everything printed here also lands in docs/screenshots/harness-report.txt, because the run log
+# in a browser is truncated to its last few dozen lines and the reason is usually earlier.
 set -uo pipefail
-# Everything this script prints also lands in the repo, because the run log in the browser is
-# truncated to its last few dozen lines and the reason for a failure is usually earlier.
 exec > >(tee /tmp/harness-report.txt) 2>&1
 
 cat > /tmp/find_text.py <<'FINDTEXT'
@@ -42,8 +42,8 @@ TEXTS
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
 LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
-SAMPLE="/data/user/0/com.worldnews.newsapp/cache/sample.mp4"
-FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 /sdcard/Android/data/com.worldnews.newsapp/files/Movies/*/world-news-*.mp4 2>/dev/null | head -1'
+SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
+FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null | head -1'
 FAILED=0
 
 shoot() {
@@ -100,14 +100,13 @@ wait_activity() {
     sleep 1
   done
   echo "::warning::$want never came to the front"
-  adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity" | head -1 || true
+  adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
   return 1
 }
 
 timeout 60 adb wait-for-device || true
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 
-# Prove the thing on the device is the same bytes that were published.
 INSTALLED_PATH=$(adb shell pm path com.worldnews.newsapp 2>/dev/null | sed 's/package://' | tr -d '\r' | head -1)
 if [ -n "$INSTALLED_PATH" ]; then
   adb pull "$INSTALLED_PATH" installed.apk >/dev/null 2>&1 || true
@@ -128,17 +127,14 @@ fi
 adb shell settings put global hide_error_dialogs 1 || true
 adb shell settings put secure anr_show_background 0 || true
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
-
-# A full-screen permission dialog blocks the app in every shot; granting from the shell is what a
-# person does once by tapping "Allow all".
 for perm in android.permission.READ_MEDIA_VIDEO android.permission.READ_MEDIA_IMAGES android.permission.RECORD_AUDIO; do
   adb shell pm grant com.worldnews.newsapp "$perm" 2>/dev/null || echo "could not grant $perm"
 done
 
-# 1. The home screen.
+# ---- the home screen ----
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status; photographing the screen anyway"
+adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status"
 wait_activity HomeActivity || true
 sleep 8
 shoot shot-1-launch.png || FAILED=1
@@ -149,72 +145,48 @@ python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAIL
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
 cp shot-1-launch.png docs/screenshots/editor-launch.png 2>/dev/null || true
 
-# 2. A real clip on the device, then the editor opened on it.
-if ! command -v ffmpeg >/dev/null 2>&1; then
-  sudo apt-get update -qq >/dev/null 2>&1 || true
-  sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
-fi
-# The clip this run hands the editor is the same 6-second file the earlier export was measured
-# on, so the file this run exports can be handed to a person and compared with that measurement.
-ffmpeg -y -loglevel error -f lavfi -i "testsrc=size=720x1280:rate=30:duration=6" \
-  -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=6" \
-  -pix_fmt yuv420p -c:v libx264 -preset ultrafast -c:a aac -shortest /tmp/sample.mp4 \
-  || echo "::error::could not make the sample clip"
-adb shell mkdir -p /sdcard/Android/data/com.worldnews.newsapp/files || true
-adb push /tmp/sample.mp4 /sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4 \
-  || echo "::error::could not push the sample clip"
-SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
-adb shell ls -l "$SAMPLE" || true
-
+# ---- A. playback, on a clip the app writes itself ----
+adb shell run-as com.worldnews.newsapp rm -rf cache/starter 2>/dev/null || true
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-adb shell am start -W -n "$LAUNCHER" --esa clips "file://$SAMPLE" || echo "am start reported a non-zero status"
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
-sleep 10
-if ! adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*EditorActivity"; then
-  echo "::error::the editor is not in front after the clip launch"
-  echo "--- crash buffer ---"
-  adb logcat -d -b crash 2>/dev/null | tail -40 || true
-  FAILED=1
-fi
+echo "waiting for the app's own clip to be generated"
+for i in $(seq 1 20); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+    echo "the app's own clip landed on the timeline after ${i}0s"
+    break
+  fi
+  sleep 3
+done
+sleep 4
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
-echo "--- the clip the editor was handed ---"
-adb shell ls -l "$SAMPLE" || true
-adb shell "content query --uri content://media/external/video/media --projection _id:_display_name" 2>/dev/null | head -3 || true
-echo "--- what the app says about the clip and the preview ---"
-adb logcat -d -s WorldNewsEditor | tail -25 || true
+echo "--- the app's own clip on the device ---"
+adb shell run-as com.worldnews.newsapp ls -l cache/starter 2>/dev/null || true
+echo "--- what the player was handed, and whether it could read it ---"
+adb logcat -d -s WorldNewsEditor | grep -E "player source|preview ready|preview failed|المقاطع اتضافت" | tail -10 || true
 echo "--- every text on the editor screen ---"
-texts | head -40
+texts | head -30
 
-# 3. Playback, measured by the transport readout and the button's own label.
-echo "--- playback ---"
+echo "--- playback: three frames and the transport readout ---"
 BEFORE_TIME=$(texts time | head -3 | tr '\n' ' ')
-LABEL_BEFORE=$(texts | grep -m1 -E '^(▶|⏸)$' || true)
 shoot shot-2a-before.png || FAILED=1
 tap_text "▶" || FAILED=1
-sleep 1
-echo "--- the player's own line after play ---"
-adb logcat -d -s WorldNewsEditor | grep -E "play pressed|preview ready|preview failed" | tail -5 || true
-sleep 1
+sleep 2
 MID_TIME=$(texts time | head -3 | tr '\n' ' ')
-LABEL_PLAYING=$(texts | grep -m1 -E '^(▶|⏸)$' || true)
 shoot shot-2b-playing.png || FAILED=1
 sleep 2
 LATE_TIME=$(texts time | head -3 | tr '\n' ' ')
 shoot shot-2c-later.png || FAILED=1
-tap_text "⏸" || tap_text "▶" || true
-echo "readout before:    ${BEFORE_TIME:-none}"
-echo "readout 2s in:     ${MID_TIME:-none}"
-echo "readout 4s in:     ${LATE_TIME:-none}"
-echo "play label before: ${LABEL_BEFORE:-none}   while playing: ${LABEL_PLAYING:-none}"
-if [ "$BEFORE_TIME" = "$LATE_TIME" ]; then
-  echo "::error::the transport readout never changed, so the playhead did not move"
-  FAILED=1
-else
-  echo "the readout changed, so the playhead moved"
-fi
+echo "--- the player's own line after play ---"
+adb logcat -d -s WorldNewsEditor | grep -E "play pressed|preview ready|preview failed" | tail -6 || true
+tap_text "■" || tap_text "▶" || true
+echo "readout before: ${BEFORE_TIME:-none}"
+echo "readout 2s in:  ${MID_TIME:-none}"
+echo "readout 4s in:  ${LATE_TIME:-none}"
+PICTURE_MOVED=0
 for pair in "shot-2a-before.png shot-2b-playing.png" "shot-2b-playing.png shot-2c-later.png"; do
   set -- $pair
   if [ -s "$1" ] && [ -s "$2" ]; then
@@ -222,14 +194,44 @@ for pair in "shot-2a-before.png shot-2b-playing.png" "shot-2b-playing.png shot-2
     if [ "$A" = "$B" ]; then
       echo "::warning::$1 and $2 are identical, so the picture did not move"
     else
-      echo "playback: $1 and $2 differ"
+      echo "playback: $1 and $2 differ, so the picture moved"
+      PICTURE_MOVED=1
     fi
   fi
 done
-cp shot-2a-before.png docs/screenshots/editor-playing-a.png 2>/dev/null || true
-cp shot-2b-playing.png docs/screenshots/editor-playing-b.png 2>/dev/null || true
+if [ "$BEFORE_TIME" = "$LATE_TIME" ]; then
+  echo "::error::the transport readout never changed, so the playhead did not move"
+  FAILED=1
+fi
+if [ "$PICTURE_MOVED" -eq 1 ]; then
+  echo "PLAYBACK PROVEN: the preview produced different pictures while playing"
+  cp shot-2a-before.png docs/screenshots/editor-playing-a.png 2>/dev/null || true
+  cp shot-2b-playing.png docs/screenshots/editor-playing-b.png 2>/dev/null || true
+else
+  echo "::error::the preview picture never changed, so playback is still unproven"
+  FAILED=1
+fi
 
-# 4. Export, measured by a new file on the device rather than by a screen that says it worked.
+# ---- B. export, and keep the file itself ----
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  sudo apt-get update -qq >/dev/null 2>&1 || true
+  sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+fi
+ffmpeg -y -loglevel error -f lavfi -i "testsrc=size=720x1280:rate=30:duration=6" \
+  -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=6" \
+  -pix_fmt yuv420p -c:v libx264 -preset ultrafast -c:a aac -shortest /tmp/sample.mp4 \
+  || echo "::error::could not make the sample clip"
+adb shell mkdir -p /sdcard/Android/data/com.worldnews.newsapp/files || true
+adb push /tmp/sample.mp4 "$SAMPLE" || echo "::error::could not push the sample clip"
+adb shell ls -l "$SAMPLE" || true
+
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --esa clips "file://$SAMPLE" || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 10
+shoot shot-1c-export-editor.png || FAILED=1
+
 echo "--- export ---"
 BEFORE_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
 echo "newest export before: ${BEFORE_EXPORT:-none}"
@@ -254,10 +256,9 @@ else
     ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height \
       -of default=noprint_wrappers=1 exported.mp4 || true
     echo "exported bytes: $(wc -c < exported.mp4)"
-    # The artefact itself, untouched, into the repo so it can be handed to a person.
-    cp exported.mp4 docs/screenshots/exported-proof.mp4 2>/dev/null || true
     echo "exported file name on the device: $NEWEST"
     echo "exported file written at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    cp exported.mp4 docs/screenshots/exported-proof.mp4 2>/dev/null || true
   else
     echo "::error::the export pulled to an empty file"
     FAILED=1
@@ -266,32 +267,26 @@ fi
 echo "--- the app's own export line ---"
 adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|فشل التصدير" | tail -3 || true
 
-# 5. The bottom tools open as sheets, which is what he asked for.
+# ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
 tap_text "الخلفية" || true
 sleep 3
 shoot shot-4-tools.png || FAILED=1
 cp shot-4-tools.png docs/screenshots/editor-tools.png 2>/dev/null || true
-echo "--- the الخلفية sheet's own rows ---"
-texts | head -20
 tap_text "التراكب: صورة فوق الفيديو" || true
 sleep 3
 shoot shot-5-overlay.png || FAILED=1
 cp shot-5-overlay.png docs/screenshots/editor-overlay.png 2>/dev/null || true
 
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
-echo "--- the preview's own error line, if it refused the clip ---"
-adb logcat -d -s WorldNewsEditor | grep -E "preview failed|preview ready" | tail -5 || true
-echo "--- the media framework's line, if the player refused the file ---"
-adb logcat -d 2>/dev/null | grep -iE "MediaPlayer|MediaCodec|OMX|codec.*(error|fail)" | tail -12 || true
 echo "--- crash buffer at the end ---"
-adb logcat -d -b crash 2>/dev/null | tail -30 || true
+adb logcat -d -b crash 2>/dev/null | tail -20 || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
-echo "--- final state ---"
-adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity" | head -1 || true
-ls -l shot-*.png 2>/dev/null || true
-
 cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
+echo "--- final state ---"
+adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
+ls -l shot-*.png exported.mp4 2>/dev/null || true
+
 if [ "$FAILED" -ne 0 ]; then
   echo "::error::the capture run found a real failure; the shots above are the evidence"
   exit 1
