@@ -1619,17 +1619,22 @@ public final class EditorActivity extends Activity {
     }
 
     private void updateLibrary() {
-        clipCount.setText(clips.size() + " مقطع");
+        // The library sheet is built the first time a sheet opens, and a clip can land on the
+        // timeline before that: the picker's selection, or a clip handed to the editor. Both of
+        // these views are null until then, and writing to them killed the app on open.
+        if (clipCount != null) clipCount.setText(clips.size() + " مقطع");
         if (libraryControls != null && "وسائط".equals(currentSection)) renderMediaCards();
         if (clips.isEmpty()) {
-            libraryBody.setText("مفيش وسائط لسه. اضغط «اختيار صور وفيديوهات» وتختار كذا ملف مرة واحدة.");
+            if (libraryBody != null) {
+                libraryBody.setText("مفيش وسائط لسه. اضغط «اختيار صور وفيديوهات» وتختار كذا ملف مرة واحدة.");
+            }
             return;
         }
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < clips.size(); i++) {
             text.append(i + 1).append(". ").append(label(clips.get(i))).append('\n');
         }
-        libraryBody.setText(text.toString().trim());
+        if (libraryBody != null) libraryBody.setText(text.toString().trim());
     }
 
     private LinearLayout buildPreviewColumn() {
@@ -2331,11 +2336,35 @@ public final class EditorActivity extends Activity {
         while (clipHeadlines.size() < size) clipHeadlines.add("");
     }
 
+    /**
+     * The MIME type of a clip, including the ones this app writes itself. A generated sample clip
+     * and anything handed in as a file path has no content-resolver type at all, so the preview
+     * read it as a still picture and the play button had nothing to play.
+     */
+    private String getTypeFor(Uri uri) {
+        if (uri == null) return null;
+        String type = null;
+        try {
+            type = getContentResolver().getType(uri);
+        } catch (Exception ignored) {
+            // A file uri has no provider behind it; the extension below is the answer.
+        }
+        if (type != null && type.startsWith("video/")) return type;
+        String name = uri.getLastPathSegment();
+        if (name == null) return type;
+        String lower = name.toLowerCase(Locale.US);
+        if (lower.endsWith(".mp4") || lower.endsWith(".m4v") || lower.endsWith(".mov")
+                || lower.endsWith(".webm") || lower.endsWith(".mkv") || lower.endsWith(".3gp")) {
+            return "video/mp4";
+        }
+        return type;
+    }
+
     /** Shows one clip in the preview. The clip that just landed is the one that must be shown. */
     private void showClip(int index) {
         if (clips.isEmpty() || index < 0 || index >= clips.size()) return;
         Uri uri = clips.get(index);
-        String type = getContentResolver().getType(uri);
+        String type = getTypeFor(uri);
         boolean video = type != null && type.startsWith("video/");
         previewStill.setVisibility(video ? View.GONE : View.VISIBLE);
         previewVideo.setVisibility(video ? View.VISIBLE : View.GONE);

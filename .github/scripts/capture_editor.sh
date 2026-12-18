@@ -162,6 +162,12 @@ adb logcat -c || true
 adb shell am start -W -n "$LAUNCHER" --esa clips "file://$SAMPLE" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 10
+if ! adb shell dumpsys activity activities 2>/dev/null | grep -q "mResumedActivity.*EditorActivity"; then
+  echo "::error::the editor is not in front after the clip launch"
+  echo "--- crash buffer ---"
+  adb logcat -d -b crash 2>/dev/null | tail -40 || true
+  FAILED=1
+fi
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
@@ -255,6 +261,8 @@ shoot shot-5-overlay.png || FAILED=1
 cp shot-5-overlay.png docs/screenshots/editor-overlay.png 2>/dev/null || true
 
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
+echo "--- crash buffer at the end ---"
+adb logcat -d -b crash 2>/dev/null | tail -30 || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 echo "--- final state ---"
 adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity" | head -1 || true
