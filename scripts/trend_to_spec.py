@@ -69,10 +69,19 @@ VISUAL = {
 }
 
 
-def label(sentence: str, card: str) -> str:
+def strip_source(text: str, source: str) -> str:
+    """The source name is never a headline: remove it before a label is built."""
+    if not source:
+        return text
+    for form in (source, "بحسب " + source, "المصدر: " + source):
+        text = text.replace(form, " ")
+    return re.sub(r"\s+", " ", text).strip(" ،؛.")
+
+
+def label(sentence: str, card: str, source: str = "") -> str:
     """A beat's title: two or three words, never the sentence that sits in the card.
     If there is nothing short enough to be a title, the card stands alone."""
-    text = clean(sentence)
+    text = strip_source(clean(sentence), source)
     # drop the reporting frame: "وتفيد سكاي نيوز عربية بأن ..." is not a title
     if " بأن " in text[:60]:
         text = text.split(" بأن ", 1)[1]
@@ -92,6 +101,8 @@ def visual_subject(text: str) -> str | None:
             return prompt
     return None
 
+
+CHANNEL = "ثريدز وثائقي"
 
 SENT_SPLIT = re.compile(r"(?<=[.!؟؛])\s+")
 STOP_START = re.compile(r"^(و|ثم|كما|إذ|لكن|بينما|وفي|وأوضح|وأضاف|وقال)\b")
@@ -171,7 +182,7 @@ def build(record: dict, allow_stills: bool = False) -> dict:
     scenes, narration = [], []
 
     hook_line = short(title, 7) or source
-    scenes.append({"kind": "hook", "headline": hook_line, "caption": source,
+    scenes.append({"kind": "hook", "headline": hook_line, "caption": f"بحسب {source}",
                    "picture": "diagram",
                    "diagram": {"type": "counter", "y": 1080, "size": 150,
                                "items": [{"from": 0, "to": len(beats) or 1,
@@ -183,14 +194,14 @@ def build(record: dict, allow_stills: bool = False) -> dict:
         picture = {"picture": "generated_still", "still_subject": subject,
                    "still_motion": {"type": "push", "amount": 0.09}} if subject else {"picture": "ground"}
         card_text = card_line(sentence, 95)
-        scenes.append({"kind": "step", "chip": f"{i}", "headline": label(sentence, card_text),
+        scenes.append({"kind": "step", "chip": f"{i}", "headline": label(sentence, card_text, source),
                        "caption": "", **picture,
-                       "card": {"type": "quote", "lines": [card_text], "source": source}})
+                       "card": {"type": "quote", "lines": [card_text], "source": f"بحسب {source}"}})
         narration.append(spoken(sentence) + ".")
 
     if place:
         name, centre, feature = place
-        scenes.append({"kind": "step", "chip": "", "headline": name, "caption": source,
+        scenes.append({"kind": "step", "chip": "", "headline": name, "caption": f"بحسب {source}",
                        "picture": "map",
                        "map": {"center": [centre[0], centre[1]], "zoom_start": 24.0,
                                "zoom_end": 13.0, "highlight": feature,
@@ -199,11 +210,10 @@ def build(record: dict, allow_stills: bool = False) -> dict:
                                "pin_at_s": 2.2}})
         narration.append(f"على الخريطة: {name}.")
 
-    scenes.append({"kind": "close", "headline": f"المصدر: {source}", "caption": "",
-                   "picture": "diagram",
-                   "diagram": {"type": "callout", "y": 980, "num": "",
-                               "label": source, "source": "المصدر"}})
-    narration.append(f"المصدر: {source}.")
+    # The close is his channel's frame, not the source's: no full-screen credit.
+    # His channel's end card: the name is his, so it may be the biggest thing here.
+    scenes.append({"kind": "close", "headline": CHANNEL, "caption": "", "picture": "ground"})
+    narration.append(f"بحسب {source}.")
 
     return {"intent": intent, "style": style, "place": place[0] if place else None,
             "narration": narration, "content": {"title": hook_line, "scenes": scenes}}
