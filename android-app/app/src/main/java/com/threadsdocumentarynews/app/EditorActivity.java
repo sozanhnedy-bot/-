@@ -254,6 +254,27 @@ public final class EditorActivity extends Activity {
         });
         // The home screen opens the editor on a named section; with no extra it opens on وسائط,
         // which is what it always did.
+        // Clips chosen in the picker land on the timeline before anything else is drawn, so the
+        // person arrives in the editor with their selection already in the track.
+        String[] pickedClips = getIntent() == null ? null : getIntent().getStringArrayExtra("clips");
+        if (pickedClips != null && pickedClips.length > 0) {
+            screen.post(() -> {
+                for (String raw : pickedClips) {
+                    try {
+                        addClipToTimeline(Uri.parse(raw));
+                    } catch (Exception ignored) {
+                        // One unreadable uri must not lose the rest of the selection.
+                    }
+                }
+                updateLibrary();
+                updateTimeReadout();
+                selectedClip = clips.size() - 1;
+                renderClips();
+                if (selectedClip >= 0) showClip(selectedClip);
+                showFirst();
+                status("المقاطع اتضافت على التايم لاين (" + pickedClips.length + ").");
+            });
+        }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
         if (wantedSection != null && !wantedSection.isEmpty()) {
@@ -571,6 +592,9 @@ public final class EditorActivity extends Activity {
             // guessing at pixels is a control a user with TalkBack cannot reach either, and the
             // emulator harness lost four runs to tapping the keyboard where this button sits.
             Button sendButton = addPickRow("ابعت", () -> routeChat(chatField.getText().toString()), "");
+            // He talks, he does not type. The system recogniser with ar-EG needs no service of ours;
+            // when it is not available the app says so in Arabic and leaves the field ready.
+            addPickRow("\uD83C\uDFA4 اتكلم", this::startVoiceOrder, "");
             sendButton.setId(ID_CHAT_SEND);
             sendButton.setContentDescription("ابعت");
         } else if ("أدوات AI".equals(section)) {
@@ -730,6 +754,89 @@ public final class EditorActivity extends Activity {
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
         return b;
+    }
+
+    private android.speech.SpeechRecognizer voice;
+    private boolean voiceBusy;
+
+    /**
+     * Records one order by voice and runs it exactly like a typed one. Every failure path ends with
+     * a sentence he can act on and the field still usable - no silent stop, no fake "listening".
+     */
+    private void startVoiceOrder() {
+        if (voiceBusy) {
+            return;
+        }
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 71);
+            status("لما توافق على المايك، اضغط «اتكلم» تاني.");
+            return;
+        }
+        if (!android.speech.SpeechRecognizer.isRecognitionAvailable(this)) {
+            status("التعرف على الكلام مش متاح على الجهاز ده. اكتب طلبك في الخانة.");
+            return;
+        }
+        if (voice == null) {
+            voice = android.speech.SpeechRecognizer.createSpeechRecognizer(this);
+            voice.setRecognitionListener(new android.speech.RecognitionListener() {
+                @Override public void onReadyForSpeech(Bundle params) { }
+                @Override public void onBeginningOfSpeech() { }
+                @Override public void onRmsChanged(float rms) { }
+                @Override public void onBufferReceived(byte[] buffer) { }
+                @Override public void onEndOfSpeech() { }
+                @Override public void onEvent(int type, Bundle params) { }
+
+                @Override public void onError(int error) {
+                    voiceBusy = false;
+                    status(voiceErrorInArabic(error));
+                    if (chatField != null) chatField.requestFocus();
+                }
+
+                @Override public void onResults(Bundle results) {
+                    voiceBusy = false;
+                    java.util.ArrayList<String> heard = results == null ? null
+                            : results.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+                    String text = heard == null || heard.isEmpty() ? "" : heard.get(0).trim();
+                    if (text.isEmpty()) {
+                        status("مسمعتش حاجة. جرّب تاني أو اكتب طلبك.");
+                        return;
+                    }
+                    if (chatField != null) chatField.setText(text);
+                    routeChat(text);
+                }
+
+                @Override public void onPartialResults(Bundle partial) { }
+            });
+        }
+        Intent recogniser = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        recogniser.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,
+                android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        recogniser.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, "ar-EG");
+        recogniser.putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
+        voiceBusy = true;
+        status("بسمعك… اتكلم.");
+        voice.startListening(recogniser);
+    }
+
+    /** Every recogniser error says what happened, in Arabic, and points at the field. */
+    private String voiceErrorInArabic(int error) {
+        switch (error) {
+            case android.speech.SpeechRecognizer.ERROR_NO_MATCH:
+            case android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT:
+                return "مسمعتش كلام واضح. جرّب تاني أو اكتب طلبك.";
+            case android.speech.SpeechRecognizer.ERROR_NETWORK:
+            case android.speech.SpeechRecognizer.ERROR_NETWORK_TIMEOUT:
+                return "مفيش نت للتعرف على الكلام. اكتب طلبك دلوقتي، والكلام هيرجع لما النت يرجع.";
+            case android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS:
+                return "التطبيق مش مسموح له بالمايك. اسمح له من الإعدادات أو اكتب طلبك.";
+            case android.speech.SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
+                return "المستمع مشغول. استنى ثانية واضغط «اتكلم» تاني.";
+            case android.speech.SpeechRecognizer.ERROR_CLIENT:
+                return "الاستماع اتقطع. اضغط «اتكلم» تاني أو اكتب طلبك.";
+            default:
+                return "التعرف على الكلام ماشتغلش على الجهاز ده. اكتب طلبك في الخانة.";
+        }
     }
 
     /** Sets the blend mode, and says so in the status line the export screen already shows. */
@@ -2459,6 +2566,21 @@ public final class EditorActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    @Override
+    protected void onDestroy() {
+        // A recogniser left running holds the microphone after the screen is gone.
+        if (voice != null) {
+            try {
+                voice.cancel();
+                voice.destroy();
+            } catch (Exception ignored) {
+                // Nothing to recover here; the activity is going away.
+            }
+            voice = null;
+        }
+        super.onDestroy();
     }
 
     private void trimSelected(long deltaMs) {
