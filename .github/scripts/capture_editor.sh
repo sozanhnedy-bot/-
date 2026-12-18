@@ -111,6 +111,10 @@ export_once() {
   local tag="$1" before newest i
   before=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
   echo "newest export before $tag: ${before:-none}"
+  # The chat panel sits over the transport bar after an order, and a tap on the export button
+  # then lands on the conversation instead. Close the panel first, by its own label.
+  tap_text "اغلاق" || true
+  sleep 2
   adb logcat -c || true
   adb shell input tap 294 105 || true
   newest=""
@@ -124,6 +128,7 @@ export_once() {
   done
   if [ -z "$newest" ] || [ "$newest" = "$before" ]; then
     echo "::error::the $tag export produced no new file on the device"
+    echo "$tag duration=none size=none" >> export-clips.txt
     echo "none" > "duration-$tag.txt"
     FAILED=1
     return 1
