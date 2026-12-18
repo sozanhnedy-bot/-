@@ -1,0 +1,97 @@
+name: Find a reachable CapCut APK
+
+# The emulator lives on a GitHub runner, so CapCut has to be fetched from a public URL by the runner
+# itself. This job asks each known mirror, records the exact HTTP answer, and if a real APK comes back
+# it prints the package, the ABIs and the signing certificate so the identity can be checked against
+# the published one before anything is installed on the disposable emulator.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Ask each mirror for the APK
+        run: |
+          set -uo pipefail
+          UA='Mozilla/5.0 (Linux; Android 11; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36'
+          urls=(
+            "https://d.apkpure.com/b/APK/com.lemon.lvoverseas?version=latest"
+            "https://d.apkpure.net/b/APK/com.lemon.lvoverseas?version=latest"
+            "https://apkpure.com/capcut/com.lemon.lvoverseas/download"
+            "https://apkcombo.com/capcut/com.lemon.lvoverseas/download/apk"
+            "https://apkcombo.app/capcut/com.lemon.lvoverseas/download/apk"
+            "https://www.apkmirror.com/apk/bytedance/capcut/"
+            "https://apkfab.com/capcut/com.lemon.lvoverseas/download"
+            "https://apksos.com/download-app/com.lemon.lvoverseas"
+            "https://apk.support/download-app/com.lemon.lvoverseas"
+            "https://www.apkmonk.com/download-app/com.lemon.lvoverseas/"
+            "https://capcut.en.uptodown.com/android/download/1253708876"
+            "https://apk.tw/download/com.lemon.lvoverseas"
+            "https://apkdone.com/capcut/"
+            "https://apkfollow.com/capcut/"
+            "https://apkmody.io/apps/capcut"
+            "https://androidapksfree.com/capcut/com-lemon-lvoverseas/"
+            "https://apkresult.com/capcut/"
+            "https://apkgk.com/app/com.lemon.lvoverseas"
+            "https://apkaward.com/capcut-apk"
+          )
+          i=0
+          found=""
+          for u in "${urls[@]}"; do
+            i=$((i+1))
+            echo "===== probe $i : $u"
+            out="/tmp/probe-$i.bin"
+            res=$(curl -sSL --max-time 240 -A "$UA" -H 'Accept: */*' -H 'Accept-Language: en-US,en;q=0.9' -o "$out" -w '%{http_code} %{size_download} %{content_type}' "$u" 2>&1) || res="CURL_FAILED $res"
+            echo "answer: $res"
+            if [ -f "$out" ]; then
+              sz=$(wc -c < "$out")
+              echo "bytes: $sz"
+              if [ "$sz" -gt 50000000 ]; then
+                echo "LARGE_FILE=$u"
+                echo "--- abis ---"
+                unzip -l "$out" 2>/dev/null | awk -F/ '$1=="lib"{print $2}' | sort -u | head
+                echo "--- package / version ---"
+                unzip -p "$out" AndroidManifest.xml 2>/dev/null | strings | grep -iE 'com\.lemon|versionName' | head -5
+                echo "--- certificate ---"
+                rm -rf /tmp/cert && mkdir -p /tmp/cert
+                unzip -o -q "$out" 'META-INF/*' -d /tmp/cert 2>/dev/null || true
+                ls /tmp/cert/META-INF 2>/dev/null | head
+                for f in /tmp/cert/META-INF/*.RSA /tmp/cert/META-INF/*.DSA /tmp/cert/META-INF/*.EC; do
+                  [ -f "$f" ] || continue
+                  keytool -printcert -file "$f" 2>&1 | head -20
+                done
+                echo "--- sha256 of the file ---"
+                sha256sum "$out"
+                found="$u"
+                rm -f "$out"
+                break
+              else
+                echo "--- .apk links on the page ---"
+                grep -oiE 'https?://[^"'"'"'<> ]{0,140}\.apk[^"'"'"'<> ]{0,60}' "$out" | sort -u | head -8
+                echo "--- first bytes ---"
+                head -c 160 "$out" | tr -d '\0' | head -3
+              fi
+              rm -f "$out"
+            fi
+          done
+          echo "===== result"
+          if [ -n "$found" ]; then
+            echo "FOUND=$found"
+          else
+            echo "NO_DIRECT_APK"
+          fi
+
+      - name: Ask GitHub which public repos mirror the app, as a second route
+        run: |
+          set -uo pipefail
+          curl -sS --max-time 60 'https://api.github.com/search/repositories?q=capcut+apk+in:name&sort=stars&per_page=15' \
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('total_count'));[print(r['full_name'],r['stargazers_count'],r['pushed_at']) for r in d.get('items',[])]" || true
