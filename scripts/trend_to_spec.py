@@ -48,6 +48,34 @@ GAZETTEER = {
     "آسيا": ((90.0, 34.0), None),
 }
 
+# A picture is only used when the line names something that can actually be shown.
+# Anything else gets the style's own ground: an unrelated image is worse than none.
+VISUAL = {
+    "بردية": "ورقة بردي فرعونية قديمة مفرودة بجانب قلم، لون أصفر باهت، على طاولة أرشيف داكنة",
+    "مومياء": "تابوت مصري قديم في قاعة متحف مظلمة",
+    "نقش": "نقوش حجرية قديمة على جدار أثري",
+    "متحف": "قاعة متحف هادئة بخزائن عرض زجاجية",
+    "اختبار دم": "أنابيب اختبار دم في مختبر طبي حديث",
+    "مختبر": "مختبر علمي حديث بأجهزة تحليل دقيقة",
+    "مجهر": "مجهر مخبري قريب من الشرائح",
+    "خريطة": "خريطة ورقية قديمة على طاولة خشبية",
+    "مسجد": "صحن مسجد قديم بالحجر، ضوء الفجر",
+    "كنيسة": "كنيسة قديمة بأقواس حجرية",
+    "معبد": "معبد أثري بأعمدة حجرية",
+    "صحراء": "كثبان رملية واسعة عند الغروب",
+    "بحر": "سطح بحر هادئ عند الفجر",
+    "فضاء": "مدار كوكب أزرق من الفضاء",
+    "قمر": "سطح القمر الصخري وسماء سوداء",
+}
+
+
+def visual_subject(text: str) -> str | None:
+    for key, prompt in VISUAL.items():
+        if key in text:
+            return prompt
+    return None
+
+
 SENT_SPLIT = re.compile(r"(?<=[.!؟؛])\s+")
 STOP_START = re.compile(r"^(و|ثم|كما|إذ|لكن|بينما|وفي|وأوضح|وأضاف|وقال)\b")
 
@@ -77,17 +105,22 @@ def short(text: str, words: int = 6) -> str:
     return " ".join(parts[:words]).strip(" ،.")
 
 
-def clip(text: str, limit: int = 120) -> str:
-    """A card line that fits: cut at a comma, never in the middle of a word."""
-    text = clean(text)
+def card_line(sentence: str, limit: int = 95) -> str:
+    """A card line that ends like a sentence. Never an ellipsis: nothing on screen
+    may look truncated. Take the longest run of whole clauses that fits."""
+    text = clean(sentence)
     if len(text) <= limit:
         return text
-    cut = text[:limit]
-    if "،" in cut:
-        cut = cut[:cut.rfind("،")]
-    else:
-        cut = cut[:cut.rfind(" ")]
-    return cut.strip(" ،") + "…"
+    out = ""
+    for clause in re.split(r"(?<=[،؛])", text):
+        candidate = (out + clause).strip()
+        if len(candidate) > limit:
+            break
+        out = candidate
+    out = out.strip(" ،؛")
+    if len(out.split()) >= 4:
+        return out
+    return short(text, 7)
 
 
 def spoken(sentence: str, max_words: int = 14) -> str:
@@ -108,7 +141,7 @@ def find_place(text: str):
     return None
 
 
-def build(record: dict) -> dict:
+def build(record: dict, allow_stills: bool = False) -> dict:
     title = record.get("title", "")
     summary = record.get("summary") or record.get("excerpt") or ""
     source = record.get("source") or record.get("source_name") or ""
@@ -129,25 +162,26 @@ def build(record: dict) -> dict:
     narration.append(clean(hook_line) + ".")
 
     for i, sentence in enumerate(beats, start=1):
+        subject = visual_subject(sentence) if allow_stills else None
+        picture = {"picture": "generated_still", "still_subject": subject,
+                   "still_motion": {"type": "push", "amount": 0.09}} if subject else {"picture": "ground"}
         scenes.append({"kind": "step", "chip": f"{i}", "headline": short(sentence, 5),
-                       "caption": "", "picture": "generated_still",
-                       "still_subject": sentence[:220],
-                       "card": {"type": "quote", "lines": [clip(sentence, 95)], "source": source},
-                       "still_motion": {"type": "push", "amount": 0.09}})
+                       "caption": "", **picture,
+                       "card": {"type": "quote", "lines": [card_line(sentence, 95)], "source": source}})
         narration.append(spoken(sentence) + ".")
 
     if place:
         name, centre, feature = place
         scenes.append({"kind": "step", "chip": "", "headline": name, "caption": source,
                        "picture": "map",
-                       "map": {"center": [centre[0], centre[1]], "zoom_start": 16.0,
-                               "zoom_end": 5.5, "highlight": feature,
+                       "map": {"center": [centre[0], centre[1]], "zoom_start": 24.0,
+                               "zoom_end": 13.0, "highlight": feature,
                                "hl_at_s": 0.6, "hold_s": 1.4, "push_s": 3.4,
                                "pin": [centre[0], centre[1]], "pin_label": name,
                                "pin_at_s": 2.2}})
         narration.append(f"على الخريطة: {name}.")
 
-    scenes.append({"kind": "close", "headline": f"المصدر: {source}", "caption": url.split("//")[-1].split("/")[0],
+    scenes.append({"kind": "close", "headline": f"المصدر: {source}", "caption": "",
                    "picture": "diagram",
                    "diagram": {"type": "callout", "y": 980, "num": "",
                                "label": source, "source": "المصدر"}})
@@ -161,11 +195,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", required=True, help="JSON file holding one trend record")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--stills", action="store_true",
+                    help="allow a generated still when the line names something showable; off by "
+                         "default because an unverified generated image is worse than the ground")
     a = ap.parse_args()
     record = json.loads(Path(a.record).read_text())
     if isinstance(record, list):
         record = record[0]
-    spec = build(record)
+    spec = build(record, allow_stills=a.stills)
     Path(a.out).write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n")
     print(f"[spec] intent={spec['intent']} style={spec['style']} scenes={len(spec['content']['scenes'])} "
           f"lines={len(spec['narration'])}")
