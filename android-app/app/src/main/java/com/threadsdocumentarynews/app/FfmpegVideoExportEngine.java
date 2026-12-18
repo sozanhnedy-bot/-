@@ -217,11 +217,23 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             CardLayout card = cardFor(request);
             int windowWidth = card.photoWidth(), windowHeight = card.photoHeight();
             int windowX = card.photoX(), windowY = card.photoY();
-            String geometry = "scale=" + windowWidth + ":" + windowHeight
-                    + ":force_original_aspect_ratio=increase,crop=" + windowWidth + ":" + windowHeight
-                    + ",setsar=1,fps=" + FPS
-                    + ",pad=" + request.getWidth() + ":" + request.getHeight()
-                    + ":" + windowX + ":" + windowY + ":color=white";
+            String geometry;
+            if (request.isCardVisible()) {
+                geometry = "scale=" + windowWidth + ":" + windowHeight
+                        + ":force_original_aspect_ratio=increase,crop=" + windowWidth + ":" + windowHeight
+                        + ",setsar=1,fps=" + FPS
+                        + ",pad=" + request.getWidth() + ":" + request.getHeight()
+                        + ":" + windowX + ":" + windowY + ":color=white";
+            } else {
+                // No card means the clip IS the picture: it keeps its own shape inside the frame and
+                // the rest is black, which is what the stage shows. Cropping it into the card's
+                // window and padding white put a white field where the card used to be, so the file
+                // did not match the screen.
+                geometry = "scale=" + request.getWidth() + ":" + request.getHeight()
+                        + ":force_original_aspect_ratio=decrease,setsar=1,fps=" + FPS
+                        + ",pad=" + request.getWidth() + ":" + request.getHeight()
+                        + ":(ow-iw)/2:(oh-ih)/2:color=black";
+            }
             // A still is already laid out into the window by Android, so it needs no window crop.
             String stillGeometry = "setsar=1,fps=" + FPS;
             StringBuilder graph = new StringBuilder();

@@ -3345,12 +3345,12 @@ public final class EditorActivity extends Activity {
             badge.setTextColor(WHITE);
             badge.setTextSize(10);
             badge.setBackground(round(0x99000000, 4));
-            badge.setPadding(dp(4), 0, dp(4), 0);
+            badge.setPadding(dp(7), dp(1), dp(7), dp(1));
             FrameLayout.LayoutParams badgeParams =
                     new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
-            // Further in than it was: at 3dp the chip's own rounded outline cut the last letter
-            // of «3.0ث» at the tile's edge.
-            badgeParams.setMargins(dp(7), 0, 0, dp(7));
+            // Clear of the tile's rounded corner: the chip clips its children to that outline, and
+            // a badge tucked into the corner had the last letter of «3.0ث» cut by the curve.
+            badgeParams.setMargins(dp(11), 0, 0, dp(10));
             chip.addView(badge, badgeParams);
 
             GradientDrawable edge = round(0x00000000, 7);
