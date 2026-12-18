@@ -614,9 +614,13 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         int width = canvas.getWidth(), height = canvas.getHeight();
         float stickerWidth = request.getStickerScale() * width;
         if (stickerWidth <= 0f || sticker.getWidth() <= 0) return;
+        // Held inside a margin of the frame, the same rule the preview uses.
         float stickerHeight = stickerWidth * sticker.getHeight() / (float) sticker.getWidth();
-        float cx = request.getStickerX() * width;
-        float cy = request.getStickerY() * height;
+        float margin = 0.03f * width;
+        float cx = Math.max(margin + stickerWidth / 2f,
+                Math.min(width - margin - stickerWidth / 2f, request.getStickerX() * width));
+        float cy = Math.max(margin + stickerHeight / 2f,
+                Math.min(height - margin - stickerHeight / 2f, request.getStickerY() * height));
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         canvas.drawBitmap(sticker, null,
                 new RectF(cx - stickerWidth / 2f, cy - stickerHeight / 2f,

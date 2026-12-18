@@ -395,6 +395,7 @@ PYCASE
 # Card off vs card on shows the card switch reaches the file. Card on with and without the overlay
 # shows the sticker reaches the file. Same clip, same duration, only one thing changed each time.
 export_case card0-logo0 false false
+export_case card0-logo1 false true
 export_case card1-logo0 true false
 export_case card1-logo1 true true
 cp export-card1-logo1.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true

@@ -200,11 +200,12 @@ public final class EditorActivity extends Activity {
     private LinearLayout clipRow;
     private TextView infoLine, formatChip;
 
-    private String headline = "أخبار العالم";
+    /** Empty until he types: a fresh project must not arrive with someone else's headline on it. */
+    private String headline = "";
     private final String caption = "";
     // One phrase. The brand is already in the card's header, and the ticker's own bullet is the
     // separator between repetitions, so «|» here only made each loop look like a copy-paste.
-    private String ticker = "آخر التطورات";
+    private String ticker = "";
 
     /** A job that was still running when he left the app is picked up again when he comes back. */
     @Override protected void onResume() {
@@ -902,7 +903,7 @@ public final class EditorActivity extends Activity {
             renderClips();
             if (cardOverlay != null) cardOverlay.invalidate();
             libraryBody.setText("كارت «أخبار العالم» على التايم لاين. اضغط مطوّلاً على الكارت في الشريط لحذفه.");
-            addPickRow("العنوان: «أخبار العالم»", () -> status("العنوان الافتراضي للكارت. النص بيتغير من الشات."), "");
+            addPickRow("العنوان", () -> status("اكتب العنوان من الشات، أو من خانة النص. مفيش عنوان جاهز."), "");
             addPickRow("حذف الكارت من التايم لاين", () -> {
                 cardVisible = false;
                 cardSelected = false;
@@ -1786,6 +1787,9 @@ public final class EditorActivity extends Activity {
         LinearLayout frameHolder = new LinearLayout(this);
         frameHolder.setOrientation(LinearLayout.HORIZONTAL);
         frameHolder.setGravity(Gravity.CENTER);
+        // Black around the picture, always: an empty project is a black screen with the clip in it,
+        // and the card, when he adds one, is the only white thing on the stage.
+        frameHolder.setBackgroundColor(Color.BLACK);
         // AT_MOST inside a centred holder, so the stage measures to the project's shape.
         frameHolder.addView(frame, new LinearLayout.LayoutParams(-2, -2));
         column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
@@ -2561,7 +2565,7 @@ public final class EditorActivity extends Activity {
         // Exactly the request the studio screen builds: same formats, same pass, same audio chain.
         VideoExportRequest request = new VideoExportRequest(
                 new ArrayList<>(clips), narrationUri, musicUri,
-                headline.isEmpty() ? "أخبار العالم" : headline,
+                headline,
                 lowerThird, ticker, output, outputW, outputH, defaultClipSeconds, musicGain, breakingNews, paletteIndex,
                 buildClipSpecs())
                 .withTransition(transitionMs)
@@ -3300,12 +3304,19 @@ public final class EditorActivity extends Activity {
             GradientDrawable cardEdge = round(0xF2FFFFFF, 7);
             cardEdge.setStroke(dp(cardSelected ? 3 : 1), cardSelected ? GOLD : 0x55000000);
             cardChip.setBackground(cardEdge);
-            TextView cardGlyph = new TextView(this);
-            cardGlyph.setText("▤");
-            cardGlyph.setTextSize(15);
-            cardGlyph.setTextColor(Color.rgb(20, 40, 70));
-            cardGlyph.setGravity(Gravity.CENTER);
-            cardChip.addView(cardGlyph, new LinearLayout.LayoutParams(-1, 0, 1f));
+            // The tile shows the card itself, not a generic list glyph: a placeholder where a picture
+            // belongs is the same defect as a cropped thumbnail.
+            ImageView cardThumb = new ImageView(this);
+            cardThumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            android.graphics.Bitmap preview = cardThumbnail(dp(58), dp(33));
+            if (preview != null) {
+                cardThumb.setImageBitmap(preview);
+            } else {
+                cardThumb.setBackgroundColor(Color.rgb(20, 40, 70));
+            }
+            LinearLayout.LayoutParams cardThumbParams = new LinearLayout.LayoutParams(dp(58), dp(33));
+            cardThumbParams.setMargins(0, dp(2), 0, 0);
+            cardChip.addView(cardThumb, cardThumbParams);
             TextView cardLabel = new TextView(this);
             cardLabel.setText("الكارت");
             cardLabel.setTextSize(10);
@@ -3449,9 +3460,11 @@ public final class EditorActivity extends Activity {
             }
             stickerUri = Uri.fromFile(file);
             stickerBitmap = bitmap;
-            stickerScale = 0.30f;
-            stickerX = 0.80f;
-            stickerY = 0.16f;
+            // A corner of the video with a margin, not a corner of the card: at 0.30 on 0.80/0.16
+            // the logo sat flush on the card's header and covered it.
+            stickerScale = 0.20f;
+            stickerX = 0.84f;
+            stickerY = 0.20f;
             renderOverlayRow();
             if (cardOverlay != null) cardOverlay.invalidate();
             android.util.Log.i("WorldNewsEditor", "logo layer installed at " + file);
@@ -3671,7 +3684,10 @@ public final class EditorActivity extends Activity {
             if (stickerBitmap == null || stickerScale <= 0f || stickerBitmap.getWidth() <= 0) return;
             float sw = stickerScale * outputW;
             float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
-            float cx = stickerX * outputW, cy = stickerY * outputH;
+            // Held inside a margin of the frame: a logo pinned at the very edge reads as cut off.
+            float margin = 0.03f * outputW;
+            float cx = Math.max(margin + sw / 2f, Math.min(outputW - margin - sw / 2f, stickerX * outputW));
+            float cy = Math.max(margin + sh / 2f, Math.min(outputH - margin - sh / 2f, stickerY * outputH));
             canvas.drawBitmap(stickerBitmap, null,
                     new android.graphics.RectF(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f),
                     new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
@@ -3695,6 +3711,25 @@ public final class EditorActivity extends Activity {
                     });
                 }
             }
+        }
+    }
+
+    /** A small still of the card itself, for its tile on the strip. */
+    private android.graphics.Bitmap cardThumbnail(int width, int height) {
+        if (width <= 0 || height <= 0) return null;
+        try {
+            android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(width, height,
+                    android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            String shownCaption = selectedClip >= 0 && selectedClip < clipCaptions.size()
+                    && !clipCaptions.get(selectedClip).isEmpty() ? clipCaptions.get(selectedClip) : caption;
+            String shownHeadline = selectedClip >= 0 && selectedClip < clipHeadlines.size()
+                    && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
+            CardPainter.paint(canvas, width, height, shownHeadline, shownCaption, ticker, true,
+                    CardPainter.NAVY_WHITE_RED, 0L, false);
+            return bitmap;
+        } catch (Exception error) {
+            return null;
         }
     }
 
@@ -3734,9 +3769,12 @@ public final class EditorActivity extends Activity {
             // The overlay layer travels through this path too: a sticker that shows in the preview
             // and is missing from the exported file is the one failure he would call a lie.
             if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
-                float sw = stickerScale * canvas.getWidth();
+                float frameW = canvas.getWidth(), frameH = canvas.getHeight();
+                float sw = stickerScale * frameW;
                 float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
-                float cx = stickerX * canvas.getWidth(), cy = stickerY * canvas.getHeight();
+                float margin = 0.03f * frameW;
+                float cx = Math.max(margin + sw / 2f, Math.min(frameW - margin - sw / 2f, stickerX * frameW));
+                float cy = Math.max(margin + sh / 2f, Math.min(frameH - margin - sh / 2f, stickerY * frameH));
                 canvas.drawBitmap(stickerBitmap, null,
                         new android.graphics.RectF(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f),
                         new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
