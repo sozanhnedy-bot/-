@@ -118,12 +118,9 @@ shoot() {
   return 1
 }
 shoot shot-1-launch.png || FAILED=1
-# The app opens on the home screen now. «تعديل» in its bottom bar is the editor.
-tap_text "تعديل" || true
-sleep 4
-shoot shot-1b-editor.png || FAILED=1
-[ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
-cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
+echo "--- what is actually in front right after launch ---"
+adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -3 || true
+adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -2 || true
 
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
@@ -297,6 +294,12 @@ chat_order() {
   fi
   echo "--- sent: $text ---"
 }
+# The app opens on the home screen now. «تعديل» in its bottom bar is the editor.
+tap_text "تعديل" || true
+sleep 4
+shoot shot-1b-editor.png || FAILED=1
+[ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
+cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
 
 # The keyboard is what kept eating the send: it sits on top of the panel, so a tap at the send
 # button's own reported centre landed on a letter ("...sunsetk"), and a BACK press to dismiss it
