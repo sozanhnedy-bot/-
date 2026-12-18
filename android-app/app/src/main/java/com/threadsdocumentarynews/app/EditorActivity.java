@@ -180,7 +180,7 @@ public final class EditorActivity extends Activity {
     private ImageView previewStill;
     private CardOverlayView cardOverlay;
     private TextView statusText, timeReadout, libraryBody, clipCount, previewCaption;
-    private Button ratioChipRef;
+    private TextView ratioChipRef;
     private boolean exporting;
     private Uri lastExportUri;
     private TextView shareButton;
@@ -452,66 +452,45 @@ public final class EditorActivity extends Activity {
         bar.setBackgroundColor(CHROME);
         bar.setPadding(dp(8), 0, dp(8), 0);
 
-        Button back = inert("‹", 12);
-        back.setOnClickListener(v -> finish());
-        bar.addView(back, new LinearLayout.LayoutParams(dp(34), dp(32)));
+        // His picture's top bar is four things and nothing else: close, search, the output size,
+        // and the export pill. Everything that used to crowd it - a back arrow, the old studio,
+        // undo and redo - made the row wider than the screen and pushed «تصدير» past the left
+        // edge, where it could not be seen or tapped at all. Undo and redo moved down into the
+        // transport row, which is where his picture has them.
+        Button close = inert("\u2715", 16);
+        close.setOnClickListener(v -> finish());
+        bar.addView(close, new LinearLayout.LayoutParams(dp(38), dp(36)));
 
-        // The studio is still one tap away: the editor opens the app now, but the old screen has the
-        // licence notices and the other tools, so it must stay reachable.
-        Button studio = new Button(this);
-        studio.setText("الاستوديو");
-        studio.setAllCaps(false);
-        studio.setTextColor(WHITE);
-        studio.setTextSize(13);
-        studio.setBackground(round(INERT, 8));
-        studio.setOnClickListener(v -> startActivity(new Intent(EditorActivity.this, PortalActivity.class)));
-        LinearLayout.LayoutParams studioParams = new LinearLayout.LayoutParams(dp(84), dp(30));
-        studioParams.setMargins(0, 0, dp(6), 0);
-        bar.addView(studio, studioParams);
-
-        TextView undoTop = new TextView(this);
-        undoTop.setText("تراجع");
-        undoTop.setTextColor(WHITE);
-        undoTop.setTextSize(14);
-        undoTop.setGravity(Gravity.CENTER);
-        undoTop.setBackground(round(INERT, 8));
-        undoTop.setOnClickListener(v -> undoStep());
-        bar.addView(undoTop, new LinearLayout.LayoutParams(dp(64), dp(30)));
-        TextView redoTop = new TextView(this);
-        redoTop.setText("إعادة");
-        redoTop.setTextColor(WHITE);
-        redoTop.setTextSize(14);
-        redoTop.setGravity(Gravity.CENTER);
-        redoTop.setBackground(round(INERT, 8));
-        redoTop.setOnClickListener(v -> redoStep());
-        bar.addView(redoTop, new LinearLayout.LayoutParams(dp(64), dp(30)));
-
-        TextView title = new TextView(this);
-        title.setText("مشروعي - ترند وثائقي  ·  محفوظ");
-        title.setTextColor(WHITE);
-        title.setTextSize(18);
-        title.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(0, -1, 1f);
-        titleParams.setMargins(dp(8), 0, dp(8), 0);
-        bar.addView(title, titleParams);
+        Button search = inert("\u2315", 18);
+        search.setOnClickListener(v -> openPicker());
+        LinearLayout.LayoutParams searchParams = new LinearLayout.LayoutParams(dp(38), dp(36));
+        searchParams.setMargins(0, 0, dp(4), 0);
+        bar.addView(search, searchParams);
 
         TextView format = new TextView(this);
         formatChip = format;
-        format.setText(outputW + "×" + outputH + "   30fps");
+        ratioChipRef = format;
+        format.setText(outputW + "\u00D7" + outputH);
         format.setOnClickListener(v -> cycleRatio());
         format.setTextColor(MUTED);
         format.setTextSize(14);
         format.setGravity(Gravity.CENTER);
         format.setBackground(round(INERT, 8));
-        format.setPadding(dp(8), 0, dp(8), 0);
-        bar.addView(format, new LinearLayout.LayoutParams(-2, dp(28)));
+        format.setPadding(dp(10), 0, dp(10), 0);
+        LinearLayout.LayoutParams formatParams = new LinearLayout.LayoutParams(-2, dp(30));
+        formatParams.setMargins(dp(4), 0, dp(4), 0);
+        bar.addView(format, formatParams);
+
+        // The empty middle pushes the pill to the far edge of the row instead of letting a long
+        // title squeeze it out.
+        TextView topSpacer = new TextView(this);
+        bar.addView(topSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
 
         Button export = new Button(this);
         export.setText("تصدير");
         export.setAllCaps(false);
         export.setTextColor(DARK);
         export.setTextSize(16);
-        export.setTextColor(DARK);
         export.setBackground(glowBg(ACCENT, 9));
         export.setOnClickListener(v -> export());
         pressFx(export);
@@ -819,6 +798,7 @@ public final class EditorActivity extends Activity {
             }
         } else if ("الخلفية".equals(section)) {
             libraryBody.setText("خلفية الفيديو، والتراكب فوقها.");
+            addPickRow("الاستوديو القديم", () -> startActivity(new Intent(EditorActivity.this, PortalActivity.class)), "");
             addPickRow("التراكب: صورة فوق الفيديو", () -> showSection("التراكب"), "");
             addPickRow("خلفية سادة", () -> { cardVisible = false; status("الكارت مقفول: الخلفية هي المقطع نفسه."); }, "");
             addPickRow("رجّع الكارت", () -> { cardVisible = true; status("الكارت رجع في التصدير."); }, "");
@@ -1619,22 +1599,17 @@ public final class EditorActivity extends Activity {
     }
 
     private void updateLibrary() {
-        // The library sheet is built the first time a sheet opens, and a clip can land on the
-        // timeline before that: the picker's selection, or a clip handed to the editor. Both of
-        // these views are null until then, and writing to them killed the app on open.
-        if (clipCount != null) clipCount.setText(clips.size() + " مقطع");
+        clipCount.setText(clips.size() + " مقطع");
         if (libraryControls != null && "وسائط".equals(currentSection)) renderMediaCards();
         if (clips.isEmpty()) {
-            if (libraryBody != null) {
-                libraryBody.setText("مفيش وسائط لسه. اضغط «اختيار صور وفيديوهات» وتختار كذا ملف مرة واحدة.");
-            }
+            libraryBody.setText("مفيش وسائط لسه. اضغط «اختيار صور وفيديوهات» وتختار كذا ملف مرة واحدة.");
             return;
         }
         StringBuilder text = new StringBuilder();
         for (int i = 0; i < clips.size(); i++) {
             text.append(i + 1).append(". ").append(label(clips.get(i))).append('\n');
         }
-        if (libraryBody != null) libraryBody.setText(text.toString().trim());
+        libraryBody.setText(text.toString().trim());
     }
 
     private LinearLayout buildPreviewColumn() {
@@ -1698,48 +1673,30 @@ public final class EditorActivity extends Activity {
         LinearLayout transport = new LinearLayout(this);
         transport.setOrientation(LinearLayout.HORIZONTAL);
         transport.setGravity(Gravity.CENTER_VERTICAL);
-        Button prev = new Button(this);
-        prev.setText("⏮");
-        prev.setAllCaps(false);
-        prev.setTextColor(WHITE);
-        prev.setTextSize(15);
-        prev.setBackground(round(INERT, 8));
-        prev.setOnClickListener(v -> stepClip(-1));
-        transport.addView(prev, new LinearLayout.LayoutParams(dp(42), dp(30)));
-        Button next = new Button(this);
-        next.setText("⏭");
-        next.setAllCaps(false);
-        next.setTextColor(WHITE);
-        next.setTextSize(15);
-        next.setBackground(round(INERT, 8));
-        next.setOnClickListener(v -> stepClip(1));
-        transport.addView(next, new LinearLayout.LayoutParams(dp(42), dp(30)));
-        Button volDown = new Button(this);
-        volDown.setText("🔉");
-        volDown.setAllCaps(false);
-        volDown.setTextSize(14);
-        volDown.setBackground(round(INERT, 8));
-        volDown.setOnClickListener(v -> nudgeMusic(-0.05f));
-        transport.addView(volDown, new LinearLayout.LayoutParams(dp(40), dp(30)));
-        Button volUp = new Button(this);
-        volUp.setText("🔊");
-        volUp.setAllCaps(false);
-        volUp.setTextSize(14);
-        volUp.setBackground(round(INERT, 8));
-        volUp.setOnClickListener(v -> nudgeMusic(0.05f));
-        transport.addView(volUp, new LinearLayout.LayoutParams(dp(40), dp(30)));
-        Button ratioChip = new Button(this);
-        ratioChip.setText("16:9");
-        ratioChip.setAllCaps(false);
-        ratioChip.setTextColor(WHITE);
-        ratioChip.setTextSize(14);
-        ratioChip.setPadding(0, 0, 0, 0);
-        ratioChip.setMinWidth(0);
-        ratioChip.setMinimumWidth(0);
-        ratioChip.setBackground(round(INERT, 8));
-        ratioChip.setOnClickListener(v -> cycleRatio());
-        ratioChipRef = ratioChip;
-        transport.addView(ratioChip, new LinearLayout.LayoutParams(dp(58), dp(28)));
+        // Undo and redo sit in the transport row, as they do in his picture: quiet, at the leading
+        // edge, with play alone in the middle and nothing crowding it.
+        Button undoButton = new Button(this);
+        undoButton.setText("\u21B6");
+        undoButton.setAllCaps(false);
+        undoButton.setTextColor(WHITE);
+        undoButton.setTextSize(17);
+        undoButton.setBackground(round(INERT, 8));
+        undoButton.setOnClickListener(v -> undoStep());
+        transport.addView(undoButton, new LinearLayout.LayoutParams(dp(44), dp(32)));
+        Button redoButton = new Button(this);
+        redoButton.setText("\u21B7");
+        redoButton.setAllCaps(false);
+        redoButton.setTextColor(WHITE);
+        redoButton.setTextSize(17);
+        redoButton.setBackground(round(INERT, 8));
+        redoButton.setOnClickListener(v -> redoStep());
+        LinearLayout.LayoutParams redoParams = new LinearLayout.LayoutParams(dp(44), dp(32));
+        redoParams.setMargins(dp(6), 0, 0, 0);
+        transport.addView(redoButton, redoParams);
+
+        TextView leftSpacer = new TextView(this);
+        transport.addView(leftSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
+
         Button playButton = new Button(this);
         // Play is the primary control in the transport: bigger than everything beside it, on the
         // accent, with the label that says what it does. The rest stay quiet so it reads first.
@@ -1756,13 +1713,17 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams playPrimaryParams = new LinearLayout.LayoutParams(dp(96), dp(48));
         playPrimaryParams.setMargins(dp(6), 0, dp(6), 0);
         transport.addView(playButton, playPrimaryParams);
+
+        TextView rightSpacer = new TextView(this);
+        transport.addView(rightSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
+
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
         transportInfo.setTextColor(MUTED);
         transportInfo.setTextSize(14);
         transportInfo.setGravity(Gravity.CENTER);
         transportTime = transportInfo;
-        transport.addView(transportInfo, new LinearLayout.LayoutParams(0, -2, 1f));
+        transport.addView(transportInfo, new LinearLayout.LayoutParams(-2, -2));
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
@@ -2336,35 +2297,11 @@ public final class EditorActivity extends Activity {
         while (clipHeadlines.size() < size) clipHeadlines.add("");
     }
 
-    /**
-     * The MIME type of a clip, including the ones this app writes itself. A generated sample clip
-     * and anything handed in as a file path has no content-resolver type at all, so the preview
-     * read it as a still picture and the play button had nothing to play.
-     */
-    private String getTypeFor(Uri uri) {
-        if (uri == null) return null;
-        String type = null;
-        try {
-            type = getContentResolver().getType(uri);
-        } catch (Exception ignored) {
-            // A file uri has no provider behind it; the extension below is the answer.
-        }
-        if (type != null && type.startsWith("video/")) return type;
-        String name = uri.getLastPathSegment();
-        if (name == null) return type;
-        String lower = name.toLowerCase(Locale.US);
-        if (lower.endsWith(".mp4") || lower.endsWith(".m4v") || lower.endsWith(".mov")
-                || lower.endsWith(".webm") || lower.endsWith(".mkv") || lower.endsWith(".3gp")) {
-            return "video/mp4";
-        }
-        return type;
-    }
-
     /** Shows one clip in the preview. The clip that just landed is the one that must be shown. */
     private void showClip(int index) {
         if (clips.isEmpty() || index < 0 || index >= clips.size()) return;
         Uri uri = clips.get(index);
-        String type = getTypeFor(uri);
+        String type = getContentResolver().getType(uri);
         boolean video = type != null && type.startsWith("video/");
         previewStill.setVisibility(video ? View.GONE : View.VISIBLE);
         previewVideo.setVisibility(video ? View.VISIBLE : View.GONE);

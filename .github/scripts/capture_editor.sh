@@ -5,6 +5,9 @@
 # forwards it to the editor) instead of tapping a coordinate remembered from an older layout:
 # the last run photographed the picker that way and called it the editor.
 set -uo pipefail
+# Everything this script prints also lands in the repo, because the run log in the browser is
+# truncated to its last few dozen lines and the reason for a failure is usually earlier.
+exec > >(tee /tmp/harness-report.txt) 2>&1
 
 cat > /tmp/find_text.py <<'FINDTEXT'
 import re, sys, xml.etree.ElementTree as ET
@@ -171,8 +174,11 @@ fi
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
+echo "--- the sample clip on the device ---"
+adb shell ls -l "$SAMPLE" || true
+adb shell "content query --uri content://media/external/video/media --projection _id:_display_name" 2>/dev/null | head -3 || true
 echo "--- what the app says about the clip and the preview ---"
-adb logcat -d -s WorldNewsEditor | grep -E "preview surface laid out|preview ready|preview failed|المقاطع اتضافت" | tail -8 || true
+adb logcat -d -s WorldNewsEditor | tail -25 || true
 echo "--- every text on the editor screen ---"
 texts | head -40
 
@@ -261,6 +267,8 @@ shoot shot-5-overlay.png || FAILED=1
 cp shot-5-overlay.png docs/screenshots/editor-overlay.png 2>/dev/null || true
 
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
+echo "--- the preview's own error line, if it refused the clip ---"
+adb logcat -d -s WorldNewsEditor | grep -E "preview failed|preview ready" | tail -5 || true
 echo "--- crash buffer at the end ---"
 adb logcat -d -b crash 2>/dev/null | tail -30 || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
@@ -268,6 +276,7 @@ echo "--- final state ---"
 adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity" | head -1 || true
 ls -l shot-*.png 2>/dev/null || true
 
+cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
 if [ "$FAILED" -ne 0 ]; then
   echo "::error::the capture run found a real failure; the shots above are the evidence"
   exit 1
