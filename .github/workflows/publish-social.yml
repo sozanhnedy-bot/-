@@ -5,8 +5,16 @@ name: Daily social publishing
 # does anything reach X or Facebook. One piece per platform per day.
 #
 # He can also hand it a topic himself: Actions -> Run workflow -> topic_url.
+#
+# Ordering: this runs when the news refresh finishes successfully, so the drafts
+# it publishes are the ones that refresh just wrote. A dispatch that happens to
+# be sent after the refresh is not the same thing as a dependency, and a publish
+# that runs on an empty draft list is a silent nothing.
 
 on:
+  workflow_run:
+    workflows: ["Refresh news archive"]
+    types: [completed]
   push:
     branches: [main]
     paths:
@@ -34,6 +42,8 @@ concurrency:
 
 jobs:
   publish:
+    # When triggered by the news refresh, only continue if that refresh succeeded.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -69,8 +79,30 @@ jobs:
       - name: Write the Arabic piece and gate it
         run: python scripts/write_social_post.py
 
+      # One line the reader can act on: either there is something to publish, or
+      # the gate closed and here is the Arabic reason it recorded.
+      - name: Say what the gate decided
+        id: gate
+        run: |
+          if [ ! -f data/social-drafts.json ]; then
+            echo "NO TOPIC TODAY: data/social-drafts.json is missing, so there is nothing to publish."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          COUNT=$(jq '.items | length' data/social-drafts.json 2>/dev/null || echo 0)
+          GATE=$(jq -r '.gate // "unknown"' data/social-drafts.json 2>/dev/null || echo unknown)
+          REASON=$(jq -r '.gate_reason // ""' data/social-drafts.json 2>/dev/null || echo "")
+          if [ "${COUNT:-0}" -gt 0 ] && [ "$GATE" != "closed" ]; then
+            echo "DRAFTS READY: $COUNT piece(s) queued for publishing."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "NO TOPIC TODAY: gate $GATE — $REASON"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish one piece per platform
         id: publish
+        if: steps.gate.outputs.skip != 'true'
         continue-on-error: true
         run: |
           set -o pipefail
@@ -100,5 +132,16 @@ jobs:
           exit 1
 
       - name: Flag a refused post
-        if: steps.publish.outcome != 'success'
+        if: steps.gate.outputs.skip != 'true' && steps.publish.outcome != 'success'
         run: echo "::warning::The publisher reported a failure. data/social-chain-log.json holds the reason."
+
+      - name: State the outcome in one line
+        if: always()
+        run: |
+          if [ "${{ steps.gate.outputs.skip }}" = "true" ]; then
+            echo "SUMMARY: no topic today, nothing was published. The gate reason is on the NO TOPIC TODAY line above."
+          elif [ "${{ steps.publish.outcome }}" = "success" ]; then
+            echo "SUMMARY: published."
+          else
+            echo "SUMMARY: the publish step failed; data/social-chain-log.json holds the reason."
+          fi
