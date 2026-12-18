@@ -372,7 +372,11 @@ public final class EditorActivity extends Activity {
             cell.setOnClickListener(v -> openSheet(section));
 
             ToolIcon icon = new ToolIcon(t);
-            cell.addView(icon, new LinearLayout.LayoutParams(-1, 0, 1f));
+            // His icons are small line marks above the label, not the biggest thing in the bar.
+            LinearLayout.LayoutParams iconParams =
+                    new LinearLayout.LayoutParams(dp(26), dp(26));
+            iconParams.setMargins(0, dp(4), 0, dp(2));
+            cell.addView(icon, iconParams);
 
             TextView label = new TextView(this);
             label.setText(tools[t][1]);
