@@ -315,8 +315,10 @@ adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -6 || true
 
 # The blend proof: pick the second clip as a full-frame layer, set screen mode, export again. Same
 # two clips, same duration, different bytes - that is what proves two layers were really mixed.
-tap_text "✕  إغلاق" || true
-sleep 2
+# Close the chat panel by toggling it with «الشات», not with its ✕: the ✕ took the app off the
+# screen entirely (the blend shot came back 1080x2400 portrait, which is the home screen).
+tap_text "الشات" || true
+sleep 3
 tap_text "تأثيرات" || true
 sleep 3
 # The blend rows sit below the fold in the panel's scrolling area.
