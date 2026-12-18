@@ -92,6 +92,8 @@ public final class EditorActivity extends Activity {
     private static final boolean AVATAR_ROUTE_LIVE = false;
     private static final String WORKER_BASE = "https://image-gen.sozanhnedy.workers.dev";
     private static final String AVATAR_JOB_PREF = "avatar_job";
+    /** A stable id for the chat's send button, so it can be found by name rather than by pixels. */
+    private static final int ID_CHAT_SEND = 0x0A1B2C3D;
     /** The job this screen is already polling, so coming back to the app cannot start a second poll. */
     private String avatarPollingJob;
     /** A voice note recorded in the chat, used as the audio for an avatar order. */
@@ -524,7 +526,12 @@ public final class EditorActivity extends Activity {
             chatField.setMaxLines(3);
             chatField.setBackground(round(INERT, 10));
             libraryControls.addView(chatField, new LinearLayout.LayoutParams(-1, dp(52)));
-            addPickRow("ابعت", () -> routeChat(chatField.getText().toString()), "");
+            // The send button carries its own name and id. A control that can only be found by
+            // guessing at pixels is a control a user with TalkBack cannot reach either, and the
+            // emulator harness lost four runs to tapping the keyboard where this button sits.
+            Button sendButton = addPickRow("ابعت", () -> routeChat(chatField.getText().toString()), "");
+            sendButton.setId(ID_CHAT_SEND);
+            sendButton.setContentDescription("ابعت");
         } else if ("أدوات AI".equals(section)) {
             showSection("الشات");
         } else if ("فلاتر".equals(section)) {
@@ -644,7 +651,7 @@ public final class EditorActivity extends Activity {
         libraryControls.addView(field, new LinearLayout.LayoutParams(-1, dp(34)));
     }
 
-    private void addPickRow(String label, Runnable action, String note) {
+    private Button addPickRow(String label, Runnable action, String note) {
         Button b = new Button(this);
         b.setText(note == null || note.isEmpty() ? label : label + " · " + note);
         b.setAllCaps(false);
@@ -655,6 +662,7 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(32));
         lp.setMargins(0, dp(2), 0, dp(2));
         libraryControls.addView(b, lp);
+        return b;
     }
 
     private void chatAppend(String line) {
