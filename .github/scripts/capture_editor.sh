@@ -294,9 +294,21 @@ chat_order() {
   fi
   echo "--- sent: $text ---"
 }
-# The app opens on the home screen now. «تعديل» in its bottom bar is the editor.
-tap_text "تعديل" || true
-sleep 4
+# The app opens on the home screen now. Waiting for the activity to actually be resumed, then
+# tapping the bottom-bar cell at the coordinate the home shot gave (409,2294), is what worked;
+# a blind text tap right after launch sometimes searched a dump taken before the screen existed.
+for i in $(seq 1 20); do
+  if adb shell dumpsys activity activities 2>/dev/null | grep -q "mResumedActivity.*HomeActivity"; then break; fi
+  sleep 1
+done
+adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity" | head -1 || true
+adb shell input tap 409 2294 || true
+for i in $(seq 1 25); do
+  if adb shell dumpsys activity activities 2>/dev/null | grep -q "mResumedActivity.*EditorActivity"; then break; fi
+  sleep 1
+done
+adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity" | head -1 || true
+sleep 3
 shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
