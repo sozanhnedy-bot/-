@@ -22,6 +22,8 @@ jobs:
       - name: Ask each mirror for the APK
         run: |
           set -uo pipefail
+          set +e
+          # GitHub runs this with bash -e; a grep that finds nothing on a blocked page must not end the probe.
           UA='Mozilla/5.0 (Linux; Android 11; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36'
           urls=(
             "https://d.apkpure.com/b/APK/com.lemon.lvoverseas?version=latest"
@@ -50,7 +52,7 @@ jobs:
             i=$((i+1))
             echo "===== probe $i : $u"
             out="/tmp/probe-$i.bin"
-            res=$(curl -sSL --max-time 240 -A "$UA" -H 'Accept: */*' -H 'Accept-Language: en-US,en;q=0.9' -o "$out" -w '%{http_code} %{size_download} %{content_type}' "$u" 2>&1) || res="CURL_FAILED $res"
+            res=$(curl -sSL --max-time 150 -A "$UA" -H 'Accept: */*' -H 'Accept-Language: en-US,en;q=0.9' -o "$out" -w '%{http_code} %{size_download} %{content_type}' "$u" 2>&1) || res="CURL_FAILED $res"
             echo "answer: $res"
             if [ -f "$out" ]; then
               sz=$(wc -c < "$out")
@@ -76,7 +78,7 @@ jobs:
                 break
               else
                 echo "--- .apk links on the page ---"
-                grep -oiE 'https?://[^"'"'"'<> ]{0,140}\.apk[^"'"'"'<> ]{0,60}' "$out" | sort -u | head -8
+                grep -oiE 'https?://[^"'"'"'<> ]{0,140}\.apk[^"'"'"'<> ]{0,60}' "$out" | sort -u | head -8 || true
                 echo "--- first bytes ---"
                 head -c 160 "$out" | tr -d '\0' | head -3
               fi
