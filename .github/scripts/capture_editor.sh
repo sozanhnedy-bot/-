@@ -204,12 +204,6 @@ chat_order() {
   for _ in $(seq 1 60); do adb shell input keyevent 67 || true; done
   adb shell input text "$text" || true
   sleep 2
-  # The keyboard is up and sits ON TOP of the panel, so a tap at the button's own reported centre
-  # lands on a key and types a "k" onto the order. The dump cannot show that: it reports the app's
-  # views, including the ones the IME covers. One BACK closes the keyboard here (a second BACK
-  # would leave the app), so press it once, before any tap.
-  adb shell input keyevent 4 || true
-  sleep 3
   sleep 2
   # The send button sits just above the keyboard at this point. A BACK press to "close the keyboard"
   # backed out of the app instead and left the launcher in the avatar shot, so nothing presses BACK
@@ -262,6 +256,14 @@ chat_order() {
   echo "--- sent: $text ---"
 }
 
+# The keyboard is what kept eating the send: it sits on top of the panel, so a tap at the send
+# button's own reported centre landed on a letter ("...sunsetk"), and a BACK press to dismiss it
+# closed the app instead. Turn the IMEs off for the chat section entirely, then back on afterwards.
+IMES=$(adb shell ime list -s 2>/dev/null | tr -d '\r')
+echo "IMEs on this device: ${IMES:-none}"
+for ime in $IMES; do adb shell ime disable "$ime" >/dev/null 2>&1 || true; done
+sleep 2
+
 : > export-clips.txt
 
 # Export while the transport is untouched, exactly the state that worked before: three sample
@@ -302,6 +304,8 @@ awk -v a="$DUR_TWO" -v b="$DUR_FOUR" 'BEGIN{
   if (b + 0 < a + 2.0) { printf "::error::the second export measured %ss, expected at least %.1fs after the extra clip\n", b, a + 2.0; exit 1 }
   printf "the exported file grows with the timeline: first %ss, second %ss\n", a, b
 }' || FAILED=1
+
+for ime in $IMES; do adb shell ime enable "$ime" >/dev/null 2>&1 || true; done
 
 cp shot-6-avatar.png docs/screenshots/editor-avatar.png 2>/dev/null || true
 cp shot-4-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
