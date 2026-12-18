@@ -112,6 +112,18 @@ public final class PortalActivity extends Activity {
                 return true;
             }
 
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request != null && !request.isForMainFrame()) return;
+                showOfflinePage(view);
+            }
+
+            @SuppressWarnings("deprecation")
+            @Override
+            public void onReceivedError(WebView view, int errorCode, String description, String failingUrl) {
+                showOfflinePage(view);
+            }
+
             @SuppressWarnings("deprecation")
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
@@ -283,6 +295,23 @@ public final class PortalActivity extends Activity {
         channel.setSound(sound, audio);
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (manager != null) manager.createNotificationChannel(channel);
+    }
+
+    /**
+     * The site is on GitHub Pages. When it cannot be reached he gets a sentence in Arabic and the
+     * buttons stay under it, instead of the browser's English "webpage not available" page.
+     */
+    private void showOfflinePage(WebView view) {
+        String html = "<html dir='rtl'><body style='margin:0;background:#0b1626;color:#ffffff;"
+                + "font-family:sans-serif;padding:28px;line-height:1.7'>"
+                + "<h3 style='margin:0 0 10px 0'>الموقع مش متاح دلوقتي</h3>"
+                + "<p style='margin:0;color:#c9d2de'>مقدرتش أفتح موقع الأخبار. الأزرار تحت شغالة زي ما هي: "
+                + "ترندات جوجل والفيديو. جرّب تحديث الصفحة بعد شوية.</p></body></html>";
+        try {
+            view.loadDataWithBaseURL(null, html, "text/html", "utf-8", null);
+        } catch (Exception ignored) {
+            // Nothing left to recover here; the buttons below the view still work.
+        }
     }
 
     @Override

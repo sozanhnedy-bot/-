@@ -289,8 +289,9 @@ public class HomeActivity extends Activity {
     }
 
     /**
-     * Six tools, each of which opens a section the editor actually has. The ones that are not
-     * built - transitions, publishing, the template tiles - are deliberately absent.
+     * The tools, each of which opens a section the editor actually has - plus «ترندات», which is a
+     * screen of its own (the radar) rather than an editor section. The ones that are not built -
+     * transitions, publishing, the template tiles - are deliberately absent.
      */
     private View toolsGrid() {
         String[][] tools = {
@@ -300,6 +301,8 @@ public class HomeActivity extends Activity {
                 {"\u25D0", "تأثيرات ودمج", "تأثيرات"},
                 {"\u266A", "صوتيات", "صوتيات"},
                 {"\u2699", "إعدادات الفيديو", "ضبط"},
+                {"\u25C8", "ترندات", "رادار"},
+                {"\u25A4", "البوابة", "بوابة"},
         };
 
         LinearLayout grid = new LinearLayout(this);
@@ -309,7 +312,15 @@ public class HomeActivity extends Activity {
             row.setOrientation(LinearLayout.HORIZONTAL);
             for (int j = i; j < i + 3 && j < tools.length; j++) {
                 final String section = tools[j][2];
-                row.addView(toolTile(tools[j][0], tools[j][1], () -> openEditor(section)));
+                row.addView(toolTile(tools[j][0], tools[j][1], () -> {
+                    if ("رادار".equals(section)) {
+                        openRadar();
+                    } else if ("بوابة".equals(section)) {
+                        openPortal();
+                    } else {
+                        openEditor(section);
+                    }
+                }));
             }
             grid.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
@@ -388,6 +399,32 @@ public class HomeActivity extends Activity {
     /** «فيديو جديد» opens the picker first: choose what goes in, then the editor. */
     private void openPicker() {
         startActivity(new Intent(this, PickerActivity.class));
+    }
+
+    /**
+     * The radar screen, opened from the home grid. If it cannot open, it says so in Arabic instead
+     * of closing the app: he taps this himself, minutes after installing.
+     */
+    private void openRadar() {
+        try {
+            startActivity(new Intent(this, RadarActivity.class));
+        } catch (Exception error) {
+            android.widget.Toast.makeText(this, "مقدرتش أفتح الرادار. جرّب تاني بعد شوية.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * The old portal page, back as a screen of its own and unchanged: its own buttons, its own
+     * web view. He asked for it exactly as it was, so nothing in it is rewritten.
+     */
+    private void openPortal() {
+        try {
+            startActivity(new Intent(this, PortalActivity.class));
+        } catch (Exception error) {
+            android.widget.Toast.makeText(this, "مقدرتش أفتح البوابة. جرّب تاني بعد شوية.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     private void openEditor(String section) {
