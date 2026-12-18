@@ -103,6 +103,7 @@ public final class EditorActivity extends Activity {
     /** A voice note recorded in the chat, used as the audio for an avatar order. */
     private Uri chatAudioUri;
     private TextView transportTime;
+    private boolean cardSelected;
     private TextView timeStartLabel;
     private TextView timeEndLabel;
     private long playheadMs;
@@ -149,7 +150,9 @@ public final class EditorActivity extends Activity {
     private LinearLayout propBody;
     private float musicGain = 0.18f;
     private long transitionMs = 400L;
-    private boolean cardVisible = true;
+    // A new project opens on an empty stage: «مش لازم يبقى ثابت، مش عايزه... أنا عايز الشاشة
+    // فاضية». The card is something he adds, never something that is there until he removes it.
+    private boolean cardVisible = false;
     private float timelineZoom = 1f;
     private boolean videoLocked, textLocked, audioLocked, effectsLocked;
     private boolean musicMuted;
@@ -245,6 +248,9 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams addGap = new LinearLayout.LayoutParams(-1, dp(3));
         root.addView(new View(this), addGap);
         root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, dp(42)));
+        LinearLayout.LayoutParams addGap2 = new LinearLayout.LayoutParams(-1, dp(3));
+        root.addView(new View(this), addGap2);
+        root.addView(buildAddRow("إضافة كارت", "الكارت"), new LinearLayout.LayoutParams(-1, dp(42)));
         root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.13f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
@@ -869,6 +875,21 @@ public final class EditorActivity extends Activity {
                     if (cardOverlay != null) cardOverlay.invalidate();
                 }, "");
             }
+        } else if ("الكارت".equals(section)) {
+            cardVisible = true;
+            cardSelected = true;
+            selectedClip = -1;
+            renderClips();
+            if (cardOverlay != null) cardOverlay.invalidate();
+            libraryBody.setText("كارت «أخبار العالم» على التايم لاين. اضغط مطوّلاً على الكارت في الشريط لحذفه.");
+            addPickRow("العنوان: «أخبار العالم»", () -> status("العنوان الافتراضي للكارت. النص بيتغير من الشات."), "");
+            addPickRow("حذف الكارت من التايم لاين", () -> {
+                cardVisible = false;
+                cardSelected = false;
+                renderClips();
+                if (cardOverlay != null) cardOverlay.invalidate();
+                status("الكارت اتشال من التايم لاين والتصدير.");
+            }, "");
         } else if ("الخلفية".equals(section)) {
             libraryBody.setText("خلفية الفيديو، والتراكب فوقها.");
             addPickRow("الاستوديو القديم", () -> startActivity(new Intent(EditorActivity.this, PortalActivity.class)), "");
@@ -910,6 +931,13 @@ public final class EditorActivity extends Activity {
             addPickRow("قدّم المقطع", () -> moveSelected(1), "");
             addPickRow("أخّر المقطع", () -> moveSelected(-1), "");
             addPickRow("حذف المقطع", () -> deleteSelectedClip(), "");
+            addPickRow(cardVisible ? "حذف الكارت من التايم لاين" : "رجّع الكارت للتايم لاين", () -> {
+                cardVisible = !cardVisible;
+                cardSelected = cardVisible;
+                renderClips();
+                if (cardOverlay != null) cardOverlay.invalidate();
+                status(cardVisible ? "الكارت رجع على التايم لاين." : "الكارت اتشال من التايم لاين والتصدير.");
+            }, "");
         } else if ("انتقالات".equals(section)) {
             libraryBody.setText("الانتقالات لسه مش في البناء ده. مش هنحط زرار مش شغال.");
         } else {
@@ -1704,7 +1732,7 @@ public final class EditorActivity extends Activity {
         column.setOrientation(LinearLayout.VERTICAL);
         column.setGravity(Gravity.CENTER_HORIZONTAL);
 
-        FrameLayout frame = new FrameLayout(this);
+        FrameLayout frame = new StageFrame(this);
         previewFrame = frame;
         frame.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or_, ob) -> {
             int w = r - l, h = b - t;
@@ -1732,7 +1760,8 @@ public final class EditorActivity extends Activity {
         LinearLayout frameHolder = new LinearLayout(this);
         frameHolder.setOrientation(LinearLayout.HORIZONTAL);
         frameHolder.setGravity(Gravity.CENTER);
-        frameHolder.addView(frame, new LinearLayout.LayoutParams(-1, -1));
+        // AT_MOST inside a centred holder, so the stage measures to the project's shape.
+        frameHolder.addView(frame, new LinearLayout.LayoutParams(-2, -2));
         column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
         frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
             int availableWidth = r - l;
@@ -3218,6 +3247,43 @@ public final class EditorActivity extends Activity {
             return;
         }
         long totalMs = totalTimelineMs();
+        // The «أخبار العالم» card is an item on the strip, not fixed furniture: «أنا مش عايزها،
+        // أشيلها». It sits first, it can be selected, and a long press offers to remove it.
+        if (cardVisible) {
+            LinearLayout cardChip = new LinearLayout(this);
+            cardChip.setOrientation(LinearLayout.VERTICAL);
+            cardChip.setGravity(Gravity.CENTER);
+            GradientDrawable cardEdge = round(0xF2FFFFFF, 7);
+            cardEdge.setStroke(dp(cardSelected ? 3 : 1), cardSelected ? GOLD : 0x55000000);
+            cardChip.setBackground(cardEdge);
+            TextView cardGlyph = new TextView(this);
+            cardGlyph.setText("▤");
+            cardGlyph.setTextSize(15);
+            cardGlyph.setTextColor(Color.rgb(20, 40, 70));
+            cardGlyph.setGravity(Gravity.CENTER);
+            cardChip.addView(cardGlyph, new LinearLayout.LayoutParams(-1, 0, 1f));
+            TextView cardLabel = new TextView(this);
+            cardLabel.setText("الكارت");
+            cardLabel.setTextSize(10);
+            cardLabel.setTextColor(Color.rgb(20, 40, 70));
+            cardLabel.setGravity(Gravity.CENTER);
+            cardChip.addView(cardLabel, new LinearLayout.LayoutParams(-1, -2));
+            cardChip.setOnClickListener(v -> {
+                cardSelected = true;
+                selectedClip = -1;
+                renderClips();
+                status("كارت الأخبار متحدد. اضغط مطوّلاً لحذفه.");
+            });
+            cardChip.setOnLongClickListener(v -> {
+                cardSelected = true;
+                renderClips();
+                showSection("قص");
+                return true;
+            });
+            LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(dp(66), dp(56));
+            cardParams.setMargins(dp(2), 0, dp(2), 0);
+            clipRow.addView(cardChip, cardParams);
+        }
         for (int i = 0; i < clips.size(); i++) {
             FrameLayout chip = new FrameLayout(this);
             android.graphics.Bitmap frame = clipThumb(clips.get(i));
@@ -3248,6 +3314,7 @@ public final class EditorActivity extends Activity {
             final int index = i;
             chip.setOnClickListener(v -> {
                 selectedClip = index;
+                cardSelected = false;
                 renderClips();
                 showClip(index);
             });
@@ -3356,6 +3423,29 @@ public final class EditorActivity extends Activity {
     }
 
     /** The card over the playing video, from the same painter the export uses. */
+    /**
+     * The stage takes the project's shape. «الشاشة دي تتغير مع تغيير نسبة العرض إلى الارتفاع»: a
+     * portrait project gets a tall stage, a landscape one a wide stage, a square one square, so the
+     * card and the picture inside it reflow with the choice instead of sitting in a fixed panel.
+     */
+    private final class StageFrame extends FrameLayout {
+        StageFrame(android.content.Context context) { super(context); }
+
+        @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            int maxW = MeasureSpec.getSize(widthSpec);
+            int maxH = MeasureSpec.getSize(heightSpec);
+            if (maxW > 0 && maxH > 0 && outputW > 0 && outputH > 0) {
+                float scale = Math.min(maxW / (float) outputW, maxH / (float) outputH);
+                int stageW = Math.max(1, Math.round(outputW * scale));
+                int stageH = Math.max(1, Math.round(outputH * scale));
+                super.onMeasure(MeasureSpec.makeMeasureSpec(stageW, MeasureSpec.EXACTLY),
+                        MeasureSpec.makeMeasureSpec(stageH, MeasureSpec.EXACTLY));
+                return;
+            }
+            super.onMeasure(widthSpec, heightSpec);
+        }
+    }
+
     private final class CardOverlayView extends View {
         CardOverlayView() { super(EditorActivity.this); }
         @Override protected void onDraw(Canvas canvas) {
@@ -3371,8 +3461,14 @@ public final class EditorActivity extends Activity {
                         getHeight() / 2f, hint);
                 return;
             }
+            if (!cardVisible) {
+                // No card on the timeline: the picture fills the stage on its own.
+                placePlayer(0, 0, getWidth(), getHeight());
+                return;
+            }
             // The card is drawn at the export's own size and fitted inside the frame, so the
             // preview shows the ratio that will come out of the export, not the shape of the panel.
+            // The stage is already the project's shape, so the card fills it exactly.
             float scale = Math.min(getWidth() / (float) outputW, getHeight() / (float) outputH);
             float w = outputW * scale, h = outputH * scale;
             float offsetX = (getWidth() - w) / 2f, offsetY = (getHeight() - h) / 2f;
