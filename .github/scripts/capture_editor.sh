@@ -301,6 +301,34 @@ shoot shot-1b-editor.png || FAILED=1
 [ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
 cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
 
+# A clip first. Without one the timeline is empty and export() correctly refuses, which is what
+# the last run photographed instead of a playback proof.
+tap_text "التايم لاين فاضي" || tap_text "مقطع عيّنة" || true
+sleep 8
+shoot shot-1c-clip.png || FAILED=1
+[ -s shot-1c-clip.png ] && { python3 .github/scripts/assert_not_blank.py shot-1c-clip.png || FAILED=1; }
+
+# Playback proof, three frames: before the tap, one second in, and after pause.
+shoot shot-2a-before.png || FAILED=1
+tap_text "\u25B6" || true
+sleep 2
+shoot shot-2b-playing.png || FAILED=1
+sleep 1
+shoot shot-2c-later.png || FAILED=1
+tap_text "\u23F8" || tap_text "\u25B6" || true
+sleep 1
+shoot shot-2d-paused.png || FAILED=1
+for pair in "shot-2a-before.png shot-2b-playing.png" "shot-2b-playing.png shot-2c-later.png"; do
+  set -- $pair
+  if [ -s "$1" ] && [ -s "$2" ]; then
+    A=$(sha256sum "$1" | cut -d' ' -f1); B=$(sha256sum "$2" | cut -d' ' -f1)
+    if [ "$A" = "$B" ]; then echo "::warning::$1 and $2 are identical, so the picture did not move"; else echo "playback: $1 and $2 differ"; fi
+  fi
+done
+adb logcat -d -s WorldNewsEditor | grep -E "preview surface laid out|preview ready|preview failed" | tail -6 || true
+cp shot-2a-before.png docs/screenshots/editor-playing-a.png 2>/dev/null || true
+cp shot-2b-playing.png docs/screenshots/editor-playing-b.png 2>/dev/null || true
+
 # The keyboard is what kept eating the send: it sits on top of the panel, so a tap at the send
 # button's own reported centre landed on a letter ("...sunsetk"), and a BACK press to dismiss it
 # closed the app instead. Turn the IMEs off for the chat section entirely, then back on afterwards.
