@@ -3220,6 +3220,7 @@ public final class EditorActivity extends Activity {
         new Thread(() -> {
             String failure = null;
             File saved = null;
+            boolean quotaGone = false;
             java.net.HttpURLConnection connection = null;
             try {
                 java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev");
@@ -3246,6 +3247,9 @@ public final class EditorActivity extends Activity {
                     }
                 } else {
                     failure = readWorkerMessage(connection.getErrorStream());
+                    // 429 is the free model's daily quota, not a fault. A ready photo of the same
+                    // subject beats a dead button, so the stock route runs in its place.
+                    quotaGone = code == 429;
                 }
             } catch (Exception error) {
                 failure = "مقدرتش أوصل لخدمة الصور. جرّب تاني بعد شوية.";
@@ -3254,9 +3258,15 @@ public final class EditorActivity extends Activity {
             }
             final String problem = failure;
             final File result = saved;
+            final boolean quota = quotaGone;
             runOnUiThread(() -> {
                 if (problem != null) {
                     status(problem);
+                    if (quota) {
+                        // The same words stay on screen; underneath them the stock library opens with
+                        // the same subject so he can still put a picture on the timeline.
+                        searchStock(text);
+                    }
                     return;
                 }
                 if (result == null || result.length() == 0) {
