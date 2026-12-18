@@ -71,6 +71,12 @@ adb shell settings put secure anr_show_background 0 || true
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 
 adb logcat -c || true
+# Grant the media and mic permissions up front. Android shows a full-screen dialog for these, and
+# the harness sat behind it for a whole run: every shot was the dialog, not the app. Granting them
+# from the shell is what a person does once by tapping "Allow all".
+for perm in android.permission.READ_MEDIA_VIDEO android.permission.READ_MEDIA_IMAGES android.permission.RECORD_AUDIO; do
+  adb shell pm grant com.worldnews.newsapp "$perm" 2>/dev/null || echo "could not grant $perm"
+done
 adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
 sleep 10
 
