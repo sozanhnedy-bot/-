@@ -92,11 +92,17 @@ jobs:
           COUNT=$(jq '.items | length' data/social-drafts.json 2>/dev/null || echo 0)
           GATE=$(jq -r '.gate // "unknown"' data/social-drafts.json 2>/dev/null || echo unknown)
           REASON=$(jq -r '.gate_reason // ""' data/social-drafts.json 2>/dev/null || echo "")
+          # The drafts file is only rewritten when something is written; the chain
+          # log always carries this run's own verdict, so quote both and never a
+          # stale reason on its own.
+          PICK=$(jq -r '.pick_reason // ""' data/social-chain-log.json 2>/dev/null || echo "")
+          PICK_RUN=$(jq -r '.run_number // ""' data/social-chain-log.json 2>/dev/null || echo "")
+          PICK_AT=$(jq -r '.run_at // ""' data/social-chain-log.json 2>/dev/null || echo "")
           if [ "${COUNT:-0}" -gt 0 ] && [ "$GATE" != "closed" ]; then
             echo "DRAFTS READY: $COUNT piece(s) queued for publishing."
             echo "skip=false" >> "$GITHUB_OUTPUT"
           else
-            echo "NO TOPIC TODAY: gate $GATE — $REASON"
+            echo "NO TOPIC TODAY: drafts gate $GATE — $REASON | this run's pick: $PICK (chain-log run $PICK_RUN at $PICK_AT)"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
