@@ -1,0 +1,14 @@
+# target: android-app/app/src/main/res/values/styles.xml
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <!-- No forced font family. "sans" is a Latin-first face, so Arabic fell back to Noto Naskh at
+             9-13sp and read thin and clipped. The system picks the right Arabic face by itself. -->
+        <item name="android:textDirection">locale</item>
+        <item name="android:colorAccent">#C56C52</item>
+        <item name="android:statusBarColor">#14283F</item>
+        <item name="android:navigationBarColor">#14283F</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
