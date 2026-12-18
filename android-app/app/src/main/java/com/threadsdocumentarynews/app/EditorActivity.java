@@ -522,8 +522,22 @@ public final class EditorActivity extends Activity {
             chatField.setTextColor(WHITE);
             chatField.setHintTextColor(MUTED);
             chatField.setTextSize(14);
-            chatField.setSingleLine(false);
-            chatField.setMaxLines(3);
+            // Enter sends the order. The field used to be multi-line with no IME action, so the only
+            // way to send was to tap a button that sat under the keyboard - which is what the emulator
+            // harness could never hit, and what a person with the keyboard open cannot see either.
+            chatField.setSingleLine(true);
+            chatField.setMaxLines(1);
+            chatField.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEND);
+            chatField.setOnEditorActionListener((view, actionId, event) -> {
+                boolean send = actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEND
+                        || (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                        && event.getAction() == android.view.KeyEvent.ACTION_DOWN);
+                if (send) {
+                    routeChat(chatField.getText().toString());
+                    return true;
+                }
+                return false;
+            });
             chatField.setBackground(round(INERT, 10));
             libraryControls.addView(chatField, new LinearLayout.LayoutParams(-1, dp(52)));
             // The send button carries its own name and id. A control that can only be found by
