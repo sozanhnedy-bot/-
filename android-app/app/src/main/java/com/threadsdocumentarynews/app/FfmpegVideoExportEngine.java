@@ -188,6 +188,17 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 musicIndex = nextInput++;
                 args.add("-i"); args.add(musicPath);
             }
+            // A second real layer over the whole piece, with a blend mode. This is the difference
+            // between one clip laid on another and two layers actually mixed: ffmpeg's blend filter
+            // works on two full frames, so the layer is looped and trimmed to the timeline length.
+            int blendIndex = -1;
+            String blendPath = request.getBlendUri() == null ? null : readablePath(request.getBlendUri());
+            if (blendPath != null) {
+                blendIndex = nextInput++;
+                args.add("-stream_loop"); args.add("-1");
+                args.add("-t"); args.add(seconds(totalMs));
+                args.add("-i"); args.add(blendPath);
+            }
             int firstOverlayIndex = nextInput;
             for (int i = 0; i < overlayFiles.size(); i++) {
                 nextInput++;
@@ -258,7 +269,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 }
             }
             if (overlayFiles.isEmpty()) {
-                graph.append("[vcat]format=yuv420p[vout];");
+                graph.append("[vcat]format=yuv420p[vpre];");
             } else {
                 // Each segment's window comes from the same integer milliseconds that drive the
                 // concat and the crossfade offsets: start(k) = sum(d0..d(k-1)) - D*k.
@@ -278,7 +289,22 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     previousLabel = outLabel;
                     cursorMs += segmentMs;
                 }
-                graph.append("[vseg]format=yuv420p[vout];");
+                graph.append("[vseg]format=yuv420p[vpre];");
+            }
+            if (blendIndex >= 0) {
+                // Both sides are scaled and converted first: blend needs matching geometry, and a
+                // mismatch is what makes ffmpeg fail the whole graph instead of one filter.
+                graph.append('[').append(blendIndex).append(":v]scale=").append(request.getWidth())
+                        .append(':').append(request.getHeight())
+                        .append(",setsar=1,fps=").append(FPS)
+                        .append(",format=yuv420p,trim=duration=").append(seconds(totalMs))
+                        .append(",setpts=PTS-STARTPTS[blendlayer];");
+                graph.append("[vpre][blendlayer]blend=all_mode=").append(request.getBlendMode())
+                        .append(":all_opacity=")
+                        .append(String.format(Locale.US, "%.2f", request.getBlendOpacity()))
+                        .append(",format=yuv420p[vout];");
+            } else {
+                graph.append("[vpre]format=yuv420p[vout];");
             }
             for (MediaInput input : inputs) {
                 if (input.hasAudio) {

@@ -56,6 +56,10 @@ public final class VideoExportRequest {
     private final int colorPalette;
     /** Optional sticker drawn on the card. Position and size are fractions of the frame, never pixels. */
     private final Uri stickerUri;
+    /** A second full-frame layer mixed over the whole piece, and how it is mixed. */
+    private Uri blendUri;
+    private String blendMode = "screen";
+    private float blendOpacity = 0.6f;
     private final float stickerX, stickerY, stickerScale;
     /** Crossfade length between clips in milliseconds. 0 means a hard cut. */
     private final long transitionMs;
@@ -330,5 +334,38 @@ public final class VideoExportRequest {
         return new VideoExportRequest(mediaUris, narrationUri, musicUri, headline, lowerThird,
                 ticker, replacementOutputFile, width, height, imageDurationSeconds,
                 musicGain, breakingNews, colorPalette);
+    }
+
+    /** The layer to mix over the whole piece, or null when the export has only one layer. */
+    public Uri getBlendUri() {
+        return blendUri;
+    }
+
+    /** The ffmpeg blend mode: screen, overlay, multiply, softlight, hardlight, lighten, darken. */
+    public String getBlendMode() {
+        return blendMode == null || blendMode.isEmpty() ? "screen" : blendMode;
+    }
+
+    public float getBlendOpacity() {
+        return blendOpacity <= 0f ? 0.6f : Math.min(1f, blendOpacity);
+    }
+
+    /**
+     * Mix a second layer over the whole piece with a real blend mode. The mode is checked against
+     * the ones ffmpeg has, so a typo in an order cannot reach the graph and fail the export.
+     */
+    public VideoExportRequest withBlend(Uri uri, String mode, float opacity) {
+        String wanted = mode == null ? "" : mode.trim().toLowerCase(java.util.Locale.ROOT);
+        String[] known = {"screen", "overlay", "multiply", "softlight", "hardlight", "lighten",
+                "darken", "difference", "addition", "normal"};
+        for (String candidate : known) {
+            if (candidate.equals(wanted)) {
+                this.blendMode = candidate;
+                break;
+            }
+        }
+        this.blendUri = uri;
+        this.blendOpacity = opacity;
+        return this;
     }
 }
