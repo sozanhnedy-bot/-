@@ -208,45 +208,50 @@ chat_order() {
   # backed out of the app instead and left the launcher in the avatar shot, so nothing presses BACK
   # here any more: tap the button where it actually is, twice, and let the app's own log say whether
   # the order went out.
-  # Measure before and after instead of assuming the tap landed. The send button is a plain Button
-  # at [1523,609][2184,693] per the device's own dump, yet a tap at its centre left the text in the
-  # field, so the touch is being swallowed. Try each instrument in turn and keep the one that clears
-  # the field; the log says which.
+  # The field text is the measurement: the tap at 1853,651 was landing on the keyboard and typing a
+  # literal "k" onto the order ("...sunsetk"), which is why nothing was ever sent. Dump the panel
+  # with the keyboard up, take the send button's own centre from that dump, and only call it sent
+  # when the field is empty.
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
-  [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-before-send.xml
   before_text=$(python3 /tmp/field_text.py 2>/dev/null)
-  echo "field before send: [$before_text]"
-  SEND_WORKED=""
-  for attempt in tap longpress fromdump ENTER; do
-    case "$attempt" in
-      tap) adb shell input tap 1853 651 || true ;;
-      longpress) adb shell input swipe 1853 651 1853 651 150 || true ;;
-      fromdump) tap_text "ابعت" || adb shell input tap 1853 878 || true ;;
-      ENTER) adb shell input keyevent 66 || true ;;
-    esac
+  coords=$(python3 /tmp/find_text.py "ابعت" 2>/dev/null)
+  echo "field before send: [$before_text] button at: [${coords:-not found}]"
+  [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-before-send.xml
+  if [ -n "${coords:-}" ]; then
+    SX=${coords% *}
+    SY=${coords#* }
+    adb shell input tap "$SX" "$SY" || true
     sleep 3
     adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
     adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
     after_text=$(python3 /tmp/field_text.py 2>/dev/null)
-    echo "after $attempt: [$after_text]"
-    if [ "$after_text" != "$before_text" ]; then
-      echo "the field changed after $attempt, so that is the instrument"
-      SEND_WORKED="$attempt"
-      break
+    echo "after tap at $SX,$SY: [$after_text]"
+    if [ -n "$after_text" ]; then
+      adb shell input swipe "$SX" "$SY" "$SX" "$SY" 150 || true
+      sleep 3
+      adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+      adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+      after_text=$(python3 /tmp/field_text.py 2>/dev/null)
+      echo "after long press at $SX,$SY: [$after_text]"
     fi
-  done
-  [ -n "$SEND_WORKED" ] || echo "::warning::the field never changed, so this order probably did not go out"
-  [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-after-send.xml
-  sleep 3
-  # Keep one dump of the chat as it actually is on the device: every send attempt so far has been a
-  # guess at a label or a coordinate, and this file says what the controls are really called.
-  if [ "$text" = "make%san%savatar" ]; then
-    adb shell uiautomator dump /sdcard/ui-chat.xml >/dev/null 2>&1 || true
-    adb pull /sdcard/ui-chat.xml ui-chat.xml >/dev/null 2>&1 || true
-    [ -s ui-chat.xml ] && cp ui-chat.xml docs/screenshots/ui-chat.xml
+  else
+    after_text="$before_text"
   fi
-  sleep 2
+  if [ -n "$after_text" ]; then
+    adb shell input keyevent 66 || true
+    sleep 3
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+    after_text=$(python3 /tmp/field_text.py 2>/dev/null)
+    echo "after ENTER: [$after_text]"
+  fi
+  [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-after-send.xml
+  if [ -z "$after_text" ]; then
+    echo "the field is empty, so the order went out"
+  else
+    echo "::warning::the field still holds [$after_text], so this order did not go out"
+  fi
   echo "--- sent: $text ---"
 }
 
