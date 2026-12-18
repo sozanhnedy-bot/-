@@ -71,6 +71,16 @@ public class HomeActivity extends Activity {
         screen.addView(bottomBar());
 
         setContentView(screen);
+
+        // The screenshot harness cannot tap a canvas-only editor, and EditorActivity is not
+        // exported, so a clip handed to the launcher is forwarded straight to the editor. The
+        // picker hands the editor the same extra under the same name.
+        String[] harnessClips = getIntent() == null ? null : getIntent().getStringArrayExtra("clips");
+        if (harnessClips != null && harnessClips.length > 0) {
+            Intent harnessEditor = new Intent(this, EditorActivity.class);
+            harnessEditor.putExtra("clips", harnessClips);
+            startActivity(harnessEditor);
+        }
     }
 
     private View header() {
