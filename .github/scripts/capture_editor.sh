@@ -224,7 +224,14 @@ chat_order() {
   coords=$(python3 /tmp/find_text.py "ابعت" 2>/dev/null)
   echo "field before send: [$before_text] button at: [${coords:-not found}]"
   [ -s /tmp/ui.xml ] && cp /tmp/ui.xml ui-before-send.xml
-  if [ -n "${coords:-}" ]; then
+  # Enter sends now (IME_ACTION_SEND plus an editor-action listener), so the tap is only a fallback.
+  adb shell input keyevent 66 || true
+  sleep 3
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+  after_text=$(python3 /tmp/field_text.py 2>/dev/null)
+  echo "after ENTER as the send: [$after_text]"
+  if [ -n "$after_text" ] && [ -n "${coords:-}" ]; then
     SX=${coords% *}
     SY=${coords#* }
     adb shell input tap "$SX" "$SY" || true
@@ -296,8 +303,18 @@ shoot shot-6-avatar.png || FAILED=1
 echo "--- avatar answer, from the app's own log ---"
 adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -6 || true
 
-# The second export runs with whatever the two chat orders added. One extra order was enough to
-# run the job out of its 45 minutes, so the timeline stays small on purpose.
+# The blend proof: pick the second clip as a full-frame layer, set screen mode, export again. Same
+# two clips, same duration, different bytes - that is what proves two layers were really mixed.
+tap_text "تأثيرات" || true
+sleep 3
+tap_text "دمج: المقطع ده طبقة" || true
+sleep 3
+tap_text "دمج سكري (screen)" || true
+sleep 3
+shoot shot-7-blend.png || FAILED=1
+[ -s shot-7-blend.png ] && { python3 .github/scripts/assert_not_blank.py shot-7-blend.png || FAILED=1; }
+cp shot-7-blend.png docs/screenshots/editor-blend.png 2>/dev/null || true
+
 export_once second
 
 DUR_TWO=$(cat duration-first.txt 2>/dev/null || echo none)
