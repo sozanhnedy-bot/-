@@ -1,12 +1,15 @@
 name: Apply staged source file
 
+# A staged file says where it belongs on its own first line:
+#   # target: .github/scripts/capture_editor.sh
+#   // target: android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
+# That line is stripped before the file is copied, so it can be a comment in any language.
+# Nothing is inferred from a file name or a modification time: picking the "newest" .txt put a
+# copy of a workflow YAML where a shell script belonged, and two runs were lost to it. A file
+# with no target line is never applied; it is deleted from the repo root as junk.
+
 on:
   workflow_dispatch:
-    inputs:
-      target_path:
-        description: Path in the repo to overwrite with the staged file
-        required: true
-        default: android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
 
 permissions:
   contents: write
@@ -18,33 +21,43 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Copy the staged file over the target
+      - name: Apply the staged files to the paths they name
         run: |
-          set -e
-          # The upload page renames files, so nothing here depends on the staged name. There is
-          # exactly one .txt at the repo root; that is the file to apply.
-          # Newest staged copy wins, and requirements.txt is never a source file.
-          SRC=$(ls -1t *.txt 2>/dev/null | grep -v '^requirements.txt$' | head -1 || true)
-          echo "staged file: ${SRC:-none}"
-          test -n "$SRC"
-          TARGET="${{ inputs.target_path }}"
-          echo "target: $TARGET"
-          test -f "$TARGET"
-          cp "$SRC" "$TARGET"
-          rm -f EditorActivity*.txt
-          echo "target bytes: $(wc -c < "$TARGET")"
-          echo "first line: $(head -1 "$TARGET")"
-          echo "last line: $(tail -1 "$TARGET")"
+          set -euo pipefail
+          applied=0
+          for SRC in $(ls -1 *.txt 2>/dev/null | grep -v '^requirements\.txt$' || true); do
+            TARGET=$(head -1 "$SRC" | sed -n -e 's/^# target: *//p' -e 's|^// target: *||p')
+            if [ -z "${TARGET:-}" ]; then
+              echo "ignoring $SRC: it names no target on its first line, so it is deleted as junk"
+              git rm -q "$SRC"
+              continue
+            fi
+            if [ ! -f "$TARGET" ]; then
+              echo "::error::$SRC names $TARGET, which is not a file in this repo"
+              exit 1
+            fi
+            tail -n +2 "$SRC" > "$TARGET"
+            echo "applied $SRC -> $TARGET"
+            echo "target bytes: $(wc -c < "$TARGET")"
+            echo "target first line: $(head -1 "$TARGET")"
+            echo "target last line: $(tail -1 "$TARGET")"
+            git rm -q "$SRC"
+            applied=$((applied + 1))
+          done
+          if [ "$applied" -eq 0 ]; then
+            echo "::error::no staged file at the repo root named its target, so nothing was applied"
+            exit 1
+          fi
+          echo "files applied: $applied"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Apply the staged file to $TARGET"
+          git commit -m "Apply staged source files to the paths they name"
           git push origin HEAD:main
-      - name: Show what the tree looks like now
+      - name: Show the tree after the change
         run: |
           set -e
-          DIR=android-app/app/src/main/java/com/threadsdocumentarynews/app
-          echo "--- $DIR ---"
-          ls -1 "$DIR"
+          echo "--- repo root .txt ---"
+          ls -1 *.txt 2>/dev/null || echo "none"
           echo "--- scripts ---"
           ls -1 .github/scripts
