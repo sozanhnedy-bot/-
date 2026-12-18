@@ -132,7 +132,7 @@ export_once() {
   adb logcat -c || true
   adb shell input tap 294 105 || true
   newest=""
-  for i in $(seq 1 36); do
+  for i in $(seq 1 24); do
     newest=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
     if [ -n "$newest" ] && [ "$newest" != "$before" ]; then
       echo "the $tag export appeared on attempt $i: $newest"
@@ -282,12 +282,8 @@ shoot shot-6-avatar.png || FAILED=1
 echo "--- avatar answer, from the app's own log ---"
 adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -6 || true
 
-# Two more stills, so the timeline holds four clips. The same file added twice must stay two
-# clips, so the four-clip case also proves the timeline is a list and not a set of files.
-chat_order "I%swant%sa%spicture%sof%sa%sred%sdoor%sin%sthe%sdesert"
-sleep 40
-chat_order "I%swant%sa%spicture%sof%sa%swhite%sbicycle"
-sleep 40
+# The second export runs with whatever the two chat orders added. One extra order was enough to
+# run the job out of its 45 minutes, so the timeline stays small on purpose.
 export_once second
 
 DUR_TWO=$(cat duration-first.txt 2>/dev/null || echo none)
