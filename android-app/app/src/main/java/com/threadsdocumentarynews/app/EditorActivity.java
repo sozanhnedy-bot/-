@@ -3293,7 +3293,7 @@ public final class EditorActivity extends Activity {
                 hint.setColor(MUTED);
                 hint.setTextSize(Math.max(24f, getHeight() * 0.045f));
                 hint.setTextAlign(android.graphics.Paint.Align.CENTER);
-                canvas.drawText("التايم لاين فاضي · اضغط «مقطع عيّنة» تحت", getWidth() / 2f,
+                canvas.drawText("التايم لاين فاضي · اضغط + في الشريط تحت", getWidth() / 2f,
                         getHeight() / 2f, hint);
                 return;
             }
@@ -3308,8 +3308,10 @@ public final class EditorActivity extends Activity {
                     && !clipCaptions.get(selectedClip).isEmpty() ? clipCaptions.get(selectedClip) : caption;
             String shownHeadline = selectedClip >= 0 && selectedClip < clipHeadlines.size()
                     && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
+            // The background is painted, so the picture only shows inside the card's window: his
+            // reference frames the video in the card, it does not run edge to edge behind it.
             CardPainter.paint(canvas, outputW, outputH, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, false);
+                    CardPainter.NAVY_WHITE_RED, 0L, true);
             if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
                 float sw = stickerScale * outputW;
                 float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
