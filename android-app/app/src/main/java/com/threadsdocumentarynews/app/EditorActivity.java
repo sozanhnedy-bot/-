@@ -1900,8 +1900,19 @@ public final class EditorActivity extends Activity {
         showFirst();
     }
 
+    /** The last file the picker handed over, and when: used only to drop a double-fired intent. */
+    private Uri lastPickUri;
+    private long lastPickAt;
+
     private void addClip(Uri uri, int flags) {
-        if (uri == null || clips.contains(uri)) return;
+        if (uri == null) return;
+        // A picker can hand the same intent back twice in the same second; that repeat is dropped.
+        // Adding the same file again on purpose is kept: the timeline is a list of clips, not a set
+        // of files, and two entries of one file have to export as two clips.
+        long now = System.currentTimeMillis();
+        if (uri.equals(lastPickUri) && now - lastPickAt < 1000L) return;
+        lastPickUri = uri;
+        lastPickAt = now;
         try {
             if ((flags & Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION) != 0) {
                 getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
