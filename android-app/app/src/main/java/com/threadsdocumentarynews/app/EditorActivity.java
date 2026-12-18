@@ -182,6 +182,7 @@ public final class EditorActivity extends Activity {
     private FrameLayout previewFrame;
     private String lowerThird = "";
     private VideoView previewVideo;
+    private FrameLayout playerWindow;
     private ImageView previewStill;
     private CardOverlayView cardOverlay;
     private TextView statusText, timeReadout, libraryBody, clipCount, previewCaption;
@@ -1743,8 +1744,14 @@ public final class EditorActivity extends Activity {
         });
         attachPinch(frame);
         frame.setBackgroundColor(Color.BLACK);
+        // The player sits inside a clipping window: pinching scales the picture inside the window
+        // instead of letting it spill over the card, which is what two fingers have to do.
+        playerWindow = new FrameLayout(this);
+        playerWindow.setClipChildren(true);
+        playerWindow.setBackgroundColor(Color.BLACK);
         previewVideo = new VideoView(this);
-        frame.addView(previewVideo, new FrameLayout.LayoutParams(-1, -1));
+        playerWindow.addView(previewVideo, new FrameLayout.LayoutParams(-1, -1));
+        frame.addView(playerWindow, new FrameLayout.LayoutParams(-1, -1));
         previewStill = new ImageView(this);
         previewStill.setScaleType(ImageView.ScaleType.FIT_CENTER);
         previewStill.setVisibility(View.GONE);
@@ -2769,6 +2776,7 @@ public final class EditorActivity extends Activity {
                             previewStill.setScaleX(next);
                             previewStill.setScaleY(next);
                         }
+                        applyZoom();
                         if (cardOverlay != null) cardOverlay.invalidate();
                         return true;
                     }
@@ -3347,6 +3355,28 @@ public final class EditorActivity extends Activity {
         updateTimeReadout();
     }
 
+    /**
+     * Two fingers on the stage scale the picture inside the window it was given. The number is the
+     * same one the export reads for that clip, so what he pinched is what comes out of the file.
+     */
+    private void applyZoom() {
+        if (previewVideo == null || playerWindow == null) return;
+        int windowW = playerWindow.getWidth();
+        int windowH = playerWindow.getHeight();
+        if (windowW <= 0 || windowH <= 0) return;
+        float zoom = 1f;
+        if (selectedClip >= 0 && selectedClip < clipZooms.size()) {
+            zoom = Math.max(0.5f, Math.min(3f, clipZooms.get(selectedClip)));
+        }
+        int width = Math.round(windowW * zoom);
+        int height = Math.round(windowH * zoom);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(width, height);
+        params.gravity = Gravity.CENTER;
+        previewVideo.setLayoutParams(params);
+        android.util.Log.i("WorldNewsEditor", "pinch zoom: " + zoom + " window=" + windowW + "x"
+                + windowH + " picture=" + width + "x" + height);
+    }
+
     /** One frame from a clip, decoded once and kept: the strip must not decode on every redraw. */
     private final java.util.Map<String, android.graphics.Bitmap> thumbCache = new java.util.HashMap<>();
 
@@ -3506,22 +3536,22 @@ public final class EditorActivity extends Activity {
 
         private void placePlayer(final int left, final int top, final int width, final int height) {
             if (previewVideo == null || width <= 0 || height <= 0) return;
-            if (!(previewVideo.getLayoutParams() instanceof FrameLayout.LayoutParams)) return;
-            final FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) previewVideo.getLayoutParams();
-            if (params.leftMargin == left && params.topMargin == top
-                    && params.width == width && params.height == height) {
-                return;
+            if (playerWindow != null) {
+                FrameLayout.LayoutParams windowParams =
+                        (FrameLayout.LayoutParams) playerWindow.getLayoutParams();
+                if (windowParams.leftMargin != left || windowParams.topMargin != top
+                        || windowParams.width != width || windowParams.height != height) {
+                    windowParams.leftMargin = left;
+                    windowParams.topMargin = top;
+                    windowParams.width = width;
+                    windowParams.height = height;
+                    windowParams.gravity = Gravity.TOP | Gravity.LEFT;
+                    playerWindow.post(() -> {
+                        playerWindow.setLayoutParams(windowParams);
+                        applyZoom();
+                    });
+                }
             }
-            // Laying out from inside a draw pass is not allowed, so it goes on the next loop.
-            previewVideo.post(() -> {
-                FrameLayout.LayoutParams current = (FrameLayout.LayoutParams) previewVideo.getLayoutParams();
-                current.leftMargin = left;
-                current.topMargin = top;
-                current.width = width;
-                current.height = height;
-                current.gravity = Gravity.TOP | Gravity.LEFT;
-                previewVideo.setLayoutParams(current);
-            });
         }
     }
 

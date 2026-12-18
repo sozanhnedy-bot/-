@@ -242,25 +242,37 @@ public class PickerActivity extends Activity {
             if (frame != null) thumb.setImageBitmap(frame);
             cell.addView(thumb, new FrameLayout.LayoutParams(-1, -1));
 
+            // The name sits on its own strip along the bottom of the cell: white on a dark scrim,
+            // one line, cut with an ellipsis. It was grey on a half-transparent bar over the
+            // picture and read as part of the image.
             TextView label = new TextView(PickerActivity.this);
             label.setText(labels.get(position));
             label.setTextSize(11);
-            label.setTextColor(INK);
+            label.setTextColor(0xFFFFFFFF);
             label.setMaxLines(1);
-            label.setPadding(dp(4), dp(2), dp(4), dp(2));
-            label.setBackgroundColor(0x88000000);
+            label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            label.setShadowLayer(dp(2), 0, dp(1), 0xCC000000);
+            label.setPadding(dp(6), dp(3), dp(6), dp(3));
+            label.setBackgroundColor(0xB3000000);
             FrameLayout.LayoutParams labelParams = new FrameLayout.LayoutParams(-1, -2,
                     Gravity.BOTTOM);
             cell.addView(label, labelParams);
 
             // The selection circle: it is the only thing that changes on a tap, so the person can
             // see exactly what will go into the editor.
+            // A white ring, always visible on a dark thumbnail, filled with a tick once chosen:
+            // an empty dark disc on a dark picture was invisible, so a tap looked like nothing.
             TextView circle = new TextView(PickerActivity.this);
-            circle.setText(chosen.contains(uri) ? "\u25CF" : "");
-            circle.setTextSize(18);
-            circle.setTextColor(ACCENT);
+            boolean picked = chosen.contains(uri);
+            circle.setText(picked ? "\u2713" : "");
+            circle.setTextSize(14);
+            circle.setTextColor(0xFF10233A);
+            android.graphics.drawable.GradientDrawable ring = new android.graphics.drawable.GradientDrawable();
+            ring.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            ring.setColor(picked ? 0xFFFFFFFF : 0x40000000);
+            ring.setStroke(dp(2), 0xFFFFFFFF);
+            circle.setBackground(ring);
             circle.setGravity(Gravity.CENTER);
-            circle.setBackground(round(0xCC000000, 20));
             FrameLayout.LayoutParams circleParams = new FrameLayout.LayoutParams(dp(28), dp(28),
                     Gravity.TOP | Gravity.RIGHT);
             circleParams.setMargins(0, dp(4), dp(4), 0);
