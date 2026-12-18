@@ -113,7 +113,8 @@ export_once() {
   echo "newest export before $tag: ${before:-none}"
   # The chat panel sits over the transport bar after an order, and a tap on the export button
   # then lands on the conversation instead. Close the panel first, by its own label.
-  tap_text "اغلاق" || true
+  # The close control is labelled "✕  إغلاق", which is why a search for "اغلاق" never found it.
+  adb shell input tap 1937 129 || true
   sleep 2
   adb logcat -c || true
   adb shell input tap 294 105 || true
@@ -185,16 +186,19 @@ chat_order() {
   sleep 2
   # Clear whatever the field already holds, so one order can never ride on the last one's words.
   adb shell input keyevent 123 || true
-  for _ in 1 2 3 4 5 6 7 8 9 10; do adb shell input keyevent 67 || true; done
+  # 60 deletes, not 10: the last dump showed the previous order still in the field with the new
+  # one appended to it ("...calm sea amake an avatar.."), which is how two orders became one.
+  for _ in $(seq 1 60); do adb shell input keyevent 67 || true; done
   adb shell input text "$text" || true
   sleep 2
   # The send button sits just above the keyboard at this point. A BACK press to "close the keyboard"
   # backed out of the app instead and left the launcher in the avatar shot, so nothing presses BACK
   # here any more: tap the button where it actually is, twice, and let the app's own log say whether
   # the order went out.
-  adb shell input tap 1860 878 || true
+  # The device's own dump puts the send button at [1523,609][2184,693], centre 1853,651.
+  adb shell input tap 1853 651 || true
   sleep 3
-  adb shell input tap 1860 878 || true
+  adb shell input tap 1853 651 || true
   sleep 3
   # Keep one dump of the chat as it actually is on the device: every send attempt so far has been a
   # guess at a label or a coordinate, and this file says what the controls are really called.
