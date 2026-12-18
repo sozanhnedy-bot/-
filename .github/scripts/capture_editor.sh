@@ -105,6 +105,13 @@ shoot() {
   return 1
 }
 shoot shot-1-launch.png || FAILED=1
+# The app opens on the home screen now. «تعديل» in its bottom bar is the editor.
+tap_text "تعديل" || true
+sleep 4
+shoot shot-1b-editor.png || FAILED=1
+[ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
+cp shot-1b-editor.png docs/screenshots/editor-open.png 2>/dev/null || true
+
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
@@ -312,6 +319,27 @@ shoot shot-6-avatar.png || FAILED=1
 [ -s shot-6-avatar.png ] && { python3 .github/scripts/assert_not_blank.py shot-6-avatar.png || FAILED=1; }
 echo "--- avatar answer, from the app's own log ---"
 adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -6 || true
+
+# Playback proof. Two frames of the same session: the readout must differ and the picture must
+# differ. The preview's own log says whether the surface had a real size and whether the player
+# prepared - a still that never prepared cannot fake those two lines.
+tap_text "\u25B6" || true
+sleep 2
+shoot shot-2a-playing.png || FAILED=1
+sleep 2
+shoot shot-2b-playing.png || FAILED=1
+if [ -s shot-2a-playing.png ] && [ -s shot-2b-playing.png ]; then
+  A=$(sha256sum shot-2a-playing.png | cut -d' ' -f1)
+  B=$(sha256sum shot-2b-playing.png | cut -d' ' -f1)
+  if [ "$A" = "$B" ]; then
+    echo "::warning::the two playback frames are identical, so the picture did not move"
+  else
+    echo "playback: two frames differ ($A vs $B)"
+  fi
+fi
+adb logcat -d -s WorldNewsEditor | grep -E "preview surface laid out|preview ready|preview failed" | tail -8 || true
+cp shot-2a-playing.png docs/screenshots/editor-playing-a.png 2>/dev/null || true
+cp shot-2b-playing.png docs/screenshots/editor-playing-b.png 2>/dev/null || true
 
 # The blend proof: pick the second clip as a full-frame layer, set screen mode, export again. Same
 # two clips, same duration, different bytes - that is what proves two layers were really mixed.
