@@ -204,7 +204,7 @@ public final class EditorActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
@@ -223,19 +223,20 @@ public final class EditorActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, 0, 0.092f));
+        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, 0, 0.075f));
 
+        // Portrait, preview first: the picture owns the top of the screen, the timeline sits under
+        // it, and the tools are a row along the bottom. There is no side rail any more - a column of
+        // labels down one edge read as a debug panel, which is what he rejected.
         LinearLayout body = new LinearLayout(this);
-        body.setOrientation(LinearLayout.HORIZONTAL);
+        body.setOrientation(LinearLayout.VERTICAL);
         body.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        body.setPadding(dp(6), dp(6), dp(6), dp(6));
-        body.addView(buildRail(), new LinearLayout.LayoutParams(dp(46), -1));
-        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(0, -1, 1f);
-        previewParams.setMargins(dp(6), 0, 0, 0);
-        body.addView(buildPreviewColumn(), previewParams);
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.588f));
+        body.setPadding(dp(6), dp(4), dp(6), dp(4));
+        body.addView(buildPreviewColumn(), new LinearLayout.LayoutParams(-1, -1));
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.60f));
 
-        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.315f));
+        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.25f));
+        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.105f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
         sheetScrim = new FrameLayout(this);
@@ -299,18 +300,85 @@ public final class EditorActivity extends Activity {
         status("جاهز. اختر وسائط ثم اضغط تصدير.");
     }
 
+    /**
+     * The tools, along the bottom. Each one opens its own sheet over the editor, which is the shape
+     * he described: press a tool at the bottom and a window opens over the picture.
+     */
+    private LinearLayout buildToolBar() {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        bar.setBackground(round(CHROME, 12));
+        bar.setPadding(dp(4), dp(3), dp(4), dp(3));
+
+        // Only the tools that do something are here: the ones with no code behind them are absent.
+        String[][] tools = {
+                {"\u25A6", "وسائط"}, {"\u2726", "الشات"}, {"\u266A", "صوتيات"},
+                {"\u270E", "نصوص"}, {"\u25D0", "تأثيرات"}, {"\u2692", "ضبط"},
+                {"\u21C4", "انتقالات"}, {"\u2699", "إعدادات"},
+        };
+        for (String[] tool : tools) {
+            final String section = tool[1];
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER);
+            cell.setOnClickListener(v -> openSheet(section));
+
+            TextView icon = new TextView(this);
+            icon.setText(tool[0]);
+            icon.setTextSize(17);
+            icon.setTextColor(WHITE);
+            icon.setGravity(Gravity.CENTER);
+            cell.addView(icon, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+            TextView label = new TextView(this);
+            label.setText(section);
+            label.setTextSize(11);
+            label.setTextColor(MUTED);
+            label.setGravity(Gravity.CENTER);
+            label.setMaxLines(1);
+            cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
+
+            bar.addView(cell, new LinearLayout.LayoutParams(0, -1, 1f));
+        }
+        return bar;
+    }
+
     private LinearLayout buildRail() {
         LinearLayout rail = new LinearLayout(this);
         rail.setOrientation(LinearLayout.VERTICAL);
         rail.setBackground(round(CHROME, 11));
         rail.setPadding(dp(2), dp(2), dp(2), dp(2));
-        for (String section : SECTIONS) {
-            Button entry = inert(section, 9);
-            final String name = section;
-            entry.setOnClickListener(v -> openSheet(name));
+        // Each entry is an icon with its label underneath, sized to be readable and tapped without
+        // aiming. Twelve boxes of text in a column read as a debug panel, which is what he saw.
+        String[] icons = {"\u25A6", "\u2726", "\u2699", "\u266A", "\u270E", "\u25D0",
+                "\u25D1", "\u2692", "\u21C4", "\u25A4", "\u2630", "\u2699"};
+        for (int i = 0; i < SECTIONS.length; i++) {
+            final String name = SECTIONS[i];
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER);
+            cell.setBackground(round(INERT, 8));
+            cell.setOnClickListener(v -> openSheet(name));
+
+            TextView icon = new TextView(this);
+            icon.setText(i < icons.length ? icons[i] : "\u25CF");
+            icon.setTextSize(15);
+            icon.setTextColor(WHITE);
+            icon.setGravity(Gravity.CENTER);
+            cell.addView(icon, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+            TextView label = new TextView(this);
+            label.setText(name);
+            label.setTextSize(9);
+            label.setTextColor(MUTED);
+            label.setGravity(Gravity.CENTER);
+            label.setMaxLines(1);
+            cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
+
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, 0, 1f);
             params.setMargins(dp(1), dp(1), dp(1), dp(1));
-            rail.addView(entry, params);
+            rail.addView(cell, params);
         }
         return rail;
     }
@@ -1602,17 +1670,21 @@ public final class EditorActivity extends Activity {
         ratioChipRef = ratioChip;
         transport.addView(ratioChip, new LinearLayout.LayoutParams(dp(58), dp(28)));
         Button playButton = new Button(this);
-        playButton.setText("▶");
+        // Play is the primary control in the transport: bigger than everything beside it, on the
+        // accent, with the label that says what it does. The rest stay quiet so it reads first.
+        playButton.setText("\u25B6");
         playButton.setAllCaps(false);
         playButton.setTextColor(DARK);
-        playButton.setTextSize(14);
-        playButton.setBackground(round(ACCENT, 8));
+        playButton.setTextSize(20);
+        playButton.setBackground(round(ACCENT, 12));
         playButton.setOnClickListener(v -> {
             togglePlay();
-            playButton.setText(playing ? "■" : "▶");
+            playButton.setText(playing ? "\u25A0" : "\u25B6");
         });
         playButtonRef = playButton;
-        transport.addView(playButton, new LinearLayout.LayoutParams(dp(46), dp(30)));
+        LinearLayout.LayoutParams playParams = new LinearLayout.LayoutParams(dp(96), dp(48));
+        playParams.setMargins(dp(6), 0, dp(6), 0);
+        transport.addView(playButton, playParams);
         TextView transportInfo = new TextView(this);
         transportInfo.setText("00:00");
         transportInfo.setTextColor(MUTED);
@@ -3240,6 +3312,18 @@ public final class EditorActivity extends Activity {
     private final class CardOverlayView extends View {
         CardOverlayView() { super(EditorActivity.this); }
         @Override protected void onDraw(Canvas canvas) {
+            // Nothing is drawn in the preview that is not a clip on the timeline. The card used to be
+            // painted here permanently, which reads as a frame baked into the editor - he asked for
+            // it to be one of the clips, so an empty timeline shows a hint and no card.
+            if (clips.isEmpty()) {
+                Paint hint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                hint.setColor(MUTED);
+                hint.setTextSize(Math.max(24f, getHeight() * 0.045f));
+                hint.setTextAlign(Paint.Align.CENTER);
+                canvas.drawText("التايم لاين فاضي · اضغط «مقطع عيّنة» تحت", getWidth() / 2f,
+                        getHeight() / 2f, hint);
+                return;
+            }
             // The card is drawn at the export's own size and fitted inside the frame, so the
             // preview shows the ratio that will come out of the export, not the shape of the panel.
             float scale = Math.min(getWidth() / (float) outputW, getHeight() / (float) outputH);
