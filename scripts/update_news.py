@@ -47,6 +47,32 @@ ALLOWED_FEED_HOSTS = {
 GENERIC_IMAGE_PATH_MARKERS = ("logo", "social-preview", "primary-color", "newsgroup-logos", "news-slate-stream", "/seo/", "business_standard_1_685x385.jpg", "default.jpg", "poster-image-")
 RSS_NO_DETAILS = "لا تتوفر تفاصيل كافية بعد لإعداد تقرير موثق داخل الموقع؛ سيظل الخبر ضمن قائمة الرصد فقط."
 
+# A Google News link carries no publisher text, so the picker refuses it. Resolve
+# it to the publisher's own URL at ingestion instead of storing a dead end.
+AGGREGATOR_URL = re.compile(r"//news\.google\.com/|/rss/articles/")
+MAX_AGGREGATOR_RESOLUTIONS_PER_RUN = 30
+
+
+def _title_has_arabic(value: str | None) -> bool:
+    """True when a headline contains Arabic letters. This archive is Arabic only."""
+    return bool(re.search(r"[\u0621-\u064A]", value or ""))
+
+
+def _resolve_aggregator_url(url: str, timeout: int = 6) -> str:
+    """Follow a Google News link to the publisher. Returns the original on any failure."""
+    if not AGGREGATOR_URL.search(url or ""):
+        return url
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        opener = urllib.request.build_opener(_PublicHttpsRedirectHandler)
+        with opener.open(request, timeout=timeout) as response:
+            final = response.geturl()
+        if final and final != url and "news.google.com" not in final and _validate_public_https_url(final):
+            return final
+    except Exception:
+        pass
+    return url
+
 
 class _TextExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -711,6 +737,16 @@ def build_update(
     ]
     retention_changed = len(retained_items) != len(existing_items)
     existing_items = retained_items
+    stored_before_prune = len(existing_items)
+    existing_items = [
+        item for item in existing_items
+        if not isinstance(item, dict) or _title_has_arabic(item.get("title"))
+    ]
+    dropped_stored = stored_before_prune - len(existing_items)
+    if dropped_stored:
+        retention_changed = True
+    print(f"[prune] stored {stored_before_prune} -> {len(existing_items)} items "
+          f"(dropped {dropped_stored} with a non-Arabic title)")
     known_urls = _existing_urls(existing_items)
     existing_by_url = {item.get("url"): item for item in existing_items if isinstance(item, dict) and item.get("url")}
     existing_by_story = {_story_key(item): item for item in existing_items if isinstance(item, dict) and _story_key(item)}
@@ -719,6 +755,9 @@ def build_update(
     candidates: list[dict] = []
     warnings: list[str] = []
     successful_feeds = 0
+    feed_items_seen = 0
+    non_arabic_feed_items = 0
+    aggregator_resolutions = 0
     changed_metadata = retention_changed
     for stored_item in existing_items:
         if not isinstance(stored_item, dict):
@@ -764,10 +803,21 @@ def build_update(
             warnings.append(f"تعذر جلب {feed_name}: {type(exc).__name__}")
             print(f"[RSS] FAILED | {feed_name} | error={type(exc).__name__}", file=sys.stderr)
             continue
+        feed_items_seen += len(fetched)
         for item in fetched:
             url = item.get("url", "")
             if not url:
                 continue
+            if not _title_has_arabic(item.get("title")):
+                non_arabic_feed_items += 1
+                continue
+            if AGGREGATOR_URL.search(url) and aggregator_resolutions < MAX_AGGREGATOR_RESOLUTIONS_PER_RUN:
+                aggregator_resolutions += 1
+                resolved = _resolve_aggregator_url(url)
+                if resolved != url:
+                    print(f"[prune] resolved aggregator link -> {urlsplit(resolved).hostname}")
+                    url = resolved
+                    item["url"] = resolved
             category = feed.get("category") or item.get("region") or "world"
             item.setdefault("category", category)
             if not item.get("source_url") and feed.get("source_url"):
@@ -800,6 +850,9 @@ def build_update(
             if story_key:
                 seen_stories[story_key] = item
 
+    print(f"[prune] feed candidates {feed_items_seen} -> {len(candidates)} kept "
+          f"(dropped {non_arabic_feed_items} with a non-Arabic title, "
+          f"resolved {aggregator_resolutions} aggregator link(s))")
     enabled_count = sum(1 for feed in feeds if feed.get("enabled", True))
     print(f"[RSS] Cycle summary | enabled={enabled_count} | successful={successful_feeds} | failed={enabled_count - successful_feeds}")
     if enabled_count and successful_feeds == 0:
