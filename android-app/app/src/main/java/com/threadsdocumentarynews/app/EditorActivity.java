@@ -192,7 +192,9 @@ public final class EditorActivity extends Activity {
 
     private String headline = "أخبار العالم";
     private final String caption = "";
-    private String ticker = "آخر التطورات  |  أخبار العالم";
+    // One phrase. The brand is already in the card's header, and the ticker's own bullet is the
+    // separator between repetitions, so «|» here only made each loop look like a copy-paste.
+    private String ticker = "آخر التطورات";
 
     /** A job that was still running when he left the app is picked up again when he comes back. */
     @Override protected void onResume() {
