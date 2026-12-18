@@ -183,6 +183,8 @@ public final class EditorActivity extends Activity {
     private String lowerThird = "";
     private VideoView previewVideo;
     private FrameLayout playerWindow;
+    /** The «التراكب» row above the main strip: it exists only when something is on that layer. */
+    private LinearLayout overlayRow;
     /** The clip's own width over height, so the stage never stretches it. */
     private float videoAspect = 16f / 9f;
     private ImageView previewStill;
@@ -306,6 +308,12 @@ public final class EditorActivity extends Activity {
         // way of the question "does the preview play".
         if (getIntent() != null && getIntent().getBooleanExtra("starter", false)) {
             screen.post(this::addStarterClip);
+        }
+        // A logo the app draws and keeps itself: the acceptance test for «التراكب» needs one image
+        // pinned above the picture to the last frame, and a file the app owns is the only kind the
+        // player and the exporter are both guaranteed to read.
+        if (getIntent() != null && getIntent().getBooleanExtra("logo", false)) {
+            screen.post(this::installHarnessLogo);
         }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
@@ -2093,6 +2101,12 @@ public final class EditorActivity extends Activity {
         ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(-2, -2));
         column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(16)));
 
+        overlayRow = new LinearLayout(this);
+        overlayRow.setOrientation(LinearLayout.HORIZONTAL);
+        overlayRow.setGravity(Gravity.CENTER_VERTICAL);
+        overlayRow.setVisibility(View.GONE);
+        column.addView(overlayRow, new LinearLayout.LayoutParams(-1, dp(34)));
+
         FrameLayout stripArea = new FrameLayout(this);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -3357,6 +3371,7 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams addParams = new LinearLayout.LayoutParams(dp(52), dp(56));
         addParams.setMargins(dp(4), 0, dp(2), 0);
         clipRow.addView(addTile, addParams);
+        renderOverlayRow();
         updateInfoLine();
         updateTimeReadout();
     }
@@ -3390,6 +3405,87 @@ public final class EditorActivity extends Activity {
         previewVideo.setLayoutParams(params);
         android.util.Log.i("WorldNewsEditor", "pinch zoom: " + zoom + " window=" + windowW + "x"
                 + windowH + " picture=" + width + "x" + height);
+    }
+
+    /**
+     * The «التراكب» layer as its own row above the picture: the thing he dropped on top, its own
+     * chip, running to the last frame. It is only there when something is actually on the layer.
+     */
+    private void installHarnessLogo() {
+        try {
+            int w = 480, h = 160;
+            android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(w, h,
+                    android.graphics.Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            android.graphics.Paint fill = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            fill.setColor(0xE6112B4E);
+            canvas.drawRoundRect(new android.graphics.RectF(0, 0, w, h), 24, 24, fill);
+            android.graphics.Paint ink = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            ink.setColor(0xFFFFFFFF);
+            ink.setTextSize(52);
+            ink.setTextAlign(android.graphics.Paint.Align.CENTER);
+            canvas.drawText("WORLD NEWS", w / 2f, h * 0.62f, ink);
+            java.io.File file = new java.io.File(getCacheDir(), "logo.png");
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+            }
+            stickerUri = Uri.fromFile(file);
+            stickerBitmap = bitmap;
+            stickerScale = 0.30f;
+            stickerX = 0.80f;
+            stickerY = 0.16f;
+            renderOverlayRow();
+            if (cardOverlay != null) cardOverlay.invalidate();
+            android.util.Log.i("WorldNewsEditor", "logo layer installed at " + file);
+        } catch (Exception error) {
+            android.util.Log.w("WorldNewsEditor", "could not install the logo layer: " + error);
+        }
+    }
+
+    private void renderOverlayRow() {
+        if (overlayRow == null) return;
+        overlayRow.removeAllViews();
+        if (stickerUri == null && stickerBitmap == null) {
+            overlayRow.setVisibility(View.GONE);
+            return;
+        }
+        overlayRow.setVisibility(View.VISIBLE);
+        TextView label = new TextView(this);
+        label.setText("التراكب");
+        label.setTextColor(MUTED);
+        label.setTextSize(11);
+        label.setGravity(Gravity.CENTER);
+        label.setPadding(dp(4), 0, dp(4), 0);
+        overlayRow.addView(label, new LinearLayout.LayoutParams(-2, -2));
+
+        LinearLayout chip = new LinearLayout(this);
+        chip.setOrientation(LinearLayout.HORIZONTAL);
+        chip.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable edge = round(0x33FFFFFF, 7);
+        edge.setStroke(dp(1), 0x66FFFFFF);
+        chip.setBackground(edge);
+        ImageView thumb = new ImageView(this);
+        thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        if (stickerBitmap != null) {
+            thumb.setImageBitmap(stickerBitmap);
+        } else if (stickerUri != null) {
+            try {
+                thumb.setImageURI(stickerUri);
+            } catch (Exception ignored) {
+                // No picture is a blank chip, not a crash.
+            }
+        }
+        chip.addView(thumb, new LinearLayout.LayoutParams(dp(46), dp(28)));
+        TextView span = new TextView(this);
+        span.setText("لآخر الفيديو");
+        span.setTextColor(WHITE);
+        span.setTextSize(11);
+        span.setPadding(dp(6), 0, dp(6), 0);
+        chip.addView(span, new LinearLayout.LayoutParams(-2, -2));
+        chip.setOnClickListener(v -> showSection("التراكب"));
+        LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(0, dp(30), 1f);
+        chipParams.setMargins(dp(4), 0, 0, 0);
+        overlayRow.addView(chip, chipParams);
     }
 
     /** One frame from a clip, decoded once and kept: the strip must not decode on every redraw. */
@@ -3507,8 +3603,14 @@ public final class EditorActivity extends Activity {
                 return;
             }
             if (!cardVisible) {
-                // No card on the timeline: the picture fills the stage on its own.
+                // No card on the timeline: the picture fills the stage on its own, and the overlay
+                // layer still draws on top of it.
                 placePlayer(0, 0, getWidth(), getHeight());
+                float stageScale = getWidth() / (float) outputW;
+                canvas.save();
+                canvas.scale(stageScale, stageScale);
+                drawSticker(canvas);
+                canvas.restore();
                 return;
             }
             // The card is drawn at the export's own size and fitted inside the frame, so the
@@ -3528,14 +3630,7 @@ public final class EditorActivity extends Activity {
             // reference frames the video in the card, it does not run edge to edge behind it.
             CardPainter.paint(canvas, outputW, outputH, shownHeadline, shownCaption, ticker, true,
                     CardPainter.NAVY_WHITE_RED, 0L, true);
-            if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
-                float sw = stickerScale * outputW;
-                float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
-                float cx = stickerX * outputW, cy = stickerY * outputH;
-                canvas.drawBitmap(stickerBitmap, null,
-                        new android.graphics.RectF(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f),
-                        new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
-            }
+            drawSticker(canvas);
             canvas.restore();
             // The player is moved into the card's own photo window instead of filling the frame:
             // the picture then sits inside the card, as in his reference, and nothing shows around
@@ -3547,6 +3642,17 @@ public final class EditorActivity extends Activity {
             final int width = Math.round(painted.width() * scale);
             final int height = Math.round(painted.height() * scale);
             placePlayer(left, top, width, height);
+        }
+
+        /** The overlay image, in the card's own coordinates, drawn after whatever is underneath. */
+        private void drawSticker(Canvas canvas) {
+            if (stickerBitmap == null || stickerScale <= 0f || stickerBitmap.getWidth() <= 0) return;
+            float sw = stickerScale * outputW;
+            float sh = sw * stickerBitmap.getHeight() / stickerBitmap.getWidth();
+            float cx = stickerX * outputW, cy = stickerY * outputH;
+            canvas.drawBitmap(stickerBitmap, null,
+                    new android.graphics.RectF(cx - sw / 2f, cy - sh / 2f, cx + sw / 2f, cy + sh / 2f),
+                    new android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG));
         }
 
         private void placePlayer(final int left, final int top, final int width, final int height) {

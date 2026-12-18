@@ -307,6 +307,43 @@ texts | head -15
 adb shell input keyevent KEYCODE_BACK || true
 sleep 2
 
+# ---- the «التراكب» logo test: one image pinned above the picture, carried to the last frame ----
+echo "--- the overlay layer ---"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez logo true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 14
+shoot shot-6-logo.png || FAILED=1
+cp shot-6-logo.png docs/screenshots/app-overlay.png 2>/dev/null || true
+echo "--- the app's own line about the logo layer ---"
+adb logcat -d -s WorldNewsEditor | grep -E "logo layer|preview ready" | tail -4 || true
+echo "--- the overlay rows on the strip ---"
+texts | head -20
+
+echo "--- export with the logo, and keep the file ---"
+BEFORE_LOGO=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+tap_text "تصدير" || true
+LOGO_NEWEST=""
+for i in $(seq 1 24); do
+  LOGO_NEWEST=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+  if [ -n "$LOGO_NEWEST" ] && [ "$LOGO_NEWEST" != "$BEFORE_LOGO" ]; then
+    echo "the logo export appeared on attempt $i: $LOGO_NEWEST"
+    break
+  fi
+  sleep 5
+done
+if [ -n "$LOGO_NEWEST" ] && [ "$LOGO_NEWEST" != "$BEFORE_LOGO" ]; then
+  adb pull "$LOGO_NEWEST" exported-logo.mp4 >/dev/null 2>&1 || true
+  if [ -s exported-logo.mp4 ]; then
+    ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 exported-logo.mp4 || true
+    cp exported-logo.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true
+    echo "logo export bytes: $(wc -c < exported-logo.mp4)"
+  fi
+else
+  echo "::warning::the logo export produced no new file"
+fi
+
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
 tap_text "الخلفية" || true
