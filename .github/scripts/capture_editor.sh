@@ -544,20 +544,32 @@ sleep 2
 
 # ---- the canvas around the picture ----
 # The clip fills the frame in every other shot, so the one thing he asked to see - where the video
-# ends - is invisible. Switch the project to a portrait ratio while the clip is landscape, and the
-# canvas shows above and below the picture with the outline on it.
+# ends - is invisible. Two things have to hold at once for the canvas to show: the card must be off
+# (with the card on, the card's own backdrop covers the canvas), and the project ratio must differ
+# from the clip's, so the landscape clip is letterboxed inside the frame.
 echo "--- canvas around the picture ---"
-# The chip in the top bar prints the size and cycles the ratio on a tap: 1920x1080 -> 2560x1080 ->
-# 1080x1920. Two taps land on a portrait project while the clip stays landscape, so the canvas has
-# to show above and below the picture.
-# The chip is drawn but never appears in the uiautomator text dump, so tapping it by its text found
-# nothing. It sits at the right end of the top bar; 780,200 is its centre on this 1080x2400 screen.
-adb shell input tap 780 200 || true
+# The last export case left the card on, so turn it off through the الخلفية sheet first.
+tap_text "الخلفية" || true
 sleep 2
-adb shell input tap 780 200 || true
-sleep 3
-shoot shot-7-canvas.png || FAILED=1
-cp shot-7-canvas.png docs/screenshots/editor-canvas.png 2>/dev/null || true
+tap_text "خلفية سادة" || true
+sleep 2
+tap_text "‹" || true
+sleep 2
+# The chip in the top bar prints the size and cycles the ratio on a tap. It is drawn but never
+# appears in the uiautomator text dump, so it is tapped at its coordinates: 780,200 is its centre on
+# this 1080x2400 screen. Four taps, one frame each, with the status line written into the report
+# after every tap: the cycle order is not trusted here, the picture decides which frame to use.
+for n in 1 2 3 4; do
+  adb shell input tap 780 200 || true
+  sleep 2
+  shoot "shot-7-canvas-$n.png" || FAILED=1
+  cp "shot-7-canvas-$n.png" "docs/screenshots/editor-canvas-$n.png" 2>/dev/null || true
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  echo "ratio after tap $n:"
+  adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[0-9]*×[0-9]*"' | head -3 || true
+  adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المقاس بقى [^<"]*' | head -2 || true
+done
+cp shot-7-canvas-4.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
