@@ -100,6 +100,14 @@ public final class EditorActivity extends Activity {
     private static final String AVATAR_JOB_PREF = "avatar_job";
     /** A stable id for the chat's send button, so it can be found by name rather than by pixels. */
     private static final int ID_CHAT_SEND = 0x0A1B2C3D;
+    /**
+     * A debug-build hook for the harness: adb cannot type Arabic, and the order that drew the wrong
+     * picture was Arabic. The harness broadcasts the sentence and this screen runs the same
+     * generateImage the button runs, so the rewrite is exercised on the path he actually uses.
+     * Registered only while the app is debuggable; a release build never listens.
+     */
+    private static final String DEBUG_IMAGE_ACTION = "com.worldnews.newsapp.DEBUG_IMAGE";
+    private android.content.BroadcastReceiver debugImageReceiver;
 
     /** The clip used as a second full-frame layer, and how it is mixed over the timeline. */
     private int blendLayerClip = -1;
@@ -248,6 +256,30 @@ public final class EditorActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setTitle("مشروعي - تريند وثائقي");
         buildUi();
+        listenForDebugImageOrder();
+    }
+
+    /** See DEBUG_IMAGE_ACTION: debug builds only, so a shipped app has no such door. */
+    private void listenForDebugImageOrder() {
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+        debugImageReceiver = new android.content.BroadcastReceiver() {
+            @Override public void onReceive(android.content.Context context, Intent intent) {
+                String text = intent == null ? null : intent.getStringExtra("text");
+                android.util.Log.i("WorldNewsEditor", "debug image order: " + text);
+                runOnUiThread(() -> generateImage(text));
+            }
+        };
+        android.content.IntentFilter filter = new android.content.IntentFilter(DEBUG_IMAGE_ACTION);
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                registerReceiver(debugImageReceiver, filter, android.content.Context.RECEIVER_EXPORTED);
+            } else {
+                registerReceiver(debugImageReceiver, filter);
+            }
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "debug image hook not registered: " + error);
+            debugImageReceiver = null;
+        }
     }
 
     private void buildUi() {
@@ -3441,6 +3473,14 @@ public final class EditorActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (debugImageReceiver != null) {
+            try {
+                unregisterReceiver(debugImageReceiver);
+            } catch (Throwable ignored) {
+                // Already gone with the context; nothing to recover.
+            }
+            debugImageReceiver = null;
+        }
         // A recogniser left running holds the microphone after the screen is gone.
         if (voice != null) {
             try {
