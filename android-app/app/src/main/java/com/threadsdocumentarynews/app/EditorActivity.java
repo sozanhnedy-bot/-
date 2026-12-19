@@ -4051,7 +4051,12 @@ public final class EditorActivity extends Activity {
             // Opaque, not 60% black: over the black part of a picture the translucent pill vanished
             // and only its end where it crossed a bright bar was visible, which reads as a second
             // handle sitting on the badge. One opaque pill reads as one label.
-            badge.setBackground(round(0xF2000000, 4));
+            GradientDrawable badgeBg = round(0xF2000000, 4);
+            // A thin light edge, because an opaque near-black pill over the black part of a picture
+            // is invisible there: with the edge it reads as one label on a light thumbnail and on a
+            // dark one.
+            badgeBg.setStroke(dp(1), 0x59FFFFFF);
+            badge.setBackground(badgeBg);
             badge.setPadding(dp(7), dp(1), dp(7), dp(1));
             FrameLayout.LayoutParams badgeParams =
                     new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
