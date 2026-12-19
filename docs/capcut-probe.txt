@@ -1,0 +1,31 @@
+probe 1 | https://d.apkpure.com/b/APK/com.lemon.lvoverseas?version=latest | answer: 403 5385 text/html; charset=UTF-8 | bytes: 5385
+--- .apk links on the page ---
+probe 2 | https://d.apkpure.net/b/APK/com.lemon.lvoverseas?version=latest | answer: 200 342527747 application/octet-stream | bytes: 342527747
+LARGE_FILE https://d.apkpure.net/b/APK/com.lemon.lvoverseas?version=latest
+--- abis ---
+--- certificate ---
+Owner: CN=lemon, O=bytedance
+Issuer: CN=lemon, O=bytedance
+Serial number: 1ae72b8c
+Valid from: Tue May 07 12:35:28 UTC 2019 until: Sat Apr 30 12:35:28 UTC 2044
+Certificate fingerprints:
+	 SHA1: 52:CD:57:3E:F0:AA:FF:4C:18:8A:72:6D:37:40:1A:73:DF:7E:B0:6D
+	 SHA256: 6F:33:FD:44:6F:6E:83:A7:67:D4:FF:F9:C1:9C:EC:F7:60:59:81:4E:A6:A7:EA:71:DF:1D:0D:EF:2D:75:DB:31
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+2abb83c4abc0a122306610a9931df1f23eaba2902dd5c65973fb4dc1d293b8c1  /tmp/probe-2.bin
+===== result
+FOUND=https://d.apkpure.net/b/APK/com.lemon.lvoverseas?version=latest
+9
+A1x-x86/capcut-apk 0 2026-09-23T20:57:40Z
+capcut-apkkk/capcut-apk-hub 0 2026-09-24T07:00:46Z
+Amit9455455/CapCut-APK 0 2026-10-20T16:32:41Z
+chitranshu26/capcut-working-apk 0 2026-02-27T17:05:05Z
+Davis303/capcut-pro-mod-apk 0 2026-11-02T00:23:26Z
+sujoykumar1513-max/CapCut-APKMORESK-1 0 2026-10-07T04:26:34Z
+pawankushwaha2872-debug/Capcut-latest-version-download-apk- 0 2026-10-26T00:42:18Z
+sujoykumar1513-max/CapCut20.10.apk 0 2026-11-06T11:52:37Z
+pruhul142-hub/https-potoja.com-app-capcut-mod-apk-download 0 2026-11-18T13:13:54Z
