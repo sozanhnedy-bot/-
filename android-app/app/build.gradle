@@ -92,7 +92,12 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:35.1.0')
     implementation 'com.google.firebase:firebase-ai'
     implementation 'com.google.firebase:firebase-appcheck'
-    debugImplementation 'com.google.firebase:firebase-appcheck-debug'
+    // Not debug-only: GeminiNewsAnalyzer and GNA import the debug provider and its StorageHelper at
+    // the top of the file, so compileReleaseKotlin failed with "Unresolved reference" the first time
+    // a release build was attempted. The class is now on both variants' classpath; which provider is
+    // INSTALLED is still decided at runtime by BuildConfig.DEBUG, so a release build uses Play
+    // Integrity and never the debug provider.
+    implementation 'com.google.firebase:firebase-appcheck-debug'
     implementation 'com.google.firebase:firebase-appcheck-playintegrity'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
     implementation 'org.apache.commons:commons-compress:1.27.1'
