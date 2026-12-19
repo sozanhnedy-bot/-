@@ -71,6 +71,36 @@ object ChatRouter {
     }
 
 
+    /**
+     * A post written from words he handed over himself, with no link and no «مصدر» in them.
+     *
+     * The old path refused to write until he produced a source, which is a refusal of his request:
+     * handing over news in his own words is how he works. The post is written, and the gap he cannot
+     * see is put at the top of it - what has no source, and which claims need one. He decides
+     * whether to publish; the app never invents the source and never decides for him.
+     */
+    @JvmStatic
+    fun postFromHisWords(context: Context, topic: String): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            requireReady(context)
+            val prompt = HOUSE_RULES + """
+
+اكتب بوست جاهز للنشر عن: $topic
+قبل العنوان اكتب سطرين بالظبط:
+السطر الأول: تنبيه: مفيش مصدر مرفق بالطلب.
+السطر الثاني: محتاج مصدر: (اذكر الجمل أو الأرقام اللي مش منسوبة لمصدر في الطلب، ولو مفيش أرقام اكتب: مفيش أرقام في الطلب).
+بعدهم الشكل المطلوب بالظبط:
+العنوان: سطر واحد قصير.
+النص: فقرة من 3 لـ 5 سطور.
+الكابشن: سطر واحد.
+الهاشتاجات: من 4 لـ 6 هاشتاجات مفصولة بمسافة.
+"""
+            model().generateContent(prompt).text?.trim().orEmpty().ifEmpty {
+                throw IllegalStateException("Gemini رجع رد فاضي. جرّب تاني.")
+            }
+        }
+    }
+
     private const val ASSISTANT_RULES = """
 أنت مساعد جوه تطبيق مونتاج ونشر عربي. بترد على المستخدم بالمصري، في سطرين بالكتير.
 أول سطر في ردك لازم يكون واحد من دول بالظبط:

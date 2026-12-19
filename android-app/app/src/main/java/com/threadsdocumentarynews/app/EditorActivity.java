@@ -1391,13 +1391,9 @@ public final class EditorActivity extends Activity {
                 runChatAction(1, order.text);
                 return;
             case ChatOrder.POST:
-                // A post in his voice is published as fact, so it needs a source in his own message.
-                if (!hasSource(order.text)) {
-                    chatAppend("عندك مصدر للخبر ده؟ ابعته (لينك أو نص الخبر) وأنا أكتب البوست منه. "
-                            + "من غير مصدر مش هكتب أرقام أو تفاصيل.");
-                    return;
-                }
-                runChatAction(2, order.text);
+                // Never refused for want of a source: the post is written, and the missing source is
+                // put at the top of it where he can see it and decide. The app does not invent one.
+                runChatAction(hasSource(order.text) ? 2 : 3, order.text);
                 return;
             case ChatOrder.UNDO:
                 undoEdits();
@@ -1480,11 +1476,7 @@ public final class EditorActivity extends Activity {
                 } else if ("EDIT".equals(action)) {
                     runEditCommand(order);
                 } else if ("POST".equals(action)) {
-                    if (!hasSource(order)) {
-                        chatAppend("عندك مصدر للخبر ده؟ ابعته (لينك أو نص الخبر) وأنا أكتب البوست منه.");
-                    } else {
-                        runChatAction(2, order);
-                    }
+                    runChatAction(hasSource(order) ? 2 : 3, order);
                 }
             });
         }).start();
@@ -1655,13 +1647,16 @@ public final class EditorActivity extends Activity {
                 || lower.contains("حسب") || lower.contains("نقلا");
     }
 
+    /** kind 1 is a script, 2 a post with a source in his message, 3 a post without one. */
     private void runChatAction(final int kind, final String topic) {
         chatAppend("بكتب…");
         new Thread(() -> {
             String answer = null;
             String problem = null;
             try {
-                answer = kind == 1 ? ChatRouter.script(this, topic) : ChatRouter.post(this, topic);
+                answer = kind == 1 ? ChatRouter.script(this, topic)
+                        : kind == 2 ? ChatRouter.post(this, topic)
+                        : ChatRouter.postFromHisWords(this, topic);
             } catch (Exception error) {
                 problem = error.getMessage() == null || error.getMessage().trim().isEmpty()
                         ? "مقدرتش أكلم Gemini دلوقتي. جرّب تاني."
