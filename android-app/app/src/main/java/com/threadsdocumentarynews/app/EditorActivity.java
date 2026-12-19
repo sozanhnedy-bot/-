@@ -104,21 +104,10 @@ public final class EditorActivity extends Activity {
     private static final String AVATAR_JOB_PREF = "avatar_job";
     /** A stable id for the chat's send button, so it can be found by name rather than by pixels. */
     private static final int ID_CHAT_SEND = 0x0A1B2C3D;
-    /**
-     * A harness door that is inert unless adb opens it: adb cannot type Arabic, and the order that
-     * drew the wrong picture was Arabic. Two things must both be true before this screen does
-     * anything - the build must be debuggable, and the global setting below must be 1, which only a
-     * shell with WRITE_SECURE_SETTINGS can write. The sentence itself is a file in this app's own
-     * private directory, which only adb run-as can place. Nothing is exported, nothing listens on a
-     * port or a broadcast, and a release build cannot reach any of it.
-     */
-    private static final String HARNESS_FLAG = "worldnews_harness";
-    private static final String HARNESS_ORDER_FILE = "harness-order.txt";
     /** True on the chat screen: the chat stands alone, and the editor is a screen he opens from it. */
     private boolean chatOnly;
     /** Pictures made on the chat screen, waiting for the editor to take them as clips. */
     private static final java.util.List<Uri> pendingChatImages = new java.util.ArrayList<>();
-    private android.os.Handler harnessHandler;
     /**
      * What the rewrite model said when it refused the subject. It is kept so the refusal can be shown
      * in its own words: the app never decides that a subject was unsuitable, and it never swaps one
@@ -280,7 +269,6 @@ public final class EditorActivity extends Activity {
         buildUi();
         if (!chatOnly) adoptPendingChatImages();
         android.util.Log.i("WorldNewsEditor", "build info: " + buildInfoLine());
-        startHarnessWatch();
     }
 
     /**
@@ -314,55 +302,6 @@ public final class EditorActivity extends Activity {
         }
         if (sha.isEmpty()) return "بصمة البناء: مش متسجلة في النسخة دي · اتحطت: " + installed;
         return "بصمة البناء: " + sha + " · " + built + " · اتحطت: " + installed;
-    }
-
-    /** Polls for the harness order while this screen is up. Does nothing at all in a release build. */
-    private void startHarnessWatch() {
-        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
-        if (harnessHandler != null) return;
-        harnessHandler = new android.os.Handler(getMainLooper());
-        harnessHandler.postDelayed(new Runnable() {
-            @Override public void run() {
-                checkHarnessOrder();
-                if (harnessHandler != null) harnessHandler.postDelayed(this, 2000);
-            }
-        }, 2000);
-    }
-
-    private void stopHarnessWatch() {
-        if (harnessHandler != null) {
-            harnessHandler.removeCallbacksAndMessages(null);
-            harnessHandler = null;
-        }
-    }
-
-    /**
-     * The harness writes its sentence into this app's files directory with adb run-as and flips the
-     * global flag; this runs the same generateImage the button runs, on the path he actually uses.
-     */
-    private void checkHarnessOrder() {
-        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
-        try {
-            if (android.provider.Settings.Global.getInt(getContentResolver(), HARNESS_FLAG, 0) != 1) return;
-        } catch (Throwable ignored) {
-            return;
-        }
-        File file = new File(getFilesDir(), HARNESS_ORDER_FILE);
-        if (!file.isFile()) return;
-        String text = "";
-        try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
-            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
-            byte[] chunk = new byte[4096];
-            int read;
-            while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
-            text = new String(buffer.toByteArray(), java.nio.charset.StandardCharsets.UTF_8).trim();
-        } catch (Throwable error) {
-            android.util.Log.i("WorldNewsEditor", "harness order unreadable: " + error);
-        }
-        file.delete();
-        if (text.isEmpty()) return;
-        android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
-        generateImage(text);
     }
 
     /**
@@ -3789,7 +3728,6 @@ public final class EditorActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        stopHarnessWatch();
         // A recogniser left running holds the microphone after the screen is gone.
         if (voice != null) {
             try {
