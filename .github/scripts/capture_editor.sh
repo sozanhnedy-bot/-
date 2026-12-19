@@ -243,6 +243,31 @@ python3 /tmp/texts.py 2>/dev/null | head -40 || true
 echo "--- ai log lines ---"
 adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
 
+# ---- the image order, in Arabic, the way he writes it ----
+# The worker draws from an English prompt only: an Arabic sentence reached it whole and came back as
+# a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so a debug-only
+# broadcast hands this screen the sentence and it runs the same generateImage the «اعمل الصورة» row
+# runs - same rewrite, same worker, same clip on the timeline.
+echo "== image order in Arabic"
+adb logcat -c || true
+adb shell am broadcast -a com.worldnews.newsapp.DEBUG_IMAGE -p com.worldnews.newsapp \
+  --es text "اعمل لي صورة رجل يجلس على كرسي" || echo "::warning::the debug image order did not reach the editor"
+for waited in 12 15 15 15; do
+  sleep "$waited"
+  adb logcat -d -s WorldNewsEditor 2>/dev/null \
+    | grep -E 'debug image order|image prompt|الصورة اتضافت|رجعت صورة|خدمة الصور' | tail -4 || true
+done
+echo "--- what the image order produced ---"
+adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'debug image order|image prompt|الصورة اتضافت' | tail -6 || true
+shoot shot-8-image-ar.png || FAILED=1
+cp shot-8-image-ar.png docs/screenshots/editor-image-ar.png 2>/dev/null || true
+tap_text "‹" || true
+sleep 2
+shoot shot-8b-image-stage.png || FAILED=1
+cp shot-8b-image-stage.png docs/screenshots/editor-image-stage.png 2>/dev/null || true
+echo "--- the chat line and the stage after the order ---"
+texts | head -12
+
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
