@@ -213,11 +213,12 @@ adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.Ho
 sleep 8
 tap_text "الشات" || echo "the chat tile was not on the home screen"
 sleep 8
-# The home tile only opens the editor: its section fills a panel that is not visible, which is the
-# "every tile opens the same page" complaint in code. The chat field lives behind the tool that
-# opens the sheet, so the harness takes the path a person actually takes.
-tap_text "أفكار مدعوم بالذكاء الاصطناعي" || echo "the AI ideas tool was not in the bottom bar"
-sleep 6
+# The chat is its own screen now: no rail, no sheet, a field at the bottom and «المحرر» in the top
+# bar. The frame at this point is the proof that it stands alone.
+shoot shot-6-chat-screen.png || FAILED=1
+cp shot-6-chat-screen.png docs/screenshots/editor-chat-screen.png 2>/dev/null || true
+echo "--- what the chat screen holds, before typing ---"
+texts | head -14
 tap_class "android.widget.EditText" || echo "no text field on the chat screen"
 sleep 2
 adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
@@ -725,19 +726,41 @@ adb shell input keyevent 111 || true
 sleep 2
 shoot shot-img-sheet-2.png || FAILED=1
 cp shot-img-sheet-2.png docs/screenshots/editor-image-sheet-2.png 2>/dev/null || true
-echo "== the same sheet with the system font set large"
-adb shell settings put system font_scale 1.3 || true
-sleep 2
-adb shell am force-stop com.worldnews.newsapp || true
-sleep 2
-adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
-wait_activity EditorActivity || FAILED=1
-sleep 6
-tap_text "وسائط" || echo "::warning::no وسائط in the rail at the large font"
-sleep 4
+# His phone reports a 591x1280 window and a font scale we do not know. Both are reproduced here, one
+# at a time, so the frame that matches his complaint can be named instead of guessed.
+open_image_sheet() {
+  adb shell am force-stop com.worldnews.newsapp || true
+  sleep 2
+  adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+  wait_activity EditorActivity || FAILED=1
+  sleep 6
+  tap_text "وسائط" || echo "::warning::no وسائط in the rail"
+  sleep 4
+}
+echo "== the sheet at his window size, font normal"
+adb shell wm size 591x1280 || true
+adb shell wm density 320 || true
+sleep 3
+open_image_sheet
 shoot shot-img-sheet-3.png || FAILED=1
 cp shot-img-sheet-3.png docs/screenshots/editor-image-sheet-3.png 2>/dev/null || true
+echo "== the sheet at his window size, font large"
+adb shell settings put system font_scale 1.5 || true
+sleep 2
+open_image_sheet
+shoot shot-img-sheet-4.png || FAILED=1
+cp shot-img-sheet-4.png docs/screenshots/editor-image-sheet-4.png 2>/dev/null || true
+echo "== the sheet at the emulator's own size, font large"
+adb shell settings put system font_scale 1.5 || true
+adb shell wm size reset || true
+adb shell wm density reset || true
+sleep 3
+open_image_sheet
+shoot shot-img-sheet-5.png || FAILED=1
+cp shot-img-sheet-5.png docs/screenshots/editor-image-sheet-5.png 2>/dev/null || true
 adb shell settings put system font_scale 1.0 || true
+adb shell wm size reset || true
+adb shell wm density reset || true
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
