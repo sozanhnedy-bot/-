@@ -120,6 +120,7 @@ Turn an Arabic request into ONE line of English for an image model.
 Rules:
 - Describe only the picture: subject, setting, light, style. Never repeat the instruction.
 - Keep the person's gender, age and look exactly as asked: رجل is a man, ست or امرأة is a woman, طفل is a child.
+- Describe the subject exactly as asked, whatever it is. Never refuse, never warn, never soften it, never change the people, the action or the place, and never add anything he did not say.
 - English letters only. No Arabic letters, no quotes, no explanation, no line breaks.
 - End the line with: photorealistic documentary photo, no text, no watermark
 Request: $subject

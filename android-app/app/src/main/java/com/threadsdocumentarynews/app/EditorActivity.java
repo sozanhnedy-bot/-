@@ -101,13 +101,22 @@ public final class EditorActivity extends Activity {
     /** A stable id for the chat's send button, so it can be found by name rather than by pixels. */
     private static final int ID_CHAT_SEND = 0x0A1B2C3D;
     /**
-     * A debug-build hook for the harness: adb cannot type Arabic, and the order that drew the wrong
-     * picture was Arabic. The harness broadcasts the sentence and this screen runs the same
-     * generateImage the button runs, so the rewrite is exercised on the path he actually uses.
-     * Registered only while the app is debuggable; a release build never listens.
+     * A harness door that is inert unless adb opens it: adb cannot type Arabic, and the order that
+     * drew the wrong picture was Arabic. Two things must both be true before this screen does
+     * anything - the build must be debuggable, and the global setting below must be 1, which only a
+     * shell with WRITE_SECURE_SETTINGS can write. The sentence itself is a file in this app's own
+     * private directory, which only adb run-as can place. Nothing is exported, nothing listens on a
+     * port or a broadcast, and a release build cannot reach any of it.
      */
-    private static final String DEBUG_IMAGE_ACTION = "com.worldnews.newsapp.DEBUG_IMAGE";
-    private android.content.BroadcastReceiver debugImageReceiver;
+    private static final String HARNESS_FLAG = "worldnews_harness";
+    private static final String HARNESS_ORDER_FILE = "harness-order.txt";
+    private android.os.Handler harnessHandler;
+    /**
+     * What the rewrite model said when it refused the subject. It is kept so the refusal can be shown
+     * in its own words: the app never decides that a subject was unsuitable, and it never swaps one
+     * picture for another he did not ask for.
+     */
+    private String imageRewriteRefusal;
 
     /** The clip used as a second full-frame layer, and how it is mixed over the timeline. */
     private int blendLayerClip = -1;
@@ -256,30 +265,56 @@ public final class EditorActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setTitle("مشروعي - تريند وثائقي");
         buildUi();
-        listenForDebugImageOrder();
+        startHarnessWatch();
     }
 
-    /** See DEBUG_IMAGE_ACTION: debug builds only, so a shipped app has no such door. */
-    private void listenForDebugImageOrder() {
+    /** Polls for the harness order while this screen is up. Does nothing at all in a release build. */
+    private void startHarnessWatch() {
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
-        debugImageReceiver = new android.content.BroadcastReceiver() {
-            @Override public void onReceive(android.content.Context context, Intent intent) {
-                String text = intent == null ? null : intent.getStringExtra("text");
-                android.util.Log.i("WorldNewsEditor", "debug image order: " + text);
-                runOnUiThread(() -> generateImage(text));
+        if (harnessHandler != null) return;
+        harnessHandler = new android.os.Handler(getMainLooper());
+        harnessHandler.postDelayed(new Runnable() {
+            @Override public void run() {
+                checkHarnessOrder();
+                if (harnessHandler != null) harnessHandler.postDelayed(this, 2000);
             }
-        };
-        android.content.IntentFilter filter = new android.content.IntentFilter(DEBUG_IMAGE_ACTION);
-        try {
-            if (android.os.Build.VERSION.SDK_INT >= 33) {
-                registerReceiver(debugImageReceiver, filter, android.content.Context.RECEIVER_EXPORTED);
-            } else {
-                registerReceiver(debugImageReceiver, filter);
-            }
-        } catch (Throwable error) {
-            android.util.Log.i("WorldNewsEditor", "debug image hook not registered: " + error);
-            debugImageReceiver = null;
+        }, 2000);
+    }
+
+    private void stopHarnessWatch() {
+        if (harnessHandler != null) {
+            harnessHandler.removeCallbacksAndMessages(null);
+            harnessHandler = null;
         }
+    }
+
+    /**
+     * The harness writes its sentence into this app's files directory with adb run-as and flips the
+     * global flag; this runs the same generateImage the button runs, on the path he actually uses.
+     */
+    private void checkHarnessOrder() {
+        if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+        try {
+            if (android.provider.Settings.Global.getInt(getContentResolver(), HARNESS_FLAG, 0) != 1) return;
+        } catch (Throwable ignored) {
+            return;
+        }
+        File file = new File(getFilesDir(), HARNESS_ORDER_FILE);
+        if (!file.isFile()) return;
+        String text = "";
+        try (java.io.FileInputStream in = new java.io.FileInputStream(file)) {
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int read;
+            while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            text = new String(buffer.toByteArray(), java.nio.charset.StandardCharsets.UTF_8).trim();
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "harness order unreadable: " + error);
+        }
+        file.delete();
+        if (text.isEmpty()) return;
+        android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
+        generateImage(text);
     }
 
     private void buildUi() {
@@ -3473,14 +3508,7 @@ public final class EditorActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (debugImageReceiver != null) {
-            try {
-                unregisterReceiver(debugImageReceiver);
-            } catch (Throwable ignored) {
-                // Already gone with the context; nothing to recover.
-            }
-            debugImageReceiver = null;
-        }
+        stopHarnessWatch();
         // A recogniser left running holds the microphone after the screen is gone.
         if (voice != null) {
             try {
@@ -3925,13 +3953,22 @@ public final class EditorActivity extends Activity {
      */
     private String englishForImage(String order) {
         String subject = stripImageVerb(order);
-        String english = "";
+        imageRewriteRefusal = null;
+        String raw = "";
         try {
-            english = ChatRouter.englishImagePrompt(getApplicationContext(), subject);
+            raw = ChatRouter.englishImagePrompt(getApplicationContext(), subject);
         } catch (Throwable error) {
             android.util.Log.i("WorldNewsEditor", "image prompt rewrite failed: " + error);
         }
-        english = latinOnly(english);
+        String english = latinOnly(raw);
+        if (looksLikeRefusal(raw)) {
+            // The translator answered with a refusal instead of a description. That refusal is the
+            // only refusal allowed in this path, and he reads it as it was said - no glossary, no
+            // safer version of his subject, nothing on the timeline in its place.
+            imageRewriteRefusal = raw.trim();
+            android.util.Log.i("WorldNewsEditor", "image rewrite refused: " + imageRewriteRefusal);
+            return "";
+        }
         if (english.isEmpty()) english = glossaryEnglish(subject);
         if (!english.isEmpty() && !english.toLowerCase(Locale.ROOT).contains("no text")) {
             english = english + ", no text, no watermark";
@@ -3948,6 +3985,17 @@ public final class EditorActivity extends Activity {
                 "picture", "draw"};
         for (String verb : verbs) out = out.replace(verb, " ");
         return out.replaceAll("\\s+", " ").trim();
+    }
+
+    /** A refusal is prose about the request, not a description of a picture. */
+    private static boolean looksLikeRefusal(String text) {
+        if (text == null) return false;
+        String lower = text.toLowerCase(Locale.ROOT);
+        return lower.contains("can't") || lower.contains("cannot") || lower.contains("can not")
+                || lower.contains("i'm sorry") || lower.contains("i am sorry")
+                || lower.contains("unable to") || lower.contains("not able to")
+                || lower.contains("لا أستطيع") || lower.contains("لا يمكنني") || text.contains("آسف")
+                || text.contains("أعتذر");
     }
 
     /** Latin only: Arabic characters in a prompt are drawn as scribbles, so none is allowed through. */
@@ -3991,8 +4039,15 @@ public final class EditorActivity extends Activity {
         }
         final String english = englishForImage(text);
         if (english.isEmpty()) {
-            status("مش قادر أحوّل الوصف للإنجليزي، والصور محتاجة وصف إنجليزي.");
-            chatAppend("مش قادر أحوّل الوصف للإنجليزي دلوقتي. جرّب تاني، أو اكتب الوصف بالإنجليزي.");
+            final String refusal = imageRewriteRefusal;
+            if (refusal != null && !refusal.isEmpty()) {
+                String line = "الموديل رفض الوصف، وقال: " + refusal;
+                status(line);
+                chatAppend(line);
+            } else {
+                status("مش قادر أحوّل الوصف للإنجليزي، والصور محتاجة وصف إنجليزي.");
+                chatAppend("مش قادر أحوّل الوصف للإنجليزي دلوقتي. جرّب تاني، أو اكتب الوصف بالإنجليزي.");
+            }
             return;
         }
         chatAppend("الوصف اللي راح للموديل: " + english);
@@ -4027,8 +4082,10 @@ public final class EditorActivity extends Activity {
                     }
                 } else {
                     failure = readWorkerMessage(connection.getErrorStream());
-                    // 429 is the free model's daily quota, not a fault. A ready photo of the same
-                    // subject beats a dead button, so the stock route runs in its place.
+                    // 429 is the free model's allowance running out, and it is the one answer that
+                    // must never be covered up: the stock route used to run here with the words of
+                    // his instruction, so «اعمل لي صورة رجل» put a military aircraft on his timeline
+                    // and said nothing. A substitution he did not ask for is worse than a refusal.
                     quotaGone = code == 429;
                 }
             } catch (Exception error) {
@@ -4041,12 +4098,19 @@ public final class EditorActivity extends Activity {
             final boolean quota = quotaGone;
             runOnUiThread(() -> {
                 if (problem != null) {
-                    status(problem);
                     if (quota) {
-                        // The same words stay on screen; underneath them the stock library opens with
-                        // the same subject so he can still put a picture on the timeline.
-                        searchStock(text);
+                        // Said plainly, with the limits and when they come back, and nothing is put
+                        // on the timeline in its place. The stock library is still his to open from
+                        // its own button; it is never chosen for him.
+                        String line = "الصور المجانية خلصت دلوقتي: 20 صورة في الساعة و60 في اليوم، "
+                                + "والعدّاد يرجع 2 بعد منتصف الليل بتوقيت القاهرة. "
+                                + "استنى ساعة وجرّب تاني، أو افتح مكتبة الصور واختار صورة بنفسك.";
+                        status(line);
+                        chatAppend(line);
+                        return;
                     }
+                    status(problem);
+                    chatAppend(problem);
                     return;
                 }
                 if (result == null || result.length() == 0) {
@@ -4083,9 +4147,16 @@ public final class EditorActivity extends Activity {
             byte[] chunk = new byte[4096];
             int read;
             while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
-            org.json.JSONObject json = new org.json.JSONObject(buffer.toString("UTF-8"));
+            String raw = buffer.toString("UTF-8").trim();
+            org.json.JSONObject json = new org.json.JSONObject(raw);
             String message = json.optString("message_ar", "");
-            return message.isEmpty() ? "خدمة الصور رجعت خطأ. جرّب تاني." : message;
+            if (message.isEmpty()) message = json.optString("message", "");
+            if (message.isEmpty()) message = json.optString("error", "");
+            if (message.isEmpty()) message = json.optString("detail", "");
+            if (!message.isEmpty()) return message;
+            // Whatever the worker or the model said, in its own words, rather than a sentence of
+            // ours standing in for it. A refusal he can read is better than a reason he cannot.
+            return raw.isEmpty() || raw.length() > 300 ? "خدمة الصور رجعت خطأ. جرّب تاني." : raw;
         } catch (Exception error) {
             return "خدمة الصور رجعت خطأ. جرّب تاني.";
         }
