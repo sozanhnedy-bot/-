@@ -70,6 +70,38 @@ object ChatRouter {
         }
     }
 
+
+    private const val ASSISTANT_RULES = """
+أنت مساعد جوه تطبيق مونتاج ونشر عربي. بترد على المستخدم بالمصري، في سطرين بالكتير.
+أول سطر في ردك لازم يكون واحد من دول بالظبط:
+TOOL: IMAGE  (لو الطلب صورة)
+TOOL: SCRIPT (لو الطلب سكريبت)
+TOOL: POST   (لو الطلب بوست)
+TOOL: EDIT   (لو الطلب تعديل على الفيديو: زوم، سرعة، ألوان)
+TOOL: NONE   (لو مفيش أداة في التطبيق للطلب ده)
+بعد السطر الأول اكتب ردك: لو فيه أداة قول بتعمل إيه في سطر واحد، ولو مفيش قول بإيجاز إيه اللي التطبيق يقدر يعمله بدل الطلب ده.
+ممنوع: أرقام مخترعة، مصادر مخترعة، محتوى سياسي حزبي أو طائفي، اعتذار مطوّل، كلام عن نفسك.
+"""
+
+    /**
+     * The answer to anything the verb router does not recognise.
+     *
+     * The chat used to end every unrecognised order with the same menu question, which is what he
+     * meant by «ما بيردش عليّ». This sends the order to the same model the script and post use and
+     * takes back one answer with a tool name on its first line, so the chat answers in words and
+     * still acts: the caller reads TOOL: and runs the path a typed verb would have taken.
+     */
+    @JvmStatic
+    fun answer(context: Context, order: String): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            requireReady(context)
+            val prompt = ASSISTANT_RULES + "\nطلب المستخدم: " + order
+            model().generateContent(prompt).text?.trim().orEmpty().ifEmpty {
+                throw IllegalStateException("Gemini رجع رد فاضي. جرّب تاني.")
+            }
+        }
+    }
+
     private fun requireReady(context: Context) {
         if (!FirebaseAiSetup.initialize(context.applicationContext)) {
             throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")

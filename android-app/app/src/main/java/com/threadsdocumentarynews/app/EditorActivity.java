@@ -1251,7 +1251,7 @@ public final class EditorActivity extends Activity {
                 return;
             default:
                 if (runEditCommand(order.text)) return;
-                chatAppend("عايز إيه بالظبط: صورة، سكريبت، بوست، ولا تعديل على الفيديو؟");
+                askModel(order.text);
         }
     }
 
@@ -1270,6 +1270,54 @@ public final class EditorActivity extends Activity {
      * The chat as a command surface: these verbs change the clip model, which is what the export
      * reads, so the answer is a list of what changed rather than advice.
      */
+    /**
+     * Everything the verb router does not recognise goes to the model, so the chat answers him
+     * instead of asking him to pick from a menu. The model names a tool on its first line and the
+     * same line is read here, so an answer and an action are one round trip.
+     */
+    private void askModel(final String order) {
+        chatAppend("بفكر…");
+        new Thread(() -> {
+            String raw = null;
+            try {
+                raw = ChatRouter.answer(getApplicationContext(), order);
+            } catch (Throwable error) {
+                String reason = error.getMessage();
+                if (reason == null || reason.trim().isEmpty()) reason = error.getClass().getSimpleName();
+                final String why = reason;
+                runOnUiThread(() -> chatAppend("مش قادر أوصل للموديل دلوقتي (" + why + "). "
+                        + "اللي أقدر أعمله من غير موديل: صورة، سكريبت، بوست، أو تعديل على الفيديو."));
+            }
+            if (raw == null) return;
+            String body = raw.trim();
+            String tool = "";
+            int newline = body.indexOf('\n');
+            String first = newline < 0 ? body : body.substring(0, newline);
+            if (first.toUpperCase(Locale.ROOT).startsWith("TOOL:")) {
+                tool = first.substring(5).trim().toUpperCase(Locale.ROOT);
+                body = newline < 0 ? "" : body.substring(newline + 1).trim();
+            }
+            final String answer = body.isEmpty() ? raw.trim() : body;
+            final String action = tool;
+            runOnUiThread(() -> {
+                chatAppend(answer);
+                if ("IMAGE".equals(action)) {
+                    generateImage(order);
+                } else if ("SCRIPT".equals(action)) {
+                    runChatAction(1, order);
+                } else if ("EDIT".equals(action)) {
+                    runEditCommand(order);
+                } else if ("POST".equals(action)) {
+                    if (!hasSource(order)) {
+                        chatAppend("عندك مصدر للخبر ده؟ ابعته (لينك أو نص الخبر) وأنا أكتب البوست منه.");
+                    } else {
+                        runChatAction(2, order);
+                    }
+                }
+            });
+        }).start();
+    }
+
     private boolean runEditCommand(String text) {
         String lower = text.toLowerCase(Locale.ROOT);
         if (clips.isEmpty()) {

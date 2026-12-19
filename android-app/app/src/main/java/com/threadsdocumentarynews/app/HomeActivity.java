@@ -150,7 +150,8 @@ public class HomeActivity extends Activity {
             intent.putExtra(EXTRA_SECTION, "الشات");
             intent.putExtra("order", order);
             startActivity(intent);
-            field.setText("");
+            // The order stays in the field until the editor's chat takes it. A box that empties
+            // itself and answers nothing is what he described as the chat not answering him.
         });
         box.addView(send, new LinearLayout.LayoutParams(dp(72), dp(42)));
 
