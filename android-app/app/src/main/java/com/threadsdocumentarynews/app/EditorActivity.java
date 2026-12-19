@@ -147,6 +147,8 @@ public final class EditorActivity extends Activity {
     private int paletteIndex = 1;
     private boolean breakingNews = true;
     private LinearLayout libraryControls;
+    /** The bottom tool row. Its contents follow the selection; see refreshTools. */
+    private LinearLayout toolBarRow;
     private FrameLayout sheetScrim;
     private LinearLayout sheetBody;
     private TextView chatLog;
@@ -398,46 +400,80 @@ public final class EditorActivity extends Activity {
      * The tools, along the bottom. Each one opens its own sheet over the editor, which is the shape
      * he described: press a tool at the bottom and a window opens over the picture.
      */
-    private LinearLayout buildToolBar() {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        bar.setBackground(round(CHROME, 12));
-        bar.setPadding(dp(4), dp(3), dp(4), dp(3));
+    private android.view.View buildToolBar() {
+        // One row that scrolls sideways, and whose contents follow what is selected - the shape
+        // CapCut's own screenshots show: clip tools when a clip is selected, the general tools when
+        // nothing is. The chevron on the leading edge is the hint that the row continues.
+        android.widget.FrameLayout wrap = new android.widget.FrameLayout(this);
+        android.widget.HorizontalScrollView scroller = new android.widget.HorizontalScrollView(this);
+        scroller.setHorizontalScrollBarEnabled(false);
+        toolBarRow = new LinearLayout(this);
+        toolBarRow.setOrientation(LinearLayout.HORIZONTAL);
+        toolBarRow.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        toolBarRow.setBackground(round(CHROME, 12));
+        toolBarRow.setPadding(dp(4), dp(3), dp(4), dp(3));
+        scroller.addView(toolBarRow, new android.widget.FrameLayout.LayoutParams(-2, -1));
+        wrap.addView(scroller, new android.widget.FrameLayout.LayoutParams(-1, -1));
 
-        // Only the tools that do something are here: the ones with no code behind them are absent.
-        // The reference shows five tools, so there are five. Each maps to something that exists;
-        // «التراكب» lives inside «الخلفية» rather than adding a sixth item that is not in the picture.
-        String[][] tools = {
-                {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
-                {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"},
-        };
-        String[] targets = {"التراكب", "وسائط", "الشات", "ضبط", "الخلفية"};
-        for (int t = 0; t < tools.length; t++) {
+        TextView hint = new TextView(this);
+        hint.setText("\u2039");
+        hint.setTextColor(GOLD);
+        hint.setTextSize(18);
+        hint.setGravity(Gravity.CENTER);
+        hint.setBackground(round(CHROME, 10));
+        android.widget.FrameLayout.LayoutParams hintParams =
+                new android.widget.FrameLayout.LayoutParams(dp(16), dp(28));
+        hintParams.gravity = Gravity.LEFT | Gravity.CENTER_VERTICAL;
+        wrap.addView(hint, hintParams);
+
+        refreshTools();
+        return wrap;
+    }
+
+    /**
+     * Fills the tool row for whatever is selected. A selected clip gets the clip tools; with nothing
+     * selected the row holds the general ones. Every cell opens something that exists.
+     */
+    private void refreshTools() {
+        if (toolBarRow == null) return;
+        toolBarRow.removeAllViews();
+        boolean clipSelected = selectedClip >= 0 && selectedClip < clips.size();
+        String[][] cells;
+        String[] targets;
+        if (clipSelected) {
+            cells = new String[][]{
+                    {"\u2702", "قص"}, {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
+                    {"\u21C4", "انتقالات"}, {"\u266A", "صوتيات"}, {"\u25A4", "قوالب"}};
+            targets = new String[]{"قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب"};
+        } else {
+            cells = new String[][]{
+                    {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
+                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}};
+            targets = new String[]{"التراكب", "وسائط", "الشات", "ضبط", "الخلفية"};
+        }
+        for (int t = 0; t < cells.length; t++) {
             final String section = targets[t];
             LinearLayout cell = new LinearLayout(this);
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
+            cell.setPadding(dp(6), 0, dp(6), 0);
             cell.setOnClickListener(v -> openSheet(section));
 
-            ToolIcon icon = new ToolIcon(t);
-            // His icons are small line marks above the label, not the biggest thing in the bar.
-            LinearLayout.LayoutParams iconParams =
-                    new LinearLayout.LayoutParams(dp(26), dp(26));
+            ToolIcon icon = new ToolIcon(t % 5);
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(24), dp(24));
             iconParams.setMargins(0, dp(4), 0, dp(2));
             cell.addView(icon, iconParams);
 
             TextView label = new TextView(this);
-            label.setText(tools[t][1]);
+            label.setText(cells[t][1]);
             label.setTextSize(11);
             label.setTextColor(MUTED);
             label.setGravity(Gravity.CENTER);
             label.setMaxLines(2);
             cell.addView(label, new LinearLayout.LayoutParams(-1, -2));
 
-            bar.addView(cell, new LinearLayout.LayoutParams(0, -1, 1f));
+            toolBarRow.addView(cell, new LinearLayout.LayoutParams(dp(74), -1));
         }
-        return bar;
     }
 
     /**
@@ -2560,6 +2596,8 @@ public final class EditorActivity extends Activity {
 
     /** Shows one clip in the preview. The clip that just landed is the one that must be shown. */
     private void showClip(int index) {
+        // The tool row follows the selection, so it is rebuilt whenever the selected clip changes.
+        refreshTools();
         if (clips.isEmpty() || index < 0 || index >= clips.size()) return;
         Uri uri = clips.get(index);
         String type = getTypeFor(uri);
