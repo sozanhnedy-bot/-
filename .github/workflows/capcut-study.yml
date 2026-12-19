@@ -42,8 +42,9 @@ jobs:
           CAPCUT_VERSION: ${{ inputs.capcut_version }}
         run: |
           set -uo pipefail
+          # The script writes its own report straight to /tmp/capcut-report.txt, which the keep
+          # step commits even when the fetch refuses a package.
           bash .github/scripts/fetch_capcut.sh
-          cat /tmp/capcut-fetch-report.txt >> /tmp/capcut-report.txt
 
       - name: Enable KVM for the emulator
         run: |
