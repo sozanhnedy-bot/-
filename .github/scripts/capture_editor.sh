@@ -143,6 +143,25 @@ sleep 8
 shoot shot-1-launch.png || FAILED=1
 echo "--- home screen texts ---"
 texts | head -25
+# ---- the chat: a typed order must come back answered, not swallowed ----
+# The order is passed as an intent extra because adb cannot type Arabic. EditorActivity reads
+# "order" and routes it through routeChat, which is the path a person's typing takes.
+echo "== chat: a typed order"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity \
+  --es section "الشات" --es order "اكتب لي سكريبت قصير عن القاهرة في الليل" \
+  || echo "am start reported a non-zero status"
+sleep 25
+shoot shot-6-chat.png || FAILED=1
+cp shot-6-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+echo "--- chat texts on screen ---"
+python3 /tmp/texts.py 2>/dev/null | head -40 || true
+echo "--- ai log lines ---"
+adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic' | tail -30 || true
+
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
