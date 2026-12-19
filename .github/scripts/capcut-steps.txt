@@ -1,4 +1,3 @@
-# target: .github/scripts/capcut-steps.txt
 # One step per line. Run 1 is deliberately cautious: launch, then only the dismissals that are safe
 # to attempt and harmless when absent, with a screenshot and a full control inventory after each.
 # Run 2 onwards is written from those inventories, naming the controls the dumps actually showed.

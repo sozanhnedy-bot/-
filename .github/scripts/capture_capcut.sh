@@ -1,4 +1,3 @@
-# target: .github/scripts/capture_capcut.sh
 #!/usr/bin/env bash
 # Walk CapCut on the disposable emulator and photograph every screen it reaches.
 #

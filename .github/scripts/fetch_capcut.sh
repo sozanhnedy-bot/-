@@ -1,4 +1,3 @@
-# target: .github/scripts/fetch_capcut.sh
 #!/usr/bin/env bash
 # Fetch the CapCut package a GitHub runner can actually reach, and prove what it is before anything
 # is installed on the disposable emulator.
