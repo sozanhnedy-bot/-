@@ -42,6 +42,9 @@ def main() -> int:
     pick = load_json(DATA / "topic-pick.json", {})
     drafts = load_json(DATA / "social-drafts.json", {"items": []})
     state = load_json(DATA / "social-publish-state.json", {"platforms": {}})
+    consumed = {
+        str(item) for item in load_json(DATA / "social-consumed.json", {}).get("consumed", []) if item
+    }
     previous = load_json(LOG_PATH, {})
 
     lines: list[str] = []
@@ -51,6 +54,10 @@ def main() -> int:
         lines = [line.strip() for line in text.splitlines() if line.strip()][-MAX_LOG_LINES:]
 
     error_line = next((line for line in lines if "failed" in line.casefold()), "")
+    # The publisher says «مفيش جديد» when every draft in the file was already
+    # passed in an earlier run. That is not a pass and not a publication: the run
+    # did nothing, and the log has to say so instead of borrowing the old verdict.
+    nothing_new = any("مفيش جديد" in line for line in lines)
     platforms = {}
     for name, entry in (state.get("platforms") or {}).items():
         if isinstance(entry, dict):
@@ -60,7 +67,9 @@ def main() -> int:
     # When it reuses an older passed draft, the drafts file is the truth.
     draft_items = [item for item in drafts.get("items") or [] if isinstance(item, dict)]
     gate_verdict = pick.get("gate")
-    if not gate_verdict and drafts.get("gate") == "passed" and draft_items:
+    if nothing_new:
+        gate_verdict = {"passed": False, "reason": "مفيش جديد", "problems": [], "from": "consumed"}
+    elif not gate_verdict and drafts.get("gate") == "passed" and draft_items:
         gate_verdict = {"passed": True, "reason": "", "problems": [], "from": "drafts"}
     if not gate_verdict:
         gate_verdict = {"passed": False, "reason": "لم يصل إلى الفحص"}
@@ -85,7 +94,11 @@ def main() -> int:
         "trend_note": pick.get("trend_note"),
         "rejected": pick.get("rejected") or {},
         "gate": gate_verdict,
-        "drafts_ready": len([item for item in drafts.get("items") or [] if isinstance(item, dict)]),
+        "drafts_ready": len([
+            item for item in drafts.get("items") or []
+            if isinstance(item, dict) and str(item.get("id") or "") not in consumed
+        ]),
+        "drafts_archived": len(draft_items),
         "publish": {
             "exit_code": args.publish_exit,
             "error": error_line,
@@ -95,7 +108,8 @@ def main() -> int:
     }
 
     material = (
-        record["drafts_ready"] > 0
+        nothing_new
+        or record["drafts_ready"] > 0
         or bool(record["gate"].get("passed"))
         or bool(record["gate"].get("attempted"))
         or args.publish_exit != 0
