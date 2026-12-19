@@ -632,10 +632,21 @@ echo "--- timeline scrolled ---"
 # A sheet left open by the step before covers the strip, and the frames that proved nothing in run
 # #205 were exactly that: the الخلفية sheet over the whole screen. Close it first, then say what the
 # tool row actually holds so a missed tap is visible in the report instead of silent.
-adb shell input keyevent 4 || true
-sleep 2
-adb shell input keyevent 4 || true
-sleep 2
+# A blind second BACK used to take the app off the screen entirely, and the frames after it were
+# the launcher - which is why the trim step reported "no قص" and the timeline shot showed his home
+# screen. Close a sheet, then check the editor is still the thing in front before going on.
+close_sheet() {
+  adb shell input keyevent 4 || true
+  sleep 2
+  if ! wait_activity EditorActivity; then
+    echo "--- the editor left the screen when a sheet closed; bringing it back ---"
+    adb shell am start -W -n "$LAUNCHER" --ez starter true >/dev/null 2>&1 || true
+    wait_activity EditorActivity || { echo "::error::the editor could not be brought back"; FAILED=1; }
+    sleep 4
+  fi
+}
+close_sheet
+close_sheet
 echo "--- tool row before the trim step ---"
 texts | head -18
 # The starter clip is three seconds, which is narrower than the screen, so there is nothing to
@@ -673,7 +684,12 @@ adb shell input swipe 200 2241 950 2241 500 || true
 sleep 2
 tap_text "احفظ" || true
 sleep 3
-tap_text "احفظ المشروع في التنزيلات" || true
+# The save rows live in the «مشروع» section of the rail, and the rail is the only way in. Tapping
+# the row without opening its section is what made this step report "no such control" while the
+# feature sat there unasked - the app was never told to save anything.
+tap_text "مشروع" || echo "::warning::no مشروع section in the rail"
+sleep 3
+tap_text "احفظ المشروع في التنزيلات" || echo "::warning::the save row is not on the مشروع panel"
 sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
@@ -796,6 +812,111 @@ python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAIL
 echo "--- final state ---"
 adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
 ls -l shot-*.png exported.mp4 2>/dev/null || true
+
+# ---- smoothness: numbers, not an impression ----
+# He said the tools are not smooth. That is measurable, so it is measured: the platform's own frame
+# accounting across a tool-row scroll and a strip drag, plus the time between a tap on a tool and
+# the sheet's own log line. The release build is the one measured, because the release build is the
+# one he runs.
+echo "== smoothness: the tool row and the strip"
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true >/dev/null 2>&1 || true
+wait_activity EditorActivity || echo "::warning::the editor did not come to the front for the smoothness pass"
+sleep 5
+adb shell dumpsys gfxinfo com.worldnews.newsapp reset >/dev/null 2>&1 || true
+sleep 1
+adb shell input swipe 900 2280 300 2280 200 || true
+sleep 1
+adb shell input swipe 300 2280 900 2280 200 || true
+sleep 1
+adb shell input swipe 900 2280 300 2280 200 || true
+sleep 2
+adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-tools.txt 2>&1 || true
+adb shell dumpsys gfxinfo com.worldnews.newsapp reset >/dev/null 2>&1 || true
+adb shell input swipe 800 1560 300 1560 350 || true
+sleep 1
+adb shell input swipe 300 1560 800 1560 350 || true
+sleep 1
+adb shell input swipe 800 1560 300 1560 350 || true
+sleep 2
+adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-strip.txt 2>&1 || true
+echo "--- tap to sheet, in milliseconds ---"
+for sheet in "تأثيرات" "فلاتر" "قوالب"; do
+  adb logcat -c || true
+  BASE=$(adb shell 'echo $(date +%s%3N) $(cut -d" " -f1 /proc/uptime)' | tr -d '\r')
+  tap_text "$sheet" || echo "::warning::no $sheet chip to tap"
+  sleep 2
+  LINE=$(adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -m1 'sheet opened:' || true)
+  echo "tap $sheet -> $LINE"
+  python3 - "$BASE" "$LINE" "$sheet" <<'PYTAP' || true
+import sys
+base, line, sheet = sys.argv[1], sys.argv[2], sys.argv[3]
+try:
+    epoch_ms, uptime_s = base.split()
+    tap_uptime_ms = int(uptime_s.split('.')[0]) * 1000 + int(float('0.' + uptime_s.split('.')[1]) * 1000)
+except Exception:
+    print('could not read the tap clock'); sys.exit(0)
+if not line:
+    print('no sheet line for %s; the tap did not open a sheet' % sheet); sys.exit(0)
+try:
+    opened = int(line.rsplit(' at ', 1)[1].strip())
+except Exception:
+    print('could not read the sheet clock'); sys.exit(0)
+print('tap %s: the sheet handler ran %dms after the tap was sent' % (sheet, opened - tap_uptime_ms))
+PYTAP
+  adb shell input keyevent 4 || true
+  sleep 1
+done
+python3 - <<'PYGFX' || FAILED=1
+import re
+def read(path):
+    try:
+        return open(path, errors='replace').read()
+    except Exception:
+        return ''
+def summary(text, label):
+    if not text.strip():
+        print('::warning::%s: no gfxinfo output' % label)
+        return None
+    def num(pattern, cast=int):
+        m = re.search(pattern, text)
+        return cast(m.group(1)) if m else None
+    out = {
+        'frames': num(r'Total frames rendered:\s*(\d+)'),
+        'janky': num(r'Janky frames:\s*(\d+)'),
+        'janky_pct': num(r'Janky frames:\s*\d+\s*\(([\d.]+)%\)', float),
+        'p50': num(r'50th percentile:\s*(\d+)ms'),
+        'p90': num(r'90th percentile:\s*(\d+)ms'),
+        'p95': num(r'95th percentile:\s*(\d+)ms'),
+        'p99': num(r'99th percentile:\s*(\d+)ms'),
+        'missed': num(r'Number Missed Vsync:\s*(\d+)'),
+        'slow_ui': num(r'Number Slow UI thread:\s*(\d+)'),
+        'slow_draw': num(r'Number Slow Issue Draw Commands:\s*(\d+)'),
+    }
+    print('%s: frames=%s janky=%s (%s%%) p50=%sms p90=%sms p95=%sms p99=%sms missedVsync=%s slowUi=%s slowDraw=%s'
+          % (label, out['frames'], out['janky'], out['janky_pct'], out['p50'], out['p90'], out['p95'],
+             out['p99'], out['missed'], out['slow_ui'], out['slow_draw']))
+    return out
+results = [('tool row scroll', summary(read('/tmp/gfx-tools.txt'), 'tool row scroll')),
+           ('strip drag', summary(read('/tmp/gfx-strip.txt'), 'strip drag'))]
+fail = 0
+for name, out in results:
+    if not out:
+        continue
+    if out['frames'] is not None and out['frames'] < 30:
+        print('::warning::%s rendered only %s frames; too few to judge' % (name, out['frames']))
+        continue
+    if out['janky_pct'] is not None and out['janky_pct'] > 60:
+        print('::error::%s janks on %.1f%% of frames; that is what "not smooth" is' % (name, out['janky_pct']))
+        fail = 1
+    if out['p99'] is not None and out['p99'] > 200:
+        print('::error::%s has a 99th percentile frame of %dms; a frame budget is 16ms' % (name, out['p99']))
+        fail = 1
+if fail:
+    raise SystemExit(1)
+print('frame accounting printed above; nothing exceeded the emulator gate')
+PYGFX
 
 # ---- the Arabic rewrite, on the debug build only ----
 # He types Arabic, and adb cannot type Arabic. The door that carries an Arabic sentence exists in
