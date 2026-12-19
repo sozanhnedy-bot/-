@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-19T02:09:03Z",
-  "attempted_at": "2026-12-19T02:09:03Z",
-  "run_id": "50429676483",
-  "run_number": "101",
-  "event": "workflow_run",
+  "run_at": "2026-12-19T02:17:25Z",
+  "attempted_at": "2026-12-19T02:17:25Z",
+  "run_id": "50430562798",
+  "run_number": "102",
+  "event": "push",
   "topic": {
     "id": "4590fd1c80551948192c",
     "title": "السرطان.. من برديات الفراعنة إلى التشخيص بقطرة دم",
@@ -53,25 +53,23 @@
     "problems": [],
     "from": "drafts"
   },
-  "drafts_ready": 1,
+  "drafts_ready": 0,
+  "drafts_archived": 1,
   "publish": {
     "exit_code": 0,
     "error": "",
     "lines": [
       "X publishing is not configured; skipped.",
-      "Facebook Page publishing is not configured; skipped."
+      "Facebook: no Page token in this run, so the ready post was queued for the browser route (queue item 4590fd1c80551948192c)."
     ]
   },
-  "platforms": {},
+  "platforms": {
+    "facebook": {
+      "date": null,
+      "post_id": null
+    }
+  },
   "recent": [
-    {
-      "at": "2026-12-18T02:36:41Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 1,
-      "platforms": {},
-      "error": ""
-    },
     {
       "at": "2026-12-18T02:51:02Z",
       "topic_id": null,
@@ -158,6 +156,19 @@
       "gate": true,
       "publish_exit": 0,
       "platforms": {},
+      "error": ""
+    },
+    {
+      "at": "2026-12-19T02:17:25Z",
+      "topic_id": "4590fd1c80551948192c",
+      "gate": true,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
       "error": ""
     }
   ]
