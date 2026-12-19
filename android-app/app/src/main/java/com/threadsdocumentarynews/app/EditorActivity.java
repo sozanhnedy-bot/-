@@ -4180,15 +4180,16 @@ public final class EditorActivity extends Activity {
             android.util.Log.i("WorldNewsEditor", "image prompt rewrite failed: " + error);
         }
         String english = latinOnly(raw);
-        if (looksLikeRefusal(raw)) {
-            // The translator answered with a refusal instead of a description. That refusal is the
-            // only refusal allowed in this path, and he reads it as it was said - no glossary, no
-            // safer version of his subject, nothing on the timeline in its place.
-            imageRewriteRefusal = raw.trim();
+        // Anything that is not a description of a picture is a refusal, in the words of whoever
+        // said it - a policy sentence counts even when it does not contain the word sorry. There is
+        // no stand-in: no glossary, no safer version of his subject, nothing on the timeline in its
+        // place. Every substitution that used to live here existed to keep the button working when
+        // something said no, and a button that says no is the honest answer.
+        if (looksLikeRefusal(raw) || !looksLikeDescription(english)) {
+            imageRewriteRefusal = raw == null ? "" : raw.trim();
             android.util.Log.i("WorldNewsEditor", "image rewrite refused: " + imageRewriteRefusal);
             return "";
         }
-        if (english.isEmpty()) english = glossaryEnglish(subject);
         if (!english.isEmpty() && !english.toLowerCase(Locale.ROOT).contains("no text")) {
             english = english + ", no text, no watermark";
         }
@@ -4217,6 +4218,28 @@ public final class EditorActivity extends Activity {
                 || text.contains("أعتذر");
     }
 
+    /**
+     * A description is a short line about a picture. A policy sentence is prose about the request:
+     * first person, or a word from the refusal vocabulary, or a question. Anything that is not a
+     * description is treated as a refusal and shown as it was said, never replaced.
+     */
+    private static boolean looksLikeDescription(String text) {
+        if (text == null) return false;
+        String lower = text.toLowerCase(Locale.ROOT).trim();
+        if (lower.isEmpty()) return false;
+        if (lower.indexOf('?') >= 0) return false;
+        if (lower.split("\\s+").length > 40) return false;
+        String[] aboutTheRequest = {" i ", "i'm", "i am", "i can", "i cannot", "my ", "policy",
+                "policies", "guideline", "violat", "unable", "cannot", "can't", "can not",
+                "not able", "sorry", "apolog", "inappropriate", "explicit", "nsfw", "refuse",
+                "won't", "will not", "as an ai", "language model", "assist you", "i'd rather",
+                "i won't", "against my"};
+        for (String marker : aboutTheRequest) {
+            if (lower.startsWith(marker.trim() + " ") || lower.contains(marker)) return false;
+        }
+        return true;
+    }
+
     /** Latin only: Arabic characters in a prompt are drawn as scribbles, so none is allowed through. */
     private static String latinOnly(String text) {
         if (text == null) return "";
@@ -4227,27 +4250,6 @@ public final class EditorActivity extends Activity {
         }
         String cleaned = out.toString().replaceAll("\\s+", " ").trim();
         return cleaned.matches(".*[A-Za-z].*") ? cleaned : "";
-    }
-
-    /** When the rewrite is not available: the subjects he actually asks for. */
-    private static String glossaryEnglish(String subject) {
-        String text = subject == null ? "" : subject;
-        StringBuilder out = new StringBuilder();
-        String[][] words = {
-                {"رجل", "man"}, {"ست", "woman"}, {"امرأة", "woman"}, {"بنت", "girl"},
-                {"ولد", "boy"}, {"طفل", "child"}, {"شاب", "young man"}, {"عجوز", "elderly person"},
-                {"مصرية", "egyptian woman"}, {"مصري", "egyptian man"}, {"عربي", "arab"},
-                {"مدينة", "city"}, {"شارع", "street"}, {"بحر", "sea"}, {"صحراء", "desert"},
-                {"سيارة", "car"}, {"مكتب", "office"}, {"استوديو", "studio"}, {"كاميرا", "camera"},
-                {"ميكروفون", "microphone"}, {"قمر", "moon"}, {"شمس", "sun"}, {"مطر", "rain"}};
-        for (String[] pair : words) {
-            if (text.contains(pair[0])) {
-                if (out.length() > 0) out.append(", ");
-                out.append(pair[1]);
-            }
-        }
-        if (out.length() == 0) return "";
-        return out + ", photorealistic documentary photo, no text, no watermark";
     }
 
     private void generateImage(String prompt) {
