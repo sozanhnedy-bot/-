@@ -63,7 +63,11 @@ public final class EditorActivity extends Activity {
     private static final int DARK = 0xFF0A0A0A;
     private static final int RED = Color.rgb(226, 90, 90);
 
-    private static final String[] SECTIONS = {"وسائط", "الشات", "أدوات AI", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "انتقالات", "قوالب", "مكتبة", "إعدادات"};
+    // The stock library is gone from the app: its section, its search field, its result grid and the
+    // call to the worker's /stock route. A picture now comes from his own words or from his own
+    // phone, and nothing else arrives on his timeline.
+    // The chat is not in this list: it is a screen of its own now, not a sheet inside the editor.
+    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "انتقالات", "قوالب", "صور جاهزة", "إعدادات"};
     /** What each library section holds, in his own naming. Items are listed now, wired later. */
     private static final String[][] SECTION_ITEMS = {
             {"فيديو افتتاحي", "صورة غلاف", "فيديو ختامي"},
@@ -110,6 +114,10 @@ public final class EditorActivity extends Activity {
      */
     private static final String HARNESS_FLAG = "worldnews_harness";
     private static final String HARNESS_ORDER_FILE = "harness-order.txt";
+    /** True on the chat screen: the chat stands alone, and the editor is a screen he opens from it. */
+    private boolean chatOnly;
+    /** Pictures made on the chat screen, waiting for the editor to take them as clips. */
+    private static final java.util.List<Uri> pendingChatImages = new java.util.ArrayList<>();
     private android.os.Handler harnessHandler;
     /**
      * What the rewrite model said when it refused the subject. It is kept so the refusal can be shown
@@ -264,8 +272,44 @@ public final class EditorActivity extends Activity {
         getWindow().setNavigationBarColor(BG);
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setTitle("مشروعي - تريند وثائقي");
+        chatOnly = getIntent() != null && getIntent().getBooleanExtra("chatOnly", false);
         buildUi();
+        if (!chatOnly) adoptPendingChatImages();
+        android.util.Log.i("WorldNewsEditor", "build info: " + buildInfoLine());
         startHarnessWatch();
+    }
+
+    /**
+     * The commit and build time stamped into the APK by the workflow, plus when this copy was
+     * installed. versionName has not moved for days, so this line is the only way to answer «which
+     * build am I running» on the phone itself.
+     */
+    private String buildInfoLine() {
+        String sha = "";
+        String built = "";
+        try (java.io.InputStream in = getAssets().open("build-info.txt")) {
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[1024];
+            int read;
+            while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            String text = new String(buffer.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+            for (String line : text.split("\n")) {
+                String trimmed = line.trim();
+                if (trimmed.startsWith("sha=")) sha = trimmed.substring(4).trim();
+                if (trimmed.startsWith("built=")) built = trimmed.substring(6).trim();
+            }
+        } catch (Throwable ignored) {
+            // A build without the stamp; the install time below still tells him something.
+        }
+        String installed = "";
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            installed = android.text.format.DateFormat.format("dd/MM HH:mm", new java.util.Date(info.lastUpdateTime)).toString();
+        } catch (Throwable ignored) {
+            // Leave it empty rather than invent a date.
+        }
+        if (sha.isEmpty()) return "بصمة البناء: مش متسجلة في النسخة دي · اتحطت: " + installed;
+        return "بصمة البناء: " + sha + " · " + built + " · اتحطت: " + installed;
     }
 
     /** Polls for the harness order while this screen is up. Does nothing at all in a release build. */
@@ -317,7 +361,149 @@ public final class EditorActivity extends Activity {
         generateImage(text);
     }
 
+    /**
+     * The chat as its own screen: a message thread that fills the width and the height, an input at
+     * the bottom, and one way out to the editor. No rail, no sheet, no column in the middle - the
+     * shape he asked for three times.
+     */
+    private void buildChatScreen() {
+        FrameLayout screen = new FrameLayout(this);
+        screen.setBackgroundColor(BG);
+
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setPadding(dp(8), dp(8), dp(8), dp(6));
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = new TextView(this);
+        title.setText("الشات");
+        title.setTextColor(WHITE);
+        title.setTextSize(19);
+        bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
+        Button editorButton = new Button(this);
+        editorButton.setText("المحرر");
+        editorButton.setAllCaps(false);
+        editorButton.setTextColor(DARK);
+        editorButton.setTextSize(15);
+        editorButton.setBackground(round(GOLD, 9));
+        editorButton.setOnClickListener(v -> startActivity(new Intent(this, EditorActivity.class)));
+        bar.addView(editorButton, new LinearLayout.LayoutParams(dp(110), dp(44)));
+        column.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+
+        ScrollView scroll = new ScrollView(this);
+        sheetScroll = scroll;
+        LinearLayout thread = new LinearLayout(this);
+        thread.setOrientation(LinearLayout.VERTICAL);
+        thread.setPadding(0, dp(8), 0, dp(8));
+        chatLog = new TextView(this);
+        chatLog.setTextColor(WHITE);
+        chatLog.setTextSize(15);
+        chatLog.setLineSpacing(dp(4), 1f);
+        chatLog.setTextIsSelectable(true);
+        thread.addView(chatLog, new LinearLayout.LayoutParams(-1, -2));
+        chatImages = new LinearLayout(this);
+        chatImages.setOrientation(LinearLayout.VERTICAL);
+        thread.addView(chatImages, new LinearLayout.LayoutParams(-1, -2));
+        scroll.addView(thread, new LinearLayout.LayoutParams(-1, -2));
+        column.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+
+        LinearLayout inputRow = new LinearLayout(this);
+        inputRow.setOrientation(LinearLayout.HORIZONTAL);
+        inputRow.setGravity(Gravity.CENTER_VERTICAL);
+        final android.widget.EditText field = new android.widget.EditText(this);
+        chatFieldRef = field;
+        field.setHint("اعمل لي صورة…");
+        field.setTextColor(WHITE);
+        field.setHintTextColor(MUTED);
+        field.setTextSize(16);
+        field.setSingleLine(true);
+        field.setMaxLines(1);
+        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEND);
+        field.setOnEditorActionListener((view, actionId, event) -> {
+            boolean send = actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEND
+                    || (event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == android.view.KeyEvent.ACTION_DOWN);
+            if (send) {
+                routeChat(field.getText().toString());
+                return true;
+            }
+            return false;
+        });
+        field.setBackground(round(INERT, 10));
+        field.setPadding(dp(10), 0, dp(10), 0);
+        inputRow.addView(field, new LinearLayout.LayoutParams(0, dp(54), 1f));
+
+        Button send = new Button(this);
+        send.setText("ابعت");
+        send.setAllCaps(false);
+        send.setTextColor(DARK);
+        send.setTextSize(16);
+        send.setBackground(round(GOLD, 9));
+        send.setOnClickListener(v -> routeChat(field.getText().toString()));
+        send.setId(ID_CHAT_SEND);
+        send.setContentDescription("ابعت");
+        LinearLayout.LayoutParams sendParams = new LinearLayout.LayoutParams(dp(86), dp(54));
+        sendParams.setMargins(dp(6), 0, 0, 0);
+        inputRow.addView(send, sendParams);
+
+        Button mic = new Button(this);
+        mic.setText("\uD83C\uDFA4");
+        mic.setAllCaps(false);
+        mic.setTextColor(WHITE);
+        mic.setTextSize(18);
+        mic.setBackground(round(INERT, 9));
+        mic.setOnClickListener(v -> startVoiceOrder());
+        mic.setContentDescription("اتكلم");
+        LinearLayout.LayoutParams micParams = new LinearLayout.LayoutParams(dp(56), dp(54));
+        micParams.setMargins(dp(6), 0, 0, 0);
+        inputRow.addView(mic, micParams);
+
+        column.addView(inputRow, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView foot = new TextView(this);
+        foot.setText(buildInfoLine());
+        foot.setTextColor(MUTED);
+        foot.setTextSize(11);
+        foot.setPadding(0, dp(4), 0, 0);
+        column.addView(foot, new LinearLayout.LayoutParams(-1, -2));
+
+        screen.addView(column, new FrameLayout.LayoutParams(-1, -1));
+        setContentView(screen);
+
+        chatAppend("اكتب اللي عايزه: صورة، سكريبت، أو بوست.");
+        String order = getIntent() == null ? null : getIntent().getStringExtra("order");
+        if (order != null && !order.trim().isEmpty()) {
+            routeChat(order.trim());
+        }
+    }
+
+    /** Leaves the editor for the chat screen: one screen out, one screen back. */
+    private void openChatScreen() {
+        startActivity(new Intent(this, EditorActivity.class).putExtra("chatOnly", true));
+        finish();
+    }
+
+    /** Pictures made on the chat screen become the editor's last clips the moment it opens. */
+    private void adoptPendingChatImages() {
+        if (pendingChatImages.isEmpty()) return;
+        java.util.List<Uri> waiting = new java.util.ArrayList<>(pendingChatImages);
+        pendingChatImages.clear();
+        for (Uri uri : waiting) addClipToTimeline(uri);
+        selectedClip = clips.size() - 1;
+        renderClips();
+        updateLibrary();
+        updateTimeReadout();
+        showClip(selectedClip);
+        chatAppend("• " + waiting.size() + " صورة من الشات بقت على التايم لاين.");
+    }
+
     private void buildUi() {
+        if (chatOnly) {
+            buildChatScreen();
+            return;
+        }
         // Landscape, like the reference: a narrow rail of tools, the preview as the largest thing on
         // the screen, and the timeline across the bottom. Nothing is docked over the picture. A rail
         // entry opens its section as a sheet that closes back to this clean state.
@@ -696,7 +882,8 @@ public final class EditorActivity extends Activity {
         // edge, where it could not be seen or tapped at all. Undo and redo moved down into the
         // transport row, which is where his picture has them.
         Button close = inert("\u2715", 16);
-        close.setOnClickListener(v -> finish());
+        close.setContentDescription("رجوع للشات");
+        close.setOnClickListener(v -> openChatScreen());
         bar.addView(close, new LinearLayout.LayoutParams(dp(38), dp(36)));
 
         Button search = inert("\u2315", 18);
@@ -752,10 +939,16 @@ public final class EditorActivity extends Activity {
         strip.setOrientation(LinearLayout.HORIZONTAL);
         strip.setBackground(round(CHROME, 9));
         for (String section : SECTIONS) {
-            Button icon = inert(section, 10);
+            // 12sp, not 10, and the height wraps the text instead of boxing it. The label was set in
+            // SP and the box in dp, so a phone with a larger system font grew the text inside a box
+            // that could not grow and clipped it to a line of dots - his screenshot, exactly.
+            Button icon = inert(section, 12);
+            icon.setIncludeFontPadding(true);
+            icon.setMinHeight(dp(34));
+            icon.setPadding(dp(4), dp(6), dp(4), dp(6));
             final String name = section;
             icon.setOnClickListener(v -> showSection(name));
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(88), dp(30));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(92), -2);
             p.setMargins(dp(3), dp(3), dp(3), dp(3));
             strip.addView(icon, p);
         }
@@ -875,7 +1068,12 @@ public final class EditorActivity extends Activity {
                 tabButton.setTextSize(14);
                 tabButton.setBackground(round(tabName.equals(libraryTab) ? GOLD : INERT, 8));
                 tabButton.setOnClickListener(v -> { libraryTab = tabName; showSection("وسائط"); });
-                LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(0, dp(28), 1f);
+                // Height wraps the text: a fixed dp(28) box clipped an Arabic label the moment the
+                // system font was larger than the emulator's.
+                tabButton.setIncludeFontPadding(true);
+                tabButton.setMinHeight(dp(34));
+                tabButton.setPadding(dp(6), dp(6), dp(6), dp(6));
+                LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(0, -2, 1f);
                 tabParams.setMargins(dp(2), 0, dp(2), dp(2));
                 tabsRow.addView(tabButton, tabParams);
             }
@@ -892,26 +1090,23 @@ public final class EditorActivity extends Activity {
                 chipButton.setTextSize(13);
                 chipButton.setBackground(round(chipName.equals(mediaFilter) ? GOLD : INERT, 7));
                 chipButton.setOnClickListener(v -> { mediaFilter = chipName; showSection("وسائط"); });
-                LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(0, dp(26), 1f);
+                chipButton.setIncludeFontPadding(true);
+                chipButton.setMinHeight(dp(32));
+                chipButton.setPadding(dp(6), dp(5), dp(6), dp(5));
+                LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(0, -2, 1f);
                 chipParams.setMargins(dp(2), dp(2), dp(2), dp(2));
                 chipsRow.addView(chipButton, chipParams);
             }
             libraryControls.addView(chipsRow);
 
+            // The description field and «اعمل الصورة» used to sit here, in the same sheet as the
+            // library. A picture is made in the chat now: this sheet adds pictures, it does not
+            // invent them, and there is nothing beside it that could be mistaken for the generator.
             TextView imageHead = new TextView(this);
-            imageHead.setText("اعمل صورة بكلامك");
+            imageHead.setText("صورك ومقاطعك من الموبايل");
             imageHead.setTextColor(MUTED);
             imageHead.setTextSize(14);
             libraryControls.addView(imageHead);
-            final android.widget.EditText promptField = new android.widget.EditText(this);
-            promptField.setHint("اكتب الصورة اللي عايزها");
-            promptField.setTextColor(WHITE);
-            promptField.setHintTextColor(MUTED);
-            promptField.setTextSize(15);
-            promptField.setSingleLine(true);
-            promptField.setBackground(round(INERT, 10));
-            libraryControls.addView(promptField, new LinearLayout.LayoutParams(-1, dp(36)));
-            addPickRow("اعمل الصورة", () -> generateImage(promptField.getText().toString()), "");
         } else if ("الشات".equals(section)) {
             libraryBody.setText("اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.");
             chatLog = new TextView(this);
@@ -954,6 +1149,11 @@ public final class EditorActivity extends Activity {
             // He talks, he does not type. The system recogniser with ar-EG needs no service of ours;
             // when it is not available the app says so in Arabic and leaves the field ready.
             addPickRow("\uD83C\uDFA4 اتكلم", this::startVoiceOrder, "");
+            TextView buildFoot = new TextView(this);
+            buildFoot.setText(buildInfoLine());
+            buildFoot.setTextColor(MUTED);
+            buildFoot.setTextSize(11);
+            libraryControls.addView(buildFoot);
             sendButton.setId(ID_CHAT_SEND);
             sendButton.setContentDescription("ابعت");
         } else if ("أدوات AI".equals(section)) {
@@ -969,8 +1169,12 @@ public final class EditorActivity extends Activity {
             addPickRow("التشبع +", () -> adjustSelected(2, 0.05f), "");
             addPickRow("التشبع −", () -> adjustSelected(2, -0.05f), "");
             addPickRow("رجّع الضبط", () -> resetAdjust(), "");
-        } else if ("مكتبة".equals(section)) {
-            libraryBody.setText("صور من مكتبة Pixabay عن طريق السيرفر بتاعنا. اختار واحدة تبقى مقطع.");
+        } else if ("صور جاهزة".equals(section)) {
+            // Ready-made pictures from the internet: a different thing from a picture he describes,
+            // in a different screen, under a name that says so. The generation field is not in this
+            // sheet and is not one tap from it - the chat makes pictures, this one fetches them.
+            libraryBody.setText("صور جاهزة من الإنترنت (Pixabay). دي صور موجودة بالفعل، مش متولّدة من وصفك: "
+                    + "اكتب كلمة، شوف اللي يرجع، واختار واحدة تبقى مقطع.");
             final android.widget.EditText stockField = new android.widget.EditText(this);
             stockField.setHint("اكتب الموضوع: شارع في القاهرة بالليل");
             stockField.setTextColor(WHITE);
@@ -985,6 +1189,7 @@ public final class EditorActivity extends Activity {
             addPickRow("مدة المقطع الافتراضية +", () -> { defaultClipSeconds = Math.min(15, defaultClipSeconds + 1); showSection("إعدادات"); }, "");
             addPickRow("مدة المقطع الافتراضية −", () -> { defaultClipSeconds = Math.max(2, defaultClipSeconds - 1); showSection("إعدادات"); }, "");
             addPickRow("المدة الافتراضية: " + defaultClipSeconds + " ثانية", () -> { }, "");
+            addPickRow(buildInfoLine(), () -> { }, "");
         } else if ("نصوص".equals(section)) {
             normaliseClipLists();
             libraryBody.setText("النص اللي بيتكتب هنا هو اللي بيطلع في الفيديو.");
@@ -1764,33 +1969,6 @@ public final class EditorActivity extends Activity {
         loadThumb(thumb, item.optString("thumb_url", imageUrl));
     }
 
-    private void openPage(String pageUrl) {
-        if (pageUrl == null || pageUrl.isEmpty()) return;
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(pageUrl)));
-        } catch (Exception ignored) { }
-    }
-
-    private void loadThumb(final ImageView target, final String url) {
-        new Thread(() -> {
-            java.net.HttpURLConnection connection = null;
-            android.graphics.Bitmap bitmap = null;
-            try {
-                connection = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
-                connection.setConnectTimeout(30000);
-                connection.setReadTimeout(30000);
-                try (java.io.InputStream in = connection.getInputStream()) {
-                    bitmap = android.graphics.BitmapFactory.decodeStream(in);
-                }
-            } catch (Exception ignored) {
-            } finally {
-                if (connection != null) connection.disconnect();
-            }
-            final android.graphics.Bitmap loaded = bitmap;
-            if (loaded != null) runOnUiThread(() -> target.setImageBitmap(loaded));
-        }).start();
-    }
-
     private void downloadStockImage(final String imageUrl, final String creditLine) {
         if (imageUrl == null || imageUrl.isEmpty()) {
             status("الصورة دي ملهاش رابط.");
@@ -1830,6 +2008,33 @@ public final class EditorActivity extends Activity {
                 showClip(selectedClip);
                 status("الصورة بقت مقطع. الحقوق: " + creditLine);
             });
+        }).start();
+    }
+
+    private void openPage(String pageUrl) {
+        if (pageUrl == null || pageUrl.isEmpty()) return;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(pageUrl)));
+        } catch (Exception ignored) { }
+    }
+
+    private void loadThumb(final ImageView target, final String url) {
+        new Thread(() -> {
+            java.net.HttpURLConnection connection = null;
+            android.graphics.Bitmap bitmap = null;
+            try {
+                connection = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                connection.setConnectTimeout(30000);
+                connection.setReadTimeout(30000);
+                try (java.io.InputStream in = connection.getInputStream()) {
+                    bitmap = android.graphics.BitmapFactory.decodeStream(in);
+                }
+            } catch (Exception ignored) {
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final android.graphics.Bitmap loaded = bitmap;
+            if (loaded != null) runOnUiThread(() -> target.setImageBitmap(loaded));
         }).start();
     }
 
@@ -4114,7 +4319,7 @@ public final class EditorActivity extends Activity {
                         // its own button; it is never chosen for him.
                         String line = "الصور المجانية خلصت دلوقتي: 20 صورة في الساعة و60 في اليوم، "
                                 + "والعدّاد يرجع 2 بعد منتصف الليل بتوقيت القاهرة. "
-                                + "استنى ساعة وجرّب تاني، أو افتح مكتبة الصور واختار صورة بنفسك.";
+                                + "استنى ساعة وجرّب تاني، أو ضيف صورة من موبايلك.";
                         status(line);
                         chatAppend(line);
                         return;
@@ -4127,13 +4332,24 @@ public final class EditorActivity extends Activity {
                     status("رجعت صورة فاضية، جرّب تاني.");
                     return;
                 }
-                addClipToTimeline(Uri.fromFile(result));
-                selectedClip = clips.size() - 1;
-                renderClips();
-                updateLibrary();
-                updateTimeReadout();
-                showClip(selectedClip);
                 lastChatImageUri = Uri.fromFile(result);
+                if (chatOnly) {
+                    // The chat screen has no timeline to put it on, so it waits there until he opens
+                    // the editor, which picks it up and makes it the last clip.
+                    pendingChatImages.add(Uri.fromFile(result));
+                } else {
+                    addClipToTimeline(Uri.fromFile(result));
+                    selectedClip = clips.size() - 1;
+                    renderClips();
+                    updateLibrary();
+                    updateTimeReadout();
+                    showClip(selectedClip);
+                }
+                android.graphics.BitmapFactory.Options bounds = new android.graphics.BitmapFactory.Options();
+                bounds.inJustDecodeBounds = true;
+                android.graphics.BitmapFactory.decodeFile(result.getAbsolutePath(), bounds);
+                final String size = bounds.outWidth + "\u00D7" + bounds.outHeight;
+                android.util.Log.i("WorldNewsEditor", "image got: " + size + " bytes=" + result.length());
                 if (chatImages != null) {
                     ImageView thumb = new ImageView(this);
                     thumb.setImageURI(Uri.fromFile(result));
@@ -4142,9 +4358,12 @@ public final class EditorActivity extends Activity {
                     LinearLayout.LayoutParams thumbParams = new LinearLayout.LayoutParams(-1, dp(170));
                     thumbParams.setMargins(0, dp(4), 0, dp(6));
                     chatImages.addView(thumb, thumbParams);
-                    chatAppend("• الصورة جاهزة، وبقت آخر مقطع على التايم لاين.");
+                    chatAppend(chatOnly
+                            ? "• الصورة جاهزة (" + size + "). افتح المحرر تلاقيها آخر مقطع على التايم لاين."
+                            : "• الصورة جاهزة (" + size + ")، وبقت آخر مقطع على التايم لاين.");
                 }
-                status("الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.");
+                status(chatOnly ? "الصورة جاهزة. افتح المحرر تلاقيها على التايم لاين."
+                        : "الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.");
             });
         }).start();
     }
