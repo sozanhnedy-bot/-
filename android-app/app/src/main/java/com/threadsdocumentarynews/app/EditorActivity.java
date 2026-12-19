@@ -52,6 +52,9 @@ public final class EditorActivity extends Activity {
     private static final int ACCENT = 0xFF2F8BFF;
     private static final int WHITE = 0xFFF2F2F2;
     private static final int MUTED = 0xFF9A9A9A;
+    /** The line he asked for around the frame, and the shade outside it. */
+    private static final int FRAME_EDGE = 0xFF4A5464;
+    private static final int OUTSIDE = 0xFF15181F;
     private static final int GOLD = ACCENT;
     private static final int GREEN = ACCENT;
     private static final int DARK = 0xFF0A0A0A;
@@ -1898,7 +1901,9 @@ public final class EditorActivity extends Activity {
         frameHolder.setGravity(Gravity.CENTER);
         // Black around the picture, always: an empty project is a black screen with the clip in it,
         // and the card, when he adds one, is the only white thing on the stage.
-        frameHolder.setBackgroundColor(Color.BLACK);
+        // Outside the frame is a different shade from the canvas, so the edge of the video reads
+        // even when the picture inside is black too. His instruction, see FRAME_EDGE.
+        frameHolder.setBackgroundColor(OUTSIDE);
         // AT_MOST inside a centred holder, so the stage measures to the project's shape.
         frameHolder.addView(frame, new LinearLayout.LayoutParams(-2, -2));
         column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
@@ -3823,7 +3828,27 @@ public final class EditorActivity extends Activity {
      * card and the picture inside it reflow with the choice instead of sitting in a fixed panel.
      */
     private final class StageFrame extends FrameLayout {
-        StageFrame(android.content.Context context) { super(context); }
+        /**
+         * He asked to see where the video ends: a thin line on the frame itself, and a different
+         * shade outside it. CapCut draws neither - a flat canvas with no frame. This is the one
+         * place the rebuild deliberately differs from the reference, recorded in the map as a
+         * decision, not drift.
+         */
+        private final android.graphics.Paint frameEdge = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+        StageFrame(android.content.Context context) {
+            super(context);
+            frameEdge.setStyle(android.graphics.Paint.Style.STROKE);
+            frameEdge.setStrokeWidth(Math.max(1f, dp(1)));
+            frameEdge.setColor(FRAME_EDGE);
+        }
+
+        @Override protected void dispatchDraw(Canvas canvas) {
+            super.dispatchDraw(canvas);
+            // Drawn after the children, or the player window's own fill would cover it.
+            float half = frameEdge.getStrokeWidth() / 2f;
+            canvas.drawRect(half, half, getWidth() - half, getHeight() - half, frameEdge);
+        }
 
         @Override protected void onMeasure(int widthSpec, int heightSpec) {
             int maxW = MeasureSpec.getSize(widthSpec);
