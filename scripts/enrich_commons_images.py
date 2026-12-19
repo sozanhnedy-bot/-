@@ -146,7 +146,8 @@ def search_files(query: str) -> list[dict]:
     data = api_json(params)
     return data.get("query", {}).get("pages", []) or []
 
-def candidate_metadata(page: dict, story_tokens: set[str], query_tokens: set[str] | None = None) -> dict | None:
+def candidate_metadata(page: dict, story_tokens: set[str], query_tokens: set[str] | None = None,
+                       primary_tokens: set[str] | None = None) -> dict | None:
     info = (page.get("imageinfo") or [{}])[0]
     mime = str(info.get("mime", "")).lower()
     ext = ALLOWED_MIMES.get(mime)
@@ -177,6 +178,12 @@ def candidate_metadata(page: dict, story_tokens: set[str], query_tokens: set[str
         return None
     if query_tokens and not query_overlap:
         return None
+    # The principal subject is a separate test from the topic. A file that matches only a
+    # name the story mentions in passing is not an illustration of the story.
+    if primary_tokens:
+        primary_overlap = primary_tokens & searchable
+        if len(primary_overlap) < min(2, len(primary_tokens)):
+            return None
     original = info.get("url", "")
     parsed = urllib.parse.urlsplit(original)
     if parsed.scheme != "https" or parsed.hostname != "upload.wikimedia.org":
