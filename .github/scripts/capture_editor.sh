@@ -245,20 +245,26 @@ adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI
 
 # ---- the image order, in Arabic, the way he writes it ----
 # The worker draws from an English prompt only: an Arabic sentence reached it whole and came back as
-# a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so a debug-only
-# broadcast hands this screen the sentence and it runs the same generateImage the «اعمل الصورة» row
-# runs - same rewrite, same worker, same clip on the timeline.
+# a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so the harness
+# hands this screen the sentence and it runs the same generateImage the «اعمل الصورة» row runs - same
+# rewrite, same worker, same clip on the timeline.
 echo "== image order in Arabic"
+# The door is a file in the app's own private directory plus a global setting only a shell can write;
+# the app polls for it while it is on screen. A release build and a phone that has not been opened by
+# adb both see nothing.
+adb shell settings put global worldnews_harness 1 || echo "::warning::could not set the harness flag"
 adb logcat -c || true
-adb shell am broadcast -a com.worldnews.newsapp.DEBUG_IMAGE -p com.worldnews.newsapp \
-  --es text "اعمل لي صورة رجل يجلس على كرسي" || echo "::warning::the debug image order did not reach the editor"
+adb shell run-as com.worldnews.newsapp sh -c 'cat > files/harness-order.txt' <<'ORDER'
+اعمل لي صورة رجل يجلس على كرسي
+ORDER
 for waited in 12 15 15 15; do
   sleep "$waited"
   adb logcat -d -s WorldNewsEditor 2>/dev/null \
-    | grep -E 'debug image order|image prompt|الصورة اتضافت|رجعت صورة|خدمة الصور' | tail -4 || true
+    | grep -E 'harness image order|image prompt|الصورة اتضافت|رجعت صورة|خدمة الصور|خلصت' | tail -4 || true
 done
 echo "--- what the image order produced ---"
-adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'debug image order|image prompt|الصورة اتضافت' | tail -6 || true
+adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'harness image order|image prompt|الصورة اتضافت|خلصت' | tail -6 || true
+adb shell settings put global worldnews_harness 0 || true
 shoot shot-8-image-ar.png || FAILED=1
 cp shot-8-image-ar.png docs/screenshots/editor-image-ar.png 2>/dev/null || true
 tap_text "‹" || true
