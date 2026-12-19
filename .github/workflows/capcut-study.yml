@@ -1,0 +1,92 @@
+name: CapCut study on a disposable emulator
+
+# Installs CapCut on a throwaway emulator and walks it, photographing every screen and dumping every
+# control, so the editor can be rebuilt against how it actually behaves rather than against a guess.
+#
+# Two facts decide the shape of this workflow:
+#   - Android 12 and later x86_64 images carry no ARM translation (ro.product.abilist is x86_64 only),
+#     so an ARM-only package cannot install on our usual api-level 34. Android 11 (API 30) x86_64 is
+#     the last image that translates ARM, which is why this job boots API 30 instead.
+#   - The package is fetched by the runner itself from the one mirror that answers it
+#     (docs/capcut-probe.txt), and its signing certificate must match CapCut's published fingerprint
+#     before anything is installed. No account is signed in anywhere in this job.
+
+on:
+  workflow_dispatch:
+    inputs:
+      capcut_version:
+        description: 'apkpure version to fetch, e.g. 11.0.0. Empty means latest.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Fetch the package and check its certificate
+        env:
+          CAPCUT_VERSION: ${{ inputs.capcut_version }}
+        run: |
+          set -uo pipefail
+          bash .github/scripts/fetch_capcut.sh
+          cat /tmp/capcut-fetch-report.txt >> /tmp/capcut-report.txt
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot Android 11 and walk CapCut
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/capture_capcut.sh
+
+      - name: Keep the report and the screens in the repo
+        if: always()
+        run: |
+          set -uo pipefail
+          set +e
+          cp /tmp/capcut-report.txt capcut-report.txt 2>/dev/null
+          mkdir -p docs
+          cp /tmp/capcut-report.txt docs/capcut-report.txt 2>/dev/null
+          git config user.name "capcut-bot"
+          git config user.email "capcut-bot@users.noreply.github.com"
+          git add docs/capcut-report.txt
+          git commit -m "Record the CapCut walk: screens, controls, log" || exit 0
+          git push || true
+
+      - name: Upload the screens and the screen dumps
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: capcut-study
+          path: |
+            capcut-*.png
+            capcut-*.xml
+            capcut-report.txt
+          if-no-files-found: warn
+          retention-days: 30
