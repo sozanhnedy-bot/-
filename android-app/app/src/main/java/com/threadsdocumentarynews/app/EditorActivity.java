@@ -448,13 +448,13 @@ public final class EditorActivity extends Activity {
             cells = new String[][]{
                     {"\u2702", "قص"}, {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
                     {"\u21C4", "انتقالات"}, {"\u266A", "صوتيات"}, {"\u25A4", "قوالب"},
-                    {"\u25A8", "الخلفية"}};
-            targets = new String[]{"قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب", "الخلفية"};
+                    {"\u25A8", "الخلفية"}, {"\u21AA", "احفظ"}};
+            targets = new String[]{"قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب", "الخلفية", "مشروع"};
         } else {
             cells = new String[][]{
                     {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
-                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}};
-            targets = new String[]{"التراكب", "وسائط", "الشات", "ضبط", "الخلفية"};
+                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}, {"\u21AA", "احفظ"}};
+            targets = new String[]{"التراكب", "وسائط", "الشات", "ضبط", "الخلفية", "مشروع"};
         }
         for (int t = 0; t < cells.length; t++) {
             final String section = targets[t];
@@ -990,6 +990,10 @@ public final class EditorActivity extends Activity {
                     if (cardOverlay != null) cardOverlay.invalidate();
                 }, "");
             }
+        } else if ("مشروع".equals(section)) {
+            libraryBody.setText("المشروع كله في ملف واحد: المقاطع وإعداداتها والكارت والمقاس. الملف بيتحفظ في التنزيلات، ومش بيتشال لما التطبيق يتشال.");
+            addPickRow("احفظ المشروع في التنزيلات", this::saveProject, "");
+            addPickRow("افتح آخر مشروع محفوظ", this::openProject, "");
         } else if ("الكارت".equals(section)) {
             cardVisible = true;
             cardSelected = true;
@@ -1934,9 +1938,219 @@ public final class EditorActivity extends Activity {
             params.width = width;
             params.height = height;
             previewFrame.setLayoutParams(params);
+            // One line per real change, so the harness report shows the stage following the chip.
+            android.util.Log.i("WorldNewsEditor", "stage sized to project: " + width + "x" + height
+                    + " from " + outputW + "x" + outputH);
         }
-        previewFrame.requestLayout();
-        previewFrame.invalidate();
+    }
+
+    // ---- the project file ----
+    // Nothing in the editor was ever written to disk, so an uninstall took the timeline with it.
+    // This writes the state the export reads to Download/World News as one JSON, and reads it back.
+    private static final String PROJECT_FOLDER = "Download/World News";
+    private static final String PROJECT_PREFIX = "مشروع-";
+
+    private org.json.JSONObject projectJson() throws org.json.JSONException {
+        org.json.JSONObject root = new org.json.JSONObject();
+        root.put("app", "world-news-editor");
+        root.put("version", 1);
+        root.put("savedAt", System.currentTimeMillis());
+        root.put("outputW", outputW);
+        root.put("outputH", outputH);
+        root.put("cardVisible", cardVisible);
+        root.put("transitionMs", transitionMs);
+        root.put("musicGain", (double) musicGain);
+        root.put("musicMuted", musicMuted);
+        root.put("paletteIndex", paletteIndex);
+        root.put("breakingNews", breakingNews);
+        root.put("timelineZoom", (double) timelineZoom);
+        root.put("stickerX", (double) stickerX);
+        root.put("stickerY", (double) stickerY);
+        root.put("stickerScale", (double) stickerScale);
+        if (narrationUri != null) root.put("narration", narrationUri.toString());
+        if (musicUri != null) root.put("music", musicUri.toString());
+        if (stickerUri != null) root.put("sticker", stickerUri.toString());
+        org.json.JSONArray list = new org.json.JSONArray();
+        for (int i = 0; i < clips.size(); i++) {
+            org.json.JSONObject c = new org.json.JSONObject();
+            c.put("uri", clips.get(i).toString());
+            c.put("duration", i < clipDurations.size() ? clipDurations.get(i).longValue() : 0L);
+            c.put("start", i < clipStarts.size() ? clipStarts.get(i).longValue() : 0L);
+            c.put("zoom", i < clipZooms.size() ? (double) clipZooms.get(i).floatValue() : 1.0);
+            c.put("rotation", i < clipRotations.size() ? (double) clipRotations.get(i).floatValue() : 0.0);
+            c.put("brightness", i < clipBrightness.size() ? (double) clipBrightness.get(i).floatValue() : 0.0);
+            c.put("contrast", i < clipContrast.size() ? (double) clipContrast.get(i).floatValue() : 0.0);
+            c.put("saturation", i < clipSaturation.size() ? (double) clipSaturation.get(i).floatValue() : 0.0);
+            c.put("filter", i < clipFilters.size() ? String.valueOf(clipFilters.get(i)) : "الأصلي");
+            c.put("caption", i < clipCaptions.size() ? String.valueOf(clipCaptions.get(i)) : "");
+            c.put("headline", i < clipHeadlines.size() ? String.valueOf(clipHeadlines.get(i)) : "");
+            list.put(c);
+        }
+        root.put("clips", list);
+        return root;
+    }
+
+    private String projectFileName() {
+        String stamp = new java.text.SimpleDateFormat("yyyyMMdd-HHmm", java.util.Locale.US)
+                .format(new java.util.Date());
+        return PROJECT_PREFIX + stamp + ".json";
+    }
+
+    /** Writes the timeline to Download/World News, where an uninstall cannot reach it. */
+    private void saveProject() {
+        final String json;
+        try {
+            json = projectJson().toString(2);
+        } catch (Exception error) {
+            status("مقدرتش أجهّز المشروع: " + error.getMessage());
+            return;
+        }
+        final String name = projectFileName();
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            Uri target = null;
+            try {
+                android.content.ContentValues values = new android.content.ContentValues();
+                values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+                values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, PROJECT_FOLDER);
+                values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1);
+                target = getContentResolver().insert(
+                        android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                if (target == null) throw new java.io.IOException("الجهاز رفض مجلد التنزيلات");
+                try (java.io.OutputStream out = getContentResolver().openOutputStream(target)) {
+                    if (out == null) throw new java.io.IOException("مفيش مسار للكتابة");
+                    out.write(json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+                values.clear();
+                values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0);
+                getContentResolver().update(target, values, null, null);
+                status("المشروع اتحفظ في التنزيلات: " + name + " (" + clips.size() + " مقاطع)");
+                return;
+            } catch (Exception error) {
+                if (target != null) getContentResolver().delete(target, null, null);
+                android.util.Log.i("WorldNewsEditor", "project save failed: " + error);
+            }
+        }
+        status("مقدرتش أحفظ في التنزيلات على الجهاز ده. المشروع لسه في الذاكرة بس.");
+    }
+
+    /** Reads the newest saved project back into the editor. */
+    private void openProject() {
+        if (android.os.Build.VERSION.SDK_INT < 29) {
+            status("فتح المشروع محتاج أندرويد 10 أو أحدث على الجهاز ده.");
+            return;
+        }
+        Uri newest = null;
+        String newestName = "";
+        try (android.database.Cursor cursor = getContentResolver().query(
+                android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                new String[]{android.provider.MediaStore.MediaColumns._ID,
+                        android.provider.MediaStore.MediaColumns.DISPLAY_NAME},
+                android.provider.MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND "
+                        + android.provider.MediaStore.MediaColumns.DISPLAY_NAME + " LIKE ?",
+                new String[]{"%" + PROJECT_FOLDER + "%", PROJECT_PREFIX + "%"},
+                android.provider.MediaStore.MediaColumns.DATE_ADDED + " DESC")) {
+            if (cursor != null && cursor.moveToFirst()) {
+                long id = cursor.getLong(0);
+                newestName = cursor.getString(1);
+                newest = android.content.ContentUris.withAppendedId(
+                        android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, id);
+            }
+        } catch (Exception error) {
+            android.util.Log.i("WorldNewsEditor", "project lookup failed: " + error);
+        }
+        if (newest == null) {
+            status("مفيش مشروع محفوظ في التنزيلات.");
+            return;
+        }
+        String text;
+        try (java.io.InputStream in = getContentResolver().openInputStream(newest)) {
+            if (in == null) throw new java.io.IOException("مفيش قراءة للملف");
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            text = new String(buffer.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (Exception error) {
+            status("مقدرتش أقرا الملف " + newestName + ": " + error.getMessage());
+            return;
+        }
+        try {
+            applyProject(new org.json.JSONObject(text));
+        } catch (Exception error) {
+            status("الملف " + newestName + " مش مقروء: " + error.getMessage());
+        }
+    }
+
+    private void applyProject(org.json.JSONObject root) {
+        org.json.JSONArray list = root.optJSONArray("clips");
+        clips.clear();
+        clipDurations.clear();
+        clipStarts.clear();
+        clipZooms.clear();
+        clipRotations.clear();
+        clipBrightness.clear();
+        clipContrast.clear();
+        clipSaturation.clear();
+        clipFilters.clear();
+        clipCaptions.clear();
+        clipHeadlines.clear();
+        int missing = 0;
+        if (list != null) {
+            for (int i = 0; i < list.length(); i++) {
+                org.json.JSONObject c = list.optJSONObject(i);
+                if (c == null) continue;
+                String raw = c.optString("uri", "");
+                if (raw.isEmpty()) continue;
+                Uri uri = Uri.parse(raw);
+                boolean readable = true;
+                try (java.io.InputStream probe = getContentResolver().openInputStream(uri)) {
+                    if (probe == null) readable = false;
+                } catch (Exception error) {
+                    readable = false;
+                }
+                if (!readable) { missing++; continue; }
+                clips.add(uri);
+                clipDurations.add(c.optLong("duration", 0L));
+                clipStarts.add(c.optLong("start", 0L));
+                clipZooms.add((float) c.optDouble("zoom", 1.0));
+                clipRotations.add((float) c.optDouble("rotation", 0.0));
+                clipBrightness.add((float) c.optDouble("brightness", 0.0));
+                clipContrast.add((float) c.optDouble("contrast", 0.0));
+                clipSaturation.add((float) c.optDouble("saturation", 0.0));
+                clipFilters.add(c.optString("filter", "الأصلي"));
+                clipCaptions.add(c.optString("caption", ""));
+                clipHeadlines.add(c.optString("headline", ""));
+            }
+        }
+        outputW = root.optInt("outputW", outputW);
+        outputH = root.optInt("outputH", outputH);
+        cardVisible = root.optBoolean("cardVisible", cardVisible);
+        transitionMs = root.optLong("transitionMs", transitionMs);
+        musicGain = (float) root.optDouble("musicGain", musicGain);
+        musicMuted = root.optBoolean("musicMuted", musicMuted);
+        paletteIndex = root.optInt("paletteIndex", paletteIndex);
+        breakingNews = root.optBoolean("breakingNews", breakingNews);
+        timelineZoom = (float) root.optDouble("timelineZoom", timelineZoom);
+        stickerX = (float) root.optDouble("stickerX", stickerX);
+        stickerY = (float) root.optDouble("stickerY", stickerY);
+        stickerScale = (float) root.optDouble("stickerScale", stickerScale);
+        String narration = root.optString("narration", "");
+        narrationUri = narration.isEmpty() ? null : Uri.parse(narration);
+        String music = root.optString("music", "");
+        musicUri = music.isEmpty() ? null : Uri.parse(music);
+        String sticker = root.optString("sticker", "");
+        stickerUri = sticker.isEmpty() ? null : Uri.parse(sticker);
+        selectedClip = clips.isEmpty() ? -1 : 0;
+        applyStageSize();
+        if (cardOverlay != null) cardOverlay.invalidate();
+        renderClips();
+        updateInfoLine();
+        if (!clips.isEmpty()) showClip(0);
+        status(missing == 0
+                ? "المشروع رجع: " + clips.size() + " مقاطع."
+                : "المشروع رجع بـ " + clips.size() + " مقاطع، و" + missing
+                        + " مقطع مش موجود على الجهاز.");
     }
 
     private LinearLayout buildPreviewColumn() {
@@ -2703,7 +2917,12 @@ public final class EditorActivity extends Activity {
     /** Hiding the card exports the clips on their own, so this is a real switch, not a preview toggle. */
     private void toggleCardVisible() {
         cardVisible = !cardVisible;
-        if (cardOverlay != null) cardOverlay.setVisibility(cardVisible ? View.VISIBLE : View.GONE);
+        // The overlay stays drawn either way: with no card it is the layer that places the picture
+        // inside the stage, so hiding the view left the stage empty instead of showing the clip.
+        if (cardOverlay != null) {
+            cardOverlay.setVisibility(View.VISIBLE);
+            cardOverlay.invalidate();
+        }
         status(cardVisible ? "الكارت ظاهر في التصدير." : "الكارت مقفول: التصدير هيطلع المقاطع من غير كارت.");
     }
 
