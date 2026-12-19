@@ -4,15 +4,24 @@ name: Find a reachable CapCut APK
 # itself. This job asks each known mirror, records the exact HTTP answer, and if a real APK comes back
 # it prints the package, the ABIs and the signing certificate so the identity can be checked against
 # the published one before anything is installed on the disposable emulator.
+# The answers are also committed to docs/capcut-probe.txt, because a job log in a browser is truncated
+# to its last few dozen lines and cannot be read back by an agent that was not watching.
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   probe:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Set up Java 21
         uses: actions/setup-java@v6
         with:
@@ -23,7 +32,8 @@ jobs:
         run: |
           set -uo pipefail
           set +e
-          # GitHub runs this with bash -e; a grep that finds nothing on a blocked page must not end the probe.
+          REPORT=/tmp/probe-report.txt
+          : > "$REPORT"
           UA='Mozilla/5.0 (Linux; Android 11; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36'
           urls=(
             "https://d.apkpure.com/b/APK/com.lemon.lvoverseas?version=latest"
@@ -43,57 +53,58 @@ jobs:
             "https://apkmody.io/apps/capcut"
             "https://androidapksfree.com/capcut/com-lemon-lvoverseas/"
             "https://apkresult.com/capcut/"
-            "https://apkgk.com/app/com.lemon.lvoverseas"
+            "https://apkgpk.com/app/com.lemon.lvoverseas"
             "https://apkaward.com/capcut-apk"
+            "https://archive.org/download/capcut-apk/com.lemon.lvoverseas.apk"
           )
           i=0
           found=""
           for u in "${urls[@]}"; do
             i=$((i+1))
-            echo "===== probe $i : $u"
             out="/tmp/probe-$i.bin"
-            res=$(curl -sSL --max-time 150 -A "$UA" -H 'Accept: */*' -H 'Accept-Language: en-US,en;q=0.9' -o "$out" -w '%{http_code} %{size_download} %{content_type}' "$u" 2>&1) || res="CURL_FAILED $res"
-            echo "answer: $res"
-            if [ -f "$out" ]; then
-              sz=$(wc -c < "$out")
-              echo "bytes: $sz"
-              if [ "$sz" -gt 50000000 ]; then
-                echo "LARGE_FILE=$u"
-                echo "--- abis ---"
-                unzip -l "$out" 2>/dev/null | awk -F/ '$1=="lib"{print $2}' | sort -u | head
-                echo "--- package / version ---"
-                unzip -p "$out" AndroidManifest.xml 2>/dev/null | strings | grep -iE 'com\.lemon|versionName' | head -5
-                echo "--- certificate ---"
-                rm -rf /tmp/cert && mkdir -p /tmp/cert
-                unzip -o -q "$out" 'META-INF/*' -d /tmp/cert 2>/dev/null || true
-                ls /tmp/cert/META-INF 2>/dev/null | head
-                for f in /tmp/cert/META-INF/*.RSA /tmp/cert/META-INF/*.DSA /tmp/cert/META-INF/*.EC; do
-                  [ -f "$f" ] || continue
-                  keytool -printcert -file "$f" 2>&1 | head -20
-                done
-                echo "--- sha256 of the file ---"
-                sha256sum "$out"
-                found="$u"
-                rm -f "$out"
-                break
-              else
-                echo "--- .apk links on the page ---"
-                grep -oiE 'https?://[^"'"'"'<> ]{0,140}\.apk[^"'"'"'<> ]{0,60}' "$out" | sort -u | head -8 || true
-                echo "--- first bytes ---"
-                head -c 160 "$out" | tr -d '\0' | head -3
-              fi
+            res=$(curl -sSL --max-time 120 -A "$UA" -H 'Accept: */*' -H 'Accept-Language: en-US,en;q=0.9' -o "$out" -w '%{http_code} %{size_download} %{content_type}' "$u" 2>&1)
+            sz=$(wc -c < "$out" 2>/dev/null || echo 0)
+            echo "probe $i | $u | answer: $res | bytes: $sz" | tee -a "$REPORT"
+            if [ "$sz" -gt 50000000 ]; then
+              echo "LARGE_FILE $u" | tee -a "$REPORT"
+              echo "--- abis ---" | tee -a "$REPORT"
+              unzip -l "$out" 2>/dev/null | awk -F/ '$1=="lib"{print $2}' | sort -u | tee -a "$REPORT"
+              echo "--- certificate ---" | tee -a "$REPORT"
+              rm -rf /tmp/cert && mkdir -p /tmp/cert
+              unzip -o -q "$out" 'META-INF/*' -d /tmp/cert 2>/dev/null
+              for f in /tmp/cert/META-INF/*.RSA /tmp/cert/META-INF/*.DSA /tmp/cert/META-INF/*.EC; do
+                [ -f "$f" ] || continue
+                keytool -printcert -file "$f" 2>&1 | head -12 | tee -a "$REPORT"
+              done
+              sha256sum "$out" | tee -a "$REPORT"
+              found="$u"
               rm -f "$out"
+              break
             fi
+            if [ "$sz" -gt 0 ] && [ "$sz" -lt 2000000 ]; then
+              echo "--- .apk links on the page ---" | tee -a "$REPORT"
+              grep -oiE 'https?://[^"'"'"'<> ]{0,140}\.apk[^"'"'"'<> ]{0,60}' "$out" 2>/dev/null | sort -u | head -6 | tee -a "$REPORT"
+            fi
+            rm -f "$out"
           done
-          echo "===== result"
-          if [ -n "$found" ]; then
-            echo "FOUND=$found"
-          else
-            echo "NO_DIRECT_APK"
-          fi
+          echo "===== result" | tee -a "$REPORT"
+          if [ -n "$found" ]; then echo "FOUND=$found" | tee -a "$REPORT"; else echo "NO_DIRECT_APK" | tee -a "$REPORT"; fi
 
       - name: Ask GitHub which public repos mirror the app, as a second route
         run: |
           set -uo pipefail
+          set +e
           curl -sS --max-time 60 'https://api.github.com/search/repositories?q=capcut+apk+in:name&sort=stars&per_page=15' \
-            | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('total_count'));[print(r['full_name'],r['stargazers_count'],r['pushed_at']) for r in d.get('items',[])]" || true
+            | python3 -c "import json,sys;d=json.load(sys.stdin);print(d.get('total_count'));[print(r['full_name'],r['stargazers_count'],r['pushed_at']) for r in d.get('items',[])]" \
+            | tee -a /tmp/probe-report.txt
+
+      - name: Keep the answers in the repo
+        run: |
+          set -uo pipefail
+          mkdir -p docs
+          cp /tmp/probe-report.txt docs/capcut-probe.txt
+          git config user.name "probe-bot"
+          git config user.email "probe-bot@users.noreply.github.com"
+          git add docs/capcut-probe.txt
+          git commit -m "Record which mirrors serve the CapCut APK to a runner" || exit 0
+          git push || true
