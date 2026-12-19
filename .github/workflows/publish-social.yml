@@ -91,7 +91,10 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          COUNT=$(jq '.items | length' data/social-drafts.json 2>/dev/null || echo 0)
+          # A draft that was already passed in an earlier run is spent. Counting it
+          # again is what made five mornings look like five publications.
+          [ -f data/social-consumed.json ] || echo '{"schema_version": 1, "consumed": []}' > data/social-consumed.json
+          COUNT=$(jq --slurpfile c data/social-consumed.json '[.items[] | select((.id as $i | ($c[0].consumed // []) | index($i)) | not)] | length' data/social-drafts.json 2>/dev/null || echo 0)
           GATE=$(jq -r '.gate // "unknown"' data/social-drafts.json 2>/dev/null || echo unknown)
           REASON=$(jq -r '.gate_reason // ""' data/social-drafts.json 2>/dev/null || echo "")
           # The drafts file is only rewritten when something is written; the chain
@@ -104,7 +107,7 @@ jobs:
             echo "DRAFTS READY: $COUNT piece(s) queued for publishing."
             echo "skip=false" >> "$GITHUB_OUTPUT"
           else
-            echo "NO TOPIC TODAY: drafts gate $GATE — $REASON | this run's pick: $PICK (chain-log run $PICK_RUN at $PICK_AT)"
+            echo "مفيش جديد: كل المسودات في data/social-drafts.json سبق تمريرها، فلا شيء جديد يُنشر. (gate $GATE — $REASON | this run's pick: $PICK | chain-log run $PICK_RUN at $PICK_AT)"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -147,7 +150,7 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.gate.outputs.skip }}" = "true" ]; then
-            echo "SUMMARY: no topic today, nothing was published. The gate reason is on the NO TOPIC TODAY line above."
+            echo "SUMMARY: مفيش جديد — nothing new to publish, and the same piece was not sent again. See the line above."
           elif [ "${{ steps.publish.outcome }}" = "success" ]; then
             echo "SUMMARY: published."
           else
