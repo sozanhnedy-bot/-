@@ -192,6 +192,11 @@ adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.Ho
 sleep 8
 tap_text "الشات" || echo "the chat tile was not on the home screen"
 sleep 8
+# The home tile only opens the editor: its section fills a panel that is not visible, which is the
+# "every tile opens the same page" complaint in code. The chat field lives behind the tool that
+# opens the sheet, so the harness takes the path a person actually takes.
+tap_text "أفكار مدعوم بالذكاء الاصطناعي" || echo "the AI ideas tool was not in the bottom bar"
+sleep 6
 tap_class "android.widget.EditText" || echo "no text field on the chat screen"
 sleep 2
 adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
