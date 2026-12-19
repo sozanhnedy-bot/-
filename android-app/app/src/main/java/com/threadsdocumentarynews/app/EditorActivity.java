@@ -1112,16 +1112,16 @@ public final class EditorActivity extends Activity {
                 chipsRow.addView(chipButton, chipParams);
             }
             libraryControls.addView(chipsRow);
+            // The heading belongs over the pictures it names, not under them.
+            TextView mediaHead = new TextView(this);
+            mediaHead.setText("صورك ومقاطعك من الموبايل");
+            mediaHead.setTextColor(MUTED);
+            mediaHead.setTextSize(14);
+            libraryControls.addView(mediaHead);
             updateLibrary();
 
-            // The description field and «اعمل الصورة» used to sit here, in the same sheet as the
-            // library. A picture is made in the chat now: this sheet adds pictures, it does not
-            // invent them, and there is nothing beside it that could be mistaken for the generator.
-            TextView imageHead = new TextView(this);
-            imageHead.setText("صورك ومقاطعك من الموبايل");
-            imageHead.setTextColor(MUTED);
-            imageHead.setTextSize(14);
-            libraryControls.addView(imageHead);
+            // A picture is made in the chat now: this sheet adds pictures, it does not invent them,
+            // and there is nothing here that could be mistaken for the generator.
         } else if ("الشات".equals(section)) {
             libraryBody.setText("اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.");
             chatLog = new TextView(this);
@@ -4494,7 +4494,9 @@ public final class EditorActivity extends Activity {
         }
         LinearLayout grid = new LinearLayout(this);
         grid.setId(MEDIA_GRID_ID);
-        grid.setOrientation(LinearLayout.HORIZONTAL);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout gridLine = null;
+        int perLine = 0;
         for (int i = 0; i < clips.size(); i++) {
             String type = getContentResolver().getType(clips.get(i));
             boolean isVideo = type != null && type.startsWith("video/");
@@ -4530,9 +4532,18 @@ public final class EditorActivity extends Activity {
                 renderMediaCards();
                 showClip(index);
             });
+            // Three to a row, wrapping. One row of cards ran off the edge of the sheet once he had
+            // more than three clips, which is the same overflow defect as the clipped readout.
+            if (gridLine == null || perLine == 3) {
+                gridLine = new LinearLayout(this);
+                gridLine.setOrientation(LinearLayout.HORIZONTAL);
+                grid.addView(gridLine, new LinearLayout.LayoutParams(-1, -2));
+                perLine = 0;
+            }
             LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(dp(84), dp(84));
             cardParams.setMargins(dp(2), dp(2), dp(2), dp(2));
-            grid.addView(cardView, cardParams);
+            gridLine.addView(cardView, cardParams);
+            perLine++;
         }
         libraryControls.addView(grid);
     }
