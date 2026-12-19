@@ -243,6 +243,15 @@ python3 /tmp/texts.py 2>/dev/null | head -40 || true
 echo "--- ai log lines ---"
 adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
 
+# ---- the filters panel: one tile per filter, each on a fixed sample picture ----
+# He asked for the filters to be shown from outside, as pictures. The frame is the only proof that
+# the tiles are drawn and captioned, so it is captured here rather than described.
+echo "--- filters panel ---"
+tap_text "تأثيرات" || true
+sleep 3
+shoot shot-6-filters.png || FAILED=1
+cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
+
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
