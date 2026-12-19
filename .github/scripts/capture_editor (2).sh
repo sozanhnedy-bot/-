@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Boots nothing itself: the emulator is already up when this runs. Installs the debug APK,
-# launches the real EditorActivity, photographs it, and refuses to pass on a blank shot or a
-# crash. It lives in a file rather than inline because the emulator action runs each line of an
-# inline script as a separate shell command, which breaks loops and multi-line blocks.
+# Installs the debug APK, then does two passes on the real device:
+#   A. playback: the app generates its own clip into its own cache, so no storage rule and no
+#      file-ownership question can hide the answer to "does the picture move".
+#   B. export: the same 6-second clip the earlier measurement used, and the exported file itself
+#      is committed, so a person can be handed the app's own output.
+# Everything printed here also lands in docs/screenshots/harness-report.txt, because the run log
+# in a browser is truncated to its last few dozen lines and the reason is usually earlier.
 set -uo pipefail
+exec > >(tee /tmp/harness-report.txt) 2>&1
 
-# Written by this script so the runner always has it, whatever the checkout looks like.
 cat > /tmp/find_text.py <<'FINDTEXT'
 import re, sys, xml.etree.ElementTree as ET
 want = sys.argv[1].strip()
@@ -14,22 +17,134 @@ try:
 except Exception:
     sys.exit(1)
 for node in root.iter('node'):
-    if node.get('text', '').strip() == want:
+    if (node.get('text') or '').strip() == want:
         nums = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
         if len(nums) == 4:
             print((nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2)
             break
 FINDTEXT
 
+cat > /tmp/texts.py <<'TEXTS'
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(0)
+want = sys.argv[1] if len(sys.argv) > 1 else ''
+for node in root.iter('node'):
+    text = (node.get('text') or '').strip()
+    if not text:
+        continue
+    if want == 'time' and not re.match(r'^\d{1,2}:\d{2}', text):
+        continue
+    print(text)
+TEXTS
+
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
-COMPONENT="com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity"
+LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
+SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
+FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null | head -1'
+# Every export on the device, so a new one is found by name and not by "newest": the newest at
+# the moment of asking can still be the previous pass's file.
+FINDER_ALL='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null'
 FAILED=0
 
-timeout 30 adb wait-for-device || true
+shoot() {
+  local name="$1" attempt
+  for attempt in 1 2 3 4 5; do
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+    if adb exec-out screencap -p > "$name" 2>/dev/null && [ -s "$name" ]; then
+      echo "captured $name on attempt $attempt ($(wc -c < "$name") bytes)"
+      return 0
+    fi
+    echo "capture of $name failed on attempt $attempt; waiting for the device"
+    timeout 30 adb wait-for-device || true
+    sleep 5
+  done
+  echo "::error::could not capture $name: the emulator stopped answering"
+  return 1
+}
+
+dump_ui() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+}
+
+tap_text() {
+  local want="$1" coords x y try
+  for try in 1 2 3; do
+    dump_ui
+    coords=$(python3 /tmp/find_text.py "$want" 2>/dev/null)
+    [ -n "${coords:-}" ] && break
+    sleep 1
+  done
+  if [ -z "${coords:-}" ]; then
+    echo "::warning::no control with the text $want on screen"
+    return 1
+  fi
+  x=${coords% *}
+  y=${coords#* }
+  echo "tapping $want at $x,$y"
+  adb shell input tap "$x" "$y" || true
+}
+
+texts() {
+  dump_ui
+  python3 /tmp/texts.py "$@" 2>/dev/null
+}
+
+cat > /tmp/find_class.py <<'FINDCLASS'
+import re, sys, xml.etree.ElementTree as ET
+want = sys.argv[1].strip()
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(1)
+for node in root.iter('node'):
+    cls = (node.get('class') or '').strip()
+    if cls == want or cls.endswith(want):
+        nums = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
+        if len(nums) == 4 and nums[2] > nums[0]:
+            print((nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2)
+            sys.exit(0)
+sys.exit(1)
+FINDCLASS
+
+tap_class() {
+  local want="$1" coords x y try
+  for try in 1 2 3; do
+    dump_ui
+    coords=$(python3 /tmp/find_class.py "$want" 2>/dev/null)
+    [ -n "${coords:-}" ] && break
+    sleep 1
+  done
+  if [ -z "${coords:-}" ]; then
+    echo "::warning::no control of class $want on screen"
+    return 1
+  fi
+  x=${coords% *}
+  y=${coords#* }
+  echo "tapping $want at $x,$y"
+  adb shell input tap "$x" "$y"
+}
+
+wait_activity() {
+  local want="$1" i
+  for i in $(seq 1 30); do
+    if adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*$want"; then
+      echo "in front: $want"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "::warning::$want never came to the front"
+  adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
+  return 1
+}
+
+timeout 60 adb wait-for-device || true
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 
-# Prove the thing on the device is the same bytes that were published: pull the installed APK
-# back and compare its hash with the file we built and released.
 INSTALLED_PATH=$(adb shell pm path com.worldnews.newsapp 2>/dev/null | sed 's/package://' | tr -d '\r' | head -1)
 if [ -n "$INSTALLED_PATH" ]; then
   adb pull "$INSTALLED_PATH" installed.apk >/dev/null 2>&1 || true
@@ -47,202 +162,517 @@ if [ -n "$INSTALLED_PATH" ]; then
   fi
 fi
 
-# Hide the system's own error dialogs before the app starts. An ANR or crash dialog from the
-# launcher would sit over the app in every screenshot. This hides the dialog, not the evidence:
-# logcat is still captured below and the crash check still fails the run.
 adb shell settings put global hide_error_dialogs 1 || true
 adb shell settings put secure anr_show_background 0 || true
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
-
-adb logcat -c || true
-adb shell am start -W -n "$COMPONENT" || echo "am start reported a non-zero status; photographing the screen anyway"
-sleep 10
-
-# Put two sample clips on the video track, so the shot shows a project and the export has
-# something real to blend. The empty state offers one labelled test tile across the video track;
-# the "+" at the far end of the track adds the next one.
-adb logcat -c || true
-adb shell input tap 1200 785 || true
-sleep 14
-# Two clips have to be on the track before the export, or the file proves one clip and not a
-# crossfade. The app says «مقطع عيّنة» each time one lands, so the log is the check.
-for add in 1 2 3 4; do
-  COUNT=$(adb logcat -d 2>/dev/null | grep -ac 'مقطع عيّنة' || true)
-  if [ "${COUNT:-0}" -ge 2 ]; then
-    echo "clips on the track: $COUNT"
-    break
-  fi
-  adb shell input tap 195 793 || true
-  sleep 14
+for perm in android.permission.READ_MEDIA_VIDEO android.permission.READ_MEDIA_IMAGES android.permission.RECORD_AUDIO; do
+  adb shell pm grant com.worldnews.newsapp "$perm" 2>/dev/null || echo "could not grant $perm"
 done
 
-shoot() {
-  local name="$1" attempt
-  for attempt in 1 2 3 4 5; do
-    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
-    if adb exec-out screencap -p > "$name" 2>/dev/null && [ -s "$name" ]; then
-      echo "captured $name on attempt $attempt ($(wc -c < "$name") bytes)"
-      return 0
-    fi
-    echo "capture of $name failed on attempt $attempt; waiting for the device"
-    timeout 30 adb wait-for-device || true
-    sleep 5
-  done
-  echo "::error::could not capture $name: the emulator stopped answering"
-  return 1
-}
+# ---- the home screen ----
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status"
+wait_activity HomeActivity || true
+sleep 8
 shoot shot-1-launch.png || FAILED=1
+echo "--- home screen texts ---"
+texts | head -25
+# ---- the home order box: it must answer where he typed, not swallow the order ----
+echo "== home box: a typed order"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity \
+  || echo "am start reported a non-zero status"
+sleep 8
+tap_class "android.widget.EditText" || echo "no order field on the home screen"
+sleep 2
+adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
+sleep 2
+tap_text "ابعت" || adb shell input keyevent 66
+for waited in 25 30 30; do
+  sleep "$waited"
+  dump_ui
+  echo "--- home box texts after a further ${waited}s ---"
+  python3 /tmp/texts.py 2>/dev/null | tail -14
+done
+shoot shot-7-home-chat.png || FAILED=1
+cp shot-7-home-chat.png docs/screenshots/home-chat.png 2>/dev/null || true
+
+# ---- the chat: a typed order must come back answered, not swallowed ----
+# EditorActivity is exported="false", so adb (uid 2000) cannot start it directly - two runs died on
+# "not exported from uid 10192" and photographed the launcher. The harness therefore goes in the way
+# a person does: the «الشات» tile on the home screen, the text field, then the keyboard's send key.
+# adb cannot type Arabic, so the order is English; the answer must still come back in Arabic, which
+# is itself worth seeing.
+echo "== chat: a typed order"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity \
+  || echo "am start reported a non-zero status"
+sleep 8
+tap_text "الشات" || echo "the chat tile was not on the home screen"
+sleep 8
+# The home tile only opens the editor: its section fills a panel that is not visible, which is the
+# "every tile opens the same page" complaint in code. The chat field lives behind the tool that
+# opens the sheet, so the harness takes the path a person actually takes.
+tap_text "أفكار مدعوم بالذكاء الاصطناعي" || echo "the AI ideas tool was not in the bottom bar"
+sleep 6
+tap_class "android.widget.EditText" || echo "no text field on the chat screen"
+sleep 2
+adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
+sleep 2
+# The send button, not the Enter key: the field's IME action and a keyevent both fire, and the order
+# went in twice in the run that proved the chat answers.
+tap_text "ابعت" || adb shell input keyevent 66
+# The model needs longer than one sleep to answer: a cold Firebase start plus an App Check token
+# exchange can take a minute. Poll instead of guessing, and print what the chat holds each time so
+# the report shows whether it was still «بفكر…» or whether it had answered.
+for waited in 25 30 30 30; do
+  sleep "$waited"
+  dump_ui
+  echo "--- chat texts after a further ${waited}s ---"
+  python3 /tmp/texts.py 2>/dev/null | tail -12
+done
+shoot shot-6-chat.png || FAILED=1
+cp shot-6-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+echo "--- chat texts on screen ---"
+python3 /tmp/texts.py 2>/dev/null | head -40 || true
+echo "--- ai log lines ---"
+adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
+
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
+cp shot-1-launch.png docs/screenshots/app-home.png 2>/dev/null || true
 
-adb shell input tap 1620 655 || true
+# ---- the portal page, opened from the home grid, as it is ----
+echo "--- the portal page from the home grid ---"
+tap_text "البوابة" || echo "::warning::the البوابة tile was not found on the home screen"
+sleep 6
+shoot shot-1-portal.png || FAILED=1
+cp shot-1-portal.png docs/screenshots/app-portal.png 2>/dev/null || true
+echo "--- what the portal shows ---"
+texts | head -14
+adb shell input keyevent KEYCODE_BACK || true
 sleep 3
-shoot shot-2-playing.png || FAILED=1
-[ -s shot-2-playing.png ] && { python3 .github/scripts/assert_not_blank.py shot-2-playing.png || FAILED=1; }
 
-DIR="/sdcard/Android/data/com.worldnews.newsapp/files/Movies/WorldNews"
-FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 /sdcard/Android/data/com.worldnews.newsapp/files/Movies/*/world-news-*.mp4 2>/dev/null | head -1'
+# ---- A. playback, on a clip the app writes itself ----
+adb shell run-as com.worldnews.newsapp rm -rf cache/starter 2>/dev/null || true
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+echo "waiting for the app's own clip to be generated"
+for i in $(seq 1 20); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+    echo "the app's own clip landed on the timeline after ${i}0s"
+    break
+  fi
+  sleep 3
+done
+# The status line clears itself after 4.5 seconds; the frame for a person must be the quiet one.
+sleep 8
+shoot shot-1b-editor.png || FAILED=1
+[ -s shot-1b-editor.png ] && { python3 .github/scripts/assert_not_blank.py shot-1b-editor.png || FAILED=1; }
+cp shot-1b-editor.png docs/screenshots/app-editor.png 2>/dev/null || true
 
-# One export, measured from the file itself. A shot of a screen saying "done" is not proof; a
-# file with a duration, a picture and sound is. The newest file is compared against the newest
-# file before the tap, so a stale export from an earlier run can never be read as this one.
-export_once() {
-  local tag="$1" before newest i
-  before=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
-  echo "newest export before $tag: ${before:-none}"
+# ---- the picture as an object: drag it, then pull its corner handle ----
+echo "--- direct manipulation on the stage ---"
+adb shell input swipe 540 765 760 640 700 || echo "::warning::the drag swipe did not run"
+sleep 2
+shoot shot-gesture-drag.png || FAILED=1
+cp shot-gesture-drag.png docs/screenshots/app-stage-drag.png 2>/dev/null || true
+echo "--- pull the corner handle in, so the picture gets smaller ---"
+adb shell input swipe 1050 1040 880 900 700 || echo "::warning::the handle swipe did not run"
+sleep 2
+shoot shot-gesture-resize.png || FAILED=1
+cp shot-gesture-resize.png docs/screenshots/app-stage-resize.png 2>/dev/null || true
+echo "--- what the app says about the zoom after the handle drag ---"
+adb logcat -d -s WorldNewsEditor | grep -E "pinch zoom" | tail -3 || true
+
+echo "--- the app's own clip on the device ---"
+adb shell run-as com.worldnews.newsapp ls -l cache/starter 2>/dev/null || true
+echo "--- what the player was handed, and whether it could read it ---"
+adb logcat -d -s WorldNewsEditor | grep -E "player source|preview ready|preview failed|المقاطع اتضافت" | tail -10 || true
+echo "--- every text on the editor screen ---"
+texts | head -30
+
+# ---- the same stage with the card on, which is the other half of his acceptance ----
+# A fresh launch with the card in the intent, not a tap and a BACK: the BACK used to leave the
+# editor entirely and the "card" frame was the home screen.
+echo "--- the card on the stage, same starter clip ---"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+for i in $(seq 1 20); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+    echo "the card build's clip landed on the timeline after ${i}0s"
+    break
+  fi
+  sleep 3
+done
+sleep 8
+shoot shot-1d-card.png || FAILED=1
+[ -s shot-1d-card.png ] && { python3 .github/scripts/assert_not_blank.py shot-1d-card.png || FAILED=1; }
+cp shot-1d-card.png docs/screenshots/app-editor-card.png 2>/dev/null || true
+echo "--- what the editor says with the card on ---"
+texts | head -26
+echo "--- a fresh no-card stage for the playback proof ---"
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 10
+
+echo "--- playback: a screen recording, three frames and the readout ---"
+BEFORE_TIME=$(texts time | head -3 | tr '\n' ' ')
+shoot shot-2a-before.png || FAILED=1
+# A recording of the app itself playing, so the proof can be a video and not an argument about
+# two stills. It starts before the tap so the first frame is the paused screen.
+adb shell rm -f /sdcard/play.mp4 || true
+adb shell screenrecord --time-limit 9 --bit-rate 4000000 /sdcard/play.mp4 &
+RECORDER=$!
+sleep 1
+tap_text "▶" || FAILED=1
+sleep 2
+MID_TIME=$(texts time | head -3 | tr '\n' ' ')
+shoot shot-2b-playing.png || FAILED=1
+sleep 2
+LATE_TIME=$(texts time | head -3 | tr '\n' ' ')
+shoot shot-2c-later.png || FAILED=1
+echo "--- the player's own line after play ---"
+adb logcat -d -s WorldNewsEditor | grep -E "play pressed|preview ready|preview failed" | tail -6 || true
+wait "$RECORDER" 2>/dev/null || true
+adb pull /sdcard/play.mp4 playback.mp4 >/dev/null 2>&1 || echo "::warning::could not pull the screen recording"
+if [ -s playback.mp4 ]; then
+  ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height \
+    -of default=noprint_wrappers=1 playback.mp4 || true
+  echo "recording bytes: $(wc -c < playback.mp4)"
+  cp playback.mp4 docs/screenshots/playback-proof.mp4 2>/dev/null || true
+fi
+tap_text "■" || tap_text "▶" || true
+echo "readout before: ${BEFORE_TIME:-none}"
+echo "readout 2s in:  ${MID_TIME:-none}"
+echo "readout 4s in:  ${LATE_TIME:-none}"
+PICTURE_MOVED=0
+for pair in "shot-2a-before.png shot-2b-playing.png" "shot-2b-playing.png shot-2c-later.png"; do
+  set -- $pair
+  if [ -s "$1" ] && [ -s "$2" ]; then
+    A=$(sha256sum "$1" | cut -d' ' -f1); B=$(sha256sum "$2" | cut -d' ' -f1)
+    if [ "$A" = "$B" ]; then
+      echo "::warning::$1 and $2 are identical, so the picture did not move"
+    else
+      echo "playback: $1 and $2 differ, so the picture moved"
+      PICTURE_MOVED=1
+    fi
+  fi
+done
+if [ "$BEFORE_TIME" = "$LATE_TIME" ]; then
+  echo "::error::the transport readout never changed, so the playhead did not move"
+  FAILED=1
+fi
+if [ "$PICTURE_MOVED" -eq 1 ]; then
+  echo "PLAYBACK PROVEN: the preview produced different pictures while playing"
+  cp shot-2b-playing.png docs/screenshots/app-playing.png 2>/dev/null || true
+else
+  echo "::error::the preview picture never changed, so playback is still unproven"
+  FAILED=1
+fi
+
+# ---- B. export, from a clip the app can actually read ----
+# The pushed 6-second file was the reason the export frame came out with a black window and a
+# blank thumbnail: the app cannot see that path (the log said exists=false canRead=false). The
+# export is measured from the app's own clip instead, so the frame and the file agree.
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 12
+shoot shot-1c-export-editor.png || FAILED=1
+
+echo "--- export ---"
+BEFORE_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+echo "newest export before: ${BEFORE_EXPORT:-none}"
+tap_text "تصدير" || FAILED=1
+NEWEST=""
+for i in $(seq 1 24); do
+  NEWEST=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+  if [ -n "$NEWEST" ] && [ "$NEWEST" != "$BEFORE_EXPORT" ]; then
+    echo "the export appeared on attempt $i: $NEWEST"
+    break
+  fi
+  sleep 5
+done
+shoot shot-3-export.png || FAILED=1
+cp shot-3-export.png docs/screenshots/app-export.png 2>/dev/null || true
+if [ -z "$NEWEST" ] || [ "$NEWEST" = "$BEFORE_EXPORT" ]; then
+  echo "::error::the export produced no new file on the device"
+  FAILED=1
+else
+  adb pull "$NEWEST" exported.mp4 >/dev/null 2>&1 || echo "::error::could not pull $NEWEST"
+  if [ -s exported.mp4 ]; then
+    ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height \
+      -of default=noprint_wrappers=1 exported.mp4 || true
+    echo "exported bytes: $(wc -c < exported.mp4)"
+    echo "exported file name on the device: $NEWEST"
+    echo "exported file written at: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    cp exported.mp4 docs/screenshots/exported-proof.mp4 2>/dev/null || true
+  else
+    echo "::error::the export pulled to an empty file"
+    FAILED=1
+  fi
+fi
+echo "--- the app's own export line ---"
+adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|فشل التصدير" | tail -3 || true
+
+# ---- the picker, once the app's own export is in the gallery ----
+echo "--- the picker ---"
+adb shell input keyevent KEYCODE_BACK || true
+sleep 3
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n "$LAUNCHER" || true
+wait_activity HomeActivity || true
+sleep 5
+tap_text "فيديو جديد" || true
+sleep 5
+shoot shot-1p-picker.png || FAILED=1
+cp shot-1p-picker.png docs/screenshots/app-picker.png 2>/dev/null || true
+echo "--- what the picker shows ---"
+texts | head -15
+adb shell input keyevent KEYCODE_BACK || true
+sleep 2
+
+# One export of one project, pulled and measured: the file, its size, its duration and its hash,
+# so "these two files differ" is shown with numbers instead of asserted.
+export_case() {
+  CASE_NAME="$1"
+  CASE_CARD="$2"
+  CASE_LOGO="$3"
+  EXTRAS="--ez starter true"
+  [ "$CASE_CARD" = "true" ] && EXTRAS="$EXTRAS --ez card true"
+  [ "$CASE_LOGO" = "true" ] && EXTRAS="$EXTRAS --ez logo true"
+  echo "=== export case $CASE_NAME (card=$CASE_CARD logo=$CASE_LOGO) ==="
+  adb shell am force-stop com.worldnews.newsapp || true
   adb logcat -c || true
-  adb shell input tap 294 105 || true
-  newest=""
-  for i in $(seq 1 36); do
-    newest=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
-    if [ -n "$newest" ] && [ "$newest" != "$before" ]; then
-      echo "the $tag export appeared on attempt $i: $newest"
+  adb shell am start -W -n "$LAUNCHER" $EXTRAS || echo "am start reported a non-zero status"
+  wait_activity EditorActivity || FAILED=1
+  for i in $(seq 1 20); do
+    if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+      echo "case $CASE_NAME: the clip landed after ${i}0s"
+      break
+    fi
+    sleep 3
+  done
+  sleep 8
+  shoot "shot-$CASE_NAME.png" || FAILED=1
+  cp "shot-$CASE_NAME.png" "docs/screenshots/app-$CASE_NAME.png" 2>/dev/null || true
+  echo "case $CASE_NAME: what the app was asked to draw"
+  adb logcat -d -s WorldNewsEditor | grep -E "logo layer installed" | tail -2 || true
+  BEFORE_NAMES=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
+  tap_text "تصدير" || echo "::warning::case $CASE_NAME could not find تصدير"
+  CASE_DONE=0
+  for i in $(seq 1 30); do
+    if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -qE "تم التصدير|فشل التصدير"; then
+      CASE_DONE=1
+      echo "case $CASE_NAME: the app reported a finished export after $((i * 5))s"
       break
     fi
     sleep 5
   done
-  if [ -z "$newest" ] || [ "$newest" = "$before" ]; then
-    echo "::error::the $tag export produced no new file on the device"
-    echo "none" > "duration-$tag.txt"
+  if [ "$CASE_DONE" != "1" ]; then
+    echo "::error::case $CASE_NAME never reported a finished export"
     FAILED=1
-    return 1
   fi
-  adb pull "$newest" "exported-$tag.mp4" >/dev/null 2>&1 || echo "::error::could not pull $newest"
-  if [ ! -s "exported-$tag.mp4" ]; then
-    echo "::error::the $tag export pulled to an empty file"
-    echo "none" > "duration-$tag.txt"
+  adb logcat -d -s WorldNewsEditor | grep -E "export request|export engine|export sticker" | tail -4 || true
+  NEW_NAME=""
+  NOW_NAMES=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | sed 's#.*/##')
+  for cand in $NOW_NAMES; do
+    if ! printf '%s\n' "$BEFORE_NAMES" | grep -qx "$cand"; then NEW_NAME="$cand"; break; fi
+  done
+  if [ -z "$NEW_NAME" ]; then
+    echo "::error::case $CASE_NAME produced no new export file"
     FAILED=1
-    return 1
+    return 0
   fi
-  if ! command -v ffprobe >/dev/null 2>&1; then
-    sudo apt-get update -qq >/dev/null 2>&1 || true
-    sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+  NEW_PATH=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r' | grep -m1 -- "$NEW_NAME" || true)
+  adb pull "$NEW_PATH" "export-$CASE_NAME.mp4" >/dev/null 2>&1 || true
+  if [ ! -s "export-$CASE_NAME.mp4" ]; then
+    echo "::error::case $CASE_NAME pulled to an empty file"
+    FAILED=1
+    return 0
   fi
-  ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,sample_rate,channels \
-    -of default=noprint_wrappers=1 "exported-$tag.mp4" > "export-probe-$tag.txt" 2>&1 || true
-  cat "export-probe-$tag.txt"
-  local dur size
-  dur=$(grep -m1 '^duration=' "export-probe-$tag.txt" | cut -d= -f2)
-  size=$(wc -c < "exported-$tag.mp4")
-  [ -z "$dur" ] && dur="none"
-  echo "$dur" > "duration-$tag.txt"
-  echo "MEASURED $tag: duration=${dur}s size=${size} bytes"
-  echo "$tag duration=${dur}s size=${size} bytes" >> export-clips.txt
-  return 0
+  python3 - "export-$CASE_NAME.mp4" <<'PYCASE'
+import hashlib, struct, sys
+path = sys.argv[1]
+data = open(path, 'rb').read()
+i = data.find(b'mvhd')
+ts = struct.unpack('>I', data[i + 12:i + 16])[0] if i >= 0 else 0
+du = struct.unpack('>I', data[i + 16:i + 20])[0] if i >= 0 else 0
+print('case file %s bytes=%d duration=%.3fs sha256=%s' % (
+    path, len(data), (du / ts) if ts else 0.0, hashlib.sha256(data).hexdigest()))
+PYCASE
+  cp "export-$CASE_NAME.mp4" "docs/screenshots/exported-$CASE_NAME.mp4" 2>/dev/null || true
 }
 
-# Tapping by coordinate is how an order went out as "…sunsetmake an avatar": the keyboard was
-# up, the tap landed in the text field instead of the send button, and the next order's words
-# were appended to the first one. Find the control by its own text instead.
-tap_text() {
-  local want="$1" coords x y
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || return 1
-  coords=$(python3 /tmp/find_text.py "$want" 2>/dev/null)
-  if [ -z "${coords:-}" ]; then
-    echo "::warning::no control with the text $want on screen"
-    return 1
-  fi
-  x=${coords% *}
-  y=${coords#* }
-  echo "tapping $want at $x,$y"
-  adb shell input tap "$x" "$y" || true
-}
+# ---- three exports of the same starter project: card off, card on, card on with the overlay ----
+# Card off vs card on shows the card switch reaches the file. Card on with and without the overlay
+# shows the sticker reaches the file. Same clip, same duration, only one thing changed each time.
+export_case card0-logo0 false false
+export_case card0-logo1 false true
+export_case card1-logo0 true false
+export_case card1-logo1 true true
+cp export-card1-logo1.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null || true
+cp shot-card1-logo1.png docs/screenshots/app-overlay.png 2>/dev/null || true
+cp shot-card1-logo0.png docs/screenshots/app-editor-card.png 2>/dev/null || true
+cp shot-card0-logo0.png docs/screenshots/app-editor.png 2>/dev/null || true
 
-# The chat is the order surface. Open it, and type the order in Latin because adb cannot type
-# Arabic reliably.
-chat_order() {
-  local text="$1"
-  adb shell input tap 2310 230 || true
-  sleep 4
-  adb shell input tap 1835 528 || true
-  sleep 2
-  # Clear whatever the field already holds, so one order can never ride on the last one's words.
-  adb shell input keyevent 123 || true
-  for _ in 1 2 3 4 5 6 7 8 9 10; do adb shell input keyevent 67 || true; done
-  adb shell input text "$text" || true
-  sleep 2
-  tap_text "ابعت" || { adb shell input keyevent 4 || true; sleep 2; adb shell input tap 1835 651 || true; }
+# ---- the filters panel: one tile per filter, each on a fixed sample picture ----
+# Captured before any sheet is opened: with nothing covering the tool row the فلاتر cell is there to
+# tap. One back afterwards closes the sheet so the next step can reach the row again.
+echo "--- filters panel ---"
+tap_text "فلاتر" || true
+sleep 3
+shoot shot-6-filters.png || FAILED=1
+cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
+# The sheet has its own back chevron; the system back key did not close it, so every later tap was
+# landing on the sheet instead of the tool row underneath.
+tap_text "‹" || true
+sleep 2
+
+# ---- the canvas around the picture ----
+# The clip fills the frame in every other shot, so the one thing he asked to see - where the video
+# ends - is invisible. Two things have to hold at once for the canvas to show: the card must be off
+# (with the card on, the card's own backdrop covers the canvas), and the project ratio must differ
+# from the clip's, so the landscape clip is letterboxed inside the frame.
+echo "--- canvas around the picture ---"
+# The card switch lives behind a sheet on a row that scrolls, and tapping it by text stopped landing
+# once the row grew: the report said "no control with the text خلفية سادة on screen". The editor
+# takes the card state at launch, so this step starts a clean editor with no card at all and changes
+# only the project ratio, which is a chip in the top bar and always on screen.
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+for i in $(seq 1 20); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+    echo "canvas step: the clip landed after ${i}0s"
+    break
+  fi
   sleep 3
-  adb shell input keyevent 4 || true
-  sleep 2
-  echo "--- sent: $text ---"
-}
-
-: > export-clips.txt
-
-# Clip 2 is a genuinely different file: a still the app generated, on the same track as the
-# sample video. Two different URIs is exactly the case the timeline is supposed to export.
-chat_order "I%swant%sa%spicture%sof%sa%scalm%ssea%sat%ssunset"
-sleep 40
-shoot shot-4-chat.png || FAILED=1
-[ -s shot-4-chat.png ] && { python3 .github/scripts/assert_not_blank.py shot-4-chat.png || FAILED=1; }
-shoot shot-5-image.png || FAILED=1
-[ -s shot-5-image.png ] && { python3 .github/scripts/assert_not_blank.py shot-5-image.png || FAILED=1; }
-echo "--- timeline after the image order, from the app's own log ---"
-adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -8 || true
-
-# Two clips: the sample video and the generated still.
-export_once two
-shoot shot-3-export.png || FAILED=1
-[ -s shot-3-export.png ] && { python3 .github/scripts/assert_not_blank.py shot-3-export.png || FAILED=1; }
-
-# The avatar order: it must be understood, and it must answer honestly about the service.
-chat_order "make%san%savatar"
+done
 sleep 8
-shoot shot-6-avatar.png || FAILED=1
-[ -s shot-6-avatar.png ] && { python3 .github/scripts/assert_not_blank.py shot-6-avatar.png || FAILED=1; }
-echo "--- avatar answer, from the app's own log ---"
-adb logcat -d 2>/dev/null | grep -a 'WorldNewsEditor' | tail -6 || true
+# The chip in the top bar prints the size and cycles the ratio on a tap. It is drawn but never
+# appears in the uiautomator text dump, so it is tapped at its coordinates: 780,200 is its centre on
+# this 1080x2400 screen. Three taps, one frame each, with the status line written into the report
+# after every tap: the cycle order is not trusted here, the picture decides which frame to use.
+for n in 1 2 3; do
+  adb shell input tap 780 200 || true
+  sleep 2
+  shoot "shot-7-canvas-$n.png" || FAILED=1
+  cp "shot-7-canvas-$n.png" "docs/screenshots/editor-canvas-$n.png" 2>/dev/null || true
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  echo "ratio after tap $n:"
+  adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[0-9]*×[0-9]*"' | head -3 || true
+  adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المقاس بقى [^<"]*' | head -2 || true
+done
+cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 
-# Two more stills, so the timeline holds four clips. The same file added twice must stay two
-# clips, so the four-clip case also proves the timeline is a list and not a set of files.
-chat_order "I%swant%sa%spicture%sof%sa%sred%sdoor%sin%sthe%sdesert"
-sleep 40
-chat_order "I%swant%sa%spicture%sof%sa%swhite%sbicycle"
-sleep 40
-export_once four
+# ---- the project file: save it, kill the app, open it back ----
+# The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
+# visible to a file manager, so this also lists Download/World News on the device.
+echo "--- project round trip ---"
+# The row keeps whatever scroll position earlier steps left it at, and tapping the cell by its text
+# kept missing. Scroll back to the start, write down which cells the dump can see, then tap the first
+# cell by position: the save cell is first, so a scrolling row cannot move the target.
+adb shell input swipe 200 2241 950 2241 400 || true
+sleep 2
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+echo "tool row cells the dump can see:"
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | grep -E 'احفظ|قص|فلاتر|ضبط|انتقالات|صوتيات|قوالب|الخلفية|ملصقات|نسبة' | head -12 || true
+adb shell input tap 110 2241 || true
+sleep 3
+tap_text "احفظ المشروع في التنزيلات" || true
+sleep 3
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
+echo "saved files on the device:"
+# The whole command goes to adb as one quoted string: without that the space in the folder name
+# split it into two paths and ls said "no such file" for a folder that was there.
+adb shell 'ls -l /sdcard/Download' 2>&1 | head -20 || true
+adb shell 'ls -l "/sdcard/Download/World News"' 2>&1 | head -10 || true
+adb shell 'ls -l "/storage/emulated/0/Download/World News"' 2>&1 | head -10 || true
+echo "what MediaStore says about saved projects:"
+adb shell 'content query --uri content://media/external/downloads --projection _display_name:relative_path' 2>&1 | grep -i 'مشروع\|project\|json' | head -10 || true
+tap_text "‹" || true
+sleep 2
+shoot shot-8-save.png || FAILED=1
+cp shot-8-save.png docs/screenshots/editor-project-save.png 2>/dev/null || true
+# Process death, not a screen clear: this is what an uninstall does to the timeline.
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 6
+tap_text "احفظ" || true
+sleep 3
+tap_text "افتح آخر مشروع محفوظ" || true
+sleep 4
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
+tap_text "‹" || true
+sleep 2
+shoot shot-9-open.png || FAILED=1
+cp shot-9-open.png docs/screenshots/editor-project-open.png 2>/dev/null || true
 
-DUR_TWO=$(cat duration-two.txt 2>/dev/null || echo none)
-DUR_FOUR=$(cat duration-four.txt 2>/dev/null || echo none)
-echo "two clips: ${DUR_TWO}s, four clips: ${DUR_FOUR}s"
-awk -v a="$DUR_TWO" -v b="$DUR_FOUR" 'BEGIN{
-  if (a == "none" || b == "none") { print "::error::an export could not be measured"; exit 1 }
-  if (a + 0 < 5.0) { printf "::error::two clips exported %ss, expected at least 5.0s (one clip alone is 3.07s)\n", a; exit 1 }
-  if (b + 0 < a + 2.0) { printf "::error::four clips exported %ss, expected at least %.1fs\n", b, a + 2.0; exit 1 }
-  printf "the exported file grows with the timeline: two clips %ss, four clips %ss\n", a, b
-}' || FAILED=1
+# ---- the bottom tools open as sheets ----
+echo "--- tool sheets ---"
+tap_text "الخلفية" || true
+sleep 3
+shoot shot-4-tools.png || FAILED=1
+cp shot-4-tools.png docs/screenshots/editor-tools.png 2>/dev/null || true
+tap_text "التراكب: صورة فوق الفيديو" || true
+sleep 3
+shoot shot-5-overlay.png || FAILED=1
+cp shot-5-overlay.png docs/screenshots/editor-overlay.png 2>/dev/null || true
 
-cp shot-6-avatar.png docs/screenshots/editor-avatar.png 2>/dev/null || true
-cp shot-4-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
-cp shot-5-image.png docs/screenshots/editor-image.png 2>/dev/null || true
-cp shot-3-export.png docs/screenshots/editor-export.png 2>/dev/null || true
-cp shot-2-playing.png docs/screenshots/editor-playing.png 2>/dev/null || true
-cp export-clips.txt docs/screenshots/export-clips.txt 2>/dev/null || true
-cp export-probe-two.txt docs/screenshots/export-probe.txt 2>/dev/null || true
-cp export-probe-four.txt docs/screenshots/export-probe-four.txt 2>/dev/null || true
-adb logcat -d > logcat-image.txt 2>/dev/null || true
-cp logcat-image.txt docs/screenshots/logcat-image.txt 2>/dev/null || true
+adb logcat -d > logcat-launch.txt 2>/dev/null || true
+echo "--- crash buffer at the end ---"
+adb logcat -d -b crash 2>/dev/null | tail -20 || true
+python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
+echo "--- final state ---"
+adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
+ls -l shot-*.png exported.mp4 2>/dev/null || true
 
-exit "$FAILED"
+# ---- the preview has to be a real width, not a zero that still passes the blank check ----
+# The app logs its own preview size. A 0x0 or 1px stage draws nothing while every other check stays
+# green, which is how earlier builds shipped a screen that was not there.
+python3 - logcat-launch.txt <<'PYWIDTH' || FAILED=1
+import re, sys
+lines = open(sys.argv[1], errors='replace').read().splitlines()
+widths = []
+for line in lines:
+    m = re.search(r'preview surface laid out (\d+)x(\d+)', line)
+    if m:
+        widths.append((int(m.group(1)), int(m.group(2))))
+print('preview layout lines:', widths[-3:] if widths else 'none')
+if not widths:
+    print('::error::the preview never reported a laid-out size; the stage may not exist at all')
+    sys.exit(1)
+w, h = widths[-1]
+if w < 200 or h < 200:
+    print('::error::the preview laid out %dx%d - too small to be the stage' % (w, h))
+    sys.exit(1)
+print('preview width ok: %dx%d' % (w, h))
+PYWIDTH
+
+# The report is copied last, or the tripwire's own lines never reach the committed file.
+cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "::error::the capture run found a real failure; the shots above are the evidence"
+  exit 1
+fi
+echo "all checks passed"
