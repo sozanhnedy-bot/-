@@ -204,6 +204,8 @@ public final class EditorActivity extends Activity {
     private CardOverlayView cardOverlay;
     private TextView statusText, timeReadout, libraryBody, clipCount, previewCaption;
     private TextView ratioChipRef;
+    /** The ruler above the clips. Draws its own labels and ticks; see RulerView. */
+    private RulerView rulerView;
     private boolean exporting;
     private Uri lastExportUri;
     private TextView shareButton;
@@ -2199,6 +2201,50 @@ public final class EditorActivity extends Activity {
      * rows, the lock chips and the row of trim buttons are gone; trimming moved to a long press on
      * the clip, which opens a sheet, because his screen has no room for a button row under the strip.
      */
+    /**
+     * The time ruler. CapCut labels every two seconds at rest with a dot tick between the labels,
+     * which is what its own listing screenshots show; the spacing is worked out from how much time
+     * the strip is showing, so zooming out thins the labels out and zooming in brings a dot grid in.
+     */
+    private final class RulerView extends View {
+        private final android.graphics.Paint labelPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+        RulerView(android.content.Context context) {
+            super(context);
+            labelPaint.setColor(MUTED);
+            labelPaint.setTextSize(dp(10));
+            dotPaint.setColor(0xFF5A6270);
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            int width = getWidth();
+            int height = getHeight();
+            long total = totalTimelineMs();
+            if (width <= 0 || height <= 0 || total <= 0) return;
+            float pxPerSecond = width / (total / 1000f);
+            long[] steps = {1000L, 2000L, 5000L, 10000L, 15000L, 30000L, 60000L, 120000L};
+            long step = steps[steps.length - 1];
+            for (long candidate : steps) {
+                if (pxPerSecond * (candidate / 1000f) >= dp(46)) { step = candidate; break; }
+            }
+            boolean dots = pxPerSecond * (step / 1000f) >= dp(92);
+            float baseline = height - dp(3);
+            for (long ms = 0; ms <= total; ms += step) {
+                float x = width * (ms / (float) total);
+                String text = timecode(ms);
+                float textWidth = labelPaint.measureText(text);
+                float left = Math.min(Math.max(x - textWidth / 2f, 0f), width - textWidth);
+                canvas.drawText(text, left, baseline, labelPaint);
+                if (dots && ms + step <= total) {
+                    float mid = width * ((ms + step / 2f) / (float) total);
+                    canvas.drawCircle(mid, baseline - dp(3.5f), dp(1.3f), dotPaint);
+                }
+            }
+        }
+    }
+
     private android.view.View buildTimeline() {
         FrameLayout timelineFrame = new FrameLayout(this);
         timelineFrame.setBackground(round(CHROME, 10));
@@ -2207,22 +2253,22 @@ public final class EditorActivity extends Activity {
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(10), dp(5), dp(10), dp(7));
 
+        // The ruler is drawn, not a pair of labels: a label every couple of seconds with a dot
+        // between them, which is the shape CapCut's own screenshots show. The labels thin out when
+        // the strip covers more time and a dot grid appears when it covers less - that part is our
+        // choice, recorded in the map as ours rather than theirs.
         LinearLayout ruler = new LinearLayout(this);
         ruler.setOrientation(LinearLayout.HORIZONTAL);
         ruler.setGravity(Gravity.CENTER_VERTICAL);
         timeStartLabel = new TextView(this);
-        timeStartLabel.setText("00:00");
-        timeStartLabel.setTextColor(MUTED);
-        timeStartLabel.setTextSize(12);
-        ruler.addView(timeStartLabel, new LinearLayout.LayoutParams(-2, -2));
-        TextView rulerSpacer = new TextView(this);
-        ruler.addView(rulerSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
         timeEndLabel = new TextView(this);
-        timeEndLabel.setText("00:00");
-        timeEndLabel.setTextColor(MUTED);
-        timeEndLabel.setTextSize(12);
-        ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(-2, -2));
-        column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(13)));
+        timeStartLabel.setVisibility(View.GONE);
+        timeEndLabel.setVisibility(View.GONE);
+        ruler.addView(timeStartLabel, new LinearLayout.LayoutParams(0, 0));
+        ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(0, 0));
+        rulerView = new RulerView(this);
+        ruler.addView(rulerView, new LinearLayout.LayoutParams(-1, -1));
+        column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(16)));
 
         FrameLayout stripArea = new FrameLayout(this);
         LinearLayout row = new LinearLayout(this);
@@ -2535,6 +2581,7 @@ public final class EditorActivity extends Activity {
         if (timeEndLabel != null) {
             timeEndLabel.setText(String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60));
         }
+        if (rulerView != null) rulerView.invalidate();
     }
 
     private long clipDurationMs(int index) {
