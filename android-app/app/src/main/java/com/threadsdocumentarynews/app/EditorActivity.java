@@ -4048,7 +4048,10 @@ public final class EditorActivity extends Activity {
             badge.setText(String.format(Locale.US, "%.1fث", clipDurationMs(i) / 1000f));
             badge.setTextColor(WHITE);
             badge.setTextSize(9);
-            badge.setBackground(round(0x99000000, 4));
+            // Opaque, not 60% black: over the black part of a picture the translucent pill vanished
+            // and only its end where it crossed a bright bar was visible, which reads as a second
+            // handle sitting on the badge. One opaque pill reads as one label.
+            badge.setBackground(round(0xF2000000, 4));
             badge.setPadding(dp(7), dp(1), dp(7), dp(1));
             FrameLayout.LayoutParams badgeParams =
                     new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
@@ -4056,6 +4059,21 @@ public final class EditorActivity extends Activity {
             // a badge tucked into the corner had the last letter of «3.0ث» cut by the curve.
             badgeParams.setMargins(dp(11), 0, 0, dp(16));
             chip.addView(badge, badgeParams);
+            // A short clip is narrower than the label: the pill is held inside the clip's own width,
+            // and hidden outright when there is no room for it. The chip clips to its rounded
+            // outline, so a pill that reaches the edge is cut by that curve instead of spilling out.
+            final TextView badgeToFit = badge;
+            final int badgeMargin = dp(11);
+            chip.addOnLayoutChangeListener((v, l, t, r, b2, ol, ot, orr, ob) -> {
+                int width = r - l;
+                int room = width - badgeMargin * 2;
+                if (room < dp(34)) {
+                    badgeToFit.setVisibility(View.GONE);
+                    return;
+                }
+                badgeToFit.setVisibility(View.VISIBLE);
+                badgeToFit.setMaxWidth(room);
+            });
 
             GradientDrawable edge = round(0x00000000, 7);
             edge.setStroke(dp(i == selectedClip ? 3 : 1), i == selectedClip ? GOLD : 0x44FFFFFF);
