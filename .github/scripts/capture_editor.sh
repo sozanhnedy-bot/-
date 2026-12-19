@@ -590,6 +590,26 @@ cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 # A shared origin that only holds at rest is the failure this step is here to catch: drag the strip
 # until zero is off the left edge and photograph what the ruler does.
 echo "--- timeline scrolled ---"
+# The starter clip is three seconds, which is narrower than the screen, so there is nothing to
+# scroll and the shared-origin test would pass without testing anything. Extend it through the trim
+# sheet to about ten seconds first.
+adb shell input swipe 200 2241 950 2241 500 || true
+sleep 2
+adb shell input swipe 200 2241 950 2241 500 || true
+sleep 2
+tap_text "قص" || true
+sleep 3
+for k in 1 2 3 4 5 6 7; do
+  tap_text "أطول ثانية" || true
+  sleep 1
+done
+tap_text "‹" || true
+sleep 2
+shoot shot-7a-long.png || FAILED=1
+cp shot-7a-long.png docs/screenshots/editor-timeline-long.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+echo "timeline geometry after extending:"
+adb shell logcat -d -s WorldNewsEditor 2>/dev/null | grep 'timeline clip' | tail -3 || true
 adb shell input swipe 950 1560 250 1560 400 || true
 sleep 2
 shoot shot-7b-scrolled.png || FAILED=1
@@ -599,36 +619,14 @@ cp shot-7b-scrolled.png docs/screenshots/editor-timeline-scrolled.png 2>/dev/nul
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
-# The row keeps whatever scroll position earlier steps left it at, and neither a fixed coordinate nor
-# a tap on the label alone was reliable: the label can sit off the visible edge. Scroll towards the
-# row's start until the dump actually carries the cell, then tap the centre of the bounds the dump
-# reports for it, which is the cell itself and not an assumed position.
-SAVE_X=0
-SAVE_Y=0
-for attempt in 1 2 3; do
-  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-  NODE=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep 'text="احفظ"' | head -1)
-  if [ -n "$NODE" ]; then
-    BOUNDS=$(echo "$NODE" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"')
-    X1=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1/')
-    Y1=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\2/')
-    X2=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\3/')
-    Y2=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
-    if [ -n "$X1" ] && [ "$X1" -ge 0 ] && [ "$X2" -le 1080 ]; then
-      SAVE_X=$(( (X1 + X2) / 2 ))
-      SAVE_Y=$(( (Y1 + Y2) / 2 ))
-      echo "save cell found on attempt $attempt at $SAVE_X,$SAVE_Y bounds=$BOUNDS"
-      break
-    fi
-  fi
-  adb shell input swipe 200 2241 950 2241 500 || true
-  sleep 2
-done
-if [ "$SAVE_X" -gt 0 ]; then
-  adb shell input tap "$SAVE_X" "$SAVE_Y" || true
-else
-  echo "::warning::the save cell was never on screen"
-fi
+# The row keeps whatever scroll position earlier steps left it at, and a label that is off the
+# visible edge is reported by uiautomator with clamped bounds, so tapping it lands on a neighbour.
+# Two swipes towards the row's start put the first cells on screen, then the label is tapped.
+adb shell input swipe 200 2241 950 2241 500 || true
+sleep 2
+adb shell input swipe 200 2241 950 2241 500 || true
+sleep 2
+tap_text "احفظ" || true
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
 sleep 3
