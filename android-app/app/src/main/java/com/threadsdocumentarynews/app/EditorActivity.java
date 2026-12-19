@@ -2239,7 +2239,7 @@ public final class EditorActivity extends Activity {
                 canvas.drawText(text, left, baseline, labelPaint);
                 if (dots && ms + step <= total) {
                     float mid = width * ((ms + step / 2f) / (float) total);
-                    canvas.drawCircle(mid, baseline - dp(3.5f), dp(1.3f), dotPaint);
+                    canvas.drawCircle(mid, baseline - dp(4), Math.max(1f, dp(1)), dotPaint);
                 }
             }
         }
