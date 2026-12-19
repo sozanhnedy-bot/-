@@ -131,6 +131,12 @@ jobs:
           set -euo pipefail
           APK=android-app/app/build/outputs/apk/release/app-release.apk
           test -f "$APK"
+          # The asset's FILE NAME is its download path. The "#label" syntax in gh release create only
+          # changes what the releases page displays, which is how a link ending in
+          # world-news-editor.apk returned 404 at 01:40 while the page showed exactly that name. Copy
+          # the APK to the name we tell him, then publish that file, so the name and the path agree.
+          NAMED=world-news-editor.apk
+          cp "$APK" "$NAMED"
           echo "APK bytes: $(wc -c < "$APK")"
           echo "APK sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
           echo "built from: $(git rev-parse --short HEAD)"
@@ -138,7 +144,7 @@ jobs:
           TAG=apk-latest
           # One moving tag, so the download link never changes and old builds do not pile up.
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$TAG" "$APK#world-news-editor.apk" \
+          gh release create "$TAG" "$NAMED" \
             --title "World News editor" \
             --notes "Release build from main at $(git rev-parse --short HEAD), signed with the release key so it installs over the previous version. Enable install from unknown sources to install it."
 
