@@ -660,6 +660,14 @@ for k in 1 2 3 4 5 6 7; do
 done
 tap_text "‹" || true
 sleep 2
+# The frame that is compared with CapCut has to be the editor with nothing open over it. A sheet
+# left open by the previous step covered the strip in run #231 and the "timeline" frame was the
+# project panel. So: a fresh editor, nothing open, then the shot.
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true >/dev/null 2>&1 || true
+wait_activity EditorActivity || echo "::warning::the editor did not come up for the timeline shot"
+sleep 6
 shoot shot-7a-long.png || FAILED=1
 cp shot-7a-long.png docs/screenshots/editor-timeline-long.png 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py shot-7a-long.png || FAILED=1
@@ -687,6 +695,8 @@ sleep 3
 # The save rows live in the «مشروع» section of the rail, and the rail is the only way in. Tapping
 # the row without opening its section is what made this step report "no such control" while the
 # feature sat there unasked - the app was never told to save anything.
+echo "--- what the rail and the panel hold before the save tap ---"
+texts | head -40
 tap_text "مشروع" || echo "::warning::no مشروع section in the rail"
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || echo "::warning::the save row is not on the مشروع panel"
@@ -824,6 +834,12 @@ sleep 2
 adb shell am start -W -n "$LAUNCHER" --ez starter true >/dev/null 2>&1 || true
 wait_activity EditorActivity || echo "::warning::the editor did not come to the front for the smoothness pass"
 sleep 5
+# The tool row and the section chips only exist while the library panel is open, so open it before
+# measuring - otherwise the swipes measure an empty screen and the chip taps have nothing to hit.
+tap_text "وسائط" || echo "::warning::the library panel did not open; the row may not be on screen"
+sleep 3
+echo "--- what is on screen for the smoothness pass ---"
+texts | head -30
 adb shell dumpsys gfxinfo com.worldnews.newsapp reset >/dev/null 2>&1 || true
 sleep 1
 adb shell input swipe 900 2280 300 2280 200 || true
