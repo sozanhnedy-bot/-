@@ -2303,9 +2303,21 @@ public final class EditorActivity extends Activity {
         return scroller;
     }
 
-    /** The sample still the tiles show: drawn once, fixed, and never a frame of his video. */
+    /**
+     * The sample still the tiles show: one photograph from assets, decoded once, never a frame of
+     * his video. The licence and the source page are in filter_sample_credit.txt beside it.
+     */
     private android.graphics.Bitmap filterSample() {
         if (filterSample != null) return filterSample;
+        try (java.io.InputStream in = getAssets().open("filter_sample.jpg")) {
+            android.graphics.Bitmap loaded = android.graphics.BitmapFactory.decodeStream(in);
+            if (loaded != null) {
+                filterSample = loaded;
+                return loaded;
+            }
+        } catch (Exception ignored) {
+            // Falls through to the drawn sample below rather than leaving the row empty.
+        }
         int width = 192, height = 192;
         android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
