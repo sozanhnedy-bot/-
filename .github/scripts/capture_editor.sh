@@ -698,6 +698,47 @@ sleep 2
 shoot shot-9-open.png || FAILED=1
 cp shot-9-open.png docs/screenshots/editor-project-open.png 2>/dev/null || true
 
+# ---- the image sheet, photographed exactly as it opens ----
+# He said the sheet has boxes above the image box with nothing written on them. This photographs it
+# at 1080x2400 with no typing, then with a description typed, then again with the system font large,
+# and prints every text node in it, so the frame decides what those boxes are.
+echo "== the image sheet as it opens"
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 6
+tap_text "وسائط" || echo "::warning::no وسائط in the rail"
+sleep 4
+shoot shot-img-sheet-1.png || FAILED=1
+cp shot-img-sheet-1.png docs/screenshots/editor-image-sheet-1.png 2>/dev/null || true
+echo "--- every text in the image sheet, before typing ---"
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | sed -n '1,45p' || true
+echo "--- the sheet's own log lines ---"
+adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'build info|image prompt|library' | tail -5 || true
+tap_class "android.widget.EditText" || echo "::warning::no text field in the image sheet"
+sleep 2
+adb shell input text "a%sman%ssitting%son%sa%swooden%schair" || true
+sleep 1
+adb shell input keyevent 111 || true
+sleep 2
+shoot shot-img-sheet-2.png || FAILED=1
+cp shot-img-sheet-2.png docs/screenshots/editor-image-sheet-2.png 2>/dev/null || true
+echo "== the same sheet with the system font set large"
+adb shell settings put system font_scale 1.3 || true
+sleep 2
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 6
+tap_text "وسائط" || echo "::warning::no وسائط in the rail at the large font"
+sleep 4
+shoot shot-img-sheet-3.png || FAILED=1
+cp shot-img-sheet-3.png docs/screenshots/editor-image-sheet-3.png 2>/dev/null || true
+adb shell settings put system font_scale 1.0 || true
+
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
 tap_text "الخلفية" || true
