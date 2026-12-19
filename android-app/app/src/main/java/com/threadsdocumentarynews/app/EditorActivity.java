@@ -198,6 +198,7 @@ public final class EditorActivity extends Activity {
     private List<Float> undoZooms;
     private List<String> undoFilters;
     private FrameLayout previewFrame;
+    private LinearLayout previewHolder;
     private String lowerThird = "";
     private VideoView previewVideo;
     private FrameLayout playerWindow;
@@ -1008,8 +1009,16 @@ public final class EditorActivity extends Activity {
             libraryBody.setText("خلفية الفيديو، والتراكب فوقها.");
             addPickRow("الاستوديو القديم", () -> startActivity(new Intent(EditorActivity.this, PortalActivity.class)), "");
             addPickRow("التراكب: صورة فوق الفيديو", () -> showSection("التراكب"), "");
-            addPickRow("خلفية سادة", () -> { cardVisible = false; status("الكارت مقفول: الخلفية هي المقطع نفسه."); }, "");
-            addPickRow("رجّع الكارت", () -> { cardVisible = true; status("الكارت رجع في التصدير."); }, "");
+            // These two set the flag but used to leave the overlay as it was, so the card stayed on
+            // the stage until something else repainted it. They go through the switch that repaints.
+            addPickRow("خلفية سادة", () -> {
+                if (cardVisible) toggleCardVisible();
+                else status("الكارت مقفول بالفعل: الخلفية هي المقطع نفسه.");
+            }, "");
+            addPickRow("رجّع الكارت", () -> {
+                if (!cardVisible) toggleCardVisible();
+                else status("الكارت ظاهر بالفعل.");
+            }, "");
         } else if ("التراكب".equals(section)) {
             // A layer over the clip: an image laid on the video, moved and scaled by hand. The export
             // composites it on the same canvas as the card, so what is placed here is what comes out.
@@ -1904,6 +1913,32 @@ public final class EditorActivity extends Activity {
         if (libraryBody != null) libraryBody.setText(text.toString().trim());
     }
 
+    /**
+     * Sizes the stage to the project's shape. The holder's own layout only runs when the column
+     * changes size, so changing the ratio left the stage at the old shape until something else
+     * forced a layout: the chip said 1080x1920 while the picture still sat in a 16:9 frame.
+     * Both the layout listener and setRatio call this, so the chip and the stage always agree.
+     */
+    private void applyStageSize() {
+        if (previewHolder == null || previewFrame == null) return;
+        int availableWidth = previewHolder.getWidth();
+        int availableHeight = previewHolder.getHeight();
+        if (availableWidth <= 0 || availableHeight <= 0) return;
+        if (outputW <= 0 || outputH <= 0) return;
+        float ratio = (float) outputW / (float) outputH;
+        int width = Math.min(availableWidth, Math.round(availableHeight * ratio));
+        int height = Math.round(width / ratio);
+        android.view.ViewGroup.LayoutParams params = previewFrame.getLayoutParams();
+        if (params == null) return;
+        if (params.width != width || params.height != height) {
+            params.width = width;
+            params.height = height;
+            previewFrame.setLayoutParams(params);
+        }
+        previewFrame.requestLayout();
+        previewFrame.invalidate();
+    }
+
     private LinearLayout buildPreviewColumn() {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
@@ -1943,6 +1978,7 @@ public final class EditorActivity extends Activity {
         timeReadout = new TextView(this);
 
         LinearLayout frameHolder = new LinearLayout(this);
+        previewHolder = frameHolder;
         frameHolder.setOrientation(LinearLayout.HORIZONTAL);
         frameHolder.setGravity(Gravity.CENTER);
         // Black around the picture, always: an empty project is a black screen with the clip in it,
@@ -1953,20 +1989,7 @@ public final class EditorActivity extends Activity {
         // AT_MOST inside a centred holder, so the stage measures to the project's shape.
         frameHolder.addView(frame, new LinearLayout.LayoutParams(-2, -2));
         column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
-        frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            int availableWidth = r - l;
-            int availableHeight = b - t;
-            if (availableWidth <= 0 || availableHeight <= 0) return;
-            float ratio = (float) outputW / (float) outputH;
-            int width = Math.min(availableWidth, Math.round(availableHeight * ratio));
-            int height = Math.round(width / ratio);
-            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) frame.getLayoutParams();
-            if (params.width != width || params.height != height) {
-                params.width = width;
-                params.height = height;
-                frame.setLayoutParams(params);
-            }
-        });
+        frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> applyStageSize());
 
 
         LinearLayout transport = new LinearLayout(this);
@@ -2166,6 +2189,10 @@ public final class EditorActivity extends Activity {
         outputW = RATIO_SIZES[index][0];
         outputH = RATIO_SIZES[index][1];
         updateInfoLine();
+        // The stage takes the project's shape, so a ratio change has to resize it here: waiting for
+        // the column to lay out again left the picture in the old frame with the chip already new.
+        applyStageSize();
+        if (cardOverlay != null) cardOverlay.invalidate();
         renderPropTab("فيديو");
         status("المقاس بقى " + outputW + "×" + outputH + "، والتصدير هيكتب بالمقاس ده.");
     }
