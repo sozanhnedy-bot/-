@@ -199,6 +199,10 @@ public final class EditorActivity extends Activity {
     private List<String> undoFilters;
     private FrameLayout previewFrame;
     private LinearLayout previewHolder;
+    private android.widget.HorizontalScrollView timelineScroller;
+    private LinearLayout timelineContent;
+    private View timelineStripArea;
+    private TextView timelineAddTile;
     private String lowerThird = "";
     private VideoView previewVideo;
     private FrameLayout playerWindow;
@@ -2637,6 +2641,25 @@ public final class EditorActivity extends Activity {
      * which is what its own listing screenshots show; the spacing is worked out from how much time
      * the strip is showing, so zooming out thins the labels out and zooming in brings a dot grid in.
      */
+    /**
+     * The one number the ruler and the strip both use. Zoom multiplies this and nothing else, so the
+     * two cannot drift apart: a second is always this many pixels on both.
+     */
+    private float timelinePxPerSecond() {
+        return dp(90) * Math.max(0.25f, timelineZoom);
+    }
+
+    /** The gap at each end of the strip, so the first and last labels are not cut by the edge. */
+    private int timelineInset() { return dp(16); }
+
+    /** Width of the ruler-and-clips content: the whole timeline at that scale, plus the two insets. */
+    private int timelineContentWidth() {
+        long total = Math.max(totalTimelineMs(), 1000L);
+        int width = Math.round(total / 1000f * timelinePxPerSecond()) + timelineInset() * 2;
+        int visible = timelineStripArea == null ? 0 : timelineStripArea.getWidth();
+        return Math.max(width, visible);
+    }
+
     private final class RulerView extends View {
         private final android.graphics.Paint labelPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
@@ -2654,7 +2677,10 @@ public final class EditorActivity extends Activity {
             int height = getHeight();
             long total = totalTimelineMs();
             if (width <= 0 || height <= 0 || total <= 0) return;
-            float pxPerSecond = width / (total / 1000f);
+            // The same inset the clips get, so zero on the ruler is the strip's first pixel of time.
+            int inset = timelineInset();
+            int span = Math.max(1, width - inset * 2);
+            float pxPerSecond = span / (total / 1000f);
             long[] steps = {1000L, 2000L, 5000L, 10000L, 15000L, 30000L, 60000L, 120000L};
             long step = steps[steps.length - 1];
             for (long candidate : steps) {
@@ -2663,13 +2689,14 @@ public final class EditorActivity extends Activity {
             boolean dots = pxPerSecond * (step / 1000f) >= dp(92);
             float baseline = height - dp(3);
             for (long ms = 0; ms <= total; ms += step) {
-                float x = width * (ms / (float) total);
+                float x = inset + span * (ms / (float) total);
                 String text = timecode(ms);
                 float textWidth = labelPaint.measureText(text);
-                float left = Math.min(Math.max(x - textWidth / 2f, 0f), width - textWidth);
-                canvas.drawText(text, left, baseline, labelPaint);
+                // No clamping: the inset already leaves room for half a label at each end, and
+                // clamping was what made the end labels' centres disagree with their own ticks.
+                canvas.drawText(text, x - textWidth / 2f, baseline, labelPaint);
                 if (dots && ms + step <= total) {
-                    float mid = width * ((ms + step / 2f) / (float) total);
+                    float mid = inset + span * ((ms + step / 2f) / (float) total);
                     canvas.drawCircle(mid, baseline - dp(4), Math.max(1f, dp(1)), dotPaint);
                 }
             }
@@ -2684,38 +2711,58 @@ public final class EditorActivity extends Activity {
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(dp(10), dp(5), dp(10), dp(7));
 
-        // The ruler is drawn, not a pair of labels: a label every couple of seconds with a dot
-        // between them, which is the shape CapCut's own screenshots show. The labels thin out when
-        // the strip covers more time and a dot grid appears when it covers less - that part is our
-        // choice, recorded in the map as ours rather than theirs.
-        LinearLayout ruler = new LinearLayout(this);
-        ruler.setOrientation(LinearLayout.HORIZONTAL);
-        ruler.setGravity(Gravity.CENTER_VERTICAL);
-        timeStartLabel = new TextView(this);
-        timeEndLabel = new TextView(this);
-        timeStartLabel.setVisibility(View.GONE);
-        timeEndLabel.setVisibility(View.GONE);
-        ruler.addView(timeStartLabel, new LinearLayout.LayoutParams(0, 0));
-        ruler.addView(timeEndLabel, new LinearLayout.LayoutParams(0, 0));
-        rulerView = new RulerView(this);
-        ruler.addView(rulerView, new LinearLayout.LayoutParams(-1, -1));
-        column.addView(ruler, new LinearLayout.LayoutParams(-1, dp(16)));
-
+        // The ruler and the clips are one piece of content inside one scroller: the same origin and
+        // the same scroll offset, so a label always sits over the time it names. Two separate views
+        // looked right at rest and drifted apart the moment the strip moved.
         FrameLayout stripArea = new FrameLayout(this);
+        timelineStripArea = stripArea;
+
+        timelineScroller = new android.widget.HorizontalScrollView(this);
+        timelineScroller.setHorizontalScrollBarEnabled(false);
+        timelineScroller.setFillViewport(true);
+
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        // Left to right whatever the phone's language is: a ruler that reads right to left and a
+        // strip that lays out right to left cannot share one origin.
+        content.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        timelineContent = content;
+
+        rulerView = new RulerView(this);
+        content.addView(rulerView, new LinearLayout.LayoutParams(-1, dp(16)));
+
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        row.setPadding(timelineInset(), 0, timelineInset(), 0);
         clipRow = row;
-        stripArea.addView(row, new FrameLayout.LayoutParams(-1, dp(62)));
+        content.addView(row, new LinearLayout.LayoutParams(-1, dp(62)));
+
+        timelineScroller.addView(content, new FrameLayout.LayoutParams(-2, -2));
+        stripArea.addView(timelineScroller, new FrameLayout.LayoutParams(-1, dp(78)));
 
         View playhead = new View(this);
         playheadView = playhead;
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
-        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(62));
+        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(78));
         playheadParams.gravity = Gravity.TOP | Gravity.RIGHT;
         stripArea.addView(playhead, playheadParams);
 
-        column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(62)));
+        // The add tile is fixed at the strip's end and outside the scrolling content: inside it, it
+        // pushed every clip along by its own width, which is why zero and the first clip disagreed.
+        timelineAddTile = new TextView(this);
+        timelineAddTile.setText("+");
+        timelineAddTile.setTextColor(WHITE);
+        timelineAddTile.setTextSize(24);
+        timelineAddTile.setGravity(Gravity.CENTER);
+        timelineAddTile.setBackground(round(CHROME, 7));
+        timelineAddTile.setOnClickListener(v -> openPicker());
+        FrameLayout.LayoutParams addTileParams = new FrameLayout.LayoutParams(dp(48), dp(52));
+        addTileParams.gravity = Gravity.END | Gravity.CENTER_VERTICAL;
+        stripArea.addView(timelineAddTile, addTileParams);
+
+        column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(78)));
 
         // The overlay layer's own row sits UNDER the main strip, as he described it: the picture
         // track first, then whatever is laid over it.
@@ -3971,6 +4018,14 @@ public final class EditorActivity extends Activity {
         normaliseClipLists();
         if (clipRow == null) return;
         clipRow.removeAllViews();
+        int timelineWidth = timelineContentWidth();
+        if (timelineContent != null) {
+            android.view.ViewGroup.LayoutParams contentParams = timelineContent.getLayoutParams();
+            if (contentParams != null && contentParams.width != timelineWidth) {
+                contentParams.width = timelineWidth;
+                timelineContent.setLayoutParams(contentParams);
+            }
+        }
         if (clips.isEmpty()) {
             // An empty strip has to LOOK empty: a hint that reads as a placeholder, not as a clip.
             TextView hint = new TextView(this);
@@ -4098,24 +4153,14 @@ public final class EditorActivity extends Activity {
                 showSection("قص");
                 return true;
             });
-            float share = clipDurationMs(i) / (float) totalMs;
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    0, dp(56), Math.max(0.25f, share * 3f / timelineZoom));
+            // Width from the same scale as the ruler: seconds x px/s, not a share of whatever space
+            // the add tile left over. That is what made the clip cover 2.7s on a 3.0s badge.
+            int chipWidth = Math.max(dp(28), Math.round(clipDurationMs(i) / 1000f * timelinePxPerSecond()));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(chipWidth, dp(56));
             lp.setMargins(dp(2), 0, dp(2), 0);
             clipRow.addView(chip, lp);
         }
 
-        // The «+» tile at the end of the strip, as in his picture.
-        TextView addTile = new TextView(this);
-        addTile.setText("+");
-        addTile.setTextColor(WHITE);
-        addTile.setTextSize(24);
-        addTile.setGravity(Gravity.CENTER);
-        addTile.setBackground(round(INERT, 7));
-        addTile.setOnClickListener(v -> openPicker());
-        LinearLayout.LayoutParams addParams = new LinearLayout.LayoutParams(dp(52), dp(56));
-        addParams.setMargins(dp(4), 0, dp(2), 0);
-        clipRow.addView(addTile, addParams);
         renderOverlayRow();
         updateInfoLine();
         updateTimeReadout();
