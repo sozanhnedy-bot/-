@@ -537,6 +537,12 @@ tap_text "فلاتر" || true
 sleep 3
 shoot shot-6-filters.png || FAILED=1
 cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
+# The filter tiles sit below the blend and rotation rows in the same sheet, so the first frame shows
+# the rows and not the tiles. Scroll the sheet up once and take a second frame.
+adb shell input swipe 540 2000 540 1350 400 || true
+sleep 2
+shoot shot-6b-filters-tiles.png || FAILED=1
+cp shot-6b-filters-tiles.png docs/screenshots/editor-filters-tiles.png 2>/dev/null || true
 # The sheet has its own back chevron; the system back key did not close it, so every later tap was
 # landing on the sheet instead of the tool row underneath.
 tap_text "‹" || true
