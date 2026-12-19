@@ -548,22 +548,27 @@ sleep 2
 # (with the card on, the card's own backdrop covers the canvas), and the project ratio must differ
 # from the clip's, so the landscape clip is letterboxed inside the frame.
 echo "--- canvas around the picture ---"
-# The tool row scrolls sideways and the save cell made it longer, so الخلفية can sit past the right
-# edge: the tap then landed on whatever was under that x and the sheet that opened had no card rows.
-# Swipe the row to its end first, then tap the cell by its text.
-adb shell input swipe 950 2241 150 2241 300 || true
-sleep 2
-tap_text "الخلفية" || true
-sleep 2
-tap_text "خلفية سادة" || true
-sleep 2
-tap_text "‹" || true
-sleep 2
+# The card switch lives behind a sheet on a row that scrolls, and tapping it by text stopped landing
+# once the row grew: the report said "no control with the text خلفية سادة on screen". The editor
+# takes the card state at launch, so this step starts a clean editor with no card at all and changes
+# only the project ratio, which is a chip in the top bar and always on screen.
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+for i in $(seq 1 20); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then
+    echo "canvas step: the clip landed after ${i}0s"
+    break
+  fi
+  sleep 3
+done
+sleep 8
 # The chip in the top bar prints the size and cycles the ratio on a tap. It is drawn but never
 # appears in the uiautomator text dump, so it is tapped at its coordinates: 780,200 is its centre on
-# this 1080x2400 screen. Four taps, one frame each, with the status line written into the report
+# this 1080x2400 screen. Three taps, one frame each, with the status line written into the report
 # after every tap: the cycle order is not trusted here, the picture decides which frame to use.
-for n in 1 2 3 4; do
+for n in 1 2 3; do
   adb shell input tap 780 200 || true
   sleep 2
   shoot "shot-7-canvas-$n.png" || FAILED=1
@@ -573,14 +578,13 @@ for n in 1 2 3 4; do
   adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[0-9]*×[0-9]*"' | head -3 || true
   adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المقاس بقى [^<"]*' | head -2 || true
 done
-cp shot-7-canvas-4.png docs/screenshots/editor-canvas.png 2>/dev/null || true
+cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 
 # ---- the project file: save it, kill the app, open it back ----
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
-adb shell input swipe 950 2241 150 2241 300 || true
-sleep 2
+# احفظ is the first cell of the row now, so it is on screen without scrolling.
 tap_text "احفظ" || true
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
@@ -588,9 +592,13 @@ sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
 echo "saved files on the device:"
-adb shell ls -l /sdcard/Download 2>&1 | head -20 || true
-adb shell ls -l "/sdcard/Download/World News" 2>&1 | head -10 || true
-adb shell ls -l "/storage/emulated/0/Download/World News" 2>&1 | head -10 || true
+# The whole command goes to adb as one quoted string: without that the space in the folder name
+# split it into two paths and ls said "no such file" for a folder that was there.
+adb shell 'ls -l /sdcard/Download' 2>&1 | head -20 || true
+adb shell 'ls -l "/sdcard/Download/World News"' 2>&1 | head -10 || true
+adb shell 'ls -l "/storage/emulated/0/Download/World News"' 2>&1 | head -10 || true
+echo "what MediaStore says about saved projects:"
+adb shell 'content query --uri content://media/external/downloads --projection _display_name:relative_path' 2>&1 | grep -i 'مشروع\|project\|json' | head -10 || true
 tap_text "‹" || true
 sleep 2
 shoot shot-8-save.png || FAILED=1
