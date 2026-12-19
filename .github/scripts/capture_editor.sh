@@ -584,11 +584,15 @@ cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
-# The row keeps whatever scroll position earlier steps left it at, and it was left at its end with
-# احفظ half off the left edge, so the tap never landed. Scroll back to the start first.
+# The row keeps whatever scroll position earlier steps left it at, and tapping the cell by its text
+# kept missing. Scroll back to the start, write down which cells the dump can see, then tap the first
+# cell by position: the save cell is first, so a scrolling row cannot move the target.
 adb shell input swipe 200 2241 950 2241 400 || true
 sleep 2
-tap_text "احفظ" || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+echo "tool row cells the dump can see:"
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | grep -E 'احفظ|قص|فلاتر|ضبط|انتقالات|صوتيات|قوالب|الخلفية|ملصقات|نسبة' | head -12 || true
+adb shell input tap 110 2241 || true
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
 sleep 3
