@@ -483,16 +483,10 @@ public final class EditorActivity extends Activity {
         // chip, with the same gap between them.
         // Air between the three rows. He asked for them spread out and a 3dp gap reads as one block
         // of buttons, which is exactly what he complained about twice.
-        LinearLayout.LayoutParams firstAdd = new LinearLayout.LayoutParams(-1, dp(40));
-        firstAdd.setMargins(0, dp(8), 0, 0);
-        root.addView(buildAddRow("إضافة صوت", "صوتيات"), firstAdd);
-        LinearLayout.LayoutParams addGap = new LinearLayout.LayoutParams(-1, dp(12));
-        root.addView(new View(this), addGap);
-        root.addView(buildAddRow("إضافة نص", "نصوص"), new LinearLayout.LayoutParams(-1, dp(40)));
-        LinearLayout.LayoutParams addGap2 = new LinearLayout.LayoutParams(-1, dp(12));
-        root.addView(new View(this), addGap2);
-        root.addView(buildAddRow("إضافة كارت", "الكارت"), new LinearLayout.LayoutParams(-1, dp(40)));
-        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.13f));
+        // The three full-width add rows are gone. CapCut has no such rows: sound, text and the card
+        // are cells in the tool row, which is where they are now. The strip keeps the full width
+        // they used to take, and the tool row is the only thing between the timeline and the edge.
+        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.155f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
         sheetScrim = new FrameLayout(this);
@@ -658,14 +652,19 @@ public final class EditorActivity extends Activity {
                     {"\u21AA", "احفظ"},
                     {"\u2702", "قص"}, {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
                     {"\u21C4", "انتقالات"}, {"\u266A", "صوتيات"}, {"\u25A4", "قوالب"},
-                    {"\u25A8", "الخلفية"}};
-            targets = new String[]{"مشروع", "قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب", "الخلفية"};
+                    {"\u25A8", "الخلفية"}, {"T", "نصوص"}, {"\u25A9", "الكارت"}};
+            targets = new String[]{"مشروع", "قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب",
+                    "الخلفية", "نصوص", "الكارت"};
         } else {
+            // «نصوص», «صوتيات» and «الكارت» used to be three full-width rows above this one. They are
+            // cells here now, in the same order CapCut gives them: text, audio, then the card.
             cells = new String[][]{
                     {"\u21AA", "احفظ"},
                     {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
-                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}};
-            targets = new String[]{"مشروع", "التراكب", "وسائط", "الشات", "ضبط", "الخلفية"};
+                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"},
+                    {"T", "نصوص"}, {"\u266A", "صوتيات"}, {"\u25A9", "الكارت"}};
+            targets = new String[]{"مشروع", "التراكب", "وسائط", "الشات", "ضبط", "الخلفية",
+                    "نصوص", "صوتيات", "الكارت"};
         }
         for (int t = 0; t < cells.length; t++) {
             final String section = targets[t];
@@ -836,25 +835,21 @@ public final class EditorActivity extends Activity {
         close.setOnClickListener(v -> openChatScreen());
         bar.addView(close, new LinearLayout.LayoutParams(dp(38), dp(36)));
 
-        Button search = inert("\u2315", 18);
-        search.setOnClickListener(v -> openPicker());
-        LinearLayout.LayoutParams searchParams = new LinearLayout.LayoutParams(dp(38), dp(36));
-        searchParams.setMargins(0, 0, dp(4), 0);
-        bar.addView(search, searchParams);
+        // The magnifier and the ratio chip are off the top bar. CapCut adds media from the «+» on the
+        // strip and keeps the ratio in the canvas menu, so both live there now: the «+» opens the
+        // picker, and the ratio sits in the overflow beside the settings and the build stamp.
+        Button overflow = inert("\u22EE", 18);
+        overflow.setContentDescription("المزيد: النسبة والإعدادات وبصمة البناء");
+        overflow.setOnClickListener(v -> openSheet("المزيد"));
+        LinearLayout.LayoutParams overflowParams = new LinearLayout.LayoutParams(dp(38), dp(36));
+        overflowParams.setMargins(0, 0, dp(4), 0);
+        bar.addView(overflow, overflowParams);
 
         TextView format = new TextView(this);
         formatChip = format;
         ratioChipRef = format;
         format.setText(outputW + "\u00D7" + outputH);
-        format.setOnClickListener(v -> cycleRatio());
-        format.setTextColor(MUTED);
-        format.setTextSize(14);
-        format.setGravity(Gravity.CENTER);
-        format.setBackground(round(INERT, 8));
-        format.setPadding(dp(10), 0, dp(10), 0);
-        LinearLayout.LayoutParams formatParams = new LinearLayout.LayoutParams(-2, dp(30));
-        formatParams.setMargins(dp(4), 0, dp(4), 0);
-        bar.addView(format, formatParams);
+        format.setVisibility(View.GONE);
 
         // The empty middle pushes the pill to the far edge of the row instead of letting a long
         // title squeeze it out.
@@ -1228,6 +1223,14 @@ public final class EditorActivity extends Activity {
                     if (cardOverlay != null) cardOverlay.invalidate();
                 }, "");
             }
+        } else if ("المزيد".equals(section)) {
+            // Everything that has no place on a CapCut surface but cannot disappear: the ratio the
+            // export writes, the app settings, and the build stamp he uses to tell us which build he
+            // is running.
+            libraryBody.setText("النسبة والإعدادات وبصمة البناء. النسبة بتتغير من هنا وبتتكتب في التصدير.");
+            addPickRow("النسبة: " + outputW + "×" + outputH, () -> { cycleRatio(); showSection("المزيد"); }, "");
+            addPickRow("إعدادات التطبيق", () -> showSection("إعدادات"), "");
+            addPickRow(buildInfoLine(), () -> { }, "");
         } else if ("مشروع".equals(section)) {
             libraryBody.setText("المشروع كله في ملف واحد: المقاطع وإعداداتها والكارت والمقاس. الملف بيتحفظ في التنزيلات، ومش بيتشال لما التطبيق يتشال.");
             addPickRow("احفظ المشروع في التنزيلات", this::saveProject, "");
