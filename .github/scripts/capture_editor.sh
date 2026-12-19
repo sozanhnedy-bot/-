@@ -249,8 +249,9 @@ adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI
 echo "--- filters panel ---"
 # Close whatever sheet is open first, then use the row's own label: with a clip selected the row
 # reads فلاتر, not تأثيرات, and a tap on a missing label leaves the previous sheet on screen.
-adb shell input keyevent 4 >/dev/null 2>&1 || true
-sleep 1
+# The chat sheet is still open from the chat section and it covers the tool row, so the tap below
+# found nothing. Back closes the keyboard first and then the sheet, hence three presses.
+for _ in 1 2 3; do adb shell input keyevent 4 >/dev/null 2>&1 || true; sleep 1; done
 tap_text "فلاتر" || true
 sleep 3
 shoot shot-6-filters.png || FAILED=1
