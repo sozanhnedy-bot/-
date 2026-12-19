@@ -60,7 +60,32 @@ jobs:
 
       - name: Build the debug APK the emulator will run
         working-directory: android-app
-        run: ./gradlew --no-daemon assembleDebug
+        env:
+          # The signing key lives in the repository secrets and nowhere else. It used to sit in the
+          # tree with its passwords written as literals in build.gradle, which published the private
+          # key; that file is gone and this is the only way a build gets signed now.
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_FILE: ${{ github.workspace }}/release-signing.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::KEYSTORE_BASE64 is not set; refusing to build an APK that cannot be shipped"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          echo "signing key written: $(wc -c < "$KEYSTORE_FILE") bytes"
+          ./gradlew --no-daemon assembleDebug
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          echo "--- certificate of the APK that will be published ---"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | head -6
+          if "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | grep -qi 'CN=Android Debug'; then
+            echo "::error::the APK is debug-signed; the release key was not applied"
+            exit 1
+          fi
 
       - name: Publish the APK to a release
         env:
