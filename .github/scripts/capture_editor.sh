@@ -584,7 +584,10 @@ cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
-# احفظ is the first cell of the row now, so it is on screen without scrolling.
+# The row keeps whatever scroll position earlier steps left it at, and it was left at its end with
+# احفظ half off the left edge, so the tap never landed. Scroll back to the start first.
+adb shell input swipe 200 2241 950 2241 400 || true
+sleep 2
 tap_text "احفظ" || true
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
