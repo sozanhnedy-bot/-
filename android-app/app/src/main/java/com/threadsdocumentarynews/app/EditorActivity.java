@@ -1067,7 +1067,8 @@ public final class EditorActivity extends Activity {
         libraryControls.removeAllViews();
         libraryBody.setText("");
         if ("وسائط".equals(section)) {
-            updateLibrary();
+            // The grid used to be added before the tabs, so the tabs and chips landed underneath
+            // the thumbnails and the count sat on the picture's edge. Tabs, then chips, then grid.
             LinearLayout tabsRow = new LinearLayout(this);
             tabsRow.setOrientation(LinearLayout.HORIZONTAL);
             final String[] tabs = {"الوسائط", "صور AI"};
@@ -1075,9 +1076,10 @@ public final class EditorActivity extends Activity {
                 Button tabButton = new Button(this);
                 tabButton.setText(tabName);
                 tabButton.setAllCaps(false);
-                tabButton.setTextColor(WHITE);
+                boolean tabOn = tabName.equals(libraryTab);
+                tabButton.setTextColor(tabOn ? ACCENT : MUTED);
                 tabButton.setTextSize(14);
-                tabButton.setBackground(round(tabName.equals(libraryTab) ? GOLD : INERT, 8));
+                tabButton.setBackground(round(tabOn ? INERT : 0x00000000, 8));
                 tabButton.setOnClickListener(v -> { libraryTab = tabName; showSection("وسائط"); });
                 // Height wraps the text: a fixed dp(28) box clipped an Arabic label the moment the
                 // system font was larger than the emulator's.
@@ -1097,9 +1099,10 @@ public final class EditorActivity extends Activity {
                 Button chipButton = new Button(this);
                 chipButton.setText(chipName);
                 chipButton.setAllCaps(false);
-                chipButton.setTextColor(WHITE);
+                boolean chipOn = chipName.equals(mediaFilter);
+                chipButton.setTextColor(chipOn ? ACCENT : MUTED);
                 chipButton.setTextSize(13);
-                chipButton.setBackground(round(chipName.equals(mediaFilter) ? GOLD : INERT, 7));
+                chipButton.setBackground(round(chipOn ? INERT : 0x00000000, 7));
                 chipButton.setOnClickListener(v -> { mediaFilter = chipName; showSection("وسائط"); });
                 chipButton.setIncludeFontPadding(true);
                 chipButton.setMinHeight(dp(32));
@@ -1109,6 +1112,7 @@ public final class EditorActivity extends Activity {
                 chipsRow.addView(chipButton, chipParams);
             }
             libraryControls.addView(chipsRow);
+            updateLibrary();
 
             // The description field and «اعمل الصورة» used to sit here, in the same sheet as the
             // library. A picture is made in the chat now: this sheet adds pictures, it does not
@@ -2591,13 +2595,21 @@ public final class EditorActivity extends Activity {
         TextView rightSpacer = new TextView(this);
         transport.addView(rightSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
 
+        // The readout used to be the last child of the transport row, and at his window width the
+        // row ran out of room: it showed «0 / 00:03» with the leading digits off the left edge. It
+        // has its own line now, which is also where the reference puts the timecode.
         TextView transportInfo = new TextView(this);
-        transportInfo.setText("00:00");
+        transportInfo.setText("00:00 / 00:00");
         transportInfo.setTextColor(MUTED);
-        transportInfo.setTextSize(14);
-        transportInfo.setGravity(Gravity.CENTER);
+        transportInfo.setTextSize(13);
+        transportInfo.setSingleLine(true);
+        transportInfo.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         transportTime = transportInfo;
-        transport.addView(transportInfo, new LinearLayout.LayoutParams(-2, -2));
+        LinearLayout timeRow = new LinearLayout(this);
+        timeRow.setOrientation(LinearLayout.HORIZONTAL);
+        timeRow.setPadding(dp(4), 0, dp(4), 0);
+        timeRow.addView(transportInfo, new LinearLayout.LayoutParams(-1, -2));
+        column.addView(timeRow, new LinearLayout.LayoutParams(-1, dp(18)));
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
@@ -4491,7 +4503,11 @@ public final class EditorActivity extends Activity {
             if ("فيديو".equals(mediaFilter) && !isVideo) continue;
             if ("صور".equals(mediaFilter) && isVideo) continue;
             FrameLayout cardView = new FrameLayout(this);
-            cardView.setBackground(round(i == selectedClip ? GOLD : INERT, 8));
+            // Quiet panel, and the accent only as an outline on the selected one: three flat blue
+            // blocks in one panel left nothing for the eye to land on.
+            GradientDrawable cardBg = round(CHROME, 8);
+            cardBg.setStroke(dp(i == selectedClip ? 2 : 1), i == selectedClip ? ACCENT : 0x33FFFFFF);
+            cardView.setBackground(cardBg);
             ImageView thumb = new ImageView(this);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
             try {
