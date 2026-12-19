@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     121214cc2d991689eaf44c1199b8c3c9d85a2272b3d277777851ce5bd1041d06
-APK sha256 on device: 121214cc2d991689eaf44c1199b8c3c9d85a2272b3d277777851ce5bd1041d06
+APK sha256 built:     60fbeb8ef5372eb22cfab7dc1af4b353e6f8ac32191518b4e6aff5f4f9b30c62
+APK sha256 on device: 60fbeb8ef5372eb22cfab7dc1af4b353e6f8ac32191518b4e6aff5f4f9b30c62
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 5453
-WaitTime: 5458
+TotalTime: 4078
+WaitTime: 4088
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (133252 bytes)
+captured shot-1-launch.png on attempt 1 (133239 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -43,8 +43,8 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 3025
-WaitTime: 3161
+TotalTime: 2078
+WaitTime: 2163
 Complete
 tapping android.widget.EditText at 445,426
 tapping ابعت at 917,426
@@ -93,72 +93,72 @@ tapping ابعت at 917,426
 الشات
 ⚙
 إعدادات
-captured shot-7-home-chat.png on attempt 1 (202307 bytes)
+captured shot-7-home-chat.png on attempt 1 (197271 bytes)
 == chat: a typed order
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 1827
-WaitTime: 1878
+TotalTime: 1543
+WaitTime: 1550
 Complete
 tapping الشات at 208,1351
 tapping أفكار مدعوم بالذكاء الاصطناعي at 541,2243
-tapping android.widget.EditText at 617,721
-tapping ابعت at 617,853
+tapping android.widget.EditText at 617,753
+tapping ابعت at 617,885
 --- chat texts after a further 25s ---
+الأداة دي بتكتبلك سكريبت جاهز ومنظم للفيديو بتاعك في ثواني.
 
 بكتب…
 
-القاهرة بالليل ليها سحر تاني بيبدأ مع غروب الشمس وأنوار النيل.
-الممشى السياحي على النيل بيستقبل العائلات والشباب عشان يستمتعوا بالهواء الهادي ومنظر المراكب.
-منطقة المعز وخان الخليلي بتنبض بالحياة وسط المباني التاريخية والمقاهي التقليدية اللي بتملاها ريحة البن والشيشة.
-أبراج القاهرة بتتلألأ بالأنوار وبتوفر للزوار فرصة رؤية المدينة كلها من فوق في إضاءة بصرية مميزة.
-شارع الهرم وكورنيش الجيزة بيشهدوا حركة نشطة للمطاعم والعروض الفنية اللي بتعبر عن سهراتها الخاصة.
-القاهرة بتفضل مدينة مش بتنام، وكل زاوية فيها بتحكي حكاية جديدة كل ما الليل بيقرب.
+القاهرة بالليل ليها سحر تاني بيبان مع إضاءة الشوارع والمباني التاريخية.
+الممشى السياحي على النيل بيستقبل زواره في جو هادي بعيد عن زحمة وصخب النهار.
+المقاهي والثقافات المختلفة في وسط البلد بتجمع الناس على السمر والمزيكا.
+المناطق التاريخية زي المعز والحسين بتعيش حالة خاصة من الجمال مع نسيم الليل.
+القاهرة بتفضل مدينة بتنبض بالحياة في كل وقت وبكل تفصيلة فيها.
 write a short script about Cairo at night
 ابعت
 🎤 اتكلم
 --- chat texts after a further 30s ---
+الأداة دي بتكتبلك سكريبت جاهز ومنظم للفيديو بتاعك في ثواني.
 
 بكتب…
 
-القاهرة بالليل ليها سحر تاني بيبدأ مع غروب الشمس وأنوار النيل.
-الممشى السياحي على النيل بيستقبل العائلات والشباب عشان يستمتعوا بالهواء الهادي ومنظر المراكب.
-منطقة المعز وخان الخليلي بتنبض بالحياة وسط المباني التاريخية والمقاهي التقليدية اللي بتملاها ريحة البن والشيشة.
-أبراج القاهرة بتتلألأ بالأنوار وبتوفر للزوار فرصة رؤية المدينة كلها من فوق في إضاءة بصرية مميزة.
-شارع الهرم وكورنيش الجيزة بيشهدوا حركة نشطة للمطاعم والعروض الفنية اللي بتعبر عن سهراتها الخاصة.
-القاهرة بتفضل مدينة مش بتنام، وكل زاوية فيها بتحكي حكاية جديدة كل ما الليل بيقرب.
+القاهرة بالليل ليها سحر تاني بيبان مع إضاءة الشوارع والمباني التاريخية.
+الممشى السياحي على النيل بيستقبل زواره في جو هادي بعيد عن زحمة وصخب النهار.
+المقاهي والثقافات المختلفة في وسط البلد بتجمع الناس على السمر والمزيكا.
+المناطق التاريخية زي المعز والحسين بتعيش حالة خاصة من الجمال مع نسيم الليل.
+القاهرة بتفضل مدينة بتنبض بالحياة في كل وقت وبكل تفصيلة فيها.
 write a short script about Cairo at night
 ابعت
 🎤 اتكلم
 --- chat texts after a further 30s ---
+الأداة دي بتكتبلك سكريبت جاهز ومنظم للفيديو بتاعك في ثواني.
 
 بكتب…
 
-القاهرة بالليل ليها سحر تاني بيبدأ مع غروب الشمس وأنوار النيل.
-الممشى السياحي على النيل بيستقبل العائلات والشباب عشان يستمتعوا بالهواء الهادي ومنظر المراكب.
-منطقة المعز وخان الخليلي بتنبض بالحياة وسط المباني التاريخية والمقاهي التقليدية اللي بتملاها ريحة البن والشيشة.
-أبراج القاهرة بتتلألأ بالأنوار وبتوفر للزوار فرصة رؤية المدينة كلها من فوق في إضاءة بصرية مميزة.
-شارع الهرم وكورنيش الجيزة بيشهدوا حركة نشطة للمطاعم والعروض الفنية اللي بتعبر عن سهراتها الخاصة.
-القاهرة بتفضل مدينة مش بتنام، وكل زاوية فيها بتحكي حكاية جديدة كل ما الليل بيقرب.
+القاهرة بالليل ليها سحر تاني بيبان مع إضاءة الشوارع والمباني التاريخية.
+الممشى السياحي على النيل بيستقبل زواره في جو هادي بعيد عن زحمة وصخب النهار.
+المقاهي والثقافات المختلفة في وسط البلد بتجمع الناس على السمر والمزيكا.
+المناطق التاريخية زي المعز والحسين بتعيش حالة خاصة من الجمال مع نسيم الليل.
+القاهرة بتفضل مدينة بتنبض بالحياة في كل وقت وبكل تفصيلة فيها.
 write a short script about Cairo at night
 ابعت
 🎤 اتكلم
 --- chat texts after a further 30s ---
+الأداة دي بتكتبلك سكريبت جاهز ومنظم للفيديو بتاعك في ثواني.
 
 بكتب…
 
-القاهرة بالليل ليها سحر تاني بيبدأ مع غروب الشمس وأنوار النيل.
-الممشى السياحي على النيل بيستقبل العائلات والشباب عشان يستمتعوا بالهواء الهادي ومنظر المراكب.
-منطقة المعز وخان الخليلي بتنبض بالحياة وسط المباني التاريخية والمقاهي التقليدية اللي بتملاها ريحة البن والشيشة.
-أبراج القاهرة بتتلألأ بالأنوار وبتوفر للزوار فرصة رؤية المدينة كلها من فوق في إضاءة بصرية مميزة.
-شارع الهرم وكورنيش الجيزة بيشهدوا حركة نشطة للمطاعم والعروض الفنية اللي بتعبر عن سهراتها الخاصة.
-القاهرة بتفضل مدينة مش بتنام، وكل زاوية فيها بتحكي حكاية جديدة كل ما الليل بيقرب.
+القاهرة بالليل ليها سحر تاني بيبان مع إضاءة الشوارع والمباني التاريخية.
+الممشى السياحي على النيل بيستقبل زواره في جو هادي بعيد عن زحمة وصخب النهار.
+المقاهي والثقافات المختلفة في وسط البلد بتجمع الناس على السمر والمزيكا.
+المناطق التاريخية زي المعز والحسين بتعيش حالة خاصة من الجمال مع نسيم الليل.
+القاهرة بتفضل مدينة بتنبض بالحياة في كل وقت وبكل تفصيلة فيها.
 write a short script about Cairo at night
 ابعت
 🎤 اتكلم
-captured shot-6-chat.png on attempt 1 (283782 bytes)
+captured shot-6-chat.png on attempt 1 (245609 bytes)
 --- chat texts on screen ---
 ✕
 ⌕
@@ -191,62 +191,62 @@ captured shot-6-chat.png on attempt 1 (283782 bytes)
 
 بفكر…
 
-الأداة دي بتكتب لك سكريبت احترافي وقصير عن القاهرة بالليل وبتقسّمه على المشاهد فوراً.
+الأداة دي بتكتبلك سكريبت جاهز ومنظم للفيديو بتاعك في ثواني.
 
 بكتب…
 
-القاهرة بالليل ليها سحر تاني بيبدأ مع غروب الشمس وأنوار النيل.
-الممشى السياحي على النيل بيستقبل العائلات والشباب عشان يستمتعوا بالهواء الهادي ومنظر المراكب.
-منطقة المعز وخان الخليلي بتنبض بالحياة وسط المباني التاريخية والمقاهي التقليدية اللي بتملاها ريحة البن والشيشة.
-أبراج القاهرة بتتلألأ بالأنوار وبتوفر للزوار فرصة رؤية المدينة كلها من فوق في إضاءة بصرية مميزة.
-شارع الهرم وكورنيش الجيزة بيشهدوا حركة نشطة للمطاعم والعروض الفنية اللي بتعبر عن سهراتها الخاصة.
+القاهرة بالليل ليها سحر تاني بيبان مع إضاءة الشوارع والمباني التاريخية.
+الممشى السياحي على النيل بيستقبل زواره في جو هادي بعيد عن زحمة وصخب النهار.
+المقاهي والثقافات المختلفة في وسط البلد بتجمع الناس على السمر والمزيكا.
+المناطق التاريخية زي المعز والحسين بتعيش حالة خاصة من الجمال مع نسيم الليل.
+القاهرة بتفضل مدينة بتنبض بالحياة في كل وقت وبكل تفصيلة فيها.
 --- ai log lines ---
-12-19 03:06:29.098  6264  6453 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Warning: This debug token is a secret and should not be shared or uploaded to source code.
-12-19 03:06:29.098  6264  6453 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: 
-12-19 03:06:29.098  6264  6453 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Debug Token Guide: https://firebase.google.com/docs/app-check/ios/debug-provider
-12-19 03:06:29.098  6264  6453 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Firebase CLI install instructions: https://firebase.google.com/docs/cli
-12-19 03:06:29.828  6264  6453 W com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Failed to exchange debug token (a936c756-8b74-4a83-8e6c-98dec94b0cc0). If you haven't registered it, you can do so in the Firebase Console: https://console.firebase.google.com/project/world-news-20d48/appcheck/apps?selectedAppId=1:462474056144:android:b61bf865ccf4c6dcc1e9d5
-12-19 03:06:29.830  6264  6445 W GenerativeModel: Error obtaining AppCheck token
-12-19 03:06:29.830  6264  6445 W GenerativeModel: com.google.firebase.FirebaseException: Error returned from API. code: 403 body: App attestation failed.
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck.lambda$getToken$1$com-google-firebase-appcheck-internal-DefaultFirebaseAppCheck(DefaultFirebaseAppCheck.java:217)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: Caused by: com.google.firebase.FirebaseException: Error returned from API. code: 403 body: App attestation failed.
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.makeNetworkRequest(NetworkClient.java:204)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.exchangeAttestationForAppCheckToken(NetworkClient.java:135)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider.lambda$getToken$1$com-google-firebase-appcheck-debug-internal-DebugAppCheckProvider(DebugAppCheckProvider.java:151)
-12-19 03:06:29.830  6264  6445 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider$$ExternalSyntheticLambda4.call(D8$$SyntheticClass:0)
-12-19 03:06:34.332  6264  6458 W com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Failed to exchange debug token (a936c756-8b74-4a83-8e6c-98dec94b0cc0). If you haven't registered it, you can do so in the Firebase Console: https://console.firebase.google.com/project/world-news-20d48/appcheck/apps?selectedAppId=1:462474056144:android:b61bf865ccf4c6dcc1e9d5
-12-19 03:06:34.333  6264  6455 W GenerativeModel: Error obtaining AppCheck token
-12-19 03:06:34.333  6264  6455 W GenerativeModel: com.google.firebase.FirebaseException: Error returned from API. code: 403 body: App attestation failed.
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck.lambda$getToken$1$com-google-firebase-appcheck-internal-DefaultFirebaseAppCheck(DefaultFirebaseAppCheck.java:217)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: Caused by: com.google.firebase.FirebaseException: Error returned from API. code: 403 body: App attestation failed.
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.makeNetworkRequest(NetworkClient.java:204)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.exchangeAttestationForAppCheckToken(NetworkClient.java:135)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider.lambda$getToken$1$com-google-firebase-appcheck-debug-internal-DebugAppCheckProvider(DebugAppCheckProvider.java:151)
-12-19 03:06:34.333  6264  6455 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider$$ExternalSyntheticLambda4.call(D8$$SyntheticClass:0)
-12-19 03:06:55.243  1737  2626 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-19 03:07:27.344  1737  2566 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-19 03:07:59.302  1737  2566 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-19 03:08:17.233  5208  6528 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
-12-19 03:08:17.451   523   620 I RescueParty: Starting to observe: [com.google.android.permissioncontroller], updated namespace: permissions
-12-19 03:08:17.456   523   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.permissioncontroller]
-12-19 03:08:17.514  5208  5279 W GLSUser : [AppCertManager] Exception while requesting key: 
-12-19 03:08:17.514  5208  5279 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
-12-19 03:08:17.514  5208  5279 W GLSUser : Caused by: avvw: Parse Proto Exception.
-12-19 03:08:17.790   523   620 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
-12-19 03:08:17.802   523   551 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
-12-19 03:08:19.211   339   369 I netd    : networkSetPermissionForNetwork(101, 0) <1.27ms>
-logcat-launch.txt: no FATAL EXCEPTION in 3860 log lines.
+12-19 03:33:10.437  6144  6335 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Warning: This debug token is a secret and should not be shared or uploaded to source code.
+12-19 03:33:10.437  6144  6335 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: 
+12-19 03:33:10.437  6144  6335 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Debug Token Guide: https://firebase.google.com/docs/app-check/ios/debug-provider
+12-19 03:33:10.437  6144  6335 D com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Firebase CLI install instructions: https://firebase.google.com/docs/cli
+12-19 03:33:11.437  6144  6340 W com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Failed to exchange debug token (0dad01f7-b451-46fc-8c15-74cb74621224). If you haven't registered it, you can do so in the Firebase Console: https://console.firebase.google.com/project/world-news-20d48/appcheck/apps?selectedAppId=1:462474056144:android:b61bf865ccf4c6dcc1e9d5
+12-19 03:33:11.439  6144  6326 W GenerativeModel: Error obtaining AppCheck token
+12-19 03:33:11.439  6144  6326 W GenerativeModel: com.google.firebase.FirebaseException: Error returned from API. code: 403 body: App attestation failed.
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck.lambda$getToken$1$com-google-firebase-appcheck-internal-DefaultFirebaseAppCheck(DefaultFirebaseAppCheck.java:217)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: Caused by: com.google.firebase.FirebaseException: Error returned from API. code: 403 body: App attestation failed.
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.makeNetworkRequest(NetworkClient.java:204)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.exchangeAttestationForAppCheckToken(NetworkClient.java:135)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider.lambda$getToken$1$com-google-firebase-appcheck-debug-internal-DebugAppCheckProvider(DebugAppCheckProvider.java:151)
+12-19 03:33:11.439  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider$$ExternalSyntheticLambda4.call(D8$$SyntheticClass:0)
+12-19 03:33:12.891  6144  6340 W com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider: Failed to exchange debug token (0dad01f7-b451-46fc-8c15-74cb74621224). If you haven't registered it, you can do so in the Firebase Console: https://console.firebase.google.com/project/world-news-20d48/appcheck/apps?selectedAppId=1:462474056144:android:b61bf865ccf4c6dcc1e9d5
+12-19 03:33:12.903  6144  6326 W GenerativeModel: Error obtaining AppCheck token
+12-19 03:33:12.903  6144  6326 W GenerativeModel: com.google.firebase.FirebaseException: Too many attempts.
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck.lambda$getToken$1$com-google-firebase-appcheck-internal-DefaultFirebaseAppCheck(DefaultFirebaseAppCheck.java:217)
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-19 03:33:12.903  6144  6326 W GenerativeModel: Caused by: com.google.firebase.FirebaseException: Too many attempts.
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.internal.NetworkClient.exchangeAttestationForAppCheckToken(NetworkClient.java:131)
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider.lambda$getToken$1$com-google-firebase-appcheck-debug-internal-DebugAppCheckProvider(DebugAppCheckProvider.java:151)
+12-19 03:33:12.903  6144  6326 W GenerativeModel: 	at com.google.firebase.appcheck.debug.internal.DebugAppCheckProvider$$ExternalSyntheticLambda4.call(D8$$SyntheticClass:0)
+12-19 03:33:15.676  5051  5051 D BoundBrokerSvc: onUnbind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-19 03:33:36.706  1806  2326 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-19 03:34:00.029   833   904 D EGL_emulation: app_time_stats: avg=40354.32ms min=40354.32ms max=40354.32ms count=1
+12-19 03:34:08.970  1806  2327 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-19 03:34:39.817   519   614 I RescueParty: Starting to observe: [com.google.android.permissioncontroller], updated namespace: permissions
+12-19 03:34:39.818   519   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.permissioncontroller]
+12-19 03:34:40.403   519  2443 W InputManager-JNI: Input channel object 'f0d278a com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-19 03:34:40.464   519   614 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 03:34:40.464   519   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 03:34:41.258  1806  2326 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-19 03:34:41.687   335   362 I netd    : networkSetPermissionForNetwork(101, 0) <1.29ms>
+12-19 03:35:13.403  1688  1746 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-19 03:35:13.403  1688  1746 I A       : [Memory] eligibility: StashEligibility{6}
+logcat-launch.txt: no FATAL EXCEPTION in 4022 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
 --- the portal page from the home grid ---
 ::warning::no control with the text البوابة on screen
 ::warning::the البوابة tile was not found on the home screen
-captured shot-1-portal.png on attempt 1 (283782 bytes)
+captured shot-1-portal.png on attempt 1 (245646 bytes)
 --- what the portal shows ---
 ✕
 ⌕
@@ -266,27 +266,27 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2758
-WaitTime: 2764
+TotalTime: 2745
+WaitTime: 2756
 Complete
 in front: EditorActivity
 waiting for the app's own clip to be generated
-captured shot-1b-editor.png on attempt 1 (126674 bytes)
+captured shot-1b-editor.png on attempt 1 (126602 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- direct manipulation on the stage ---
-captured shot-gesture-drag.png on attempt 1 (124031 bytes)
+captured shot-gesture-drag.png on attempt 1 (125181 bytes)
 --- pull the corner handle in, so the picture gets smaller ---
-captured shot-gesture-resize.png on attempt 1 (133333 bytes)
+captured shot-gesture-resize.png on attempt 1 (133264 bytes)
 --- what the app says about the zoom after the handle drag ---
-12-19 03:10:10.819  6749  6749 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
-12-19 03:10:10.829  6749  6749 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
-12-19 03:10:10.880  6749  6749 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
+12-19 03:36:53.516  6625  6625 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
+12-19 03:36:53.539  6625  6625 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
+12-19 03:36:53.570  6625  6625 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
 --- the app's own clip on the device ---
 total 220
--rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-19 03:09 starter-clip.mp4
+-rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-19 03:35 starter-clip.mp4
 --- what the player was handed, and whether it could read it ---
-12-19 03:09:08.407  6749  6749 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-19 03:09:08.453  6749  6749 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-19 03:35:50.709  6625  6625 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-19 03:35:50.753  6625  6625 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- every text on the editor screen ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -323,11 +323,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2399
-WaitTime: 2411
+TotalTime: 2699
+WaitTime: 2712
 Complete
 in front: EditorActivity
-captured shot-1d-card.png on attempt 1 (109157 bytes)
+captured shot-1d-card.png on attempt 1 (109839 bytes)
 shot-1d-card.png: 1080x2400, 25 distinct sampled colours
 --- what the editor says with the card on ---
 ✕
@@ -357,21 +357,21 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2276
-WaitTime: 2298
+TotalTime: 2392
+WaitTime: 2406
 Complete
 in front: EditorActivity
 --- playback: a screen recording, three frames and the readout ---
-captured shot-2a-before.png on attempt 1 (125891 bytes)
+captured shot-2a-before.png on attempt 1 (126644 bytes)
 tapping ▶ at 522,1311
-captured shot-2b-playing.png on attempt 1 (126787 bytes)
-captured shot-2c-later.png on attempt 1 (126787 bytes)
+captured shot-2b-playing.png on attempt 1 (128662 bytes)
+captured shot-2c-later.png on attempt 1 (128662 bytes)
 --- the player's own line after play ---
-12-19 03:10:19.399  7109  7109 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-19 03:11:32.071  7285  7285 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-19 03:11:47.350  7285  7285 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
+12-19 03:37:02.477  7004  7004 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-19 03:38:15.740  7183  7183 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-19 03:38:31.061  7183  7183 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
 .github/scripts/capture_editor.sh: line 351: ffprobe: command not found
-recording bytes: 273649
+recording bytes: 266558
 ::warning::no control with the text ■ on screen
 tapping ▶ at 522,1311
 readout before: 00:00 / 00:03 00:00 00:03 
@@ -384,38 +384,38 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2215
-WaitTime: 2236
+TotalTime: 2511
+WaitTime: 2554
 Complete
 in front: EditorActivity
-captured shot-1c-export-editor.png on attempt 1 (126616 bytes)
+captured shot-1c-export-editor.png on attempt 1 (126644 bytes)
 --- export ---
 newest export before: none
 tapping تصدير at 170,205
-the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797649946571.mp4
-captured shot-3-export.png on attempt 1 (141088 bytes)
+the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797651550884.mp4
+captured shot-3-export.png on attempt 1 (141166 bytes)
 .github/scripts/capture_editor.sh: line 417: ffprobe: command not found
 exported bytes: 402087
-exported file name on the device: /sdcard/Movies/World News/world-news-1797649946571.mp4
-exported file written at: 2026-12-19T03:12:37Z
+exported file name on the device: /sdcard/Movies/World News/world-news-1797651550884.mp4
+exported file written at: 2026-12-19T03:39:21Z
 --- the app's own export line ---
-12-19 03:12:33.237  7609  7609 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-19 03:39:17.304  7509  7509 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- the picker ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 1353
-WaitTime: 1367
+TotalTime: 1631
+WaitTime: 1665
 Complete
 in front: HomeActivity
 tapping فيديو جديد at 283,765
-captured shot-1p-picker.png on attempt 1 (183140 bytes)
+captured shot-1p-picker.png on attempt 1 (182910 bytes)
 --- what the picker shows ---
 مقاطع الفيديو
 الصور
-00:03  world-news-1797649946571.mp4
-00:08  play.mp4
+00:03  world-news-1797651550884.mp4
+00:07  play.mp4
 مفيش اختيار
 إضافة
 === export case card0-logo0 (card=false logo=false) ===
@@ -423,73 +423,73 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2592
-WaitTime: 2595
+TotalTime: 2294
+WaitTime: 2311
 Complete
 in front: EditorActivity
-captured shot-card0-logo0.png on attempt 1 (126376 bytes)
+captured shot-card0-logo0.png on attempt 1 (126877 bytes)
 case card0-logo0: what the app was asked to draw
 tapping تصدير at 170,205
 case card0-logo0: the app reported a finished export after 15s
-12-19 03:14:11.753  7932  7932 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400
-12-19 03:14:18.241  7932  7932 I WorldNewsEditor: export engine fallback=false file=world-news-1797650051753.mp4
+12-19 03:40:56.650  7816  7816 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400
+12-19 03:41:02.843  7816  7816 I WorldNewsEditor: export engine fallback=false file=world-news-1797651656649.mp4
 case file export-card0-logo0.mp4 bytes=402087 duration=0.000s sha256=66dbc67d37bfe36f81db0ba17127394a98c22543957bcdf751fc04e52542d9d7
 === export case card0-logo1 (card=false logo=true) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2651
-WaitTime: 2704
+TotalTime: 2922
+WaitTime: 3155
 Complete
 in front: EditorActivity
-captured shot-card0-logo1.png on attempt 1 (130929 bytes)
+captured shot-card0-logo1.png on attempt 1 (131156 bytes)
 case card0-logo1: what the app was asked to draw
-12-19 03:14:25.076  8242  8242 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-19 03:41:10.651  8074  8074 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
 tapping تصدير at 170,205
-case card0-logo1: the app reported a finished export after 15s
-12-19 03:15:35.581  8242  8242 I WorldNewsEditor: export request card=false sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
-12-19 03:15:35.767  8242  8419 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
-12-19 03:15:45.620  8242  8242 I WorldNewsEditor: export engine fallback=false file=world-news-1797650135577.mp4
+case card0-logo1: the app reported a finished export after 20s
+12-19 03:42:21.391  8074  8074 I WorldNewsEditor: export request card=false sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
+12-19 03:42:21.618  8074  8254 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
+12-19 03:42:31.542  8074  8074 I WorldNewsEditor: export engine fallback=false file=world-news-1797651741388.mp4
 case file export-card0-logo1.mp4 bytes=433692 duration=0.000s sha256=934c4692ffb956d1e6468a6c7c913ead64a5f56ded0d8ca4bf43551f5edda5a9
 === export case card1-logo0 (card=true logo=false) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2564
-WaitTime: 2567
+TotalTime: 2727
+WaitTime: 2766
 Complete
 in front: EditorActivity
-captured shot-card1-logo0.png on attempt 1 (109963 bytes)
+captured shot-card1-logo0.png on attempt 1 (109517 bytes)
 case card1-logo0: what the app was asked to draw
 tapping تصدير at 170,205
 case card1-logo0: the app reported a finished export after 20s
-12-19 03:16:59.452  8478  8478 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400
-12-19 03:17:10.527  8478  8478 I WorldNewsEditor: export engine fallback=false file=world-news-1797650219451.mp4
+12-19 03:43:50.799  8316  8316 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400
+12-19 03:44:01.491  8316  8316 I WorldNewsEditor: export engine fallback=false file=world-news-1797651830798.mp4
 case file export-card1-logo0.mp4 bytes=743633 duration=0.000s sha256=045af76b35f62a07fae2cf121a5628ce4ed8bf9168087d09c8ae83b7f7a966fa
 === export case card1-logo1 (card=true logo=true) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2495
-WaitTime: 2506
+TotalTime: 2922
+WaitTime: 2993
 Complete
 in front: EditorActivity
-captured shot-card1-logo1.png on attempt 1 (114651 bytes)
+captured shot-card1-logo1.png on attempt 1 (114671 bytes)
 case card1-logo1: what the app was asked to draw
-12-19 03:17:17.701  8720  8720 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-19 03:44:09.699  8571  8571 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
 tapping تصدير at 170,205
 case card1-logo1: the app reported a finished export after 20s
-12-19 03:18:28.268  8720  8720 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
-12-19 03:18:28.446  8720  8911 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
-12-19 03:18:39.584  8720  8720 I WorldNewsEditor: export engine fallback=false file=world-news-1797650308267.mp4
+12-19 03:45:20.467  8571  8571 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
+12-19 03:45:20.674  8571  8762 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
+12-19 03:45:30.910  8571  8571 I WorldNewsEditor: export engine fallback=false file=world-news-1797651920464.mp4
 case file export-card1-logo1.mp4 bytes=759443 duration=0.000s sha256=2e9ea65f488b436a161ce23edfc280ed284c6a962f6c9e864139241e6a6c19bd
 --- tool sheets ---
 tapping الخلفية at 117,2243
-captured shot-4-tools.png on attempt 1 (102621 bytes)
-tapping التراكب: صورة فوق الفيديو at 617,744
-captured shot-5-overlay.png on attempt 1 (119020 bytes)
+captured shot-4-tools.png on attempt 1 (102739 bytes)
+tapping التراكب: صورة فوق الفيديو at 617,776
+captured shot-5-overlay.png on attempt 1 (118850 bytes)
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 2133 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 2107 log lines.
