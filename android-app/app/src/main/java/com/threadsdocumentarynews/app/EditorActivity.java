@@ -147,6 +147,7 @@ public final class EditorActivity extends Activity {
     private FrameLayout sheetScrim;
     private LinearLayout sheetBody;
     private TextView chatLog;
+    private ScrollView sheetScroll;
     private LinearLayout propBody;
     private float musicGain = 0.18f;
     private long transitionMs = 400L;
@@ -636,19 +637,36 @@ public final class EditorActivity extends Activity {
             strip.addView(icon, p);
         }
         railScroll.addView(strip);
-        panel.addView(railScroll, new LinearLayout.LayoutParams(-1, dp(38)));
+        // The row is clipped at its end, so the cut-off chip is deliberate and the chevron says
+        // there is more: he asked for an edge hint, and a bare «صو» reads as a broken word.
+        LinearLayout railRow = new LinearLayout(this);
+        railRow.setOrientation(LinearLayout.HORIZONTAL);
+        railRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        railRow.addView(railScroll, new LinearLayout.LayoutParams(0, dp(38), 1f));
+        TextView railHint = new TextView(this);
+        railHint.setText("\u2039");
+        railHint.setTextColor(GOLD);
+        railHint.setTextSize(18);
+        railHint.setGravity(android.view.Gravity.CENTER);
+        railRow.addView(railHint, new LinearLayout.LayoutParams(dp(18), dp(38)));
+        panel.addView(railRow, new LinearLayout.LayoutParams(-1, dp(38)));
 
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         body.setPadding(dp(6), 0, dp(6), 0);
-        Button pick = new Button(this);
+        // A TextView, not a Button: as a Button the label «اختيار صور وفيديوهات» came out on the
+        // screen as «اخترا، صدّ، فحددها» - clipped mid-word by the framework's own line breaking in a
+        // 32dp box. A plain pill draws the string it is given.
+        TextView pick = new TextView(this);
         pick.setText("اختيار صور وفيديوهات");
-        pick.setAllCaps(false);
         pick.setTextColor(DARK);
-        pick.setTextSize(14);
+        pick.setTextSize(15);
+        pick.setGravity(android.view.Gravity.CENTER);
+        pick.setSingleLine(true);
+        pick.setEllipsize(android.text.TextUtils.TruncateAt.END);
         pick.setBackground(round(GOLD, 9));
         pick.setOnClickListener(v -> openPicker());
-        body.addView(pick, new LinearLayout.LayoutParams(-1, dp(32)));
+        body.addView(pick, new LinearLayout.LayoutParams(-1, dp(36)));
 
         clipCount = new TextView(this);
         clipCount.setTextColor(GOLD);
@@ -656,6 +674,7 @@ public final class EditorActivity extends Activity {
         body.addView(clipCount);
 
         ScrollView scroll = new ScrollView(this);
+        sheetScroll = scroll;
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         libraryBody = new TextView(this);
@@ -1130,6 +1149,11 @@ public final class EditorActivity extends Activity {
         if (chatLog == null) return;
         String previous = chatLog.getText() == null ? "" : chatLog.getText().toString();
         chatLog.setText(previous.isEmpty() ? line : previous + "\n\n" + line);
+        // The keyboard covers the lower half of the sheet, so the end of an answer must be scrolled
+        // clear of it: the last line he reads should never be the one hidden behind the keys.
+        if (sheetScroll != null) {
+            sheetScroll.post(() -> sheetScroll.fullScroll(android.view.View.FOCUS_DOWN));
+        }
     }
 
     /**
