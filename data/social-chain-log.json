@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-19T02:17:25Z",
-  "attempted_at": "2026-12-19T02:17:25Z",
-  "run_id": "50430562798",
-  "run_number": "102",
+  "run_at": "2026-12-19T02:18:22Z",
+  "attempted_at": "2026-12-19T02:18:22Z",
+  "run_id": "50430602807",
+  "run_number": "103",
   "event": "push",
   "topic": {
     "id": "4590fd1c80551948192c",
@@ -56,12 +56,9 @@
   "drafts_ready": 0,
   "drafts_archived": 1,
   "publish": {
-    "exit_code": 0,
+    "exit_code": 1,
     "error": "",
-    "lines": [
-      "X publishing is not configured; skipped.",
-      "Facebook: no Page token in this run, so the ready post was queued for the browser route (queue item 4590fd1c80551948192c)."
-    ]
+    "lines": []
   },
   "platforms": {
     "facebook": {
@@ -70,14 +67,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-18T02:51:02Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 1,
-      "platforms": {},
-      "error": ""
-    },
     {
       "at": "2026-12-18T02:56:40Z",
       "topic_id": null,
@@ -163,6 +152,19 @@
       "topic_id": "4590fd1c80551948192c",
       "gate": true,
       "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-19T02:18:22Z",
+      "topic_id": "4590fd1c80551948192c",
+      "gate": true,
+      "publish_exit": 1,
       "platforms": {
         "facebook": {
           "date": null,
