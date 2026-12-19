@@ -2702,7 +2702,10 @@ public final class EditorActivity extends Activity {
                 status("الموسيقى رجعت.");
             }
         } else if (track == 3) {
-            if (narrationUri == null) {
+            // Both null is the only case with nothing to toggle: after a mute, narrationUri is null
+            // and savedNarration holds the file, so testing narrationUri alone made the second tap
+            // a dead end that could never restore it.
+            if (narrationUri == null && savedNarration == null) {
                 status("مفيش تعليق صوتي متحدد.");
                 return;
             }
