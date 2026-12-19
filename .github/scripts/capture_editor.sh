@@ -590,15 +590,36 @@ cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
-# The row keeps whatever scroll position earlier steps left it at, and tapping the cell by its text
-# kept missing. Scroll back to the start, write down which cells the dump can see, then tap the first
-# cell by position: the save cell is first, so a scrolling row cannot move the target.
-adb shell input swipe 200 2241 950 2241 400 || true
-sleep 2
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-echo "tool row cells the dump can see:"
-adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | grep -E 'احفظ|قص|فلاتر|ضبط|انتقالات|صوتيات|قوالب|الخلفية|ملصقات|نسبة' | head -12 || true
-adb shell input tap 110 2241 || true
+# The row keeps whatever scroll position earlier steps left it at, and neither a fixed coordinate nor
+# a tap on the label alone was reliable: the label can sit off the visible edge. Scroll towards the
+# row's start until the dump actually carries the cell, then tap the centre of the bounds the dump
+# reports for it, which is the cell itself and not an assumed position.
+SAVE_X=0
+SAVE_Y=0
+for attempt in 1 2 3; do
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  NODE=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep 'text="احفظ"' | head -1)
+  if [ -n "$NODE" ]; then
+    BOUNDS=$(echo "$NODE" | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"')
+    X1=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\1/')
+    Y1=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\2/')
+    X2=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\3/')
+    Y2=$(echo "$BOUNDS" | sed -E 's/.*\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\].*/\4/')
+    if [ -n "$X1" ] && [ "$X1" -ge 0 ] && [ "$X2" -le 1080 ]; then
+      SAVE_X=$(( (X1 + X2) / 2 ))
+      SAVE_Y=$(( (Y1 + Y2) / 2 ))
+      echo "save cell found on attempt $attempt at $SAVE_X,$SAVE_Y bounds=$BOUNDS"
+      break
+    fi
+  fi
+  adb shell input swipe 200 2241 950 2241 500 || true
+  sleep 2
+done
+if [ "$SAVE_X" -gt 0 ]; then
+  adb shell input tap "$SAVE_X" "$SAVE_Y" || true
+else
+  echo "::warning::the save cell was never on screen"
+fi
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
 sleep 3
