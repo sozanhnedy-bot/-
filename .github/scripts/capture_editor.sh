@@ -243,20 +243,6 @@ python3 /tmp/texts.py 2>/dev/null | head -40 || true
 echo "--- ai log lines ---"
 adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
 
-# ---- the filters panel: one tile per filter, each on a fixed sample picture ----
-# He asked for the filters to be shown from outside, as pictures. The frame is the only proof that
-# the tiles are drawn and captioned, so it is captured here rather than described.
-echo "--- filters panel ---"
-# Close whatever sheet is open first, then use the row's own label: with a clip selected the row
-# reads فلاتر, not تأثيرات, and a tap on a missing label leaves the previous sheet on screen.
-# The chat sheet is still open from the chat section and it covers the tool row, so the tap below
-# found nothing. Back closes the keyboard first and then the sheet, hence three presses.
-for _ in 1 2 3; do adb shell input keyevent 4 >/dev/null 2>&1 || true; sleep 1; done
-tap_text "فلاتر" || true
-sleep 3
-shoot shot-6-filters.png || FAILED=1
-cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
-
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
@@ -542,6 +528,17 @@ cp export-card1-logo1.mp4 docs/screenshots/exported-logo-proof.mp4 2>/dev/null |
 cp shot-card1-logo1.png docs/screenshots/app-overlay.png 2>/dev/null || true
 cp shot-card1-logo0.png docs/screenshots/app-editor-card.png 2>/dev/null || true
 cp shot-card0-logo0.png docs/screenshots/app-editor.png 2>/dev/null || true
+
+# ---- the filters panel: one tile per filter, each on a fixed sample picture ----
+# Captured before any sheet is opened: with nothing covering the tool row the فلاتر cell is there to
+# tap. One back afterwards closes the sheet so the next step can reach the row again.
+echo "--- filters panel ---"
+tap_text "فلاتر" || true
+sleep 3
+shoot shot-6-filters.png || FAILED=1
+cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
+adb shell input keyevent 4 >/dev/null 2>&1 || true
+sleep 2
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
