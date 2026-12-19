@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-19T15:58:05Z",
-  "attempted_at": "2026-12-19T15:58:05Z",
-  "run_id": "50507636457",
-  "run_number": "113",
-  "event": "workflow_run",
+  "run_at": "2026-12-19T15:58:50Z",
+  "attempted_at": "2026-12-19T15:58:50Z",
+  "run_id": "50507906735",
+  "run_number": "114",
+  "event": "schedule",
   "topic": {
     "id": "a747ac6eee43d63f1f4a",
     "title": "أميركا: إدارة الطيران توقف الإقلاع من مطار لوس أنجليس بسبب عطل في الرادار",
@@ -42,13 +42,10 @@
     "رابط مجمّع لا يعطي نص الخبر من الناشر": 34
   },
   "gate": {
-    "passed": true,
-    "reason": "",
+    "passed": false,
+    "reason": "مفيش جديد",
     "problems": [],
-    "attempted": true,
-    "draft_id": "a747ac6eee43d63f1f4a",
-    "x_chars": 187,
-    "fb_chars": 494
+    "from": "consumed"
   },
   "drafts_ready": 0,
   "drafts_archived": 1,
@@ -56,8 +53,7 @@
     "exit_code": 0,
     "error": "",
     "lines": [
-      "X publishing is not configured; skipped.",
-      "Facebook: no Page token in this run, so the ready post was queued for the browser route (queue item a747ac6eee43d63f1f4a)."
+      "مفيش جديد: لا توجد مسودة جديدة منذ آخر نشر، ولم يُنشر شيء في هذه الجولة."
     ]
   },
   "platforms": {
@@ -67,14 +63,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-19T02:06:54Z",
-      "topic_id": "4590fd1c80551948192c",
-      "gate": true,
-      "publish_exit": 0,
-      "platforms": {},
-      "error": ""
-    },
     {
       "at": "2026-12-19T02:09:03Z",
       "topic_id": "4590fd1c80551948192c",
@@ -204,6 +192,19 @@
       "at": "2026-12-19T15:58:05Z",
       "topic_id": "a747ac6eee43d63f1f4a",
       "gate": true,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-19T15:58:50Z",
+      "topic_id": "a747ac6eee43d63f1f4a",
+      "gate": false,
       "publish_exit": 0,
       "platforms": {
         "facebook": {
