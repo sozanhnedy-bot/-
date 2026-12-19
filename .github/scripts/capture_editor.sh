@@ -550,9 +550,11 @@ echo "--- canvas around the picture ---"
 # The chip in the top bar prints the size and cycles the ratio on a tap: 1920x1080 -> 2560x1080 ->
 # 1080x1920. Two taps land on a portrait project while the clip stays landscape, so the canvas has
 # to show above and below the picture.
-tap_text "1920×1080" || true
+# The chip is drawn but never appears in the uiautomator text dump, so tapping it by its text found
+# nothing. It sits at the right end of the top bar; 780,200 is its centre on this 1080x2400 screen.
+adb shell input tap 780 200 || true
 sleep 2
-tap_text "2560×1080" || true
+adb shell input tap 780 200 || true
 sleep 3
 shoot shot-7-canvas.png || FAILED=1
 cp shot-7-canvas.png docs/screenshots/editor-canvas.png 2>/dev/null || true
