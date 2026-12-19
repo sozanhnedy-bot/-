@@ -93,6 +93,41 @@ texts() {
   python3 /tmp/texts.py "$@" 2>/dev/null
 }
 
+cat > /tmp/find_class.py <<'FINDCLASS'
+import re, sys, xml.etree.ElementTree as ET
+want = sys.argv[1].strip()
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(1)
+for node in root.iter('node'):
+    cls = (node.get('class') or '').strip()
+    if cls == want or cls.endswith(want):
+        nums = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
+        if len(nums) == 4 and nums[2] > nums[0]:
+            print((nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2)
+            sys.exit(0)
+sys.exit(1)
+FINDCLASS
+
+tap_class() {
+  local want="$1" coords x y try
+  for try in 1 2 3; do
+    dump_ui
+    coords=$(python3 /tmp/find_class.py "$want" 2>/dev/null)
+    [ -n "${coords:-}" ] && break
+    sleep 1
+  done
+  if [ -z "${coords:-}" ]; then
+    echo "::warning::no control of class $want on screen"
+    return 1
+  fi
+  x=${coords% *}
+  y=${coords#* }
+  echo "tapping $want at $x,$y"
+  adb shell input tap "$x" "$y"
+}
+
 wait_activity() {
   local want="$1" i
   for i in $(seq 1 30); do
@@ -144,17 +179,25 @@ shoot shot-1-launch.png || FAILED=1
 echo "--- home screen texts ---"
 texts | head -25
 # ---- the chat: a typed order must come back answered, not swallowed ----
-# The order is passed as an intent extra because adb cannot type Arabic. EditorActivity reads
-# "order" and routes it through routeChat, which is the path a person's typing takes.
+# EditorActivity is exported="false", so adb (uid 2000) cannot start it directly - two runs died on
+# "not exported from uid 10192" and photographed the launcher. The harness therefore goes in the way
+# a person does: the «الشات» tile on the home screen, the text field, then the keyboard's send key.
+# adb cannot type Arabic, so the order is English; the answer must still come back in Arabic, which
+# is itself worth seeing.
 echo "== chat: a typed order"
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-# The whole command goes to the device shell as ONE quoted string. Passing the Arabic words as
-# separate adb arguments let the device shell split them: «لي» was read as a package name, am start
-# threw SecurityException, and the screenshot caught the launcher instead of the chat.
-adb shell "am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity --es section 'الشات' --es order 'اكتب لي سكريبت قصير عن القاهرة في الليل'" \
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity \
   || echo "am start reported a non-zero status"
-sleep 35
+sleep 8
+tap_text "الشات" || echo "the chat tile was not on the home screen"
+sleep 8
+tap_class "android.widget.EditText" || echo "no text field on the chat screen"
+sleep 2
+adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
+sleep 2
+adb shell input keyevent 66
+sleep 40
 shoot shot-6-chat.png || FAILED=1
 cp shot-6-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
