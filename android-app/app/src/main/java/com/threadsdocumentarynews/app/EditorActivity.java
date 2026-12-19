@@ -52,9 +52,12 @@ public final class EditorActivity extends Activity {
     private static final int ACCENT = 0xFF2F8BFF;
     private static final int WHITE = 0xFFF2F2F2;
     private static final int MUTED = 0xFF9A9A9A;
-    /** The line he asked for around the frame, and the shade outside it. */
-    private static final int FRAME_EDGE = 0xFF4A5464;
-    private static final int OUTSIDE = 0xFF15181F;
+    /** The line he asked for around the frame, and the shade outside it. The three values are far
+     *  apart on purpose: a hairline eight levels from the background is invisible on a phone, which
+     *  is what he said about the first attempt. */
+    private static final int FRAME_EDGE = 0xFF9AA4B6;
+    private static final int OUTSIDE = 0xFF05070A;
+    private static final int CANVAS = 0xFF242B36;
     private static final int GOLD = ACCENT;
     private static final int GREEN = ACCENT;
     private static final int DARK = 0xFF0A0A0A;
@@ -925,11 +928,11 @@ public final class EditorActivity extends Activity {
             addPickRow("اختار التعليق الصوتي", () -> pickAudio(1), narrationUri == null ? "مفيش تعليق" : "التعليق متحدد");
             addPickRow("اختار الموسيقى", () -> pickAudio(2), musicUri == null ? "مفيش موسيقى" : "الموسيقى متحددة");
         } else if ("تأثيرات".equals(section)) {
-            libraryBody.setText("الفلاتر دي متجمعة في المحرك نفسه، وبتتطبق على المقطع المتحدد.");
+            libraryBody.setText("اختار فلتر للمقطع المحدد.");
             // Tiles, not a list of words: each one shows what the filter does, on a fixed sample
             // picture rather than on his own clip - he asked for exactly that, and CapCut's own
             // listing screenshots do the same. The row scrolls sideways.
-            libraryControls.addView(buildFilterRow(), new LinearLayout.LayoutParams(-1, dp(96)));
+            libraryControls.addView(buildFilterRow(), new LinearLayout.LayoutParams(-1, dp(118)));
             // A real second layer, not another filter on the same frame: the selected clip is mixed
             // over the whole piece with one of ffmpeg's blend modes, and the export says which.
             addPickRow("دمج: المقطع ده طبقة", () -> {
@@ -1916,12 +1919,14 @@ public final class EditorActivity extends Activity {
             }
         });
         attachStageGestures(frame);
-        frame.setBackgroundColor(Color.BLACK);
+        // The canvas is clearly lighter than the area outside the frame, so the edge of the video
+        // reads at a glance. See CANVAS and OUTSIDE.
+        frame.setBackgroundColor(CANVAS);
         // The player sits inside a clipping window: pinching scales the picture inside the window
         // instead of letting it spill over the card, which is what two fingers have to do.
         playerWindow = new FrameLayout(this);
         playerWindow.setClipChildren(true);
-        playerWindow.setBackgroundColor(Color.BLACK);
+        playerWindow.setBackgroundColor(CANVAS);
         previewVideo = new VideoView(this);
         playerWindow.addView(previewVideo, new FrameLayout.LayoutParams(-1, -1));
         frame.addView(playerWindow, new FrameLayout.LayoutParams(-1, -1));
@@ -2251,7 +2256,9 @@ public final class EditorActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(0, 0, 0, 0);
+        // Arabic names, the way a person says them; the engine's own name stays out of the tile.
         final String[] names = {"بدون", "eq", "hue", "curves", "vignette", "colorbalance"};
+        final String[] labels = {"الأصلي", "تشبّع", "درجة اللون", "تباين", "إطار داكن", "حرارة"};
         for (String name : names) {
             String chosen = selectedClip >= 0 && selectedClip < clipFilters.size() ? clipFilters.get(selectedClip) : null;
             boolean selected = "بدون".equals(name) ? chosen == null : name.equals(chosen);
@@ -2269,14 +2276,20 @@ public final class EditorActivity extends Activity {
             box.setColor(0xFF101318);
             box.setStroke(selected ? dp(2) : dp(1), selected ? GOLD : EDGE);
             preview.setBackground(box);
-            tile.addView(preview, new LinearLayout.LayoutParams(dp(64), dp(64)));
+            // 84dp: two filters side by side have to look different at arm's length.
+            tile.addView(preview, new LinearLayout.LayoutParams(dp(84), dp(84)));
 
+            int nameIndex = java.util.Arrays.asList(names).indexOf(name);
             TextView caption = new TextView(this);
-            caption.setText("بدون".equals(name) ? "الأصلي" : name);
+            caption.setText(nameIndex >= 0 && nameIndex < labels.length ? labels[nameIndex] : name);
             caption.setTextColor(selected ? GOLD : MUTED);
-            caption.setTextSize(11);
+            caption.setTextSize(10);
             caption.setGravity(Gravity.CENTER);
-            tile.addView(caption, new LinearLayout.LayoutParams(-2, -2));
+            caption.setSingleLine(true);
+            caption.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            // A fixed width equal to the tile: a caption that wraps or is measured narrower shows a
+            // stray letter at the edge, which is the defect he saw as «e».
+            tile.addView(caption, new LinearLayout.LayoutParams(dp(84), -2));
 
             tile.setOnClickListener(v -> {
                 setClipFilter("بدون".equals(name) ? null : name);
@@ -3753,14 +3766,14 @@ public final class EditorActivity extends Activity {
             TextView badge = new TextView(this);
             badge.setText(String.format(Locale.US, "%.1fث", clipDurationMs(i) / 1000f));
             badge.setTextColor(WHITE);
-            badge.setTextSize(10);
+            badge.setTextSize(9);
             badge.setBackground(round(0x99000000, 4));
             badge.setPadding(dp(7), dp(1), dp(7), dp(1));
             FrameLayout.LayoutParams badgeParams =
                     new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
             // Clear of the tile's rounded corner: the chip clips its children to that outline, and
             // a badge tucked into the corner had the last letter of «3.0ث» cut by the curve.
-            badgeParams.setMargins(dp(11), 0, 0, dp(10));
+            badgeParams.setMargins(dp(11), 0, 0, dp(16));
             chip.addView(badge, badgeParams);
 
             GradientDrawable edge = round(0x00000000, 7);
@@ -4033,7 +4046,7 @@ public final class EditorActivity extends Activity {
         StageFrame(android.content.Context context) {
             super(context);
             frameEdge.setStyle(android.graphics.Paint.Style.STROKE);
-            frameEdge.setStrokeWidth(Math.max(1f, dp(1)));
+            frameEdge.setStrokeWidth(dp(2));
             frameEdge.setColor(FRAME_EDGE);
         }
 
