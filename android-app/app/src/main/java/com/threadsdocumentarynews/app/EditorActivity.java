@@ -1320,31 +1320,41 @@ public final class EditorActivity extends Activity {
 
     private boolean runEditCommand(String text) {
         String lower = text.toLowerCase(Locale.ROOT);
+        // The verbs are detected BEFORE the timeline is looked at. The old order returned true for
+        // every sentence whenever the timeline was empty, so a plain question - "write a short
+        // script about Cairo at night" - got «التايم لاين فاضي» and never reached the model. That
+        // is the chat not answering him, in one line of code.
+        boolean wantsCinematic = lower.contains("سينمائي") || lower.contains("سينمائية") || lower.contains("درجة لون");
+        boolean wantsZoom = lower.contains("زوم") || lower.contains("تكبير") || lower.contains("قرب");
+        boolean wantsFaster = lower.contains("سرّع") || lower.contains("اسرع") || lower.contains("أسرع");
+        boolean wantsSlower = lower.contains("بطّئ") || lower.contains("ابطأ") || lower.contains("أبطأ") || lower.contains("هادي");
+        boolean wantsTrim = lower.contains("قص") || lower.contains("اقطع");
+        if (!wantsCinematic && !wantsZoom && !wantsFaster && !wantsSlower && !wantsTrim) return false;
         if (clips.isEmpty()) {
             chatAppend("التايم لاين فاضي. ضيف صورة أو فيديو الأول وأنا أعدله.");
             return true;
         }
         List<String> changes = new ArrayList<>();
         snapshotForUndo();
-        if (lower.contains("سينمائي") || lower.contains("سينمائية") || lower.contains("درجة لون")) {
+        if (wantsCinematic) {
             for (int i = 0; i < clips.size(); i++) clipFilters.set(i, CINEMATIC_FILTER);
             changes.add("تدرج لوني سينمائي على " + clips.size() + " مقاطع");
         }
-        if (lower.contains("زوم") || lower.contains("تكبير") || lower.contains("قرب")) {
+        if (wantsZoom) {
             for (int i = 0; i < clips.size(); i++) {
                 clipZooms.set(i, Math.min(3f, clipZooms.get(i) * 1.2f));
             }
             changes.add("زوم 1.2x على كل المقاطع");
         }
-        if (lower.contains("سرّع") || lower.contains("اسرع") || lower.contains("أسرع")) {
+        if (wantsFaster) {
             for (int i = 0; i < clips.size(); i++) clipDurations.set(i, Math.max(1000L, Math.round(secondsOf(i) * 0.8f)));
             changes.add("قصّرت كل مقطع 20% فبقى الإيقاع أسرع");
         }
-        if (lower.contains("بطّئ") || lower.contains("ابطأ") || lower.contains("أبطأ") || lower.contains("هادي")) {
+        if (wantsSlower) {
             for (int i = 0; i < clips.size(); i++) clipDurations.set(i, Math.min(30000L, Math.round(secondsOf(i) * 1.25f)));
             changes.add("طوّلت كل مقطع 25% فبقى الإيقاع أهدى");
         }
-        if (lower.contains("قص") || lower.contains("اقطع")) {
+        if (wantsTrim) {
             for (int i = 0; i < clips.size(); i++) clipDurations.set(i, Math.max(1000L, secondsOf(i) - 1000L));
             changes.add("قصيت ثانية من كل مقطع");
         }
