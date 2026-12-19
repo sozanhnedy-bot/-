@@ -247,7 +247,11 @@ adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI
 # He asked for the filters to be shown from outside, as pictures. The frame is the only proof that
 # the tiles are drawn and captioned, so it is captured here rather than described.
 echo "--- filters panel ---"
-tap_text "تأثيرات" || true
+# Close whatever sheet is open first, then use the row's own label: with a clip selected the row
+# reads فلاتر, not تأثيرات, and a tap on a missing label leaves the previous sheet on screen.
+adb shell input keyevent 4 >/dev/null 2>&1 || true
+sleep 1
+tap_text "فلاتر" || true
 sleep 3
 shoot shot-6-filters.png || FAILED=1
 cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
