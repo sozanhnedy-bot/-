@@ -26,12 +26,11 @@ def hasReleaseSigning = releaseKeystoreFile != null && !releaseKeystoreFile.trim
         && new File(releaseKeystoreFile.trim()).isFile()
         && releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null
 
-// The key is committed with the project, so every build is signed with the same certificate and
-// installs straight over the last one instead of demanding the old app be deleted first. The
-// environment variables still win when they are set, so nothing that worked before changes.
-def committedKeystore = new File(projectDir, 'world-news-signing.jks')
-def hasCommittedSigning = !hasReleaseSigning && committedKeystore.isFile()
-def signingReady = hasReleaseSigning || hasCommittedSigning
+// The key comes from the environment only. It used to fall back to a keystore committed into the
+// repository, with its passwords written here as literals - which published the private key and made
+// it worthless. There is no fallback now: without the secrets a build is debug-signed and must not
+// be shipped, and the workflow checks the certificate of what it publishes.
+def signingReady = hasReleaseSigning
 
 android {
     namespace 'com.threadsdocumentarynews.app'
@@ -45,13 +44,6 @@ android {
                 storePassword releaseStorePassword
                 keyAlias releaseKeyAlias
                 keyPassword releaseKeyPassword
-            }
-        } else if (hasCommittedSigning) {
-            release {
-                storeFile committedKeystore
-                storePassword 'worldnews2026'
-                keyAlias 'worldnews'
-                keyPassword 'worldnews2026'
             }
         }
     }
