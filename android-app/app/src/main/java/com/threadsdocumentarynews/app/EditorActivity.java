@@ -2679,8 +2679,9 @@ public final class EditorActivity extends Activity {
             if (width <= 0 || height <= 0 || total <= 0) return;
             // The same inset the clips get, so zero on the ruler is the strip's first pixel of time.
             int inset = timelineInset();
-            int span = Math.max(1, width - inset * 2);
-            float pxPerSecond = span / (total / 1000f);
+            // The scale is the shared one, not this view's width over the duration: stretching the
+            // ruler to fill the content while the clips keep px/s is what made the two disagree.
+            float pxPerSecond = timelinePxPerSecond();
             long[] steps = {1000L, 2000L, 5000L, 10000L, 15000L, 30000L, 60000L, 120000L};
             long step = steps[steps.length - 1];
             for (long candidate : steps) {
@@ -2689,14 +2690,15 @@ public final class EditorActivity extends Activity {
             boolean dots = pxPerSecond * (step / 1000f) >= dp(92);
             float baseline = height - dp(3);
             for (long ms = 0; ms <= total; ms += step) {
-                float x = inset + span * (ms / (float) total);
+                float x = inset + pxPerSecond * (ms / 1000f);
+                if (x > width - inset + dp(2)) break;
                 String text = timecode(ms);
                 float textWidth = labelPaint.measureText(text);
                 // No clamping: the inset already leaves room for half a label at each end, and
                 // clamping was what made the end labels' centres disagree with their own ticks.
                 canvas.drawText(text, x - textWidth / 2f, baseline, labelPaint);
                 if (dots && ms + step <= total) {
-                    float mid = inset + span * ((ms + step / 2f) / (float) total);
+                    float mid = inset + pxPerSecond * ((ms + step / 2f) / 1000f);
                     canvas.drawCircle(mid, baseline - dp(4), Math.max(1f, dp(1)), dotPaint);
                 }
             }
@@ -2759,7 +2761,9 @@ public final class EditorActivity extends Activity {
         timelineAddTile.setBackground(round(CHROME, 7));
         timelineAddTile.setOnClickListener(v -> openPicker());
         FrameLayout.LayoutParams addTileParams = new FrameLayout.LayoutParams(dp(48), dp(52));
-        addTileParams.gravity = Gravity.END | Gravity.CENTER_VERTICAL;
+        // RIGHT, not END: the activity is Arabic, so END resolves to the left edge and the tile
+        // landed on top of the timeline's start.
+        addTileParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         stripArea.addView(timelineAddTile, addTileParams);
 
         column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(78)));
@@ -4019,6 +4023,7 @@ public final class EditorActivity extends Activity {
         if (clipRow == null) return;
         clipRow.removeAllViews();
         int timelineWidth = timelineContentWidth();
+        int chipStartPx = timelineInset();
         if (timelineContent != null) {
             android.view.ViewGroup.LayoutParams contentParams = timelineContent.getLayoutParams();
             if (contentParams != null && contentParams.width != timelineWidth) {
@@ -4159,6 +4164,10 @@ public final class EditorActivity extends Activity {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(chipWidth, dp(56));
             lp.setMargins(dp(2), 0, dp(2), 0);
             clipRow.addView(chip, lp);
+            android.util.Log.i("WorldNewsEditor", "timeline clip " + (i + 1) + ": startPx="
+                    + chipStartPx + " widthPx=" + chipWidth + " ms=" + clipDurationMs(i)
+                    + " pxPerSecond=" + timelinePxPerSecond() + " contentPx=" + timelineWidth);
+            chipStartPx += chipWidth + dp(4);
         }
 
         renderOverlayRow();
