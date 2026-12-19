@@ -96,5 +96,57 @@ class CommonsImageTests(unittest.TestCase):
         }]}
         self.assertIsNone(images.candidate_metadata(page, images.tokens("الرئيس الفرنسي يزور القاهرة")))
 
+    def _branson_page(self, description="Richard Branson in Oklahoma"):
+        meta = lambda value: {"value": value}
+        return {"title": "File:5.3.10RichardBransonByDavidShankbone.jpg", "imageinfo": [{
+            "mime": "image/jpeg", "size": 1000,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/example.jpg",
+            "extmetadata": {
+                "LicenseShortName": meta("CC BY 3.0"),
+                "LicenseUrl": meta("https://creativecommons.org/licenses/by/3.0/"),
+                "Artist": meta("User:David Shankbone"),
+                "ImageDescription": meta(description),
+            }
+        }]}
+
+    def test_portrait_of_a_different_person_is_refused_even_when_tokens_overlap(self):
+        # The real failure: a Richard Glossip story was given the credit for a Commons
+        # portrait of Richard Branson. Two tokens overlap here on purpose (richard,
+        # oklahoma) so the old two-token rule would have accepted it.
+        story = images.tokens("Richard Glossip Oklahoma death row")
+        page = self._branson_page()
+        self.assertIsNone(images.candidate_metadata(page, story, {"richard", "glossip"}, {"richard glossip"}))
+        # Without the subject names the overlap rule alone would still pass, which is
+        # exactly why the full-name check has to exist.
+        self.assertIsNotNone(images.candidate_metadata(page, story, {"richard", "oklahoma"}))
+
+    def test_portrait_naming_the_subject_in_full_is_accepted(self):
+        meta = lambda value: {"value": value}
+        page = {"title": "File:Richard_Glossip_2024.jpg", "imageinfo": [{
+            "mime": "image/jpeg", "size": 1000,
+            "url": "https://upload.wikimedia.org/wikipedia/commons/glossip.jpg",
+            "extmetadata": {
+                "LicenseShortName": meta("CC BY 4.0"),
+                "LicenseUrl": meta("https://creativecommons.org/licenses/by/4.0/"),
+                "Artist": meta("Photographer B"),
+                "ImageDescription": meta("Richard Glossip leaving court in Oklahoma"),
+            }
+        }]}
+        found = images.candidate_metadata(page, images.tokens("Richard Glossip Oklahoma"), {"richard"}, {"richard glossip"})
+        self.assertIsNotNone(found)
+        self.assertIn("Photographer B", found["credit"])
+
+    def test_gate_refuses_a_credit_that_names_a_different_person(self):
+        item = {
+            "title": "Richard Glossip leaves court in Oklahoma",
+            "image_alt": "Richard Branson in Oklahoma",
+            "image_source_url": "https://commons.wikimedia.org/wiki/File:5.3.10RichardBransonByDavidShankbone.jpg",
+            "image_url": "assets/news-images/story.jpg",
+        }
+        self.assertFalse(images.image_matches_story(item))
+        item["image_alt"] = "Richard Glossip in Oklahoma"
+        item["image_source_url"] = "https://commons.wikimedia.org/wiki/File:Richard_Glossip_2024.jpg"
+        self.assertTrue(images.image_matches_story(item))
+
 if __name__ == "__main__":
     unittest.main()
