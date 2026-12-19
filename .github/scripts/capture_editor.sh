@@ -540,6 +540,18 @@ cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
 adb shell input keyevent 4 >/dev/null 2>&1 || true
 sleep 2
 
+# ---- the canvas around the picture ----
+# The clip fills the frame in every other shot, so the one thing he asked to see - where the video
+# ends - is invisible. Switch the project to a portrait ratio while the clip is landscape, and the
+# canvas shows above and below the picture with the outline on it.
+echo "--- canvas around the picture ---"
+tap_text "16:9" || true
+sleep 2
+tap_text "16:9" || true
+sleep 3
+shoot shot-7-canvas.png || FAILED=1
+cp shot-7-canvas.png docs/screenshots/editor-canvas.png 2>/dev/null || true
+
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
 tap_text "الخلفية" || true
