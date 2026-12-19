@@ -537,7 +537,9 @@ tap_text "فلاتر" || true
 sleep 3
 shoot shot-6-filters.png || FAILED=1
 cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
-adb shell input keyevent 4 >/dev/null 2>&1 || true
+# The sheet has its own back chevron; the system back key did not close it, so every later tap was
+# landing on the sheet instead of the tool row underneath.
+tap_text "‹" || true
 sleep 2
 
 # ---- the canvas around the picture ----
@@ -545,9 +547,12 @@ sleep 2
 # ends - is invisible. Switch the project to a portrait ratio while the clip is landscape, and the
 # canvas shows above and below the picture with the outline on it.
 echo "--- canvas around the picture ---"
-tap_text "16:9" || true
+# The chip in the top bar prints the size and cycles the ratio on a tap: 1920x1080 -> 2560x1080 ->
+# 1080x1920. Two taps land on a portrait project while the clip stays landscape, so the canvas has
+# to show above and below the picture.
+tap_text "1920×1080" || true
 sleep 2
-tap_text "16:9" || true
+tap_text "2560×1080" || true
 sleep 3
 shoot shot-7-canvas.png || FAILED=1
 cp shot-7-canvas.png docs/screenshots/editor-canvas.png 2>/dev/null || true
@@ -567,7 +572,6 @@ adb logcat -d > logcat-launch.txt 2>/dev/null || true
 echo "--- crash buffer at the end ---"
 adb logcat -d -b crash 2>/dev/null | tail -20 || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
-cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
 echo "--- final state ---"
 adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
 ls -l shot-*.png exported.mp4 2>/dev/null || true
@@ -593,6 +597,9 @@ if w < 200 or h < 200:
     sys.exit(1)
 print('preview width ok: %dx%d' % (w, h))
 PYWIDTH
+
+# The report is copied last, or the tripwire's own lines never reach the committed file.
+cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
 
 if [ "$FAILED" -ne 0 ]; then
   echo "::error::the capture run found a real failure; the shots above are the evidence"
