@@ -2730,6 +2730,8 @@ public final class EditorActivity extends Activity {
     private final class RulerView extends View {
         private final android.graphics.Paint labelPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        /** The last geometry written to the log, so a redraw does not repeat the same line. */
+        private String logged;
 
         RulerView(android.content.Context context) {
             super(context);
@@ -2755,6 +2757,14 @@ public final class EditorActivity extends Activity {
                 if (pxPerSecond * (candidate / 1000f) >= dp(46)) { step = candidate; break; }
             }
             boolean dots = pxPerSecond * (step / 1000f) >= dp(92);
+            String geometry = "timeline ruler: pxPerSecond=" + pxPerSecond
+                    + " insetPx=" + inset + " widthPx=" + width + " totalMs=" + total
+                    + " stepMs=" + step + " contentPx=" + timelineContentWidth()
+                    + " halfPanelPx=" + timelineHalfPanel();
+            if (!geometry.equals(logged)) {
+                logged = geometry;
+                android.util.Log.i("WorldNewsEditor", geometry);
+            }
             float baseline = height - dp(3);
             for (long ms = 0; ms <= total; ms += step) {
                 float x = inset + pxPerSecond * (ms / 1000f);
@@ -3201,7 +3211,12 @@ public final class EditorActivity extends Activity {
         // the clips says how far to scroll to bring this time under the line.
         if (timelineScroller != null) {
             int x = Math.round(playheadMs / 1000f * timelinePxPerSecond());
-            if (timelineScroller.getScrollX() != x) timelineScroller.scrollTo(x, 0);
+            if (timelineScroller.getScrollX() != x) {
+                timelineScroller.scrollTo(x, 0);
+                android.util.Log.i("WorldNewsEditor", "timeline playhead: ms=" + playheadMs
+                        + " scrollX=" + timelineScroller.getScrollX() + " expectPx=" + x
+                        + " halfPanelPx=" + timelineHalfPanel());
+            }
         }
         if (playheadView != null) playheadView.setTranslationX(0f);
         if (transportTime != null) transportTime.setText(timecode(playheadMs) + " / " + timecode(total));
