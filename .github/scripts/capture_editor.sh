@@ -709,6 +709,15 @@ sleep 2
 adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 6
+# The rail lives inside a sheet, and the sheet is opened from the bottom tool row. In run #217 the
+# harness tapped «وسائط» while no sheet was open, so the frame was the bare editor and the rail and
+# chips were never photographed. Open a sheet first, then choose the section from its rail.
+tap_text "فلاتر" || echo "::warning::no فلاتر in the bottom tool row"
+sleep 3
+shoot shot-img-sheet-0.png || FAILED=1
+cp shot-img-sheet-0.png docs/screenshots/editor-image-sheet-0.png 2>/dev/null || true
+echo "--- the sheet as it opens: the rail and the chip rows ---"
+texts | head -20
 tap_text "وسائط" || echo "::warning::no وسائط in the rail"
 sleep 4
 shoot shot-img-sheet-1.png || FAILED=1
