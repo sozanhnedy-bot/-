@@ -2649,15 +2649,20 @@ public final class EditorActivity extends Activity {
         return dp(90) * Math.max(0.25f, timelineZoom);
     }
 
-    /** The gap at each end of the strip, so the first and last labels are not cut by the edge. */
-    private int timelineInset() { return dp(16); }
+    /**
+     * Half the visible strip. The content is padded by this much at both ends and the playhead is
+     * fixed at the centre, so scrolling by exactly the time's pixel distance puts that time under
+     * the line - zero at zero, and half a panel of empty timeline to the left to scrub back into.
+     * One value: the padding, the content width and the scroll all read this.
+     */
+    private int timelineHalfPanel() {
+        return timelineStripArea == null ? 0 : Math.max(0, timelineStripArea.getWidth() / 2);
+    }
 
     /** Width of the ruler-and-clips content: the whole timeline at that scale, plus the two insets. */
     private int timelineContentWidth() {
         long total = Math.max(totalTimelineMs(), 1000L);
-        int width = Math.round(total / 1000f * timelinePxPerSecond()) + timelineInset() * 2;
-        int visible = timelineStripArea == null ? 0 : timelineStripArea.getWidth();
-        return Math.max(width, visible);
+        return Math.round(total / 1000f * timelinePxPerSecond()) + timelineHalfPanel() * 2;
     }
 
     private final class RulerView extends View {
@@ -2678,7 +2683,7 @@ public final class EditorActivity extends Activity {
             long total = totalTimelineMs();
             if (width <= 0 || height <= 0 || total <= 0) return;
             // The same inset the clips get, so zero on the ruler is the strip's first pixel of time.
-            int inset = timelineInset();
+            int inset = timelineHalfPanel();
             // The scale is the shared one, not this view's width over the duration: stretching the
             // ruler to fill the content while the clips keep px/s is what made the two disagree.
             float pxPerSecond = timelinePxPerSecond();
@@ -2705,6 +2710,16 @@ public final class EditorActivity extends Activity {
         }
     }
 
+    /**
+     * THE RULE FOR EVERYTHING INSIDE THE STRIP: the strip is laid out LTR whatever the phone's
+     * language is, so inside it use LEFT and RIGHT, never START and END. START and END mean the
+     * reading edge, and in an Arabic app the reading edge is the left - the add tile was given
+     * Gravity.END and landed exactly where it should not have, on top of the timeline's start.
+     * Outside the strip the layout is the phone's own, and there START and END are correct.
+     *
+     * The second rule: time becomes pixels in one place only, timelinePxPerSecond(). The ruler, the
+     * clip widths, the content width and the playhead all read it; nothing computes its own scale.
+     */
     private android.view.View buildTimeline() {
         FrameLayout timelineFrame = new FrameLayout(this);
         timelineFrame.setBackground(round(CHROME, 10));
@@ -2737,7 +2752,7 @@ public final class EditorActivity extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        row.setPadding(timelineInset(), 0, timelineInset(), 0);
+        row.setPadding(0, 0, 0, 0);
         clipRow = row;
         content.addView(row, new LinearLayout.LayoutParams(-1, dp(62)));
 
@@ -2748,7 +2763,9 @@ public final class EditorActivity extends Activity {
         playheadView = playhead;
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
         FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(78));
-        playheadParams.gravity = Gravity.TOP | Gravity.RIGHT;
+        // The line stands still and the strip moves under it, as in the reference. A line that
+        // moved across the viewport could not be right once the content scrolls.
+        playheadParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
         stripArea.addView(playhead, playheadParams);
 
         // The add tile is fixed at the strip's end and outside the scrolling content: inside it, it
@@ -2767,6 +2784,17 @@ public final class EditorActivity extends Activity {
         stripArea.addView(timelineAddTile, addTileParams);
 
         column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(78)));
+        // The half panel is only known once the strip area has a width, so the geometry is applied
+        // again the first time it lays out.
+        final int[] lastStripWidth = {0};
+        stripArea.addOnLayoutChangeListener((v, l, t, r, b3, ol, ot, orr, ob) -> {
+            int width = r - l;
+            if (width != lastStripWidth[0]) {
+                lastStripWidth[0] = width;
+                renderClips();
+                paintPlayhead();
+            }
+        });
 
         // The overlay layer's own row sits UNDER the main strip, as he described it: the picture
         // track first, then whatever is laid over it.
@@ -3107,12 +3135,13 @@ public final class EditorActivity extends Activity {
     /** Moves the existing line and rewrites the clock. It never re-inflates the timeline. */
     private void paintPlayhead() {
         long total = totalTimelineMs();
-        float progress = Math.max(0f, Math.min(1f, playheadMs / (float) total));
-        if (playheadView != null && playheadView.getParent() instanceof View) {
-            View area = (View) playheadView.getParent();
-            float usable = Math.max(1f, area.getWidth());
-            playheadView.setTranslationX(-progress * usable);
+        // The line is fixed at the centre, so the content is what moves: the same scale that sizes
+        // the clips says how far to scroll to bring this time under the line.
+        if (timelineScroller != null) {
+            int x = Math.round(playheadMs / 1000f * timelinePxPerSecond());
+            if (timelineScroller.getScrollX() != x) timelineScroller.scrollTo(x, 0);
         }
+        if (playheadView != null) playheadView.setTranslationX(0f);
         if (transportTime != null) transportTime.setText(timecode(playheadMs) + " / " + timecode(total));
     }
 
@@ -3849,12 +3878,84 @@ public final class EditorActivity extends Activity {
     }
 
     /** Asks the Worker for one image and drops it on the timeline as a clip. */
+    /**
+     * The image model reads English only and draws Arabic letters as scribbles, so the Arabic order
+     * is turned into one English line before it is sent - and the instruction words come off first,
+     * because «اعمل لي صورة رجل» was being sent whole and the model drew the instruction.
+     */
+    private String englishForImage(String order) {
+        String subject = stripImageVerb(order);
+        String english = "";
+        try {
+            english = ChatRouter.englishImagePrompt(getApplicationContext(), subject);
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "image prompt rewrite failed: " + error);
+        }
+        english = latinOnly(english);
+        if (english.isEmpty()) english = glossaryEnglish(subject);
+        if (!english.isEmpty() && !english.toLowerCase(Locale.ROOT).contains("no text")) {
+            english = english + ", no text, no watermark";
+        }
+        android.util.Log.i("WorldNewsEditor", "image prompt: order=" + order + " english=" + english);
+        return english;
+    }
+
+    /** The verb and the word picture come off, so only the subject reaches the model. */
+    private static String stripImageVerb(String text) {
+        String out = text == null ? "" : text;
+        String[] verbs = {"اعمل لي", "اعمللى", "اعمل", "صمم لي", "صمم", "ارسم لي", "ارسم",
+                "عايز صورة", "عاوز صورة", "صورة", "صور", "image of", "image", "picture of",
+                "picture", "draw"};
+        for (String verb : verbs) out = out.replace(verb, " ");
+        return out.replaceAll("\\s+", " ").trim();
+    }
+
+    /** Latin only: Arabic characters in a prompt are drawn as scribbles, so none is allowed through. */
+    private static String latinOnly(String text) {
+        if (text == null) return "";
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c < 128) out.append(c); else out.append(' ');
+        }
+        String cleaned = out.toString().replaceAll("\\s+", " ").trim();
+        return cleaned.matches(".*[A-Za-z].*") ? cleaned : "";
+    }
+
+    /** When the rewrite is not available: the subjects he actually asks for. */
+    private static String glossaryEnglish(String subject) {
+        String text = subject == null ? "" : subject;
+        StringBuilder out = new StringBuilder();
+        String[][] words = {
+                {"رجل", "man"}, {"ست", "woman"}, {"امرأة", "woman"}, {"بنت", "girl"},
+                {"ولد", "boy"}, {"طفل", "child"}, {"شاب", "young man"}, {"عجوز", "elderly person"},
+                {"مصرية", "egyptian woman"}, {"مصري", "egyptian man"}, {"عربي", "arab"},
+                {"مدينة", "city"}, {"شارع", "street"}, {"بحر", "sea"}, {"صحراء", "desert"},
+                {"سيارة", "car"}, {"مكتب", "office"}, {"استوديو", "studio"}, {"كاميرا", "camera"},
+                {"ميكروفون", "microphone"}, {"قمر", "moon"}, {"شمس", "sun"}, {"مطر", "rain"}};
+        for (String[] pair : words) {
+            if (text.contains(pair[0])) {
+                if (out.length() > 0) out.append(", ");
+                out.append(pair[1]);
+            }
+        }
+        if (out.length() == 0) return "";
+        return out + ", photorealistic documentary photo, no text, no watermark";
+    }
+
     private void generateImage(String prompt) {
         final String text = prompt == null ? "" : prompt.trim();
         if (text.isEmpty()) {
             status("اكتب وصف الصورة الأول.");
             return;
         }
+        final String english = englishForImage(text);
+        if (english.isEmpty()) {
+            status("مش قادر أحوّل الوصف للإنجليزي، والصور محتاجة وصف إنجليزي.");
+            chatAppend("مش قادر أحوّل الوصف للإنجليزي دلوقتي. جرّب تاني، أو اكتب الوصف بالإنجليزي.");
+            return;
+        }
+        chatAppend("الوصف اللي راح للموديل: " + english);
         status("بجيب الصورة…");
         new Thread(() -> {
             String failure = null;
@@ -3869,8 +3970,8 @@ public final class EditorActivity extends Activity {
                 connection.setReadTimeout(60000);
                 connection.setDoOutput(true);
                 connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                String body = "{\"prompt\":\"" + text.replace("\\", "\\\\").replace("\"", "\\\"")
-                        + ", no text, no watermark\",\"steps\":4}";
+                String body = "{\"prompt\":\"" + english.replace("\\", "\\\\").replace("\"", "\\\"")
+                        + "\",\"steps\":4}";
                 try (java.io.OutputStream out = connection.getOutputStream()) {
                     out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 }
@@ -4023,8 +4124,12 @@ public final class EditorActivity extends Activity {
         if (clipRow == null) return;
         clipRow.removeAllViews();
         int timelineWidth = timelineContentWidth();
-        int chipStartPx = timelineInset();
+        int chipStartPx = timelineHalfPanel();
         if (timelineContent != null) {
+            int half = timelineHalfPanel();
+            if (clipRow != null && (clipRow.getPaddingLeft() != half || clipRow.getPaddingRight() != half)) {
+                clipRow.setPadding(half, 0, half, 0);
+            }
             android.view.ViewGroup.LayoutParams contentParams = timelineContent.getLayoutParams();
             if (contentParams != null && contentParams.width != timelineWidth) {
                 contentParams.width = timelineWidth;
