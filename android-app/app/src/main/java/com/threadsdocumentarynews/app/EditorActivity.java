@@ -1945,6 +1945,22 @@ public final class EditorActivity extends Activity {
             // One line per real change, so the harness report shows the stage following the chip.
             android.util.Log.i("WorldNewsEditor", "stage sized to project: " + width + "x" + height
                     + " from " + outputW + "x" + outputH);
+            // setLayoutParams only schedules the layout, so anything drawn right now still uses the
+            // old size: the picture stayed at the previous stage's size and the selection box sat at
+            // the previous picture's place. Redo both after the layout has landed.
+            previewFrame.post(() -> {
+                if (playerWindow != null) {
+                    FrameLayout.LayoutParams windowParams =
+                            (FrameLayout.LayoutParams) playerWindow.getLayoutParams();
+                    windowParams.width = previewFrame.getWidth();
+                    windowParams.height = previewFrame.getHeight();
+                    windowParams.leftMargin = 0;
+                    windowParams.topMargin = 0;
+                    playerWindow.setLayoutParams(windowParams);
+                }
+                applyZoom();
+                if (cardOverlay != null) cardOverlay.invalidate();
+            });
         }
     }
 
@@ -4086,6 +4102,10 @@ public final class EditorActivity extends Activity {
      * Two fingers on the stage scale the picture inside the window it was given. The number is the
      * same one the export reads for that clip, so what he pinched is what comes out of the file.
      */
+    private int getStageWidth() { return previewFrame == null ? 0 : previewFrame.getWidth(); }
+
+    private int getStageHeight() { return previewFrame == null ? 0 : previewFrame.getHeight(); }
+
     private void applyZoom() {
         if (previewVideo == null || playerWindow == null) return;
         int windowW = playerWindow.getWidth();
@@ -4128,7 +4148,8 @@ public final class EditorActivity extends Activity {
         pictureLeft = windowLeft + (windowW - width) / 2f + panX;
         pictureTop = windowTop + (windowH - height) / 2f + panY;
         android.util.Log.i("WorldNewsEditor", "pinch zoom: " + zoom + " window=" + windowW + "x"
-                + windowH + " picture=" + width + "x" + height);
+                + windowH + " picture=" + width + "x" + height + " aspect=" + aspect
+                + " stage=" + getStageWidth() + "x" + getStageHeight());
     }
 
     /**
