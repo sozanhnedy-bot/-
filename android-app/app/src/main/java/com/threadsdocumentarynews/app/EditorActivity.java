@@ -2609,13 +2609,16 @@ public final class EditorActivity extends Activity {
         timeRow.setOrientation(LinearLayout.HORIZONTAL);
         timeRow.setPadding(dp(4), 0, dp(4), 0);
         timeRow.addView(transportInfo, new LinearLayout.LayoutParams(-1, -2));
-        column.addView(timeRow, new LinearLayout.LayoutParams(-1, dp(18)));
+        // Wrap, not dp(18): a 13sp line at his font scale of 1.5 is taller than 18dp, and the box
+        // cut the bottom off every glyph - «00:00» read as «nn» in his own frame.
+        column.addView(timeRow, new LinearLayout.LayoutParams(-1, -2));
         column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
         statusText.setTextSize(11);
         statusText.setGravity(Gravity.CENTER);
-        column.addView(statusText, new LinearLayout.LayoutParams(-1, dp(16)));
+        // Same rule as the readout: the row follows the text, so a larger system font cannot clip it.
+        column.addView(statusText, new LinearLayout.LayoutParams(-1, -2));
         updateInfoLine();
         return column;
     }
@@ -4512,9 +4515,16 @@ public final class EditorActivity extends Activity {
             cardView.setBackground(cardBg);
             ImageView thumb = new ImageView(this);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            try {
-                thumb.setImageURI(clips.get(i));
-            } catch (Exception ignored) { }
+            // A video clip used to draw as an empty tile, because setImageURI cannot make a frame
+            // from an mp4. The same retriever the timeline strip uses gives the card a picture.
+            android.graphics.Bitmap frame = clipThumb(clips.get(i));
+            if (frame != null) {
+                thumb.setImageBitmap(frame);
+            } else {
+                try {
+                    thumb.setImageURI(clips.get(i));
+                } catch (Exception ignored) { }
+            }
             cardView.addView(thumb, new FrameLayout.LayoutParams(-1, -1));
             TextView label = new TextView(this);
             label.setText("مقطع " + (i + 1));
@@ -4522,7 +4532,9 @@ public final class EditorActivity extends Activity {
             label.setTextSize(13);
             label.setGravity(Gravity.CENTER);
             label.setBackground(round(Color.argb(150, 0, 0, 0), 5));
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, dp(18));
+            // Wrap again: an 18dp strip cut the bottom of a 13sp label at his font scale.
+            label.setPadding(0, dp(2), 0, dp(2));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(-1, -2);
             lp.gravity = Gravity.BOTTOM;
             cardView.addView(label, lp);
             final int index = i;
