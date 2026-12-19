@@ -67,7 +67,7 @@ public final class EditorActivity extends Activity {
     // call to the worker's /stock route. A picture now comes from his own words or from his own
     // phone, and nothing else arrives on his timeline.
     // The chat is not in this list: it is a screen of its own now, not a sheet inside the editor.
-    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "انتقالات", "قوالب", "صور جاهزة", "إعدادات"};
+    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "انتقالات", "قوالب", "مشروع", "صور جاهزة", "إعدادات"};
     /** What each library section holds, in his own naming. Items are listed now, wired later. */
     private static final String[][] SECTION_ITEMS = {
             {"فيديو افتتاحي", "صورة غلاف", "فيديو ختامي"},
@@ -1002,6 +1002,10 @@ public final class EditorActivity extends Activity {
 
     private void showSection(String section) {
         if (libraryControls == null) return;
+        // One line per open, so the time between a tap and the sheet being there is a number the
+        // harness can read instead of an impression.
+        android.util.Log.i("WorldNewsEditor", "sheet opened: " + section + " at "
+                + android.os.SystemClock.uptimeMillis());
         currentSection = section;
         libraryControls.removeAllViews();
         libraryBody.setText("");
