@@ -72,13 +72,22 @@ jobs:
           set -uo pipefail
           set +e
           cp /tmp/capcut-report.txt capcut-report.txt 2>/dev/null
-          mkdir -p docs
-          cp /tmp/capcut-report.txt docs/capcut-report.txt 2>/dev/null
+          test -s /tmp/capcut-report.txt || { echo "no report to keep"; exit 0; }
           git config user.name "capcut-bot"
           git config user.email "capcut-bot@users.noreply.github.com"
-          git add docs/capcut-report.txt
-          git commit -m "Record the CapCut walk: screens, controls, log" || exit 0
-          git push || true
+          # main moves while the emulator runs, so a plain push is rejected. Rebase onto origin and
+          # put the report back each attempt, the same way the screenshot workflow keeps its shots.
+          for attempt in 1 2 3; do
+            git fetch origin main || true
+            git reset --hard origin/main || true
+            mkdir -p docs
+            cp /tmp/capcut-report.txt docs/capcut-report.txt
+            git add docs/capcut-report.txt
+            git commit -m "Record the CapCut walk: screens, controls, log" || exit 0
+            if git push; then echo "report pushed on attempt $attempt"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::could not push the CapCut report after three attempts"
 
       - name: Upload the screens and the screen dumps
         if: always()
