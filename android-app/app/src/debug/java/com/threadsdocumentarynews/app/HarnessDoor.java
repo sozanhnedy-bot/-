@@ -1,0 +1,138 @@
+package com.threadsdocumentarynews.app;
+
+import android.app.Activity;
+import android.app.Application;
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * The harness door, and it exists only in the debug build: this file lives in src/debug, and so does
+ * the manifest entry that starts it. The release variant has neither the class nor the declaration,
+ * so the APK he installs carries no door at all - not even the words for one, which the build step
+ * proves by grepping the release dex.
+ *
+ * It exists for one input: Arabic. adb cannot type Arabic, and the Arabic sentence is the only input
+ * the rewrite exists for, so the harness has to hand it over some other way. Two gates stay on - the
+ * build must be debuggable, and the global flag below must be 1, which only a shell with
+ * WRITE_SECURE_SETTINGS can write. The sentence itself is a file in this app's own storage.
+ */
+public final class HarnessDoor extends ContentProvider {
+
+    private static final String FLAG = "worldnews_harness";
+    private static final String ORDER_FILE = "harness-order.txt";
+
+    private Handler handler;
+    private EditorActivity screen;
+
+    @Override public boolean onCreate() {
+        try {
+            Context app = getContext().getApplicationContext();
+            if (app instanceof Application) {
+                ((Application) app).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+                    @Override public void onActivityCreated(Activity activity, Bundle state) { }
+                    @Override public void onActivityStarted(Activity activity) { }
+                    @Override public void onActivityResumed(Activity activity) {
+                        if (activity instanceof EditorActivity) {
+                            screen = (EditorActivity) activity;
+                            watch(activity);
+                        }
+                    }
+                    @Override public void onActivityPaused(Activity activity) { }
+                    @Override public void onActivityStopped(Activity activity) { }
+                    @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
+                    @Override public void onActivityDestroyed(Activity activity) {
+                        if (activity == screen) {
+                            stop();
+                            screen = null;
+                        }
+                    }
+                });
+            }
+        } catch (Throwable ignored) {
+            // A door that fails to open must never take the app down with it.
+        }
+        return true;
+    }
+
+    private void watch(Activity activity) {
+        if ((activity.getApplicationInfo().flags
+                & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+        if (handler != null) return;
+        handler = new Handler(Looper.getMainLooper());
+        handler.postDelayed(new Runnable() {
+            @Override public void run() {
+                read();
+                if (handler != null) handler.postDelayed(this, 2000);
+            }
+        }, 2000);
+    }
+
+    private void stop() {
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+            handler = null;
+        }
+    }
+
+    private void read() {
+        EditorActivity target = screen;
+        if (target == null) return;
+        Context context = target.getApplicationContext();
+        try {
+            if (Settings.Global.getInt(context.getContentResolver(), FLAG, 0) != 1) return;
+        } catch (Throwable ignored) {
+            return;
+        }
+        File file = null;
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File candidate = new File(external, ORDER_FILE);
+                if (candidate.isFile()) file = candidate;
+            }
+        } catch (Throwable ignored) {
+        }
+        if (file == null) {
+            File internal = new File(context.getFilesDir(), ORDER_FILE);
+            if (internal.isFile()) file = internal;
+        }
+        if (file == null) return;
+        String text = "";
+        try (FileInputStream in = new FileInputStream(file)) {
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int got;
+            while ((got = in.read(chunk)) > 0) buffer.write(chunk, 0, got);
+            text = new String(buffer.toByteArray(), StandardCharsets.UTF_8).trim();
+        } catch (Throwable ignored) {
+        }
+        file.delete();
+        if (text.isEmpty()) return;
+        android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
+        target.runImageOrder(text);
+    }
+
+    @Override public Cursor query(Uri uri, String[] projection, String selection,
+            String[] selectionArgs, String sortOrder) { return null; }
+
+    @Override public String getType(Uri uri) { return null; }
+
+    @Override public Uri insert(Uri uri, ContentValues values) { return null; }
+
+    @Override public int delete(Uri uri, String selection, String[] selectionArgs) { return 0; }
+
+    @Override public int update(Uri uri, ContentValues values, String selection,
+            String[] selectionArgs) { return 0; }
+}
