@@ -560,6 +560,28 @@ echo "--- final state ---"
 adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
 ls -l shot-*.png exported.mp4 2>/dev/null || true
 
+# ---- the preview has to be a real width, not a zero that still passes the blank check ----
+# The app logs its own preview size. A 0x0 or 1px stage draws nothing while every other check stays
+# green, which is how earlier builds shipped a screen that was not there.
+python3 - logcat-launch.txt <<'PYWIDTH' || FAILED=1
+import re, sys
+lines = open(sys.argv[1], errors='replace').read().splitlines()
+widths = []
+for line in lines:
+    m = re.search(r'preview surface laid out (\d+)x(\d+)', line)
+    if m:
+        widths.append((int(m.group(1)), int(m.group(2))))
+print('preview layout lines:', widths[-3:] if widths else 'none')
+if not widths:
+    print('::error::the preview never reported a laid-out size; the stage may not exist at all')
+    sys.exit(1)
+w, h = widths[-1]
+if w < 200 or h < 200:
+    print('::error::the preview laid out %dx%d - too small to be the stage' % (w, h))
+    sys.exit(1)
+print('preview width ok: %dx%d' % (w, h))
+PYWIDTH
+
 if [ "$FAILED" -ne 0 ]; then
   echo "::error::the capture run found a real failure; the shots above are the evidence"
   exit 1
