@@ -178,6 +178,27 @@ sleep 8
 shoot shot-1-launch.png || FAILED=1
 echo "--- home screen texts ---"
 texts | head -25
+# ---- the home order box: it must answer where he typed, not swallow the order ----
+echo "== home box: a typed order"
+adb shell am force-stop com.worldnews.newsapp || true
+adb logcat -c || true
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity \
+  || echo "am start reported a non-zero status"
+sleep 8
+tap_class "android.widget.EditText" || echo "no order field on the home screen"
+sleep 2
+adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
+sleep 2
+tap_text "ابعت" || adb shell input keyevent 66
+for waited in 25 30 30; do
+  sleep "$waited"
+  dump_ui
+  echo "--- home box texts after a further ${waited}s ---"
+  python3 /tmp/texts.py 2>/dev/null | tail -14
+done
+shoot shot-7-home-chat.png || FAILED=1
+cp shot-7-home-chat.png docs/screenshots/home-chat.png 2>/dev/null || true
+
 # ---- the chat: a typed order must come back answered, not swallowed ----
 # EditorActivity is exported="false", so adb (uid 2000) cannot start it directly - two runs died on
 # "not exported from uid 10192" and photographed the launcher. The harness therefore goes in the way

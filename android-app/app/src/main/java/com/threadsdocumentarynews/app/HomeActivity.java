@@ -186,13 +186,20 @@ public class HomeActivity extends Activity {
                 final String answer = body.isEmpty() ? raw.trim() : body;
                 final String action = tool;
                 runOnUiThread(() -> {
-                    reply.setText(answer);
-                    if ("IMAGE".equals(action) || "SCRIPT".equals(action)
-                            || "POST".equals(action) || "EDIT".equals(action)) {
-                        Intent intent = new Intent(this, EditorActivity.class);
-                        intent.putExtra(EXTRA_SECTION, "الشات");
-                        intent.putExtra("order", order);
-                        startActivity(intent);
+                    // It answers here and offers the next step instead of jumping to the editor on
+                    // its own: an answer he can read, and one tap when he wants the work done.
+                    boolean acts = "IMAGE".equals(action) || "SCRIPT".equals(action)
+                            || "POST".equals(action) || "EDIT".equals(action);
+                    reply.setText(acts ? answer + "\n\nاضغط هنا تروح للمحرر وأنا أعملها." : answer);
+                    if (acts) {
+                        reply.setOnClickListener(w -> {
+                            Intent intent = new Intent(this, EditorActivity.class);
+                            intent.putExtra(EXTRA_SECTION, "الشات");
+                            intent.putExtra("order", order);
+                            startActivity(intent);
+                        });
+                    } else {
+                        reply.setOnClickListener(null);
                     }
                 });
             }).start();
