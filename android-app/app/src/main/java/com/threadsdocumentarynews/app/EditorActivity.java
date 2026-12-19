@@ -4150,6 +4150,9 @@ public final class EditorActivity extends Activity {
         android.util.Log.i("WorldNewsEditor", "pinch zoom: " + zoom + " window=" + windowW + "x"
                 + windowH + " picture=" + width + "x" + height + " aspect=" + aspect
                 + " stage=" + getStageWidth() + "x" + getStageHeight());
+        // The chrome is drawn from the rects above, so it has to be redrawn after they change: the
+        // selection box was left at the previous picture's place, across the canvas.
+        if (cardOverlay != null) cardOverlay.invalidate();
     }
 
     /**
