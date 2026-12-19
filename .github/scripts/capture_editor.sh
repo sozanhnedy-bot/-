@@ -548,7 +548,11 @@ sleep 2
 # (with the card on, the card's own backdrop covers the canvas), and the project ratio must differ
 # from the clip's, so the landscape clip is letterboxed inside the frame.
 echo "--- canvas around the picture ---"
-# The last export case left the card on, so turn it off through the الخلفية sheet first.
+# The tool row scrolls sideways and the save cell made it longer, so الخلفية can sit past the right
+# edge: the tap then landed on whatever was under that x and the sheet that opened had no card rows.
+# Swipe the row to its end first, then tap the cell by its text.
+adb shell input swipe 950 2241 150 2241 300 || true
+sleep 2
 tap_text "الخلفية" || true
 sleep 2
 tap_text "خلفية سادة" || true
@@ -575,18 +579,22 @@ cp shot-7-canvas-4.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
+adb shell input swipe 950 2241 150 2241 300 || true
+sleep 2
 tap_text "احفظ" || true
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
 sleep 3
-shoot shot-8-save.png || FAILED=1
-cp shot-8-save.png docs/screenshots/editor-project-save.png 2>/dev/null || true
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المشروع اتحفظ[^<"]*' | head -2 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
 echo "saved files on the device:"
-adb shell ls -l "/sdcard/Download/World News" 2>/dev/null || echo "no Download/World News folder"
+adb shell ls -l /sdcard/Download 2>&1 | head -20 || true
+adb shell ls -l "/sdcard/Download/World News" 2>&1 | head -10 || true
+adb shell ls -l "/storage/emulated/0/Download/World News" 2>&1 | head -10 || true
 tap_text "‹" || true
 sleep 2
+shoot shot-8-save.png || FAILED=1
+cp shot-8-save.png docs/screenshots/editor-project-save.png 2>/dev/null || true
 # Process death, not a screen clear: this is what an uninstall does to the timeline.
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
@@ -597,10 +605,12 @@ tap_text "احفظ" || true
 sleep 3
 tap_text "افتح آخر مشروع محفوظ" || true
 sleep 4
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
+tap_text "‹" || true
+sleep 2
 shoot shot-9-open.png || FAILED=1
 cp shot-9-open.png docs/screenshots/editor-project-open.png 2>/dev/null || true
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المشروع رجع[^<"]*\|مفيش مشروع محفوظ[^<"]*\|مش مقروء[^<"]*' | head -3 || true
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
