@@ -83,32 +83,71 @@ jobs:
           printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             > app/src/main/assets/build-info.txt
           echo "build stamp: $(cat app/src/main/assets/build-info.txt | tr '\n' ' ')"
-          ./gradlew --no-daemon assembleDebug
-          APK=app/build/outputs/apk/debug/app-debug.apk
-          test -f "$APK"
-          echo "--- certificate of the APK that will be published ---"
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | head -6
-          if "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | grep -qi 'CN=Android Debug'; then
-            echo "::error::the APK is debug-signed; the release key was not applied"
+          ./gradlew --no-daemon assembleDebug assembleRelease
+          DEBUG_APK=app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$DEBUG_APK"
+          test -f "$RELEASE_APK"
+          # The certificate the key in the secret actually carries. The APK must match THIS
+          # fingerprint: "not CN=Android Debug" was satisfied by a debug build signed with a private
+          # key, which is what shipped for weeks - a private signature does not turn debug mode off.
+          EXPECTED=$("$JAVA_HOME/bin/keytool" -list -v -keystore "$KEYSTORE_FILE" \
+            -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
+            | grep -m1 'SHA256:' | sed 's/.*SHA256: //' | tr -d ':' | tr 'A-F' 'a-f')
+          echo "expected certificate sha256: $EXPECTED"
+          test -n "$EXPECTED" || { echo "::error::could not read the certificate from the keystore"; exit 1; }
+          for APK in "$DEBUG_APK" "$RELEASE_APK"; do
+            ACTUAL=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" \
+              | grep -m1 -i 'SHA-256 digest' | sed 's/.*: //' | tr -d ':' | tr 'A-F' 'a-f')
+            echo "$APK certificate sha256: $ACTUAL"
+            if [ "$ACTUAL" != "$EXPECTED" ]; then
+              echo "::error::$APK is not signed with the key in the secret"
+              exit 1
+            fi
+          done
+          echo "--- the published build must not be debuggable, and must not carry the harness door ---"
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$RELEASE_APK" | grep -q 'application-debuggable'; then
+            echo "::error::the release APK is marked debuggable"
             exit 1
           fi
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$DEBUG_APK" | grep -q 'application-debuggable'; then
+            echo "debug APK is debuggable, as expected (emulator only, never published)"
+          else
+            echo "::error::the debug APK is not debuggable; the harness door would not work"
+            exit 1
+          fi
+          for marker in worldnews_harness harness-order.txt "harness image order"; do
+            if unzip -p "$RELEASE_APK" 'classes*.dex' | grep -q "$marker"; then
+              echo "::error::the release APK still contains the harness hook: $marker"
+              exit 1
+            fi
+          done
+          echo "release APK carries no harness hook"
 
       - name: Publish the APK to a release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          APK=android-app/app/build/outputs/apk/release/app-release.apk
           test -f "$APK"
           echo "APK bytes: $(wc -c < "$APK")"
           echo "APK sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
           echo "built from: $(git rev-parse --short HEAD)"
+          echo "debuggable: $(unzip -p "$APK" AndroidManifest.xml | grep -c debuggable || true) (0 means the flag is absent)"
           TAG=apk-latest
           # One moving tag, so the download link never changes and old builds do not pile up.
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
-          gh release create "$TAG" "$APK#world-news-editor-debug.apk" \
-            --title "World News editor - debug APK" \
-            --notes "Debug-signed APK built from main at $(git rev-parse --short HEAD). Enable install from unknown sources to install it."
+          gh release create "$TAG" "$APK#world-news-editor.apk" \
+            --title "World News editor" \
+            --notes "Release build from main at $(git rev-parse --short HEAD), signed with the release key so it installs over the previous version. Enable install from unknown sources to install it."
+
+      - name: Keep the debug APK as a build artifact, never published
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
 
       - name: Enable KVM for the emulator
         run: |
