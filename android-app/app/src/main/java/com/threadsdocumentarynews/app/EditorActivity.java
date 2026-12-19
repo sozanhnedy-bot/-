@@ -180,6 +180,10 @@ public final class EditorActivity extends Activity {
     private FrameLayout sheetScrim;
     private LinearLayout sheetBody;
     private TextView chatLog;
+    /** The chat screen's thread: one bubble per message, instead of one growing text block. */
+    private LinearLayout chatThread;
+    /** The centred hint shown while the thread is empty, hidden by the first message. */
+    private TextView chatEmptyHint;
     private ScrollView sheetScroll;
     private LinearLayout propBody;
     private float musicGain = 0.18f;
@@ -372,42 +376,54 @@ public final class EditorActivity extends Activity {
 
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setPadding(dp(8), dp(8), dp(8), dp(6));
+        column.setPadding(dp(10), dp(10), dp(10), dp(8));
 
+        // The screen's name carries the weight; the way out to the editor is small and outlined on
+        // the opposite side, so the eye lands on «الشات» first and not on a button.
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(this);
         title.setText("الشات");
         title.setTextColor(WHITE);
-        title.setTextSize(19);
+        title.setTextSize(22);
         bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
-        Button editorButton = new Button(this);
+        TextView editorButton = new TextView(this);
         editorButton.setText("المحرر");
-        editorButton.setAllCaps(false);
-        editorButton.setTextColor(DARK);
-        editorButton.setTextSize(15);
-        editorButton.setBackground(round(GOLD, 9));
+        editorButton.setTextColor(MUTED);
+        editorButton.setTextSize(13);
+        editorButton.setGravity(Gravity.CENTER);
+        GradientDrawable editorEdge = round(0x00000000, 9);
+        editorEdge.setStroke(dp(1), 0x66FFFFFF);
+        editorButton.setBackground(editorEdge);
+        editorButton.setContentDescription("افتح المحرر");
         editorButton.setOnClickListener(v -> startActivity(new Intent(this, EditorActivity.class)));
-        bar.addView(editorButton, new LinearLayout.LayoutParams(dp(110), dp(44)));
+        bar.addView(editorButton, new LinearLayout.LayoutParams(dp(92), dp(40)));
         column.addView(bar, new LinearLayout.LayoutParams(-1, -2));
 
+        // The thread fills everything between the title and the field, and the hint sits in the
+        // middle of that area rather than hanging under the title like a caption.
+        FrameLayout threadArea = new FrameLayout(this);
         ScrollView scroll = new ScrollView(this);
         sheetScroll = scroll;
+        scroll.setFillViewport(true);
         LinearLayout thread = new LinearLayout(this);
         thread.setOrientation(LinearLayout.VERTICAL);
-        thread.setPadding(0, dp(8), 0, dp(8));
-        chatLog = new TextView(this);
-        chatLog.setTextColor(WHITE);
-        chatLog.setTextSize(15);
-        chatLog.setLineSpacing(dp(4), 1f);
-        chatLog.setTextIsSelectable(true);
-        thread.addView(chatLog, new LinearLayout.LayoutParams(-1, -2));
-        chatImages = new LinearLayout(this);
-        chatImages.setOrientation(LinearLayout.VERTICAL);
-        thread.addView(chatImages, new LinearLayout.LayoutParams(-1, -2));
+        thread.setPadding(0, dp(10), 0, dp(10));
+        chatThread = thread;
         scroll.addView(thread, new LinearLayout.LayoutParams(-1, -2));
-        column.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
+        threadArea.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
+
+        chatEmptyHint = new TextView(this);
+        chatEmptyHint.setText("اكتب طلبك تحت: صورة، سكريبت، أو بوست.");
+        chatEmptyHint.setTextColor(MUTED);
+        chatEmptyHint.setTextSize(15);
+        chatEmptyHint.setGravity(Gravity.CENTER);
+        FrameLayout.LayoutParams hintParams = new FrameLayout.LayoutParams(-1, -2);
+        hintParams.gravity = Gravity.CENTER;
+        hintParams.setMargins(dp(28), 0, dp(28), 0);
+        threadArea.addView(chatEmptyHint, hintParams);
+        column.addView(threadArea, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         LinearLayout inputRow = new LinearLayout(this);
         inputRow.setOrientation(LinearLayout.HORIZONTAL);
@@ -431,53 +447,48 @@ public final class EditorActivity extends Activity {
             }
             return false;
         });
-        field.setBackground(round(INERT, 10));
-        field.setPadding(dp(10), 0, dp(10), 0);
-        inputRow.addView(field, new LinearLayout.LayoutParams(0, dp(54), 1f));
+        field.setBackground(round(INERT, 22));
+        field.setPadding(dp(16), 0, dp(16), 0);
+        inputRow.addView(field, new LinearLayout.LayoutParams(0, dp(52), 1f));
 
         Button send = new Button(this);
         send.setText("ابعت");
         send.setAllCaps(false);
         send.setTextColor(DARK);
         send.setTextSize(16);
-        send.setBackground(round(GOLD, 9));
+        send.setBackground(round(GOLD, 22));
         send.setOnClickListener(v -> routeChat(field.getText().toString()));
         send.setId(ID_CHAT_SEND);
         send.setContentDescription("ابعت");
-        LinearLayout.LayoutParams sendParams = new LinearLayout.LayoutParams(dp(86), dp(54));
+        LinearLayout.LayoutParams sendParams = new LinearLayout.LayoutParams(dp(84), dp(52));
         sendParams.setMargins(dp(6), 0, 0, 0);
         inputRow.addView(send, sendParams);
 
-        Button mic = new Button(this);
+        // A round button, not a grey square with an emoji in it.
+        TextView mic = new TextView(this);
         mic.setText("\uD83C\uDFA4");
-        mic.setAllCaps(false);
         mic.setTextColor(WHITE);
         mic.setTextSize(18);
-        mic.setBackground(round(INERT, 9));
-        mic.setOnClickListener(v -> startVoiceOrder());
+        mic.setGravity(Gravity.CENTER);
+        GradientDrawable micCircle = round(INERT, 26);
+        mic.setBackground(micCircle);
         mic.setContentDescription("اتكلم");
-        LinearLayout.LayoutParams micParams = new LinearLayout.LayoutParams(dp(56), dp(54));
+        mic.setOnClickListener(v -> startVoiceOrder());
+        LinearLayout.LayoutParams micParams = new LinearLayout.LayoutParams(dp(52), dp(52));
         micParams.setMargins(dp(6), 0, 0, 0);
         inputRow.addView(mic, micParams);
 
         column.addView(inputRow, new LinearLayout.LayoutParams(-1, -2));
 
-        TextView foot = new TextView(this);
-        foot.setText(buildInfoLine());
-        foot.setTextColor(MUTED);
-        foot.setTextSize(11);
-        foot.setPadding(0, dp(4), 0, 0);
-        column.addView(foot, new LinearLayout.LayoutParams(-1, -2));
-
         screen.addView(column, new FrameLayout.LayoutParams(-1, -1));
         setContentView(screen);
 
-        chatAppend("اكتب اللي عايزه: صورة، سكريبت، أو بوست.");
         String order = getIntent() == null ? null : getIntent().getStringExtra("order");
         if (order != null && !order.trim().isEmpty()) {
             routeChat(order.trim());
         }
     }
+
 
     /** Leaves the editor for the chat screen: one screen out, one screen back. */
     private void openChatScreen() {
@@ -1492,6 +1503,10 @@ public final class EditorActivity extends Activity {
     }
 
     private void chatAppend(String line) {
+        if (chatThread != null) {
+            addBubble(line, false);
+            return;
+        }
         if (chatLog == null) return;
         String previous = chatLog.getText() == null ? "" : chatLog.getText().toString();
         chatLog.setText(previous.isEmpty() ? line : previous + "\n\n" + line);
@@ -1500,6 +1515,42 @@ public final class EditorActivity extends Activity {
         if (sheetScroll != null) {
             sheetScroll.post(() -> sheetScroll.fullScroll(android.view.View.FOCUS_DOWN));
         }
+    }
+
+    /** His own line: same bubble, his side, filled. */
+    private void chatAppendMine(String line) {
+        if (chatThread != null) {
+            addBubble(line, true);
+            return;
+        }
+        chatAppend(line);
+    }
+
+    /**
+     * One message, one bubble. His on the left in the accent colour, answers on the right in a
+     * quiet panel - the Arabic chat convention, since the reading edge is the right. A long answer
+     * keeps its own line breaks, so a five-line script reads as five lines and not as a wall.
+     */
+    private void addBubble(String line, boolean mine) {
+        if (line == null || line.trim().isEmpty()) return;
+        if (chatEmptyHint != null) chatEmptyHint.setVisibility(View.GONE);
+        TextView bubble = new TextView(this);
+        bubble.setText(line.trim());
+        bubble.setTextColor(mine ? DARK : WHITE);
+        bubble.setTextSize(15);
+        bubble.setLineSpacing(dp(4), 1f);
+        bubble.setTextIsSelectable(true);
+        bubble.setBackground(round(mine ? GOLD : INERT, 16));
+        bubble.setPadding(dp(12), dp(9), dp(12), dp(9));
+        int maxWidth = (int) (getResources().getDisplayMetrics().widthPixels * 0.80f);
+        bubble.setMaxWidth(maxWidth);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(mine ? Gravity.LEFT : Gravity.RIGHT);
+        row.setPadding(0, dp(3), 0, dp(3));
+        row.addView(bubble, new LinearLayout.LayoutParams(-2, -2));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
     }
 
     /**
@@ -1634,7 +1685,7 @@ public final class EditorActivity extends Activity {
             status("اكتب طلبك الأول.");
             return;
         }
-        chatAppend("• " + text);
+        chatAppendMine(text);
         runOrder(parseOrder(text));
     }
 
@@ -3031,15 +3082,15 @@ public final class EditorActivity extends Activity {
         row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         row.setPadding(0, 0, 0, 0);
         clipRow = row;
-        content.addView(row, new LinearLayout.LayoutParams(-1, dp(62)));
+        content.addView(row, new LinearLayout.LayoutParams(-1, dp(64)));
 
         timelineScroller.addView(content, new FrameLayout.LayoutParams(-2, -2));
-        stripArea.addView(timelineScroller, new FrameLayout.LayoutParams(-1, dp(78)));
+        stripArea.addView(timelineScroller, new FrameLayout.LayoutParams(-1, dp(86)));
 
         View playhead = new View(this);
         playheadView = playhead;
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
-        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(78));
+        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(86));
         // The line stands still and the strip moves under it, as in the reference. A line that
         // moved across the viewport could not be right once the content scrolls.
         playheadParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
@@ -3060,7 +3111,7 @@ public final class EditorActivity extends Activity {
         addTileParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         stripArea.addView(timelineAddTile, addTileParams);
 
-        column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(78)));
+        column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(86)));
         // The half panel is only known once the strip area has a width, so the geometry is applied
         // again the first time it lays out.
         final int[] lastStripWidth = {0};
@@ -4350,7 +4401,18 @@ public final class EditorActivity extends Activity {
                 android.graphics.BitmapFactory.decodeFile(result.getAbsolutePath(), bounds);
                 final String size = bounds.outWidth + "\u00D7" + bounds.outHeight;
                 android.util.Log.i("WorldNewsEditor", "image got: " + size + " bytes=" + result.length());
-                if (chatImages != null) {
+                if (chatThread != null) {
+                    LinearLayout row = new LinearLayout(this);
+                    row.setGravity(Gravity.RIGHT);
+                    ImageView thumb = new ImageView(this);
+                    thumb.setImageURI(Uri.fromFile(result));
+                    thumb.setAdjustViewBounds(true);
+                    thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    LinearLayout.LayoutParams thumbParams = new LinearLayout.LayoutParams(dp(200), dp(150));
+                    thumbParams.setMargins(0, dp(4), 0, dp(6));
+                    row.addView(thumb, thumbParams);
+                    chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+                } else if (chatImages != null) {
                     ImageView thumb = new ImageView(this);
                     thumb.setImageURI(Uri.fromFile(result));
                     thumb.setAdjustViewBounds(true);
@@ -4563,11 +4625,12 @@ public final class EditorActivity extends Activity {
             badgeBg.setStroke(dp(1), 0x59FFFFFF);
             badge.setBackground(badgeBg);
             badge.setPadding(dp(7), dp(1), dp(7), dp(1));
+            // Top-left, like the reference, and out of reach of the chip's lower edge: at the
+            // bottom the pill was sliced by the strip's own height at his window size, which is the
+            // one thing that frame had to prove. The top has room at every font scale.
             FrameLayout.LayoutParams badgeParams =
-                    new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.LEFT);
-            // Clear of the tile's rounded corner: the chip clips its children to that outline, and
-            // a badge tucked into the corner had the last letter of «3.0ث» cut by the curve.
-            badgeParams.setMargins(dp(11), 0, 0, dp(16));
+                    new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT);
+            badgeParams.setMargins(dp(6), dp(4), 0, 0);
             chip.addView(badge, badgeParams);
             // A short clip is narrower than the label: the pill is held inside the clip's own width,
             // and hidden outright when there is no room for it. The chip clips to its rounded
