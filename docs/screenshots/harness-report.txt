@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     d6d74d80d62d0d14c5123b5bb6773bcf3eac69f144ef186a246c497c0ffb083f
-APK sha256 on device: d6d74d80d62d0d14c5123b5bb6773bcf3eac69f144ef186a246c497c0ffb083f
+APK sha256 built:     7bbf38c9b58ba9910c6ec3240760d01d2cb51997901d36534bf02e7757e57ee7
+APK sha256 on device: 7bbf38c9b58ba9910c6ec3240760d01d2cb51997901d36534bf02e7757e57ee7
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 3462
-WaitTime: 3547
+TotalTime: 4564
+WaitTime: 4571
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (132583 bytes)
+captured shot-1-launch.png on attempt 1 (132731 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -43,13 +43,13 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 2330
-WaitTime: 2375
+TotalTime: 3422
+WaitTime: 3465
 Complete
 tapping الشات at 208,1351
 tapping أفكار مدعوم بالذكاء الاصطناعي at 541,2243
 tapping android.widget.EditText at 533,610
-captured shot-6-chat.png on attempt 1 (251315 bytes)
+captured shot-6-chat.png on attempt 1 (351584 bytes)
 --- chat texts on screen ---
 ✕
 ⌕
@@ -85,49 +85,49 @@ captured shot-6-chat.png on attempt 1 (251315 bytes)
 مكتبة
 إعدادات
 اختيار صور وفيديوهات
-اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.
 • write a short script about Cairo at night
 
-التايم لاين فاضي. ضيف صورة أو فيديو الأول وأنا أعدله.
+بفكر…
 
 • write a short script about Cairo at night
+
 --- ai log lines ---
-12-19 01:22:39.607  5477  5892 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.permissions [CONTEXT service_id=204 ]
-12-19 01:22:39.607  5477  5892 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.permissions
-12-19 01:22:39.626  5477  5503 I AppDoctorManager: Updating appdoctor Uri Permissions. [CONTEXT service_id=256 ]
-12-19 01:22:39.641  5477  5896 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.firebase.auth [CONTEXT service_id=204 ]
-12-19 01:22:39.641  5477  5896 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.firebase.auth
-12-19 01:22:39.654  5543  5910 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.firebase.auth [CONTEXT service_id=340 ]
-12-19 01:22:39.658  5477  5895 I PTCommittedOperation: Receive new configuration for com.google.android.gms.firebase.auth
-12-19 01:22:40.229   844  4156 I PermissionControllerServiceImpl: Updating user sensitive for uid 10129
-12-19 01:22:40.308   844  5975 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
-12-19 01:22:40.403  5477  5856 I NamespaceManager: Package com.android.media name not found! Using module version.
-12-19 01:22:40.403  5477  5856 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
-12-19 01:22:40.403  5477  5856 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
-12-19 01:22:40.403  5477  5856 I NamespaceManager: Package com.android.media name not found! Using module version.
-12-19 01:22:40.403  5477  5856 I NamespaceManager: Package 1 name not found! Using module version.
-12-19 01:22:41.403  5543  5906 I EnterpriseLoader: [ConditionsChecker] ZT config not present. [CONTEXT service_id=225 ]
-12-19 01:22:41.651   844   858 I PermissionControllerServiceImpl: Updating user sensitive for uid 10155
-12-19 01:22:41.668   844  5975 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
-12-19 01:22:41.674   844   858 I PermissionControllerServiceImpl: Updating user sensitive for uid 10129
-12-19 01:22:42.726   844  5975 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
-12-19 01:22:42.799   520   616 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
-12-19 01:22:42.800   520   549 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
-12-19 01:22:43.252  5543  5632 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
-12-19 01:22:43.361   844   858 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
-12-19 01:22:43.403  5477  5618 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
-12-19 01:22:43.403  5477  5618 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
-12-19 01:22:43.403  5477  5618 I NamespaceManager: Package com.android.media name not found! Using module version.
-12-19 01:22:48.561  5543  5632 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
-12-19 01:22:55.723   844  4156 I PermissionControllerServiceImpl: Updating user sensitive for uid 10155
-12-19 01:23:10.946   520  2446 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
-12-19 01:23:11.578   336  3098 I netd    : networkSetPermissionForNetwork(101, 1) <2.07ms>
-logcat-launch.txt: no FATAL EXCEPTION in 27344 log lines.
+12-19 01:48:38.930   836  1027 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-19 01:48:39.374   517   615 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 01:48:39.377   517   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 01:48:39.403  5564  5963 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-19 01:48:40.775   836  4600 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+12-19 01:48:43.219  5564  5681 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-19 01:48:43.553   517  2403 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-19 01:48:43.553   517  2403 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-19 01:48:43.553   517  2403 D ExplicitHealthCheckController: Getting health check requested packages
+12-19 01:48:43.567   517   615 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 01:48:43.568   517   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 01:48:43.572   517  2403 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-19 01:48:43.572   517  2403 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-19 01:48:43.572   517  2403 D ExplicitHealthCheckController: Getting health check requested packages
+12-19 01:48:46.542  5564  5718 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-19 01:48:46.924   517   615 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 01:48:46.925   517   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 01:48:47.084  5564  5718 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-19 01:48:47.648   517   615 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 01:48:47.650   517   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 01:48:50.308   335   366 I netd    : networkSetPermissionForNetwork(101, 1) <1.52ms>
+12-19 01:48:50.807   836   964 I PermissionControllerServiceImpl: Updating user sensitive for uid 10154
+12-19 01:48:51.397  5564  5681 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-19 01:48:53.058   517   615 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 01:48:53.061   517   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 01:48:53.119   517  1982 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-19 01:48:53.447  5564  5718 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-19 01:48:53.851   517   615 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-19 01:48:53.851   517   545 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-19 01:48:54.016  5564  5718 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+logcat-launch.txt: no FATAL EXCEPTION in 40265 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
 --- the portal page from the home grid ---
 ::warning::no control with the text البوابة on screen
 ::warning::the البوابة tile was not found on the home screen
-captured shot-1-portal.png on attempt 1 (251471 bytes)
+captured shot-1-portal.png on attempt 1 (351569 bytes)
 --- what the portal shows ---
 ✕
 ⌕
@@ -147,27 +147,27 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2666
-WaitTime: 2670
+TotalTime: 3570
+WaitTime: 3727
 Complete
 in front: EditorActivity
 waiting for the app's own clip to be generated
-captured shot-1b-editor.png on attempt 1 (124582 bytes)
+captured shot-1b-editor.png on attempt 1 (124867 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- direct manipulation on the stage ---
-captured shot-gesture-drag.png on attempt 1 (122745 bytes)
+captured shot-gesture-drag.png on attempt 1 (122522 bytes)
 --- pull the corner handle in, so the picture gets smaller ---
-captured shot-gesture-resize.png on attempt 1 (133607 bytes)
+captured shot-gesture-resize.png on attempt 1 (133901 bytes)
 --- what the app says about the zoom after the handle drag ---
-12-19 01:24:49.671  6207  6207 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
-12-19 01:24:49.700  6207  6207 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
-12-19 01:24:49.722  6207  6207 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
+12-19 01:50:33.536  6299  6299 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
+12-19 01:50:33.544  6299  6299 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
+12-19 01:50:33.609  6299  6299 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590
 --- the app's own clip on the device ---
 total 220
--rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-19 01:23 starter-clip.mp4
+-rw------- 1 u0_a192 u0_a192_cache 220097 2026-12-19 01:49 starter-clip.mp4
 --- what the player was handed, and whether it could read it ---
-12-19 01:23:46.138  6207  6207 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-19 01:23:46.171  6207  6207 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-19 01:49:33.105  6299  6299 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-19 01:49:33.195  6299  6299 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- every text on the editor screen ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -204,11 +204,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2060
-WaitTime: 2063
+TotalTime: 2346
+WaitTime: 2350
 Complete
 in front: EditorActivity
-captured shot-1d-card.png on attempt 1 (109809 bytes)
+captured shot-1d-card.png on attempt 1 (109056 bytes)
 shot-1d-card.png: 1080x2400, 25 distinct sampled colours
 --- what the editor says with the card on ---
 ✕
@@ -238,21 +238,21 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2231
-WaitTime: 2235
+TotalTime: 2473
+WaitTime: 2476
 Complete
 in front: EditorActivity
 --- playback: a screen recording, three frames and the readout ---
-captured shot-2a-before.png on attempt 1 (126622 bytes)
+captured shot-2a-before.png on attempt 1 (126509 bytes)
 tapping ▶ at 522,1311
-captured shot-2b-playing.png on attempt 1 (127547 bytes)
-captured shot-2c-later.png on attempt 1 (127547 bytes)
+captured shot-2b-playing.png on attempt 1 (127389 bytes)
+captured shot-2c-later.png on attempt 1 (127389 bytes)
 --- the player's own line after play ---
-12-19 01:24:57.996  6515  6515 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-19 01:26:11.093  6723  6723 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-19 01:26:26.353  6723  6723 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
+12-19 01:50:42.115  6638  6638 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-19 01:51:55.409  6846  6846 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-19 01:52:10.616  6846  6846 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
 .github/scripts/capture_editor.sh: line 320: ffprobe: command not found
-recording bytes: 301179
+recording bytes: 290490
 ::warning::no control with the text ■ on screen
 tapping ▶ at 522,1311
 readout before: 00:00 / 00:03 00:00 00:03 
@@ -265,37 +265,37 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1956
-WaitTime: 1964
+TotalTime: 2716
+WaitTime: 2721
 Complete
 in front: EditorActivity
-captured shot-1c-export-editor.png on attempt 1 (126189 bytes)
+captured shot-1c-export-editor.png on attempt 1 (126454 bytes)
 --- export ---
 newest export before: none
 tapping تصدير at 170,205
-the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797643625115.mp4
-captured shot-3-export.png on attempt 1 (140589 bytes)
+the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797645170590.mp4
+captured shot-3-export.png on attempt 1 (141090 bytes)
 .github/scripts/capture_editor.sh: line 386: ffprobe: command not found
 exported bytes: 402087
-exported file name on the device: /sdcard/Movies/World News/world-news-1797643625115.mp4
-exported file written at: 2026-12-19T01:27:15Z
+exported file name on the device: /sdcard/Movies/World News/world-news-1797645170590.mp4
+exported file written at: 2026-12-19T01:53:01Z
 --- the app's own export line ---
-12-19 01:27:10.814  7067  7067 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-19 01:52:58.650  7184  7184 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- the picker ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 1322
-WaitTime: 1421
+TotalTime: 1621
+WaitTime: 1643
 Complete
 in front: HomeActivity
 tapping فيديو جديد at 283,765
-captured shot-1p-picker.png on attempt 1 (182828 bytes)
+captured shot-1p-picker.png on attempt 1 (183117 bytes)
 --- what the picker shows ---
 مقاطع الفيديو
 الصور
-00:03  world-news-1797643625115.mp4
+00:03  world-news-1797645170590.mp4
 00:08  play.mp4
 مفيش اختيار
 إضافة
@@ -304,73 +304,73 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2375
-WaitTime: 2380
+TotalTime: 2811
+WaitTime: 2824
 Complete
 in front: EditorActivity
-captured shot-card0-logo0.png on attempt 1 (126764 bytes)
+captured shot-card0-logo0.png on attempt 1 (126288 bytes)
 case card0-logo0: what the app was asked to draw
 tapping تصدير at 170,205
 case card0-logo0: the app reported a finished export after 15s
-12-19 01:28:50.364  7461  7461 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400
-12-19 01:28:55.860  7461  7461 I WorldNewsEditor: export engine fallback=false file=world-news-1797643730363.mp4
+12-19 01:54:36.959  7481  7481 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400
+12-19 01:54:45.075  7481  7481 I WorldNewsEditor: export engine fallback=false file=world-news-1797645276957.mp4
 case file export-card0-logo0.mp4 bytes=402087 duration=0.000s sha256=66dbc67d37bfe36f81db0ba17127394a98c22543957bcdf751fc04e52542d9d7
 === export case card0-logo1 (card=false logo=true) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2389
-WaitTime: 2445
+TotalTime: 2481
+WaitTime: 2487
 Complete
 in front: EditorActivity
-captured shot-card0-logo1.png on attempt 1 (130932 bytes)
+captured shot-card0-logo1.png on attempt 1 (130159 bytes)
 case card0-logo1: what the app was asked to draw
-12-19 01:29:03.417  7698  7698 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-19 01:54:50.049  7716  7716 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
 tapping تصدير at 170,205
-case card0-logo1: the app reported a finished export after 15s
-12-19 01:30:14.175  7698  7698 I WorldNewsEditor: export request card=false sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
-12-19 01:30:14.383  7698  7885 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
-12-19 01:30:22.823  7698  7698 I WorldNewsEditor: export engine fallback=false file=world-news-1797643814173.mp4
+case card0-logo1: the app reported a finished export after 20s
+12-19 01:56:00.919  7716  7716 I WorldNewsEditor: export request card=false sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
+12-19 01:56:01.137  7716  7909 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
+12-19 01:56:13.300  7716  7716 I WorldNewsEditor: export engine fallback=false file=world-news-1797645360918.mp4
 case file export-card0-logo1.mp4 bytes=433692 duration=0.000s sha256=934c4692ffb956d1e6468a6c7c913ead64a5f56ded0d8ca4bf43551f5edda5a9
 === export case card1-logo0 (card=true logo=false) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2337
-WaitTime: 2415
+TotalTime: 3111
+WaitTime: 3120
 Complete
 in front: EditorActivity
-captured shot-card1-logo0.png on attempt 1 (109158 bytes)
+captured shot-card1-logo0.png on attempt 1 (109437 bytes)
 case card1-logo0: what the app was asked to draw
 tapping تصدير at 170,205
-case card1-logo0: the app reported a finished export after 15s
-12-19 01:31:38.066  7948  7948 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400
-12-19 01:31:47.368  7948  7948 I WorldNewsEditor: export engine fallback=false file=world-news-1797643898065.mp4
+case card1-logo0: the app reported a finished export after 20s
+12-19 01:57:30.747  7972  7972 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400
+12-19 01:57:44.150  7972  7972 I WorldNewsEditor: export engine fallback=false file=world-news-1797645450746.mp4
 case file export-card1-logo0.mp4 bytes=743633 duration=0.000s sha256=045af76b35f62a07fae2cf121a5628ce4ed8bf9168087d09c8ae83b7f7a966fa
 === export case card1-logo1 (card=true logo=true) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2394
-WaitTime: 2401
+TotalTime: 3026
+WaitTime: 3035
 Complete
 in front: EditorActivity
-captured shot-card1-logo1.png on attempt 1 (114283 bytes)
+captured shot-card1-logo1.png on attempt 1 (114536 bytes)
 case card1-logo1: what the app was asked to draw
-12-19 01:31:51.056  8240  8240 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-19 01:57:49.383  8222  8222 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
 tapping تصدير at 170,205
-case card1-logo1: the app reported a finished export after 15s
-12-19 01:33:01.772  8240  8240 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
-12-19 01:33:01.976  8240  8443 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
-12-19 01:33:11.257  8240  8240 I WorldNewsEditor: export engine fallback=false file=world-news-1797643981771.mp4
+case card1-logo1: the app reported a finished export after 20s
+12-19 01:59:00.167  8222  8222 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
+12-19 01:59:00.414  8222  8419 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
+12-19 01:59:13.591  8222  8222 I WorldNewsEditor: export engine fallback=false file=world-news-1797645540166.mp4
 case file export-card1-logo1.mp4 bytes=759443 duration=0.000s sha256=2e9ea65f488b436a161ce23edfc280ed284c6a962f6c9e864139241e6a6c19bd
 --- tool sheets ---
 tapping الخلفية at 117,2243
-captured shot-4-tools.png on attempt 1 (130051 bytes)
+captured shot-4-tools.png on attempt 1 (130689 bytes)
 tapping التراكب: صورة فوق الفيديو at 533,633
-captured shot-5-overlay.png on attempt 1 (147154 bytes)
+captured shot-5-overlay.png on attempt 1 (147840 bytes)
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 2250 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 2219 log lines.
