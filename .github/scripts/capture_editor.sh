@@ -201,7 +201,9 @@ tap_class "android.widget.EditText" || echo "no text field on the chat screen"
 sleep 2
 adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
 sleep 2
-adb shell input keyevent 66
+# The send button, not the Enter key: the field's IME action and a keyevent both fire, and the order
+# went in twice in the run that proved the chat answers.
+tap_text "ابعت" || adb shell input keyevent 66
 # The model needs longer than one sleep to answer: a cold Firebase start plus an App Check token
 # exchange can take a minute. Poll instead of guessing, and print what the chat holds each time so
 # the report shows whether it was still «بفكر…» or whether it had answered.

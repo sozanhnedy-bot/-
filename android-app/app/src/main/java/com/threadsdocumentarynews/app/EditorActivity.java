@@ -616,20 +616,27 @@ public final class EditorActivity extends Activity {
 
     private LinearLayout buildLibrary(String wanted) {
         LinearLayout panel = card();
-        panel.setOrientation(LinearLayout.HORIZONTAL);
+        panel.setOrientation(LinearLayout.VERTICAL);
 
+        // The twelve sections used to sit in a vertical rail down the side of the sheet, and that rail
+        // took 64dp off the chat and off every other tool - the «الزراير كلها مع بعضيها» he keeps
+        // pointing at. They are one scrolling row along the top now, so the content gets the width.
+        // The single strip under the timeline is the rebuild; this only stops the rail eating the page.
+        android.widget.HorizontalScrollView railScroll = new android.widget.HorizontalScrollView(this);
+        railScroll.setHorizontalScrollBarEnabled(false);
         LinearLayout strip = new LinearLayout(this);
-        strip.setOrientation(LinearLayout.VERTICAL);
+        strip.setOrientation(LinearLayout.HORIZONTAL);
         strip.setBackground(round(CHROME, 9));
         for (String section : SECTIONS) {
             Button icon = inert(section, 10);
             final String name = section;
             icon.setOnClickListener(v -> showSection(name));
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, 0, 1f);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(88), dp(30));
             p.setMargins(dp(3), dp(3), dp(3), dp(3));
             strip.addView(icon, p);
         }
-        panel.addView(strip, new LinearLayout.LayoutParams(dp(64), -1));
+        railScroll.addView(strip);
+        panel.addView(railScroll, new LinearLayout.LayoutParams(-1, dp(38)));
 
         LinearLayout body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
@@ -660,7 +667,7 @@ public final class EditorActivity extends Activity {
         content.addView(libraryControls);
         scroll.addView(content);
         body.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1f));
-        panel.addView(body, new LinearLayout.LayoutParams(0, -1, 1f));
+        panel.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
         showSection(wanted);
         return panel;
     }

@@ -118,7 +118,15 @@ public class HomeActivity extends Activity {
      * order, so the order box sits above the cards rather than inside a project: a typed order
      * works with nothing open, which is what the image order already does.
      */
+    /**
+     * The chat, on the home screen. It answers here, in the box, and only then hands the order to
+     * the editor when the answer names something to do. He types, he reads a reply, and the work
+     * starts - instead of the field emptying itself and a page opening with no word in it.
+     */
     private View orderBox() {
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setOrientation(LinearLayout.VERTICAL);
+
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.HORIZONTAL);
         box.setGravity(Gravity.CENTER_VERTICAL);
@@ -134,6 +142,13 @@ public class HomeActivity extends Activity {
         field.setBackground(null);
         box.addView(field, new LinearLayout.LayoutParams(0, dp(46), 1f));
 
+        final TextView reply = new TextView(this);
+        reply.setTextSize(13);
+        reply.setTextColor(INK);
+        reply.setBackground(round(CARD_ALT, 12));
+        reply.setPadding(dp(10), dp(8), dp(10), dp(8));
+        reply.setVisibility(View.GONE);
+
         TextView send = new TextView(this);
         send.setText("ابعت");
         send.setTextSize(14);
@@ -146,19 +161,53 @@ public class HomeActivity extends Activity {
                 field.setHint("اكتب الطلب الأول");
                 return;
             }
-            Intent intent = new Intent(this, EditorActivity.class);
-            intent.putExtra(EXTRA_SECTION, "الشات");
-            intent.putExtra("order", order);
-            startActivity(intent);
-            // The order stays in the field until the editor's chat takes it. A box that empties
-            // itself and answers nothing is what he described as the chat not answering him.
+            reply.setVisibility(View.VISIBLE);
+            reply.setText("بفكر…");
+            new Thread(() -> {
+                String raw = null;
+                try {
+                    raw = ChatRouter.answer(getApplicationContext(), order);
+                } catch (Throwable error) {
+                    String reason = error.getMessage();
+                    if (reason == null || reason.trim().isEmpty()) reason = error.getClass().getSimpleName();
+                    final String why = reason;
+                    runOnUiThread(() -> reply.setText("مش قادر أرد دلوقتي (" + why + "). "
+                            + "أقدر أعملك صورة أو سكريبت أو بوست، وأفتح المحرر لو عايز تعدل فيديو."));
+                }
+                if (raw == null) return;
+                String body = raw.trim();
+                String tool = "";
+                int newline = body.indexOf('\n');
+                String first = newline < 0 ? body : body.substring(0, newline);
+                if (first.toUpperCase(java.util.Locale.ROOT).startsWith("TOOL:")) {
+                    tool = first.substring(5).trim().toUpperCase(java.util.Locale.ROOT);
+                    body = newline < 0 ? "" : body.substring(newline + 1).trim();
+                }
+                final String answer = body.isEmpty() ? raw.trim() : body;
+                final String action = tool;
+                runOnUiThread(() -> {
+                    reply.setText(answer);
+                    if ("IMAGE".equals(action) || "SCRIPT".equals(action)
+                            || "POST".equals(action) || "EDIT".equals(action)) {
+                        Intent intent = new Intent(this, EditorActivity.class);
+                        intent.putExtra(EXTRA_SECTION, "الشات");
+                        intent.putExtra("order", order);
+                        startActivity(intent);
+                    }
+                });
+            }).start();
         });
         box.addView(send, new LinearLayout.LayoutParams(dp(72), dp(42)));
+        wrap.addView(box, new LinearLayout.LayoutParams(-1, -2));
+
+        LinearLayout.LayoutParams replyParams = new LinearLayout.LayoutParams(-1, -2);
+        replyParams.setMargins(dp(4), dp(6), dp(4), 0);
+        wrap.addView(reply, replyParams);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.setMargins(0, 0, 0, dp(12));
-        box.setLayoutParams(params);
-        return box;
+        wrap.setLayoutParams(params);
+        return wrap;
     }
 
     private View primaryCards() {
