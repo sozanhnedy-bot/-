@@ -586,6 +586,15 @@ for n in 1 2 3; do
 done
 cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 
+# ---- the ruler and the strip scroll as one piece ----
+# A shared origin that only holds at rest is the failure this step is here to catch: drag the strip
+# until zero is off the left edge and photograph what the ruler does.
+echo "--- timeline scrolled ---"
+adb shell input swipe 950 1560 250 1560 400 || true
+sleep 2
+shoot shot-7b-scrolled.png || FAILED=1
+cp shot-7b-scrolled.png docs/screenshots/editor-timeline-scrolled.png 2>/dev/null || true
+
 # ---- the project file: save it, kill the app, open it back ----
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
