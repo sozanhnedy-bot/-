@@ -202,7 +202,15 @@ sleep 2
 adb shell input text "write%sa%sshort%sscript%sabout%sCairo%sat%snight"
 sleep 2
 adb shell input keyevent 66
-sleep 40
+# The model needs longer than one sleep to answer: a cold Firebase start plus an App Check token
+# exchange can take a minute. Poll instead of guessing, and print what the chat holds each time so
+# the report shows whether it was still «بفكر…» or whether it had answered.
+for waited in 25 30 30 30; do
+  sleep "$waited"
+  dump_ui
+  echo "--- chat texts after a further ${waited}s ---"
+  python3 /tmp/texts.py 2>/dev/null | tail -12
+done
 shoot shot-6-chat.png || FAILED=1
 cp shot-6-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
@@ -210,7 +218,7 @@ adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
 echo "--- chat texts on screen ---"
 python3 /tmp/texts.py 2>/dev/null | head -40 || true
 echo "--- ai log lines ---"
-adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic' | tail -30 || true
+adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
 
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
