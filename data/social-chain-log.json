@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-19T02:29:22Z",
-  "attempted_at": "2026-12-19T02:29:22Z",
-  "run_id": "50431784329",
-  "run_number": "105",
+  "run_at": "2026-12-19T02:30:16Z",
+  "attempted_at": "2026-12-19T02:30:16Z",
+  "run_id": "50431854600",
+  "run_number": "106",
   "event": "push",
   "topic": {
     "id": "4590fd1c80551948192c",
@@ -56,7 +56,7 @@
   "drafts_ready": 0,
   "drafts_archived": 1,
   "publish": {
-    "exit_code": 1,
+    "exit_code": 0,
     "error": "",
     "lines": [
       "مفيش جديد: لا توجد مسودة جديدة منذ آخر نشر، ولم يُنشر شيء في هذه الجولة."
@@ -69,14 +69,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-18T05:04:38Z",
-      "topic_id": "4590fd1c80551948192c",
-      "gate": true,
-      "publish_exit": 0,
-      "platforms": {},
-      "error": ""
-    },
     {
       "at": "2026-12-18T08:07:18Z",
       "topic_id": "4590fd1c80551948192c",
@@ -172,6 +164,19 @@
       "topic_id": "4590fd1c80551948192c",
       "gate": false,
       "publish_exit": 1,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-19T02:30:16Z",
+      "topic_id": "4590fd1c80551948192c",
+      "gate": false,
+      "publish_exit": 0,
       "platforms": {
         "facebook": {
           "date": null,
