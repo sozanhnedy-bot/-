@@ -243,6 +243,37 @@ python3 /tmp/texts.py 2>/dev/null | head -40 || true
 echo "--- ai log lines ---"
 adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
 
+# ---- the image order, in Arabic, the way he writes it ----
+# The worker draws from an English prompt only: an Arabic sentence reached it whole and came back as
+# a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so the harness
+# hands this screen the sentence and it runs the same generateImage the «اعمل الصورة» row runs - same
+# rewrite, same worker, same clip on the timeline.
+echo "== image order in Arabic"
+# The door is a file in the app's own private directory plus a global setting only a shell can write;
+# the app polls for it while it is on screen. A release build and a phone that has not been opened by
+# adb both see nothing.
+adb shell settings put global worldnews_harness 1 || echo "::warning::could not set the harness flag"
+adb logcat -c || true
+adb shell run-as com.worldnews.newsapp sh -c 'cat > files/harness-order.txt' <<'ORDER'
+اعمل لي صورة رجل يجلس على كرسي
+ORDER
+for waited in 12 15 15 15; do
+  sleep "$waited"
+  adb logcat -d -s WorldNewsEditor 2>/dev/null \
+    | grep -E 'harness image order|image prompt|الصورة اتضافت|رجعت صورة|خدمة الصور|خلصت' | tail -4 || true
+done
+echo "--- what the image order produced ---"
+adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'harness image order|image prompt|الصورة اتضافت|خلصت' | tail -6 || true
+adb shell settings put global worldnews_harness 0 || true
+shoot shot-8-image-ar.png || FAILED=1
+cp shot-8-image-ar.png docs/screenshots/editor-image-ar.png 2>/dev/null || true
+tap_text "‹" || true
+sleep 2
+shoot shot-8b-image-stage.png || FAILED=1
+cp shot-8b-image-stage.png docs/screenshots/editor-image-stage.png 2>/dev/null || true
+echo "--- the chat line and the stage after the order ---"
+texts | head -12
+
 adb logcat -d > logcat-launch.txt 2>/dev/null || true
 python3 .github/scripts/assert_not_blank.py --no-crash logcat-launch.txt || FAILED=1
 [ -s shot-1-launch.png ] && { python3 .github/scripts/assert_not_blank.py shot-1-launch.png || FAILED=1; }
@@ -537,6 +568,12 @@ tap_text "فلاتر" || true
 sleep 3
 shoot shot-6-filters.png || FAILED=1
 cp shot-6-filters.png docs/screenshots/editor-filters.png 2>/dev/null || true
+# The filter tiles sit below the blend and rotation rows in the same sheet, so the first frame shows
+# the rows and not the tiles. Scroll the sheet up once and take a second frame.
+adb shell input swipe 540 2000 540 1350 400 || true
+sleep 2
+shoot shot-6b-filters-tiles.png || FAILED=1
+cp shot-6b-filters-tiles.png docs/screenshots/editor-filters-tiles.png 2>/dev/null || true
 # The sheet has its own back chevron; the system back key did not close it, so every later tap was
 # landing on the sheet instead of the tool row underneath.
 tap_text "‹" || true
@@ -580,19 +617,53 @@ for n in 1 2 3; do
 done
 cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 
+# ---- the ruler and the strip scroll as one piece ----
+# A shared origin that only holds at rest is the failure this step is here to catch: drag the strip
+# until zero is off the left edge and photograph what the ruler does.
+echo "--- timeline scrolled ---"
+# A sheet left open by the step before covers the strip, and the frames that proved nothing in run
+# #205 were exactly that: the الخلفية sheet over the whole screen. Close it first, then say what the
+# tool row actually holds so a missed tap is visible in the report instead of silent.
+adb shell input keyevent 4 || true
+sleep 2
+adb shell input keyevent 4 || true
+sleep 2
+echo "--- tool row before the trim step ---"
+texts | head -18
+# The starter clip is three seconds, which is narrower than the screen, so there is nothing to
+# scroll and the shared-origin test would pass without testing anything. Extend it through the trim
+# sheet to about ten seconds first.
+tap_text "قص" || echo "::warning::no قص in the tool row; the strip stays at three seconds"
+sleep 3
+for k in 1 2 3 4 5 6 7; do
+  tap_text "أطول ثانية" || true
+  sleep 1
+done
+tap_text "‹" || true
+sleep 2
+shoot shot-7a-long.png || FAILED=1
+cp shot-7a-long.png docs/screenshots/editor-timeline-long.png 2>/dev/null || true
+python3 .github/scripts/assert_not_blank.py shot-7a-long.png || FAILED=1
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+echo "timeline geometry after extending:"
+adb shell logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'timeline clip|timeline ruler|timeline playhead' | tail -8 || true
+adb shell input swipe 950 1560 250 1560 400 || true
+sleep 2
+shoot shot-7b-scrolled.png || FAILED=1
+cp shot-7b-scrolled.png docs/screenshots/editor-timeline-scrolled.png 2>/dev/null || true
+
 # ---- the project file: save it, kill the app, open it back ----
 # The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
 # visible to a file manager, so this also lists Download/World News on the device.
 echo "--- project round trip ---"
-# The row keeps whatever scroll position earlier steps left it at, and tapping the cell by its text
-# kept missing. Scroll back to the start, write down which cells the dump can see, then tap the first
-# cell by position: the save cell is first, so a scrolling row cannot move the target.
-adb shell input swipe 200 2241 950 2241 400 || true
+# The row keeps whatever scroll position earlier steps left it at, and a label that is off the
+# visible edge is reported by uiautomator with clamped bounds, so tapping it lands on a neighbour.
+# Two swipes towards the row's start put the first cells on screen, then the label is tapped.
+adb shell input swipe 200 2241 950 2241 500 || true
 sleep 2
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-echo "tool row cells the dump can see:"
-adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | grep -E 'احفظ|قص|فلاتر|ضبط|انتقالات|صوتيات|قوالب|الخلفية|ملصقات|نسبة' | head -12 || true
-adb shell input tap 110 2241 || true
+adb shell input swipe 200 2241 950 2241 500 || true
+sleep 2
+tap_text "احفظ" || true
 sleep 3
 tap_text "احفظ المشروع في التنزيلات" || true
 sleep 3
@@ -626,6 +697,69 @@ tap_text "‹" || true
 sleep 2
 shoot shot-9-open.png || FAILED=1
 cp shot-9-open.png docs/screenshots/editor-project-open.png 2>/dev/null || true
+
+# ---- the image sheet, photographed exactly as it opens ----
+# He said the sheet has boxes above the image box with nothing written on them. This photographs it
+# at 1080x2400 with no typing, then with a description typed, then again with the system font large,
+# and prints every text node in it, so the frame decides what those boxes are.
+echo "== the image sheet as it opens"
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 6
+tap_text "وسائط" || echo "::warning::no وسائط in the rail"
+sleep 4
+shoot shot-img-sheet-1.png || FAILED=1
+cp shot-img-sheet-1.png docs/screenshots/editor-image-sheet-1.png 2>/dev/null || true
+echo "--- every text in the image sheet, before typing ---"
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*"' | sed -n '1,45p' || true
+echo "--- the sheet's own log lines ---"
+adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'build info|image prompt|library' | tail -5 || true
+tap_class "android.widget.EditText" || echo "::warning::no text field in the image sheet"
+sleep 2
+adb shell input text "a%sman%ssitting%son%sa%swooden%schair" || true
+sleep 1
+adb shell input keyevent 111 || true
+sleep 2
+shoot shot-img-sheet-2.png || FAILED=1
+cp shot-img-sheet-2.png docs/screenshots/editor-image-sheet-2.png 2>/dev/null || true
+# His phone reports a 591x1280 window and a font scale we do not know. Both are reproduced here, one
+# at a time, so the frame that matches his complaint can be named instead of guessed.
+open_image_sheet() {
+  adb shell am force-stop com.worldnews.newsapp || true
+  sleep 2
+  adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+  wait_activity EditorActivity || FAILED=1
+  sleep 6
+  tap_text "وسائط" || echo "::warning::no وسائط in the rail"
+  sleep 4
+}
+echo "== the sheet at his window size, font normal"
+adb shell wm size 591x1280 || true
+adb shell wm density 320 || true
+sleep 3
+open_image_sheet
+shoot shot-img-sheet-3.png || FAILED=1
+cp shot-img-sheet-3.png docs/screenshots/editor-image-sheet-3.png 2>/dev/null || true
+echo "== the sheet at his window size, font large"
+adb shell settings put system font_scale 1.5 || true
+sleep 2
+open_image_sheet
+shoot shot-img-sheet-4.png || FAILED=1
+cp shot-img-sheet-4.png docs/screenshots/editor-image-sheet-4.png 2>/dev/null || true
+echo "== the sheet at the emulator's own size, font large"
+adb shell settings put system font_scale 1.5 || true
+adb shell wm size reset || true
+adb shell wm density reset || true
+sleep 3
+open_image_sheet
+shoot shot-img-sheet-5.png || FAILED=1
+cp shot-img-sheet-5.png docs/screenshots/editor-image-sheet-5.png 2>/dev/null || true
+adb shell settings put system font_scale 1.0 || true
+adb shell wm size reset || true
+adb shell wm density reset || true
 
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
