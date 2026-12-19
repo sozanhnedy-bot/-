@@ -445,16 +445,20 @@ public final class EditorActivity extends Activity {
         String[][] cells;
         String[] targets;
         if (clipSelected) {
+            // The row scrolls and its right end is off-screen, so the cell that has to be reachable
+            // without scrolling sits first: saving the project.
             cells = new String[][]{
+                    {"\u21AA", "احفظ"},
                     {"\u2702", "قص"}, {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
                     {"\u21C4", "انتقالات"}, {"\u266A", "صوتيات"}, {"\u25A4", "قوالب"},
-                    {"\u25A8", "الخلفية"}, {"\u21AA", "احفظ"}};
-            targets = new String[]{"قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب", "الخلفية", "مشروع"};
+                    {"\u25A8", "الخلفية"}};
+            targets = new String[]{"مشروع", "قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب", "الخلفية"};
         } else {
             cells = new String[][]{
+                    {"\u21AA", "احفظ"},
                     {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
-                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}, {"\u21AA", "احفظ"}};
-            targets = new String[]{"التراكب", "وسائط", "الشات", "ضبط", "الخلفية", "مشروع"};
+                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}};
+            targets = new String[]{"مشروع", "التراكب", "وسائط", "الشات", "ضبط", "الخلفية"};
         }
         for (int t = 0; t < cells.length; t++) {
             final String section = targets[t];
