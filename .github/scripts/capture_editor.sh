@@ -149,10 +149,12 @@ texts | head -25
 echo "== chat: a typed order"
 adb shell am force-stop com.worldnews.newsapp || true
 adb logcat -c || true
-adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity \
-  --es section "الشات" --es order "اكتب لي سكريبت قصير عن القاهرة في الليل" \
+# The whole command goes to the device shell as ONE quoted string. Passing the Arabic words as
+# separate adb arguments let the device shell split them: «لي» was read as a package name, am start
+# threw SecurityException, and the screenshot caught the launcher instead of the chat.
+adb shell "am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity --es section 'الشات' --es order 'اكتب لي سكريبت قصير عن القاهرة في الليل'" \
   || echo "am start reported a non-zero status"
-sleep 25
+sleep 35
 shoot shot-6-chat.png || FAILED=1
 cp shot-6-chat.png docs/screenshots/editor-chat.png 2>/dev/null || true
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
