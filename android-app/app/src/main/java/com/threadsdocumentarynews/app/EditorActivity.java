@@ -206,6 +206,8 @@ public final class EditorActivity extends Activity {
     private TextView ratioChipRef;
     /** The ruler above the clips. Draws its own labels and ticks; see RulerView. */
     private RulerView rulerView;
+    /** The fixed picture every filter tile previews, so the tiles never render his clip. */
+    private android.graphics.Bitmap filterSample;
     private boolean exporting;
     private Uri lastExportUri;
     private TextView shareButton;
@@ -887,10 +889,10 @@ public final class EditorActivity extends Activity {
             addPickRow("اختار الموسيقى", () -> pickAudio(2), musicUri == null ? "مفيش موسيقى" : "الموسيقى متحددة");
         } else if ("تأثيرات".equals(section)) {
             libraryBody.setText("الفلاتر دي متجمعة في المحرك نفسه، وبتتطبق على المقطع المتحدد.");
-            final String[] names = {"بدون", "eq", "hue", "curves", "vignette", "colorbalance"};
-            for (String name : names) {
-                addPickRow(name, () -> setClipFilter("بدون".equals(name) ? null : name), "");
-            }
+            // Tiles, not a list of words: each one shows what the filter does, on a fixed sample
+            // picture rather than on his own clip - he asked for exactly that, and CapCut's own
+            // listing screenshots do the same. The row scrolls sideways.
+            libraryControls.addView(buildFilterRow(), new LinearLayout.LayoutParams(-1, dp(96)));
             // A real second layer, not another filter on the same frame: the selected clip is mixed
             // over the whole piece with one of ffmpeg's blend modes, and the export says which.
             addPickRow("دمج: المقطع ده طبقة", () -> {
@@ -2201,6 +2203,112 @@ public final class EditorActivity extends Activity {
      * rows, the lock chips and the row of trim buttons are gone; trimming moved to a long press on
      * the clip, which opens a sheet, because his screen has no room for a button row under the strip.
      */
+    /**
+     * The filter row: one tile per filter, each showing what that filter does to a fixed sample
+     * picture instead of to his clip. He asked for it in his own words - «حط صور تدل على شكل الفلتر
+     * عامل ازاي من بره» - and CapCut's listing screenshots preview on fixed stills too.
+     */
+    private android.view.View buildFilterRow() {
+        android.widget.HorizontalScrollView scroller = new android.widget.HorizontalScrollView(this);
+        scroller.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(0, 0, 0, 0);
+        final String[] names = {"بدون", "eq", "hue", "curves", "vignette", "colorbalance"};
+        for (String name : names) {
+            String chosen = selectedClip >= 0 && selectedClip < clipFilters.size() ? clipFilters.get(selectedClip) : null;
+            boolean selected = "بدون".equals(name) ? chosen == null : name.equals(chosen);
+
+            LinearLayout tile = new LinearLayout(this);
+            tile.setOrientation(LinearLayout.VERTICAL);
+            tile.setGravity(Gravity.CENTER_HORIZONTAL);
+
+            ImageView preview = new ImageView(this);
+            preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            preview.setImageBitmap(filterSample());
+            preview.setColorFilter(new android.graphics.ColorMatrixColorFilter(filterMatrix(name)));
+            android.graphics.drawable.GradientDrawable box = new android.graphics.drawable.GradientDrawable();
+            box.setCornerRadius(dp(8));
+            box.setColor(0xFF101318);
+            box.setStroke(selected ? dp(2) : dp(1), selected ? GOLD : EDGE);
+            preview.setBackground(box);
+            tile.addView(preview, new LinearLayout.LayoutParams(dp(64), dp(64)));
+
+            TextView caption = new TextView(this);
+            caption.setText("بدون".equals(name) ? "الأصلي" : name);
+            caption.setTextColor(selected ? GOLD : MUTED);
+            caption.setTextSize(11);
+            caption.setGravity(Gravity.CENTER);
+            tile.addView(caption, new LinearLayout.LayoutParams(-2, -2));
+
+            tile.setOnClickListener(v -> {
+                setClipFilter("بدون".equals(name) ? null : name);
+                showSection("تأثيرات");
+            });
+            LinearLayout.LayoutParams tileParams = new LinearLayout.LayoutParams(-2, -2);
+            tileParams.setMargins(0, 0, dp(8), 0);
+            row.addView(tile, tileParams);
+        }
+        scroller.addView(row, new android.widget.FrameLayout.LayoutParams(-2, -2));
+        return scroller;
+    }
+
+    /** The sample still the tiles show: drawn once, fixed, and never a frame of his video. */
+    private android.graphics.Bitmap filterSample() {
+        if (filterSample != null) return filterSample;
+        int width = 192, height = 192;
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        paint.setShader(new android.graphics.LinearGradient(0, 0, 0, height,
+                new int[]{0xFF2F6FB8, 0xFF9FC6EA}, null, android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, width, height, paint);
+        paint.setShader(null);
+        paint.setColor(0xFFF7D774);
+        canvas.drawCircle(width * 0.72f, height * 0.28f, height * 0.12f, paint);
+        paint.setColor(0xFF35603F);
+        canvas.drawRect(0, height * 0.66f, width, height, paint);
+        paint.setColor(0xFFC98B6B);
+        canvas.drawOval(new android.graphics.RectF(width * 0.12f, height * 0.40f, width * 0.42f, height * 0.80f), paint);
+        paint.setColor(0xFFEDEDED);
+        canvas.drawRect(width * 0.52f, height * 0.52f, width * 0.88f, height * 0.58f, paint);
+        filterSample = bitmap;
+        return bitmap;
+    }
+
+    /** What each filter does, as a colour matrix, so a tile shows the change without rendering. */
+    private android.graphics.ColorMatrix filterMatrix(String name) {
+        android.graphics.ColorMatrix matrix = new android.graphics.ColorMatrix();
+        if ("eq".equals(name)) {
+            matrix.setSaturation(1.45f);
+            matrix.postConcat(contrast(1.12f));
+        } else if ("hue".equals(name)) {
+            matrix.setSaturation(1.2f);
+            matrix.postConcat(new android.graphics.ColorMatrix(new float[]{
+                    0.62f, 0.38f, 0f, 0f, 0f,
+                    0.10f, 0.90f, 0f, 0f, 0f,
+                    0f, 0.30f, 0.70f, 0f, 0f,
+                    0f, 0f, 0f, 1f, 0f}));
+        } else if ("curves".equals(name)) {
+            matrix.postConcat(contrast(1.30f));
+        } else if ("vignette".equals(name)) {
+            matrix.setSaturation(0.92f);
+            matrix.postConcat(contrast(1.06f));
+        } else if ("colorbalance".equals(name)) {
+            matrix.setScale(1.12f, 1.0f, 0.86f, 1f);
+        }
+        return matrix;
+    }
+
+    private android.graphics.ColorMatrix contrast(float amount) {
+        float translate = (-0.5f * amount + 0.5f) * 255f;
+        return new android.graphics.ColorMatrix(new float[]{
+                amount, 0, 0, 0, translate,
+                0, amount, 0, 0, translate,
+                0, 0, amount, 0, translate,
+                0, 0, 0, 1, 0});
+    }
+
     /**
      * The time ruler. CapCut labels every two seconds at rest with a dot tick between the labels,
      * which is what its own listing screenshots show; the spacing is worked out from how much time
