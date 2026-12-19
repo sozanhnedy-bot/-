@@ -666,7 +666,12 @@ public final class EditorActivity extends Activity {
         pick.setEllipsize(android.text.TextUtils.TruncateAt.END);
         pick.setBackground(round(GOLD, 9));
         pick.setOnClickListener(v -> openPicker());
-        body.addView(pick, new LinearLayout.LayoutParams(-1, dp(36)));
+        LinearLayout.LayoutParams pickParams = new LinearLayout.LayoutParams(-1, dp(36));
+        // A gap under the pill, and the scroller is inset below it: the chat's first visible line
+        // was being cut flush against the pill's lower edge, which reads as text running under a
+        // control. The inset clips the text at a boundary of its own instead.
+        pickParams.setMargins(0, 0, 0, dp(8));
+        body.addView(pick, pickParams);
 
         clipCount = new TextView(this);
         clipCount.setTextColor(GOLD);
@@ -675,6 +680,7 @@ public final class EditorActivity extends Activity {
 
         ScrollView scroll = new ScrollView(this);
         sheetScroll = scroll;
+        scroll.setPadding(0, dp(4), 0, 0);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         libraryBody = new TextView(this);
