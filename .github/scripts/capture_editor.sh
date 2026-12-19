@@ -40,7 +40,9 @@ for node in root.iter('node'):
     print(text)
 TEXTS
 
-APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
+# The release build is what he installs, so the release build is what the harness drives. The debug
+# APK is built alongside it and never published.
+APK="android-app/app/build/outputs/apk/release/app-release.apk"
 LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
 SAMPLE="/sdcard/Android/data/com.worldnews.newsapp/files/sample.mp4"
 FINDER='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null | head -1'
@@ -249,23 +251,28 @@ adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI
 # a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so the harness
 # hands this screen the sentence and it runs the same generateImage the «اعمل الصورة» row runs - same
 # rewrite, same worker, same clip on the timeline.
-echo "== image order in Arabic"
-# The door is a file in the app's own private directory plus a global setting only a shell can write;
-# the app polls for it while it is on screen. A release build and a phone that has not been opened by
-# adb both see nothing.
-adb shell settings put global worldnews_harness 1 || echo "::warning::could not set the harness flag"
+echo "== image order in the chat"
+# No harness door here any more: the release build has none, which is the point. The order goes in
+# the way a person gives it - the field, the send button - and the app must answer with one picture.
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status"
+sleep 6
+tap_text "الشات" || echo "::warning::no chat tile on the home screen"
+sleep 6
+tap_class "android.widget.EditText" || echo "::warning::no field on the chat screen"
+sleep 2
+adb shell input text "make%sa%spicture%sof%sa%sman%ssitting%son%sa%swooden%schair" || true
+sleep 1
+tap_text "ابعت" || adb shell input keyevent 66
 adb logcat -c || true
-adb shell run-as com.worldnews.newsapp sh -c 'cat > files/harness-order.txt' <<'ORDER'
-اعمل لي صورة رجل يجلس على كرسي
-ORDER
 for waited in 12 15 15 15; do
   sleep "$waited"
   adb logcat -d -s WorldNewsEditor 2>/dev/null \
     | grep -E 'harness image order|image prompt|الصورة اتضافت|رجعت صورة|خدمة الصور|خلصت' | tail -4 || true
 done
 echo "--- what the image order produced ---"
-adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'harness image order|image prompt|الصورة اتضافت|خلصت' | tail -6 || true
-adb shell settings put global worldnews_harness 0 || true
+adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'image prompt|image got|الصورة جاهزة|الصورة اتضافت|خلصت|رجعت صورة' | tail -8 || true
 shoot shot-8-image-ar.png || FAILED=1
 cp shot-8-image-ar.png docs/screenshots/editor-image-ar.png 2>/dev/null || true
 tap_text "‹" || true
