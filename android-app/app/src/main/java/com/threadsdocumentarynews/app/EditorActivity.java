@@ -4252,6 +4252,15 @@ public final class EditorActivity extends Activity {
         return cleaned.matches(".*[A-Za-z].*") ? cleaned : "";
     }
 
+    /**
+     * The Arabic sentence the debug build's own door hands over. It runs the same generateImage the
+     * send button runs, so the rewrite, the worker and the clip on the timeline are the paths he
+     * actually uses. The release build carries neither the door nor a caller for this.
+     */
+    void runImageOrder(String text) {
+        generateImage(text);
+    }
+
     private void generateImage(String prompt) {
         final String text = prompt == null ? "" : prompt.trim();
         if (text.isEmpty()) {
