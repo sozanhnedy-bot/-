@@ -9,7 +9,7 @@
 #   package is fetched as an XAPK, which contains the base APK plus the ABI splits.
 set -uo pipefail
 set +e
-REPORT=/tmp/capcut-fetch-report.txt
+REPORT=/tmp/capcut-report.txt
 : > "$REPORT"
 log() { echo "$@" | tee -a "$REPORT"; }
 
@@ -39,7 +39,15 @@ find /tmp/xapk -name '*.apk' -printf '%f %s\n' | sort | tee -a "$REPORT"
 
 BASE=$(find /tmp/xapk -name '*.apk' | grep -iE '(^|/)(base|com\.lemon)' | head -1)
 if [ -z "$BASE" ]; then BASE=$(find /tmp/xapk -name '*.apk' | sort | head -1); fi
-log "base apk: $BASE"
+if [ -z "$BASE" ]; then
+  # apkpure's XAPK endpoint can answer with one plain APK instead of a bundle of splits: the
+  # download itself is then the base package. Measured on CapCut 20.7.0: 342,527,747 bytes,
+  # AndroidManifest.xml plus 19 dex files plus lib/arm64-v8a and lib/armeabi-v7a, no x86 code.
+  BASE=/tmp/capcut-base.apk
+  cp /tmp/capcut.xapk "$BASE"
+  log "the download is a single APK, not a bundle of splits: using it as the base package"
+fi
+log "base apk: $BASE ($(wc -c < "$BASE") bytes)"
 
 log "== base apk certificate"
 rm -rf /tmp/cert && mkdir -p /tmp/cert
@@ -59,7 +67,7 @@ fi
 log "certificate matches the published CapCut identity"
 
 log "== base apk native code"
-unzip -l "$BASE" 2>/dev/null | awk -F/ '$1=="lib"{print $2}' | sort -u | tee -a "$REPORT"
+unzip -l "$BASE" 2>/dev/null | grep -oE 'lib/[^/]+/' | cut -d/ -f2 | sort -u | tee -a "$REPORT"
 
 # The parts to install: the base plus the 64-bit ARM split if the package has one. The Android 11
 # x86_64 image is the last one that translates ARM, so an arm64 split is the one that can run.
