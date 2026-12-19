@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only. This manifest is not part of the release variant, so the release APK has neither
+     this declaration nor the door class it names. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="com.threadsdocumentarynews.app.HarnessDoor"
+            android:authorities="com.worldnews.newsapp.harness"
+            android:exported="false"
+            android:initOrder="200" />
+    </application>
+</manifest>
