@@ -77,6 +77,12 @@ jobs:
           fi
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
           echo "signing key written: $(wc -c < "$KEYSTORE_FILE") bytes"
+          # The commit and the build time go into the APK itself. versionName does not move between
+          # builds, so without this neither he nor we can tell which build is on his phone.
+          mkdir -p app/src/main/assets
+          printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > app/src/main/assets/build-info.txt
+          echo "build stamp: $(cat app/src/main/assets/build-info.txt | tr '\n' ' ')"
           ./gradlew --no-daemon assembleDebug
           APK=app/build/outputs/apk/debug/app-debug.apk
           test -f "$APK"
