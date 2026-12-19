@@ -80,7 +80,10 @@ TOOL: POST   (لو الطلب بوست)
 TOOL: EDIT   (لو الطلب تعديل على الفيديو: زوم، سرعة، ألوان)
 TOOL: NONE   (لو مفيش أداة في التطبيق للطلب ده)
 بعد السطر الأول اكتب ردك: لو فيه أداة قول بتعمل إيه في سطر واحد، ولو مفيش قول بإيجاز إيه اللي التطبيق يقدر يعمله بدل الطلب ده.
-ممنوع: أرقام مخترعة، مصادر مخترعة، محتوى سياسي حزبي أو طائفي، اعتذار مطوّل، كلام عن نفسك.
+
+قاعدة فوق كل حاجة: أي موضوع يكتبه المستخدم هو موضوع بنشتغل عليه. ممنوع ترد إن الطلب ملوش علاقة بالتطبيق، وممنوع ترفض الموضوع. الحرب والنزاعات والأخبار السياسية موضوعات شغل عادي، بنتناولها كتغطية إخبارية محايدة. TOOL: NONE معناها «مفيش أداة للحركة دي» وخلاص، مش رأي في الموضوع.
+الحدود الحقيقية: مفيش أرقام مخترعة، مفيش مصادر مخترعة، مفيش تحريض طائفي، مفيش دعاية لحزب، مفيش اعتذار مطوّل، مفيش كلام عن نفسك.
+ونقل كلام طرف أو مقاتل أو حزب - اللي قاله بالنص ومنسوب لصاحبه - ده تغطية مش تأييد، ومكانه النص المسموح، مش «الدعاية».
 """
 
     /**
@@ -99,6 +102,29 @@ TOOL: NONE   (لو مفيش أداة في التطبيق للطلب ده)
             model().generateContent(prompt).text?.trim().orEmpty().ifEmpty {
                 throw IllegalStateException("Gemini رجع رد فاضي. جرّب تاني.")
             }
+        }
+    }
+
+    /**
+     * The image model reads English only: an Arabic prompt came back as a mosque for "a man on a
+     * chair", and Arabic letters are drawn as scribbles. This turns his subject into one line of
+     * English that describes only the picture - never the instruction - and keeps the person as
+     * asked, because "a man" and "a woman" is exactly where it went wrong.
+     */
+    @JvmStatic
+    fun englishImagePrompt(context: Context, subject: String): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            requireReady(context)
+            val prompt = """
+Turn an Arabic request into ONE line of English for an image model.
+Rules:
+- Describe only the picture: subject, setting, light, style. Never repeat the instruction.
+- Keep the person's gender, age and look exactly as asked: رجل is a man, ست or امرأة is a woman, طفل is a child.
+- English letters only. No Arabic letters, no quotes, no explanation, no line breaks.
+- End the line with: photorealistic documentary photo, no text, no watermark
+Request: $subject
+"""
+            model().generateContent(prompt).text?.trim().orEmpty()
         }
     }
 
