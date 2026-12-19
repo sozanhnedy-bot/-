@@ -621,14 +621,19 @@ cp shot-7-canvas-3.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 # A shared origin that only holds at rest is the failure this step is here to catch: drag the strip
 # until zero is off the left edge and photograph what the ruler does.
 echo "--- timeline scrolled ---"
+# A sheet left open by the step before covers the strip, and the frames that proved nothing in run
+# #205 were exactly that: the الخلفية sheet over the whole screen. Close it first, then say what the
+# tool row actually holds so a missed tap is visible in the report instead of silent.
+adb shell input keyevent 4 || true
+sleep 2
+adb shell input keyevent 4 || true
+sleep 2
+echo "--- tool row before the trim step ---"
+texts | head -18
 # The starter clip is three seconds, which is narrower than the screen, so there is nothing to
 # scroll and the shared-origin test would pass without testing anything. Extend it through the trim
 # sheet to about ten seconds first.
-adb shell input swipe 200 2241 950 2241 500 || true
-sleep 2
-adb shell input swipe 200 2241 950 2241 500 || true
-sleep 2
-tap_text "قص" || true
+tap_text "قص" || echo "::warning::no قص in the tool row; the strip stays at three seconds"
 sleep 3
 for k in 1 2 3 4 5 6 7; do
   tap_text "أطول ثانية" || true
@@ -638,9 +643,10 @@ tap_text "‹" || true
 sleep 2
 shoot shot-7a-long.png || FAILED=1
 cp shot-7a-long.png docs/screenshots/editor-timeline-long.png 2>/dev/null || true
+python3 .github/scripts/assert_not_blank.py shot-7a-long.png || FAILED=1
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 echo "timeline geometry after extending:"
-adb shell logcat -d -s WorldNewsEditor 2>/dev/null | grep 'timeline clip' | tail -3 || true
+adb shell logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'timeline clip|timeline ruler|timeline playhead' | tail -8 || true
 adb shell input swipe 950 1560 250 1560 400 || true
 sleep 2
 shoot shot-7b-scrolled.png || FAILED=1
