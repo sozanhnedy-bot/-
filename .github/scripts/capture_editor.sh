@@ -797,6 +797,77 @@ echo "--- final state ---"
 adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
 ls -l shot-*.png exported.mp4 2>/dev/null || true
 
+# ---- the Arabic rewrite, on the debug build only ----
+# He types Arabic, and adb cannot type Arabic. The door that carries an Arabic sentence exists in
+# the debug build alone; the release variant has neither the class nor the manifest entry, which the
+# build step proves by grepping the release dex for the door's words. So the release build keeps
+# proving delivery - auth, the English path, the image, the file in Movies/World News - and the debug
+# build proves the rewrite itself, on the sentence his complaints were about.
+echo "== the Arabic rewrite, on the debug build"
+DEBUG_APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
+if adb install -r "$DEBUG_APK"; then
+  adb shell settings put global worldnews_harness 1 || true
+  adb shell am force-stop com.worldnews.newsapp || true
+  sleep 2
+  adb shell am start -W -n "$LAUNCHER" >/dev/null || true
+  sleep 6
+  tap_text "الشات" || echo "::warning::no chat tile on the debug build"
+  sleep 4
+  adb logcat -c || true
+  printf '%s' "رجل عربي يجلس على كرسي خشبي" > /tmp/harness-order.txt
+  adb push /tmp/harness-order.txt "/sdcard/Android/data/com.worldnews.newsapp/files/harness-order.txt" \
+    || { echo "::error::the Arabic sentence could not be placed where the door reads it"; FAILED=1; }
+  for waited in 15 15 15 15; do
+    sleep "$waited"
+    adb logcat -d -s WorldNewsEditor 2>/dev/null \
+      | grep -E 'harness image order|image prompt|image got|الصورة جاهزة' | tail -3 || true
+    if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'image got'; then break; fi
+  done
+  shoot shot-10-ar-rewrite.png || FAILED=1
+  cp shot-10-ar-rewrite.png docs/screenshots/editor-image-ar-rewrite.png 2>/dev/null || true
+  echo "--- what the Arabic order turned into ---"
+  texts | head -12
+  adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -m1 'image prompt: order=' > /tmp/ar-rewrite.txt || true
+  cat /tmp/ar-rewrite.txt
+  python3 - /tmp/ar-rewrite.txt <<'PYREWRITE' || FAILED=1
+import re, sys
+raw = open(sys.argv[1], errors='replace').read().strip()
+if not raw:
+    print('::error::the Arabic order never reached the rewrite; the door did not open')
+    sys.exit(1)
+match = re.search(r'english=(.*)$', raw)
+english = (match.group(1) if match else '').strip()
+if not english:
+    print('::error::the rewrite line carries no English description')
+    sys.exit(1)
+if any('\u0600' <= ch <= '\u06FF' for ch in english):
+    print('::error::the prompt sent to the image model still contains Arabic letters')
+    sys.exit(1)
+if 'man' not in english.lower():
+    print('::error::the description dropped the subject: رجل is a man')
+    sys.exit(1)
+words = english.split()
+if len(words) < 8:
+    print('::error::the description is only %d words; that is a word list, not a description' % len(words))
+    sys.exit(1)
+GLOSSARY = 'man, arab, photorealistic documentary photo, no text, no watermark'
+if english.lower().strip() == GLOSSARY:
+    print('::error::the description is the old glossary string, not a rewrite of his sentence')
+    sys.exit(1)
+RELATION = (' on ', ' in ', ' at ', ' with ', ' sitting', ' standing', ' holding', ' wearing',
+            ' looking', ' near', ' by ', ' inside', ' outdoors', ' indoors', ' under', ' behind')
+if not any(word in english.lower() for word in RELATION):
+    print('::error::the description has no relation words; a glossary of nouns could produce it')
+    sys.exit(1)
+print('the Arabic order became an English description of the subject, %d words' % len(words))
+PYREWRITE
+  adb shell settings put global worldnews_harness 0 || true
+  adb shell rm -f "/sdcard/Android/data/com.worldnews.newsapp/files/harness-order.txt" || true
+else
+  echo "::error::the debug APK did not install over the release build"
+  FAILED=1
+fi
+
 # ---- the preview has to be a real width, not a zero that still passes the blank check ----
 # The app logs its own preview size. A 0x0 or 1px stage draws nothing while every other check stays
 # green, which is how earlier builds shipped a screen that was not there.
