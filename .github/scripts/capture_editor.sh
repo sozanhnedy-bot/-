@@ -571,6 +571,37 @@ for n in 1 2 3 4; do
 done
 cp shot-7-canvas-4.png docs/screenshots/editor-canvas.png 2>/dev/null || true
 
+# ---- the project file: save it, kill the app, open it back ----
+# The round trip is the test: a save that cannot be loaded is worse than none. The file has to be
+# visible to a file manager, so this also lists Download/World News on the device.
+echo "--- project round trip ---"
+tap_text "احفظ" || true
+sleep 3
+tap_text "احفظ المشروع في التنزيلات" || true
+sleep 3
+shoot shot-8-save.png || FAILED=1
+cp shot-8-save.png docs/screenshots/editor-project-save.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المشروع اتحفظ[^<"]*' | head -2 || true
+echo "saved files on the device:"
+adb shell ls -l "/sdcard/Download/World News" 2>/dev/null || echo "no Download/World News folder"
+tap_text "‹" || true
+sleep 2
+# Process death, not a screen clear: this is what an uninstall does to the timeline.
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 6
+tap_text "احفظ" || true
+sleep 3
+tap_text "افتح آخر مشروع محفوظ" || true
+sleep 4
+shoot shot-9-open.png || FAILED=1
+cp shot-9-open.png docs/screenshots/editor-project-open.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'المشروع رجع[^<"]*\|مفيش مشروع محفوظ[^<"]*\|مش مقروء[^<"]*' | head -3 || true
+
 # ---- the bottom tools open as sheets ----
 echo "--- tool sheets ---"
 tap_text "الخلفية" || true
