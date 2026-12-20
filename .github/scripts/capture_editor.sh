@@ -776,6 +776,10 @@ adb shell input swipe 200 2241 950 2241 500 || true
 sleep 2
 # Retried, because the cell scrolls: a single tap that lands on nothing used to leave this step
 # warning quietly, and the run stayed green while the project was never saved at all.
+# The trim step leaves its options row open, and that row REPLACES the tool row - so «احفظ» is not on
+# screen until it is closed. That is the whole reason this step kept reporting the cell missing.
+tap_text "‹" || true
+sleep 2
 SAVED=0
 for try in 1 2 3; do
   # tap_text, not a bare dump+find: it retries its own dump three times, which is what rides out a
