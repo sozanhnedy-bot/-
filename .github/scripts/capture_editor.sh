@@ -778,22 +778,20 @@ sleep 2
 # warning quietly, and the run stayed green while the project was never saved at all.
 SAVED=0
 for try in 1 2 3; do
-  dump_ui
-  SAVE_CELL=$(python3 /tmp/find_text.py "احفظ" 2>/dev/null)
-  if [ -z "${SAVE_CELL:-}" ]; then
-    echo "the احفظ cell is not on screen; scrolling the tool row to its start"
-    adb shell input swipe 200 2241 950 2241 500 || true
-    sleep 2
-    continue
-  fi
-  echo "tapping احفظ at ${SAVE_CELL% *},${SAVE_CELL#* }"
-  adb shell input tap ${SAVE_CELL% *} ${SAVE_CELL#* } || true
-  sleep 3
-  if tap_text "احفظ المشروع في التنزيلات"; then
+  # tap_text, not a bare dump+find: it retries its own dump three times, which is what rides out a
+  # half-written uiautomator dump. A single dump that came back empty is why this step reported the
+  # cell missing while the cell was on screen the whole time.
+  if tap_text "احفظ"; then
     sleep 3
-    SAVED=1
-    break
+    if tap_text "احفظ المشروع في التنزيلات"; then
+      sleep 3
+      SAVED=1
+      break
+    fi
   fi
+  echo "the save sheet did not open on attempt $try; putting the row back to its start"
+  adb shell input swipe 200 2241 950 2241 500 || true
+  sleep 2
 done
 if [ "$SAVED" -ne 1 ]; then
   echo "::error::the save row was never reached, so the project was not saved"
