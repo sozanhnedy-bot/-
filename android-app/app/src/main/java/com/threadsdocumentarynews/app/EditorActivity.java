@@ -681,7 +681,9 @@ public final class EditorActivity extends Activity {
         // 18dp before the chevron and nothing can pass it.
         android.widget.FrameLayout.LayoutParams scrollerParams =
                 new android.widget.FrameLayout.LayoutParams(-1, -1);
-        scrollerParams.rightMargin = dp(18);
+        // The chevron is 24dp wide and sits at the right edge; an 18dp margin left the last cell
+        // under it by 6dp, which is the clipping he saw. Clear the chevron entirely.
+        scrollerParams.rightMargin = dp(28);
         wrap.removeView(scroller);
         wrap.addView(scroller, scrollerParams);
         TextView hint = new TextView(this);
@@ -3154,6 +3156,13 @@ public final class EditorActivity extends Activity {
         private final android.graphics.Paint dotPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         /** The last geometry written to the log, so a redraw does not repeat the same line. */
         private String logged;
+        // The ruler is the same picture every frame of a scroll: ticks, labels and dots only change
+        // when the geometry does. Drawing it once into a bitmap turns a scroll frame from "measure
+        // and draw every label" into one blit.
+        private android.graphics.Bitmap cache;
+        private String cacheKey;
+        private long drawNanos;
+        private int drawCount;
 
         RulerView(android.content.Context context) {
             super(context);
@@ -3168,17 +3177,13 @@ public final class EditorActivity extends Activity {
             int height = getHeight();
             long total = totalTimelineMs();
             if (width <= 0 || height <= 0 || total <= 0) return;
-            // The same inset the clips get, so zero on the ruler is the strip's first pixel of time.
             int inset = timelineHalfPanel();
-            // The scale is the shared one, not this view's width over the duration: stretching the
-            // ruler to fill the content while the clips keep px/s is what made the two disagree.
             float pxPerSecond = timelinePxPerSecond();
             long[] steps = {1000L, 2000L, 5000L, 10000L, 15000L, 30000L, 60000L, 120000L};
             long step = steps[steps.length - 1];
             for (long candidate : steps) {
                 if (pxPerSecond * (candidate / 1000f) >= dp(46)) { step = candidate; break; }
             }
-            boolean dots = pxPerSecond * (step / 1000f) >= dp(92);
             String geometry = "timeline ruler: pxPerSecond=" + pxPerSecond
                     + " insetPx=" + inset + " widthPx=" + width + " totalMs=" + total
                     + " stepMs=" + step + " contentPx=" + timelineContentWidth()
@@ -3187,6 +3192,33 @@ public final class EditorActivity extends Activity {
                 logged = geometry;
                 android.util.Log.i("WorldNewsEditor", geometry);
             }
+            long startedAt = System.nanoTime();
+            String key = width + "x" + height + "@" + total + "/" + pxPerSecond + "/" + inset + "/" + step;
+            if (cache == null || !key.equals(cacheKey)) {
+                if (cache != null) cache.recycle();
+                cache = android.graphics.Bitmap.createBitmap(width, height,
+                        android.graphics.Bitmap.Config.ARGB_8888);
+                paintRuler(new Canvas(cache), width, height, total, inset, pxPerSecond, step);
+                cacheKey = key;
+            }
+            canvas.drawBitmap(cache, 0f, 0f, null);
+            // Measured, not asserted: the average cost of one ruler frame, logged every 60 draws so
+            // the number in the report comes from the device rather than from my expectations.
+            drawNanos += System.nanoTime() - startedAt;
+            drawCount++;
+            if (drawCount >= 60) {
+                android.util.Log.i("WorldNewsEditor", "ruler draw: avg "
+                        + (drawNanos / drawCount / 1000000f) + "ms over " + drawCount
+                        + " frames, cached=" + (cache != null));
+                drawNanos = 0;
+                drawCount = 0;
+            }
+        }
+
+        /** The ticks, labels and dots, drawn once per geometry into the cache bitmap. */
+        private void paintRuler(Canvas canvas, int width, int height, long total,
+                                int inset, float pxPerSecond, long step) {
+            boolean dots = pxPerSecond * (step / 1000f) >= dp(92);
             float baseline = height - dp(3);
             for (long ms = 0; ms <= total; ms += step) {
                 float x = inset + pxPerSecond * (ms / 1000f);
