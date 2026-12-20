@@ -693,6 +693,11 @@ public final class EditorActivity extends Activity {
         android.widget.FrameLayout.LayoutParams hintParams =
                 new android.widget.FrameLayout.LayoutParams(dp(16), dp(28));
         hintParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
+        // The chevron now does something: it takes the row back to its first cell. It was decoration,
+        // and swiping the row back did not work reliably - so once the row sat at its tail there was
+        // no way to reach «احفظ» and «قص» at all, for him or for the harness.
+        hint.setContentDescription("ارجع لأول أدوات الشريط");
+        hint.setOnClickListener(v -> scroller.fullScroll(View.FOCUS_RIGHT));
         wrap.addView(hint, hintParams);
         // The cells are added after this method returns, so a scroll reset posted here ran against an
         // empty row and the row opened at its tail. Reset once the layout has actually happened.
