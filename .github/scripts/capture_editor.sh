@@ -778,13 +778,21 @@ sleep 2
 # warning quietly, and the run stayed green while the project was never saved at all.
 # The trim step leaves its options row open, and that row REPLACES the tool row - so «احفظ» is not on
 # screen until it is closed. That is the whole reason this step kept reporting the cell missing.
-tap_text "‹" || true
-sleep 2
+# One «‹» tap was not enough: it is pressed until the tool row is actually back.
+for closeTry in 1 2 3; do
+  dump_ui
+  if python3 /tmp/find_text.py "احفظ" >/dev/null 2>&1; then
+    echo "the tool row is back after $((closeTry - 1)) close taps"
+    break
+  fi
+  echo "close tap $closeTry: the options row is still in place"
+  tap_text "‹" || true
+  sleep 2
+done
 SAVED=0
-for try in 1 2 3; do
+for try in 1 2 3 4; do
   # tap_text, not a bare dump+find: it retries its own dump three times, which is what rides out a
-  # half-written uiautomator dump. A single dump that came back empty is why this step reported the
-  # cell missing while the cell was on screen the whole time.
+  # half-written uiautomator dump.
   if tap_text "احفظ"; then
     sleep 3
     if tap_text "احفظ المشروع في التنزيلات"; then
@@ -793,8 +801,16 @@ for try in 1 2 3; do
       break
     fi
   fi
-  echo "the save sheet did not open on attempt $try; putting the row back to its start"
-  adb shell input swipe 200 2241 950 2241 500 || true
+  # Both directions: the tool row is RTL and «احفظ» is its first cell, which sits at the right edge.
+  # A single swipe direction left the cell off the visible edge on every attempt, and a cell whose
+  # bounds are off-screen is reported as missing rather than tapped.
+  if [ $((try % 2)) -eq 1 ]; then
+    echo "attempt $try: scrolling the tool row one way"
+    adb shell input swipe 950 2241 200 2241 400 || true
+  else
+    echo "attempt $try: scrolling the tool row the other way"
+    adb shell input swipe 200 2241 950 2241 400 || true
+  fi
   sleep 2
 done
 if [ "$SAVED" -ne 1 ]; then
