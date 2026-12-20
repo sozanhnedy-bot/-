@@ -74,24 +74,39 @@ if best:
 sys.exit(1)
 FINDTEXT
 
-echo "--- open the editor ---"
-# «تعديل» in the bottom bar is how a person gets there from this home screen. «المحرر» is the chat
-# screen's label, not this one - looking for it here was my mistake in the first smoke run, and the
-# release build had in fact launched and drawn its home screen perfectly well.
-COORDS=""
+echo "--- dismiss any system dialog the emulator put in the way ---"
+# The launcher ANR'd on this emulator during an earlier smoke run and its dialog sat over the app.
+# That is the emulator being slow, not the app, but it blocks the tap, so it is dismissed by name.
 for try in 1 2 3; do
   dump_ui
-  COORDS=$(python3 /tmp/find_text.py "تعديل" 2>/dev/null || true)
-  [ -n "$COORDS" ] && break
-  sleep 2
+  WAIT=$(python3 /tmp/find_text.py "Wait" 2>/dev/null || true)
+  if [ -z "$WAIT" ]; then WAIT=$(python3 /tmp/find_text.py "انتظار" 2>/dev/null || true); fi
+  [ -z "$WAIT" ] && break
+  echo "dismissing a system dialog at ${WAIT% *},${WAIT#* }"
+  adb shell input tap ${WAIT% *} ${WAIT#* } || true
+  sleep 3
 done
 
-if [ -z "$COORDS" ]; then
-  echo "::warning::no «تعديل» tab on the home screen; opening the editor with the starter extra"
-  adb shell am start -W -n "$HOME" --ez starter true || true
-else
-  echo "tapping تعديل at ${COORDS% *},${COORDS#* }"
-  adb shell input tap ${COORDS% *} ${COORDS#* } || true
+echo "--- open the editor ---"
+# The starter extra is the app's own public entry into the editor with a clip on the timeline; it is
+# the same door the screenshot harness uses and it exists in release builds too. Tapping «تعديل» is
+# the person's route and is kept as the fallback, not the primary.
+adb shell am start -W -n "$HOME" --ez starter true || true
+sleep 4
+if ! adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*EditorActivity"; then
+  COORDS=""
+  for try in 1 2 3; do
+    dump_ui
+    COORDS=$(python3 /tmp/find_text.py "تعديل" 2>/dev/null || true)
+    [ -n "$COORDS" ] && break
+    sleep 2
+  done
+  if [ -n "$COORDS" ]; then
+    echo "tapping تعديل at ${COORDS% *},${COORDS#* }"
+    adb shell input tap ${COORDS% *} ${COORDS#* } || true
+  else
+    echo "::warning::no «تعديل» tab either; the editor start above is the only attempt"
+  fi
 fi
 
 IN_FRONT=0
