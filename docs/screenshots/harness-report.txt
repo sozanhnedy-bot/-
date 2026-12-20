@@ -1,17 +1,17 @@
 Performing Streamed Install
 Success
-APK sha256 built:     c837639dd0a7d6ece758ede939b4be7a7788c3ed20f8ae3362d641395b5ec4c6
-APK sha256 on device: c837639dd0a7d6ece758ede939b4be7a7788c3ed20f8ae3362d641395b5ec4c6
+APK sha256 built:     cd7dce89fffc91d76aae2154482bda728e1dd8b0c708b328913938d186801abb
+APK sha256 on device: cd7dce89fffc91d76aae2154482bda728e1dd8b0c708b328913938d186801abb
 the installed app is exactly the published file
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 2799
-WaitTime: 2802
+TotalTime: 2502
+WaitTime: 2565
 Complete
 in front: HomeActivity
-captured shot-1-launch.png on attempt 1 (134990 bytes)
+captured shot-1-launch.png on attempt 1 (134948 bytes)
 --- home screen texts ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -43,67 +43,67 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 1884
-WaitTime: 1949
+TotalTime: 1722
+WaitTime: 1730
 Complete
 tapping android.widget.EditText at 445,426
 tapping ابعت at 917,426
 --- home box texts after a further 25s ---
+الشات
 المحرر
 write a short script about Cairo at night
 بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم جاهز للتسجيل فوراً.
+الأداة دي بتكتبلك سكريبت قصيرة وجاهزة للتصوير عن القاهرة بالليل فوراً.
 بكتب…
-القاهرة بتستعد لليل هادي بيجمع بين روعة التاريخ وحياة الشوارع النابضة.
-أنوار الكباري والمراكب بتنعكس على صفحة مياه النيل وبتدي للمدينة طابع خاص.
-المقاهي التاريخية ووسط البلد بيشهدوا حركة عادية للمواطنين والزوار وسط أجواء دافئة.
-المناطق الأثرية زي قلعة صلاح الدين بتبان بإضاءة ليلية مميزة بتبرز جمال معماره الإسلامي.
-النشاط التجاري والحركة المرورية بيستمروا في أجزاء واسعة من العاصمة لحد ساعات متأخرة.
-القاهرة بالليل بتفضل محافظة على نبضها وحيويتها لحد ما تبتدى ساعات الصباح الأولى.
+القاهرة بالليل ليها وجه تاني هادئ وبيجمع بين عبق التاريخ وسحر الحياة المعاصرة.
+الشوارع والميادين الرئيسية بتكتسي بحلة من الأنوار اللي بتبرز جمال التفاصيل المعمارية القديمة والحديثة.
+المقстоت والكافيهات التقليدية والعصرية بتشهد إقبال متزايد من المواطنين والزوار للبحث عن الراحة واللقاءات الاجتماعية.
+حركة المرور بتشهد سيولة نسبية مقارنة بساعات الذروة النهارية، خصوصاً على كورنيش النيل وفي المناطق الحيوية.
+هادئ وساحر، ده بيبقى حال العاصمة لما الليل بينزل وتستعد لصباح جديد.
 اعمل لي صورة…
 ابعت
 🎤
 --- home box texts after a further 30s ---
+الشات
 المحرر
 write a short script about Cairo at night
 بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم جاهز للتسجيل فوراً.
+الأداة دي بتكتبلك سكريبت قصيرة وجاهزة للتصوير عن القاهرة بالليل فوراً.
 بكتب…
-القاهرة بتستعد لليل هادي بيجمع بين روعة التاريخ وحياة الشوارع النابضة.
-أنوار الكباري والمراكب بتنعكس على صفحة مياه النيل وبتدي للمدينة طابع خاص.
-المقاهي التاريخية ووسط البلد بيشهدوا حركة عادية للمواطنين والزوار وسط أجواء دافئة.
-المناطق الأثرية زي قلعة صلاح الدين بتبان بإضاءة ليلية مميزة بتبرز جمال معماره الإسلامي.
-النشاط التجاري والحركة المرورية بيستمروا في أجزاء واسعة من العاصمة لحد ساعات متأخرة.
-القاهرة بالليل بتفضل محافظة على نبضها وحيويتها لحد ما تبتدى ساعات الصباح الأولى.
+القاهرة بالليل ليها وجه تاني هادئ وبيجمع بين عبق التاريخ وسحر الحياة المعاصرة.
+الشوارع والميادين الرئيسية بتكتسي بحلة من الأنوار اللي بتبرز جمال التفاصيل المعمارية القديمة والحديثة.
+المقстоت والكافيهات التقليدية والعصرية بتشهد إقبال متزايد من المواطنين والزوار للبحث عن الراحة واللقاءات الاجتماعية.
+حركة المرور بتشهد سيولة نسبية مقارنة بساعات الذروة النهارية، خصوصاً على كورنيش النيل وفي المناطق الحيوية.
+هادئ وساحر، ده بيبقى حال العاصمة لما الليل بينزل وتستعد لصباح جديد.
 اعمل لي صورة…
 ابعت
 🎤
 --- home box texts after a further 30s ---
+الشات
 المحرر
 write a short script about Cairo at night
 بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم جاهز للتسجيل فوراً.
+الأداة دي بتكتبلك سكريبت قصيرة وجاهزة للتصوير عن القاهرة بالليل فوراً.
 بكتب…
-القاهرة بتستعد لليل هادي بيجمع بين روعة التاريخ وحياة الشوارع النابضة.
-أنوار الكباري والمراكب بتنعكس على صفحة مياه النيل وبتدي للمدينة طابع خاص.
-المقاهي التاريخية ووسط البلد بيشهدوا حركة عادية للمواطنين والزوار وسط أجواء دافئة.
-المناطق الأثرية زي قلعة صلاح الدين بتبان بإضاءة ليلية مميزة بتبرز جمال معماره الإسلامي.
-النشاط التجاري والحركة المرورية بيستمروا في أجزاء واسعة من العاصمة لحد ساعات متأخرة.
-القاهرة بالليل بتفضل محافظة على نبضها وحيويتها لحد ما تبتدى ساعات الصباح الأولى.
+القاهرة بالليل ليها وجه تاني هادئ وبيجمع بين عبق التاريخ وسحر الحياة المعاصرة.
+الشوارع والميادين الرئيسية بتكتسي بحلة من الأنوار اللي بتبرز جمال التفاصيل المعمارية القديمة والحديثة.
+المقстоت والكافيهات التقليدية والعصرية بتشهد إقبال متزايد من المواطنين والزوار للبحث عن الراحة واللقاءات الاجتماعية.
+حركة المرور بتشهد سيولة نسبية مقارنة بساعات الذروة النهارية، خصوصاً على كورنيش النيل وفي المناطق الحيوية.
+هادئ وساحر، ده بيبقى حال العاصمة لما الليل بينزل وتستعد لصباح جديد.
 اعمل لي صورة…
 ابعت
 🎤
-captured shot-7-home-chat.png on attempt 1 (229083 bytes)
+captured shot-7-home-chat.png on attempt 1 (219565 bytes)
 == chat: a typed order
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 967
-WaitTime: 998
+TotalTime: 1423
+WaitTime: 1425
 Complete
 tapping الشات at 208,1351
-captured shot-6-chat-screen.png on attempt 1 (60891 bytes)
+captured shot-6-chat-screen.png on attempt 1 (60575 bytes)
 --- what the chat screen holds, before typing ---
 الشات
 المحرر
@@ -114,156 +114,155 @@ captured shot-6-chat-screen.png on attempt 1 (60891 bytes)
 tapping android.widget.EditText at 735,2247
 tapping ابعت at 305,1427
 --- chat texts after a further 25s ---
-write a short script about Cairo at night
-بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم عن القاهرة بالليل جاهز للتسجيل.
+المحرر
+الأداة دي بتكتبلك نص الفيديو وتقسيم المشاهد بالثواني عن القاهرة بالليل.
 بكتب…
-القاهرة بتلبس ثوب تاني بالليل، هادئ ومختلف عن زحمة ورة النهار.
-وسط البلد بتنور بأنوار المحلات القديمة، وريحة القهوة بتملى الشوارع الجانبية.
-كورنيش النيل بيجمع الناس على تمشيّة خفيفة وسط نسمة هوا لطيفة.
-المقاهي التاريخية بتستقبل روادها على لحن قعدات زمان وأغاني طرب خفيفة.
-مدينة ما بتنامش بالكامل، لكنها بتوطي صوتها عشان ترتاح.
+القاهرة بتتحول بالليل لعالم تاني يجمع بين صخب الشوارع وهدوء النيل.
+الكورنيش بيستقبل الملايين اللي بينزلوا يستمتعوا بالهواء النقي والمراكب النيلية المنورة.
+المناطق التاريخية زي المعز والحسين بتنبض بالحياة وسط إضاءة الفوانيس والمقاهي التقليدية.
+الميادين الكبرى بتشهد حركة ترافيك مستمرة وحيوية ما بتوقفش لحد ساعات الصباح الأولى.
+دي صورة سريعة لوجه القاهرة الليلي اللي بيستنى التأكيد على تفاصيل أكتر من المصادر الرسمية.
+القاهرة بتفضل مدينة لا تنام، وكل ليلة فيها ليها حكاية جديدة.
 write a short script about Cairo at night
 ابعت
 🎤
 --- chat texts after a further 30s ---
-write a short script about Cairo at night
-بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم عن القاهرة بالليل جاهز للتسجيل.
+المحرر
+الأداة دي بتكتبلك نص الفيديو وتقسيم المشاهد بالثواني عن القاهرة بالليل.
 بكتب…
-القاهرة بتلبس ثوب تاني بالليل، هادئ ومختلف عن زحمة ورة النهار.
-وسط البلد بتنور بأنوار المحلات القديمة، وريحة القهوة بتملى الشوارع الجانبية.
-كورنيش النيل بيجمع الناس على تمشيّة خفيفة وسط نسمة هوا لطيفة.
-المقاهي التاريخية بتستقبل روادها على لحن قعدات زمان وأغاني طرب خفيفة.
-مدينة ما بتنامش بالكامل، لكنها بتوطي صوتها عشان ترتاح.
+القاهرة بتتحول بالليل لعالم تاني يجمع بين صخب الشوارع وهدوء النيل.
+الكورنيش بيستقبل الملايين اللي بينزلوا يستمتعوا بالهواء النقي والمراكب النيلية المنورة.
+المناطق التاريخية زي المعز والحسين بتنبض بالحياة وسط إضاءة الفوانيس والمقاهي التقليدية.
+الميادين الكبرى بتشهد حركة ترافيك مستمرة وحيوية ما بتوقفش لحد ساعات الصباح الأولى.
+دي صورة سريعة لوجه القاهرة الليلي اللي بيستنى التأكيد على تفاصيل أكتر من المصادر الرسمية.
+القاهرة بتفضل مدينة لا تنام، وكل ليلة فيها ليها حكاية جديدة.
 write a short script about Cairo at night
 ابعت
 🎤
 --- chat texts after a further 30s ---
-write a short script about Cairo at night
-بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم عن القاهرة بالليل جاهز للتسجيل.
+المحرر
+الأداة دي بتكتبلك نص الفيديو وتقسيم المشاهد بالثواني عن القاهرة بالليل.
 بكتب…
-القاهرة بتلبس ثوب تاني بالليل، هادئ ومختلف عن زحمة ورة النهار.
-وسط البلد بتنور بأنوار المحلات القديمة، وريحة القهوة بتملى الشوارع الجانبية.
-كورنيش النيل بيجمع الناس على تمشيّة خفيفة وسط نسمة هوا لطيفة.
-المقاهي التاريخية بتستقبل روادها على لحن قعدات زمان وأغاني طرب خفيفة.
-مدينة ما بتنامش بالكامل، لكنها بتوطي صوتها عشان ترتاح.
+القاهرة بتتحول بالليل لعالم تاني يجمع بين صخب الشوارع وهدوء النيل.
+الكورنيش بيستقبل الملايين اللي بينزلوا يستمتعوا بالهواء النقي والمراكب النيلية المنورة.
+المناطق التاريخية زي المعز والحسين بتنبض بالحياة وسط إضاءة الفوانيس والمقاهي التقليدية.
+الميادين الكبرى بتشهد حركة ترافيك مستمرة وحيوية ما بتوقفش لحد ساعات الصباح الأولى.
+دي صورة سريعة لوجه القاهرة الليلي اللي بيستنى التأكيد على تفاصيل أكتر من المصادر الرسمية.
+القاهرة بتفضل مدينة لا تنام، وكل ليلة فيها ليها حكاية جديدة.
 write a short script about Cairo at night
 ابعت
 🎤
 --- chat texts after a further 30s ---
-write a short script about Cairo at night
-بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم عن القاهرة بالليل جاهز للتسجيل.
+المحرر
+الأداة دي بتكتبلك نص الفيديو وتقسيم المشاهد بالثواني عن القاهرة بالليل.
 بكتب…
-القاهرة بتلبس ثوب تاني بالليل، هادئ ومختلف عن زحمة ورة النهار.
-وسط البلد بتنور بأنوار المحلات القديمة، وريحة القهوة بتملى الشوارع الجانبية.
-كورنيش النيل بيجمع الناس على تمشيّة خفيفة وسط نسمة هوا لطيفة.
-المقاهي التاريخية بتستقبل روادها على لحن قعدات زمان وأغاني طرب خفيفة.
-مدينة ما بتنامش بالكامل، لكنها بتوطي صوتها عشان ترتاح.
+القاهرة بتتحول بالليل لعالم تاني يجمع بين صخب الشوارع وهدوء النيل.
+الكورنيش بيستقبل الملايين اللي بينزلوا يستمتعوا بالهواء النقي والمراكب النيلية المنورة.
+المناطق التاريخية زي المعز والحسين بتنبض بالحياة وسط إضاءة الفوانيس والمقاهي التقليدية.
+الميادين الكبرى بتشهد حركة ترافيك مستمرة وحيوية ما بتوقفش لحد ساعات الصباح الأولى.
+دي صورة سريعة لوجه القاهرة الليلي اللي بيستنى التأكيد على تفاصيل أكتر من المصادر الرسمية.
+القاهرة بتفضل مدينة لا تنام، وكل ليلة فيها ليها حكاية جديدة.
 write a short script about Cairo at night
 ابعت
 🎤
-captured shot-6-chat.png on attempt 1 (240840 bytes)
+captured shot-6-chat.png on attempt 1 (269107 bytes)
 --- chat texts on screen ---
 الشات
 المحرر
-write a short script about Cairo at night
-بفكر…
-الأداة دي بتكتبلك سكريبت قصير ومنظم عن القاهرة بالليل جاهز للتسجيل.
+الأداة دي بتكتبلك نص الفيديو وتقسيم المشاهد بالثواني عن القاهرة بالليل.
 بكتب…
-القاهرة بتلبس ثوب تاني بالليل، هادئ ومختلف عن زحمة ورة النهار.
-وسط البلد بتنور بأنوار المحلات القديمة، وريحة القهوة بتملى الشوارع الجانبية.
-كورنيش النيل بيجمع الناس على تمشيّة خفيفة وسط نسمة هوا لطيفة.
-المقاهي التاريخية بتستقبل روادها على لحن قعدات زمان وأغاني طرب خفيفة.
-مدينة ما بتنامش بالكامل، لكنها بتوطي صوتها عشان ترتاح.
+القاهرة بتتحول بالليل لعالم تاني يجمع بين صخب الشوارع وهدوء النيل.
+الكورنيش بيستقبل الملايين اللي بينزلوا يستمتعوا بالهواء النقي والمراكب النيلية المنورة.
+المناطق التاريخية زي المعز والحسين بتنبض بالحياة وسط إضاءة الفوانيس والمقاهي التقليدية.
+الميادين الكبرى بتشهد حركة ترافيك مستمرة وحيوية ما بتوقفش لحد ساعات الصباح الأولى.
+دي صورة سريعة لوجه القاهرة الليلي اللي بيستنى التأكيد على تفاصيل أكتر من المصادر الرسمية.
+القاهرة بتفضل مدينة لا تنام، وكل ليلة فيها ليها حكاية جديدة.
 write a short script about Cairo at night
 ابعت
 🎤
 --- ai log lines ---
-12-20 18:37:53.508  1768  2403 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-20 18:37:53.508  1768  2403 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.k.run(PG:2)
-12-20 18:37:53.508  1768  2403 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.p.run(PG:4)
-12-20 18:37:53.508  1768  2403 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
-12-20 18:37:53.704   522   621 I RescueParty: Starting to observe: [com.google.android.permissioncontroller], updated namespace: permissions
-12-20 18:37:53.707   522   553 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.permissioncontroller]
-12-20 18:37:53.732  5088  5286 W GLSUser : [AppCertManager] Exception while requesting key: 
-12-20 18:37:53.732  5088  5286 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
-12-20 18:37:53.732  5088  5286 W GLSUser : Caused by: avvw: Parse Proto Exception.
-12-20 18:37:53.951   522   621 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
-12-20 18:37:53.963   522   553 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.<init>(PG:5)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.features.n.a.c.<init>(PG:16)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.b.a(PG:14)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.x.<init>(PG:7)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.akd.b(PG:15)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at dagger.a.e.b(PG:1)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.staticplugins.searchboxroot.a.a.a(PG:3)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.f(Unknown Source:2541)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.binaries.velvet.app.ok.b(PG:1)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.service.g.a.c.a(PG:2)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.f.a(PG:2)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dx.a(PG:1)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.common.util.concurrent.cv.run(PG:4)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.common.util.concurrent.dz.run(PG:1)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
-12-20 18:37:54.702  1768  2403 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
-12-20 18:37:55.504   335   374 I netd    : networkSetPermissionForNetwork(101, 0) <0.62ms>
+12-20 19:20:30.292  6244  6389 D InteractionJankMonitor: java.lang.IllegalArgumentException: Must pass in a valid surface control if only instrument surface; 
+12-20 19:20:30.498  1561  1745 I LmManager: java.util.concurrent.CancellationException: Task was cancelled.
+12-20 19:20:33.561   524   613 D ActivityManager: freezing 837 com.google.android.permissioncontroller
+12-20 19:20:33.992  1561  2069 I native  : I0000 00:00:1797794433.992403    2069 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-20 19:20:34.739   336   367 I netd    : networkSetPermissionForNetwork(101, 1) <2.90ms>
+12-20 19:20:38.503  6244  6448 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-20 19:20:38.551  6244  6244 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@220134195 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@b14030b
+12-20 19:20:38.858  6244  6448 W GenerativeModel: Error obtaining AppCheck token
+12-20 19:20:38.858  6244  6448 W GenerativeModel: com.google.firebase.FirebaseException: Cannot parse null string
+12-20 19:20:38.858  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck.lambda$getToken$1$com-google-firebase-appcheck-internal-DefaultFirebaseAppCheck(DefaultFirebaseAppCheck.java:217)
+12-20 19:20:38.858  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
+12-20 19:20:38.858  6244  6448 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-20 19:20:38.858  6244  6448 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-20 19:20:38.858  6244  6448 W GenerativeModel: Caused by: java.lang.NumberFormatException: Cannot parse null string
+12-20 19:20:38.858  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.playintegrity.internal.PlayIntegrityAppCheckProvider.lambda$getPlayIntegrityAttestation$4$com-google-firebase-appcheck-playintegrity-internal-PlayIntegrityAppCheckProvider(PlayIntegrityAppCheckProvider.java:126)
+12-20 19:20:38.858  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.playintegrity.internal.PlayIntegrityAppCheckProvider$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
+12-20 19:20:40.267  6244  6448 W GenerativeModel: Error obtaining AppCheck token
+12-20 19:20:40.267  6244  6448 W GenerativeModel: com.google.firebase.FirebaseException: Cannot parse null string
+12-20 19:20:40.267  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck.lambda$getToken$1$com-google-firebase-appcheck-internal-DefaultFirebaseAppCheck(DefaultFirebaseAppCheck.java:217)
+12-20 19:20:40.267  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.internal.DefaultFirebaseAppCheck$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
+12-20 19:20:40.267  6244  6448 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-20 19:20:40.267  6244  6448 W GenerativeModel: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-20 19:20:40.267  6244  6448 W GenerativeModel: Caused by: java.lang.NumberFormatException: Cannot parse null string
+12-20 19:20:40.267  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.playintegrity.internal.PlayIntegrityAppCheckProvider.lambda$getPlayIntegrityAttestation$4$com-google-firebase-appcheck-playintegrity-internal-PlayIntegrityAppCheckProvider(PlayIntegrityAppCheckProvider.java:126)
+12-20 19:20:40.267  6244  6448 W GenerativeModel: 	at com.google.firebase.appcheck.playintegrity.internal.PlayIntegrityAppCheckProvider$$ExternalSyntheticLambda2.then(D8$$SyntheticClass:0)
+12-20 19:20:53.669  5541  5541 D BoundBrokerSvc: onUnbind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+12-20 19:21:00.820  5487  6488 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-20 19:21:00.979  5487  5658 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-20 19:21:00.979  5487  5658 W GLSUser : java.util.concurrent.ExecutionException: avvw: Parse Proto Exception.
+12-20 19:21:00.979  5487  5658 W GLSUser : Caused by: avvw: Parse Proto Exception.
+12-20 19:21:26.923  2880  3000 I WM-WorkerWrapper: Worker result RETRY for Work [ id=df81a716-01ef-4035-a500-024c46b9ace1, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-20 19:21:36.738  1708  2505 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-20 19:22:03.619  1708  2497 E cr_CronetUrlRequestContext: Exception in upload method
+12-20 19:22:03.754   524   619 I RescueParty: Starting to observe: [com.google.android.permissioncontroller], updated namespace: permissions
+12-20 19:22:03.760   524   553 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.permissioncontroller]
+12-20 19:22:04.146   524   619 I RescueParty: Starting to observe: [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui], updated namespace: privacy
+12-20 19:22:04.146   524   553 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.permissioncontroller, com.android.settings, com.android.systemui]
+12-20 19:22:05.640   336   367 I netd    : networkSetPermissionForNetwork(101, 0) <1.01ms>
+12-20 19:22:08.781  1708  2505 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-20 19:22:22.789   524   760 E WifiStaIfaceAidlImpl: installApfPacketFilter failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
 == image order in the chat
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 663
-WaitTime: 691
+TotalTime: 1014
+WaitTime: 1017
 Complete
 tapping الشات at 208,1351
 tapping android.widget.EditText at 735,2247
 tapping ابعت at 305,1427
-12-20 18:38:36.305  6806  6806 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=a man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
-12-20 18:38:36.305  6806  6806 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=a man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
-12-20 18:38:36.305  6806  6806 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=a man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
+12-20 19:23:23.755  6681  6681 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=A man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
+12-20 19:23:23.755  6681  6681 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=A man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
+12-20 19:23:23.755  6681  6681 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=A man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
 --- what the image order produced ---
-12-20 18:38:36.305  6806  6806 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=a man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
-12-20 18:38:38.805  6806  6806 I WorldNewsEditor: image got: 1024×1024 bytes=638918
-12-20 18:38:38.814  6806  6806 I WorldNewsEditor: الصورة جاهزة. افتح المحرر تلاقيها على التايم لاين.
-captured shot-8-image-ar.png on attempt 1 (440758 bytes)
+12-20 19:23:23.755  6681  6681 I WorldNewsEditor: image prompt: order=make a picture of a man sitting on a wooden chair english=A man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
+12-20 19:23:28.057  6681  6681 I WorldNewsEditor: image got: 1024×1024 bytes=474284
+12-20 19:23:28.068  6681  6681 I WorldNewsEditor: الصورة جاهزة. افتح المحرر تلاقيها على التايم لاين.
+captured shot-8-image-ar.png on attempt 1 (397997 bytes)
 ::warning::no control with the text ‹ on screen
-captured shot-8b-image-stage.png on attempt 1 (440758 bytes)
+captured shot-8b-image-stage.png on attempt 1 (397997 bytes)
 --- the chat line and the stage after the order ---
 الشات
 المحرر
 make a picture of a man sitting on a wooden chair
 بجيب الصورة…
-الوصف اللي راح للموديل: a man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
+الوصف اللي راح للموديل: A man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
 make a picture of a man sitting on a wooden chair
 ابعت
 🎤
-logcat-launch.txt: no FATAL EXCEPTION in 1133 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 2542 log lines.
 shot-1-launch.png: 1080x2400, 25 distinct sampled colours
 --- the portal page from the home grid ---
 ::warning::no control with the text البوابة on screen
 ::warning::the البوابة tile was not found on the home screen
-captured shot-1-portal.png on attempt 1 (440758 bytes)
+captured shot-1-portal.png on attempt 1 (397997 bytes)
 --- what the portal shows ---
 الشات
 المحرر
 make a picture of a man sitting on a wooden chair
 بجيب الصورة…
-الوصف اللي راح للموديل: a man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
+الوصف اللي راح للموديل: A man sitting on a wooden chair, indoors, natural lighting, photorealistic documentary photo, no text, no watermark
 make a picture of a man sitting on a wooden chair
 ابعت
 🎤
@@ -272,25 +271,25 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1683
-WaitTime: 1686
+TotalTime: 2359
+WaitTime: 2385
 Complete
 in front: EditorActivity
 waiting for the app's own clip to be generated
-captured shot-1b-editor.png on attempt 1 (102238 bytes)
+captured shot-1b-editor.png on attempt 1 (102542 bytes)
 shot-1b-editor.png: 1080x2400, 25 distinct sampled colours
 --- direct manipulation on the stage ---
-captured shot-gesture-drag.png on attempt 1 (99870 bytes)
+captured shot-gesture-drag.png on attempt 1 (102346 bytes)
 --- pull the corner handle in, so the picture gets smaller ---
-captured shot-gesture-resize.png on attempt 1 (134862 bytes)
+captured shot-gesture-resize.png on attempt 1 (135270 bytes)
 --- what the app says about the zoom after the handle drag ---
-12-20 18:41:10.535  7248  7248 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-20 18:41:10.566  7248  7248 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-20 18:41:10.587  7248  7248 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-20 19:26:00.651  7242  7242 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-20 19:26:00.669  7242  7242 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-20 19:26:00.715  7242  7242 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
 --- the app's own clip on the device ---
 --- what the player was handed, and whether it could read it ---
-12-20 18:40:05.276  7248  7248 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-20 18:40:05.453  7248  7248 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-20 19:24:58.620  7242  7242 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-20 19:24:58.865  7242  7242 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
 --- every text on the editor screen ---
 ورلد نيوز
 حوّل فكرتك لفيديو
@@ -327,11 +326,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1420
-WaitTime: 1488
+TotalTime: 2245
+WaitTime: 2249
 Complete
 in front: EditorActivity
-captured shot-1d-card.png on attempt 1 (86553 bytes)
+captured shot-1d-card.png on attempt 1 (86001 bytes)
 shot-1d-card.png: 1080x2400, 25 distinct sampled colours
 --- what the editor says with the card on ---
 ✕
@@ -359,64 +358,64 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1406
-WaitTime: 1407
+TotalTime: 2199
+WaitTime: 2208
 Complete
 in front: EditorActivity
 --- playback: a screen recording, three frames and the readout ---
-captured shot-2a-before.png on attempt 1 (103135 bytes)
+captured shot-2a-before.png on attempt 1 (102356 bytes)
 tapping ▶ at 449,1436
-captured shot-2b-playing.png on attempt 1 (102997 bytes)
-captured shot-2c-later.png on attempt 1 (102946 bytes)
+captured shot-2b-playing.png on attempt 1 (102216 bytes)
+captured shot-2c-later.png on attempt 1 (102216 bytes)
 --- the player's own line after play ---
-12-20 18:41:17.828  7499  7499 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-20 18:42:29.702  7691  7691 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-20 18:42:44.677  7691  7691 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
+12-20 19:26:08.984  7504  7504 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-20 19:27:22.234  7674  7674 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-20 19:27:37.512  7674  7674 I WorldNewsEditor: play pressed: visible=true size=1048x589 playing=true position=0
 .github/scripts/capture_editor.sh: line 464: ffprobe: command not found
-recording bytes: 284849
+recording bytes: 265050
 ::warning::no control with the text ■ on screen
 tapping ▶ at 449,1436
 readout before: 00:00 / 00:03 
 readout 2s in:  00:03 / 00:03 
 readout 4s in:  00:03 / 00:03 
 playback: shot-2a-before.png and shot-2b-playing.png differ, so the picture moved
-playback: shot-2b-playing.png and shot-2c-later.png differ, so the picture moved
+::warning::shot-2b-playing.png and shot-2c-later.png are identical, so the picture did not move
 PLAYBACK PROVEN: the preview produced different pictures while playing
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1796
-WaitTime: 1803
+TotalTime: 2325
+WaitTime: 2329
 Complete
 in front: EditorActivity
-captured shot-1c-export-editor.png on attempt 1 (103193 bytes)
+captured shot-1c-export-editor.png on attempt 1 (103128 bytes)
 --- export ---
 newest export before: none
 tapping تصدير at 170,196
-the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797792202594.mp4
-captured shot-3-export.png on attempt 1 (103193 bytes)
+the export appeared on attempt 3: /sdcard/Movies/World News/world-news-1797794896843.mp4
+captured shot-3-export.png on attempt 1 (117755 bytes)
 .github/scripts/capture_editor.sh: line 530: ffprobe: command not found
 exported bytes: 402087
-exported file name on the device: /sdcard/Movies/World News/world-news-1797792202594.mp4
-exported file written at: 2026-12-20T18:43:33Z
+exported file name on the device: /sdcard/Movies/World News/world-news-1797794896843.mp4
+exported file written at: 2026-12-20T19:28:27Z
 --- the app's own export line ---
-12-20 18:43:27.884  8071  8071 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+12-20 19:28:25.273  8049  8049 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
 --- the picker ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
-TotalTime: 771
-WaitTime: 773
+TotalTime: 1319
+WaitTime: 1349
 Complete
 in front: HomeActivity
 tapping فيديو جديد at 283,765
-captured shot-1p-picker.png on attempt 1 (172216 bytes)
+captured shot-1p-picker.png on attempt 1 (172111 bytes)
 --- what the picker shows ---
 مقاطع الفيديو
 الصور
-00:03  world-news-1797792202594.mp4
+00:03  world-news-1797794896843.mp4
 00:08  play.mp4
 مفيش اختيار
 إضافة
@@ -425,88 +424,88 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1616
-WaitTime: 1625
+TotalTime: 2135
+WaitTime: 2163
 Complete
 in front: EditorActivity
-captured shot-card0-logo0.png on attempt 1 (103097 bytes)
+captured shot-card0-logo0.png on attempt 1 (103010 bytes)
 case card0-logo0: what the app was asked to draw
 tapping تصدير at 170,196
-case card0-logo0: the app reported a finished export after 10s
-12-20 18:45:05.539  8435  8435 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400
-12-20 18:45:10.521  8435  8435 I WorldNewsEditor: export engine fallback=false file=world-news-1797792305539.mp4
+case card0-logo0: the app reported a finished export after 15s
+12-20 19:30:02.159  8398  8398 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400
+12-20 19:30:10.081  8398  8398 I WorldNewsEditor: export engine fallback=false file=world-news-1797795002158.mp4
 case file export-card0-logo0.mp4 bytes=402087 duration=0.000s sha256=66dbc67d37bfe36f81db0ba17127394a98c22543957bcdf751fc04e52542d9d7
 === export case card0-logo1 (card=false logo=true) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1784
-WaitTime: 1787
+TotalTime: 2453
+WaitTime: 2585
 Complete
 in front: EditorActivity
-captured shot-card0-logo1.png on attempt 1 (115229 bytes)
+captured shot-card0-logo1.png on attempt 1 (115263 bytes)
 case card0-logo1: what the app was asked to draw
-12-20 18:45:12.862  8662  8662 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-20 19:30:15.447  8633  8633 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
 tapping تصدير at 170,196
-case card0-logo1: the app reported a finished export after 15s
-12-20 18:46:23.337  8662  8662 I WorldNewsEditor: export request card=false sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
-12-20 18:46:23.492  8662  8846 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
-12-20 18:46:30.832  8662  8662 I WorldNewsEditor: export engine fallback=false file=world-news-1797792383337.mp4
+case card0-logo1: the app reported a finished export after 20s
+12-20 19:31:26.177  8633  8633 I WorldNewsEditor: export request card=false sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
+12-20 19:31:26.395  8633  8816 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
+12-20 19:31:38.182  8633  8633 I WorldNewsEditor: export engine fallback=false file=world-news-1797795086177.mp4
 case file export-card0-logo1.mp4 bytes=433692 duration=0.000s sha256=934c4692ffb956d1e6468a6c7c913ead64a5f56ded0d8ca4bf43551f5edda5a9
 === export case card1-logo0 (card=true logo=false) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1955
-WaitTime: 1972
+TotalTime: 2657
+WaitTime: 2660
 Complete
 in front: EditorActivity
-captured shot-card1-logo0.png on attempt 1 (86296 bytes)
+captured shot-card1-logo0.png on attempt 1 (86440 bytes)
 case card1-logo0: what the app was asked to draw
 tapping تصدير at 170,196
-case card1-logo0: the app reported a finished export after 15s
-12-20 18:47:46.240  8908  8908 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400
-12-20 18:47:54.588  8908  8908 I WorldNewsEditor: export engine fallback=false file=world-news-1797792466239.mp4
+case card1-logo0: the app reported a finished export after 20s
+12-20 19:32:55.477  8880  8880 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400
+12-20 19:33:08.935  8880  8880 I WorldNewsEditor: export engine fallback=false file=world-news-1797795175476.mp4
 case file export-card1-logo0.mp4 bytes=743633 duration=0.000s sha256=045af76b35f62a07fae2cf121a5628ce4ed8bf9168087d09c8ae83b7f7a966fa
 === export case card1-logo1 (card=true logo=true) ===
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1614
-WaitTime: 1615
+TotalTime: 2290
+WaitTime: 2302
 Complete
 in front: EditorActivity
-captured shot-card1-logo1.png on attempt 1 (106389 bytes)
+captured shot-card1-logo1.png on attempt 1 (100025 bytes)
 case card1-logo1: what the app was asked to draw
-12-20 18:47:58.228  9151  9151 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
+12-20 19:33:13.361  9165  9165 I WorldNewsEditor: logo layer installed at /data/user/0/com.worldnews.newsapp/cache/logo.png
 tapping تصدير at 170,196
-case card1-logo1: the app reported a finished export after 15s
-12-20 18:49:08.782  9151  9151 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
-12-20 18:49:08.921  9151  9346 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
-12-20 18:49:17.110  9151  9151 I WorldNewsEditor: export engine fallback=false file=world-news-1797792548781.mp4
+case card1-logo1: the app reported a finished export after 20s
+12-20 19:34:24.076  9165  9165 I WorldNewsEditor: export request card=true sticker=file:///data/user/0/com.worldnews.newsapp/cache/logo.png scale=0.2 transition=400
+12-20 19:34:24.308  9165  9359 I WorldNewsEditor: export sticker file:///data/user/0/com.worldnews.newsapp/cache/logo.png loaded=true
+12-20 19:34:37.395  9165  9165 I WorldNewsEditor: export engine fallback=false file=world-news-1797795264076.mp4
 case file export-card1-logo1.mp4 bytes=759443 duration=0.000s sha256=2e9ea65f488b436a161ce23edfc280ed284c6a962f6c9e864139241e6a6c19bd
 --- filters panel ---
 tapping فلاتر at 537,2243
-captured shot-6-filters.png on attempt 1 (241209 bytes)
-captured shot-6b-filters-tiles.png on attempt 1 (241209 bytes)
+captured shot-6-filters.png on attempt 1 (236156 bytes)
+captured shot-6b-filters-tiles.png on attempt 1 (236156 bytes)
 tapping ‹ at 1059,2236
 --- canvas around the picture ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1963
-WaitTime: 2002
+TotalTime: 2372
+WaitTime: 2376
 Complete
 in front: EditorActivity
-captured shot-7-canvas-1.png on attempt 1 (103327 bytes)
+captured shot-7-canvas-1.png on attempt 1 (103163 bytes)
 ratio after tap 1:
-captured shot-7-canvas-2.png on attempt 1 (103327 bytes)
+captured shot-7-canvas-2.png on attempt 1 (103163 bytes)
 ratio after tap 2:
-captured shot-7-canvas-3.png on attempt 1 (103327 bytes)
+captured shot-7-canvas-3.png on attempt 1 (103163 bytes)
 ratio after tap 3:
 --- timeline scrolled ---
 no sheet open; nothing to close
@@ -540,25 +539,22 @@ tapping أطول ثانية at 948,2091
 tapping أطول ثانية at 948,2091
 tapping ‹ at 1059,2236
 in front: EditorActivity
-captured shot-7a-long.png on attempt 1 (102778 bytes)
+captured shot-7a-long.png on attempt 1 (102446 bytes)
 shot-7a-long.png: 1080x2400, 25 distinct sampled colours
 timeline geometry after extending:
-12-20 18:51:18.886  9487  9487 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=2804 totalMs=8000 stepMs=1000 contentPx=2794 halfPanelPx=453
-12-20 18:51:21.869  9487  9487 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=2124 ms=9000 pxPerSecond=236.0 contentPx=3030
-12-20 18:51:21.888  9487  9487 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=3040 totalMs=9000 stepMs=1000 contentPx=3030 halfPanelPx=453
-12-20 18:51:24.952  9487  9487 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=2360 ms=10000 pxPerSecond=236.0 contentPx=3266
-12-20 18:51:24.969  9487  9487 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=3276 totalMs=10000 stepMs=1000 contentPx=3266 halfPanelPx=453
-12-20 18:51:33.048 10125 10125 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-20 18:51:33.806 10125 10125 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
-12-20 18:51:33.819 10125 10125 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1624 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
-captured shot-7b-scrolled.png on attempt 1 (102122 bytes)
+12-20 19:36:41.387  9505  9505 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=2804 totalMs=8000 stepMs=1000 contentPx=2794 halfPanelPx=453
+12-20 19:36:44.451  9505  9505 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=2124 ms=9000 pxPerSecond=236.0 contentPx=3030
+12-20 19:36:44.470  9505  9505 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=3040 totalMs=9000 stepMs=1000 contentPx=3030 halfPanelPx=453
+12-20 19:36:47.535  9505  9505 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=2360 ms=10000 pxPerSecond=236.0 contentPx=3266
+12-20 19:36:47.552  9505  9505 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=3276 totalMs=10000 stepMs=1000 contentPx=3266 halfPanelPx=453
+12-20 19:36:56.168 10103 10103 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-20 19:36:57.225 10103 10103 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
+12-20 19:36:57.237 10103 10103 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1624 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
+captured shot-7b-scrolled.png on attempt 1 (101701 bytes)
 --- project round trip ---
 close tap 1: the options row is still in place
 tapping ‹ at 1059,2237
-close tap 2: the options row is still in place
-tapping ‹ at 1059,2237
-close tap 3: the options row is still in place
-tapping ‹ at 1059,2237
+the tool row is back after 1 close taps
 --- what is on screen when the save step starts ---
 ✕
 ⋮
@@ -572,35 +568,35 @@ tapping ‹ at 1059,2237
 تأثيرات
 +
 ‹
+احفظ
+قص
+فلاتر
+ضبط
 انتقالات
 صوتيات
-قوالب
-الخلفية
-نصوص
-الكارت
-::warning::no control with the text احفظ on screen
-attempt 1: scrolling the tool row one way
-::warning::no control with the text احفظ on screen
-attempt 2: scrolling the tool row the other way
-::warning::no control with the text احفظ on screen
-attempt 3: scrolling the tool row one way
-::warning::no control with the text احفظ on screen
-attempt 4: scrolling the tool row the other way
-::error::the save row was never reached, so the project was not saved
+tapping احفظ at 925,2243
+tapping احفظ المشروع في التنزيلات at 617,699
+text="المشروع اتحفظ في التنزيلات: مشروع-20261220-1937.json (1 مقاطع)"
+text="المشروع كله في ملف واحد: المقاطع وإعداداتها والكارت والمقاس. الملف بيتحفظ في التنزيلات، ومش بيتشال لما التطبيق يتشال."
+text="احفظ المشروع في التنزيلات"
 saved files on the device:
-total 0
-ls: /sdcard/Download/World News: No such file or directory
-ls: /storage/emulated/0/Download/World News: No such file or directory
-::error::no project file in Download/World News after the save tap
+total 8
+drwxrws--- 2 u0_a187 media_rw 4096 2026-12-20 19:37 World News
+total 8
+-rwxrwx--- 1 u0_a187 media_rw 686 2026-12-20 19:37 مشروع-20261220-1937.json
+total 8
+-rwxrwx--- 1 u0_a187 media_rw 686 2026-12-20 19:37 مشروع-20261220-1937.json
+project file on the device: مشروع-20261220-1937.json
 what MediaStore says about saved projects:
+Row: 1 _display_name=مشروع-20261220-1937.json, relative_path=Download/World News/
 tapping ‹ at 1059,2237
-captured shot-8-save.png on attempt 1 (103195 bytes)
+captured shot-8-save.png on attempt 1 (101701 bytes)
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1696
-WaitTime: 1702
+TotalTime: 2107
+WaitTime: 2109
 Complete
 in front: EditorActivity
 tapping احفظ at 925,2243
@@ -608,18 +604,18 @@ tapping افتح آخر مشروع محفوظ at 617,825
 text="المشروع كله في ملف واحد: المقاطع وإعداداتها والكارت والمقاس. الملف بيتحفظ في التنزيلات، ومش بيتشال لما التطبيق يتشال."
 text="احفظ المشروع في التنزيلات"
 tapping ‹ at 1059,2237
-captured shot-9-open.png on attempt 1 (103428 bytes)
+captured shot-9-open.png on attempt 1 (103239 bytes)
 == the image sheet as it opens
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1786
-WaitTime: 1788
+TotalTime: 2187
+WaitTime: 2191
 Complete
 in front: EditorActivity
 tapping فلاتر at 537,2243
-captured shot-img-sheet-0.png on attempt 1 (257558 bytes)
+captured shot-img-sheet-0.png on attempt 1 (257372 bytes)
 --- the sheet as it opens: the rail and the chip rows ---
 ✕
 ⋮
@@ -642,7 +638,7 @@ captured shot-img-sheet-0.png on attempt 1 (257558 bytes)
 صوتيات
 ::warning::no control with the text إنشاء وسائط on screen
 ::warning::no «إنشاء وسائط» cell in the tool row
-captured shot-img-sheet-1.png on attempt 1 (257207 bytes)
+captured shot-img-sheet-1.png on attempt 1 (257372 bytes)
 --- every text in the image sheet, before typing ---
 text=""
 text=""
@@ -690,97 +686,97 @@ text=""
 text=""
 text="3.0ث"
 --- the sheet's own log lines ---
-12-20 18:49:32.363  9487  9487 I WorldNewsEditor: build info: بصمة البناء: ebddcc8 · 2026-12-20T18:30:14Z · اتحطت: 20/12 18:32
-12-20 18:51:33.030 10125 10125 I WorldNewsEditor: build info: بصمة البناء: ebddcc8 · 2026-12-20T18:30:14Z · اتحطت: 20/12 18:32
-12-20 18:53:06.059 10798 10798 I WorldNewsEditor: build info: بصمة البناء: ebddcc8 · 2026-12-20T18:30:14Z · اتحطت: 20/12 18:32
-12-20 18:53:33.661 10998 10998 I WorldNewsEditor: build info: بصمة البناء: ebddcc8 · 2026-12-20T18:30:14Z · اتحطت: 20/12 18:32
+12-20 19:34:53.257  9505  9505 I WorldNewsEditor: build info: بصمة البناء: 5142676 · 2026-12-20T19:14:19Z · اتحطت: 20/12 19:17
+12-20 19:36:56.078 10103 10103 I WorldNewsEditor: build info: بصمة البناء: 5142676 · 2026-12-20T19:14:19Z · اتحطت: 20/12 19:17
+12-20 19:37:44.697 10489 10489 I WorldNewsEditor: build info: بصمة البناء: 5142676 · 2026-12-20T19:14:19Z · اتحطت: 20/12 19:17
+12-20 19:38:13.198 10726 10726 I WorldNewsEditor: build info: بصمة البناء: 5142676 · 2026-12-20T19:14:19Z · اتحطت: 20/12 19:17
 ::warning::no control of class android.widget.EditText on screen
 ::warning::no text field in the image sheet
-captured shot-img-sheet-2.png on attempt 1 (252912 bytes)
+captured shot-img-sheet-2.png on attempt 1 (253074 bytes)
 == the sheet at his window size, font normal
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1337
-WaitTime: 1339
+TotalTime: 2323
+WaitTime: 2328
 Complete
 in front: EditorActivity
 ::warning::no control with the text إنشاء وسائط on screen
 ::warning::no «إنشاء وسائط» cell in the tool row
-captured shot-img-sheet-3.png on attempt 1 (54007 bytes)
+captured shot-img-sheet-3.png on attempt 1 (54104 bytes)
 == the sheet at his window size, font large
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1498
-WaitTime: 1501
+TotalTime: 1991
+WaitTime: 1999
 Complete
 in front: EditorActivity
 ::warning::no control with the text إنشاء وسائط on screen
 ::warning::no «إنشاء وسائط» cell in the tool row
-captured shot-img-sheet-4.png on attempt 1 (61804 bytes)
+captured shot-img-sheet-4.png on attempt 1 (62428 bytes)
 == the sheet at the emulator's own size, font large
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1772
-WaitTime: 1776
+TotalTime: 2402
+WaitTime: 2407
 Complete
 in front: EditorActivity
 ::warning::no control with the text إنشاء وسائط on screen
 ::warning::no «إنشاء وسائط» cell in the tool row
-captured shot-img-sheet-5.png on attempt 1 (116199 bytes)
+captured shot-img-sheet-5.png on attempt 1 (116279 bytes)
 --- tool sheets ---
 ::warning::no control with the text الخلفية on screen
-captured shot-4-tools.png on attempt 1 (103842 bytes)
+captured shot-4-tools.png on attempt 1 (103905 bytes)
 ::warning::no control with the text التراكب: صورة فوق الفيديو on screen
-captured shot-5-overlay.png on attempt 1 (103819 bytes)
+captured shot-5-overlay.png on attempt 1 (103860 bytes)
 --- crash buffer at the end ---
-logcat-launch.txt: no FATAL EXCEPTION in 26824 log lines.
+logcat-launch.txt: no FATAL EXCEPTION in 23490 log lines.
 --- final state ---
-    topResumedActivity=ActivityRecord{8cb9341 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t27}
--rw-r--r-- 1 runner runner 402087 Dec 20 18:43 exported.mp4
--rw-r--r-- 1 runner runner 134990 Dec 20 18:33 shot-1-launch.png
--rw-r--r-- 1 runner runner 440758 Dec 20 18:39 shot-1-portal.png
--rw-r--r-- 1 runner runner 102238 Dec 20 18:41 shot-1b-editor.png
--rw-r--r-- 1 runner runner 103193 Dec 20 18:43 shot-1c-export-editor.png
--rw-r--r-- 1 runner runner  86553 Dec 20 18:42 shot-1d-card.png
--rw-r--r-- 1 runner runner 172216 Dec 20 18:43 shot-1p-picker.png
--rw-r--r-- 1 runner runner 103135 Dec 20 18:42 shot-2a-before.png
--rw-r--r-- 1 runner runner 102997 Dec 20 18:42 shot-2b-playing.png
--rw-r--r-- 1 runner runner 102946 Dec 20 18:42 shot-2c-later.png
--rw-r--r-- 1 runner runner 103193 Dec 20 18:43 shot-3-export.png
--rw-r--r-- 1 runner runner 103842 Dec 20 18:55 shot-4-tools.png
--rw-r--r-- 1 runner runner 103819 Dec 20 18:56 shot-5-overlay.png
--rw-r--r-- 1 runner runner  60891 Dec 20 18:35 shot-6-chat-screen.png
--rw-r--r-- 1 runner runner 240840 Dec 20 18:37 shot-6-chat.png
--rw-r--r-- 1 runner runner 241209 Dec 20 18:49 shot-6-filters.png
--rw-r--r-- 1 runner runner 241209 Dec 20 18:49 shot-6b-filters-tiles.png
--rw-r--r-- 1 runner runner 103327 Dec 20 18:50 shot-7-canvas-1.png
--rw-r--r-- 1 runner runner 103327 Dec 20 18:50 shot-7-canvas-2.png
--rw-r--r-- 1 runner runner 103327 Dec 20 18:50 shot-7-canvas-3.png
--rw-r--r-- 1 runner runner 229083 Dec 20 18:35 shot-7-home-chat.png
--rw-r--r-- 1 runner runner 102778 Dec 20 18:51 shot-7a-long.png
--rw-r--r-- 1 runner runner 102122 Dec 20 18:51 shot-7b-scrolled.png
--rw-r--r-- 1 runner runner 440758 Dec 20 18:39 shot-8-image-ar.png
--rw-r--r-- 1 runner runner 103195 Dec 20 18:53 shot-8-save.png
--rw-r--r-- 1 runner runner 440758 Dec 20 18:39 shot-8b-image-stage.png
--rw-r--r-- 1 runner runner 103428 Dec 20 18:53 shot-9-open.png
--rw-r--r-- 1 runner runner 103097 Dec 20 18:45 shot-card0-logo0.png
--rw-r--r-- 1 runner runner 115229 Dec 20 18:46 shot-card0-logo1.png
--rw-r--r-- 1 runner runner  86296 Dec 20 18:47 shot-card1-logo0.png
--rw-r--r-- 1 runner runner 106389 Dec 20 18:49 shot-card1-logo1.png
--rw-r--r-- 1 runner runner  99870 Dec 20 18:41 shot-gesture-drag.png
--rw-r--r-- 1 runner runner 134862 Dec 20 18:41 shot-gesture-resize.png
--rw-r--r-- 1 runner runner 257558 Dec 20 18:53 shot-img-sheet-0.png
--rw-r--r-- 1 runner runner 257207 Dec 20 18:54 shot-img-sheet-1.png
--rw-r--r-- 1 runner runner 252912 Dec 20 18:54 shot-img-sheet-2.png
--rw-r--r-- 1 runner runner  54007 Dec 20 18:54 shot-img-sheet-3.png
--rw-r--r-- 1 runner runner  61804 Dec 20 18:55 shot-img-sheet-4.png
--rw-r--r-- 1 runner runner 116199 Dec 20 18:55 shot-img-sheet-5.png
+    topResumedActivity=ActivityRecord{2777f0b u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t27}
+-rw-r--r-- 1 runner runner 402087 Dec 20 19:28 exported.mp4
+-rw-r--r-- 1 runner runner 134948 Dec 20 19:18 shot-1-launch.png
+-rw-r--r-- 1 runner runner 397997 Dec 20 19:24 shot-1-portal.png
+-rw-r--r-- 1 runner runner 102542 Dec 20 19:25 shot-1b-editor.png
+-rw-r--r-- 1 runner runner 103128 Dec 20 19:28 shot-1c-export-editor.png
+-rw-r--r-- 1 runner runner  86001 Dec 20 19:27 shot-1d-card.png
+-rw-r--r-- 1 runner runner 172111 Dec 20 19:28 shot-1p-picker.png
+-rw-r--r-- 1 runner runner 102356 Dec 20 19:27 shot-2a-before.png
+-rw-r--r-- 1 runner runner 102216 Dec 20 19:27 shot-2b-playing.png
+-rw-r--r-- 1 runner runner 102216 Dec 20 19:27 shot-2c-later.png
+-rw-r--r-- 1 runner runner 117755 Dec 20 19:28 shot-3-export.png
+-rw-r--r-- 1 runner runner 103905 Dec 20 19:40 shot-4-tools.png
+-rw-r--r-- 1 runner runner 103860 Dec 20 19:40 shot-5-overlay.png
+-rw-r--r-- 1 runner runner  60575 Dec 20 19:20 shot-6-chat-screen.png
+-rw-r--r-- 1 runner runner 269107 Dec 20 19:22 shot-6-chat.png
+-rw-r--r-- 1 runner runner 236156 Dec 20 19:34 shot-6-filters.png
+-rw-r--r-- 1 runner runner 236156 Dec 20 19:34 shot-6b-filters-tiles.png
+-rw-r--r-- 1 runner runner 103163 Dec 20 19:36 shot-7-canvas-1.png
+-rw-r--r-- 1 runner runner 103163 Dec 20 19:36 shot-7-canvas-2.png
+-rw-r--r-- 1 runner runner 103163 Dec 20 19:36 shot-7-canvas-3.png
+-rw-r--r-- 1 runner runner 219565 Dec 20 19:20 shot-7-home-chat.png
+-rw-r--r-- 1 runner runner 102446 Dec 20 19:37 shot-7a-long.png
+-rw-r--r-- 1 runner runner 101701 Dec 20 19:37 shot-7b-scrolled.png
+-rw-r--r-- 1 runner runner 397997 Dec 20 19:24 shot-8-image-ar.png
+-rw-r--r-- 1 runner runner 101701 Dec 20 19:37 shot-8-save.png
+-rw-r--r-- 1 runner runner 397997 Dec 20 19:24 shot-8b-image-stage.png
+-rw-r--r-- 1 runner runner 103239 Dec 20 19:38 shot-9-open.png
+-rw-r--r-- 1 runner runner 103010 Dec 20 19:30 shot-card0-logo0.png
+-rw-r--r-- 1 runner runner 115263 Dec 20 19:31 shot-card0-logo1.png
+-rw-r--r-- 1 runner runner  86440 Dec 20 19:32 shot-card1-logo0.png
+-rw-r--r-- 1 runner runner 100025 Dec 20 19:34 shot-card1-logo1.png
+-rw-r--r-- 1 runner runner 102346 Dec 20 19:26 shot-gesture-drag.png
+-rw-r--r-- 1 runner runner 135270 Dec 20 19:26 shot-gesture-resize.png
+-rw-r--r-- 1 runner runner 257372 Dec 20 19:38 shot-img-sheet-0.png
+-rw-r--r-- 1 runner runner 257372 Dec 20 19:38 shot-img-sheet-1.png
+-rw-r--r-- 1 runner runner 253074 Dec 20 19:38 shot-img-sheet-2.png
+-rw-r--r-- 1 runner runner  54104 Dec 20 19:39 shot-img-sheet-3.png
+-rw-r--r-- 1 runner runner  62428 Dec 20 19:39 shot-img-sheet-4.png
+-rw-r--r-- 1 runner runner 116279 Dec 20 19:40 shot-img-sheet-5.png
 == smoothness: the tool row and the strip
 in front: EditorActivity
 ::warning::no control with the text إنشاء وسائط on screen
@@ -807,33 +803,34 @@ in front: EditorActivity
 صوتيات
 strip drag at y=1897
 --- tap to sheet, in milliseconds ---
-tap فلاتر -> 12-20 18:56:46.844 12181 12181 I WorldNewsEditor: sheet opened: تأثيرات at 1462225
-app side: 12-20 18:56:46.850 12181 12181 I WorldNewsEditor: options row built: تأثيرات in 6ms
-tap فلاتر: the sheet handler ran 15ms after the tap was sent
-tap ضبط -> 12-20 18:56:51.933 12181 12181 I WorldNewsEditor: sheet opened: ضبط at 1467314
-app side: 12-20 18:56:51.933 12181 12181 I WorldNewsEditor: options row built: ضبط in 1ms
-tap ضبط: the sheet handler ran 24ms after the tap was sent
+tap فلاتر -> 12-20 19:41:23.982 11917 11917 I WorldNewsEditor: sheet opened: تأثيرات at 1467127
+app side: 12-20 19:41:23.988 11917 11917 I WorldNewsEditor: options row built: تأثيرات in 6ms
+tap فلاتر: the sheet handler ran 17ms after the tap was sent
+tap ضبط -> 12-20 19:41:29.140 11917 11917 I WorldNewsEditor: sheet opened: ضبط at 1472285
+app side: 12-20 19:41:29.141 11917 11917 I WorldNewsEditor: options row built: ضبط in 1ms
+tap ضبط: the sheet handler ran 25ms after the tap was sent
 ::warning::no قوالب chip on screen; skipping its timing
-tool row scroll: frames=2 janky=2 (100.0%) p50=32ms p90=32ms p95=32ms p99=32ms missedVsync=0 slowUi=0 slowDraw=None
-strip drag: frames=38 janky=27 (71.05%) p50=48ms p90=81ms p95=93ms p99=93ms missedVsync=9 slowUi=14 slowDraw=None
+tool row scroll: frames=2 janky=2 (100.0%) p50=36ms p90=36ms p95=36ms p99=36ms missedVsync=0 slowUi=0 slowDraw=None
+strip drag: frames=48 janky=38 (79.17%) p50=57ms p90=105ms p95=109ms p99=150ms missedVsync=16 slowUi=16 slowDraw=None
 ::warning::tool row scroll rendered only 2 frames; too few to judge
-::error::strip drag janks on 71.0% of frames; that is what "not smooth" is
+::error::strip drag janks on 79.2% of frames; that is what "not smooth" is
 == the Arabic rewrite, on the debug build
 Performing Streamed Install
 Success
 tapping الشات at 208,1596
-/tmp/harness-order.txt: 1 file pushed, 0 skipped. 0.8 MB/s (49 bytes in 0.000s)
-12-20 18:57:15.258 12663 12663 I WorldNewsEditor: harness image order: رجل عربي يجلس على كرسي خشبي
-12-20 18:57:27.006 12663 12663 I WorldNewsEditor: image prompt: order=رجل عربي يجلس على كرسي خشبي english=An Arab man sitting on a wooden chair, natural setting, natural lighting, photorealistic documentary photo, no text, no watermark
-captured shot-10-ar-rewrite.png on attempt 1 (424940 bytes)
+/tmp/harness-order.txt: 1 file pushed, 0 skipped. 0.7 MB/s (49 bytes in 0.000s)
+12-20 19:42:05.005 12369 12369 I WorldNewsEditor: image prompt: order=رجل عربي يجلس على كرسي خشبي english=An Arab man sitting on a wooden chair, natural setting, soft daylight, photorealistic documentary photo, no text, no watermark
+12-20 19:42:08.200 12369 12369 I WorldNewsEditor: image got: 1024×1024 bytes=676471
+12-20 19:42:08.212 12369 12369 I WorldNewsEditor: الصورة جاهزة. افتح المحرر تلاقيها على التايم لاين.
+captured shot-10-ar-rewrite.png on attempt 1 (412401 bytes)
 --- what the Arabic order turned into ---
 الشات
 المحرر
-الوصف اللي راح للموديل: An Arab man sitting on a wooden chair, natural setting, natural lighting, photorealistic documentary photo, no text, no watermark
+الوصف اللي راح للموديل: An Arab man sitting on a wooden chair, natural setting, soft daylight, photorealistic documentary photo, no text, no watermark
 اعمل لي صورة…
 ابعت
 🎤
-12-20 18:57:27.006 12663 12663 I WorldNewsEditor: image prompt: order=رجل عربي يجلس على كرسي خشبي english=An Arab man sitting on a wooden chair, natural setting, natural lighting, photorealistic documentary photo, no text, no watermark
+12-20 19:42:05.005 12369 12369 I WorldNewsEditor: image prompt: order=رجل عربي يجلس على كرسي خشبي english=An Arab man sitting on a wooden chair, natural setting, soft daylight, photorealistic documentary photo, no text, no watermark
 the Arabic order became an English description of the subject, 19 words
 preview layout lines: [(1048, 590), (1048, 590), (1048, 590)]
 preview width ok: 1048x590
