@@ -691,7 +691,7 @@ public final class EditorActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         hint.setBackground(round(CHROME, 10));
         android.widget.FrameLayout.LayoutParams hintParams =
-                new android.widget.FrameLayout.LayoutParams(dp(16), dp(28));
+                new android.widget.FrameLayout.LayoutParams(dp(24), dp(36));
         hintParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         // The chevron now does something: it takes the row back to its first cell. It was decoration,
         // and swiping the row back did not work reliably - so once the row sat at its tail there was
@@ -2535,7 +2535,12 @@ public final class EditorActivity extends Activity {
         }
         try {
             applyProject(new org.json.JSONObject(text));
+            // One line the harness can assert on: a tap that opens nothing and a tap that loads the
+            // project look identical from the screen, and only one of them is a working reload.
+            android.util.Log.i("WorldNewsEditor", "project opened: " + newestName
+                    + " clips=" + clips.size());
         } catch (Exception error) {
+            android.util.Log.i("WorldNewsEditor", "project open failed: " + error);
             status("الملف " + newestName + " مش مقروء: " + error.getMessage());
         }
     }
