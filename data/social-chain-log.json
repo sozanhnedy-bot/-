@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-20T19:17:40Z",
-  "attempted_at": "2026-12-20T19:17:40Z",
-  "run_id": "50668457867",
-  "run_number": "128",
-  "event": "workflow_run",
+  "run_at": "2026-12-20T20:37:27Z",
+  "attempted_at": "2026-12-20T20:37:27Z",
+  "run_id": "50676838665",
+  "run_number": "129",
+  "event": "schedule",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
   "trend_note": "الرادار لم ينتج ملفًا حديثًا",
@@ -47,19 +47,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-19T22:59:31Z",
-      "topic_id": "a747ac6eee43d63f1f4a",
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-20T01:51:52Z",
       "topic_id": "a747ac6eee43d63f1f4a",
@@ -192,6 +179,19 @@
     },
     {
       "at": "2026-12-20T19:17:40Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-20T20:37:27Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
