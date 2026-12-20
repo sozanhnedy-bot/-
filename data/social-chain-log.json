@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-20T01:51:52Z",
-  "attempted_at": "2026-12-20T01:51:52Z",
-  "run_id": "50567108416",
-  "run_number": "118",
-  "event": "workflow_run",
+  "run_at": "2026-12-20T02:11:53Z",
+  "attempted_at": "2026-12-20T02:11:53Z",
+  "run_id": "50568930192",
+  "run_number": "119",
+  "event": "workflow_dispatch",
   "topic": {
     "id": "a747ac6eee43d63f1f4a",
     "title": "أميركا: إدارة الطيران توقف الإقلاع من مطار لوس أنجليس بسبب عطل في الرادار",
@@ -64,19 +64,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-19T02:30:16Z",
-      "topic_id": "4590fd1c80551948192c",
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-19T03:53:06Z",
       "topic_id": "a747ac6eee43d63f1f4a",
@@ -209,6 +196,19 @@
     },
     {
       "at": "2026-12-20T01:51:52Z",
+      "topic_id": "a747ac6eee43d63f1f4a",
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-20T02:11:53Z",
       "topic_id": "a747ac6eee43d63f1f4a",
       "gate": false,
       "publish_exit": 0,
