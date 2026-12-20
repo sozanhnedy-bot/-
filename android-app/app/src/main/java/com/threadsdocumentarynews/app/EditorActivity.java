@@ -493,7 +493,10 @@ public final class EditorActivity extends Activity {
         // screen with a 16:9 frame inside it, so the black above and below was two empty rooms that
         // did nothing. Wrapping the holder to the frame removes both.
         body.addView(buildPreviewColumn(), new LinearLayout.LayoutParams(-1, -1));
-        root.addView(body, new LinearLayout.LayoutParams(-1, -2));
+        // The stage takes a share of the screen rather than hugging the frame: a 16:9 picture on a
+        // 9:20 phone leaves half the height to something, and a stage that hugs the picture pushes
+        // all of it into the timeline, which then reads as a tall empty strip.
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.45f));
 
         // The strip was taking nearly a fifth of the screen for one row of clips.
         // The timeline hugs its own content too: a weight taller than the ruler and the strip left a
@@ -501,7 +504,7 @@ public final class EditorActivity extends Activity {
         timelineView = buildTimeline();
         // The strip takes the leftover height, not the tool row: a taller strip is more usable
         // timeline, a taller tool row is empty chrome with the cells floating in the middle of it.
-        root.addView(timelineView, new LinearLayout.LayoutParams(-1, 0, 1f));
+        root.addView(timelineView, new LinearLayout.LayoutParams(-1, 0, 0.55f));
         // Two full-width rows, exactly as the reference has them: sound, then text.
         // Two rows, at the height his picture gives them: shorter than the preview, taller than a
         // chip, with the same gap between them.
@@ -3210,13 +3213,15 @@ public final class EditorActivity extends Activity {
         row.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         row.setPadding(0, 0, 0, 0);
         clipRow = row;
-        content.addView(row, new LinearLayout.LayoutParams(-1, dp(64)));
+        content.addView(row, new LinearLayout.LayoutParams(-1, dp(96)));
         // The row keeps its 64dp of thumbnails and the content column is centred in the taller strip,
         // so the extra height reads as breathing room above and below the clips rather than a gap
         // under them.
 
         timelineScroller.addView(content, new FrameLayout.LayoutParams(-2, -2));
-        stripArea.addView(timelineScroller, new FrameLayout.LayoutParams(-1, -1));
+        FrameLayout.LayoutParams scrollerInStrip = new FrameLayout.LayoutParams(-1, -2);
+        scrollerInStrip.gravity = Gravity.CENTER_VERTICAL;
+        stripArea.addView(timelineScroller, scrollerInStrip);
 
         View playhead = new View(this);
         playheadView = playhead;
