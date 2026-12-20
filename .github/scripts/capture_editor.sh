@@ -896,11 +896,24 @@ adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-strip.txt 2>&1 || tru
 echo "--- tap to sheet, in milliseconds ---"
 for sheet in "فلاتر" "ضبط" "قوالب"; do
   adb logcat -c || true
+  # Resolve the coordinates FIRST. The old order took the timestamp and then called tap_text, which
+  # dumps the whole UI with uiautomator before it taps - one to two seconds of the harness's own
+  # time, which is how a 2,069ms "tap to sheet" number was really a measurement of the dump.
+  dump_ui
+  COORDS=$(python3 /tmp/find_text.py "$sheet" 2>/dev/null)
+  if [ -z "${COORDS:-}" ]; then
+    echo "::warning::no $sheet chip on screen; skipping its timing"
+    continue
+  fi
+  CX=${COORDS% *}
+  CY=${COORDS#* }
   BASE=$(adb shell 'echo $(date +%s%3N) $(cut -d" " -f1 /proc/uptime)' | tr -d '\r')
-  tap_text "$sheet" || echo "::warning::no $sheet chip to tap"
+  adb shell input tap "$CX" "$CY" || true
   sleep 2
   LINE=$(adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -m1 'sheet opened:' || true)
+  BUILD=$(adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -m1 'options row built:' || true)
   echo "tap $sheet -> $LINE"
+  echo "app side: ${BUILD:-no options-row build line}"
   python3 - "$BASE" "$LINE" "$sheet" <<'PYTAP' || true
 import sys
 base, line, sheet = sys.argv[1], sys.argv[2], sys.argv[3]
