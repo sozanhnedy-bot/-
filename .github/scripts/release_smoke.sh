@@ -92,8 +92,18 @@ echo "--- open the editor ---"
 # the same door the screenshot harness uses and it exists in release builds too. Tapping «تعديل» is
 # the person's route and is kept as the fallback, not the primary.
 adb shell am start -W -n "$HOME" --ez starter true || true
-sleep 4
-if ! adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*EditorActivity"; then
+# Wait for the starter editor properly. Four seconds was not enough on this emulator, so the script
+# fell back to tapping «تعديل» - which opens the editor WITHOUT the starter extra and therefore with
+# an empty timeline. That fallback, not the app, is why the export had nothing to export.
+STARTER_IN_FRONT=0
+for i in $(seq 1 60); do
+  if adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*EditorActivity"; then
+    STARTER_IN_FRONT=1
+    break
+  fi
+  sleep 1
+done
+if [ "$STARTER_IN_FRONT" -ne 1 ]; then
   COORDS=""
   for try in 1 2 3; do
     dump_ui
