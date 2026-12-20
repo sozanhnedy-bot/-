@@ -5085,6 +5085,20 @@ public final class EditorActivity extends Activity {
         } catch (Exception ignored) {
             // A clip that will not yield a frame still gets a chip, just without a picture.
         }
+        // Scaled once, here, to the size the chip actually draws. The frame comes off the decoder at
+        // the video's own size (1920x1080) and the chip is a few hundred pixels wide, so every frame
+        // of a scroll was scaling a full-size bitmap - which is most of what "not smooth" measured.
+        if (bitmap != null) {
+            int targetW = dp(120), targetH = Math.max(1, dp(72));
+            int w = bitmap.getWidth(), h = bitmap.getHeight();
+            if (w > targetW || h > targetH) {
+                float scale = Math.min((float) targetW / w, (float) targetH / h);
+                android.graphics.Bitmap small = android.graphics.Bitmap.createScaledBitmap(bitmap,
+                        Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), true);
+                if (small != bitmap) bitmap.recycle();
+                bitmap = small;
+            }
+        }
         thumbCache.put(key, bitmap);
         return bitmap;
     }
