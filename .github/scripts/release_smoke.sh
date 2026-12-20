@@ -207,6 +207,30 @@ else
   adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'تم التصدير|فشل التصدير' | tail -3 || true
 fi
 
+echo "--- diagnostics for the export question ---"
+{
+  echo "== the app's own lines =="
+  adb logcat -d -s WorldNewsEditor 2>/dev/null | tail -60
+  echo "== anything about the native engine =="
+  adb logcat -d 2>/dev/null | grep -iE 'UnsatisfiedLink|ffmpeg|FFmpegKit|dlopen|libav' | tail -40
+  echo "== what the app says on screen now =="
+  dump_ui
+  python3 - <<'PY2' || true
+import xml.etree.ElementTree as ET
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    raise SystemExit(0)
+seen = []
+for node in root.iter('node'):
+    text = (node.get('text') or '').strip()
+    if text and text not in seen:
+        seen.append(text)
+print("\n".join(seen[:40]))
+PY2
+} > release-diagnostics.txt 2>&1 || true
+cat release-diagnostics.txt | head -80 || true
+
 echo "--- the app's own first lines ---"
 adb logcat -d -s WorldNewsEditor 2>/dev/null | head -20 || true
 
