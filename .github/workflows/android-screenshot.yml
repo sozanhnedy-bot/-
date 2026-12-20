@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'android-app/**'
+      - '.github/scripts/**'
       - '.github/workflows/android-screenshot.yml'
 
 permissions:
