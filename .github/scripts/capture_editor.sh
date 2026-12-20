@@ -853,7 +853,17 @@ wait_activity EditorActivity || FAILED=1
 sleep 6
 tap_text "احفظ" || true
 sleep 3
-tap_text "افتح آخر مشروع محفوظ" || true
+if tap_text "افتح آخر مشروع محفوظ"; then
+  sleep 3
+  # The tap proves nothing on its own: assert the app's own line that the project was read back.
+  OPENED=$(adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -m1 'project opened:' || true)
+  if [ -n "${OPENED:-}" ]; then
+    echo "the project was read back: $OPENED"
+  else
+    echo "::error::the project did not open: no «project opened:» line after the tap"
+    FAILED=1
+  fi
+fi
 sleep 4
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
