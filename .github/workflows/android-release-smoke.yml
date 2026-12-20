@@ -70,6 +70,12 @@ jobs:
           mkdir -p docs/screenshots
           cp release-smoke.png docs/screenshots/release-smoke.png 2>/dev/null || true
           cp apk-digest.txt docs/screenshots/release-smoke-digest.txt 2>/dev/null || true
+          # The exported file itself, so a frame of it can be pulled and looked at outside the runner.
+          cp release-export.mp4 docs/screenshots/release-export.mp4 2>/dev/null || true
+          if [ -s release-export.mp4 ]; then
+            stat -c '%s bytes' release-export.mp4 > docs/screenshots/release-export.txt
+            sha256sum release-export.mp4 >> docs/screenshots/release-export.txt
+          fi
           git config user.name screenshot-bot
           git config user.email screenshot-bot@users.noreply.github.com
           git add docs/screenshots
