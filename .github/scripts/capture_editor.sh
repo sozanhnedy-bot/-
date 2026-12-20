@@ -884,13 +884,22 @@ adb shell input swipe 900 2280 300 2280 200 || true
 sleep 2
 adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-tools.txt 2>&1 || true
 adb shell dumpsys gfxinfo com.worldnews.newsapp reset >/dev/null 2>&1 || true
-# The strip sits at about y=1750 in a 1080x2400 portrait frame; 1560 was the empty band above it,
-# which is why the strip drag has measured 4 frames every run - the swipe was dragging nothing.
-adb shell input swipe 800 1750 300 1750 350 || true
+# Find the strip instead of guessing its y: the ruler's own «00:00» label sits just above the clips,
+# so its bounds give the row. Hard-coded coordinates have missed the strip in three different layouts.
+dump_ui
+RULER=$(python3 /tmp/find_text.py "00:00" 2>/dev/null)
+if [ -n "${RULER:-}" ]; then
+  STRIP_Y=$(( ${RULER#* } + 60 ))
+else
+  STRIP_Y=1750
+  echo "::warning::no ruler label found; falling back to y=$STRIP_Y for the strip drag"
+fi
+echo "strip drag at y=$STRIP_Y"
+adb shell input swipe 800 "$STRIP_Y" 300 "$STRIP_Y" 350 || true
 sleep 1
-adb shell input swipe 300 1750 800 1750 350 || true
+adb shell input swipe 300 "$STRIP_Y" 800 "$STRIP_Y" 350 || true
 sleep 1
-adb shell input swipe 800 1750 300 1750 350 || true
+adb shell input swipe 800 "$STRIP_Y" 300 "$STRIP_Y" 350 || true
 sleep 2
 adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-strip.txt 2>&1 || true
 echo "--- tap to sheet, in milliseconds ---"
