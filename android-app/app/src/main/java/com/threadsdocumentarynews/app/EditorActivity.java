@@ -927,6 +927,23 @@ public final class EditorActivity extends Activity {
         sheetScrim.setVisibility(View.VISIBLE);
     }
 
+    /**
+     * Back closes what is open before it leaves the screen. Without this, BACK with a sheet open
+     * finished the activity and dropped the user on the home screen, which read as the editor
+     * crashing and cost the harness a relaunch every time it closed a sheet.
+     */
+    @Override public void onBackPressed() {
+        if (sheetScrim != null && sheetScrim.getVisibility() == View.VISIBLE) {
+            closeSheet();
+            return;
+        }
+        if (optionsRow != null && optionsRow.getVisibility() == View.VISIBLE) {
+            optionsRow.setVisibility(View.GONE);
+            return;
+        }
+        super.onBackPressed();
+    }
+
     private void closeSheet() {
         if (sheetScrim == null) return;
         sheetScrim.setVisibility(View.GONE);
@@ -3217,7 +3234,11 @@ public final class EditorActivity extends Activity {
 
         FrameLayout stripArea = new FrameLayout(this);
         timelineStripArea = stripArea;
-        trackRow.addView(stripArea, new LinearLayout.LayoutParams(0, -2, 1f));
+        // Exact height, not wrap: the playhead inside is a match-parent child, and a match-parent
+        // child inside a wrap-content parent measures to the whole available height - so the strip
+        // area inflated to the full screen, the scroller centred the ruler and clips in the middle
+        // of it, and the stage and transport row were pushed off the screen. 16 + 96 + 34*3 = 214.
+        trackRow.addView(stripArea, new LinearLayout.LayoutParams(0, dp(214), 1f));
 
         timelineScroller = new android.widget.HorizontalScrollView(this);
         timelineScroller.setHorizontalScrollBarEnabled(false);
@@ -5303,22 +5324,29 @@ public final class EditorActivity extends Activity {
     /** Undo and redo, drawn: an arc with a head, at the weight of the tool icons. */
     private final class ArrowIcon extends View {
         private final boolean redo;
-        ArrowIcon(boolean redo) { super(EditorActivity.this); this.redo = redo; }
+        // Paint, rect and path are allocated once: this view is redrawn on every undo/redo state change,
+        // and a fresh Paint per draw is a garbage-collector pause in the middle of a tap.
+        private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF arc = new android.graphics.RectF();
+        private final android.graphics.Path head = new android.graphics.Path();
+        ArrowIcon(boolean redo) {
+            super(EditorActivity.this);
+            this.redo = redo;
+            paint.setStyle(android.graphics.Paint.Style.STROKE);
+            paint.setColor(WHITE);
+            paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+        }
         @Override protected void onDraw(Canvas canvas) {
             float w = getWidth(), h = getHeight();
             float cx = w / 2f, cy = h / 2f;
             float r = Math.min(w, h) * 0.30f;
-            android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-            paint.setStyle(android.graphics.Paint.Style.STROKE);
             paint.setStrokeWidth(Math.max(2f, h * 0.08f));
-            paint.setColor(WHITE);
-            paint.setStrokeCap(android.graphics.Paint.Cap.ROUND);
-            android.graphics.RectF arc = new android.graphics.RectF(cx - r, cy - r, cx + r, cy + r);
+            arc.set(cx - r, cy - r, cx + r, cy + r);
             float startDegrees = redo ? 200f : -70f;
             canvas.drawArc(arc, startDegrees, 250f, false, paint);
             float hx = cx + r * (float) Math.cos(Math.toRadians(startDegrees));
             float hy = cy + r * (float) Math.sin(Math.toRadians(startDegrees));
-            android.graphics.Path head = new android.graphics.Path();
+            head.reset();
             float dir = redo ? -1f : 1f;
             head.moveTo(hx + dir * r * 0.55f, hy - r * 0.15f);
             head.lineTo(hx, hy);
