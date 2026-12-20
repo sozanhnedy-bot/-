@@ -774,17 +774,31 @@ adb shell input swipe 200 2241 950 2241 500 || true
 sleep 2
 adb shell input swipe 200 2241 950 2241 500 || true
 sleep 2
-tap_text "احفظ" || true
-sleep 3
-# The save rows live in the «مشروع» section of the rail, and the rail is the only way in. Tapping
-# the row without opening its section is what made this step report "no such control" while the
-# feature sat there unasked - the app was never told to save anything.
-echo "--- what the rail and the panel hold before the save tap ---"
-texts | head -40
-# No «مشروع» tap: the «احفظ» tool cell opens that sheet itself now, and the rail it used to live in
-# is gone. Tapping a section name that is not on screen is what made this step skip silently.
-tap_text "احفظ المشروع في التنزيلات" || echo "::warning::the save row is not on the مشروع panel"
-sleep 3
+# Retried, because the cell scrolls: a single tap that lands on nothing used to leave this step
+# warning quietly, and the run stayed green while the project was never saved at all.
+SAVED=0
+for try in 1 2 3; do
+  dump_ui
+  SAVE_CELL=$(python3 /tmp/find_text.py "احفظ" 2>/dev/null)
+  if [ -z "${SAVE_CELL:-}" ]; then
+    echo "the احفظ cell is not on screen; scrolling the tool row to its start"
+    adb shell input swipe 200 2241 950 2241 500 || true
+    sleep 2
+    continue
+  fi
+  echo "tapping احفظ at ${SAVE_CELL% *},${SAVE_CELL#* }"
+  adb shell input tap ${SAVE_CELL% *} ${SAVE_CELL#* } || true
+  sleep 3
+  if tap_text "احفظ المشروع في التنزيلات"; then
+    sleep 3
+    SAVED=1
+    break
+  fi
+done
+if [ "$SAVED" -ne 1 ]; then
+  echo "::error::the save row was never reached, so the project was not saved"
+  FAILED=1
+fi
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]*المشروع[^"]*"' | head -4 || true
 echo "saved files on the device:"
@@ -793,6 +807,14 @@ echo "saved files on the device:"
 adb shell 'ls -l /sdcard/Download' 2>&1 | head -20 || true
 adb shell 'ls -l "/sdcard/Download/World News"' 2>&1 | head -10 || true
 adb shell 'ls -l "/storage/emulated/0/Download/World News"' 2>&1 | head -10 || true
+# A save that leaves no file is not a save. This used to be a warning and the run stayed green.
+SAVED_FILE=$(adb shell 'ls "/sdcard/Download/World News"' 2>/dev/null | tr -d '\r' | grep -i 'json' | head -1 || true)
+if [ -z "${SAVED_FILE:-}" ]; then
+  echo "::error::no project file in Download/World News after the save tap"
+  FAILED=1
+else
+  echo "project file on the device: $SAVED_FILE"
+fi
 echo "what MediaStore says about saved projects:"
 adb shell 'content query --uri content://media/external/downloads --projection _display_name:relative_path' 2>&1 | grep -i 'مشروع\|project\|json' | head -10 || true
 tap_text "‹" || true
