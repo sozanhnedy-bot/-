@@ -32,6 +32,25 @@ try:
         width, height = int(size[0][0]), int(size[0][1])
 except Exception:
     pass
+mode = sys.argv[2] if len(sys.argv) > 2 else ''
+hits = []
+for node in root.iter('node'):
+    if (node.get('text') or '').strip() == want:
+        nums = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
+        if len(nums) != 4:
+            continue
+        cx, cy = (nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2
+        if 0 < cx < width and 0 < cy < height:
+            hits.append((cx, cy))
+if mode == 'sheet':
+    # A sheet's own close sits lower on the screen than the top bar's. Requiring two matches means
+    # this finds nothing when no sheet is open, so the caller never taps the top bar's close by
+    # mistake - that close leaves the editor for the chat screen.
+    if len(hits) < 2:
+        sys.exit(0)
+    best = max(hits, key=lambda p: p[1])
+    print(best[0], best[1])
+    sys.exit(0)
 best = None
 for node in root.iter('node'):
     if (node.get('text') or '').strip() == want:
@@ -687,7 +706,16 @@ echo "--- timeline scrolled ---"
 # the launcher - which is why the trim step reported "no قص" and the timeline shot showed his home
 # screen. Close a sheet, then check the editor is still the thing in front before going on.
 close_sheet() {
-  adb shell input keyevent 4 || true
+  # Tap the sheet's own close, never BACK. BACK with no sheet open finishes the activity, and that
+  # is how a run ended up on the home screen with the editor gone and no way back.
+  dump_ui
+  local sheetClose
+  sheetClose=$(python3 /tmp/find_text.py "✕" sheet 2>/dev/null)
+  if [ -z "${sheetClose:-}" ]; then
+    echo "no sheet open; nothing to close"
+    return 0
+  fi
+  adb shell input tap ${sheetClose% *} ${sheetClose#* } || true
   sleep 2
   if ! wait_activity EditorActivity; then
     echo "--- the editor left the screen when a sheet closed; bringing it back ---"
@@ -909,12 +937,14 @@ adb shell dumpsys gfxinfo com.worldnews.newsapp reset >/dev/null 2>&1 || true
 # Find the strip instead of guessing its y: the ruler's own «00:00» label sits just above the clips,
 # so its bounds give the row. Hard-coded coordinates have missed the strip in three different layouts.
 dump_ui
-RULER=$(python3 /tmp/find_text.py "00:00" 2>/dev/null)
+# The ruler draws its times on a canvas, so there is no «00:00» text node to find. The + tile is a
+# real view in the same strip, so its y is the strip's y.
+RULER=$(python3 /tmp/find_text.py "+" 2>/dev/null)
 if [ -n "${RULER:-}" ]; then
   STRIP_Y=$(( ${RULER#* } + 60 ))
 else
   STRIP_Y=1750
-  echo "::warning::no ruler label found; falling back to y=$STRIP_Y for the strip drag"
+  echo "::warning::no + tile found; falling back to y=$STRIP_Y for the strip drag"
 fi
 echo "strip drag at y=$STRIP_Y"
 adb shell input swipe 800 "$STRIP_Y" 300 "$STRIP_Y" 350 || true
