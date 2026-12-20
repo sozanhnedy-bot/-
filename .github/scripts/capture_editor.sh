@@ -884,11 +884,13 @@ adb shell input swipe 900 2280 300 2280 200 || true
 sleep 2
 adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-tools.txt 2>&1 || true
 adb shell dumpsys gfxinfo com.worldnews.newsapp reset >/dev/null 2>&1 || true
-adb shell input swipe 800 1560 300 1560 350 || true
+# The strip sits at about y=1750 in a 1080x2400 portrait frame; 1560 was the empty band above it,
+# which is why the strip drag has measured 4 frames every run - the swipe was dragging nothing.
+adb shell input swipe 800 1750 300 1750 350 || true
 sleep 1
-adb shell input swipe 300 1560 800 1560 350 || true
+adb shell input swipe 300 1750 800 1750 350 || true
 sleep 1
-adb shell input swipe 800 1560 300 1560 350 || true
+adb shell input swipe 800 1750 300 1750 350 || true
 sleep 2
 adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-strip.txt 2>&1 || true
 echo "--- tap to sheet, in milliseconds ---"
