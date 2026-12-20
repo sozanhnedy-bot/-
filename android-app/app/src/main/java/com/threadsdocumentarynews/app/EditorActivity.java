@@ -2659,7 +2659,12 @@ public final class EditorActivity extends Activity {
         // project's own ratio inside it.
         int stageHeight = Math.round(getResources().getDisplayMetrics().widthPixels * 9f / 16f);
         stageHeightPx = stageHeight;
-        column.addView(frameHolder, new LinearLayout.LayoutParams(-1, stageHeight));
+        // The stage takes what is left, as he asked: the holder gets the leftover height and the
+        // picture is centred inside it, so the extra space reads as the canvas around the picture
+        // rather than a dead band between the transport and the timeline. The minimum keeps the
+        // holder from collapsing on a short screen.
+        frameHolder.setMinimumHeight(stageHeight);
+        column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
         frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> applyStageSize());
 
 
