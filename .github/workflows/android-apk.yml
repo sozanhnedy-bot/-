@@ -152,3 +152,40 @@ jobs:
             echo "The release asset does not match the APK this build produced."
             exit 1
           fi
+
+      # The release build is what he actually feels: no debuggable flag, no debug overhead. It is
+      # built from the same commit as the debug APK above, and its name carries the version and the
+      # commit so one file can be handed over without a folder or a conversation about which is which.
+      - name: Build the release APK
+        working-directory: android-app
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Prove the release APK is signed and not debuggable
+        run: |
+          set -euo pipefail
+          APK=android-app/app/build/outputs/apk/release/app-release.apk
+          if [ ! -s "$APK" ]; then echo "::error::no release APK was produced"; exit 1; fi
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -q "application-debuggable"; then
+            echo "::error::the release APK is debuggable, which is the one thing it must not be"
+            exit 1
+          fi
+          echo "the release APK is signed and not debuggable"
+
+      - name: Publish the release APK with its version and commit in the name
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APK=android-app/app/build/outputs/apk/release/app-release.apk
+          VERSION=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          SHA=$(git rev-parse --short HEAD)
+          TAG="world-news-apk-${VERSION}"
+          ASSET="world-news-editor-${VERSION}-${SHA}.apk"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "World News ${VERSION} - installable APK" --notes "Release build of the World News Android app, installable straight from this page. The bundled FFmpeg engine is built for arm64-v8a devices only; the app says so on screen when the phone cannot export."
+          fi
+          gh release upload "$TAG" "$APK#$ASSET" --clobber
+          echo "release asset: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}"
+          echo "sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
