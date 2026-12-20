@@ -1,0 +1,81 @@
+name: Release APK smoke
+
+# Installs the exact APK that gets handed over and photographs it running.
+#
+# The screenshot harness proves the editor works, but it installs the DEBUG build, because its
+# injection door only exists in debug builds. That left a gap: a release APK could be built,
+# signed and published without anyone seeing it open. This workflow closes it and nothing else:
+# download the published file, install it, open the editor, take one frame, keep the digest.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'Release APK URL to install and open'
+        required: true
+        default: 'https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.7.2/world-news-editor-1.7.2-9c4d91e.apk'
+
+permissions:
+  contents: write
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+
+      - name: Download the published APK and record its digest
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 "${{ inputs.apk_url }}" -o release.apk
+          ls -l release.apk
+          sha256sum release.apk | tee apk-digest.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose release.apk
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot the emulator, install the release APK, open the editor
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/release_smoke.sh
+
+      - name: Keep the frame and the digest in the repo
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p docs/screenshots
+          cp release-smoke.png docs/screenshots/release-smoke.png 2>/dev/null || true
+          cp apk-digest.txt docs/screenshots/release-smoke-digest.txt 2>/dev/null || true
+          git config user.name screenshot-bot
+          git config user.email screenshot-bot@users.noreply.github.com
+          git add docs/screenshots
+          git commit -m "Release APK smoke frame and digest" || exit 0
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep 5
+          done
+          exit 0
