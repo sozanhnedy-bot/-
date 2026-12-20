@@ -164,6 +164,12 @@ public final class EditorActivity extends Activity {
     private int paletteIndex = 1;
     private boolean breakingNews = true;
     private LinearLayout libraryControls;
+    /** The row a selected tool's options appear in, in place of a sheet over the editor. */
+    private android.widget.HorizontalScrollView optionsRow;
+    private LinearLayout optionsHost;
+    private TextView optionsBody;
+    /** True while a section is being built into the options row instead of into the sheet. */
+    private boolean optionsInRow;
     /** The bottom tool row. Its contents follow the selection; see refreshTools. */
     private LinearLayout toolBarRow;
     private FrameLayout sheetScrim;
@@ -486,6 +492,25 @@ public final class EditorActivity extends Activity {
         // The three full-width add rows are gone. CapCut has no such rows: sound, text and the card
         // are cells in the tool row, which is where they are now. The strip keeps the full width
         // they used to take, and the tool row is the only thing between the timeline and the edge.
+        // CapCut's rule: the selected tool's options replace the row in place, with the timeline and
+        // the picture still on screen. This is that row - hidden until a tool is chosen, and the only
+        // thing that appears over the editor besides the media sheet.
+        optionsRow = new android.widget.HorizontalScrollView(this);
+        optionsRow.setHorizontalScrollBarEnabled(false);
+        optionsRow.setBackgroundColor(CHROME);
+        optionsHost = new LinearLayout(this);
+        optionsHost.setOrientation(LinearLayout.HORIZONTAL);
+        optionsHost.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        optionsHost.setPadding(dp(4), dp(2), dp(4), dp(2));
+        optionsBody = new TextView(this);
+        optionsBody.setTextColor(MUTED);
+        optionsBody.setTextSize(11);
+        optionsBody.setGravity(Gravity.CENTER_VERTICAL);
+        optionsBody.setPadding(dp(6), 0, dp(6), 0);
+        optionsHost.addView(optionsBody, new LinearLayout.LayoutParams(-2, -2));
+        optionsRow.addView(optionsHost, new android.widget.FrameLayout.LayoutParams(-2, -1));
+        optionsRow.setVisibility(View.GONE);
+        root.addView(optionsRow, new LinearLayout.LayoutParams(-1, 0, 0.085f));
         root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.155f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
@@ -672,7 +697,14 @@ public final class EditorActivity extends Activity {
             cell.setOrientation(LinearLayout.VERTICAL);
             cell.setGravity(Gravity.CENTER);
             cell.setPadding(dp(6), 0, dp(6), 0);
-            cell.setOnClickListener(v -> openSheet(section));
+            cell.setOnClickListener(v -> {
+                if ("وسائط".equals(section) || "صور جاهزة".equals(section) || "المزيد".equals(section)
+                        || "مشروع".equals(section) || "الشات".equals(section)) {
+                    openSheet(section);
+                } else {
+                    showOptionsInRow(section);
+                }
+            });
 
             ToolIcon icon = new ToolIcon(t % 5);
             LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(24), dp(24));
@@ -789,6 +821,33 @@ public final class EditorActivity extends Activity {
             rail.addView(cell, params);
         }
         return rail;
+    }
+
+    /**
+     * A tool cell opens its options in the row above the tool row, not in a sheet over the picture.
+     * The section builders write to `libraryControls` and `libraryBody`, so those two are pointed at
+     * the row for the duration of the call and put back afterwards - the sheet still owns its own.
+     */
+    private void showOptionsInRow(String section) {
+        if (optionsRow == null || optionsHost == null) {
+            openSheet(section);
+            return;
+        }
+        LinearLayout savedControls = libraryControls;
+        TextView savedBody = libraryBody;
+        libraryControls = optionsHost;
+        libraryBody = optionsBody;
+        optionsInRow = true;
+        optionsHost.removeAllViews();
+        if (optionsBody != null) {
+            optionsBody.setText("");
+            optionsHost.addView(optionsBody, new LinearLayout.LayoutParams(-2, -2));
+        }
+        optionsRow.setVisibility(View.VISIBLE);
+        showSection(section);
+        optionsInRow = false;
+        libraryControls = savedControls;
+        libraryBody = savedBody;
     }
 
     private void openSheet(String section) {
@@ -1350,8 +1409,11 @@ public final class EditorActivity extends Activity {
         b.setMaxLines(2);
         b.setEllipsize(null);
         b.setPadding(dp(6), dp(2), dp(6), dp(2));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(44));
-        lp.setMargins(0, dp(2), 0, dp(2));
+        LinearLayout.LayoutParams lp = optionsInRow
+                ? new LinearLayout.LayoutParams(-2, dp(40))
+                : new LinearLayout.LayoutParams(-1, dp(44));
+        lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+        if (optionsInRow) b.setMinWidth(dp(64));
         libraryControls.addView(b, lp);
         return b;
     }
