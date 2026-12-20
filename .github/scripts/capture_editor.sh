@@ -298,6 +298,17 @@ texts | head -14
 adb shell input keyevent KEYCODE_BACK || true
 sleep 3
 
+# ---- the screen is turned the way the editor draws ----
+# The editor is a landscape screen. Until now every editor frame was a portrait screencap of a
+# landscape UI, so the picture had to be rotated by hand to be read - and a rotated frame is easy to
+# misread, which is exactly what happened when the arrangement was described from one. Fix the
+# rotation at the device, not in the picture: landscape for every editor shot, portrait restored
+# before the chat shots at the end.
+adb shell settings put system accelerometer_rotation 0 || true
+adb shell settings put system user_rotation 1 || true
+sleep 2
+echo "screen rotation fixed to landscape for the editor shots"
+
 # ---- A. playback, on a clip the app writes itself ----
 adb shell run-as com.worldnews.newsapp rm -rf cache/starter 2>/dev/null || true
 adb shell am force-stop com.worldnews.newsapp || true
@@ -933,6 +944,11 @@ if fail:
     raise SystemExit(1)
 print('frame accounting printed above; nothing exceeded the emulator gate')
 PYGFX
+
+# Back to portrait: the chat and the home screen are portrait screens, and a landscape capture of
+# them would be the same mistake in the other direction.
+adb shell settings put system user_rotation 0 || true
+sleep 2
 
 # ---- the Arabic rewrite, on the debug build only ----
 # He types Arabic, and adb cannot type Arabic. The door that carries an Arabic sentence exists in
