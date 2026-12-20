@@ -186,6 +186,10 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "World News ${VERSION} - installable APK" --notes "Release build of the World News Android app, installable straight from this page. The bundled FFmpeg engine is built for arm64-v8a devices only; the app says so on screen when the phone cannot export."
           fi
-          gh release upload "$TAG" "$APK#$ASSET" --clobber
+          # The asset name is the file's own name: gh's file#name form did not rename it here, and
+          # the release ended up holding app-release.apk while the page showed the new label. Copy
+          # the APK to the name it should have and upload that.
+          cp "$APK" "/tmp/$ASSET"
+          gh release upload "$TAG" "/tmp/$ASSET" --clobber
           echo "release asset: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}"
           echo "sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
