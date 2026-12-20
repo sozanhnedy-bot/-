@@ -8,6 +8,13 @@
 # in a browser is truncated to its last few dozen lines and the reason is usually earlier.
 set -uo pipefail
 exec > >(tee /tmp/harness-report.txt) 2>&1
+# A run that aborts mid-way used to commit nothing, so a 33-minute failure told us nothing at all:
+# the report only reached the repo on the last line of the script. Publish it on every exit path.
+publish_report() {
+  sleep 1
+  cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
+}
+trap publish_report EXIT
 
 cat > /tmp/find_text.py <<'FINDTEXT'
 import re, sys, xml.etree.ElementTree as ET
@@ -159,6 +166,21 @@ wait_activity() {
   done
   echo "::warning::$want never came to the front"
   adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -1 || true
+  # Was it a crash, a hang, or did the tap miss? The three look identical from a missing activity,
+  # and this run burned 33 minutes without saying which.
+  if adb shell pidof com.worldnews.newsapp >/dev/null 2>&1; then
+    echo "the app process is alive after failing to show $want, so this is a hang or a missed tap, not a crash"
+  else
+    echo "::error::the app process is gone after failing to show $want, so it crashed"
+  fi
+  echo "--- crash buffer ---"
+  adb logcat -d -b crash 2>/dev/null | tail -60 || true
+  echo "--- fatal and ANR lines ---"
+  adb logcat -d 2>/dev/null | grep -E "FATAL EXCEPTION|AndroidRuntime|ANR in|ActivityManager: ANR|Force finishing|Process com.worldnews.newsapp .*died" | tail -40 || true
+  echo "--- the app's own last words ---"
+  adb logcat -d -s WorldNewsEditor 2>/dev/null | tail -40 || true
+  echo "--- what is actually in front ---"
+  adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | head -4 || true
   return 1
 }
 
