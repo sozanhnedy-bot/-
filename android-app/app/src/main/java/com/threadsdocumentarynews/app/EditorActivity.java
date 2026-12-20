@@ -3206,7 +3206,7 @@ public final class EditorActivity extends Activity {
             // the number in the report comes from the device rather than from my expectations.
             drawNanos += System.nanoTime() - startedAt;
             drawCount++;
-            if (drawCount >= 60) {
+            if (drawCount >= 20) {
                 android.util.Log.i("WorldNewsEditor", "ruler draw: avg "
                         + (drawNanos / drawCount / 1000000f) + "ms over " + drawCount
                         + " frames, cached=" + (cache != null));
