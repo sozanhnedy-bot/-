@@ -470,7 +470,7 @@ public final class EditorActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, 0, 0.075f));
+        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, dp(52)));
 
         // Portrait, preview first: the picture owns the top of the screen, the timeline sits under
         // it, and the tools are a row along the bottom. There is no side rail any more - a column of
@@ -479,11 +479,16 @@ public final class EditorActivity extends Activity {
         body.setOrientation(LinearLayout.VERTICAL);
         body.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         body.setPadding(dp(6), dp(4), dp(6), dp(4));
+        // The stage is as tall as the frame it draws and no taller: the holder used to be 60% of the
+        // screen with a 16:9 frame inside it, so the black above and below was two empty rooms that
+        // did nothing. Wrapping the holder to the frame removes both.
         body.addView(buildPreviewColumn(), new LinearLayout.LayoutParams(-1, -1));
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.545f));
+        root.addView(body, new LinearLayout.LayoutParams(-1, -2));
 
         // The strip was taking nearly a fifth of the screen for one row of clips.
-        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, 0, 0.125f));
+        // The timeline hugs its own content too: a weight taller than the ruler and the strip left a
+        // band of empty chrome between the strip and the tool row that cost about 5% of the screen.
+        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, -2));
         // Two full-width rows, exactly as the reference has them: sound, then text.
         // Two rows, at the height his picture gives them: shorter than the preview, taller than a
         // chip, with the same gap between them.
@@ -511,7 +516,9 @@ public final class EditorActivity extends Activity {
         optionsRow.addView(optionsHost, new android.widget.FrameLayout.LayoutParams(-2, -1));
         optionsRow.setVisibility(View.GONE);
         root.addView(optionsRow, new LinearLayout.LayoutParams(-1, 0, 0.085f));
-        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 0.155f));
+        // Everything left over goes to the tool row, so there is no unused band anywhere: the bottom
+        // bar is the generous one, which is where a thumb rests anyway.
+        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 1f));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
         sheetScrim = new FrameLayout(this);
@@ -645,6 +652,11 @@ public final class EditorActivity extends Activity {
         scroller.addView(toolBarRow, new android.widget.FrameLayout.LayoutParams(-2, -1));
         wrap.addView(scroller, new android.widget.FrameLayout.LayoutParams(-1, -1));
 
+        // The row is RTL, so its leading edge is the RIGHT one. The chevron used to be pinned LEFT,
+        // which is the trailing edge here: it sat over the last cell, and the row opened scrolled so
+        // far that «صوتيات» was cut and the chevron was off the screen entirely.
+        scroller.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        scroller.setPadding(0, 0, dp(18), 0);
         TextView hint = new TextView(this);
         hint.setText("\u2039");
         hint.setTextColor(GOLD);
@@ -653,8 +665,9 @@ public final class EditorActivity extends Activity {
         hint.setBackground(round(CHROME, 10));
         android.widget.FrameLayout.LayoutParams hintParams =
                 new android.widget.FrameLayout.LayoutParams(dp(16), dp(28));
-        hintParams.gravity = Gravity.LEFT | Gravity.CENTER_VERTICAL;
+        hintParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         wrap.addView(hint, hintParams);
+        scroller.post(() -> scroller.scrollTo(0, 0));
 
         refreshTools();
         return wrap;
@@ -2556,7 +2569,13 @@ public final class EditorActivity extends Activity {
         frameHolder.setBackgroundColor(OUTSIDE);
         // AT_MOST inside a centred holder, so the stage measures to the project's shape.
         frameHolder.addView(frame, new LinearLayout.LayoutParams(-2, -2));
-        column.addView(frameHolder, new LinearLayout.LayoutParams(-1, 0, 1f));
+        // A concrete height for the holder, worked out from the screen width and a 16:9 canvas. A
+        // wrap-content holder would have had no height at all on the first layout - the frame is
+        // measured from the holder and the holder from the frame - and the stage would have opened
+        // empty. This is the tallest a 16:9 frame can be at this width; applyStageSize then fits the
+        // project's own ratio inside it.
+        int stageHeight = Math.round(getResources().getDisplayMetrics().widthPixels * 9f / 16f);
+        column.addView(frameHolder, new LinearLayout.LayoutParams(-1, stageHeight));
         frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> applyStageSize());
 
 
