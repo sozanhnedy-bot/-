@@ -150,6 +150,63 @@ for node in root.iter('node'):
 print("\n".join(seen[:40]))
 PY
 
+echo "--- export from this release build ---"
+# The export is the feature he reaches for first, and a release-only failure there would look like
+# the whole app is broken. So the smoke does not stop at "the editor opened": it waits for the
+# starter clip, exports, and reports the file that comes out.
+CLIP_READY=0
+for i in $(seq 1 60); do
+  if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q 'المقاطع اتضافت'; then CLIP_READY=1; break; fi
+  sleep 2
+done
+if [ "$CLIP_READY" -ne 1 ]; then
+  echo "::warning::the starter clip never announced itself; trying the export anyway"
+else
+  echo "the starter clip is on the timeline"
+fi
+
+adb shell rm -rf "/sdcard/Movies/World News" 2>/dev/null || true
+COORDS=""
+for try in 1 2 3; do
+  dump_ui
+  COORDS=$(python3 /tmp/find_text.py "تصدير" 2>/dev/null || true)
+  [ -n "$COORDS" ] && break
+  sleep 2
+done
+if [ -z "$COORDS" ]; then
+  echo "::error::no «تصدير» control on the editor's top bar"
+  FAILED=1
+else
+  echo "tapping تصدير at ${COORDS% *},${COORDS#* }"
+  adb shell input tap ${COORDS% *} ${COORDS#* } || true
+fi
+
+EXPORTED=""
+for i in $(seq 1 90); do
+  EXPORTED=$(adb shell 'ls "/sdcard/Movies/World News"' 2>/dev/null | tr -d '\r' | grep -i '\.mp4' | head -1 || true)
+  [ -n "$EXPORTED" ] && break
+  sleep 2
+done
+
+if [ -z "$EXPORTED" ]; then
+  echo "::error::no exported file in /sdcard/Movies/World News after the export tap"
+  adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'تصدير|export' | tail -20 || true
+  FAILED=1
+else
+  echo "exported file: /sdcard/Movies/World News/$EXPORTED"
+  adb shell "ls -l '/sdcard/Movies/World News/$EXPORTED'" || true
+  adb pull "/sdcard/Movies/World News/$EXPORTED" release-export.mp4 >/dev/null 2>&1 || true
+  if [ -s release-export.mp4 ]; then
+    ls -l release-export.mp4
+    sha256sum release-export.mp4
+    echo "exported bytes: $(stat -c %s release-export.mp4)"
+  else
+    echo "::error::the exported file could not be pulled off the device"
+    FAILED=1
+  fi
+  adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'تم التصدير|فشل التصدير' | tail -3 || true
+fi
+
 echo "--- the app's own first lines ---"
 adb logcat -d -s WorldNewsEditor 2>/dev/null | head -20 || true
 
