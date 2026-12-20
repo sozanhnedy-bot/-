@@ -9,6 +9,8 @@ on:
       - "data/news_sources.json"
       - ".github/workflows/update-news.yml"
   schedule:
+    # The daily blog piece is the priority consumer of the AI key: summaries spend only
+    # what is left after it, which is why the caps below are deliberately small.
     - cron: "5 * * * *"
   workflow_dispatch:
 
@@ -49,8 +51,8 @@ jobs:
 
       - name: Fetch public RSS items
         env:
-          MAX_NEW_SUMMARIES_PER_RUN: "3"
-          MAX_SUMMARIES_PER_DAY: "30"
+          MAX_NEW_SUMMARIES_PER_RUN: "1"
+          MAX_SUMMARIES_PER_DAY: "6"
           MAX_STORED_ITEMS: "10000"
         run: python scripts/update_news.py
 
