@@ -75,19 +75,22 @@ sys.exit(1)
 FINDTEXT
 
 echo "--- open the editor ---"
+# «تعديل» in the bottom bar is how a person gets there from this home screen. «المحرر» is the chat
+# screen's label, not this one - looking for it here was my mistake in the first smoke run, and the
+# release build had in fact launched and drawn its home screen perfectly well.
 COORDS=""
 for try in 1 2 3; do
   dump_ui
-  COORDS=$(python3 /tmp/find_text.py "المحرر" 2>/dev/null || true)
+  COORDS=$(python3 /tmp/find_text.py "تعديل" 2>/dev/null || true)
   [ -n "$COORDS" ] && break
   sleep 2
 done
 
 if [ -z "$COORDS" ]; then
-  echo "::warning::no «المحرر» control on the home screen; opening the editor directly instead"
-  adb shell am start -W -n "$EDITOR" || true
+  echo "::warning::no «تعديل» tab on the home screen; opening the editor with the starter extra"
+  adb shell am start -W -n "$HOME" --ez starter true || true
 else
-  echo "tapping المحرر at ${COORDS% *},${COORDS#* }"
+  echo "tapping تعديل at ${COORDS% *},${COORDS#* }"
   adb shell input tap ${COORDS% *} ${COORDS#* } || true
 fi
 
