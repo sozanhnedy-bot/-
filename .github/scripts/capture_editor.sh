@@ -66,6 +66,10 @@ for node in root.iter('node'):
             break
 if best:
     print(best[0], best[1])
+    sys.exit(0)
+# Exit 1 when nothing matched. It used to exit 0 either way, so any caller that tested the exit
+# code instead of the printed text was told "found" for a control that was not on screen.
+sys.exit(1)
 FINDTEXT
 
 cat > /tmp/texts.py <<'TEXTS'
@@ -781,7 +785,7 @@ sleep 2
 # One «‹» tap was not enough: it is pressed until the tool row is actually back.
 for closeTry in 1 2 3; do
   dump_ui
-  if python3 /tmp/find_text.py "احفظ" >/dev/null 2>&1; then
+  if [ -n "$(python3 /tmp/find_text.py "احفظ" 2>/dev/null)" ]; then
     echo "the tool row is back after $((closeTry - 1)) close taps"
     break
   fi
@@ -789,6 +793,8 @@ for closeTry in 1 2 3; do
   tap_text "‹" || true
   sleep 2
 done
+echo "--- what is on screen when the save step starts ---"
+texts | head -30
 SAVED=0
 for try in 1 2 3 4; do
   # tap_text, not a bare dump+find: it retries its own dump three times, which is what rides out a
