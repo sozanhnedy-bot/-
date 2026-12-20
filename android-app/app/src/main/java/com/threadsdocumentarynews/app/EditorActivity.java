@@ -696,10 +696,10 @@ public final class EditorActivity extends Activity {
         wrap.addView(hint, hintParams);
         // The cells are added after this method returns, so a scroll reset posted here ran against an
         // empty row and the row opened at its tail. Reset once the layout has actually happened.
-        // scrollTo(0, 0) rather than fullScroll(FOCUS_RIGHT): in a right-to-left row the origin is
-        // the right edge, so 0 is the first cell - «احفظ». fullScroll was leaving the row at its tail,
-        // where the first cells are off screen and cannot be tapped at all.
-        scroller.postDelayed(() -> scroller.scrollTo(0, 0), 150);
+        // fullScroll(FOCUS_RIGHT), not scrollTo(0, 0): in this right-to-left row scrollX 0 is the
+        // TAIL, and a frame proved it - the row opened on الكارت and نصوص instead of احتفاظ and قص.
+        // The row is meant to open on its first cell.
+        scroller.postDelayed(() -> scroller.fullScroll(View.FOCUS_RIGHT), 150);
 
         refreshTools();
         return wrap;
