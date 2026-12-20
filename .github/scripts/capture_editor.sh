@@ -16,12 +16,30 @@ try:
     root = ET.parse('/tmp/ui.xml').getroot()
 except Exception:
     sys.exit(1)
+import subprocess
+width, height = 1080, 2400
+try:
+    out = subprocess.run(['adb', 'shell', 'wm', 'size'], capture_output=True, text=True, timeout=10).stdout
+    size = re.findall(r'(\d+)x(\d+)', out)
+    if size:
+        width, height = int(size[0][0]), int(size[0][1])
+except Exception:
+    pass
+best = None
 for node in root.iter('node'):
     if (node.get('text') or '').strip() == want:
         nums = [int(n) for n in re.findall(r'\d+', node.get('bounds', ''))]
-        if len(nums) == 4:
-            print((nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2)
+        if len(nums) != 4:
+            continue
+        cx, cy = (nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2
+        # A cell that is scrolled out of the row still reports bounds, and a tap at those
+        # coordinates lands off the screen and does nothing - which is how three chip taps "found"
+        # their target and then opened nothing.
+        if 0 < cx < width and 0 < cy < height:
+            best = (cx, cy)
             break
+if best:
+    print(best[0], best[1])
 FINDTEXT
 
 cat > /tmp/texts.py <<'TEXTS'
@@ -652,7 +670,12 @@ close_sheet() {
   if ! wait_activity EditorActivity; then
     echo "--- the editor left the screen when a sheet closed; bringing it back ---"
     adb shell am start -W -n "$LAUNCHER" --ez starter true >/dev/null 2>&1 || true
-    wait_activity EditorActivity || { echo "::error::the editor could not be brought back"; FAILED=1; }
+    if ! wait_activity EditorActivity; then
+      # A cold start after the app was closed needs longer than the first wait allows.
+      sleep 6
+      adb shell am start -n "$LAUNCHER" --ez starter true >/dev/null 2>&1 || true
+      wait_activity EditorActivity || { echo "::error::the editor could not be brought back"; FAILED=1; }
+    fi
     sleep 4
   fi
 }
@@ -869,7 +892,7 @@ adb shell input swipe 800 1560 300 1560 350 || true
 sleep 2
 adb shell dumpsys gfxinfo com.worldnews.newsapp > /tmp/gfx-strip.txt 2>&1 || true
 echo "--- tap to sheet, in milliseconds ---"
-for sheet in "تأثيرات" "فلاتر" "قوالب"; do
+for sheet in "فلاتر" "ضبط" "قوالب"; do
   adb logcat -c || true
   BASE=$(adb shell 'echo $(date +%s%3N) $(cut -d" " -f1 /proc/uptime)' | tr -d '\r')
   tap_text "$sheet" || echo "::warning::no $sheet chip to tap"
