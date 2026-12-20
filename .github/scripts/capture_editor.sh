@@ -781,8 +781,8 @@ sleep 3
 # feature sat there unasked - the app was never told to save anything.
 echo "--- what the rail and the panel hold before the save tap ---"
 texts | head -40
-tap_text "مشروع" || echo "::warning::no مشروع section in the rail"
-sleep 3
+# No «مشروع» tap: the «احفظ» tool cell opens that sheet itself now, and the rail it used to live in
+# is gone. Tapping a section name that is not on screen is what made this step skip silently.
 tap_text "احفظ المشروع في التنزيلات" || echo "::warning::the save row is not on the مشروع panel"
 sleep 3
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
@@ -835,7 +835,7 @@ shoot shot-img-sheet-0.png || FAILED=1
 cp shot-img-sheet-0.png docs/screenshots/editor-image-sheet-0.png 2>/dev/null || true
 echo "--- the sheet as it opens: the rail and the chip rows ---"
 texts | head -20
-tap_text "وسائط" || echo "::warning::no وسائط in the rail"
+tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
 sleep 4
 shoot shot-img-sheet-1.png || FAILED=1
 cp shot-img-sheet-1.png docs/screenshots/editor-image-sheet-1.png 2>/dev/null || true
@@ -860,7 +860,7 @@ open_image_sheet() {
   adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
   wait_activity EditorActivity || FAILED=1
   sleep 6
-  tap_text "وسائط" || echo "::warning::no وسائط in the rail"
+  tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
   sleep 4
 }
 echo "== the sheet at his window size, font normal"
@@ -920,7 +920,7 @@ wait_activity EditorActivity || echo "::warning::the editor did not come to the 
 sleep 5
 # The tool row and the section chips only exist while the library panel is open, so open it before
 # measuring - otherwise the swipes measure an empty screen and the chip taps have nothing to hit.
-tap_text "وسائط" || echo "::warning::the library panel did not open; the row may not be on screen"
+tap_text "إنشاء وسائط" || echo "::warning::the media sheet did not open; the row may not be on screen"
 sleep 3
 echo "--- what is on screen for the smoothness pass ---"
 texts | head -30
