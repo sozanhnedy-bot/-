@@ -496,7 +496,7 @@ public final class EditorActivity extends Activity {
         // The stage takes a share of the screen rather than hugging the frame: a 16:9 picture on a
         // 9:20 phone leaves half the height to something, and a stage that hugs the picture pushes
         // all of it into the timeline, which then reads as a tall empty strip.
-        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 0.45f));
+        root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         // The strip was taking nearly a fifth of the screen for one row of clips.
         // The timeline hugs its own content too: a weight taller than the ruler and the strip left a
@@ -504,7 +504,7 @@ public final class EditorActivity extends Activity {
         timelineView = buildTimeline();
         // The strip takes the leftover height, not the tool row: a taller strip is more usable
         // timeline, a taller tool row is empty chrome with the cells floating in the middle of it.
-        root.addView(timelineView, new LinearLayout.LayoutParams(-1, 0, 0.55f));
+        root.addView(timelineView, new LinearLayout.LayoutParams(-1, -2));
         // Two full-width rows, exactly as the reference has them: sound, then text.
         // Two rows, at the height his picture gives them: shorter than the preview, taller than a
         // chip, with the same gap between them.
@@ -3190,8 +3190,34 @@ public final class EditorActivity extends Activity {
         // The ruler and the clips are one piece of content inside one scroller: the same origin and
         // the same scroll offset, so a label always sits over the time it names. Two separate views
         // looked right at rest and drifted apart the moment the strip moved.
+        // Four tracks, as he described the editor on the first day: video, text, audio, effects. The
+        // labels live in a fixed gutter outside the scroller, so they stay put while the clips move -
+        // a label that scrolls away is not a label. The scroller keeps the ruler and all four rows in
+        // one piece of content, which is what keeps the playhead honest across them.
+        LinearLayout trackRow = new LinearLayout(this);
+        trackRow.setOrientation(LinearLayout.HORIZONTAL);
+        trackRow.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+
+        LinearLayout trackLabels = new LinearLayout(this);
+        trackLabels.setOrientation(LinearLayout.VERTICAL);
+        trackLabels.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        trackLabels.addView(new View(this), new LinearLayout.LayoutParams(-1, dp(16)));
+        String[] trackNames = {"فيديو", "نص", "صوت", "تأثيرات"};
+        int[] trackHeights = {96, 34, 34, 34};
+        for (int t = 0; t < trackNames.length; t++) {
+            TextView label = new TextView(this);
+            label.setText(trackNames[t]);
+            label.setTextColor(MUTED);
+            label.setTextSize(10);
+            label.setGravity(Gravity.CENTER_VERTICAL);
+            label.setPadding(dp(2), 0, dp(2), 0);
+            trackLabels.addView(label, new LinearLayout.LayoutParams(-1, dp(trackHeights[t])));
+        }
+        trackRow.addView(trackLabels, new LinearLayout.LayoutParams(dp(46), -2));
+
         FrameLayout stripArea = new FrameLayout(this);
         timelineStripArea = stripArea;
+        trackRow.addView(stripArea, new LinearLayout.LayoutParams(0, -2, 1f));
 
         timelineScroller = new android.widget.HorizontalScrollView(this);
         timelineScroller.setHorizontalScrollBarEnabled(false);
@@ -3214,6 +3240,17 @@ public final class EditorActivity extends Activity {
         row.setPadding(0, 0, 0, 0);
         clipRow = row;
         content.addView(row, new LinearLayout.LayoutParams(-1, dp(96)));
+        // Empty rows are structure, not a defect: a track with nothing on it still says what could
+        // go there, and it is where a text clip or a music bed will land when he adds one.
+        for (int t = 0; t < 3; t++) {
+            LinearLayout emptyTrack = new LinearLayout(this);
+            emptyTrack.setOrientation(LinearLayout.HORIZONTAL);
+            emptyTrack.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            View rule = new View(this);
+            rule.setBackgroundColor(EDGE);
+            emptyTrack.addView(rule, new LinearLayout.LayoutParams(-1, dp(1)));
+            content.addView(emptyTrack, new LinearLayout.LayoutParams(-1, dp(34)));
+        }
         // The row keeps its 64dp of thumbnails and the content column is centred in the taller strip,
         // so the extra height reads as breathing room above and below the clips rather than a gap
         // under them.
@@ -3249,7 +3286,10 @@ public final class EditorActivity extends Activity {
 
         // The ruler is a fixed 16dp and the strip takes everything else, so the extra height the
         // timeline is given becomes thumbnails rather than a band of empty background.
-        column.addView(stripArea, new LinearLayout.LayoutParams(-1, 0, 1f));
+        // As tall as its content: a ruler and four rows. The stage takes what is left over, which is
+        // the right way round - the timeline's height is a fact about the timeline, not a share of
+        // the screen.
+        column.addView(trackRow, new LinearLayout.LayoutParams(-1, -2));
         // The half panel is only known once the strip area has a width, so the geometry is applied
         // again the first time it lays out.
         final int[] lastStripWidth = {0};
