@@ -857,7 +857,13 @@ public final class EditorActivity extends Activity {
             optionsHost.addView(optionsBody, new LinearLayout.LayoutParams(-2, -2));
         }
         optionsRow.setVisibility(View.VISIBLE);
+        // The split that matters: how long the row itself takes to build, separate from everything
+        // adb and the tap add on top of it. Two seconds for a tap reads as a broken button, and this
+        // line says whether the two seconds are ours or the measurement's.
+        long started = android.os.SystemClock.uptimeMillis();
         showSection(section);
+        android.util.Log.i("WorldNewsEditor", "options row built: " + section + " in "
+                + (android.os.SystemClock.uptimeMillis() - started) + "ms");
         optionsInRow = false;
         libraryControls = savedControls;
         libraryBody = savedBody;
@@ -2582,22 +2588,25 @@ public final class EditorActivity extends Activity {
         LinearLayout transport = new LinearLayout(this);
         transport.setOrientation(LinearLayout.HORIZONTAL);
         transport.setGravity(Gravity.CENTER_VERTICAL);
+        // CapCut's transport reads in one fixed order whatever the phone's language is: the timecode
+        // at the left, play in the middle, and the quiet controls at the right. It was inheriting the
+        // screen's RTL, so the time sat at the right and the order was mirrored.
+        transport.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         // Undo and redo sit in the transport row, as they do in his picture: quiet, at the leading
         // edge, with play alone in the middle and nothing crowding it.
         // The arrow characters rendered as a faint fallback shape and both buttons read as empty.
         // They are drawn as line art now, at the same weight as the tool icons.
-        FrameLayout undoWrap = new FrameLayout(this);
-        undoWrap.setBackground(round(INERT, 8));
-        undoWrap.addView(new ArrowIcon(false), new FrameLayout.LayoutParams(-1, -1));
-        undoWrap.setOnClickListener(v -> undoStep());
-        transport.addView(undoWrap, new LinearLayout.LayoutParams(dp(44), dp(32)));
-        FrameLayout redoWrap = new FrameLayout(this);
-        redoWrap.setBackground(round(INERT, 8));
-        redoWrap.addView(new ArrowIcon(true), new FrameLayout.LayoutParams(-1, -1));
-        redoWrap.setOnClickListener(v -> redoStep());
-        LinearLayout.LayoutParams redoParams = new LinearLayout.LayoutParams(dp(44), dp(32));
-        redoParams.setMargins(dp(6), 0, 0, 0);
-        transport.addView(redoWrap, redoParams);
+
+        // The timecode lives in the transport row now, at the left, where CapCut puts it. It was on
+        // its own line above the row, which cost a whole line of height and left the row looking
+        // like it was missing its first element.
+        transportTime = new TextView(this);
+        transportTime.setText("00:00 / 00:00");
+        transportTime.setTextColor(MUTED);
+        transportTime.setTextSize(13);
+        transportTime.setSingleLine(true);
+        transportTime.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
+        transport.addView(transportTime, new LinearLayout.LayoutParams(-2, -2));
 
         TextView leftSpacer = new TextView(this);
         transport.addView(leftSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
@@ -2622,24 +2631,27 @@ public final class EditorActivity extends Activity {
         TextView rightSpacer = new TextView(this);
         transport.addView(rightSpacer, new LinearLayout.LayoutParams(0, 1, 1f));
 
+        FrameLayout undoWrap = new FrameLayout(this);
+        undoWrap.setBackground(round(INERT, 8));
+        undoWrap.addView(new ArrowIcon(false), new FrameLayout.LayoutParams(-1, -1));
+        undoWrap.setOnClickListener(v -> undoStep());
+        transport.addView(undoWrap, new LinearLayout.LayoutParams(dp(44), dp(32)));
+        FrameLayout redoWrap = new FrameLayout(this);
+        redoWrap.setBackground(round(INERT, 8));
+        redoWrap.addView(new ArrowIcon(true), new FrameLayout.LayoutParams(-1, -1));
+        redoWrap.setOnClickListener(v -> redoStep());
+        LinearLayout.LayoutParams redoParams = new LinearLayout.LayoutParams(dp(44), dp(32));
+        redoParams.setMargins(dp(6), 0, 0, 0);
+        transport.addView(redoWrap, redoParams);
+
         // The readout used to be the last child of the transport row, and at his window width the
         // row ran out of room: it showed «0 / 00:03» with the leading digits off the left edge. It
         // has its own line now, which is also where the reference puts the timecode.
-        TextView transportInfo = new TextView(this);
-        transportInfo.setText("00:00 / 00:00");
-        transportInfo.setTextColor(MUTED);
-        transportInfo.setTextSize(13);
-        transportInfo.setSingleLine(true);
-        transportInfo.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        transportTime = transportInfo;
-        LinearLayout timeRow = new LinearLayout(this);
-        timeRow.setOrientation(LinearLayout.HORIZONTAL);
-        timeRow.setPadding(dp(4), 0, dp(4), 0);
-        timeRow.addView(transportInfo, new LinearLayout.LayoutParams(-1, -2));
-        // Wrap, not dp(18): a 13sp line at his font scale of 1.5 is taller than 18dp, and the box
-        // cut the bottom off every glyph - «00:00» read as «nn» in his own frame.
-        column.addView(timeRow, new LinearLayout.LayoutParams(-1, -2));
-        column.addView(transport, new LinearLayout.LayoutParams(-1, dp(34)));
+        // The readout used to be the last child of the transport row, and at his window width the row
+        // ran out of room: it showed «0 / 00:03» with the leading digits off the left edge. It has a
+        // fixed place at the row's left now, and the row is taller than a 13sp line at his font scale
+        // of 1.5, so the box cannot cut the bottom off a glyph.
+        column.addView(transport, new LinearLayout.LayoutParams(-1, dp(44)));
         statusText = new TextView(this);
         statusText.setTextColor(MUTED);
         statusText.setTextSize(11);
