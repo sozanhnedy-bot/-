@@ -170,6 +170,14 @@ public final class EditorActivity extends Activity {
     private TextView optionsBody;
     /** True while a section is being built into the options row instead of into the sheet. */
     private boolean optionsInRow;
+    /** True while the stage is expanded: the chrome hides and the picture takes the screen. */
+    private boolean fullscreenStage;
+    private int stageHeightPx;
+    private Button fullscreenButtonRef;
+    private LinearLayout rootColumn;
+    private android.view.View topBarView;
+    private android.view.View timelineView;
+    private android.view.View toolRowWrap;
     /** The bottom tool row. Its contents follow the selection; see refreshTools. */
     private LinearLayout toolBarRow;
     private FrameLayout sheetScrim;
@@ -470,7 +478,9 @@ public final class EditorActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.addView(buildTopBar(), new LinearLayout.LayoutParams(-1, dp(52)));
+        rootColumn = root;
+        topBarView = buildTopBar();
+        root.addView(topBarView, new LinearLayout.LayoutParams(-1, dp(52)));
 
         // Portrait, preview first: the picture owns the top of the screen, the timeline sits under
         // it, and the tools are a row along the bottom. There is no side rail any more - a column of
@@ -488,7 +498,10 @@ public final class EditorActivity extends Activity {
         // The strip was taking nearly a fifth of the screen for one row of clips.
         // The timeline hugs its own content too: a weight taller than the ruler and the strip left a
         // band of empty chrome between the strip and the tool row that cost about 5% of the screen.
-        root.addView(buildTimeline(), new LinearLayout.LayoutParams(-1, -2));
+        timelineView = buildTimeline();
+        // The strip takes the leftover height, not the tool row: a taller strip is more usable
+        // timeline, a taller tool row is empty chrome with the cells floating in the middle of it.
+        root.addView(timelineView, new LinearLayout.LayoutParams(-1, 0, 1f));
         // Two full-width rows, exactly as the reference has them: sound, then text.
         // Two rows, at the height his picture gives them: shorter than the preview, taller than a
         // chip, with the same gap between them.
@@ -518,7 +531,8 @@ public final class EditorActivity extends Activity {
         root.addView(optionsRow, new LinearLayout.LayoutParams(-1, 0, 0.085f));
         // Everything left over goes to the tool row, so there is no unused band anywhere: the bottom
         // bar is the generous one, which is where a thumb rests anyway.
-        root.addView(buildToolBar(), new LinearLayout.LayoutParams(-1, 0, 1f));
+        toolRowWrap = buildToolBar();
+        root.addView(toolRowWrap, new LinearLayout.LayoutParams(-1, -2));
         screen.addView(root, new FrameLayout.LayoutParams(-1, -1));
 
         sheetScrim = new FrameLayout(this);
@@ -642,6 +656,9 @@ public final class EditorActivity extends Activity {
         // CapCut's own screenshots show: clip tools when a clip is selected, the general tools when
         // nothing is. The chevron on the leading edge is the hint that the row continues.
         android.widget.FrameLayout wrap = new android.widget.FrameLayout(this);
+        // The row hugs its cells now instead of taking a weight, so it needs a floor: a match-parent
+        // scroller inside a wrap-content parent can measure to nothing on the first pass.
+        wrap.setMinimumHeight(dp(76));
         android.widget.HorizontalScrollView scroller = new android.widget.HorizontalScrollView(this);
         scroller.setHorizontalScrollBarEnabled(false);
         toolBarRow = new LinearLayout(this);
@@ -656,7 +673,14 @@ public final class EditorActivity extends Activity {
         // which is the trailing edge here: it sat over the last cell, and the row opened scrolled so
         // far that «صوتيات» was cut and the chevron was off the screen entirely.
         scroller.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        scroller.setPadding(0, 0, dp(18), 0);
+        // A real gutter, not padding inside the scroller: padding scrolls with the content, so cells
+        // still travelled under the chevron and it was half covered at rest. The scroller now ends
+        // 18dp before the chevron and nothing can pass it.
+        android.widget.FrameLayout.LayoutParams scrollerParams =
+                new android.widget.FrameLayout.LayoutParams(-1, -1);
+        scrollerParams.rightMargin = dp(18);
+        wrap.removeView(scroller);
+        wrap.addView(scroller, scrollerParams);
         TextView hint = new TextView(this);
         hint.setText("\u2039");
         hint.setTextColor(GOLD);
@@ -667,7 +691,9 @@ public final class EditorActivity extends Activity {
                 new android.widget.FrameLayout.LayoutParams(dp(16), dp(28));
         hintParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         wrap.addView(hint, hintParams);
-        scroller.post(() -> scroller.scrollTo(0, 0));
+        // The cells are added after this method returns, so a scroll reset posted here ran against an
+        // empty row and the row opened at its tail. Reset once the layout has actually happened.
+        scroller.postDelayed(() -> scroller.fullScroll(View.FOCUS_RIGHT), 150);
 
         refreshTools();
         return wrap;
@@ -2280,6 +2306,29 @@ public final class EditorActivity extends Activity {
      * forced a layout: the chip said 1080x1920 while the picture still sat in a 16:9 frame.
      * Both the layout listener and setRatio call this, so the chip and the stage always agree.
      */
+    /**
+     * Fullscreen on the stage: the top bar, the timeline and the tool row step aside and the picture
+     * takes the height they were using. Nothing else changes - the same stage, the same gestures, and
+     * the same button returns the chrome.
+     */
+    private void toggleFullscreen() {
+        fullscreenStage = !fullscreenStage;
+        int chrome = fullscreenStage ? android.view.View.GONE : android.view.View.VISIBLE;
+        if (topBarView != null) topBarView.setVisibility(chrome);
+        if (timelineView != null) timelineView.setVisibility(chrome);
+        if (toolRowWrap != null) toolRowWrap.setVisibility(chrome);
+        if (optionsRow != null && fullscreenStage) optionsRow.setVisibility(android.view.View.GONE);
+        if (previewHolder != null) {
+            android.view.ViewGroup.LayoutParams holderParams = previewHolder.getLayoutParams();
+            holderParams.height = fullscreenStage
+                    ? android.view.ViewGroup.LayoutParams.MATCH_PARENT : stageHeightPx;
+            previewHolder.setLayoutParams(holderParams);
+        }
+        if (fullscreenButtonRef != null) fullscreenButtonRef.setText(fullscreenStage ? "\u2715" : "\u26F6");
+        android.util.Log.i("WorldNewsEditor", "fullscreen: " + fullscreenStage);
+        if (previewHolder != null) previewHolder.post(this::applyStageSize);
+    }
+
     private void applyStageSize() {
         if (previewHolder == null || previewFrame == null) return;
         int availableWidth = previewHolder.getWidth();
@@ -2581,6 +2630,7 @@ public final class EditorActivity extends Activity {
         // empty. This is the tallest a 16:9 frame can be at this width; applyStageSize then fits the
         // project's own ratio inside it.
         int stageHeight = Math.round(getResources().getDisplayMetrics().widthPixels * 9f / 16f);
+        stageHeightPx = stageHeight;
         column.addView(frameHolder, new LinearLayout.LayoutParams(-1, stageHeight));
         frameHolder.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> applyStageSize());
 
@@ -2643,6 +2693,22 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams redoParams = new LinearLayout.LayoutParams(dp(44), dp(32));
         redoParams.setMargins(dp(6), 0, 0, 0);
         transport.addView(redoWrap, redoParams);
+
+        // Fullscreen, where CapCut puts it: the last quiet control in the transport. A 16:9 canvas on
+        // a portrait phone is exactly the case that earns it - the chrome hides and the picture takes
+        // the screen, and the same button brings it back.
+        Button fullscreen = new Button(this);
+        fullscreen.setText("\u26F6");
+        fullscreen.setAllCaps(false);
+        fullscreen.setTextColor(MUTED);
+        fullscreen.setTextSize(15);
+        fullscreen.setBackground(round(INERT, 8));
+        fullscreen.setContentDescription("ملء الشاشة");
+        fullscreen.setOnClickListener(v -> toggleFullscreen());
+        fullscreenButtonRef = fullscreen;
+        LinearLayout.LayoutParams fullscreenParams = new LinearLayout.LayoutParams(dp(44), dp(32));
+        fullscreenParams.setMargins(dp(6), 0, 0, 0);
+        transport.addView(fullscreen, fullscreenParams);
 
         // The readout used to be the last child of the transport row, and at his window width the
         // row ran out of room: it showed «0 / 00:03» with the leading digits off the left edge. It
@@ -3137,14 +3203,17 @@ public final class EditorActivity extends Activity {
         row.setPadding(0, 0, 0, 0);
         clipRow = row;
         content.addView(row, new LinearLayout.LayoutParams(-1, dp(64)));
+        // The row keeps its 64dp of thumbnails and the content column is centred in the taller strip,
+        // so the extra height reads as breathing room above and below the clips rather than a gap
+        // under them.
 
         timelineScroller.addView(content, new FrameLayout.LayoutParams(-2, -2));
-        stripArea.addView(timelineScroller, new FrameLayout.LayoutParams(-1, dp(86)));
+        stripArea.addView(timelineScroller, new FrameLayout.LayoutParams(-1, -1));
 
         View playhead = new View(this);
         playheadView = playhead;
         playhead.setBackgroundColor(Color.rgb(255, 82, 82));
-        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), dp(86));
+        FrameLayout.LayoutParams playheadParams = new FrameLayout.LayoutParams(dp(2), -1);
         // The line stands still and the strip moves under it, as in the reference. A line that
         // moved across the viewport could not be right once the content scrolls.
         playheadParams.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
@@ -3165,7 +3234,9 @@ public final class EditorActivity extends Activity {
         addTileParams.gravity = Gravity.RIGHT | Gravity.CENTER_VERTICAL;
         stripArea.addView(timelineAddTile, addTileParams);
 
-        column.addView(stripArea, new LinearLayout.LayoutParams(-1, dp(86)));
+        // The ruler is a fixed 16dp and the strip takes everything else, so the extra height the
+        // timeline is given becomes thumbnails rather than a band of empty background.
+        column.addView(stripArea, new LinearLayout.LayoutParams(-1, 0, 1f));
         // The half panel is only known once the strip area has a width, so the geometry is applied
         // again the first time it lays out.
         final int[] lastStripWidth = {0};
