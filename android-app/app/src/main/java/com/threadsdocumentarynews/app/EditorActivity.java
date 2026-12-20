@@ -3311,7 +3311,10 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams overlayParams = new LinearLayout.LayoutParams(-1, dp(34));
         overlayParams.setMargins(0, dp(4), 0, 0);
         column.addView(overlayRow, overlayParams);
-        timelineFrame.addView(column, new FrameLayout.LayoutParams(-1, -1));
+        // Wrap, not match: a match-parent column inside a wrap-content frame measures against a
+        // height the frame does not have yet, and it took the whole screen - which pushed the stage
+        // and the transport off the top of the layout entirely.
+        timelineFrame.addView(column, new FrameLayout.LayoutParams(-1, -2));
         return timelineFrame;
     }
 
