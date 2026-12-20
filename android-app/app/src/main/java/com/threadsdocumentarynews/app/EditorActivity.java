@@ -768,6 +768,13 @@ public final class EditorActivity extends Activity {
      */
     private final class ToolIcon extends View {
         private final int kind;
+        // Allocated once and reused. Every draw used to make a Paint and up to two Paths per icon, so
+        // scrolling the tool row allocated a few dozen objects per frame and handed the collector a
+        // reason to run mid-scroll - which is what a 69ms median frame looks like from the inside.
+        private final android.graphics.Paint line =
+                new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Path path = new android.graphics.Path();
+        private final android.graphics.RectF rect = new android.graphics.RectF();
         ToolIcon(int kind) { super(EditorActivity.this); this.kind = kind; }
 
         @Override protected void onDraw(Canvas canvas) {
@@ -775,7 +782,7 @@ public final class EditorActivity extends Activity {
             float s = Math.min(w, h);
             if (s <= 0) return;
             float cx = w / 2f, cy = h / 2f, r = s * 0.30f;
-            android.graphics.Paint line = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            line.reset();
             line.setStyle(android.graphics.Paint.Style.STROKE);
             line.setStrokeWidth(Math.max(dp(1), s * 0.05f));
             line.setStrokeCap(android.graphics.Paint.Cap.ROUND);
@@ -783,36 +790,37 @@ public final class EditorActivity extends Activity {
             line.setColor(0xFFE9EFF7);
             if (kind == 0) {
                 // A sticker: a square with one corner folded over.
-                android.graphics.Path p = new android.graphics.Path();
-                p.moveTo(cx - r, cy - r);
-                p.lineTo(cx + r * 0.15f, cy - r);
-                p.lineTo(cx + r, cy - r * 0.15f);
-                p.lineTo(cx + r, cy + r);
-                p.lineTo(cx - r, cy + r);
-                p.close();
-                canvas.drawPath(p, line);
+                path.reset();
+                path.moveTo(cx - r, cy - r);
+                path.lineTo(cx + r * 0.15f, cy - r);
+                path.lineTo(cx + r, cy - r * 0.15f);
+                path.lineTo(cx + r, cy + r);
+                path.lineTo(cx - r, cy + r);
+                path.close();
+                canvas.drawPath(path, line);
             } else if (kind == 1) {
                 // Create media: a frame with a mountain in it.
-                canvas.drawRoundRect(new android.graphics.RectF(cx - r, cy - r * 0.78f, cx + r, cy + r * 0.78f),
-                        s * 0.07f, s * 0.07f, line);
+                rect.set(cx - r, cy - r * 0.78f, cx + r, cy + r * 0.78f);
+                canvas.drawRoundRect(rect, s * 0.07f, s * 0.07f, line);
                 canvas.drawLine(cx - r * 0.45f, cy + r * 0.42f, cx + r * 0.02f, cy - r * 0.18f, line);
                 canvas.drawLine(cx + r * 0.02f, cy - r * 0.18f, cx + r * 0.45f, cy + r * 0.42f, line);
             } else if (kind == 2) {
                 // Ideas: a four-point star.
-                android.graphics.Path p = new android.graphics.Path();
-                p.moveTo(cx, cy - r);
-                p.lineTo(cx + r * 0.26f, cy - r * 0.26f);
-                p.lineTo(cx + r, cy);
-                p.lineTo(cx + r * 0.26f, cy + r * 0.26f);
-                p.lineTo(cx, cy + r);
-                p.lineTo(cx - r * 0.26f, cy + r * 0.26f);
-                p.lineTo(cx - r, cy);
-                p.lineTo(cx - r * 0.26f, cy - r * 0.26f);
-                p.close();
-                canvas.drawPath(p, line);
+                path.reset();
+                path.moveTo(cx, cy - r);
+                path.lineTo(cx + r * 0.26f, cy - r * 0.26f);
+                path.lineTo(cx + r, cy);
+                path.lineTo(cx + r * 0.26f, cy + r * 0.26f);
+                path.lineTo(cx, cy + r);
+                path.lineTo(cx - r * 0.26f, cy + r * 0.26f);
+                path.lineTo(cx - r, cy);
+                path.lineTo(cx - r * 0.26f, cy - r * 0.26f);
+                path.close();
+                canvas.drawPath(path, line);
             } else if (kind == 3) {
                 // Aspect ratio: a wide frame with its corner marks.
-                canvas.drawRect(new android.graphics.RectF(cx - r, cy - r * 0.6f, cx + r, cy + r * 0.6f), line);
+                rect.set(cx - r, cy - r * 0.6f, cx + r, cy + r * 0.6f);
+                canvas.drawRect(rect, line);
                 canvas.drawLine(cx - r * 0.4f, cy - r * 0.6f, cx - r * 0.4f, cy - r * 0.18f, line);
                 canvas.drawLine(cx - r * 0.4f, cy - r * 0.6f, cx + r * 0.1f, cy - r * 0.6f, line);
             } else {
