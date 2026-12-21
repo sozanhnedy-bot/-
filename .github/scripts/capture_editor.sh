@@ -562,6 +562,14 @@ shoot shot-credit-0-new.png || FAILED=1
 # person with clips on the timeline brings one in: no emptying the project first.
 tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
 sleep 4
+# The sheet's section strip scrolls and «صور جاهزة» is near its far end: only «وسائط», «صوتيات»
+# and «نصوص» are drawn. The «‹» at the strip's edge scrolls it back, the same chevron the tool row
+# uses, so it is pressed until the section is actually drawn - find_text only sees what is drawn.
+for _ in $(seq 1 12); do
+  texts 2>/dev/null | grep -q "صور جاهزة" && break
+  tap_text "‹" >/dev/null 2>&1 || true
+  sleep 1
+done
 tap_text "صور جاهزة" || echo "::warning::no «صور جاهزة» in the sheet's section strip"
 sleep 3
 shoot shot-credit-1-stock.png || FAILED=1
