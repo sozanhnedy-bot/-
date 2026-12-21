@@ -145,14 +145,64 @@ def section_label(value: str) -> str:
     return SECTION_LABELS.get(text.lower(), "")
 
 
+ARAB_PLACES = {
+    "مصر", "السعودية", "الإمارات", "قطر", "الكويت", "البحرين", "عُمان", "عمان", "اليمن",
+    "العراق", "سوريا", "لبنان", "الأردن", "فلسطين", "غزة", "ليبيا", "تونس", "الجزائر",
+    "المغرب", "السودان", "موريتانيا", "الصومال", "جيبوتي", "الخليج", "عربي", "عربية",
+    "القاهرة", "الرياض", "جدة", "دبي", "أبوظبي", "الدوحة", "مسقط", "بيروت", "دمشق",
+    "بغداد", "صنعاء", "عمّان", "الخرطوم", "طرابلس", "الرباط", "مكة", "المدينة",
+    "الخليجية", "السيسي", "الخليجية", "عربياً",
+}
+SPORT_WORDS = {
+    "مباراة", "الدوري", "فريق", "لاعب", "منتخب", "بطولة", "كأس", "ملعب", "المدرب",
+    "هدف", "أهداف", "الزمالك", "الأهلي", "الهلال", "النصر", "الاتحاد", "القادسية",
+    "ريال مدريد", "برشلونة", "ميسي", "رونالدو", "الأولمبي", "أولمبياد",
+}
+ECONOMY_WORDS = {
+    "اقتصاد", "اقتصادي", "الاقتصاد", "بورصة", "الأسهم", "التضخم", "الفائدة", "البنك",
+    "البنوك", "المركزي", "الدولار", "الجنيه", "اليورو", "النفط", "الغاز", "الاستثمار",
+    "الميزانية", "الموازنة", "التجارة", "الصادرات", "الواردات", "الأسعار", "الضرائب",
+    "التمويل", "القروض", "المعاش", "المعاشات", "الأجور", "الرواتب", "الأسواق", "مؤشر",
+    "الديون", "ديون", "المالية", "المالي", "مالي", "التمويلية", "استثمار", "الفائدة",
+}
+POLITICS_WORDS = {
+    "الرئيس", "الرئاسة", "رئيس الوزراء", "الحكومة", "البرلمان", "النواب", "وزير",
+    "الخارجية", "انتخابات", "الانتخابات", "سياسي", "سياسية", "الحزب", "الدستور",
+    "السفير", "القمة", "قمة", "المعارضة", "عقوبات", "معاهدة", "المحكمة", "قضائي",
+    "السيسي", "ترامب", "بوتين",
+}
+
+
+def section_for_story(report: dict) -> str:
+    """The blog's section for this story, chosen from its own content.
+
+    The stored category is not used: it is a source default and files every story as
+    Arab whatever it is about. Topic wins when the story is clearly a topic, geography
+    decides the rest, and an unsure story goes to عالم rather than عرب.
+    """
+    pieces = [str(report.get("title") or ""), str(report.get("dek") or "")]
+    for section in report.get("sections") or []:
+        if isinstance(section, dict):
+            pieces.append(str(section.get("heading") or ""))
+            pieces.append(str(section.get("body") or ""))
+    text = " ".join(pieces)
+    if not text.strip():
+        return DEFAULT_SECTION
+    words = set(re.findall(r"[\u0600-\u06ff]+", text))
+    if words & SPORT_WORDS:
+        return "رياضة"
+    if words & ECONOMY_WORDS:
+        return "اقتصاد"
+    arab = bool(words & ARAB_PLACES)
+    if words & POLITICS_WORDS:
+        return "سياسة" if arab else "عالم"
+    return "عرب" if arab else DEFAULT_SECTION
+
+
 def blog_labels(report: dict, limit: int = MAX_LABELS) -> list[str]:
-    """Blogger labels: the category, then the region, as the blog's Arabic sections."""
-    labels: list[str] = []
-    for value in (report.get("category"), report.get("region")):
-        text = section_label(value)
-        if text and text not in labels and str(value or "").strip().lower() not in {"world", "all"}:
-            labels.append(text)
-    return labels[:limit] or [DEFAULT_SECTION]
+    """The blog's Arabic section for this story, chosen from its content."""
+    section = section_for_story(report)
+    return [section][:limit] if section else [DEFAULT_SECTION]
 
 
 def image_credit_line(image: dict) -> str:
@@ -448,28 +498,8 @@ def render_post_html(report: dict, image: dict | None = None) -> str:
             else:
                 rows.append(f"<li>{label}</li>")
         parts.append('<h2 dir="rtl">المصادر</h2><ul dir="rtl">' + "".join(rows) + "</ul>")
-    script_rows = []
-    for scene in report.get("video_script") or []:
-        if not isinstance(scene, dict):
-            continue
-        visual = str(scene.get("visual") or "").strip()
-        voiceover = str(scene.get("voiceover") or "").strip()
-        if not (visual or voiceover):
-            continue
-        duration = str(scene.get("duration") or "").strip()
-        row = "<li>"
-        if duration:
-            row += f"<b>{html.escape(duration)}</b> - "
-        if visual:
-            row += f"الصورة: {html.escape(visual)} "
-        if voiceover:
-            row += f"| التعليق الصوتي: {html.escape(voiceover)}"
-        script_rows.append(row + "</li>")
-    if script_rows:
-        parts.append(
-            '<h2 dir="rtl">سكريبت فيديو مقترح</h2><ol dir="rtl">' + "".join(script_rows) + "</ol>"
-            '<p dir="rtl"><i>سكريبت إنتاجي للمراجعة، وليس فيديو منشورًا.</i></p>'
-        )
+    # The suggested video script is a production note for the newsroom; it is not
+    # rendered into the published body.
     parts.append(f'<p dir="rtl"><small>{html.escape(DISCLOSURE)}</small></p>')
     if image:
         credit = image_credit_line(image)
