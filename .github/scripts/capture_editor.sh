@@ -554,15 +554,14 @@ adb shell wm density 420 || true
 adb shell settings put system font_scale 1.0 || true
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
-adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+# The card is off by default and the credit rides on the card, so the card is asked for at launch
+# with the extra the app already reads, rather than hunting for «الكارت» at the far end of a row
+# that scrolls. Without it the export is the bare picture - 402 KB, no card, which is what the
+# earlier attempts measured.
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 10
 shoot shot-credit-0-new.png || FAILED=1
-
-# The card is off until «الكارت» is opened, and the credit rides on the card: without this the
-# export is the bare picture, which is exactly what the first attempt measured (402 KB, no card).
-tap_text "الكارت" || echo "::warning::no «الكارت» cell in the tool row"
-sleep 4
 shoot shot-credit-0b-card.png || FAILED=1
 
 # Save the starter project, so there is a real file to work from.
@@ -599,13 +598,18 @@ PYCREDIT
     # app's own file left it picking something else, and the credit never loaded.
     NEW_NAME="/sdcard/Download/World News/مشروع-20991231-2359.json"
     adb push credit-project-out.json "$NEW_NAME" >/dev/null 2>&1 || echo "::error::could not push the credit project"
-    adb shell ls -l "/sdcard/Download/World News" 2>/dev/null | tail -4 || true
+    # A file adb writes is not automatically a row in MediaStore, and the app looks the newest
+    # project up there. Ask the scanner, then prove the row exists before relying on it.
+    adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$NEW_NAME" >/dev/null 2>&1 || true
+    sleep 3
+    adb shell "content query --uri content://media/external/downloads --projection _display_name:date_added" 2>/dev/null | grep -c "20991231" || true
+    adb shell "content query --uri content://media/external/downloads --projection _display_name:date_added" 2>/dev/null | grep "20991231" | head -2 || echo "::warning::the credit project is not in MediaStore, so the app will open another file"
 
     # Reopen it the way a person would: the project sheet, then the newest saved project.
     adb shell am force-stop com.worldnews.newsapp || true
     sleep 2
     adb logcat -c || true
-    adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+    adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
     wait_activity EditorActivity || FAILED=1
     sleep 8
     tap_text "احفظ" || echo "::warning::no «احفظ» cell"
