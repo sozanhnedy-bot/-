@@ -35,6 +35,15 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
 
+      # ffmpeg is what turns the exported mp4 into a frame: the proof for the stock credit is a
+      # picture pulled out of the file, and the runner image does not ship ffmpeg.
+      - name: Install ffmpeg for pulling frames out of the exports
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
       - name: Set up Java 21
         uses: actions/setup-java@v6
         with:
