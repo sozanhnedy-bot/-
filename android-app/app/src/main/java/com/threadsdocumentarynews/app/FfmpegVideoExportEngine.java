@@ -703,42 +703,37 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
             canvas.drawRect(footerRect, fade);
             canvas.restoreToCount(layer);
-            // The credit rides on the footer band, above the ticker. It cannot go on the picture:
-            // the window is transparent here and the video is composited behind this layer.
-            drawCredit(canvas, footerRect, creditLine, shortSide);
+            // The credit goes in the card body just above the footer, on the text column. It cannot
+            // go on the picture - the window is transparent here and the video is composited behind
+            // this layer - and it cannot go in the footer, which belongs to the ticker.
+            drawCredit(canvas, card, palette.ink, creditLine, shortSide);
             canvas.restore();
 
     }
 
     /**
-     * The picture's credit line, on a dark pill at the trailing edge of the footer band. Sized as a
-     * fraction of the short side, because the export is 1920x1080 and he watches it in a 591-wide
-     * window: a fixed pixel size would be unreadable at his size.
+     * The credit line: the picture's source, in the card's ink, on the text column just above the
+     * footer. Same rule as CardPainter's, deliberately - the preview and the file must draw the
+     * same card, so the two implementations are kept line for line in step.
+     *
+     * 0.045 of the short side: at the export's 1080-tall frame that is about 48px, which lands at
+     * roughly 15px in his 591-wide window - the weight of the ticker, the smallest thing already
+     * readable there.
      */
-    private static void drawCredit(Canvas canvas, RectF footer, String credit, float shortSide) {
-        if (credit == null || footer == null) return;
+    private static void drawCredit(Canvas canvas, CardLayout card, int ink, String credit, float shortSide) {
+        if (credit == null || card == null) return;
         String line = credit.trim();
-        if (line.isEmpty() || footer.width() <= 0 || footer.height() <= 0) return;
-        float size = shortSide * 0.030f;
+        if (line.isEmpty() || card.textWidth() <= 0) return;
+        float size = shortSide * 0.045f;
         android.text.TextPaint text = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);
-        text.setColor(Color.WHITE);
+        text.setColor(ink);
+        text.setAlpha(185);
         text.setTextSize(size);
         text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
-        CharSequence shown = android.text.TextUtils.ellipsize(line, text, footer.width() * 0.62f,
+        CharSequence shown = android.text.TextUtils.ellipsize(line, text, card.textWidth(),
                 android.text.TextUtils.TruncateAt.END);
-        float textWidth = text.measureText(shown.toString());
-        float pad = size * 0.5f;
-        float pillWidth = textWidth + pad * 2f;
-        float pillHeight = size + pad * 1.2f;
-        float right = footer.right - shortSide * 0.012f;
-        float centerY = footer.centerY();
-        RectF pill = new RectF(right - pillWidth, centerY - pillHeight / 2f, right, centerY + pillHeight / 2f);
-        Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
-        shape.setColor(Color.argb(205, 0, 0, 0));
-        canvas.drawRoundRect(pill, size * 0.4f, size * 0.4f, shape);
-        canvas.drawText(shown.toString(), pill.left + pad, pill.top + pad * 0.6f + size * 0.82f, text);
+        canvas.drawText(shown.toString(), card.textLeft, card.footerTop - size * 0.55f, text);
     }
-
 
     /** Headline and source line: bottom-anchored above the footer in 9:16, centred in 16:9. */
     private void drawCardText(Canvas canvas, VideoExportRequest request, CardLayout card, OverlayPalette palette,
