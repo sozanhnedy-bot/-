@@ -554,12 +554,18 @@ adb shell wm density 420 || true
 adb shell settings put system font_scale 1.0 || true
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
-adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status"
-sleep 6
-tap_text "فيديو جديد" || echo "::warning::no «فيديو جديد» on the home screen"
+adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 10
 shoot shot-credit-0-new.png || FAILED=1
+# «إنشاء وسائط» only exists in the tool row when no clip is selected, and the editor always opens
+# with one. Emptying the timeline with the app's own «حذف المقطع» brings the row back - the same
+# path a person takes to start a piece from a stock picture.
+tap_text "قص" || echo "::warning::no «قص» cell in the tool row"
+sleep 3
+tap_text "حذف المقطع" || echo "::warning::no «حذف المقطع» row"
+sleep 4
+shoot shot-credit-0b-empty.png || FAILED=1
 tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
 sleep 4
 tap_text "صور جاهزة" || echo "::warning::no «صور جاهزة» in the sheet's section strip"
