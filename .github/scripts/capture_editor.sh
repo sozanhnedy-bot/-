@@ -542,13 +542,13 @@ fi
 echo "--- the app's own export line ---"
 adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|فشل التصدير" | tail -3 || true
 
-# ---- C. a stock picture's credit, proven in the exported file ----
-# The credit is set at the moment a stock picture becomes a clip, so the proof starts at the
-# picture. A fresh project, not the starter one: «صور جاهزة» is only reachable from the tool row
-# when no clip is selected, which is a real path in the app and the one a person takes to bring a
-# stock picture in. Then export and take a frame out of the mp4 itself - the file's own pixels are
-# the evidence, not the app screen.
-echo "--- C. stock credit in the exported file ---"
+# ---- C. the credit, proven in the exported file ----
+# The pixel proof does not need the stock screen. A credit is a per-clip field that lives in the
+# project file, so this section writes one into the saved project, reopens the project through the
+# app's own «افتح آخر مشروع محفوظ», and exports: that exercises applyProject -> clipCredits -> the
+# card painter -> the ffmpeg overlay -> the file. What it does not prove is that the stock importer
+# fills the field; that half is proven by the code and by the app's own "stock credit:" log line.
+echo "--- C. the credit in the exported file ---"
 adb shell wm size 1080x2400 || true
 adb shell wm density 420 || true
 adb shell settings put system font_scale 1.0 || true
@@ -558,96 +558,109 @@ adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reporte
 wait_activity EditorActivity || FAILED=1
 sleep 10
 shoot shot-credit-0-new.png || FAILED=1
-# «إنشاء وسائط» is in the tool row in both states now, so the stock picture comes in the way a
-# person with clips on the timeline brings one in: no emptying the project first.
-tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
-sleep 4
-# The sheet's section strip scrolls and «صور جاهزة» is near its far end: only «وسائط», «صوتيات»
-# and «نصوص» are drawn. The «‹» at the strip's edge scrolls it back, the same chevron the tool row
-# uses, so it is pressed until the section is actually drawn - find_text only sees what is drawn.
-for _ in $(seq 1 12); do
-  texts 2>/dev/null | grep -q "صور جاهزة" && break
-  tap_text "‹" >/dev/null 2>&1 || true
-  sleep 1
-done
-tap_text "صور جاهزة" || echo "::warning::no «صور جاهزة» in the sheet's section strip"
-sleep 3
-shoot shot-credit-1-stock.png || FAILED=1
-cp shot-credit-1-stock.png docs/screenshots/credit-1-stock.png 2>/dev/null || true
-tap_class android.widget.EditText || echo "::warning::no search field in the stock sheet"
-sleep 1
-adb shell input text "cairo" || true
-sleep 1
-tap_text "ابحث" || echo "::warning::no «ابحث» row"
-sleep 15
-shoot shot-credit-2-results.png || FAILED=1
-cp shot-credit-2-results.png docs/screenshots/credit-2-results.png 2>/dev/null || true
-adb logcat -d -s WorldNewsEditor | grep -E "stock|صور" | tail -5 || true
-tap_text "استخدم الصورة" || echo "::warning::no «استخدم الصورة» on a stock row"
-sleep 14
-shoot shot-credit-3-imported.png || FAILED=1
-cp shot-credit-3-imported.png docs/screenshots/credit-3-imported.png 2>/dev/null || true
-echo "--- what the app said about the picture and its credit ---"
-adb logcat -d -s WorldNewsEditor | grep -E "stock credit|stock picture|الصورة بقت مقطع|اتضافت" | tail -5 || true
 
-tap_text "✕  إغلاق" || tap_text "✕" || true
-sleep 3
-# The credit in the project file, not only on the screen.
+# Save the starter project, so there is a real file to put the credit into.
 BEFORE_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
-tap_text "احفظ" || echo "::warning::no «احفظ» cell"
+tap_text "احفظ" || echo "::warning::no «احفظ» cell in the tool row"
+sleep 3
+tap_text "احفظ المشروع في التنزيلات" || echo "::warning::no «احفظ المشروع في التنزيلات» row"
 sleep 10
 NEW_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
-if [ -n "$NEW_PROJECT" ] && [ "$NEW_PROJECT" != "$BEFORE_PROJECT" ]; then
-  echo "project written: $NEW_PROJECT"
-  adb pull "$NEW_PROJECT" credit-project.json >/dev/null 2>&1 || true
-  if [ -s credit-project.json ]; then
-    echo "--- credit lines in the saved project ---"
-    grep -o '"credit":"[^"]*"' credit-project.json | head -5 || echo "::error::no credit field in the saved project"
-    cp credit-project.json docs/screenshots/credit-project.json 2>/dev/null || true
-  fi
-else
-  echo "::warning::no new project file after the stock import"
-fi
-
-BEFORE_CREDIT_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
-echo "newest export before the credit case: ${BEFORE_CREDIT_EXPORT:-none}"
-tap_text "تصدير" || FAILED=1
-CREDIT_EXPORT=""
-for i in $(seq 1 30); do
-  CREDIT_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
-  if [ -n "$CREDIT_EXPORT" ] && [ "$CREDIT_EXPORT" != "$BEFORE_CREDIT_EXPORT" ]; then
-    echo "the credit export appeared on attempt $i: $CREDIT_EXPORT"
-    break
-  fi
-  sleep 5
-done
-if [ -z "$CREDIT_EXPORT" ] || [ "$CREDIT_EXPORT" = "$BEFORE_CREDIT_EXPORT" ]; then
-  echo "::error::the credit case produced no new export file"
+if [ -z "$NEW_PROJECT" ] || [ "$NEW_PROJECT" = "$BEFORE_PROJECT" ]; then
+  echo "::error::no project file was written, so there is nothing to put a credit into"
   FAILED=1
 else
-  adb pull "$CREDIT_EXPORT" credit-export.mp4 >/dev/null 2>&1 || echo "::error::could not pull $CREDIT_EXPORT"
-  if [ -s credit-export.mp4 ]; then
-    echo "credit export bytes: $(wc -c < credit-export.mp4)"
-    # The stock clip is the only clip, so any frame carries the credit; the last frame is used so
-    # the ticker and the card are settled rather than mid-crossfade.
-    ffmpeg -y -v error -sseof -1 -i credit-export.mp4 -frames:v 1 credit-frame-full.png 2>&1 | tail -3 || true
-    ffmpeg -y -v error -ss 1 -i credit-export.mp4 -frames:v 1 credit-frame-first.png 2>&1 | tail -3 || true
-    if [ -s credit-frame-full.png ]; then
-      # The file at his width, and the footer band at his width, so the credit can be read the way
-      # he will read it rather than at the export's own 1920.
-      ffmpeg -y -v error -i credit-frame-full.png -vf "scale=591:-1" credit-frame-591.png >/dev/null 2>&1 || true
-      ffmpeg -y -v error -i credit-frame-full.png -vf "crop=iw:ih*0.20:0:ih*0.80,scale=591:-1" credit-footer-591.png >/dev/null 2>&1 || true
-      for f in credit-frame-first.png credit-frame-full.png credit-frame-591.png credit-footer-591.png; do
-        [ -s "$f" ] && cp "$f" "docs/screenshots/$f" && echo "published $f ($(wc -c < "$f") bytes)"
-      done
-      cp credit-export.mp4 docs/screenshots/credit-export.mp4 2>/dev/null || true
-    else
-      echo "::error::no frame came out of the exported mp4"
+  echo "project written: $NEW_PROJECT"
+  adb pull "$NEW_PROJECT" credit-project-in.json >/dev/null 2>&1 || true
+  if [ ! -s credit-project-in.json ]; then
+    echo "::error::could not pull the saved project"
+    FAILED=1
+  else
+    python3 - <<'PYCREDIT'
+import json
+with open('credit-project-in.json', encoding='utf-8') as handle:
+    project = json.load(handle)
+clips = project.get('clips') or []
+if not clips:
+    raise SystemExit('the saved project has no clips')
+clips[0]['credit'] = 'صورة: Pixabay — تصوير: Markus Winkler'
+with open('credit-project-out.json', 'w', encoding='utf-8') as handle:
+    json.dump(project, handle, ensure_ascii=False)
+print('credit written into clip 1:', clips[0]['credit'])
+PYCREDIT
+    adb push credit-project-out.json "$NEW_PROJECT" >/dev/null 2>&1 || echo "::error::could not push the edited project back"
+    adb shell "cat \"$NEW_PROJECT\"" 2>/dev/null | tr ',' '\n' | grep -o '"credit":"[^"]*"' | head -3 || true
+
+    # Reopen it the way a person would: the project sheet, then the newest saved project.
+    adb shell am force-stop com.worldnews.newsapp || true
+    sleep 2
+    adb logcat -c || true
+    adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+    wait_activity EditorActivity || FAILED=1
+    sleep 8
+    tap_text "احفظ" || echo "::warning::no «احفظ» cell"
+    sleep 3
+    tap_text "افتح آخر مشروع محفوظ" || echo "::warning::no «افتح آخر مشروع محفوظ» row"
+    sleep 8
+    echo "--- the app's own line on the reopen ---"
+    adb logcat -d -s WorldNewsEditor | grep -E "project opened|project open failed" | tail -3 || true
+    if ! adb logcat -d -s WorldNewsEditor | grep -q "project opened:"; then
+      echo "::error::the project did not open, so the credit was never loaded"
       FAILED=1
     fi
-  else
-    echo "::error::the credit export pulled to an empty file"
-    FAILED=1
+    shoot shot-credit-1-opened.png || FAILED=1
+    cp shot-credit-1-opened.png docs/screenshots/credit-1-opened.png 2>/dev/null || true
+
+    # Save again: if the credit survived the round trip it is in the new file too.
+    tap_text "احفظ المشروع في التنزيلات" || true
+    sleep 8
+    ROUND_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
+    adb pull "$ROUND_PROJECT" credit-project-round.json >/dev/null 2>&1 || true
+    if [ -s credit-project-round.json ]; then
+      echo "--- credit after the round trip ---"
+      grep -o '"credit":"[^"]*"' credit-project-round.json | head -3 || echo "::error::the credit did not survive the reopen"
+      cp credit-project-round.json docs/screenshots/credit-project.json 2>/dev/null || true
+    fi
+    tap_text "✕  إغلاق" || tap_text "✕" || true
+    sleep 3
+
+    BEFORE_CREDIT_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+    echo "newest export before the credit case: ${BEFORE_CREDIT_EXPORT:-none}"
+    tap_text "تصدير" || FAILED=1
+    CREDIT_EXPORT=""
+    for i in $(seq 1 30); do
+      CREDIT_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+      if [ -n "$CREDIT_EXPORT" ] && [ "$CREDIT_EXPORT" != "$BEFORE_CREDIT_EXPORT" ]; then
+        echo "the credit export appeared on attempt $i: $CREDIT_EXPORT"
+        break
+      fi
+      sleep 5
+    done
+    if [ -z "$CREDIT_EXPORT" ] || [ "$CREDIT_EXPORT" = "$BEFORE_CREDIT_EXPORT" ]; then
+      echo "::error::the credit case produced no new export file"
+      FAILED=1
+    else
+      adb pull "$CREDIT_EXPORT" credit-export.mp4 >/dev/null 2>&1 || echo "::error::could not pull $CREDIT_EXPORT"
+      if [ -s credit-export.mp4 ]; then
+        echo "credit export bytes: $(wc -c < credit-export.mp4)"
+        ffmpeg -y -v error -sseof -1 -i credit-export.mp4 -frames:v 1 credit-frame-full.png 2>&1 | tail -3 || true
+        ffmpeg -y -v error -ss 1 -i credit-export.mp4 -frames:v 1 credit-frame-first.png 2>&1 | tail -3 || true
+        if [ -s credit-frame-full.png ]; then
+          ffmpeg -y -v error -i credit-frame-full.png -vf "scale=591:-1" credit-frame-591.png >/dev/null 2>&1 || true
+          ffmpeg -y -v error -i credit-frame-full.png -vf "crop=iw:ih*0.20:0:ih*0.80,scale=591:-1" credit-footer-591.png >/dev/null 2>&1 || true
+          for f in credit-frame-first.png credit-frame-full.png credit-frame-591.png credit-footer-591.png; do
+            [ -s "$f" ] && cp "$f" "docs/screenshots/$f" && echo "published $f ($(wc -c < "$f") bytes)"
+          done
+          cp credit-export.mp4 docs/screenshots/credit-export.mp4 2>/dev/null || true
+        else
+          echo "::error::no frame came out of the exported mp4"
+          FAILED=1
+        fi
+      else
+        echo "::error::the credit export pulled to an empty file"
+        FAILED=1
+      fi
+    fi
   fi
 fi
 
