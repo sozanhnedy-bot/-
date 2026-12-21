@@ -544,21 +544,24 @@ adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|فشل التص�
 
 # ---- C. a stock picture's credit, proven in the exported file ----
 # The credit is set at the moment a stock picture becomes a clip, so the proof starts at the
-# picture: open the media sheet, switch to «صور جاهزة», search, use the first result, save the
-# project (so the credit can be read back out of the JSON), then export and take a frame out of
-# the mp4 itself. The app screen is not evidence here; the file's own pixels are.
+# picture. A fresh project, not the starter one: «صور جاهزة» is only reachable from the tool row
+# when no clip is selected, which is a real path in the app and the one a person takes to bring a
+# stock picture in. Then export and take a frame out of the mp4 itself - the file's own pixels are
+# the evidence, not the app screen.
 echo "--- C. stock credit in the exported file ---"
 adb shell wm size 1080x2400 || true
 adb shell wm density 420 || true
 adb shell settings put system font_scale 1.0 || true
-sleep 2
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
-adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reported a non-zero status"
+adb shell am start -W -n "$LAUNCHER" || echo "am start reported a non-zero status"
+sleep 6
+tap_text "فيديو جديد" || echo "::warning::no «فيديو جديد» on the home screen"
 wait_activity EditorActivity || FAILED=1
 sleep 10
+shoot shot-credit-0-new.png || FAILED=1
 tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
-sleep 3
+sleep 4
 tap_text "صور جاهزة" || echo "::warning::no «صور جاهزة» in the sheet's section strip"
 sleep 3
 shoot shot-credit-1-stock.png || FAILED=1
@@ -573,16 +576,18 @@ shoot shot-credit-2-results.png || FAILED=1
 cp shot-credit-2-results.png docs/screenshots/credit-2-results.png 2>/dev/null || true
 adb logcat -d -s WorldNewsEditor | grep -E "stock|صور" | tail -5 || true
 tap_text "استخدم الصورة" || echo "::warning::no «استخدم الصورة» on a stock row"
-sleep 12
+sleep 14
 shoot shot-credit-3-imported.png || FAILED=1
 cp shot-credit-3-imported.png docs/screenshots/credit-3-imported.png 2>/dev/null || true
 echo "--- what the app said about the picture and its credit ---"
-adb logcat -d -s WorldNewsEditor | grep -E "stock credit|stock picture|الصورة بقت مقطع" | tail -4 || true
+adb logcat -d -s WorldNewsEditor | grep -E "stock credit|stock picture|الصورة بقت مقطع|اتضافت" | tail -5 || true
 
+tap_text "✕  إغلاق" || tap_text "✕" || true
+sleep 3
 # The credit in the project file, not only on the screen.
 BEFORE_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
 tap_text "احفظ" || echo "::warning::no «احفظ» cell"
-sleep 8
+sleep 10
 NEW_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
 if [ -n "$NEW_PROJECT" ] && [ "$NEW_PROJECT" != "$BEFORE_PROJECT" ]; then
   echo "project written: $NEW_PROJECT"
@@ -596,8 +601,6 @@ else
   echo "::warning::no new project file after the stock import"
 fi
 
-tap_text "✕  إغلاق" || tap_text "✕" || true
-sleep 2
 BEFORE_CREDIT_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
 echo "newest export before the credit case: ${BEFORE_CREDIT_EXPORT:-none}"
 tap_text "تصدير" || FAILED=1
@@ -617,23 +620,15 @@ else
   adb pull "$CREDIT_EXPORT" credit-export.mp4 >/dev/null 2>&1 || echo "::error::could not pull $CREDIT_EXPORT"
   if [ -s credit-export.mp4 ]; then
     echo "credit export bytes: $(wc -c < credit-export.mp4)"
-    # The stock clip is the last one, so the frame that carries the credit is at the end of the
-    # file, not at one second in (that is still the starter clip, which has no credit).
-    ffmpeg -y -v error -sseof -1 -i credit-export.mp4 -frames:v 1 credit-frame-full.png >/dev/null 2>&1 || true
-    ffmpeg -y -v error -ss 1 -i credit-export.mp4 -frames:v 1 credit-frame-first.png >/dev/null 2>&1 || true
+    # The stock clip is the only clip, so any frame carries the credit; the last frame is used so
+    # the ticker and the card are settled rather than mid-crossfade.
+    ffmpeg -y -v error -sseof -1 -i credit-export.mp4 -frames:v 1 credit-frame-full.png 2>&1 | tail -3 || true
+    ffmpeg -y -v error -ss 1 -i credit-export.mp4 -frames:v 1 credit-frame-first.png 2>&1 | tail -3 || true
     if [ -s credit-frame-full.png ]; then
-      SIZE=$(python3 - credit-frame-full.png <<'PYSIZE'
-import struct, sys
-data = open(sys.argv[1], 'rb').read(33)
-w, h = struct.unpack('>II', data[16:24])
-print(w, h)
-PYSIZE
-)
-      echo "exported frame size: $SIZE"
-      # The file at his width, and the footer band at his width, so the credit can be read the
-      # way he will read it rather than at the export's own 1920.
+      # The file at his width, and the footer band at his width, so the credit can be read the way
+      # he will read it rather than at the export's own 1920.
       ffmpeg -y -v error -i credit-frame-full.png -vf "scale=591:-1" credit-frame-591.png >/dev/null 2>&1 || true
-      ffmpeg -y -v error -i credit-frame-full.png -vf "crop=iw:ih*0.18:0:ih*0.82,scale=591:-1" credit-footer-591.png >/dev/null 2>&1 || true
+      ffmpeg -y -v error -i credit-frame-full.png -vf "crop=iw:ih*0.20:0:ih*0.80,scale=591:-1" credit-footer-591.png >/dev/null 2>&1 || true
       for f in credit-frame-first.png credit-frame-full.png credit-frame-591.png credit-footer-591.png; do
         [ -s "$f" ] && cp "$f" "docs/screenshots/$f" && echo "published $f ($(wc -c < "$f") bytes)"
       done
