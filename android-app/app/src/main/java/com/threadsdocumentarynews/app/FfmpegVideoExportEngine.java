@@ -562,18 +562,20 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         int width = request.getWidth(), height = request.getHeight();
         java.util.List<File> files = new java.util.ArrayList<>(inputs.size());
         java.util.List<String> captions = request.getSegmentCaptions();
+        java.util.List<String> credits = request.getSegmentCredits();
         Bitmap sticker = loadSticker(request);
         try {
             for (int i = 0; i < inputs.size(); i++) {
                 checkCancelled();
                 String caption = captions != null && i < captions.size() ? captions.get(i) : null;
+                String credit = credits != null && i < credits.size() ? credits.get(i) : null;
                 Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
                 File raw = new File(work, "segment-" + i + ".raw");
                 try {
                     java.util.List<String> headlines = request.getSegmentHeadlines();
                     String headline = headlines != null && i < headlines.size() ? headlines.get(i) : null;
                     if (request.isCardVisible()) {
-                        drawOverlay(bitmap, request, 0f, caption, headline);
+                        drawOverlay(bitmap, request, 0f, caption, headline, credit);
                     }
                     if (sticker != null) drawSticker(new Canvas(bitmap), request, sticker);
                     byte[] pixels = new byte[width * height * 4];
@@ -631,7 +633,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
     }
 
     private void drawOverlay(Bitmap bitmap, VideoExportRequest request, float timeSeconds,
-            String captionOverride, String headlineOverride) throws Exception {
+            String captionOverride, String headlineOverride, String creditLine) throws Exception {
         int width = request.getWidth(), height = request.getHeight();
         float shortSide = Math.min(width, height);
         OverlayPalette palette = OverlayPalette.from(request.getColorPalette());
@@ -701,8 +703,40 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
             canvas.drawRect(footerRect, fade);
             canvas.restoreToCount(layer);
+            // The credit rides on the footer band, above the ticker. It cannot go on the picture:
+            // the window is transparent here and the video is composited behind this layer.
+            drawCredit(canvas, footerRect, creditLine, shortSide);
             canvas.restore();
 
+    }
+
+    /**
+     * The picture's credit line, on a dark pill at the trailing edge of the footer band. Sized as a
+     * fraction of the short side, because the export is 1920x1080 and he watches it in a 591-wide
+     * window: a fixed pixel size would be unreadable at his size.
+     */
+    private static void drawCredit(Canvas canvas, RectF footer, String credit, float shortSide) {
+        if (credit == null || footer == null) return;
+        String line = credit.trim();
+        if (line.isEmpty() || footer.width() <= 0 || footer.height() <= 0) return;
+        float size = shortSide * 0.030f;
+        android.text.TextPaint text = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);
+        text.setColor(Color.WHITE);
+        text.setTextSize(size);
+        text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        CharSequence shown = android.text.TextUtils.ellipsize(line, text, footer.width() * 0.62f,
+                android.text.TextUtils.TruncateAt.END);
+        float textWidth = text.measureText(shown.toString());
+        float pad = size * 0.5f;
+        float pillWidth = textWidth + pad * 2f;
+        float pillHeight = size + pad * 1.2f;
+        float right = footer.right - shortSide * 0.012f;
+        float centerY = footer.centerY();
+        RectF pill = new RectF(right - pillWidth, centerY - pillHeight / 2f, right, centerY + pillHeight / 2f);
+        Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
+        shape.setColor(Color.argb(205, 0, 0, 0));
+        canvas.drawRoundRect(pill, size * 0.4f, size * 0.4f, shape);
+        canvas.drawText(shown.toString(), pill.left + pad, pill.top + pad * 0.6f + size * 0.82f, text);
     }
 
 
