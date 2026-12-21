@@ -67,7 +67,10 @@ public final class EditorActivity extends Activity {
     // call to the worker's /stock route. A picture now comes from his own words or from his own
     // phone, and nothing else arrives on his timeline.
     // The chat is not in this list: it is a screen of its own now, not a sheet inside the editor.
-    private static final String[] SECTIONS = {"وسائط", "صوتيات", "نصوص", "تأثيرات", "فلاتر", "ضبط", "انتقالات", "قوالب", "مشروع", "صور جاهزة", "إعدادات"};
+    // The order is reachability: the sheet draws about three of these before the chevron, so the
+    // three that matter most - media, stock pictures, templates - are the three that are on screen.
+    private static final String[] SECTIONS = {"وسائط", "صور جاهزة", "قوالب", "نصوص", "صوتيات", "تأثيرات",
+            "فلاتر", "ضبط", "انتقالات", "مشروع", "إعدادات"};
     /** What each library section holds, in his own naming. Items are listed now, wired later. */
     private static final String[][] SECTION_ITEMS = {
             {"فيديو افتتاحي", "صورة غلاف", "فيديو ختامي"},
@@ -196,6 +199,10 @@ public final class EditorActivity extends Activity {
     // A new project opens on an empty stage: «مش لازم يبقى ثابت، مش عايزه... أنا عايز الشاشة
     // فاضية». The card is something he adds, never something that is there until he removes it.
     private boolean cardVisible = false;
+    /** Whether the tool row is showing its far end, so the chevron knows which way to page. */
+    private boolean atRowEnd = false;
+    /** The same, for the sheet's section strip. */
+    private boolean railAtEnd = false;
     private float timelineZoom = 1f;
     private boolean videoLocked, textLocked, audioLocked, effectsLocked;
     private boolean musicMuted;
@@ -688,7 +695,7 @@ public final class EditorActivity extends Activity {
         scrollerParams.rightMargin = dp(28);
         wrap.removeView(scroller);
         wrap.addView(scroller, scrollerParams);
-        TextView hint = new TextView(this);
+        final TextView hint = new TextView(this);
         hint.setText("\u2039");
         hint.setTextColor(GOLD);
         hint.setTextSize(18);
@@ -700,8 +707,20 @@ public final class EditorActivity extends Activity {
         // The chevron now does something: it takes the row back to its first cell. It was decoration,
         // and swiping the row back did not work reliably - so once the row sat at its tail there was
         // no way to reach «احفظ» and «قص» at all, for him or for the harness.
-        hint.setContentDescription("ارجع لأول أدوات الشريط");
-        hint.setOnClickListener(v -> scroller.fullScroll(View.FOCUS_RIGHT));
+        hint.setContentDescription("باقي الأدوات");
+        // Two-way, and it says which way it goes. It only ever took the row back to its first cell,
+        // so from the first cell the rest of the row was reachable by a swipe and nothing said so.
+        // Now it pages to the far end and, from there, back: the same control in both directions.
+        hint.setOnClickListener(v -> {
+            if (atRowEnd) {
+                scroller.fullScroll(View.FOCUS_RIGHT);
+                hint.setText("\u2039");
+            } else {
+                scroller.fullScroll(View.FOCUS_LEFT);
+                hint.setText("\u203A");
+            }
+            atRowEnd = !atRowEnd;
+        });
         wrap.addView(hint, hintParams);
         // The cells are added after this method returns, so a scroll reset posted here ran against an
         // empty row and the row opened at its tail. Reset once the layout has actually happened.
@@ -727,27 +746,39 @@ public final class EditorActivity extends Activity {
         if (clipSelected) {
             // The row scrolls and its right end is off-screen, so the cell that has to be reachable
             // without scrolling sits first: saving the project.
+            // Order is reachability, not tradition. The row shows about five cells at his width,
+            // so the five he reaches for while editing are the five that are on screen without a
+            // swipe: save, media, the card, the trim, the text. «الكارت» used to be last, which put
+            // it off the edge - he opens the editor, cannot find the card, and stops.
             cells = new String[][]{
                     {"\u21AA", "احفظ"},
-                    // «إنشاء وسائط» is here as well as in the empty row: «صور جاهزة» lives behind it,
-                    // and with a clip selected there was no way to reach a stock picture at all -
-                    // which is the state anyone editing is actually in.
                     {"\u25A6", "إنشاء وسائط"},
-                    {"\u2702", "قص"}, {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
-                    {"\u21C4", "انتقالات"}, {"\u266A", "صوتيات"}, {"\u25A4", "قوالب"},
-                    {"\u25A8", "الخلفية"}, {"T", "نصوص"}, {"\u25A9", "الكارت"}};
-            targets = new String[]{"مشروع", "وسائط", "قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب",
-                    "الخلفية", "نصوص", "الكارت"};
+                    {"\u25A9", "الكارت"},
+                    {"\u2702", "قص"},
+                    {"T", "نصوص"},
+                    {"\u266A", "صوتيات"},
+                    {"\u25A4", "قوالب"},
+                    {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
+                    {"\u21C4", "انتقالات"},
+                    {"\u25A8", "الخلفية"}};
+            targets = new String[]{"مشروع", "وسائط", "الكارت", "قص", "نصوص", "صوتيات", "قوالب",
+                    "تأثيرات", "ضبط", "انتقالات", "الخلفية"};
         } else {
             // «نصوص», «صوتيات» and «الكارت» used to be three full-width rows above this one. They are
             // cells here now, in the same order CapCut gives them: text, audio, then the card.
+            // Same rule as the clip row: what he needs before anything else sits on the visible
+            // edge, and the rest is a page away behind a chevron that says so.
             cells = new String[][]{
                     {"\u21AA", "احفظ"},
-                    {"\u25A4", "ملصقات"}, {"\u25A6", "إنشاء وسائط"}, {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
-                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"},
-                    {"T", "نصوص"}, {"\u266A", "صوتيات"}, {"\u25A9", "الكارت"}};
-            targets = new String[]{"مشروع", "التراكب", "وسائط", "الشات", "ضبط", "الخلفية",
-                    "نصوص", "صوتيات", "الكارت"};
+                    {"\u25A6", "إنشاء وسائط"},
+                    {"\u25A9", "الكارت"},
+                    {"T", "نصوص"},
+                    {"\u266A", "صوتيات"},
+                    {"\u25A4", "ملصقات"},
+                    {"\u2726", "أفكار مدعوم بالذكاء الاصطناعي"},
+                    {"\u25AD", "نسبة العرض إلى الارتفاع"}, {"\u25A8", "الخلفية"}};
+            targets = new String[]{"مشروع", "وسائط", "الكارت", "نصوص", "صوتيات", "التراكب", "الشات",
+                    "ضبط", "الخلفية"};
         }
         for (int t = 0; t < cells.length; t++) {
             final String section = targets[t];
@@ -1052,12 +1083,27 @@ public final class EditorActivity extends Activity {
         railRow.setOrientation(LinearLayout.HORIZONTAL);
         railRow.setGravity(android.view.Gravity.CENTER_VERTICAL);
         railRow.addView(railScroll, new LinearLayout.LayoutParams(0, dp(38), 1f));
-        TextView railHint = new TextView(this);
+        // It was decoration: a chevron with no click, so the sections past the third were
+        // unreachable except by a swipe nobody knew to make - «صور جاهزة» sat tenth of eleven and
+        // he would have gone looking for stock pictures and stopped at «نصوص».
+        final TextView railHint = new TextView(this);
         railHint.setText("\u2039");
         railHint.setTextColor(GOLD);
         railHint.setTextSize(18);
         railHint.setGravity(android.view.Gravity.CENTER);
-        railRow.addView(railHint, new LinearLayout.LayoutParams(dp(18), dp(38)));
+        railHint.setBackground(round(CHROME, 8));
+        railHint.setContentDescription("باقي الأقسام");
+        railHint.setOnClickListener(v -> {
+            if (railAtEnd) {
+                railScroll.fullScroll(View.FOCUS_RIGHT);
+                railHint.setText("\u2039");
+            } else {
+                railScroll.fullScroll(View.FOCUS_LEFT);
+                railHint.setText("\u203A");
+            }
+            railAtEnd = !railAtEnd;
+        });
+        railRow.addView(railHint, new LinearLayout.LayoutParams(dp(26), dp(38)));
         panel.addView(railRow, new LinearLayout.LayoutParams(-1, dp(38)));
 
         LinearLayout body = new LinearLayout(this);
