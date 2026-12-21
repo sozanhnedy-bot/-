@@ -69,6 +69,8 @@ public final class VideoExportRequest {
     private List<String> segmentCaptions;
     /** One headline per segment, so different clips can carry different text. Null means one for all. */
     private List<String> segmentHeadlines;
+    /** The picture's credit line per segment. A stock photo without it ships under his name. */
+    private List<String> segmentCredits;
     /** Per-clip values, one entry per media URI, or null when every clip uses the defaults. */
     private final List<ClipSpec> clipSpecs;
 
@@ -141,6 +143,7 @@ public final class VideoExportRequest {
         this.cardVisible = true;
         this.segmentCaptions = null;
         this.segmentHeadlines = null;
+        this.segmentCredits = null;
     }
 
     private VideoExportRequest(VideoExportRequest base, Uri stickerUri, float x, float y, float scale) {
@@ -166,8 +169,10 @@ public final class VideoExportRequest {
         this.cardVisible = base.cardVisible;
         this.segmentCaptions = base.segmentCaptions;
         this.segmentHeadlines = base.segmentHeadlines;
+        this.segmentCredits = base.segmentCredits;
         this.segmentCaptions = base.segmentCaptions;
         this.segmentHeadlines = base.segmentHeadlines;
+        this.segmentCredits = base.segmentCredits;
     }
 
     private VideoExportRequest(VideoExportRequest base, List<String> segmentCaptions, List<String> segmentHeadlines) {
@@ -193,6 +198,7 @@ public final class VideoExportRequest {
         this.cardVisible = base.cardVisible;
         this.segmentCaptions = segmentCaptions;
         this.segmentHeadlines = segmentHeadlines;
+        this.segmentCredits = base.segmentCredits;
     }
 
     /** The same request with a caption per segment, so the text can change clip by clip. */
@@ -204,8 +210,16 @@ public final class VideoExportRequest {
         return new VideoExportRequest(this, this.segmentCaptions, headlines);
     }
 
+    /** The same request with a credit line per segment, carried into the rendered card. */
+    public VideoExportRequest withSegmentCredits(List<String> credits) {
+        VideoExportRequest copy = new VideoExportRequest(this, this.segmentCaptions, this.segmentHeadlines);
+        copy.segmentCredits = credits;
+        return copy;
+    }
+
     public List<String> getSegmentCaptions() { return segmentCaptions; }
     public List<String> getSegmentHeadlines() { return segmentHeadlines; }
+    public List<String> getSegmentCredits() { return segmentCredits; }
 
     private VideoExportRequest(VideoExportRequest base, long transitionMs) {
         this.mediaUris = base.mediaUris;
@@ -366,6 +380,7 @@ public final class VideoExportRequest {
         this.cardVisible = base.cardVisible;
         this.segmentCaptions = base.segmentCaptions;
         this.segmentHeadlines = base.segmentHeadlines;
+        this.segmentCredits = base.segmentCredits;
         this.blendUri = base.blendUri;
         this.blendMode = base.blendMode;
         this.blendOpacity = base.blendOpacity;
