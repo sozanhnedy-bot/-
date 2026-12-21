@@ -563,6 +563,10 @@ shoot shot-credit-0-new.png || FAILED=1
 # path a person takes to start a piece from a stock picture.
 tap_text "قص" || echo "::warning::no «قص» cell in the tool row"
 sleep 3
+# The trim row scrolls and «حذف المقطع» is its last entry, so it starts off-screen: find_text only
+# sees what is drawn. Two swipes bring the end of the row in, the same way a thumb would.
+for _ in 1 2; do adb shell input swipe 950 2085 200 2085 400 || true; sleep 1; done
+sleep 2
 tap_text "حذف المقطع" || echo "::warning::no «حذف المقطع» row"
 sleep 4
 shoot shot-credit-0b-empty.png || FAILED=1
