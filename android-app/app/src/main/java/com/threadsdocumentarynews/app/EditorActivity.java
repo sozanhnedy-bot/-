@@ -156,6 +156,8 @@ public final class EditorActivity extends Activity {
     private final List<Float> clipZooms = new ArrayList<>();
     private final List<String> clipFilters = new ArrayList<>();
     private final List<String> clipCaptions = new ArrayList<>();
+    /** The picture's credit line, per clip. A stock photo without it leaves under his name. */
+    private final List<String> clipCredits = new ArrayList<>();
     private final List<String> clipHeadlines = new ArrayList<>();
     private Uri narrationUri, musicUri;
     private Uri stickerUri;
@@ -2152,6 +2154,9 @@ public final class EditorActivity extends Activity {
                 updateLibrary();
                 updateTimeReadout();
                 showClip(selectedClip);
+                if (selectedClip < clipCredits.size()) {
+                    clipCredits.set(selectedClip, creditLine == null ? "" : creditLine);
+                }
                 status("الصورة بقت مقطع. الحقوق: " + creditLine);
             });
         }).start();
@@ -2443,6 +2448,7 @@ public final class EditorActivity extends Activity {
             c.put("saturation", i < clipSaturation.size() ? (double) clipSaturation.get(i).floatValue() : 0.0);
             c.put("filter", i < clipFilters.size() ? String.valueOf(clipFilters.get(i)) : "الأصلي");
             c.put("caption", i < clipCaptions.size() ? String.valueOf(clipCaptions.get(i)) : "");
+            c.put("credit", i < clipCredits.size() ? String.valueOf(clipCredits.get(i)) : "");
             c.put("headline", i < clipHeadlines.size() ? String.valueOf(clipHeadlines.get(i)) : "");
             list.put(c);
         }
@@ -2559,6 +2565,7 @@ public final class EditorActivity extends Activity {
         clipSaturation.clear();
         clipFilters.clear();
         clipCaptions.clear();
+        clipCredits.clear();
         clipHeadlines.clear();
         int missing = 0;
         if (list != null) {
@@ -2585,6 +2592,7 @@ public final class EditorActivity extends Activity {
                 clipSaturation.add((float) c.optDouble("saturation", 0.0));
                 clipFilters.add(c.optString("filter", "الأصلي"));
                 clipCaptions.add(c.optString("caption", ""));
+                clipCredits.add(c.optString("credit", ""));
                 clipHeadlines.add(c.optString("headline", ""));
             }
         }
@@ -3493,6 +3501,7 @@ public final class EditorActivity extends Activity {
         clipWarmth.add(0f);
         clipCaptions.add("");
         clipHeadlines.add("");
+        clipCredits.add("");
     }
 
     /** Safety net: pad every per-clip list up to the media list before anything reads them. */
@@ -3511,6 +3520,7 @@ public final class EditorActivity extends Activity {
         while (clipWarmth.size() < size) clipWarmth.add(0f);
         while (clipCaptions.size() < size) clipCaptions.add("");
         while (clipHeadlines.size() < size) clipHeadlines.add("");
+        while (clipCredits.size() < size) clipCredits.add("");
         while (clipPanX.size() < size) clipPanX.add(0f);
         while (clipPanY.size() < size) clipPanY.add(0f);
     }
@@ -3840,6 +3850,7 @@ public final class EditorActivity extends Activity {
                 .withTransition(transitionMs)
                 .withSegmentCaptions(new ArrayList<>(clipCaptions))
                 .withSegmentHeadlines(new ArrayList<>(clipHeadlines))
+                .withSegmentCredits(new ArrayList<>(clipCredits))
                 .withCardVisible(cardVisible)
                 .withSticker(stickerUri, stickerX, stickerY, stickerScale)
                 .withBlend(blendLayerClip >= 0 && blendLayerClip < clips.size()
@@ -5170,6 +5181,7 @@ public final class EditorActivity extends Activity {
         if (selectedClip < clipZooms.size()) clipZooms.remove(selectedClip);
         if (selectedClip < clipFilters.size()) clipFilters.remove(selectedClip);
         if (selectedClip < clipCaptions.size()) clipCaptions.remove(selectedClip);
+        if (selectedClip < clipCredits.size()) clipCredits.remove(selectedClip);
         if (selectedClip < clipHeadlines.size()) clipHeadlines.remove(selectedClip);
         selectedClip = -1;
         renderClips();
@@ -5196,6 +5208,7 @@ public final class EditorActivity extends Activity {
         java.util.Collections.swap(clipZooms, from, to);
         java.util.Collections.swap(clipFilters, from, to);
         java.util.Collections.swap(clipCaptions, from, to);
+        java.util.Collections.swap(clipCredits, from, to);
         java.util.Collections.swap(clipHeadlines, from, to);
         selectedClip = to;
         renderClips();
@@ -5289,7 +5302,7 @@ public final class EditorActivity extends Activity {
             // The background is painted, so the picture only shows inside the card's window: his
             // reference frames the video in the card, it does not run edge to edge behind it.
             CardPainter.paint(canvas, outputW, outputH, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, true);
+                    CardPainter.NAVY_WHITE_RED, 0L, true, shownCredit());
             drawSticker(canvas);
             canvas.restore();
             // The player is moved into the card's own photo window instead of filling the frame:
@@ -5367,6 +5380,11 @@ public final class EditorActivity extends Activity {
     }
 
     /** A small still of the card itself, for its tile on the strip. */
+    /** The credit line of the clip on screen, or empty when it has none. */
+    private String shownCredit() {
+        return selectedClip >= 0 && selectedClip < clipCredits.size() ? clipCredits.get(selectedClip) : "";
+    }
+
     private android.graphics.Bitmap cardThumbnail(int width, int height) {
         if (width <= 0 || height <= 0) return null;
         try {
@@ -5378,7 +5396,7 @@ public final class EditorActivity extends Activity {
             String shownHeadline = selectedClip >= 0 && selectedClip < clipHeadlines.size()
                     && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
             CardPainter.paint(canvas, width, height, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, false);
+                    CardPainter.NAVY_WHITE_RED, 0L, false, shownCredit());
             return bitmap;
         } catch (Exception error) {
             return null;
@@ -5424,7 +5442,7 @@ public final class EditorActivity extends Activity {
         EditorCardOverlay() { super(false); }
         @Override public void onDraw(Canvas canvas, long presentationTimeUs) {
             CardPainter.paint(canvas, canvas.getWidth(), canvas.getHeight(), headline, caption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, presentationTimeUs, false);
+                    CardPainter.NAVY_WHITE_RED, presentationTimeUs, false, shownCredit());
             // The overlay layer travels through this path too: a sticker that shows in the preview
             // and is missing from the exported file is the one failure he would call a lie.
             if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
