@@ -729,10 +729,14 @@ public final class EditorActivity extends Activity {
             // without scrolling sits first: saving the project.
             cells = new String[][]{
                     {"\u21AA", "احفظ"},
+                    // «إنشاء وسائط» is here as well as in the empty row: «صور جاهزة» lives behind it,
+                    // and with a clip selected there was no way to reach a stock picture at all -
+                    // which is the state anyone editing is actually in.
+                    {"\u25A6", "إنشاء وسائط"},
                     {"\u2702", "قص"}, {"\u25D0", "فلاتر"}, {"\u2692", "ضبط"},
                     {"\u21C4", "انتقالات"}, {"\u266A", "صوتيات"}, {"\u25A4", "قوالب"},
                     {"\u25A8", "الخلفية"}, {"T", "نصوص"}, {"\u25A9", "الكارت"}};
-            targets = new String[]{"مشروع", "قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب",
+            targets = new String[]{"مشروع", "وسائط", "قص", "تأثيرات", "ضبط", "انتقالات", "صوتيات", "قوالب",
                     "الخلفية", "نصوص", "الكارت"};
         } else {
             // «نصوص», «صوتيات» and «الكارت» used to be three full-width rows above this one. They are
