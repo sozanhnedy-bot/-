@@ -59,7 +59,14 @@ public final class CardPainter {
 
     public static void paint(Canvas canvas, int width, int height, String headline, String caption,
             String ticker, boolean breaking, int[] palette, long timeUs) {
-        paint(canvas, width, height, headline, caption, ticker, breaking, palette, timeUs, true);
+        paint(canvas, width, height, headline, caption, ticker, breaking, palette, timeUs, true, "");
+    }
+
+    /** The same card with the picture's credit line, drawn on the picture itself. */
+    public static void paint(Canvas canvas, int width, int height, String headline, String caption,
+            String ticker, boolean breaking, int[] palette, long timeUs, boolean withBackground) {
+        paint(canvas, width, height, headline, caption, ticker, breaking, palette, timeUs,
+                withBackground, "");
     }
 
     /**
@@ -81,9 +88,16 @@ public final class CardPainter {
                 cardLayout.photoRight, cardLayout.photoBottom);
     }
 
-    /** withBackground=false leaves the frame clear so a video underneath shows through the window. */
+    /**
+     * withBackground=false leaves the frame clear so a video underneath shows through the window.
+     *
+     * credit is the picture's own credit line. It is drawn ON the picture, bottom corner, because a
+     * credit that lives in a status line or a panel does not travel with the exported file - and a
+     * stock photo that leaves this app with no credit on it goes out under his name.
+     */
     public static void paint(Canvas canvas, int width, int height, String headline, String caption,
-            String ticker, boolean breaking, int[] palette, long timeUs, boolean withBackground) {
+            String ticker, boolean breaking, int[] palette, long timeUs, boolean withBackground,
+            String credit) {
         if (width <= 0 || height <= 0) return;
         int background = palette[0], card = palette[1], ink = palette[2];
         int accent = palette[3], footer = palette[4], soft = palette[5];
@@ -180,7 +194,41 @@ public final class CardPainter {
         fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         canvas.drawRect(footerRect, fade);
         canvas.restoreToCount(layer);
+        // The credit goes in the footer band, on top of the ticker, NOT inside the picture window:
+        // the window is punched transparent and the video is composited underneath it, so anything
+        // drawn in the window is covered by the picture in the exported file.
+        drawCredit(canvas, footerRect, credit, s);
         canvas.restore();
+    }
+
+    /**
+     * The credit, on a dark pill at the trailing edge of the footer band so it reads over a bright
+     * frame and a dark one, and so it survives the export: the picture window is transparent and the
+     * video is composited behind it, which is why the credit cannot live on the picture itself.
+     * Sized as a fraction of the short side - the export is 1920x1080 and he watches it in a 591-wide
+     * window, so a fixed pixel size would be unreadable at his size.
+     */
+    private static void drawCredit(Canvas canvas, RectF footer, String credit, float s) {
+        if (credit == null || footer == null) return;
+        String line = credit.trim();
+        if (line.isEmpty() || footer.width() <= 0 || footer.height() <= 0) return;
+        float size = s * 0.030f;
+        TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        text.setColor(Color.WHITE);
+        text.setTextSize(size);
+        text.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        CharSequence shown = TextUtils.ellipsize(line, text, footer.width() * 0.62f, TextUtils.TruncateAt.END);
+        float textWidth = text.measureText(shown.toString());
+        float pad = size * 0.5f;
+        float pillWidth = textWidth + pad * 2f;
+        float pillHeight = size + pad * 1.2f;
+        float right = footer.right - s * 0.012f;
+        float centerY = footer.centerY();
+        RectF pill = new RectF(right - pillWidth, centerY - pillHeight / 2f, right, centerY + pillHeight / 2f);
+        Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
+        shape.setColor(Color.argb(205, 0, 0, 0));
+        canvas.drawRoundRect(pill, size * 0.4f, size * 0.4f, shape);
+        canvas.drawText(shown.toString(), pill.left + pad, pill.top + pad * 0.6f + size * 0.82f, text);
     }
 
     private static void drawText(Canvas canvas, String value, float x, float y, float maxWidth,
