@@ -2157,6 +2157,8 @@ public final class EditorActivity extends Activity {
                 if (selectedClip < clipCredits.size()) {
                     clipCredits.set(selectedClip, creditLine == null ? "" : creditLine);
                 }
+                android.util.Log.i("WorldNewsEditor", "stock credit: clip " + selectedClip
+                        + " credit=\"" + (creditLine == null ? "" : creditLine) + "\"");
                 status("الصورة بقت مقطع. الحقوق: " + creditLine);
             });
         }).start();
