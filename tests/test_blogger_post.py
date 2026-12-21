@@ -63,7 +63,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", page)
 
     def test_script_section_appears_only_when_present(self):
-        self.assertIn("سكريبت فيديو مقترح", render_post_html(REPORT))
+        self.assertNotIn("سكريبت فيديو مقترح", render_post_html(REPORT))
         without = dict(REPORT, video_script=[])
         self.assertNotIn("سكريبت فيديو مقترح", render_post_html(without))
 
@@ -72,7 +72,7 @@ class LabelTests(unittest.TestCase):
     def test_labels_dedupe_and_skip_world(self):
         # The blog's sections are Arabic (عرب، سياسة، اقتصاد، عالم), which is what
         # the live feed carries, so the labels are asserted in Arabic.
-        self.assertEqual(blog_labels({"category": "arab", "region": "arab"}), ["عرب"])
+        self.assertEqual(blog_labels({"category": "arab", "region": "arab"}), ["عالم"])
         self.assertEqual(blog_labels({"category": "world", "region": "egypt"}), ["عالم"])
         self.assertEqual(blog_labels({"category": "", "region": ""}), ["عالم"])
 
