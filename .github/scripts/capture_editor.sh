@@ -558,18 +558,8 @@ adb shell am start -W -n "$LAUNCHER" --ez starter true || echo "am start reporte
 wait_activity EditorActivity || FAILED=1
 sleep 10
 shoot shot-credit-0-new.png || FAILED=1
-# «إنشاء وسائط» only exists in the tool row when no clip is selected, and the editor always opens
-# with one. Emptying the timeline with the app's own «حذف المقطع» brings the row back - the same
-# path a person takes to start a piece from a stock picture.
-tap_text "قص" || echo "::warning::no «قص» cell in the tool row"
-sleep 3
-# The trim row scrolls and «حذف المقطع» is its last entry, so it starts off-screen: find_text only
-# sees what is drawn. Two swipes bring the end of the row in, the same way a thumb would.
-for _ in 1 2; do adb shell input swipe 950 2085 200 2085 400 || true; sleep 1; done
-sleep 2
-tap_text "حذف المقطع" || echo "::warning::no «حذف المقطع» row"
-sleep 4
-shoot shot-credit-0b-empty.png || FAILED=1
+# «إنشاء وسائط» is in the tool row in both states now, so the stock picture comes in the way a
+# person with clips on the timeline brings one in: no emptying the project first.
 tap_text "إنشاء وسائط" || echo "::warning::no «إنشاء وسائط» cell in the tool row"
 sleep 4
 tap_text "صور جاهزة" || echo "::warning::no «صور جاهزة» in the sheet's section strip"
