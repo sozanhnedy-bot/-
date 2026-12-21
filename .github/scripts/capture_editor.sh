@@ -559,7 +559,13 @@ wait_activity EditorActivity || FAILED=1
 sleep 10
 shoot shot-credit-0-new.png || FAILED=1
 
-# Save the starter project, so there is a real file to put the credit into.
+# The card is off until «الكارت» is opened, and the credit rides on the card: without this the
+# export is the bare picture, which is exactly what the first attempt measured (402 KB, no card).
+tap_text "الكارت" || echo "::warning::no «الكارت» cell in the tool row"
+sleep 4
+shoot shot-credit-0b-card.png || FAILED=1
+
+# Save the starter project, so there is a real file to work from.
 BEFORE_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
 tap_text "احفظ" || echo "::warning::no «احفظ» cell in the tool row"
 sleep 3
@@ -588,8 +594,12 @@ with open('credit-project-out.json', 'w', encoding='utf-8') as handle:
     json.dump(project, handle, ensure_ascii=False)
 print('credit written into clip 1:', clips[0]['credit'])
 PYCREDIT
-    adb push credit-project-out.json "$NEW_PROJECT" >/dev/null 2>&1 || echo "::error::could not push the edited project back"
-    adb shell "cat \"$NEW_PROJECT\"" 2>/dev/null | tr ',' '\n' | grep -o '"credit":"[^"]*"' | head -3 || true
+    # A new file, not an overwrite: a name the storage layer has never seen is indexed on write and
+    # becomes the newest project, which is the one «افتح آخر مشروع محفوظ» reads. Overwriting the
+    # app's own file left it picking something else, and the credit never loaded.
+    NEW_NAME="/sdcard/Download/World News/مشروع-20991231-2359.json"
+    adb push credit-project-out.json "$NEW_NAME" >/dev/null 2>&1 || echo "::error::could not push the credit project"
+    adb shell ls -l "/sdcard/Download/World News" 2>/dev/null | tail -4 || true
 
     # Reopen it the way a person would: the project sheet, then the newest saved project.
     adb shell am force-stop com.worldnews.newsapp || true
