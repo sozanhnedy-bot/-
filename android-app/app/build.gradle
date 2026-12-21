@@ -52,10 +52,11 @@ android {
         applicationId 'com.worldnews.newsapp'
         minSdk 24
         targetSdk 35
-        // Bumped so the release build installs over the debug build already on his phone: same key,
-        // so no uninstall and no lost projects.
-        versionCode 15
-        versionName '1.7.2'
+        // Bumped so the release build installs over the build already on his phone: same key, so no
+        // uninstall and no lost projects. 1.7.3 rather than another 1.7.2 because two builds with
+        // the same version name in his app list means he cannot tell which one he is running.
+        versionCode 16
+        versionName '1.7.3'
         ndk { abiFilters 'arm64-v8a' }
         buildConfigField 'String', 'FIREBASE_API_KEY', asBuildConfigString(firebaseValue('firebase.apiKey', 'FIREBASE_API_KEY'))
         buildConfigField 'String', 'FIREBASE_APP_ID', asBuildConfigString(firebaseValue('firebase.appId', 'FIREBASE_APP_ID'))
@@ -65,6 +66,14 @@ android {
         manifestPlaceholders = [
             firebaseAppCheckDebugToken: firebaseValue('firebase.debugToken', 'FIREBASE_DEBUG_TOKEN')
         ]
+    }
+
+    // Lint's own dependencies are resolved from Maven Central at release-build time, and a shared
+    // runner that is rate-limited (HTTP 429 on groovy and httpclient) fails the whole release build
+    // on a task that only analyses code. It happened on run #320 and cost a re-run; the compile is
+    // already proven by the debug build of the same commit, and lint still runs on demand.
+    lint {
+        checkReleaseBuilds = false
     }
 
     buildTypes {
