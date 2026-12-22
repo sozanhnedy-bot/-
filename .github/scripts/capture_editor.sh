@@ -678,6 +678,32 @@ PYCREDIT
   fi
 fi
 
+# ---- D. the template strip ----
+# Eight cards in one row, each drawn by the engine that writes the export. The frame is the proof:
+# if the chips are blank, the strip is a row of empty boxes and the chat has nothing to pick.
+echo "--- D. the template strip ---"
+adb shell wm size 1080x2400 || true
+adb shell wm density 420 || true
+adb shell settings put system font_scale 1.0 || true
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 10
+# «قوالب» is the seventh cell of the tool row, so the chevron pages the row to its far end first.
+for _ in 1 2 3 4; do
+  if texts 2>/dev/null | grep -q "قوالب"; then break; fi
+  tap_text "‹" >/dev/null 2>&1 || true
+  sleep 2
+done
+tap_text "قوالب" || echo "::warning::no «قوالب» cell in the tool row"
+sleep 8
+shoot shot-template-strip.png || FAILED=1
+cp shot-template-strip.png docs/screenshots/template-strip.png 2>/dev/null || true
+echo "--- what the strip shows ---"
+texts 2>/dev/null | head -30 || true
+adb logcat -d -s WorldNewsEditor | grep -E "template chip" | tail -4 || true
+
 # ---- the picker, once the app's own export is in the gallery ----
 echo "--- the picker ---"
 adb shell input keyevent KEYCODE_BACK || true
