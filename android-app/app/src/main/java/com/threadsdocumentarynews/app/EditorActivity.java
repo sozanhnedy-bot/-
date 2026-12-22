@@ -1061,12 +1061,15 @@ public final class EditorActivity extends Activity {
     private android.view.View buildTemplateStrip() {
         android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
         scroll.setHorizontalScrollBarEnabled(false);
+        // Two rows of four, not one long row: "several templates at once" only means anything if
+        // he can see them at once, and a single row at his width showed two chips and a scroll.
         LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(0, dp(2), 0, dp(2));
+        LinearLayout currentRow = null;
         final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
         final ImageView[] chips = new ImageView[8];
-        final int chipW = dp(150), chipH = dp(84);
+        final int chipW = dp(104), chipH = dp(58);
         for (int i = 0; i < 8; i++) {
             final int palette = i / 2;
             final boolean breaking = (i % 2) == 1;
@@ -1093,7 +1096,12 @@ public final class EditorActivity extends Activity {
                 showSection("قوالب");
             });
             chips[i] = chip;
-            row.addView(column, new LinearLayout.LayoutParams(-2, -2));
+            if (i % 4 == 0) {
+                currentRow = new LinearLayout(this);
+                currentRow.setOrientation(LinearLayout.HORIZONTAL);
+                row.addView(currentRow, new LinearLayout.LayoutParams(-2, -2));
+            }
+            currentRow.addView(column, new LinearLayout.LayoutParams(-2, -2));
         }
         scroll.addView(row);
         // One at a time on a worker: eight full-size cards at once would be eight 1920x1080
@@ -1104,8 +1112,12 @@ public final class EditorActivity extends Activity {
             for (int i = 0; i < 8; i++) {
                 final int index = i;
                 try {
+                    ArrayList<Uri> placeholder = new ArrayList<>(clips);
+                    if (placeholder.isEmpty()) {
+                        placeholder.add(Uri.fromFile(new File(getCacheDir(), "template-preview.png")));
+                    }
                     VideoExportRequest preview = new VideoExportRequest(
-                            new ArrayList<Uri>(), null, null, head, lower, tick,
+                            placeholder, null, null, head, lower, tick,
                             new File(getCacheDir(), "template-preview.mp4"), width, height,
                             defaultClipSeconds, musicGain, (i % 2) == 1, i / 2);
                     android.graphics.Bitmap still =
