@@ -632,7 +632,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                         cx + stickerWidth / 2f, cy + stickerHeight / 2f), paint);
     }
 
-    private void drawOverlay(Bitmap bitmap, VideoExportRequest request, float timeSeconds,
+    private static void drawOverlay(Bitmap bitmap, VideoExportRequest request, float timeSeconds,
             String captionOverride, String headlineOverride, String creditLine) throws Exception {
         int width = request.getWidth(), height = request.getHeight();
         float shortSide = Math.min(width, height);
@@ -720,6 +720,19 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
      * roughly 15px in his 591-wide window - the weight of the ticker, the smallest thing already
      * readable there.
      */
+    /**
+     * The card this request would draw, as a bitmap - the same code, the same geometry, the same
+     * colours that end up in the exported file. The template strip renders its thumbnails through
+     * this so a chip cannot disagree with the export: it is not an imitation of the card, it is the
+     * card, drawn at export size and then scaled down for the screen.
+     */
+    public static Bitmap renderCardStill(VideoExportRequest request, String caption, String headline,
+            String credit) throws Exception {
+        Bitmap bitmap = Bitmap.createBitmap(request.getWidth(), request.getHeight(), Bitmap.Config.ARGB_8888);
+        drawOverlay(bitmap, request, 0f, caption, headline, credit);
+        return bitmap;
+    }
+
     private static void drawCredit(Canvas canvas, CardLayout card, int ink, String credit, float shortSide) {
         if (credit == null || card == null) return;
         String line = credit.trim();
@@ -736,7 +749,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
     }
 
     /** Headline and source line: bottom-anchored above the footer in 9:16, centred in 16:9. */
-    private void drawCardText(Canvas canvas, VideoExportRequest request, CardLayout card, OverlayPalette palette,
+    private static void drawCardText(Canvas canvas, VideoExportRequest request, CardLayout card, OverlayPalette palette,
             String captionOverride, String headlineOverride) {
         String headline = headlineOverride != null && !headlineOverride.trim().isEmpty()
                 ? headlineOverride.trim()
@@ -766,7 +779,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
      * One measured geometry, used by both the overlay hole and the padded clip. The text is
      * measured here so the photo window can grow into the space a short headline leaves.
      */
-    private CardLayout cardFor(VideoExportRequest request) {
+    private static CardLayout cardFor(VideoExportRequest request) {
         CardLayout base = CardLayout.of(request.getWidth(), request.getHeight());
         String headline = request.getHeadline().trim().isEmpty() ? "أخبار العالم" : request.getHeadline();
         StaticLayout head = buildLayout(headline, base.textWidth(), base.headlineSize, base.headlineMaxLines, 0);
@@ -777,7 +790,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 head.getHeight(), cap == null ? 0f : cap.getHeight());
     }
 
-    private StaticLayout buildLayout(String value, float maxWidth, float textSize, int maxLines, int color) {
+    private static StaticLayout buildLayout(String value, float maxWidth, float textSize, int maxLines, int color) {
         TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setColor(color);
         textPaint.setTextSize(textSize);
@@ -826,7 +839,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         return matcher.find() ? Double.parseDouble(matcher.group(1)) : Double.NaN;
     }
 
-    private void drawPulseCircles(Canvas canvas, float timeSeconds, int width, int height, float shortSide) {
+    private static void drawPulseCircles(Canvas canvas, float timeSeconds, int width, int height, float shortSide) {
         Paint pulse = new Paint(Paint.ANTI_ALIAS_FLAG);
         pulse.setStyle(Paint.Style.STROKE);
         pulse.setStrokeWidth(Math.max(2f, shortSide * 0.003f));
@@ -857,7 +870,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         }
     }
 
-    private void drawText(Canvas canvas, String value, float x, float y, float maxWidth,
+    private static void drawText(Canvas canvas, String value, float x, float y, float maxWidth,
             float textSize, int maxLines, int color) {
         TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         textPaint.setColor(color);
