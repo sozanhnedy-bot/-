@@ -1069,10 +1069,11 @@ public final class EditorActivity extends Activity {
         LinearLayout currentRow = null;
         final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
         final ImageView[] chips = new ImageView[8];
-        // Four across, sized so four fit the sheet at his width without a scroll: 88dp plus its
-        // padding is 96, and four of those is 384 inside the sheet's ~410. At 104 only three fitted
-        // and the last two chips sat off the edge, which is the same "several at once" problem.
-        final int chipW = dp(88), chipH = dp(50);
+        // Three across, and the width is measured from the pixels rather than guessed: four at 96dp
+        // still ran off the sheet's left edge (the frame showed the first column cut in half), and
+        // the sheet's content is about 340dp wide. Three at 108 is 324 and fits with room.
+        final int chipW = dp(100), chipH = dp(56);
+        final int perRow = 3;
         for (int i = 0; i < 8; i++) {
             final int palette = i / 2;
             final boolean breaking = (i % 2) == 1;
@@ -1099,7 +1100,7 @@ public final class EditorActivity extends Activity {
                 showSection("قوالب");
             });
             chips[i] = chip;
-            if (i % 4 == 0) {
+            if (i % perRow == 0) {
                 currentRow = new LinearLayout(this);
                 currentRow.setOrientation(LinearLayout.HORIZONTAL);
                 row.addView(currentRow, new LinearLayout.LayoutParams(-2, -2));
