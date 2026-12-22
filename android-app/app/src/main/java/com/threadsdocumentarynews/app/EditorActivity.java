@@ -1049,6 +1049,76 @@ public final class EditorActivity extends Activity {
         return bar;
     }
 
+    /**
+     * The template strip: eight cards he can see and compare at once, the four palettes crossed with
+     * breaking on and off. Each chip is drawn by FfmpegVideoExportEngine.renderCardStill - the same
+     * code that writes the exported file - at export size and then scaled down, so the chip is the
+     * export's own pixels rather than a drawing of them. Tapping one applies it.
+     */
+    private android.view.View buildTemplateStrip() {
+        android.widget.HorizontalScrollView scroll = new android.widget.HorizontalScrollView(this);
+        scroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(0, dp(2), 0, dp(2));
+        final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
+        final ImageView[] chips = new ImageView[8];
+        final int chipW = dp(150), chipH = dp(84);
+        for (int i = 0; i < 8; i++) {
+            final int palette = i / 2;
+            final boolean breaking = (i % 2) == 1;
+            LinearLayout column = new LinearLayout(this);
+            column.setOrientation(LinearLayout.VERTICAL);
+            column.setGravity(Gravity.CENTER_HORIZONTAL);
+            column.setPadding(dp(3), dp(3), dp(3), dp(3));
+            column.setBackground(round(paletteIndex == palette && breakingNews == breaking ? GOLD : INERT, 9));
+            ImageView chip = new ImageView(this);
+            chip.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            column.addView(chip, new LinearLayout.LayoutParams(chipW, chipH));
+            TextView label = new TextView(this);
+            label.setText(names[palette] + (breaking ? " · عاجل" : ""));
+            label.setTextSize(10);
+            label.setTextColor(MUTED);
+            label.setGravity(Gravity.CENTER);
+            label.setMaxLines(2);
+            column.addView(label, new LinearLayout.LayoutParams(chipW, -2));
+            column.setOnClickListener(v -> {
+                paletteIndex = palette;
+                breakingNews = breaking;
+                status("القالب بقى «" + names[palette] + (breaking ? " · عاجل" : "") + "».");
+                if (cardOverlay != null) cardOverlay.invalidate();
+                showSection("قوالب");
+            });
+            chips[i] = chip;
+            row.addView(column, new LinearLayout.LayoutParams(-2, -2));
+        }
+        scroll.addView(row);
+        // One at a time on a worker: eight full-size cards at once would be eight 1920x1080
+        // bitmaps in memory, and the export size is the only size that draws the card honestly.
+        final int width = outputW, height = outputH;
+        final String head = headline, lower = lowerThird, tick = ticker;
+        new Thread(() -> {
+            for (int i = 0; i < 8; i++) {
+                final int index = i;
+                try {
+                    VideoExportRequest preview = new VideoExportRequest(
+                            new ArrayList<Uri>(), null, null, head, lower, tick,
+                            new File(getCacheDir(), "template-preview.mp4"), width, height,
+                            defaultClipSeconds, musicGain, (i % 2) == 1, i / 2);
+                    Bitmap still = FfmpegVideoExportEngine.renderCardStill(preview, lower, head, "");
+                    final Bitmap small = Bitmap.createScaledBitmap(still, chipW, chipH, true);
+                    still.recycle();
+                    runOnUiThread(() -> {
+                        if (chips[index] != null) chips[index].setImageBitmap(small);
+                    });
+                } catch (Throwable error) {
+                    android.util.Log.i("WorldNewsEditor", "template chip " + index + " failed: " + error);
+                }
+            }
+        }).start();
+        return scroll;
+    }
+
     private LinearLayout buildLibrary(String wanted) {
         LinearLayout panel = card();
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -1392,15 +1462,10 @@ public final class EditorActivity extends Activity {
             addPickRow("0.6 ثانية", () -> setTransition(600L), "");
             addPickRow("0.8 ثانية", () -> setTransition(800L), "");
         } else if ("قوالب".equals(section)) {
-            libraryBody.setText("القالب بيغير الكارت اللي بيطلع في الفيديو: الألوان وشكل الخبر.");
-            final String[] palettes = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
-            for (int p = 0; p < palettes.length; p++) {
-                final int choice = p;
-                addPickRow(palettes[p], () -> { paletteIndex = choice; status("القالب بقى «" + palettes[choice] + "»."); }, "");
-            }
-            addPickRow(breakingNews ? "خبر عاجل: مفعّل" : "خبر عاجل: مقفول",
-                    () -> { breakingNews = !breakingNews; showSection("قوالب"); }, "");
-            libraryBody.setText("القالب بيغير الكارت. والملصق بيتحط على الكارت في مكان ومقاس ثابتين على النسبة، فلو غيرت المقاس يفضل مكانه صح.");
+            libraryBody.setText("اختار القالب من الكروت نفسها: كل كارت متعمول بنفس الكود اللي بيصدّر، "
+                    + "بالألوان ونفس شكل الخبر اللي هتشوفه في الفيديو.");
+            libraryControls.addView(buildTemplateStrip());
+            libraryBody.setText("الملصق بيتحط على الكارت في مكان ومقاس ثابتين على النسبة، فلو غيرت المقاس يفضل مكانه صح.");
             addPickRow(stickerUri == null ? "اختار ملصق" : "الملصق متحدد · اختار غيره",
                     () -> pickSticker(), "");
             if (stickerUri != null) {
@@ -1833,7 +1898,36 @@ public final class EditorActivity extends Activity {
             return;
         }
         chatAppendMine(text);
+        if (applyTemplateOrder(text)) return;
         runOrder(parseOrder(text));
+    }
+
+    /**
+     * The chat picks a template: «قالب أحمر وعاجل» sets the palette and the breaking flag, which are
+     * the two values the exported card reads, and answers with the one it picked. It only claims an
+     * order that names a template AND a colour or «عاجل», so a sentence that merely contains the
+     * word قالب still goes to the model like any other.
+     */
+    private boolean applyTemplateOrder(String text) {
+        String lower = text.toLowerCase(Locale.ROOT);
+        boolean namesTemplate = lower.contains("قالب") || lower.contains("القالب") || lower.contains("ثيم");
+        if (!namesTemplate) return false;
+        int palette = -1;
+        if (lower.contains("أحمر") || lower.contains("احمر")) palette = 0;
+        else if (lower.contains("أسود") || lower.contains("اسود")) palette = 1;
+        else if (lower.contains("أخضر") || lower.contains("اخضر")) palette = 2;
+        else if (lower.contains("أزرق") || lower.contains("ازرق")) palette = 3;
+        boolean breaking = lower.contains("عاجل");
+        if (palette < 0 && !breaking) return false;
+        if (palette >= 0) paletteIndex = palette;
+        if (breaking) breakingNews = true;
+        final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
+        final String chosen = (palette >= 0 ? names[palette] : names[paletteIndex])
+                + (breakingNews ? " · عاجل" : "");
+        chatAppend("القالب اتظبط على «" + chosen + "»، والكارت في التصدير هو اللي شايفه في «قوالب».");
+        if (cardOverlay != null) cardOverlay.invalidate();
+        status("القالب بقى «" + chosen + "».");
+        return true;
     }
 
 
