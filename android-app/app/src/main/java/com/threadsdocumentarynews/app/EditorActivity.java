@@ -1067,7 +1067,11 @@ public final class EditorActivity extends Activity {
         row.setOrientation(LinearLayout.VERTICAL);
         row.setPadding(0, dp(2), 0, dp(2));
         LinearLayout currentRow = null;
-        final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
+        // The names follow what the painter actually draws, palette by palette: 0 red on white with
+        // a navy footer, 1 navy with a red accent, 2 near-black on white, 3 green with gold. The old
+        // list said أسود for 1 and أزرق for 3, so «أسود + أبيض» drew navy and «أزرق» drew green -
+        // a mismatch the strip's own frame made obvious.
+        final String[] names = {"أحمر + أبيض + كحلي", "كحلي + أحمر", "أسود + أبيض", "أخضر + أبيض"};
         final ImageView[] chips = new ImageView[8];
         // Three across, and the width is measured from the pixels rather than guessed: four at 96dp
         // still ran off the sheet's left edge (the frame showed the first column cut in half), and
@@ -1934,15 +1938,17 @@ public final class EditorActivity extends Activity {
         boolean namesTemplate = lower.contains("قالب") || lower.contains("القالب") || lower.contains("ثيم");
         if (!namesTemplate) return false;
         int palette = -1;
+        // Same order the painter draws: 0 red, 1 navy, 2 black, 3 green. The old mapping sent
+        // «أسود» to 1, which is navy, and «أزرق» to 3, which is green.
         if (lower.contains("أحمر") || lower.contains("احمر")) palette = 0;
-        else if (lower.contains("أسود") || lower.contains("اسود")) palette = 1;
-        else if (lower.contains("أخضر") || lower.contains("اخضر")) palette = 2;
-        else if (lower.contains("أزرق") || lower.contains("ازرق")) palette = 3;
+        else if (lower.contains("كحلي") || lower.contains("أزرق") || lower.contains("ازرق")) palette = 1;
+        else if (lower.contains("أسود") || lower.contains("اسود")) palette = 2;
+        else if (lower.contains("أخضر") || lower.contains("اخضر")) palette = 3;
         boolean breaking = lower.contains("عاجل");
         if (palette < 0 && !breaking) return false;
         if (palette >= 0) paletteIndex = palette;
         if (breaking) breakingNews = true;
-        final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
+        final String[] names = {"أحمر + أبيض + كحلي", "كحلي + أحمر", "أسود + أبيض", "أخضر + أبيض"};
         final String chosen = (palette >= 0 ? names[palette] : names[paletteIndex])
                 + (breakingNews ? " · عاجل" : "");
         chatAppend("القالب اتظبط على «" + chosen + "»، والكارت في التصدير هو اللي شايفه في «قوالب».");
