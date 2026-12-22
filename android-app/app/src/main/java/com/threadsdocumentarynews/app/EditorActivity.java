@@ -1069,7 +1069,10 @@ public final class EditorActivity extends Activity {
         LinearLayout currentRow = null;
         final String[] names = {"أحمر + أبيض + كحلي", "أسود + أبيض", "أخضر + أبيض", "أزرق + أبيض"};
         final ImageView[] chips = new ImageView[8];
-        final int chipW = dp(104), chipH = dp(58);
+        // Four across, sized so four fit the sheet at his width without a scroll: 88dp plus its
+        // padding is 96, and four of those is 384 inside the sheet's ~410. At 104 only three fitted
+        // and the last two chips sat off the edge, which is the same "several at once" problem.
+        final int chipW = dp(88), chipH = dp(50);
         for (int i = 0; i < 8; i++) {
             final int palette = i / 2;
             final boolean breaking = (i % 2) == 1;
