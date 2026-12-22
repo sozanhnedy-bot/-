@@ -787,8 +787,11 @@ public final class EditorActivity extends Activity {
             cell.setGravity(Gravity.CENTER);
             cell.setPadding(dp(6), 0, dp(6), 0);
             cell.setOnClickListener(v -> {
+                // «قوالب» opens the sheet rather than the one-row strip: its content is a row of
+                // card thumbnails 84dp tall, and the options row is 40dp - the chips were clipped to
+                // three grey boxes, which is what the first frame of the strip showed.
                 if ("وسائط".equals(section) || "صور جاهزة".equals(section) || "المزيد".equals(section)
-                        || "مشروع".equals(section) || "الشات".equals(section)) {
+                        || "مشروع".equals(section) || "الشات".equals(section) || "قوالب".equals(section)) {
                     openSheet(section);
                 } else {
                     showOptionsInRow(section);
