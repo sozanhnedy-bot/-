@@ -1105,8 +1105,10 @@ public final class EditorActivity extends Activity {
                             new ArrayList<Uri>(), null, null, head, lower, tick,
                             new File(getCacheDir(), "template-preview.mp4"), width, height,
                             defaultClipSeconds, musicGain, (i % 2) == 1, i / 2);
-                    Bitmap still = FfmpegVideoExportEngine.renderCardStill(preview, lower, head, "");
-                    final Bitmap small = Bitmap.createScaledBitmap(still, chipW, chipH, true);
+                    android.graphics.Bitmap still =
+                            FfmpegVideoExportEngine.renderCardStill(preview, lower, head, "");
+                    final android.graphics.Bitmap small =
+                            android.graphics.Bitmap.createScaledBitmap(still, chipW, chipH, true);
                     still.recycle();
                     runOnUiThread(() -> {
                         if (chips[index] != null) chips[index].setImageBitmap(small);
