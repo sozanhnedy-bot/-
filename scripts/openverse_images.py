@@ -41,6 +41,42 @@ def latin_spans(*texts: str) -> list[str]:
     return sorted(found, key=len, reverse=True)
 
 
+def source_page_names(primary_url: str) -> list[str]:
+    """Latin proper names the publisher's own page carries for this story.
+
+    An Arabic headline often names nobody in Latin script, but the publisher's page still
+    carries the names in its markup and captions. Only runs of two or more capitalised
+    words are taken, so a stray word cannot become a search.
+    """
+    if not primary_url.startswith("http"):
+        return []
+    try:
+        request = urllib.request.Request(primary_url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            page = response.read(600_000).decode("utf-8", "replace")
+    except Exception:
+        return []
+    page = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", page)
+    page = re.sub(r"<[^>]+>", " ", page)
+    host = urllib.parse.urlsplit(primary_url).hostname or ""
+    host = re.sub(r"[^a-z]", "", host.casefold())
+    kept: list[str] = []
+    for name in latin_spans(page):
+        if len(name.split()) < 2:
+            continue
+        words = [word.casefold() for word in name.split()]
+        # The publisher's own name is all over its page ("Sky Limited" on a Sky News page).
+        # It names nobody in the story, and searching for it would attach a logo.
+        if any(word in gate.PUBLISHER_WORDS for word in words):
+            continue
+        if any(word in host for word in words):
+            continue
+        kept.append(name)
+        if len(kept) >= 3:
+            break
+    return kept
+
+
 def search_terms(title: str, body: str, english_terms: list[str] | None, primary_url: str = "") -> list[str]:
     """The story's own English names: the recorded terms first, then names in its text."""
     terms: list[str] = []
@@ -51,6 +87,15 @@ def search_terms(title: str, body: str, english_terms: list[str] | None, primary
     for term in latin_spans(urllib.parse.unquote(title), urllib.parse.unquote(body)):
         if term not in terms:
             terms.append(term)
+    for term in source_page_names(primary_url):
+        if term not in terms:
+            terms.append(term)
+    if not terms:
+        # An Arabic-only story: the headline itself is the last query worth trying, and the
+        # subject test below still has to find its words in the file's own metadata.
+        words = [w for w in re.findall(r"[\u0600-\u06ff]{3,}", str(title or ""))][:3]
+        if len(words) >= 2:
+            terms.append(" ".join(words))
     if not terms and primary_url:
         slug = urllib.parse.unquote(urllib.parse.urlsplit(primary_url).path.rsplit("/", 1)[-1])
         slug = " ".join(re.findall(r"[A-Za-z]{3,}", slug))
@@ -59,8 +104,17 @@ def search_terms(title: str, body: str, english_terms: list[str] | None, primary
     return terms[:6]
 
 
-def _get(url: str, attempts: int = 3) -> dict:
-    """GET with backoff: Openverse throttles anonymous callers with 429."""
+class RateLimited(Exception):
+    """Openverse refused the call for rate, not for content: fall back to Commons now."""
+
+
+def _get(url: str, attempts: int = 2) -> dict:
+    """GET with a short retry on a network blip.
+
+    A 429 is not retried in place: anonymous Openverse callers get throttled quickly, and
+    waiting minutes for it holds the whole chain up. The caller falls through to Commons
+    on the first rate limit instead, and the next story tries Openverse again.
+    """
     import time
     request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     last: Exception | None = None
@@ -69,18 +123,20 @@ def _get(url: str, attempts: int = 3) -> dict:
             with urllib.request.urlopen(request, timeout=12) as response:
                 return json.loads(response.read(2_000_000).decode("utf-8"))
         except urllib.error.HTTPError as exc:
-            last = exc
             if exc.code == 429:
-                time.sleep(4 * (attempt + 1))
-                continue
-            raise
+                raise RateLimited("openverse rate limit") from exc
+            last = exc
+            time.sleep(1)
         except (OSError, urllib.error.URLError, TimeoutError) as exc:
             last = exc
-            time.sleep(2 * (attempt + 1))
+            time.sleep(1)
     raise last if last else RuntimeError("openverse request failed")
 
 
 def openverse(query: str, limit: int = 10) -> list[dict]:
+    """One Openverse query, spaced from the previous one to stay under the anonymous limit."""
+    import time
+    time.sleep(1.5)
     params = {"q": query, "license_type": "commercial", "page_size": str(limit)}
     data = _get(OPENVERSE + "?" + urllib.parse.urlencode(params))
     out = []
@@ -149,7 +205,10 @@ def find_image(title: str, body: str, english_terms: list[str] | None, destinati
         subject_tokens = gate.tokens(term)
         try:
             results = openverse(term)
-        except Exception as exc:  # network or throttle: try the next term
+        except RateLimited:
+            print("  openverse rate-limited: falling through to Commons", file=sys.stderr)
+            return None
+        except Exception as exc:
             print(f"  openverse failed for {term!r}: {type(exc).__name__}", file=sys.stderr)
             continue
         for candidate in results:
