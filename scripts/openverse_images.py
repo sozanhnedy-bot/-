@@ -25,6 +25,12 @@ UA = gate.USER_AGENT
 MAX_BYTES = gate.MAX_IMAGE_BYTES
 ALLOWED = gate.ALLOWED_MIMES
 
+BLOCK_PAGE_WORDS = {
+    "captcha", "incident", "page", "limited", "media", "network", "press", "agency",
+    "photo", "image", "images", "video", "copyright", "rights", "reserved", "privacy",
+    "policy", "getty", "reuters", "afp", "shutterstock", "alamy", "epa", "anadolu", "xinhua",
+}
+
 LICENCE_NAMES = {"cc0": "cc0", "pdm": "public_domain", "by": "cc-by", "by-sa": "cc-by-sa"}
 
 
@@ -56,6 +62,10 @@ def source_page_names(primary_url: str) -> list[str]:
             page = response.read(600_000).decode("utf-8", "replace")
     except Exception:
         return []
+    lowered = page.casefold()
+    # A bot-protection page carries no story: its "names" are Radware and an incident id.
+    if any(mark in lowered for mark in ("captcha", "incident id", "access denied", "are you a robot")):
+        return []
     page = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", page)
     page = re.sub(r"<[^>]+>", " ", page)
     host = urllib.parse.urlsplit(primary_url).hostname or ""
@@ -68,6 +78,8 @@ def source_page_names(primary_url: str) -> list[str]:
         # The publisher's own name is all over its page ("Sky Limited" on a Sky News page).
         # It names nobody in the story, and searching for it would attach a logo.
         if any(word in gate.PUBLISHER_WORDS for word in words):
+            continue
+        if any(word in BLOCK_PAGE_WORDS for word in words):
             continue
         if any(word in host for word in words):
             continue
