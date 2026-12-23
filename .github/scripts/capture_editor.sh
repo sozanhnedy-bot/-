@@ -704,6 +704,53 @@ echo "--- what the strip shows ---"
 texts 2>/dev/null | head -30 || true
 adb logcat -d -s WorldNewsEditor | grep -E "template chip" | tail -4 || true
 
+# ---- E. an Arabic order picks a template ----
+# adb cannot type Arabic, so the order arrives through the app's own order extra: the launcher
+# forwards it, the editor puts it in the real chat field and calls the same send path a tap does.
+# What is tested is the field and the router, not a shortcut around them.
+echo "--- E. an Arabic order picks a template ---"
+adb shell wm size 1080x2400 || true
+adb shell wm density 420 || true
+adb shell settings put system font_scale 1.0 || true
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true \
+  --es order "قالب كحلي وعاجل" --es section "الشات" || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 14
+shoot shot-chat-template.png || FAILED=1
+cp shot-chat-template.png docs/screenshots/chat-template.png 2>/dev/null || true
+echo "--- what the chat said ---"
+texts 2>/dev/null | head -30 || true
+adb logcat -d -s WorldNewsEditor | grep -E "القالب|options row built" | tail -4 || true
+
+# The card itself, out of the exported file: the palette the order chose has to be the one in pixels.
+tap_text "✕  إغلاق" || tap_text "✕" || true
+sleep 3
+BEFORE_ORDER_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+tap_text "تصدير" || echo "::warning::no «تصدير» after the order"
+ORDER_EXPORT=""
+for i in $(seq 1 30); do
+  ORDER_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+  if [ -n "$ORDER_EXPORT" ] && [ "$ORDER_EXPORT" != "$BEFORE_ORDER_EXPORT" ]; then
+    echo "the order export appeared on attempt $i: $ORDER_EXPORT"
+    break
+  fi
+  sleep 5
+done
+if [ -n "$ORDER_EXPORT" ] && [ "$ORDER_EXPORT" != "$BEFORE_ORDER_EXPORT" ]; then
+  adb pull "$ORDER_EXPORT" order-export.mp4 >/dev/null 2>&1 || true
+  if [ -s order-export.mp4 ]; then
+    ffmpeg -y -v error -sseof -1 -i order-export.mp4 -frames:v 1 order-frame.png >/dev/null 2>&1 || true
+    ffmpeg -y -v error -i order-frame.png -vf "scale=591:-1" order-frame-591.png >/dev/null 2>&1 || true
+    for f in order-frame.png order-frame-591.png; do
+      [ -s "$f" ] && cp "$f" "docs/screenshots/$f" && echo "published $f ($(wc -c < "$f") bytes)"
+    done
+  fi
+else
+  echo "::warning::the order case produced no export"
+fi
+
 # ---- the picker, once the app's own export is in the gallery ----
 echo "--- the picker ---"
 adb shell input keyevent KEYCODE_BACK || true
