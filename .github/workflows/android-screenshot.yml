@@ -93,7 +93,20 @@ jobs:
           printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             > app/src/main/assets/build-info.txt
           echo "build stamp: $(cat app/src/main/assets/build-info.txt | tr '\n' ' ')"
-          ./gradlew --no-daemon assembleDebug assembleRelease
+          # The gradle output is kept when the build fails and published with the shots: a failed
+          # build used to say only "exit code 1", which cost a run to diagnose every time.
+          set +e
+          ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee /tmp/gradle-build.log
+          BUILD_STATUS=${PIPESTATUS[0]}
+          set -e
+          if [ "$BUILD_STATUS" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/docs/screenshots"
+            grep -E "error:|e: |FAILURE|Execution failed|Could not" /tmp/gradle-build.log | tail -60 \
+              > "$GITHUB_WORKSPACE/docs/screenshots/build-error.txt" || true
+            tail -60 /tmp/gradle-build.log >> "$GITHUB_WORKSPACE/docs/screenshots/build-error.txt" || true
+            echo "::error::the gradle build failed; the last lines are in docs/screenshots/build-error.txt"
+            exit "$BUILD_STATUS"
+          fi
           DEBUG_APK=app/build/outputs/apk/debug/app-debug.apk
           RELEASE_APK=app/build/outputs/apk/release/app-release.apk
           test -f "$DEBUG_APK"
