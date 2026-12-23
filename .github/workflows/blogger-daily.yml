@@ -37,7 +37,7 @@ jobs:
     env:
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
-      AI_MODEL: ${{ vars.AI_MODEL || 'gemini-3.8-flash' }}
+      AI_MODEL: gemini-3.1-flash-lite
       # Delivery: the blog's own secret email-posting address, sent from his Gmail over
       # SMTP with an app password. No OAuth client, no consent screen, no refresh token.
       GMAIL_USER: ${{ vars.GMAIL_USER || 'sozanhnedy@gmail.com' }}
