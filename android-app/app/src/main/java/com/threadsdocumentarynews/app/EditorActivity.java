@@ -109,6 +109,23 @@ public final class EditorActivity extends Activity {
     private static final int ID_CHAT_SEND = 0x0A1B2C3D;
     /** True on the chat screen: the chat stands alone, and the editor is a screen he opens from it. */
     private boolean chatOnly;
+
+    // A template picked on the chat screen, waiting for the editor that opens next.
+    private static final String TEMPLATE_PENDING_PREF = "templatePending";
+    private static final String TEMPLATE_PALETTE_PREF = "templatePalette";
+    private static final String TEMPLATE_BREAKING_PREF = "templateBreaking";
+
+    /** Takes the template the chat screen picked, once, so the editor exports the card he asked for. */
+    private void adoptPendingTemplate() {
+        android.content.SharedPreferences prefs = getSharedPreferences("world_news", MODE_PRIVATE);
+        if (!prefs.getBoolean(TEMPLATE_PENDING_PREF, false)) return;
+        paletteIndex = prefs.getInt(TEMPLATE_PALETTE_PREF, paletteIndex);
+        breakingNews = prefs.getBoolean(TEMPLATE_BREAKING_PREF, breakingNews);
+        cardVisible = true;
+        prefs.edit().remove(TEMPLATE_PENDING_PREF).apply();
+        android.util.Log.i("WorldNewsEditor", "template adopted: palette=" + paletteIndex
+                + " breaking=" + breakingNews + " card=" + cardVisible);
+    }
     /** Pictures made on the chat screen, waiting for the editor to take them as clips. */
     private static final java.util.List<Uri> pendingChatImages = new java.util.ArrayList<>();
     /**
@@ -289,6 +306,10 @@ public final class EditorActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setTitle("مشروعي - تريند وثائقي");
         chatOnly = getIntent() != null && getIntent().getBooleanExtra("chatOnly", false);
+        android.util.Log.i("WorldNewsEditor", "editor extras: chatOnly=" + chatOnly
+                + " section=" + (getIntent() == null ? null : getIntent().getStringExtra("section"))
+                + " order=" + (getIntent() == null ? null : getIntent().getStringExtra("order")));
+        adoptPendingTemplate();
         buildUi();
         if (!chatOnly) adoptPendingChatImages();
         android.util.Log.i("WorldNewsEditor", "build info: " + buildInfoLine());
@@ -614,12 +635,16 @@ public final class EditorActivity extends Activity {
         }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
-        if (wantedSection != null && !wantedSection.isEmpty()) {
+        boolean hasOrder = wantedOrder != null && !wantedOrder.trim().isEmpty();
+        if ((wantedSection != null && !wantedSection.isEmpty()) || hasOrder) {
+            // An order with no section still has to run: it opens the chat sheet itself rather than
+            // being dropped, so a caller that only knows the order is never silently ignored.
+            final String section = (wantedSection == null || wantedSection.isEmpty()) ? "الشات" : wantedSection;
             screen.post(() -> {
-                showSection(wantedSection);
+                showSection(section);
                 // An order typed on the home screen runs here, with no project open: the chat is
                 // the front door, and an order can create a piece from nothing.
-                if (wantedOrder != null && !wantedOrder.trim().isEmpty() && chatFieldRef != null) {
+                if (hasOrder && chatFieldRef != null) {
                     chatFieldRef.setText(wantedOrder);
                     routeChat(wantedOrder);
                 }
@@ -1922,6 +1947,7 @@ public final class EditorActivity extends Activity {
             status("اكتب طلبك الأول.");
             return;
         }
+        android.util.Log.i("WorldNewsEditor", "chat order: " + text);
         chatAppendMine(text);
         if (applyTemplateOrder(text)) return;
         runOrder(parseOrder(text));
@@ -1951,6 +1977,20 @@ public final class EditorActivity extends Activity {
         final String[] names = {"أحمر + أبيض + كحلي", "كحلي + أحمر", "أسود + أبيض", "أخضر + أبيض"};
         final String chosen = (palette >= 0 ? names[palette] : names[paletteIndex])
                 + (breakingNews ? " · عاجل" : "");
+        // A template is the card: asking for one turns the card on, otherwise the export is the
+        // bare picture and the palette he named appears nowhere in the file.
+        cardVisible = true;
+        // The chat screen and the editor are two activities, so a template picked on the chat screen
+        // would die with that screen. Hand it to the editor that opens next, once.
+        if (chatOnly) {
+            getSharedPreferences("world_news", MODE_PRIVATE).edit()
+                    .putBoolean(TEMPLATE_PENDING_PREF, true)
+                    .putInt(TEMPLATE_PALETTE_PREF, paletteIndex)
+                    .putBoolean(TEMPLATE_BREAKING_PREF, breakingNews)
+                    .apply();
+        }
+        android.util.Log.i("WorldNewsEditor", "template from chat: " + chosen
+                + " palette=" + paletteIndex + " breaking=" + breakingNews + " card=" + cardVisible);
         chatAppend("القالب اتظبط على «" + chosen + "»، والكارت في التصدير هو اللي شايفه في «قوالب».");
         if (cardOverlay != null) cardOverlay.invalidate();
         status("القالب بقى «" + chosen + "».");
