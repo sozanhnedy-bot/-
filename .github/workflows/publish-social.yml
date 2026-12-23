@@ -56,7 +56,7 @@ jobs:
       META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
-      AI_MODEL: ${{ vars.AI_MODEL || 'gemini-3.8-flash' }}
+      AI_MODEL: gemini-3.1-flash-lite
       SOCIAL_TOPIC_URL: ${{ inputs.topic_url }}
     steps:
       - name: Check out public source
