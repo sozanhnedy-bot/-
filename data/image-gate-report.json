@@ -1,24 +1,22 @@
 {
-  "checked_at": "2026-12-23T04:31:31Z",
+  "checked_at": "2026-12-23T04:39:21Z",
   "candidates": [
     {
       "url": "https://aawsat.com/node/5355850",
       "title": "وفاة عملاق هوليوود كلينت إيستوود عن 96 عاماً",
       "publisher_text": true,
       "existing_image": false,
-      "english_terms": [],
-      "image_found": false
-    },
-    {
-      "url": "https://www.bbc.com/arabic/articles/cw333v1k4187o?at_medium=RSS&at_campaign=rss",
-      "title": "آيزنكوت يلتقي ترامب، وإيران تتصدر المحادثات بينهما",
-      "publisher_text": true,
-      "existing_image": true,
+      "english_terms": [
+        "Clint Eastwood",
+        "New York Times",
+        "Unforgiven",
+        "Million Dollar Baby"
+      ],
       "image_found": true
     }
   ],
-  "failure": {
-    "reason": "model_error",
-    "detail": "NotFoundError"
-  }
+  "draft_problems": [
+    "النص أقصر من المطلوب (256 كلمة)"
+  ],
+  "draft_title": "وفاة عملاق هوليوود كلينت إيستوود عن 96 عاماً"
 }
