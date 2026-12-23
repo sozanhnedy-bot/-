@@ -52,6 +52,14 @@ jobs:
           cache: gradle
           cache-dependency-path: android-app/**/*.gradle*
 
+      # The version and the App Check artifact are checked before anything is compiled: a stale
+      # staged copy of build.gradle once reverted both, which fails the release build outright and
+      # would publish a build labelled with an older version.
+      - name: Guard the version and the App Check artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/guard-version.sh android-app/app/build.gradle
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
