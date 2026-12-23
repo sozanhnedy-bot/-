@@ -267,6 +267,7 @@ def published_date(item: dict) -> datetime | None:
         return None
 
 def enrich_item(item: dict) -> bool:
+    if __import__("scripts.openverse_images", fromlist=["o"]).try_openverse(item, IMAGE_DIR): return True
     title = clean(item.get("title", ""), 500)
     story_tokens = tokens(title)
     if len(story_tokens) < 2:
