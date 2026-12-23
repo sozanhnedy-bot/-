@@ -1,0 +1,100 @@
+name: Apply one staged file
+
+# Applies exactly one staged file: the one named in the run's "file" input. Every other .txt at
+# the repo root is ignored, never applied, never deleted.
+#
+# The staged file's first two lines say where it belongs and what it was built from:
+#   # target: scripts/enrich_commons_images.py
+#   # base: 3f1a…            (sha256 of the target when the staged copy was made, or "new")
+# Everything after those two lines is the new content.
+#
+# Why this is strict: a previous version applied every .txt at the root. A stale staged file left
+# by someone else was sitting there, so one run wrote it over android-app/app/build.gradle and broke
+# the Android release. The named file only, a required base hash, and a refusal when the target
+# moved are what make that impossible now.
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Exact name of the staged .txt at the repo root (e.g. staged-gate.txt)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Apply the named staged file, or refuse
+        env:
+          STAGED: ${{ inputs.file }}
+        run: |
+          set -euo pipefail
+
+          # Only a bare file name at the root: no paths, no spaces, no globs.
+          case "$STAGED" in
+            ""|*/*|*" "*|.*) echo "::error::input must be a bare file name at the repo root"; exit 1 ;;
+          esac
+          case "$STAGED" in
+            *.txt) ;;
+            *) echo "::error::$STAGED is not a .txt file"; exit 1 ;;
+          esac
+          if [ ! -f "$STAGED" ]; then
+            echo "::error::$STAGED does not exist at the repo root"
+            exit 1
+          fi
+
+          TARGET=$(sed -n '1s/^# target: *//p' "$STAGED")
+          BASE=$(sed -n '2s/^# base: *//p' "$STAGED")
+          if [ -z "$TARGET" ] || [ -z "$BASE" ]; then
+            echo "::error::$STAGED must start with '# target: <path>' and '# base: <sha256|new>'"
+            exit 1
+          fi
+
+          # Scope: only the two trees this agent owns.
+          case "$TARGET" in
+            scripts/*|data/*) ;;
+            *) echo "::error::$TARGET is outside scripts/ and data/; refusing"; exit 1 ;;
+          esac
+
+          NEW_CONTENT=$(mktemp)
+          tail -n +3 "$STAGED" > "$NEW_CONTENT"
+
+          if [ "$BASE" = "new" ]; then
+            if [ -f "$TARGET" ]; then
+              echo "::error::$TARGET already exists but the staged copy was built as a new file"
+              diff -u "$TARGET" "$NEW_CONTENT" || true
+              exit 1
+            fi
+          else
+            if [ ! -f "$TARGET" ]; then
+              echo "::error::$TARGET does not exist; the staged copy expected to modify it"
+              exit 1
+            fi
+            CURRENT=$(sha256sum "$TARGET" | cut -d' ' -f1)
+            if [ "$CURRENT" != "$BASE" ]; then
+              echo "::error::$TARGET changed on main since the staged copy was made; refusing"
+              echo "expected base $BASE"
+              echo "current  sha256 $CURRENT"
+              echo "--- diff (current main vs staged) ---"
+              diff -u "$TARGET" "$NEW_CONTENT" || true
+              exit 1
+            fi
+          fi
+
+          cp "$NEW_CONTENT" "$TARGET"
+          echo "applied $STAGED -> $TARGET"
+          echo "target bytes: $(wc -c < "$TARGET")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TARGET"
+          git rm -q "$STAGED"
+          git commit -m "Apply $STAGED to $TARGET"
+          git push origin HEAD:main
