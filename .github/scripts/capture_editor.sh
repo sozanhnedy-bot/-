@@ -705,50 +705,76 @@ texts 2>/dev/null | head -30 || true
 adb logcat -d -s WorldNewsEditor | grep -E "template chip" | tail -4 || true
 
 # ---- E. an Arabic order picks a template ----
-# adb cannot type Arabic, so the order arrives through the app's own order extra: the launcher
-# forwards it, the editor puts it in the real chat field and calls the same send path a tap does.
-# What is tested is the field and the router, not a shortcut around them.
+# adb cannot type Arabic, so the order arrives through the app's own order extra, the same one the
+# home screen's order box uses. It goes to the device as one quoted word group: adb shell re-splits
+# its arguments, so `--es order "قالب كحلي وعاجل"` used to reach the app as «قالب» and turned the
+# package name into «كحلي». That is why the run before this one proved nothing either way.
 echo "--- E. an Arabic order picks a template ---"
 adb shell wm size 1080x2400 || true
 adb shell wm density 420 || true
 adb shell settings put system font_scale 1.0 || true
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
-adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true \
-  --es order "قالب كحلي وعاجل" --es section "الشات" || echo "am start reported a non-zero status"
+
+# E1: the front door he actually uses - the chat screen, one order, no project open.
+adb shell "am start -W -n $LAUNCHER --ez chatOnly true --es order 'قالب كحلي وعاجل'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
-sleep 14
+sleep 12
 shoot shot-chat-template.png || FAILED=1
 cp shot-chat-template.png docs/screenshots/chat-template.png 2>/dev/null || true
 echo "--- what the chat said ---"
 texts 2>/dev/null | head -30 || true
-adb logcat -d -s WorldNewsEditor | grep -E "القالب|options row built" | tail -4 || true
+echo "--- what the app logged about the order ---"
+adb logcat -d -s WorldNewsEditor | grep -E "editor extras|chat order|template from chat|template adopted" | tail -8 || true
+
+# E1b: the chat screen is one activity and the editor is another, so the template has to cross. The
+# editor that opens next has no clip yet, so this hop is proven by the app's own line, not pixels.
+tap_text "المحرر" || echo "::warning::no «المحرر» button on the chat screen"
+wait_activity EditorActivity || FAILED=1
+sleep 8
+shoot shot-editor-adopted.png || FAILED=1
+cp shot-editor-adopted.png docs/screenshots/editor-adopted.png 2>/dev/null || true
+echo "--- what the editor took from the chat ---"
+adb logcat -d -s WorldNewsEditor | grep -E "editor extras|template adopted" | tail -6 || true
+
+# E2: the same order inside the editor's own chat, with a clip, so the card can be exported and the
+# palette read out of the pixels of the file he would post.
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell "am start -W -n $LAUNCHER --ez starter true --es section 'الشات' --es order 'قالب كحلي وعاجل'" || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 14
+shoot shot-editor-chat-order.png || FAILED=1
+cp shot-editor-chat-order.png docs/screenshots/editor-chat-order.png 2>/dev/null || true
+echo "--- the editor's chat after the order ---"
+texts 2>/dev/null | head -40 || true
+adb logcat -d -s WorldNewsEditor | grep -E "editor extras|chat order|template from chat" | tail -8 || true
 
 # The card itself, out of the exported file: the palette the order chose has to be the one in pixels.
-tap_text "✕  إغلاق" || tap_text "✕" || true
+tap_text "✕ إغلاق" || tap_text "✕" || true
 sleep 3
 BEFORE_ORDER_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
 tap_text "تصدير" || echo "::warning::no «تصدير» after the order"
 ORDER_EXPORT=""
 for i in $(seq 1 30); do
-  ORDER_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
-  if [ -n "$ORDER_EXPORT" ] && [ "$ORDER_EXPORT" != "$BEFORE_ORDER_EXPORT" ]; then
-    echo "the order export appeared on attempt $i: $ORDER_EXPORT"
-    break
-  fi
-  sleep 5
+ ORDER_EXPORT=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+ if [ -n "$ORDER_EXPORT" ] && [ "$ORDER_EXPORT" != "$BEFORE_ORDER_EXPORT" ]; then
+ echo "the order export appeared on attempt $i: $ORDER_EXPORT"
+ break
+ fi
+ sleep 5
 done
 if [ -n "$ORDER_EXPORT" ] && [ "$ORDER_EXPORT" != "$BEFORE_ORDER_EXPORT" ]; then
-  adb pull "$ORDER_EXPORT" order-export.mp4 >/dev/null 2>&1 || true
-  if [ -s order-export.mp4 ]; then
-    ffmpeg -y -v error -sseof -1 -i order-export.mp4 -frames:v 1 order-frame.png >/dev/null 2>&1 || true
-    ffmpeg -y -v error -i order-frame.png -vf "scale=591:-1" order-frame-591.png >/dev/null 2>&1 || true
-    for f in order-frame.png order-frame-591.png; do
-      [ -s "$f" ] && cp "$f" "docs/screenshots/$f" && echo "published $f ($(wc -c < "$f") bytes)"
-    done
-  fi
+ adb pull "$ORDER_EXPORT" order-export.mp4 >/dev/null 2>&1 || true
+ if [ -s order-export.mp4 ]; then
+ ffmpeg -y -v error -sseof -1 -i order-export.mp4 -frames:v 1 order-frame.png >/dev/null 2>&1 || true
+ ffmpeg -y -v error -i order-frame.png -vf "scale=591:-1" order-frame-591.png >/dev/null 2>&1 || true
+ for f in order-frame.png order-frame-591.png; do
+ [ -s "$f" ] && cp "$f" "docs/screenshots/$f" && echo "published $f ($(wc -c < "$f") bytes)"
+ done
+ fi
 else
-  echo "::warning::the order case produced no export"
+ echo "::warning::the order case produced no export"
 fi
 
 # ---- the picker, once the app's own export is in the gallery ----
