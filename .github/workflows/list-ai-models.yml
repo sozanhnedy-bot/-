@@ -1,0 +1,50 @@
+name: List AI models on the key
+
+# Which models this key may actually call, and by which method. The blog stopped on a
+# RateLimitError for gemini-3.8-flash, so the first thing to know is what else the same
+# key offers on a free tier. Writes the answer to data/ai-models.json so it can be read.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ask the provider which models this key may use
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.request
+          key = os.environ.get("AI_API_KEY", "").strip()
+          if not key:
+              raise SystemExit("AI_API_KEY is empty")
+          url = "https://generativelanguage.googleapis.com/v1beta/models?key=" + key
+          with urllib.request.urlopen(url, timeout=30) as response:
+              data = json.loads(response.read().decode())
+          models = []
+          for m in data.get("models", []):
+              models.append({
+                  "name": m.get("name"),
+                  "displayName": m.get("displayName"),
+                  "methods": m.get("supportedGenerationMethods") or [],
+                  "inputTokenLimit": m.get("inputTokenLimit"),
+              })
+          json.dump({"count": len(models), "models": models},
+                    open("data/ai-models.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          for m in models:
+              print(m["name"], "|", m["displayName"], "|", ",".join(m["methods"]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai-models.json
+          git commit -m "Record the models this key may use" || echo "no change to record"
+          git push origin HEAD:main
