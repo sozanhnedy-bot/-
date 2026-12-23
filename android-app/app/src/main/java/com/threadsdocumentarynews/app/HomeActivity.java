@@ -89,8 +89,14 @@ public class HomeActivity extends Activity {
         boolean harnessStarter = getIntent() != null && getIntent().getBooleanExtra("starter", false);
         boolean harnessCard = getIntent() != null && getIntent().getBooleanExtra("card", false);
         boolean harnessLogo = getIntent() != null && getIntent().getBooleanExtra("logo", false);
+        // An order and a section are forwarded too, so a device can drive the chat with real Arabic
+        // text: adb's input text only types ASCII, and the field plus the router are the thing being
+        // tested. The text lands in the same chat field and goes through the same send path.
+        String harnessOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
+        String harnessSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         if ((harnessClips != null && harnessClips.length > 0) || harnessStarter
-                || harnessCard || harnessLogo) {
+                || harnessCard || harnessLogo
+                || (harnessOrder != null && !harnessOrder.trim().isEmpty())) {
             Intent harnessEditor = new Intent(this, EditorActivity.class);
             if (harnessClips != null) harnessEditor.putExtra("clips", harnessClips);
             if (harnessStarter) harnessEditor.putExtra("starter", true);
@@ -98,6 +104,11 @@ public class HomeActivity extends Activity {
             // the launcher is the only entry point that is exported.
             if (harnessCard) harnessEditor.putExtra("card", true);
             if (harnessLogo) harnessEditor.putExtra("logo", true);
+            if (harnessOrder != null && !harnessOrder.trim().isEmpty()) {
+                harnessEditor.putExtra("order", harnessOrder);
+                harnessEditor.putExtra("section", harnessSection == null || harnessSection.trim().isEmpty()
+                        ? "قوالب" : harnessSection);
+            }
             startActivity(harnessEditor);
         }
     }
