@@ -18,7 +18,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from scripts import enrich_commons_images as gate
+try:
+    from scripts import enrich_commons_images as gate
+except Exception:  # blogger_post runs this package flat: python scripts/blogger_post.py
+    import enrich_commons_images as gate
 
 OPENVERSE = "https://api.openverse.org/v1/images/"
 UA = gate.USER_AGENT
