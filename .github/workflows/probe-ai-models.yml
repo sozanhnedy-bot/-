@@ -1,0 +1,65 @@
+name: Probe which models answer
+
+# gemini-3.8-flash was rate-limited and gemini-2.5-flash answered NotFoundError, so list
+# membership is not proof a model will answer this key. This asks each candidate for one
+# short Arabic sentence and records the HTTP status and error for each, then commits it.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ask each candidate model for one short answer
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+          key = os.environ.get("AI_API_KEY", "").strip()
+          candidates = [
+              "gemini-flash-latest",
+              "gemini-2.5-flash",
+              "gemini-2.5-flash-lite",
+              "gemini-3.1-flash-lite",
+              "gemini-3.5-flash",
+              "gemini-3.5-flash-lite",
+              "gemini-3.6-flash",
+              "gemini-3.7-flash",
+          ]
+          results = []
+          for model in candidates:
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+              body = json.dumps({"contents": [{"parts": [{"text": "اكتب كلمة واحدة: تم"}]}]}).encode()
+              request = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+              row = {"model": model}
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      data = json.loads(response.read().decode())
+                  text = ""
+                  for cand in data.get("candidates", []):
+                      for part in cand.get("content", {}).get("parts", []):
+                          text += part.get("text", "")
+                  row.update({"status": response.status, "ok": bool(text.strip()), "text": text.strip()[:40]})
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode()[:200]
+                  row.update({"status": exc.code, "ok": False, "error": detail})
+              except Exception as exc:
+                  row.update({"status": None, "ok": False, "error": type(exc).__name__})
+              results.append(row)
+              print(json.dumps(row, ensure_ascii=False))
+          json.dump(results, open("data/ai-model-probe.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ai-model-probe.json
+          git commit -m "Record which AI models answer this key" || echo "no change to record"
+          git push origin HEAD:main
