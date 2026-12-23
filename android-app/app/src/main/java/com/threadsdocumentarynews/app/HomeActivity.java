@@ -104,6 +104,12 @@ public class HomeActivity extends Activity {
             // the launcher is the only entry point that is exported.
             if (harnessCard) harnessEditor.putExtra("card", true);
             if (harnessLogo) harnessEditor.putExtra("logo", true);
+            // The chat screen is the front door an order comes through, so the caller that asks for
+            // it has to be able to say so: without this the order landed in the editor's palette
+            // sheet and the chat screen was never built.
+            if (getIntent() != null && getIntent().getBooleanExtra("chatOnly", false)) {
+                harnessEditor.putExtra("chatOnly", true);
+            }
             if (harnessOrder != null && !harnessOrder.trim().isEmpty()) {
                 harnessEditor.putExtra("order", harnessOrder);
                 harnessEditor.putExtra("section", harnessSection == null || harnessSection.trim().isEmpty()

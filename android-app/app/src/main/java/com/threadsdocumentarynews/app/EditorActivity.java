@@ -641,7 +641,10 @@ public final class EditorActivity extends Activity {
             // being dropped, so a caller that only knows the order is never silently ignored.
             final String section = (wantedSection == null || wantedSection.isEmpty()) ? "الشات" : wantedSection;
             screen.post(() -> {
-                showSection(section);
+                // openSheet, not showSection: the sheet's views are built by the first open, so
+                // showSection returned early when nothing had been opened yet and the order was
+                // dropped without a word.
+                openSheet(section);
                 // An order typed on the home screen runs here, with no project open: the chat is
                 // the front door, and an order can create a piece from nothing.
                 if (hasOrder && chatFieldRef != null) {
