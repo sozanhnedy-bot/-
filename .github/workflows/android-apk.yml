@@ -199,5 +199,17 @@ jobs:
           # the APK to the name it should have and upload that.
           cp "$APK" "/tmp/$ASSET"
           gh release upload "$TAG" "/tmp/$ASSET" --clobber
+          # Two files, not twelve. Every push under android-app publishes one asset, and a day of
+          # work left twelve in the release. Keep this build and the one before it as the rollback,
+          # delete the rest, and say in the log which ones went and why.
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" \
+            --jq '.assets | sort_by(.created_at) | reverse | .[2:] | .[] | "\(.id) \(.name)"' \
+            | while read -r OLD_ID OLD_NAME; do
+                [ -z "$OLD_ID" ] && continue
+                echo "pruning older asset: $OLD_NAME (id $OLD_ID)"
+                gh api -X DELETE "repos/${GITHUB_REPOSITORY}/releases/assets/${OLD_ID}" >/dev/null
+              done
+          echo "assets kept:"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets | sort_by(.created_at) | reverse | .[].name'
           echo "release asset: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}"
           echo "sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
