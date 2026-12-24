@@ -1097,7 +1097,24 @@ done
 echo "--- what is on screen when the save step starts ---"
 texts | head -30
 SAVED=0
-for try in 1 2 3 4; do
+# «احفظ» is the first cell of a row that scrolls, and how far that row has travelled depends on what
+# was tapped before. The old swipes used a fixed y and missed the row whenever the layout moved, so
+# the cell was never reached and the save looked broken. The swipe now happens at the y of a cell
+# that is actually on screen, and both directions are tried.
+scroll_tool_row() {
+  local coords y
+  coords=$(dump_ui 2>/dev/null; python3 /tmp/find_text.py "تأثيرات" 2>/dev/null)
+  [ -z "${coords:-}" ] && { coords=$(dump_ui 2>/dev/null; python3 /tmp/find_text.py "فلاتر" 2>/dev/null); }
+  [ -z "${coords:-}" ] && { coords=$(dump_ui 2>/dev/null; python3 /tmp/find_text.py "صوتيات" 2>/dev/null); }
+  [ -z "${coords:-}" ] && return 1
+  y=${coords#* }
+  if [ $((try % 2)) -eq 1 ]; then
+    adb shell input swipe 950 "$y" 150 "$y" 400 || true
+  else
+    adb shell input swipe 150 "$y" 950 "$y" 400 || true
+  fi
+}
+for try in 1 2 3 4 5 6; do
   # tap_text, not a bare dump+find: it retries its own dump three times, which is what rides out a
   # half-written uiautomator dump.
   if tap_text "احفظ"; then
@@ -1108,16 +1125,8 @@ for try in 1 2 3 4; do
       break
     fi
   fi
-  # Both directions: the tool row is RTL and «احفظ» is its first cell, which sits at the right edge.
-  # A single swipe direction left the cell off the visible edge on every attempt, and a cell whose
-  # bounds are off-screen is reported as missing rather than tapped.
-  if [ $((try % 2)) -eq 1 ]; then
-    echo "attempt $try: scrolling the tool row one way"
-    adb shell input swipe 950 2241 200 2241 400 || true
-  else
-    echo "attempt $try: scrolling the tool row the other way"
-    adb shell input swipe 200 2241 950 2241 400 || true
-  fi
+  echo "attempt $try: scrolling the tool row at the row's own height"
+  scroll_tool_row || echo "attempt $try: no tool cell found to scroll from"
   sleep 2
 done
 if [ "$SAVED" -ne 1 ]; then
