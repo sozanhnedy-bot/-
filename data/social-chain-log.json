@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-24T17:42:06Z",
-  "attempted_at": "2026-12-24T17:42:06Z",
-  "run_id": "51636594356",
-  "run_number": "157",
-  "event": "workflow_run",
+  "run_at": "2026-12-24T22:04:31Z",
+  "attempted_at": "2026-12-24T22:04:31Z",
+  "run_id": "51674984611",
+  "run_number": "158",
+  "event": "schedule",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
   "trend_note": "الرادار لم ينتج ملفًا حديثًا",
@@ -13,8 +13,7 @@
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «احتجاج»": 1,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «وزير»": 1,
     "مستبعد: موضوع رياضة — الكلمة المطابقة: «لاعب»": 1,
-    "مستبعد: موضوع سياسة — الكلمة المطابقة: «جيش»": 1,
-    "أقدم من 36 ساعة": 67
+    "أقدم من 36 ساعة": 68
   },
   "gate": {
     "passed": false,
@@ -38,19 +37,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-23T04:42:21Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-23T04:43:44Z",
       "topic_id": null,
@@ -183,6 +169,19 @@
     },
     {
       "at": "2026-12-24T17:42:06Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-24T22:04:31Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
