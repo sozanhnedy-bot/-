@@ -543,14 +543,18 @@ echo "--- the app's own export line ---"
 adb logcat -d -s WorldNewsEditor | grep -E "تم التصدير|فشل التصدير" | tail -3 || true
 
 # ---- C. the credit, proven in the exported file ----
-# The credit is a per-clip field. Until now this section wrote one straight into a project file and
-# pushed it as a new file - but adb's write does not create a MediaStore row on Android 11+, so the
-# app's "newest project" lookup never saw that file and opened its own instead. The credit was
-# never in the app, and the exported frame proved nothing.
+# The credit is a per-clip field. The earlier version of this section wrote one straight into a
+# project file and pushed it as a new file - but adb's write does not create a MediaStore row on
+# Android 11+, so the app's "newest project" lookup never saw that file and opened its own instead.
+# The credit was never in the app, and the exported frame proved nothing.
 #
-# Now the credit comes from the place a person gets it: a stock picture, whose row carries its own
-# credit line and sets it when the picture is used. If the stock route is down, the fallback is the
-# app's own saved project, overwritten in place so its MediaStore row still points at it.
+# Now the credit comes from where a person gets it: a stock picture, whose row carries its own
+# credit line and sets it when the picture is used. If the stock route is down, the fallback writes
+# the credit into the app's own saved project, in place, so its MediaStore row still points at it.
+#
+# Everything here waits for the screen it needs before tapping. The run before this one tapped while
+# the editor was still laying out, opened the ⋮ menu by accident, and then measured the chat screen -
+# so "no credit in the file" was really "no editor on screen".
 echo "--- C. the credit in the exported file ---"
 adb shell wm size 1080x2400 || true
 adb shell wm density 420 || true
@@ -561,32 +565,55 @@ adb logcat -c || true
 # The card is off by default and the credit rides on the card, so the card is asked for at launch.
 adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
-sleep 10
+for i in $(seq 1 24); do
+  texts 2>/dev/null | grep -q "تصدير" && break
+  sleep 5
+done
+if texts 2>/dev/null | grep -q "تصدير"; then
+  echo "the editor's tool row is up"
+else
+  echo "::error::the editor's tool row never appeared, so the credit cannot be set"
+  FAILED=1
+fi
 shoot shot-credit-0-new.png || FAILED=1
 
 CREDIT_SET=0
 # C1: the real path. A stock picture carries a credit line, and using it writes that line onto the clip.
-tap_text "قوالب" || echo "::warning::no «قوالب» cell to open a sheet"
-sleep 3
-if tap_text "صور جاهزة"; then
+# The tool row follows the selection: with a clip selected it carries the clip's tools and «قوالب» is
+# not on it, so the sheet is opened with whatever cell is there and the section rail inside it is
+# what opens «صور جاهزة».
+open_stock_sheet() {
+  local opener
+  for opener in "الكارت" "نصوص" "وسائط" "قوالب" "إنشاء وسائط"; do
+    tap_text "$opener" >/dev/null 2>&1 || continue
+    sleep 3
+    if tap_text "صور جاهزة" >/dev/null 2>&1; then
+      return 0
+    fi
+  done
+  return 1
+}
+if open_stock_sheet; then
   sleep 3
+  echo "--- what the stock sheet shows ---"
+  texts 2>/dev/null | head -12 || true
   if tap_class "android.widget.EditText"; then
     sleep 1
     adb shell input text "berlin" || true
     sleep 1
     tap_text "ابحث" || echo "::warning::no «ابحث» row"
-    for i in $(seq 1 24); do
+    for i in $(seq 1 30); do
       texts 2>/dev/null | grep -q "استخدم الصورة" && break
       sleep 5
     done
     if texts 2>/dev/null | grep -q "استخدم الصورة"; then
       echo "the stock search answered with rows"
       tap_text "استخدم الصورة" || true
-      for i in $(seq 1 24); do
+      for i in $(seq 1 30); do
         adb logcat -d -s WorldNewsEditor | grep -q "stock credit:" && break
         sleep 5
       done
-      adb logcat -d -s WorldNewsEditor | grep -E "stock credit:|stock image" | tail -3 || true
+      adb logcat -d -s WorldNewsEditor | grep -E "stock credit:" | tail -3 || true
       if adb logcat -d -s WorldNewsEditor | grep -q "stock credit:"; then
         CREDIT_SET=1
       fi
@@ -600,7 +627,7 @@ fi
 if [ "$CREDIT_SET" = "0" ]; then
   echo "the stock route did not set a credit; falling back to the app's own project file"
   tap_text "✕  إغلاق" || tap_text "✕" || true
-  sleep 2
+  sleep 3
   BEFORE_PROJECT=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
   tap_text "احفظ" || echo "::warning::no «احفظ» cell in the tool row"
   sleep 3
@@ -652,6 +679,8 @@ tap_text "✕  إغلاق" || tap_text "✕" || true
 sleep 3
 shoot shot-credit-card.png || FAILED=1
 cp shot-credit-card.png docs/screenshots/credit-card.png 2>/dev/null || true
+echo "--- what the stage shows with the credit on ---"
+texts 2>/dev/null | head -20 || true
 
 # The project file keeps it: the credit is not just a value in memory.
 BEFORE_SAVE=$(adb shell "$FINDER_PROJECT" 2>/dev/null | tr -d '\r')
