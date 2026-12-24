@@ -242,6 +242,12 @@ public final class VideoExportRequest {
         this.stickerScale = base.stickerScale;
         this.transitionMs = Math.max(0L, Math.min(2000L, transitionMs));
         this.cardVisible = base.cardVisible;
+        // These three ride on the request, not on the clip specs, so every copy has to carry them.
+        // Dropping them here is how the exported file lost the per-clip credit line while the
+        // preview, which reads the editor's own list, still showed it.
+        this.segmentCaptions = base.segmentCaptions;
+        this.segmentHeadlines = base.segmentHeadlines;
+        this.segmentCredits = base.segmentCredits;
     }
 
     private VideoExportRequest(VideoExportRequest base, boolean cardVisible) {
@@ -265,6 +271,11 @@ public final class VideoExportRequest {
         this.stickerScale = base.stickerScale;
         this.transitionMs = base.transitionMs;
         this.cardVisible = cardVisible;
+        // The card switch is applied after the segment lists in the editor, so this copy is the one
+        // that used to throw the credit line (and the per-clip caption and headline) away.
+        this.segmentCaptions = base.segmentCaptions;
+        this.segmentHeadlines = base.segmentHeadlines;
+        this.segmentCredits = base.segmentCredits;
     }
 
     /** The same request with the card drawn or hidden. Hiding it exports the clips alone. */
