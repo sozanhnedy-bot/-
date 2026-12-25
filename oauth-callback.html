@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>World News Bot · خطوة ربط Blogger</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; padding:24px; font:17px/1.7 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+         background:#0b1220; color:#edf4ff; }
+  main { max-width:720px; margin:0 auto; }
+  h1 { font-size:1.3rem; margin:0 0 4px; }
+  p { margin:10px 0; }
+  .card { background:#14243a; border:1px solid #2b405b; border-radius:16px; padding:18px 20px; }
+  .muted { color:#a9bbd0; font-size:.95rem; }
+  code { display:block; direction:ltr; text-align:left; word-break:break-all; white-space:pre-wrap;
+         background:#091525; border:1px solid #2b405b; border-radius:10px; padding:12px; margin:12px 0;
+         font:14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  button { font:inherit; border:1px solid #42617f; border-radius:10px; padding:10px 16px;
+           background:#203752; color:#edf4ff; cursor:pointer; }
+  button:active { transform:translateY(1px); }
+  .ok { color:#7ee2a8; }
+  .warn { color:#ffd479; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>خطوة ربط النشر على Blogger</h1>
+    <p id="status" class="muted">جارٍ قراءة نتيجة الموافقة…</p>
+
+    <div id="done" hidden>
+      <p class="ok">تمت الموافقة. انسخ الكود اللي تحت وابعته لـ Instinct في المحادثة عشان يكمّل الربط.</p>
+      <p class="muted">الكود بيستخدم مرة واحدة وبينتهي بسرعة. لو بعتّه في الشات هنا، Instinct بيستبدله بتوكن دائم في أسرار المستودع ومش هيظهر تاني.</p>
+      <code id="code"></code>
+      <button id="copy" type="button">انسخ الكود</button>
+      <p id="copied" class="ok" hidden>اتنسخ ✓</p>
+    </div>
+
+    <div id="missing" hidden>
+      <p class="warn">الصفحة دي بتستقبل نتيجة موافقة Google على ربط النشر، ومفيش كود في اللينك اللي فتحته.</p>
+      <p class="muted">افتح لينك الموافقة اللي جالك من Instinct تاني، واضغط Allow، وبعدها هتوصل هنا بالكود.</p>
+    </div>
+
+    <div id="denied" hidden>
+      <p class="warn">الموافقة ما تمتش.</p>
+      <p class="muted">لو ده حصل بالغلط، افتح لينك الموافقة تاني واضغط Allow.</p>
+    </div>
+
+    <p class="muted" style="margin-top:18px">الصفحة دي بتعرض الكود في متصفحك بس، ومش بتبعت أي حاجة لأي سيرفر.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code = params.get("code") || "";
+  var error = params.get("error") || "";
+  var status = document.getElementById("status");
+  var done = document.getElementById("done");
+  var missing = document.getElementById("missing");
+  var denied = document.getElementById("denied");
+
+  if (error) {
+    status.hidden = true;
+    denied.hidden = false;
+    return;
+  }
+  if (!code) {
+    status.hidden = true;
+    missing.hidden = false;
+    return;
+  }
+  status.hidden = true;
+  done.hidden = false;
+  document.getElementById("code").textContent = code;
+
+  var button = document.getElementById("copy");
+  button.addEventListener("click", function () {
+    var mark = function () { document.getElementById("copied").hidden = false; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(mark, function () {});
+      return;
+    }
+    var range = document.createRange();
+    range.selectNodeContents(document.getElementById("code"));
+    var selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  });
+})();
+</script>
+</body>
+</html>
