@@ -56,8 +56,14 @@ jobs:
           MAX_STORED_ITEMS: "10000"
         run: python scripts/update_news.py
 
+      # Free and key-less: the pipeline draws its own labelled illustration instead of
+      # depending on a Commons match, and every generated image says so in its caption.
+      - name: Draw a labelled illustration when no reusable photo exists
+        continue-on-error: true
+        run: python scripts/generate_news_images.py --limit 2 --min-interval 50
+
       - name: Find and download verified Wikimedia Commons images
-        run: python scripts/enrich_commons_images.py --limit 15 --days 30 --max-attempts 25
+        run: python scripts/enrich_commons_images.py --limit 8 --days 30 --max-attempts 15
 
       - name: Commit changed archive data
         id: commit
