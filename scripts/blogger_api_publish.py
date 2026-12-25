@@ -1,0 +1,199 @@
+"""Publish the prepared Arabic piece through the Blogger API instead of the editor.
+
+Why this exists: the email route cannot carry an image caption or a section label, so the
+daily piece was written here and then finished by hand in the Blogger editor. The Blogger
+API v3 publishes the same piece, with its image, its caption and its Arabic section label,
+from inside the workflow.
+
+It reads what the writing step already produced (data/pending-post.json) and posts it with
+a refresh token kept in the repository's secrets. Nothing here writes to the repository
+except a small state file recording what was published.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PENDING_PATH = ROOT / "data" / "pending-post.json"
+STATE_PATH = ROOT / "data" / "blogger-api-state.json"
+SITE_URL = os.environ.get("BLOGGER_SITE_URL", "https://sozanhnedy-bot.github.io/-/").rstrip("/") + "/"
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+API_ROOT = "https://www.googleapis.com/blogger/v3"
+USER_AGENT = "WorldNewsBloggerPublisher/1.0 (+https://sozanhnedy-bot.github.io/-/)"
+
+
+def note(message: str) -> None:
+    print(f"[blogger-api] {message}", flush=True)
+
+
+def credentials() -> dict:
+    return {
+        "client_id": (os.environ.get("BLOGGER_CLIENT_ID") or "").strip(),
+        "client_secret": (os.environ.get("BLOGGER_CLIENT_SECRET") or "").strip(),
+        "refresh_token": (os.environ.get("BLOGGER_REFRESH_TOKEN") or "").strip(),
+        "blog_id": (os.environ.get("BLOGGER_BLOG_ID") or "").strip(),
+    }
+
+
+def access_token(creds: dict, timeout: int = 30) -> str:
+    body = urllib.parse.urlencode({
+        "client_id": creds["client_id"],
+        "client_secret": creds["client_secret"],
+        "refresh_token": creds["refresh_token"],
+        "grant_type": "refresh_token",
+    }).encode()
+    request = urllib.request.Request(TOKEN_URL, data=body, method="POST", headers={
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": USER_AGENT,
+    })
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    token = str(payload.get("access_token") or "")
+    if not token:
+        raise RuntimeError("the token endpoint returned no access token")
+    return token
+
+
+def image_markup(post: dict) -> str:
+    """The image block the editor used to add by hand: the picture and its Arabic caption."""
+    relative = str(post.get("image_path") or "").strip().lstrip("/")
+    if not relative:
+        return ""
+    source = f"{SITE_URL}{relative}"
+    caption = str(post.get("image_caption") or "").strip()
+    alt = str(post.get("image_alt") or post.get("title") or "").strip()
+    alt = " ".join(alt.split())[:200]
+    credit = f'<figcaption dir="rtl" style="font-size:.85em;color:#555">{caption}</figcaption>' if caption else ""
+    return (f'<figure dir="rtl" style="margin:0 0 1.2em">'
+            f'<img src="{source}" alt="{alt}" style="max-width:100%;height:auto;border-radius:10px" />'
+            f'{credit}</figure>')
+
+
+def build_content(post: dict) -> str:
+    body = str(post.get("html") or "").strip()
+    if not body:
+        raise ValueError("pending-post.json has no html")
+    return image_markup(post) + body
+
+
+def published_urls() -> set[str]:
+    if not STATE_PATH.is_file():
+        return set()
+    try:
+        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    except ValueError:
+        return set()
+    return {str(item.get("primary_url")) for item in state.get("published", []) if isinstance(item, dict)}
+
+
+def record(state: dict, entry: dict) -> None:
+    state.setdefault("published", []).append(entry)
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_state() -> dict:
+    if STATE_PATH.is_file():
+        try:
+            state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+            if isinstance(state, dict):
+                state.setdefault("published", [])
+                return state
+        except ValueError:
+            pass
+    return {"schema_version": 1, "published": []}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="Build the request and print it without publishing")
+    parser.add_argument("--force", action="store_true", help="Publish even if this story was published before")
+    args = parser.parse_args()
+
+    creds = credentials()
+    missing = [name for name, value in (
+        ("BLOGGER_CLIENT_ID", creds["client_id"]),
+        ("BLOGGER_CLIENT_SECRET", creds["client_secret"]),
+        ("BLOGGER_REFRESH_TOKEN", creds["refresh_token"]),
+        ("BLOGGER_BLOG_ID", creds["blog_id"]),
+    ) if not value]
+    if missing:
+        note(f"missing repository secret(s): {', '.join(missing)}; nothing published")
+        return 0
+
+    if not PENDING_PATH.is_file():
+        note("data/pending-post.json is missing; the writing step produced nothing today")
+        return 0
+
+    post = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
+    primary = str(post.get("primary_url") or "")
+    state = load_state()
+    if primary and primary in published_urls() and not args.force:
+        note(f"this story was already published ({primary}); nothing to do")
+        return 0
+
+    payload = {
+        "title": str(post.get("title") or "").strip(),
+        "content": build_content(post),
+        "labels": [str(label) for label in (post.get("labels") or []) if str(label).strip()],
+    }
+    if not payload["title"]:
+        note("the prepared post has no title; nothing published")
+        return 0
+
+    if args.dry_run:
+        print(json.dumps({"title": payload["title"], "labels": payload["labels"],
+                          "image_path": post.get("image_path"),
+                          "content_length": len(payload["content"])}, ensure_ascii=False, indent=2))
+        return 0
+
+    try:
+        token = access_token(creds)
+    except Exception as exc:
+        note(f"could not refresh the access token ({type(exc).__name__}); nothing published")
+        return 1
+
+    url = f"{API_ROOT}/blogs/{urllib.parse.quote(creds['blog_id'])}/posts/?isDraft=false"
+    request = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST", headers={
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json; charset=UTF-8",
+        "User-Agent": USER_AGENT,
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            created = json.loads(response.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read()[:800].decode("utf-8", "replace")
+        note(f"the Blogger API refused the post: HTTP {exc.code} {detail}")
+        return 1
+    except Exception as exc:
+        note(f"publishing failed ({type(exc).__name__}); nothing published")
+        return 1
+
+    entry = {
+        "id": created.get("id"),
+        "url": created.get("url"),
+        "title": payload["title"],
+        "labels": payload["labels"],
+        "primary_url": primary,
+        "published_at": created.get("published") or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "prepared_at": post.get("prepared_at"),
+        "image_path": post.get("image_path") or "",
+    }
+    record(state, entry)
+    note(f"published: {entry['url']}")
+    print(json.dumps({"title": entry["title"], "url": entry["url"], "labels": entry["labels"]},
+                     ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
