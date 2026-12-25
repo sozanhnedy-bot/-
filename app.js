@@ -84,7 +84,7 @@ function hasSubstantiveDetail(value) {
 }
 function hasReusableImageRights(item) {
   const status = text(item?.image_rights_status, 40).toLowerCase();
-  const allowed = new Set(["licensed", "permission_granted", "public_domain", "cc0", "cc-by", "cc-by-sa"]);
+  const allowed = new Set(["licensed", "permission_granted", "public_domain", "cc0", "cc-by", "cc-by-sa", "ai_generated"]);
   const credit = text(item?.image_credit, 240);
   const licenseUrl = text(item?.image_license_url, 1_000);
   try {
