@@ -91,7 +91,7 @@ def safe_external_url(value: object, *, image: bool = False) -> str:
 def has_reusable_image_rights(item: dict) -> bool:
     """Require explicit reuse status, credit, and a public HTTPS license/permission reference."""
     status = text(item.get("image_rights_status"), 40).lower()
-    allowed = {"licensed", "permission_granted", "public_domain", "cc0", "cc-by", "cc-by-sa"}
+    allowed = {"licensed", "permission_granted", "public_domain", "cc0", "cc-by", "cc-by-sa", "ai_generated"}
     credit = text(item.get("image_credit"), 240)
     license_url = safe_external_url(item.get("image_license_url"))
     return status in allowed and bool(credit) and bool(license_url)
