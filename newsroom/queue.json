@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:41:37Z",
+  "updated_at": "2026-12-26T22:41:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,12 +205,14 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:41:37Z",
-      "state": "running",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "updated_at": "2026-12-26T22:41:39Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-26T22:42:09Z",
+      "last_error_ar": "جملة قريبة أوي من نص «BBC News» (تشابه 21%): «أعلن الجيش الإسرائيلي عن تنفيذه هجوماً جوياً استهدف من خلاله قيادياً بارزاً في الجناح العس». لازم تتكتب من جديد بأسلوبنا.",
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -466,9 +468,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:41:39Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "جملة قريبة أوي من نص «BBC News» (تشابه 21%): «أعلن الجيش الإسرائيلي عن تنفيذه هجوماً جوياً استهدف من خلاله قيادياً بارزاً في الجناح العس». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-26T22:41:37Z"
+      "started_at": "2026-12-26T22:41:39Z"
     },
     {
       "request_id": "NR-20261226-0003",
