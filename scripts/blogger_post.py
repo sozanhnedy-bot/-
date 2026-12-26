@@ -817,7 +817,7 @@ def main() -> int:
         raw = ""
         for call_attempt in (1, 2):
             try:
-                raw, finish = article.call_model_detail(client, model, prompt)
+                raw = article.call_model(client, model, prompt)
                 break
             except Exception as exc:
                 name = type(exc).__name__
@@ -840,25 +840,7 @@ def main() -> int:
                     note(f"Model call failed twice ({name}); nothing published today.")
                     return 0
                 time.sleep(3)
-        text = raw
-        draft = article.parse_model_json(text)
-        if draft is None:
-            # Say why, in the log, instead of only "not valid JSON": a cut-off answer and a
-            # chatty one look identical from the outside and need different fixes.
-            print(f"[blogger] unparsable output (finish_reason={finish or 'unknown'}); first 200 chars: {text[:200]!r}")
-            repair_prompt = (
-                "الرد السابق لم يكن JSON صالحًا. أعد إرسال نفس المقال ككائن JSON واحد فقط، "
-                "بدون أي شرح أو نص قبله أو بعده، وبنفس المخطط المطلوب في التعليمات.\n\n"
-                "الرد السابق:\n" + text[:8000]
-            )
-            try:
-                text, finish = article.call_model_detail(client, model, repair_prompt)
-            except Exception as exc:
-                print(f"[blogger] repair call failed: {type(exc).__name__}")
-                text = ""
-            draft = article.parse_model_json(text)
-            if draft is None:
-                print(f"[blogger] still unparsable after one repair (finish_reason={finish or 'unknown'}); first 200 chars: {text[:200]!r}")
+        draft = article.parse_model_json(raw)
         problems = article.validate_report(draft, sources)
         print(f"[blogger] attempt {attempt} | sources={len(sources)} | problems={len(problems)}")
         for problem in problems:
@@ -899,6 +881,9 @@ def main() -> int:
             "html": render_post_html(cleaned, image),
             "text": render_post_text(cleaned, image),
             "image_source_url": image.get("source_url"),
+            # The API route needs the file itself, not only its licence page.
+            "image_path": str(image.get("path").relative_to(ROOT)) if image.get("path") else "",
+            "image_alt": image.get("alt") or cleaned["title"],
             "image_licence": image.get("licence"),
             "image_credit": image.get("credit"),
             "image_caption": image_credit_line(image),
@@ -944,3 +929,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
