@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:55:38Z",
+  "updated_at": "2026-12-26T21:15:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -200,6 +200,62 @@
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_228.html"
         }
       ]
+    },
+    {
+      "request_id": "NR-20261226-0002",
+      "created_at": "2026-12-26T21:15:36Z",
+      "updated_at": "2026-12-26T21:15:36Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
+        "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
+        "primary_source": "BBC News",
+        "category": "arab",
+        "published_at": "2026-12-26T20:55:15Z",
+        "sources": [
+          {
+            "name": "BBC News",
+            "url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
+            "summary": "الجيش الإسرائيلي، يقول إنه استهدف قبل قليل، قيادياً كبيراً في الجناح العسكري لجماعة حزب الله في منطقة جبل لبنان.",
+            "published_at": "2026-12-26T20:55:15Z"
+          },
+          {
+            "name": "فرانس 24 عربي",
+            "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261226-%D9%85%D9%82%D8%AA%D9%84-11-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A7-%D8%A8%D9%8A%D9%86%D9%87%D9%85-%D8%B7%D9%81%D9%84-%D8%A8%D9%86%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%81%D9%8A-%D8%BA%D8%B2%D8%A9",
+            "summary": "لقي 11 فلسطينيا، بينهم طفل يبلغ 12 عاما، مصرعهم بنيران الجيش الإسرائيلي في غزة، وفق ما أفاد الدفاع المدني السبت. من جانبه، قال الجيش الإسرائيلي إنه شن عدة غارات على مسلحين في القطاع، واستهدف قياديا بارزا بحركة حماس. على صعيد آخر، ​قال ​الجيش الإسرائيلي ​إنه ‌استهدف بلال أبو عيسى رئيس أركان حزب الله في منطقة ‌جبل ​لبنان \"لإزالة تهديد فوري\".",
+            "published_at": "2026-12-26T19:39:04Z"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "url": "https://aawsat.com/node/5357216",
+            "summary": "أعلن الجيش الإسرائيلي اليوم السبت، أنه استهدف قيادياً كبيراً في الجناح العسكري لـ«حزب الله» اللبناني في منطقة جبل لبنان «لإزالة تهديد فوري».",
+            "published_at": "2026-12-26T19:50:31Z"
+          },
+          {
+            "name": "CNN بالعربية",
+            "url": "https://arabic.cnn.com/middle-east/article/2026/12/27/israel-military-targeted-senior-hezbollah-commander-in-mount-lebanon",
+            "summary": "أعلن الجيش الإسرائيلي، السبت، استهدافه رئيس أركان الجناح العسكري لحزب الله اللبناني، بلال أبو عيسى، في منطقة جبل لبنان.",
+            "published_at": "2026-12-26T20:43:45Z"
+          }
+        ],
+        "cluster_size": 4,
+        "picked_at": "2026-12-26T21:15:36Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-26T21:15:36Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب الخبر «عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله» من 4 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -234,6 +290,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-26T21:15:36Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261226-0002 للخبر: عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
+      "request_id": "NR-20261226-0002"
     }
   ]
 }
