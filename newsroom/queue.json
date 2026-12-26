@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T21:41:14Z",
+  "updated_at": "2026-12-26T21:42:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T21:41:14Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T21:42:43Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -360,6 +360,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-26T21:42:43Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ]
     },
