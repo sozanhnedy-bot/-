@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:16:22Z",
+  "updated_at": "2026-12-26T23:16:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,14 +205,14 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T23:16:22Z",
-      "state": "running",
+      "updated_at": "2026-12-26T23:16:24Z",
+      "state": "failed",
       "stage": "editor",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "next_attempt_at": null,
-      "last_error_ar": null,
+      "last_error_ar": "اقتباس أطول من سطر (392 حرف): «https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%»، فرجع للكاتب.",
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -516,9 +516,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:16:24Z",
+          "robot": "writer",
+          "state": "failed",
+          "reason_ar": "اقتباس أطول من سطر (392 حرف): «https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%»، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
         }
       ],
-      "started_at": "2026-12-26T23:16:22Z"
+      "started_at": "2026-12-26T23:16:24Z"
     },
     {
       "request_id": "NR-20261226-0003",
