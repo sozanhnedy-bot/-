@@ -53,7 +53,8 @@ jobs:
               print("::error::name and prompt are required")
               raise SystemExit(1)
 
-          style = ("wide editorial illustration, painterly, atmospheric, muted ink and paper palette, "
+          style = ("wide editorial illustration, painterly, rich saturated colour, strong contrast, dense intricate "
+                   "detail, subject filling the frame edge to edge, "
                    "no text, no letters, no numbers, no signage, no logos, no people")
           query = urllib.parse.urlencode({
               "width": 1024, "height": 576, "seed": 2027, "nologo": "true",
