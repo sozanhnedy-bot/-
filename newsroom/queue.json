@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:45:29Z",
+  "updated_at": "2026-12-26T16:49:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,8 +13,8 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:45:29Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T16:49:29Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -77,6 +77,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "عطل غير متوقع في writer: NotFoundError: Error code: 404 - [{'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.c (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-26T16:49:29Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ]
     }
