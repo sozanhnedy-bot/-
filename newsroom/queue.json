@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:34:55Z",
+  "updated_at": "2026-12-26T22:34:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,14 +205,14 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:34:55Z",
-      "state": "running",
+      "updated_at": "2026-12-26T22:34:56Z",
+      "state": "failed",
       "stage": "editor",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "next_attempt_at": null,
-      "last_error_ar": null,
+      "last_error_ar": "اقتباس بدون اسم مصدره: «rtl»، فرجع للكاتب.",
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -426,6 +426,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:34:56Z",
+          "robot": "writer",
+          "state": "failed",
+          "reason_ar": "اقتباس بدون اسم مصدره: «rtl»، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
         }
       ]
     },
