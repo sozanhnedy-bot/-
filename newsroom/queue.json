@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:45:21Z",
+  "updated_at": "2026-12-26T16:45:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,8 +13,8 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:45:21Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T16:45:23Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -63,6 +63,12 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب الخبر «الدفاع المدني السعودي: مقتل امرأتين وإصابة 24 إثر اعتراض صاروخ فوق الرياض» من 4 مصادر."
+        },
+        {
+          "at": "2026-12-26T16:45:23Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ]
     }
