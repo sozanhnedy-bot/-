@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:50:15Z",
+  "updated_at": "2026-12-26T23:50:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,14 +205,14 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T23:50:15Z",
-      "state": "running",
+      "updated_at": "2026-12-26T23:50:17Z",
+      "state": "blocked",
       "stage": "publisher",
       "attempts": {
         "illustrator": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-27T00:20:17Z",
+      "last_error_ar": "الصورة اترفضت من بوابة الميديا مرتين: لون مسطح بلا تفاصيل يغطي 79% من الكادر: كارت نص أو صورة فاضية. محتاجة مراجعة بشرية.",
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -289,16 +289,22 @@
         "alt": "الجيش الإسرائيلي يستهدف رئيس أركان حزب الله في غارة بوسط لبنان وتصعيد ميداني بغزة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:50:11Z"
+        "generated_at": "2026-12-26T23:50:11Z",
+        "gate": {
+          "ok": false,
+          "reason_ar": "لون مسطح بلا تفاصيل يغطي 79% من الكادر: كارت نص أو صورة فاضية.",
+          "checks": {
+            "source": true,
+            "fill": false,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2026-12-26T23:50:17Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0002.jpg?v=1798329017"
+        }
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T22:34:41Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب سلّم مقال «تصعيد عسكري إسرائيلي يستهدف رئيس أركان حزب الله في جبل لبنان وسط تداعيات ميدانية واسعة» (391 كلمة، 3 مصادر)."
-        },
         {
           "at": "2026-12-26T22:34:43Z",
           "robot": "illustrator",
@@ -532,9 +538,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:50:17Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: لون مسطح بلا تفاصيل يغطي 79% من الكادر: كارت نص أو صورة فاضية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
-      "started_at": "2026-12-26T23:50:15Z"
+      "started_at": "2026-12-26T23:50:16Z"
     },
     {
       "request_id": "NR-20261226-0003",
