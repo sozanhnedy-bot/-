@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:42:58Z",
+  "updated_at": "2026-12-26T23:15:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:42:40Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T23:15:56Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -486,9 +486,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اسم المصدر «فرانس 24 عربي» مش مذكور في نص المقال، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-26T23:15:56Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T22:42:31Z"
+      "started_at": "2026-12-26T23:15:56Z"
     },
     {
       "request_id": "NR-20261226-0003",
