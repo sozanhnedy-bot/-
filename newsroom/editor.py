@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import urllib.parse
 
@@ -37,6 +38,96 @@ def published_index() -> tuple[set[str], set[str]]:
         except ValueError:
             pass
     return urls, titles
+
+
+SIMILARITY_GRAM = 6
+SIMILARITY_MAX_SHARE = 0.45
+LONG_GRAM = 10
+MAX_QUOTE_CHARS = 140
+
+
+def words_of(text: str) -> list[str]:
+    return [word for word in common.normalize_ar(text).split() if word]
+
+
+def grams(words: list[str], size: int) -> set[tuple]:
+    if len(words) < size:
+        return set()
+    return {tuple(words[i:i + size]) for i in range(len(words) - size + 1)}
+
+
+def sentences_of(markup: str) -> list[str]:
+    text = common.strip_tags(str(markup or "").replace("</p>", ".\n</p>"))
+    parts = re.split(r"(?<=[.!؟؟])\s+|\n+", text)
+    return [" ".join(part.split()) for part in parts if len(" ".join(part.split())) >= 40]
+
+
+def load_source_texts(request_id: str) -> list[dict]:
+    path = common.SOURCES_DIR / f"{request_id}.json"
+    if not path.is_file():
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return []
+    return [item for item in payload.get("sources", []) if isinstance(item, dict) and item.get("text")]
+
+
+def check_similarity(item: dict) -> None:
+    """الكتابة لازم تكون كتابتنا: أي جملة قريبة أوي من نص مصدر ترجع للكاتب."""
+    article = item.get("article") or {}
+    sources = load_source_texts(str(item.get("request_id")))
+    if not sources:
+        raise common.Rejection("مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
+                               target_stage=common.STAGE_WRITER)
+    source_grams = []
+    for source in sources:
+        words = words_of(source["text"])
+        source_grams.append((source, grams(words, SIMILARITY_GRAM), grams(words, LONG_GRAM)))
+    for sentence in sentences_of(article.get("html")):
+        words = words_of(sentence)
+        own = grams(words, SIMILARITY_GRAM)
+        if not own:
+            continue
+        own_long = grams(words, LONG_GRAM)
+        for source, source_six, source_ten in source_grams:
+            shared = len(own & source_six) / len(own)
+            if shared >= SIMILARITY_MAX_SHARE or (own_long & source_ten):
+                raise common.Rejection(
+                    f"جملة قريبة أوي من نص «{source.get('name')}» (تشابه {shared:.0%}): "
+                    f"«{sentence[:90]}». لازم تتكتب من جديد بأسلوبنا.",
+                    target_stage=common.STAGE_WRITER)
+
+
+def check_quotes(item: dict) -> None:
+    """الاقتباس الحرفي: بين علامتي تنصيص، مع اسم المصدر، وبحد أقصى سطر قصير."""
+    article = item.get("article") or {}
+    html = str(article.get("html") or "")
+    names = [str(source.get("name") or "") for source in (article.get("sources") or [])]
+    for paragraph in re.split(r"(?i)</p>", html):
+        plain = common.strip_tags(paragraph)
+        for quote in re.findall(r"«([^»]{1,400})»|\"([^\"]{1,400})\"", paragraph):
+            text = (quote[0] or quote[1] or "").strip()
+            if not text:
+                continue
+            if len(text) > MAX_QUOTE_CHARS:
+                raise common.Rejection(f"اقتباس أطول من سطر ({len(text)} حرف): «{text[:60]}»، فرجع للكاتب.",
+                                       target_stage=common.STAGE_WRITER)
+            if not any(common.normalize_ar(name) in common.normalize_ar(plain) for name in names):
+                raise common.Rejection(f"اقتباس بدون اسم مصدره: «{text[:60]}»، فرجع للكاتب.",
+                                       target_stage=common.STAGE_WRITER)
+
+
+def check_image_ownership(item: dict) -> None:
+    """الصورة صورتنا: من مولّدنا أو من ملفاتنا، مش من موقع تاني."""
+    image = item.get("image") or {}
+    relative = str(image.get("path") or "")
+    rights = str(image.get("rights") or "").strip().lower()
+    if rights != "ai_generated" or not relative.startswith("assets/news-images/"):
+        raise common.Rejection(
+            f"الصورة مش من إنتاجنا (حقوق: {rights or 'غير معروفة'}، المسار: {relative or 'فاضي'})، "
+            "والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+            target_stage=common.STAGE_ILLUSTRATOR)
 
 
 def check(queue: dict, item: dict) -> None:
@@ -107,6 +198,10 @@ def check(queue: dict, item: dict) -> None:
         raise common.Rejection("الصورة فيها نص محروق، فرجع للرسّام.",
                                target_stage=common.STAGE_ILLUSTRATOR)
 
+    check_image_ownership(item)
+    check_similarity(item)
+    check_quotes(item)
+
 
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
@@ -115,7 +210,7 @@ def handler(queue: dict, item: dict | None) -> None:
     common.save_queue(queue)
     check(queue, item)
     common.advance(item, "editor", common.STAGE_PUBLISHER,
-                   "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة سليمة، وطول مناسب.")
+                   "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.")
     common.save_queue(queue)
     common.git_commit(["newsroom/queue.json"], f"newsroom: محرر قبل {item['request_id']}")
     print(json.dumps({"request_id": item["request_id"], "verdict": "accepted"}, ensure_ascii=False), flush=True)
