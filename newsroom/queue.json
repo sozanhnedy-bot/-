@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T21:16:02Z",
+  "updated_at": "2026-12-26T21:20:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -204,12 +204,12 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T21:16:02Z",
-      "state": "running",
+      "updated_at": "2026-12-26T21:20:26Z",
+      "state": "blocked",
       "stage": "publisher",
       "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-26T21:50:26Z",
+      "last_error_ar": "بوابة الميديا scripts/validate_media.py مش موجودة في الريبو، والنشر بيستنى ترجع.",
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -333,6 +333,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-26T21:20:26Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "بوابة الميديا scripts/validate_media.py مش موجودة في الريبو، والنشر بيستنى ترجع. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ]
     }
