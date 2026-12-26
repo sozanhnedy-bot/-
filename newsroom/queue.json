@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:54:54Z",
+  "updated_at": "2026-12-26T23:55:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,15 +896,15 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-26T23:54:54Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-26T23:55:50Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1,
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-26T23:53:51Z",
-      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "دولة التلاوة",
         "primary_url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
@@ -970,29 +970,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0004.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0004.jpg",
-        "prompt": "An ornate glowing microphone on a wooden podium inside a grand resonant hall with soft stage lights.",
+        "prompt": "An open ancient book on a wooden desk under a warm spotlight in a quiet library.",
         "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 57377,
+        "bytes": 58505,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:52:08Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
-          "checks": {
-            "source": true,
-            "fill": true,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-26T23:53:21Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798329200"
-        }
+        "generated_at": "2026-12-26T23:55:50Z"
       },
       "publication": null,
       "events": [
@@ -1145,9 +1133,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:55:50Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (57 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-26T23:54:54Z"
+      "started_at": "2026-12-26T23:54:55Z"
     }
   ],
   "log": [
