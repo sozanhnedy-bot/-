@@ -1,15 +1,20 @@
-"""رادار: يلقط الخبر من الترند والخلاصات، ولا يطلبه إلا إذا غطّته مصدران على الأقل.
+"""رادار: يبدأ من الترند لا من الخلاصات، ولا يطلب خبرًا إلا إذا غطّته مصدران على الأقل.
 
-مخرجاته: طلب جديد في الطابور بحالة queued ومرحلة writer، ومعه روابط المصادر ونصوصها
-المختصرة، حتى يكتب الكاتب من غير ما يعتمد على ذاكرة أحد.
+المدخل الأول ترندات حية: Google Trends لمصر والسعودية (RSS مجاني ومستقر) وترندات إكس
+من trends24. لكل ترند يدوّر على مصادره: أخبار الترند نفسها من Google Trends ثم خلاصات
+الموقع. لو الترند ما لقاش مصدرين مختلفين يسيبه وياخد اللي بعده، ولو مفيش أي ترند صالح
+يرجع لمسار الخلاصات القديم عشان الغرفة ما تقفش. الأولوية للترند اللي لسه طالع.
+
+كل طلب بيسجّل في الطابور الترند اللي اتبنى عليه، وترتيبه، ووقت ظهوره.
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
+import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import timedelta
-from pathlib import Path
 
 from . import common
 
@@ -19,8 +24,31 @@ MAX_AGE_HOURS = 36
 MIN_SOURCES = 2
 MATCH_MIN_SHARED = 3
 MATCH_MIN_JACCARD = 0.22
+TREND_FRESH_HOURS = 6
+
+TREND_FEEDS = [
+    {"source": "google_trends_eg", "geo": "EG", "url": "https://trends.google.com/trending/rss?geo=EG"},
+    {"source": "google_trends_sa", "geo": "SA", "url": "https://trends.google.com/trending/rss?geo=SA"},
+]
+TRENDS24_PAGES = [
+    {"source": "x_trends_eg", "geo": "EG", "url": "https://trends24.in/egypt/"},
+    {"source": "x_trends_sa", "geo": "SA", "url": "https://trends24.in/saudi-arabia/"},
+]
+HT = {"ht": "https://trends.google.com/trending/rss"}
+
+# مواضيع حسّاسة: ما تنشرش إلا بمصدرين من المؤسسات الكبيرة.
+SENSITIVE_WORDS = ("قتل", "مقتل", "قتيل", "جرح", "انفجار", "صاروخ", "حرب", "هجوم",
+                   "اعتقال", "محاكمه", "محاكمة", "حبس", "ارهاب", "إرهاب", "جيش",
+                   "انتخابات", "رئيس", "وزير", "احتجاج", "مظاهره", "مظاهرة")
+MAJOR_HOSTS = ("bbc.com", "bbc.co.uk", "aljazeera.net", "skynewsarabia.com", "france24.com",
+               "dw.com", "cnn.com", "aawsat.com", "youm7.com", "alarabiya.net",
+               "almasryalyoum.com", "shorouknews.com", "ahram.org.eg", "reuters.com",
+               "apnews.com")
 
 
+# ----------------------------------------------------------------------------
+# الخلاصات
+# ----------------------------------------------------------------------------
 def feed_entries(feed: dict) -> list[dict]:
     try:
         payload = common.http_get(feed["url"], timeout=25)
@@ -66,6 +94,222 @@ def feed_entries(feed: dict) -> list[dict]:
     return entries
 
 
+def fresh(entry: dict, now) -> bool:
+    moment = common.parse_ts(entry.get("published"))
+    if moment is None:
+        return True
+    return moment >= now - timedelta(hours=MAX_AGE_HOURS)
+
+
+def arabic_title(entry: dict) -> bool:
+    return len(common.tokens_of(entry["title"])) >= 3
+
+
+def feed_entries_now() -> tuple[list[dict], int]:
+    now = common.now_utc()
+    try:
+        config = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    except ValueError:
+        raise common.Fatal("ملف مصادر الخلاصات data/news_sources.json مش مقروء.")
+    feeds = [feed for feed in config.get("feeds", []) if feed.get("enabled", True) and feed.get("url")]
+    if not feeds:
+        raise common.Fatal("مفيش خلاصات مفعّلة في data/news_sources.json.")
+    entries: list[dict] = []
+    for feed in feeds:
+        for entry in feed_entries(feed):
+            if fresh(entry, now) and arabic_title(entry):
+                entries.append(entry)
+    return entries, len(feeds)
+
+
+# ----------------------------------------------------------------------------
+# الترند
+# ----------------------------------------------------------------------------
+def google_trends(entry: dict) -> list[dict]:
+    """ترندات جوجل: العنوان، حجم البحث التقريبي، وقت الظهور، وأخبار الترند نفسها."""
+    try:
+        payload = common.http_get(entry["url"], timeout=30)
+        root = ET.fromstring(payload)
+    except Exception as exc:  # noqa: BLE001 - مصدر ترند واحد يقع ما يوقفش الرادار
+        print(f"[radar] {entry['source']}: {type(exc).__name__}", flush=True)
+        return []
+    trends = []
+    for rank, node in enumerate(root.iter("item"), 1):
+        title = " ".join((node.findtext("title") or "").split())
+        if not title:
+            continue
+        news = []
+        for item in node.findall("ht:news_item", HT):
+            url = (item.findtext("ht:news_item_url", default="", namespaces=HT) or "").strip()
+            name = (item.findtext("ht:news_item_source", default="", namespaces=HT) or "").strip()
+            headline = (item.findtext("ht:news_item_title", default="", namespaces=HT) or "").strip()
+            if url.startswith("http") and name:
+                news.append({"name": name, "url": url, "title": headline})
+        appeared = common.parse_ts(node.findtext("pubDate"))
+        trends.append({
+            "title": title,
+            "rank": rank,
+            "source": entry["source"],
+            "geo": entry["geo"],
+            "traffic": (node.findtext("ht:approx_traffic", default="", namespaces=HT) or "").strip(),
+            "appeared_at": common.iso(appeared) if appeared else None,
+            "news": news,
+        })
+    return trends
+
+
+def x_trends(entry: dict) -> list[dict]:
+    """ترندات إكس من trends24: قوائم مرتّبة بطوابع زمنية، بناخد أحدث قائمة."""
+    try:
+        payload = common.http_get(entry["url"], timeout=30).decode("utf-8", "replace")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[radar] {entry['source']}: {type(exc).__name__}", flush=True)
+        return []
+    blocks = re.split(r'<ol[^>]*class="[^"]*trend-card__list', payload)
+    if len(blocks) < 2:
+        return []
+    stamps = re.findall(r'data-timestamp="(\d+)"', payload)
+    appeared = None
+    if stamps:
+        try:
+            from datetime import datetime, timezone
+            appeared = common.iso(datetime.fromtimestamp(int(stamps[0]), timezone.utc))
+        except (ValueError, OSError, OverflowError):
+            appeared = None
+    trends = []
+    for rank, name in enumerate(re.findall(r"<li><a[^>]*>([^<]{2,60})</a>", blocks[1]), 1):
+        title = " ".join(name.split())
+        if not title:
+            continue
+        trends.append({"title": title, "rank": rank, "source": entry["source"],
+                       "geo": entry["geo"], "traffic": "", "appeared_at": appeared, "news": []})
+    return trends
+
+
+def all_trends() -> list[dict]:
+    trends: list[dict] = []
+    for entry in TREND_FEEDS:
+        trends += google_trends(entry)
+    for entry in TRENDS24_PAGES:
+        trends += x_trends(entry)
+    seen: set[str] = set()
+    unique = []
+    for trend in trends:
+        key = common.normalize_ar(trend["title"])
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        unique.append(trend)
+
+    now = common.now_utc()
+
+    def order(trend: dict) -> tuple[int, float, int]:
+        """الأحدث ظهورًا أولًا، والترند الطازج قبل القديم، والترتيب الأعلى عند التساوي."""
+        appeared = common.parse_ts(trend.get("appeared_at"))
+        if appeared and (now - appeared).total_seconds() < TREND_FRESH_HOURS * 3600:
+            return (0, -appeared.timestamp(), int(trend.get("rank") or 99))
+        stamp = appeared.timestamp() if appeared else 0.0
+        return (1, -stamp, int(trend.get("rank") or 99))
+
+    unique.sort(key=order)
+    return unique
+
+
+def host_of(url: str) -> str:
+    return urllib.parse.urlparse(str(url or "")).netloc.lower()
+
+
+def is_major(url: str) -> bool:
+    host = host_of(url)
+    return any(host == major or host.endswith("." + major) for major in MAJOR_HOSTS)
+
+
+def sensitive(text: str) -> bool:
+    plain = common.normalize_ar(text)
+    return any(common.normalize_ar(word) in plain for word in SENSITIVE_WORDS)
+
+
+def trend_sources(trend: dict, entries: list[dict]) -> list[dict]:
+    """مصادر الترند: أخبار الترند من جوجل أولًا، ثم خلاصات الموقع اللي بتغطيه."""
+    tokens = common.tokens_of(trend["title"])
+    if not tokens:
+        return []
+    picked: list[dict] = []
+    hosts: set[str] = set()
+    for item in trend.get("news") or []:
+        host = host_of(item["url"])
+        if not host or host in hosts:
+            continue
+        hosts.add(host)
+        picked.append({"name": item["name"], "url": item["url"],
+                       "summary": item.get("title") or "", "published_at": trend.get("appeared_at")})
+        if len(picked) >= 3:
+            break
+    for item in entries:
+        entry_tokens = common.tokens_of(item["title"])
+        if not entry_tokens:
+            continue
+        if tokens <= entry_tokens or common.jaccard(tokens, entry_tokens) >= 0.5:
+            host = host_of(item["url"])
+            if host in hosts:
+                continue
+            hosts.add(host)
+            picked.append({"name": item["feed"], "url": item["url"],
+                           "summary": item["summary"], "published_at": item.get("published")})
+            if len(picked) >= 3:
+                break
+    return picked
+
+
+def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
+    trends = all_trends()
+    print(f"[radar] ترندات: {len(trends)}", flush=True)
+    if not trends:
+        return None
+    seen = known_urls(queue)
+    used_titles = {str((item.get("topic") or {}).get("trend", {}).get("title") or "")
+                   for item in queue.get("items", [])}
+    for trend in trends:
+        if trend["title"] in used_titles:
+            continue
+        sources = trend_sources(trend, entries)
+        urls = [source["url"] for source in sources]
+        if len({host_of(url) for url in urls}) < MIN_SOURCES:
+            print(f"[radar] ترند بدون مصدرين: {trend['title']}", flush=True)
+            continue
+        if any(url in seen for url in urls):
+            print(f"[radar] ترند مكرر على خبر موجود: {trend['title']}", flush=True)
+            continue
+        major = [url for url in urls if is_major(url)]
+        # كل خبر لازم يستند لمؤسسة صحفية معروفة واحدة على الأقل، والموضوع الحسّاس
+        # لازم يكون له مصدران كبيران. الترند لوحده مش دليل على صحة الخبر.
+        if not major:
+            print(f"[radar] ترند بدون أي مصدر كبير: {trend['title']}", flush=True)
+            continue
+        if sensitive(trend["title"]) and len(major) < 2:
+            print(f"[radar] ترند حسّاس بدون مصدرين كبار: {trend['title']}", flush=True)
+            continue
+        matched = next((item for item in entries if trend["title"] in item["title"]), None)
+        return {
+            "title": (matched or {}).get("title") or trend["title"],
+            "primary_url": urls[0],
+            "primary_source": sources[0]["name"],
+            "category": (matched or {}).get("region") or "arab",
+            "published_at": trend.get("appeared_at"),
+            "sources": sources[:3],
+            "cluster_size": len(sources),
+            "source_mode": "trend",
+            "trend": {"title": trend["title"], "rank": trend["rank"], "source": trend["source"],
+                      "geo": trend["geo"], "traffic": trend.get("traffic"),
+                      "appeared_at": trend.get("appeared_at")},
+            "picked_at": common.iso(),
+        }
+    return None
+
+
+# ----------------------------------------------------------------------------
+# مسار الخلاصات (بديل)
+# ----------------------------------------------------------------------------
 def known_urls(queue: dict) -> set[str]:
     urls: set[str] = set()
     for item in queue.get("items", []):
@@ -84,17 +328,6 @@ def known_urls(queue: dict) -> set[str]:
         except ValueError:
             pass
     return urls
-
-
-def fresh(entry: dict, now) -> bool:
-    moment = common.parse_ts(entry.get("published"))
-    if moment is None:
-        return True
-    return moment >= now - timedelta(hours=MAX_AGE_HOURS)
-
-
-def arabic_title(entry: dict) -> bool:
-    return len(common.tokens_of(entry["title"])) >= 3
 
 
 def cluster(entries: list[dict]) -> list[dict]:
@@ -117,25 +350,10 @@ def cluster(entries: list[dict]) -> list[dict]:
     return [story for story in stories if len(story["sources"]) >= MIN_SOURCES]
 
 
-def pick(queue: dict) -> dict | None:
+def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
     now = common.now_utc()
-    try:
-        config = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
-    except ValueError:
-        raise common.Fatal("ملف مصادر الخلاصات data/news_sources.json مش مقروء.")
-    feeds = [feed for feed in config.get("feeds", []) if feed.get("enabled", True) and feed.get("url")]
-    if not feeds:
-        raise common.Fatal("مفيش خلاصات مفعّلة في data/news_sources.json.")
-
     seen = known_urls(queue)
-    entries: list[dict] = []
-    for feed in feeds:
-        for entry in feed_entries(feed):
-            if entry["url"] in seen or not fresh(entry, now) or not arabic_title(entry):
-                continue
-            entries.append(entry)
-    print(f"[radar] خلاصات: {len(feeds)} · مرشّح: {len(entries)}", flush=True)
-
+    entries = [entry for entry in entries if entry["url"] not in seen]
     stories = cluster(entries)
     if not stories:
         return None
@@ -164,8 +382,21 @@ def pick(queue: dict) -> dict | None:
             for source in sources
         ],
         "cluster_size": len(chosen["sources"]),
+        "source_mode": "feed",
         "picked_at": common.iso(),
     }
+
+
+def pick(queue: dict) -> dict | None:
+    """الترند أولًا، والخلاصات بديل عشان الغرفة ما تقفش."""
+    entries, feed_count = feed_entries_now()
+    print(f"[radar] خلاصات: {feed_count} · مرشّح: {len(entries)}", flush=True)
+    trend_topic = pick_from_trends(queue, entries)
+    if trend_topic:
+        return trend_topic
+    common.log_run(queue, "radar", "empty",
+                   "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات.")
+    return pick_from_feeds(queue, entries)
 
 
 def wait_after_last_post(queue: dict) -> float | None:
@@ -198,24 +429,33 @@ def handler(queue: dict, item: dict | None) -> None:
         common.git_commit(["newsroom/queue.json"], "newsroom: الرادار استنى حد النشر")
         print(f"[radar] {reason}", flush=True)
         return
+
     topic = pick(queue)
     if topic is None:
         common.log_run(queue, "radar", "empty",
-                       "الرادار ما لقاش خبرًا جديدًا مغطّى بمصدرين خلال آخر ٣٦ ساعة؛ الطابور زي ما هو.")
+                       "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر ٣٦ ساعة؛ الطابور زي ما هو.")
         common.save_queue(queue)
-        print("[radar] لا خبر بمصدرين الآن", flush=True)
+        print("[radar] لا ترند ولا خبر بمصدرين الآن", flush=True)
         return
 
     request_id = common.next_request_id(queue)
     new_item = common.make_item(request_id, topic)
-    common.record_event(new_item, "radar", common.STATE_QUEUED,
-                        f"الرادار طلب الخبر «{topic['title']}» من {len(topic['sources'])} مصادر.")
+    trend = topic.get("trend") or {}
+    if trend:
+        note = (f"الرادار طلب خبرًا من ترند «{trend['title']}» "
+                f"(ترتيب {trend['rank']} في {trend['source']}، ظهر {trend.get('appeared_at') or 'غير معروف'}) "
+                f"من {len(topic['sources'])} مصادر.")
+    else:
+        note = f"الرادار طلب الخبر «{topic['title']}» من {len(topic['sources'])} مصادر (مسار الخلاصات)."
+    common.record_event(new_item, "radar", common.STATE_QUEUED, note)
     queue.setdefault("items", []).append(new_item)
     common.log_run(queue, "radar", "queued",
-                   f"طلب جديد {request_id} للخبر: {topic['title']}", request_id)
+                   f"طلب جديد {request_id}: {note}", request_id)
     common.save_queue(queue)
     common.git_commit(["newsroom/queue.json"], f"newsroom: رادار أضاف الطلب {request_id}")
     print(json.dumps({"request_id": request_id, "title": topic["title"],
+                      "mode": topic.get("source_mode"),
+                      "trend": trend.get("title"), "rank": trend.get("rank"),
                       "sources": [source["name"] for source in topic["sources"]]},
                      ensure_ascii=False), flush=True)
 
