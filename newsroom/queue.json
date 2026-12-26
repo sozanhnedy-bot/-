@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:55:54Z",
+  "updated_at": "2026-12-26T23:55:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,15 +896,15 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-26T23:55:54Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-26T23:55:56Z",
+      "state": "queued",
+      "stage": "illustrator",
       "attempts": {
         "writer": 1,
-        "illustrator": 1
+        "illustrator": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-26T23:57:56Z",
+      "last_error_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 65% من الكادر: كارت نص أو صورة فاضية.",
       "topic": {
         "title": "دولة التلاوة",
         "primary_url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
@@ -980,7 +980,19 @@
         "alt": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:55:50Z"
+        "generated_at": "2026-12-26T23:55:50Z",
+        "gate": {
+          "ok": false,
+          "reason_ar": "لون مسطح بلا تفاصيل يغطي 65% من الكادر: كارت نص أو صورة فاضية.",
+          "checks": {
+            "source": true,
+            "fill": false,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2026-12-26T23:55:56Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798329356"
+        }
       },
       "publication": null,
       "events": [
@@ -1157,9 +1169,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:55:56Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 65% من الكادر: كارت نص أو صورة فاضية. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-26T23:55:54Z"
+      "started_at": "2026-12-26T23:55:56Z"
     }
   ],
   "log": [
