@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:36:01Z",
+  "updated_at": "2026-12-26T22:36:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -585,8 +585,8 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-26T21:44:42Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T22:36:02Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -638,6 +638,12 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «دولة التلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-26T20:40:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-26T22:36:02Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ]
     }
