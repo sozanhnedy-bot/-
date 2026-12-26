@@ -62,12 +62,25 @@ def access_token(creds: dict, timeout: int = 30) -> str:
     return token
 
 
+def image_is_live(source: str, timeout: int = 20) -> bool:
+    """A post must not carry a picture the site cannot serve."""
+    try:
+        request = urllib.request.Request(source, method="HEAD", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return 200 <= response.status < 300
+    except Exception:
+        return False
+
+
 def image_markup(post: dict) -> str:
     """The image block the editor used to add by hand: the picture and its Arabic caption."""
     relative = str(post.get("image_path") or "").strip().lstrip("/")
     if not relative:
         return ""
     source = f"{SITE_URL}{relative}"
+    if not image_is_live(source):
+        note(f"the image {source} is not live yet; publishing the piece without it")
+        return ""
     caption = str(post.get("image_caption") or "").strip()
     alt = str(post.get("image_alt") or post.get("title") or "").strip()
     alt = " ".join(alt.split())[:200]
