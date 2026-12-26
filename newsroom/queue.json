@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:34:58Z",
+  "updated_at": "2026-12-26T22:35:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -438,14 +438,14 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T22:34:58Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-26T22:35:55Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-26T22:34:56Z",
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -508,7 +508,21 @@
         "word_count": 354,
         "prepared_at": "2026-12-26T21:36:47Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261226-0003.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0003.jpg",
+        "prompt": "Magical glowing wand casting a bright spell over an open ancient book under dim moody lighting.",
+        "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 55884,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط آراء متباينة",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-26T22:35:55Z"
+      },
       "publication": null,
       "events": [
         {
@@ -546,6 +560,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:35:55Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (54 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ]
     },
