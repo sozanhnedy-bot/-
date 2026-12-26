@@ -100,20 +100,32 @@ def check_similarity(item: dict) -> None:
 
 
 def check_quotes(item: dict) -> None:
-    """الاقتباس الحرفي: بين علامتي تنصيص، مع اسم المصدر، وبحد أقصى سطر قصير."""
+    """الاقتباس الحرفي: بين علامتي تنصيص، مع اسم المصدر، وبحد أقصى سطر قصير.
+
+    اسم الموقع نفسه بين علامتي تنصيص («RTL» أو «BBC») مش اقتباس، فمايتحسبش مخالفة.
+    """
     article = item.get("article") or {}
+    topic = item.get("topic") or {}
     html = str(article.get("html") or "")
     names = [str(source.get("name") or "") for source in (article.get("sources") or [])]
+    names += [str(source.get("name") or "") for source in (topic.get("sources") or [])]
+    names = [name for name in names if name.strip()]
+    normalized_names = [common.normalize_ar(name) for name in names]
     for paragraph in re.split(r"(?i)</p>", html):
         plain = common.strip_tags(paragraph)
+        plain_norm = common.normalize_ar(plain)
         for quote in re.findall(r"«([^»]{1,400})»|\"([^\"]{1,400})\"", paragraph):
             text = (quote[0] or quote[1] or "").strip()
             if not text:
                 continue
+            text_norm = common.normalize_ar(text)
+            if text_norm and len(text_norm.split()) <= 3 and any(
+                    text_norm in name for name in normalized_names if name):
+                continue
             if len(text) > MAX_QUOTE_CHARS:
                 raise common.Rejection(f"اقتباس أطول من سطر ({len(text)} حرف): «{text[:60]}»، فرجع للكاتب.",
                                        target_stage=common.STAGE_WRITER)
-            if not any(common.normalize_ar(name) in common.normalize_ar(plain) for name in names):
+            if not any(name and name in plain_norm for name in normalized_names):
                 raise common.Rejection(f"اقتباس بدون اسم مصدره: «{text[:60]}»، فرجع للكاتب.",
                                        target_stage=common.STAGE_WRITER)
 
