@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:34:56Z",
+  "updated_at": "2026-12-26T22:34:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -438,8 +438,8 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T22:34:26Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T22:34:58Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "illustrator": 1
@@ -540,6 +540,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-26T22:34:58Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ]
     },
