@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:54:50Z",
+  "updated_at": "2026-12-26T23:54:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -551,14 +551,14 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T23:54:50Z",
-      "state": "running",
+      "updated_at": "2026-12-26T23:54:52Z",
+      "state": "blocked",
       "stage": "publisher",
       "attempts": {
         "illustrator": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-27T00:24:52Z",
+      "last_error_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية.",
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -634,16 +634,22 @@
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:54:46Z"
+        "generated_at": "2026-12-26T23:54:46Z",
+        "gate": {
+          "ok": false,
+          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2026-12-26T23:54:52Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798329292"
+        }
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T21:36:37Z",
-          "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
         {
           "at": "2026-12-26T21:36:47Z",
           "robot": "writer",
@@ -877,9 +883,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:54:52Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
-      "started_at": "2026-12-26T23:54:50Z"
+      "started_at": "2026-12-26T23:54:52Z"
     },
     {
       "request_id": "NR-20261226-0004",
