@@ -48,6 +48,15 @@ public class HomeActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // The control panel is not exported, so the screenshot harness reaches it through this
+        // exported launcher: one extra, no new surface. A normal tap still lands on the chat.
+        if (getIntent() != null && getIntent().getBooleanExtra("panel", false)) {
+            startActivity(new Intent(this, ControlPanelActivity.class)
+                    .putExtra("tab", getIntent().getIntExtra("tab", 0)));
+            finish();
+            return;
+        }
+
         // The app opens on the chat. The launcher lands here and is sent straight on, so the front
         // door is the chat screen; every other way in (the harness, a shared clip, an order) keeps
         // working exactly as before because those intents are not ACTION_MAIN with LAUNCHER.
@@ -322,6 +331,7 @@ public class HomeActivity extends Activity {
      */
     private View toolsGrid() {
         String[][] tools = {
+                {"\u2630", "لوحة التحكم", "لوحة"},
                 {"\u2726", "الشات", "الشات"},
                 {"\u25A6", "صور جاهزة من الإنترنت", "صور جاهزة"},
                 {"\u270E", "نصوص وتعليقات", "نصوص"},
@@ -340,7 +350,9 @@ public class HomeActivity extends Activity {
             for (int j = i; j < i + 3 && j < tools.length; j++) {
                 final String section = tools[j][2];
                 row.addView(toolTile(tools[j][0], tools[j][1], () -> {
-                    if ("رادار".equals(section)) {
+                    if ("لوحة".equals(section)) {
+                        openControlPanel();
+                    } else if ("رادار".equals(section)) {
                         openRadar();
                     } else if ("بوابة".equals(section)) {
                         openPortal();
@@ -450,6 +462,16 @@ public class HomeActivity extends Activity {
             startActivity(new Intent(this, PortalActivity.class));
         } catch (Exception error) {
             android.widget.Toast.makeText(this, "مقدرتش أفتح البوابة. جرّب تاني بعد شوية.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** The control panel: read-only state of the whole project, on one screen. */
+    private void openControlPanel() {
+        try {
+            startActivity(new Intent(this, ControlPanelActivity.class));
+        } catch (Exception error) {
+            android.widget.Toast.makeText(this, "مقدرتش أفتح لوحة التحكم. جرّب تاني بعد شوية.",
                     android.widget.Toast.LENGTH_LONG).show();
         }
     }
