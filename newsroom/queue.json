@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:18:18Z",
+  "updated_at": "2026-12-26T23:30:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T23:29:00Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T23:30:23Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -287,12 +287,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T21:15:36Z",
-          "robot": "radar",
-          "state": "queued",
-          "reason_ar": "الرادار طلب الخبر «عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله» من 4 مصادر."
-        },
         {
           "at": "2026-12-26T21:15:38Z",
           "robot": "writer",
@@ -526,9 +520,15 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة للكاتب بعد تحسين تعليمات الكتابة (ممنوع نسخ ٨ كلمات، وممنوع روابط بين علامتي تنصيص)."
+        },
+        {
+          "at": "2026-12-26T23:30:23Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T23:16:24Z"
+      "started_at": "2026-12-26T23:30:23Z"
     },
     {
       "request_id": "NR-20261226-0003",
