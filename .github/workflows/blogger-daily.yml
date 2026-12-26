@@ -78,6 +78,64 @@ jobs:
         if: env.BLOGGER_REFRESH_TOKEN != ''
         run: python scripts/blogger_api_publish.py
 
+      # One small file any daily check can read in a second instead of opening Actions:
+      # when the run finished, whether it succeeded, how many pieces it published, and the
+      # Arabic reason when it did not.
+      - name: Record what this run did
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          python - <<'PYCODE'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path(".")
+          status = (os.environ.get("JOB_STATUS") or "unknown").strip().lower()
+          now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+          today = now[:10]
+
+          def load(path):
+              try:
+                  return json.loads((root / path).read_text(encoding="utf-8"))
+              except Exception:
+                  return {}
+
+          state = load("data/blogger-api-state.json")
+          published = [item for item in state.get("published", [])
+                       if isinstance(item, dict) and str(item.get("published_at") or "")[:10] == today]
+          pending = load("data/pending-post.json")
+          gate = load("data/image-gate-report.json")
+
+          if status != "success":
+              reason = "التشغيل فشل — راجع سجل Actions لمعرفة الخطوة اللي وقعت."
+          elif published:
+              reason = "تم نشر مقال اليوم على البلوجر."
+          elif pending:
+              reason = ("المقال اتكتب واتحفظ في data/pending-post.json لكن ما اتنشرش — "
+                        "غالبًا التوكن أو صلاحية الـAPI.")
+          else:
+              notes = [str(entry.get("reason") or entry.get("note") or "") for entry in gate.get("candidates", [])
+                       if isinstance(entry, dict)]
+              notes = [n for n in notes if n.strip()]
+              reason = ("مفيش مقال النهاردة: مفيش خبر عربي جديد صالح، أو الحصة خلصت. "
+                        + (notes[-1][:200] if notes else "راجع data/image-gate-report.json."))
+
+          record = {
+              "workflow": "blogger-daily",
+              "finished_at": now,
+              "status": status,
+              "articles_published": len(published),
+              "urls": [item.get("url") for item in published if item.get("url")],
+              "reason_ar": reason,
+          }
+          Path("data").mkdir(exist_ok=True)
+          Path("data/last-run.json").write_text(
+              json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(record, ensure_ascii=False))
+          PYCODE
+
       - name: Save publication state
         run: |
           if [ ! -f data/blogger-state.json ] && [ ! -f data/pending-post.json ] && [ ! -f data/image-gate-report.json ]; then
@@ -102,4 +160,5 @@ jobs:
           done
           echo "::error::Could not push the publication state after three attempts."
           exit 1
+
 
