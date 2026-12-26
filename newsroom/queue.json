@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:34:41Z",
+  "updated_at": "2026-12-26T22:34:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:34:41Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T22:34:43Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -408,6 +408,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «تصعيد عسكري إسرائيلي يستهدف رئيس أركان حزب الله في جبل لبنان وسط تداعيات ميدانية واسعة» (391 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-26T22:34:43Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ]
     },
