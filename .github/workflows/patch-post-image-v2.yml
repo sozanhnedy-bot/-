@@ -1,0 +1,64 @@
+name: Patch one post image v2
+
+# Same job as "Patch one post image", pointed at scripts/media_gate.py. The gate file was
+# uploaded through the web UI, which keeps copies instead of replacing a file, so this
+# workflow names the gate directly instead of relying on a file being overwritten.
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Blogger post id"
+        required: true
+        type: string
+      image_url:
+        description: "Public HTTPS URL of the new image"
+        required: true
+        type: string
+      caption:
+        description: "Arabic caption under the image (optional)"
+        required: false
+        type: string
+      alt:
+        description: "Alt text (optional)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      POST_ID: ${{ inputs.post_id }}
+      IMAGE_URL: ${{ inputs.image_url }}
+      CAPTION: ${{ inputs.caption }}
+      ALT: ${{ inputs.alt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the image checks
+        run: python -m pip install --quiet pillow
+
+      - name: Validate the new image
+        run: python scripts/media_gate.py --image-url "$IMAGE_URL"
+
+      - name: Patch the post image
+        run: |
+          set -euo pipefail
+          args=(--post-id "$POST_ID" --image-url "$IMAGE_URL")
+          if [ -n "$CAPTION" ]; then args+=(--caption "$CAPTION"); fi
+          if [ -n "$ALT" ]; then args+=(--alt "$ALT"); fi
+          python scripts/patch_post_image.py "${args[@]}"
