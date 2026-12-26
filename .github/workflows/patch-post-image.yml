@@ -49,6 +49,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install the image checks
+        run: python -m pip install --quiet pillow
+
+      # The gate runs before anything is sent to Blogger: a post is held back rather than
+      # published with a picture that is empty, watermarked, a text card, or not ours.
+      - name: Validate the new image
+        run: python scripts/validate_media.py --image-url "$IMAGE_URL"
+
       - name: Patch the post image
         run: |
           set -euo pipefail
