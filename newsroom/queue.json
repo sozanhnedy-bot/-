@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T21:43:09Z",
+  "updated_at": "2026-12-26T21:44:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -498,6 +498,65 @@
           "reason_ar": "بدأ illustrator التنفيذ."
         }
       ]
+    },
+    {
+      "request_id": "NR-20261226-0004",
+      "created_at": "2026-12-26T21:44:42Z",
+      "updated_at": "2026-12-26T21:44:42Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "دولة التلاوة",
+        "primary_url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-26T20:40:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
+            "summary": "محمد أيمن يبهر عشاق التلاوة بصوته في سورة الحج بـ\"دولة التلاوة\".. فيديو",
+            "published_at": "2026-12-26T20:40:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4449224",
+            "summary": "بث مباشر دولة التلاوة.. 4 قراء في منافسة جديدة وأحدهم يغادر الحلقة الليلة",
+            "published_at": "2026-12-26T20:40:00Z"
+          },
+          {
+            "name": "بوابة الشروق",
+            "url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=26122026&id=53433b3b-0d86-4fca-8fb0-5d24ce82e262",
+            "summary": "الليلة.. 4 متسابقين في الحلقة الـ14 من الموسم الثاني لبرنامج «دولة التلاوة»",
+            "published_at": "2026-12-26T20:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "دولة التلاوة",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-26T20:40:00Z"
+        },
+        "picked_at": "2026-12-26T21:44:42Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-26T21:44:42Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «دولة التلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-26T20:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -564,6 +623,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-26T21:44:42Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261226-0004: الرادار طلب خبرًا من ترند «دولة التلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-26T20:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261226-0004"
     }
   ]
 }
