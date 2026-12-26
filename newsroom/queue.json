@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:50:05Z",
+  "updated_at": "2026-12-26T16:53:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,8 +13,8 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:50:05Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T16:53:02Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1,
@@ -155,6 +155,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "وصف الصورة مش بيمنع النص المحروق، فرجع للرسّام. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-26T16:53:02Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ]
     }
