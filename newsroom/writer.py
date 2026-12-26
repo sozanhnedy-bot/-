@@ -39,6 +39,10 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص ال
    من نص المصدر هتُرفض وترجع تكتبها من جديد.
 2ب. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد
    قصير. لو مش متأكد من نص الاقتباس، اكتب المعنى بأسلوبك بدون علامات اقتباس.
+2ج. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها قائمة
+   المصادر بس.
+2د. ممنوع تاخد ٨ كلمات متتالية زي ما هي من نص المصدر. اقرأ الفكرة واكتبها بترتيب
+   كلماتك أنت.
 3. أضف قسمًا واحدًا عنوانه «{original_heading}» فيه فقرة أصلية واحدة تحليلية بصياغتك أنت،
    لا تضيف واقعة ولا رقمًا جديدًا، وتشرح فقط دلالة ما ورد في المصادر.
 4. الطول بين ٤٥٠ و٦٥٠ كلمة، و٥ إلى ٨ فقرات، مع عنوانين فرعيين على الأكثر بصيغة <h2>.
@@ -49,6 +53,7 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص ال
    <p dir="rtl"> و<h2 dir="rtl">)، text (نفس النص بدون وسوم)، sources (قائمة كائنات
    فيها name و url لكل مصدر استخدمته).
 
+{editor_note}
 المصادر:
 {sources}
 """
@@ -192,9 +197,14 @@ def handler(queue: dict, item: dict | None) -> None:
         raise common.RobotError("نصوص المصادر فاضية أو قصيرة جدًا، فمفيش مقال يتكتب منها.")
 
     client, model = common.ai_client()
+    # ملاحظة المحرر على المحاولة السابقة بتتكتب للكاتب صريحة، عشان مايكررهاش
+    note = str(item.get("last_error_ar") or "").strip()
+    editor_note = (f"ملاحظة المحرر على المحاولة السابقة (لازم تتجنبها في الكتابة الجديدة): {note[:400]}"
+                   if note else "")
     prompt = PROMPT.format(original_heading=ORIGINAL_HEADING,
                            first_source=sources[0]["name"],
                            labels="، ".join(LABELS),
+                           editor_note=editor_note,
                            sources=block)
     raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.45, max_tokens=6000)
     article = validate(common.json_from_model(raw), topic)

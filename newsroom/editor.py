@@ -119,6 +119,9 @@ def check_quotes(item: dict) -> None:
             if not text:
                 continue
             text_norm = common.normalize_ar(text)
+            # رابط بين علامتي تنصيص مش اقتباس كلام
+            if "http" in text.lower() or "www." in text.lower() or text.count("/") >= 2:
+                continue
             # اسم موقع لاتيني قصير («RTL» أو «BBC») مش اقتباس كلام
             if not re.search(r"[\u0600-\u06FF]", text) and len(text_norm.split()) <= 3:
                 continue
