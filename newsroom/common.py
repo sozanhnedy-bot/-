@@ -637,6 +637,95 @@ def json_from_model(raw: str) -> dict:
     return payload
 
 
+# ----------------------------------------------------------------------------
+# السلسلة: بعد كل خطوة ندفع الروبوت اللي عليه الدور، عشان الشغل ما يستناش الcron
+# ----------------------------------------------------------------------------
+STAGE_WORKFLOWS = {
+    "radar": "newsroom-radar.yml",
+    "writer": "newsroom-writer.yml",
+    "illustrator": "newsroom-illustrator.yml",
+    "editor": "newsroom-editor.yml",
+    "publisher": "newsroom-publisher.yml",
+}
+CHAIN_RADAR_COOLDOWN_SECONDS = 1200
+
+
+def dispatch_workflow(workflow_file: str) -> bool:
+    """يطلب تشغيل workflow عبر GitHub API (مش محتاج cron)."""
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if not token or not repo:
+        return False
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_file}/dispatches"
+    request = urllib.request.Request(
+        url, data=json.dumps({"ref": "main"}).encode(), method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return 200 <= response.status < 300
+    except Exception as exc:  # noqa: BLE001 - السلسلة مساعدة، وفشلها ما يفشّلش الخطوة
+        print(f"[chain] دفع {workflow_file} فشل: {type(exc).__name__}", flush=True)
+        return False
+
+
+def due_items(queue: dict) -> list[dict]:
+    moment = now_utc()
+    ready = []
+    for item in queue.get("items", []):
+        if str(item.get("state")) not in (STATE_QUEUED, STATE_BLOCKED):
+            continue
+        raw = str(item.get("next_attempt_at") or "").strip()
+        when = parse_ts(raw) if raw else None
+        if when is None or when <= moment:
+            ready.append(item)
+    return ready
+
+
+def _last_robot_log(queue: dict, robot: str) -> datetime | None:
+    newest = None
+    for entry in queue.get("log") or []:
+        if str(entry.get("robot")) != robot:
+            continue
+        when = parse_ts(entry.get("at"))
+        if when and (newest is None or when > newest):
+            newest = when
+    return newest
+
+
+def chain_next(robot: str) -> bool:
+    """يدفع الروبوت اللي عليه الدور بعد خطوة ناجحة. لو مفيش شغل، يبعت للرادار بعد فترة."""
+    queue = load_queue()
+    ready = due_items(queue)
+    if ready:
+        ready.sort(key=lambda item: str(item.get("created_at") or ""))
+        stage = str(ready[0].get("stage") or "")
+        if stage == robot:
+            return False
+        workflow = STAGE_WORKFLOWS.get(stage)
+        if not workflow:
+            return False
+        pushed = dispatch_workflow(workflow)
+        print(f"[chain] {robot} → {stage} ({workflow}): {'تم' if pushed else 'مش ممكن'}", flush=True)
+        return pushed
+    if robot == "radar":
+        return False
+    busy = any(str(item.get("state")) in (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED)
+               for item in queue.get("items", []))
+    if busy:
+        return False
+    last = _last_robot_log(queue, "radar")
+    if last is not None and (now_utc() - last).total_seconds() < CHAIN_RADAR_COOLDOWN_SECONDS:
+        return False
+    pushed = dispatch_workflow(STAGE_WORKFLOWS["radar"])
+    print(f"[chain] الطابور خلص: دفع الرادار: {'تم' if pushed else 'مش ممكن'}", flush=True)
+    return pushed
+
+
 def robot_main(robot: str, handler) -> int:
     """غلاف موحّد: أي استثناء يتحول لحالة مسجّلة في الطابور بسبب عربي، وكود خروج 1."""
     import argparse
@@ -654,6 +743,10 @@ def robot_main(robot: str, handler) -> int:
             return 1
     try:
         handler(queue, item)
+        try:
+            chain_next(robot)
+        except Exception as exc:  # noqa: BLE001 - السلسلة مساعدة، مش شرط للنجاح
+            print(f"[chain] تعذّر دفع الروبوت اللي بعده: {type(exc).__name__}", flush=True)
         return 0
     except Blocked as exc:
         if item is not None:
