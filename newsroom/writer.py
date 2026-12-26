@@ -34,6 +34,11 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص ال
 قواعد ملزمة:
 1. لا تكتب أي رقم أو اسم أو اقتباس أو تاريخ غير موجود في النصوص.
 2. اذكر كل مصدر بالاسم داخل النص عند نقل معلومة عنه، مثل: «وبحسب {first_source}».
+2أ. الكتابة كتابتنا: اقرأ الحقائق من المصادر واكتبها بأسلوبك أنت. ممنوع نسخ جملة من
+   المصدر، وممنوع إعادة صياغة قريبة (نفس الكلمات بنفس الترتيب). لو الجملة قريبة أوي
+   من نص المصدر هتُرفض وترجع تكتبها من جديد.
+2ب. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد
+   قصير. لو مش متأكد من نص الاقتباس، اكتب المعنى بأسلوبك بدون علامات اقتباس.
 3. أضف قسمًا واحدًا عنوانه «{original_heading}» فيه فقرة أصلية واحدة تحليلية بصياغتك أنت،
    لا تضيف واقعة ولا رقمًا جديدًا، وتشرح فقط دلالة ما ورد في المصادر.
 4. الطول بين ٤٥٠ و٦٥٠ كلمة، و٥ إلى ٨ فقرات، مع عنوانين فرعيين على الأكثر بصيغة <h2>.
@@ -67,13 +72,23 @@ def fetch_source_text(source: dict) -> str:
     return text[:5000]
 
 
-def build_sources_block(sources: list[dict]) -> str:
+def build_sources_block(sources: list[dict], request_id: str = "") -> str:
     blocks = []
+    record = []
     for index, source in enumerate(sources, start=1):
         body = fetch_source_text(source)
         if not body:
             continue
         blocks.append(f"[المصدر {index}] الاسم: {source['name']}\nالرابط: {source['url']}\nالنص:\n{body}")
+        record.append({"name": source["name"], "url": source["url"], "text": body})
+    if request_id and record:
+        # نصوص المصادر تُحفظ عشان المحرر يقدر يقيس التشابه بعد الكتابة، ويبقى فيه سجل
+        # لما قرأه الكاتب بالظبط. الملف بيتدفع مع الطابور.
+        common.SOURCES_DIR.mkdir(parents=True, exist_ok=True)
+        path = common.SOURCES_DIR / f"{request_id}.json"
+        path.write_text(json.dumps({"request_id": request_id, "fetched_at": common.iso(),
+                                    "sources": record}, ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
     return "\n\n".join(blocks)
 
 
@@ -172,7 +187,7 @@ def handler(queue: dict, item: dict | None) -> None:
     common.begin(item, "writer")
     common.save_queue(queue)
 
-    block = build_sources_block(sources)
+    block = build_sources_block(sources, item["request_id"])
     if len(block) < 500:
         raise common.RobotError("نصوص المصادر فاضية أو قصيرة جدًا، فمفيش مقال يتكتب منها.")
 
@@ -195,7 +210,8 @@ def handler(queue: dict, item: dict | None) -> None:
                    f"الكاتب سلّم مقال «{article['title']}» ({article['word_count']} كلمة، "
                    f"{len(article['sources'])} مصادر).")
     common.save_queue(queue)
-    common.git_commit(["newsroom/queue.json"], f"newsroom: كاتب كتب {item['request_id']}")
+    common.git_commit(["newsroom/queue.json", f"newsroom/sources/{item['request_id']}.json"],
+                      f"newsroom: كاتب كتب {item['request_id']}")
     print(json.dumps({"request_id": item["request_id"], "title": article["title"],
                       "words": article["word_count"]}, ensure_ascii=False), flush=True)
 
