@@ -1,0 +1,78 @@
+name: Newsroom · رسّام
+
+# روبوت رسّام على جدول مستقل. بياخد أقدم شغلانة مستحقة في مرحلته من newsroom/queue.json،
+# ولو مفيش شغلانة مستحقة ما بيعملش حاجة. كل الروبوتات بتتقاسم نفس الطابور ونفس مجموعة
+# التشغيل (newsroom) فما بتتزاحمش على نفس الشغلانة.
+
+on:
+  schedule:
+    - cron: "15,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+
+jobs:
+  illustrator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: "1"
+      NEWSROOM_COMMIT: "1"
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BLOGGER_SITE_URL: https://sozanhnedy-bot.github.io/-/
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
+      AI_MODEL: gemini-3.5-flash-lite
+      GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-image' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: اختر الشغلانة المستحقة
+        run: |
+          RID=$(python - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          q = json.load(open("newsroom/queue.json", encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          def due(i):
+              raw = str(i.get("next_attempt_at") or "").strip()
+              if not raw:
+                  return True
+              try:
+                  return datetime.fromisoformat(raw.replace("Z", "+00:00")) <= now
+              except ValueError:
+                  return True
+          ready = [i for i in q.get("items", []) if i.get("stage") == "illustrator" and i.get("state") in ("queued", "blocked") and due(i)]
+          ready.sort(key=lambda i: str(i.get("created_at") or ""))
+          print(ready[0]["request_id"] if ready else "")
+          PY
+          )
+          echo "REQUEST_ID=${RID}" >> "$GITHUB_ENV"
+          echo "الشغلانة المستحقة: ${RID:-لا شيء}"
+      - name: شغّل رسّام
+        if: env.REQUEST_ID != ''
+        run: python -m newsroom.illustrator --request-id "${REQUEST_ID}"
+      - name: ادفع الطابور
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add newsroom/queue.json assets/news-images data/blogger-api-state.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "newsroom: رسّام حدّث الطابور"
+          for a in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; sleep $((a*5)); done
+          exit 1
