@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T21:20:26Z",
+  "updated_at": "2026-12-26T21:34:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -341,6 +341,65 @@
           "reason_ar": "بوابة الميديا scripts/validate_media.py مش موجودة في الريبو، والنشر بيستنى ترجع. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ]
+    },
+    {
+      "request_id": "NR-20261226-0003",
+      "created_at": "2026-12-26T21:34:41Z",
+      "updated_at": "2026-12-26T21:34:41Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "مسلسل هاري بوتر الجديد",
+        "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
+        "primary_source": "BBC",
+        "category": "arab",
+        "published_at": "2026-12-26T21:00:00Z",
+        "sources": [
+          {
+            "name": "BBC",
+            "url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
+            "summary": "مسلسل هاري بوتر الجديد: آراء متباينة من المعجبين والنُقاد",
+            "published_at": "2026-12-26T21:00:00Z"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "url": "https://aawsat.com/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82/5357084-%D9%87%D8%A7%D8%B1%D9%8A-%D8%A8%D9%88%D8%AA%D8%B1-%D9%8A%D8%B9%D9%88%D8%AF-%D9%85%D8%A7%D8%B0%D8%A7-%D8%A3%D8%B6%D8%A7%D9%81-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%B3%D9%84-%D8%A5%D9%84%D9%89-%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B3%D8%AD%D8%B1%D8%9F",
+            "summary": "«هاري بوتر» يعود... ماذا أضاف المسلسل إلى عالم السحر؟",
+            "published_at": "2026-12-26T21:00:00Z"
+          },
+          {
+            "name": "مجلة سيدتي",
+            "url": "https://www.sayidaty.net/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/%D8%B3%D9%8A%D9%86%D9%85%D8%A7-%D9%88%D8%AA%D9%84%D9%81%D8%B2%D9%8A%D9%88%D9%86/1843942-%D9%85%D8%B3%D9%84%D8%B3%D9%84-%C2%ABharry-potter%C2%BB-%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%84%D8%B9%D8%B1%D8%B6-%D9%88%D8%A7%D9%84%D9%82%D8%B5%D8%A9-%D9%88%D8%A7%D9%84%D8%A3%D8%A8%D8%B7%D8%A7%D9%84",
+            "summary": "مسلسل «harry potter» يتصدر الاهتمام.. موعد العرض والقصة والأبطال",
+            "published_at": "2026-12-26T21:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "مسلسل هاري بوتر الجديد",
+          "rank": 5,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-26T21:00:00Z"
+        },
+        "picked_at": "2026-12-26T21:34:41Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-26T21:34:41Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «مسلسل هاري بوتر الجديد» (ترتيب 5 في google_trends_sa، ظهر 2026-12-26T21:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -388,6 +447,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-26T21:34:41Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261226-0003: الرادار طلب خبرًا من ترند «مسلسل هاري بوتر الجديد» (ترتيب 5 في google_trends_sa، ظهر 2026-12-26T21:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261226-0003"
     }
   ]
 }
