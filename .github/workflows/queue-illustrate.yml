@@ -48,10 +48,20 @@ jobs:
         id: req
         run: |
           set -euo pipefail
-          # Read the request from the commit this run was started for. A shallow checkout of a
-          # single commit has no parent to diff against, so list the files in HEAD itself.
-          file=$(git show --name-only --pretty=format: HEAD | grep -E '^queue/draw-.*\.json$' | head -1 || true)
-          if [ -z "$file" ]; then echo "::error::no draw request in the commit that triggered this run"; exit 1; fi
+          # The push payload names the files this push added; that is the request, exactly.
+          # Diffing the checkout picked up the wrong file whenever another run's commit was the
+          # one sitting in HEAD, and that patched a post nobody asked about.
+          file=$(python - "$GITHUB_EVENT_PATH" <<'PYCODE'
+          import json, sys
+          event = json.load(open(sys.argv[1]))
+          names = []
+          for commit in event.get("commits", []):
+              names += commit.get("added", []) + commit.get("modified", [])
+          picked = [n for n in names if n.startswith("queue/draw-") and n.endswith(".json")]
+          print(picked[-1] if picked else "")
+          PYCODE
+          )
+          if [ -z "$file" ]; then echo "::error::no draw request in the push that triggered this run"; exit 1; fi
           echo "file=$file" >> "$GITHUB_OUTPUT"
           for key in name prompt post_id caption alt; do
             value=$(python -c "import json;print(json.load(open('$file')).get('$key',''))")
