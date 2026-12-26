@@ -44,10 +44,12 @@ from pathlib import Path
 try:
     from scripts import daily_article as article
     from scripts import enrich_commons_images as commons
+    from scripts import generate_news_images as illustrations
     from scripts import update_news as news_pipeline
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import daily_article as article
     import enrich_commons_images as commons
+    import generate_news_images as illustrations
     import update_news as news_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -440,6 +442,18 @@ def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | Non
             print("[blogger] dropping an image that credits a different person than the story subject")
         else:
             return existing
+    # A drawn illustration is this repo's own picture: it carries a caption that says it
+    # is generated, and it never depends on a Commons match that usually is not there.
+    # Commons stays as the fallback for the day the drawing service is unreachable.
+    try:
+        if illustrations.generate_for_item(item):
+            generated = existing_cleared_image(item)
+            if generated:
+                print(f"[blogger] drew an illustration for {item.get('id') or item.get('url')}")
+                return generated
+    except Exception as exc:  # network, service limit
+        print(f"[blogger] illustration failed: {type(exc).__name__}; trying Commons")
+
     if terms:
         # Same route, same checks, only the query language changes: each English term the
         # supplied text supports is searched on its own, and the two-distinctive-term
@@ -929,4 +943,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 

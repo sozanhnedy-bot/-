@@ -237,6 +237,35 @@ def download(url: str, destination: Path, attempts: int = 4) -> bool:
     return False
 
 
+def generate_for_item(item: dict) -> bool:
+    """Draw one illustration for this story and record it on the item.
+
+    Shared by the news refresh and the daily Blogger piece, so both routes get the same
+    labelled illustration instead of one of them falling back to a Commons search.
+    """
+    story_id = re.sub(r"[^A-Za-z0-9_-]", "", str(item.get("id") or ""))[:80]
+    if not story_id:
+        return False
+    prompt = build_prompt(item)
+    relative = f"assets/news-images/gen-{story_id}.jpg"
+    source_url = image_url_for(prompt, seed_for(item))
+    if not download(source_url, ROOT / relative):
+        return False
+    item.update({
+        "image_url": relative,
+        "image_rights_status": RIGHTS_STATUS,
+        "image_credit": CREDIT,
+        "image_license_url": LICENSE_URL,
+        "image_source_url": source_url,
+        "image_alt": f"رسم توضيحي عن: {str(item.get('title') or '').strip()[:200]}",
+        "image_caption": CAPTION,
+        "image_match_method": "generated-illustration",
+        "image_prompt": prompt[:400],
+    })
+    note(f"generated an illustration for {story_id}: {prompt[:90]}")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=2, help="Maximum images generated in this run")
@@ -275,28 +304,12 @@ def main() -> int:
         if not story_id:
             continue
         examined += 1
-        prompt = build_prompt(item)
-        relative = f"assets/news-images/gen-{story_id}.jpg"
         wait = args.min_interval - (time.monotonic() - last_call) if last_call else 0
         if wait > 0:
             time.sleep(wait)
         last_call = time.monotonic()
-        source_url = image_url_for(prompt, seed_for(item))
-        if not download(source_url, ROOT / relative):
-            continue
-        item.update({
-            "image_url": relative,
-            "image_rights_status": RIGHTS_STATUS,
-            "image_credit": CREDIT,
-            "image_license_url": LICENSE_URL,
-            "image_source_url": source_url,
-            "image_alt": f"رسم توضيحي عن: {str(item.get('title') or '').strip()[:200]}",
-            "image_caption": CAPTION,
-            "image_match_method": "generated-illustration",
-            "image_prompt": prompt[:400],
-        })
-        generated += 1
-        note(f"generated an illustration for {story_id}: {prompt[:90]}")
+        if generate_for_item(item):
+            generated += 1
 
     if generated:
         NEWS_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -306,3 +319,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
