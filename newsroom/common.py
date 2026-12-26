@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import base64
 import html as html_lib
 import json
 import os
@@ -12,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -393,6 +395,180 @@ def jaccard(left: set[str], right: set[str]) -> float:
     if not left or not right:
         return 0.0
     return len(left & right) / len(left | right)
+
+
+# ----------------------------------------------------------------------------
+# سجل المواضيع المشترك: الموقع وإكس والصفحة ما يبنوش نفس الموضوع
+# ----------------------------------------------------------------------------
+TOPICS_LOG_PATH = ROOT / "content" / "topics-log.json"
+TOPICS_LOG_WINDOW_DAYS = 14
+
+
+def _topics_log_shape(data: object) -> dict:
+    """يقبل الشكل المتفق عليه {"topics": [...]} وأي شكل قريب منه."""
+    if isinstance(data, list):
+        return {"topics": [row for row in data if isinstance(row, dict)]}
+    if isinstance(data, dict):
+        topics = data.get("topics")
+        if isinstance(topics, list):
+            data["topics"] = [row for row in topics if isinstance(row, dict)]
+            return data
+        entries = data.get("entries")
+        if isinstance(entries, list):
+            data["topics"] = [row for row in entries if isinstance(row, dict)]
+            return data
+        data["topics"] = []
+        return data
+    return {"topics": []}
+
+
+def _topics_log_api_get(token: str, repo: str) -> tuple[dict, str | None]:
+    url = f"https://api.github.com/repos/{repo}/contents/content/topics-log.json?ref=main"
+    request = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": USER_AGENT,
+    })
+    with urllib.request.urlopen(request, timeout=25) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    raw = base64.b64decode(payload.get("content") or "").decode("utf-8", "replace")
+    return _topics_log_shape(json.loads(raw or "{}")), payload.get("sha")
+
+
+def load_topics_log(*, prefer_remote: bool = True) -> dict:
+    """سجل المواضيع من الريبو نفسه (مش من ذاكرة روبوت)."""
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if prefer_remote and token and repo:
+        try:
+            data, _ = _topics_log_api_get(token, repo)
+            return data
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                print(f"[topics] قراءة السجل من الريبو فشلت: HTTP {exc.code}", flush=True)
+        except Exception as exc:  # noqa: BLE001 - السجل مش حرج للقراءة المحلية
+            print(f"[topics] قراءة السجل من الريبو فشلت: {type(exc).__name__}", flush=True)
+    if TOPICS_LOG_PATH.is_file():
+        try:
+            return _topics_log_shape(json.loads(TOPICS_LOG_PATH.read_text(encoding="utf-8")))
+        except ValueError:
+            print("[topics] ملف السجل مش JSON صالح، اتعامل معاه كأنه فاضي", flush=True)
+    return {"topics": []}
+
+
+def _write_topics_log_local(data: dict) -> None:
+    TOPICS_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    TOPICS_LOG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def topic_key(value: object) -> str:
+    """مفتاح الموضوع بالشكل المتفق عليه: كلمات بشرطة سفلية."""
+    return "_".join(normalize_ar(str(value or "").replace("_", " ")).split())
+
+
+def _log_moment(entry: dict) -> datetime | None:
+    raw = str(entry.get("date") or entry.get("published_at") or entry.get("at") or "").strip()
+    if not raw:
+        return None
+    if len(raw) == 10:
+        raw += "T00:00:00+00:00"
+    try:
+        moment = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment
+
+
+def topic_used_recently(title: object, *, days: int = TOPICS_LOG_WINDOW_DAYS,
+                        log: dict | None = None) -> dict | None:
+    """يرجّع سطر السجل لو الموضوع اتنشر على أي منصة خلال آخر ١٤ يوم."""
+    data = log if log is not None else load_topics_log()
+    wanted_norm = normalize_ar(str(title or "").replace("_", " "))
+    wanted_tokens = tokens_of(wanted_norm)
+    if not wanted_tokens:
+        return None
+    cutoff = now_utc() - timedelta(days=days)
+    for entry in data.get("topics") or []:
+        if not isinstance(entry, dict):
+            continue
+        moment = _log_moment(entry)
+        if moment is not None and moment < cutoff:
+            continue
+        # نقارن الموضوع والعنوان مع بعض، لأن سطر إكس بيحمل الاتنين.
+        for raw in (entry.get("topic"), entry.get("title")):
+            other_norm = normalize_ar(str(raw or "").replace("_", " "))
+            other_tokens = tokens_of(other_norm)
+            if not other_tokens:
+                continue
+            if wanted_norm and other_norm and (wanted_norm in other_norm or other_norm in wanted_norm):
+                return entry
+            if len(wanted_tokens & other_tokens) >= 2 or jaccard(wanted_tokens, other_tokens) >= 0.5:
+                return entry
+    return None
+
+
+def append_topic_log(entry: dict) -> bool:
+    """يضيف سطر للسجل بعد النشر. الكتابة من الريبو نفسه عشان إكس يقراه."""
+    clean = {key: value for key, value in entry.items() if value not in (None, "")}
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if token and repo:
+        for attempt in range(1, 4):
+            try:
+                data, sha = _topics_log_api_get(token, repo)
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    print(f"[topics] قراءة السجل فشلت: HTTP {exc.code}", flush=True)
+                    return False
+                data, sha = {"topics": []}, None
+            except Exception as exc:  # noqa: BLE001
+                print(f"[topics] قراءة السجل فشلت: {type(exc).__name__}", flush=True)
+                return False
+            data.setdefault("topics", []).append(clean)
+            data["updated_at"] = iso()
+            body = {
+                "message": f"topics: {clean.get('platform')} · {clean.get('topic')}",
+                "content": base64.b64encode(
+                    (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")).decode(),
+                "branch": "main",
+            }
+            if sha:
+                body["sha"] = sha
+            request = urllib.request.Request(
+                f"https://api.github.com/repos/{repo}/contents/content/topics-log.json",
+                data=json.dumps(body).encode("utf-8"), method="PUT",
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "Accept": "application/vnd.github+json",
+                    "Content-Type": "application/json",
+                    "User-Agent": USER_AGENT,
+                })
+            try:
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    ok = 200 <= response.status < 300
+            except urllib.error.HTTPError as exc:
+                print(f"[topics] كتابة السجل فشلت: HTTP {exc.code} (محاولة {attempt})", flush=True)
+                time.sleep(attempt * 3)
+                continue
+            except Exception as exc:  # noqa: BLE001
+                print(f"[topics] كتابة السجل فشلت: {type(exc).__name__}", flush=True)
+                time.sleep(attempt * 3)
+                continue
+            if ok:
+                try:
+                    _write_topics_log_local(data)
+                except OSError:
+                    pass
+                print(f"[topics] اتكتب سطر: {clean.get('topic')}", flush=True)
+                return True
+    data = load_topics_log(prefer_remote=False)
+    data.setdefault("topics", []).append(clean)
+    data["updated_at"] = iso()
+    _write_topics_log_local(data)
+    return git_commit(["content/topics-log.json"],
+                      f"topics: {clean.get('platform')} · {clean.get('topic')}")
 
 
 def strip_tags(markup: str) -> str:

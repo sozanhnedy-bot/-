@@ -269,8 +269,16 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
     seen = known_urls(queue)
     used_titles = {str((item.get("topic") or {}).get("trend", {}).get("title") or "")
                    for item in queue.get("items", [])}
+    topics_log = common.load_topics_log()
     for trend in trends:
         if trend["title"] in used_titles:
+            continue
+        # سجل المواضيع المشترك: لو الموضوع نزل على الموقع أو إكس أو الصفحة في آخر
+        # ١٤ يوم، الرادار يسيبه ويروح لترند تاني.
+        logged = common.topic_used_recently(trend["title"], log=topics_log)
+        if logged:
+            print(f"[radar] ترند مستخدم قبل كده ({logged.get('platform')} · {logged.get('date')}): "
+                  f"{trend['title']}", flush=True)
             continue
         sources = trend_sources(trend, entries)
         urls = [source["url"] for source in sources]
@@ -363,7 +371,13 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
         return (len(story["sources"]), common.iso(newest))
 
     stories.sort(key=score, reverse=True)
-    chosen = stories[0]
+    topics_log = common.load_topics_log()
+    fresh_stories = [story for story in stories
+                     if not common.topic_used_recently(story["sources"][0]["title"], log=topics_log)]
+    if not fresh_stories:
+        print("[radar] كل الخلاصات مواضيع اتغطّت قبل كده في آخر ١٤ يوم", flush=True)
+        return None
+    chosen = fresh_stories[0]
     sources = chosen["sources"][:4]
     primary = sources[0]
     return {

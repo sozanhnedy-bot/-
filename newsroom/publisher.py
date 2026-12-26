@@ -236,6 +236,16 @@ def handler(queue: dict, item: dict | None) -> None:
         "prepared_at": article.get("prepared_at"),
         "image_path": image.get("path"),
     })
+    # سجل المواضيع المشترك: بعد النشر بس، وبنفس الشكل المتفق عليه مع وكيل إكس.
+    topic = item.get("topic") or {}
+    trend = topic.get("trend") or {}
+    common.append_topic_log({
+        "date": str(published_at)[:10],
+        "platform": "blog",
+        "topic": common.topic_key(trend.get("title") or article["title"]),
+        "title": article["title"],
+        "link": post_url,
+    })
     common.git_commit(["newsroom/queue.json", "data/blogger-api-state.json"],
                       f"newsroom: نشر {item['request_id']}")
     print(json.dumps({"request_id": item["request_id"], "url": post_url}, ensure_ascii=False), flush=True)
