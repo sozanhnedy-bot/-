@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:30:51Z",
+  "updated_at": "2026-12-26T23:30:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -551,8 +551,8 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T23:29:00Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T23:30:52Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -767,9 +767,15 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة للكاتب بعد تحسين تعليمات الكتابة (ممنوع نسخ ٨ كلمات، وممنوع روابط بين علامتي تنصيص)."
+        },
+        {
+          "at": "2026-12-26T23:30:52Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T23:17:16Z"
+      "started_at": "2026-12-26T23:30:52Z"
     },
     {
       "request_id": "NR-20261226-0004",
