@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:53:14Z",
+  "updated_at": "2026-12-26T16:55:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,9 +13,9 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:53:14Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-26T16:55:38Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 1,
         "illustrator": 1
@@ -100,7 +100,14 @@
         "has_burned_text": false,
         "generated_at": "2026-12-26T16:53:10Z"
       },
-      "publication": null,
+      "publication": {
+        "id": "4147611972590902993",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_228.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2026-12-26T18:55:38+02:00"
+      },
       "events": [
         {
           "at": "2026-12-26T16:45:21Z",
@@ -185,6 +192,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-26T16:55:38Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_228.html"
         }
       ]
     }
@@ -208,6 +221,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-26T16:55:38Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261226-0001 على البلوجر.",
+      "request_id": "NR-20261226-0001"
     }
   ]
 }
