@@ -45,6 +45,12 @@ jobs:
       BLOGGER_POST_ADDRESS: ${{ secrets.BLOGGER_POST_ADDRESS }}
       BLOGGER_FEED_URL: ${{ vars.BLOGGER_FEED_URL || 'https://ain-alkhabar-news.blogspot.com/feeds/posts/default' }}
       BLOG_TOPIC_URL: ${{ inputs.topic }}
+      # The Blogger API route: when the refresh token is present the prepared piece is
+      # published here, with its image, caption and label, and the editor is not needed.
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
 
     steps:
       - name: Check out public source
@@ -65,6 +71,12 @@ jobs:
 
       - name: Write and publish today's piece
         run: python scripts/blogger_post.py
+
+      # Publishes exactly what the writing step prepared. Without the token the step is
+      # skipped and the run behaves as before, leaving the piece for the editor.
+      - name: Publish the prepared piece through the Blogger API
+        if: env.BLOGGER_REFRESH_TOKEN != ''
+        run: python scripts/blogger_api_publish.py
 
       - name: Save publication state
         run: |
@@ -90,3 +102,4 @@ jobs:
           done
           echo "::error::Could not push the publication state after three attempts."
           exit 1
+
