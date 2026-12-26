@@ -329,7 +329,14 @@ def merge_report(document: dict, report: dict, now: datetime, *, cap: int = MAX_
     return document
 
 
-def call_model(client, model: str, prompt: str) -> str:
+# An Arabic report with a title, a dek, three or four sections and a source list is a few
+# thousand tokens of JSON. Without an explicit ceiling the provider's default cut the object
+# in half and the draft came back as "not valid JSON" with nothing to show why.
+MAX_OUTPUT_TOKENS = 8192
+
+
+def call_model_detail(client, model: str, prompt: str) -> tuple[str, str]:
+    """The reply and why it stopped: "stop" is a finished answer, "length" is a cut-off one."""
     response = client.chat.completions.create(
         model=model,
         messages=[
@@ -337,10 +344,16 @@ def call_model(client, model: str, prompt: str) -> str:
             {"role": "user", "content": prompt},
         ],
         temperature=0.4,
+        max_tokens=MAX_OUTPUT_TOKENS,
     )
     choices = getattr(response, "choices", None) or []
     message = getattr(choices[0], "message", None) if choices else None
-    return str(getattr(message, "content", "") or "")
+    finish = str(getattr(choices[0], "finish_reason", "") or "") if choices else ""
+    return str(getattr(message, "content", "") or ""), finish
+
+
+def call_model(client, model: str, prompt: str) -> str:
+    return call_model_detail(client, model, prompt)[0]
 
 
 def note(message: str) -> None:
