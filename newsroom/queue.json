@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:30:46Z",
+  "updated_at": "2026-12-26T23:30:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,9 +205,9 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T23:30:46Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-26T23:30:48Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -291,12 +291,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T21:15:59Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
         {
           "at": "2026-12-26T21:16:01Z",
           "robot": "editor",
@@ -530,9 +524,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:30:48Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-26T23:30:46Z"
+      "started_at": "2026-12-26T23:30:48Z"
     },
     {
       "request_id": "NR-20261226-0003",
