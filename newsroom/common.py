@@ -1,0 +1,516 @@
+"""الطبقة المشتركة لغرفة الأخبار: الطابور، الحالات، سياسة الإعادة، والمساعدة العربية.
+
+القاعدة الأولى في هذا الملف: أي خطوة تفشل تُكتب في الطابور بحالتها وبسبب عربي واضح.
+لا يوجد مسار يخرج بصمت.
+"""
+from __future__ import annotations
+
+import html as html_lib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+QUEUE_PATH = ROOT / "newsroom" / "queue.json"
+IMAGE_DIR = ROOT / "assets" / "news-images"
+SITE_URL = (os.environ.get("BLOGGER_SITE_URL") or "https://sozanhnedy-bot.github.io/-/").rstrip("/") + "/"
+
+STATE_QUEUED = "queued"
+STATE_RUNNING = "running"
+STATE_BLOCKED = "blocked"
+STATE_DONE = "done"
+STATE_FAILED = "failed"
+STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED)
+
+STAGE_WRITER = "writer"
+STAGE_ILLUSTRATOR = "illustrator"
+STAGE_EDITOR = "editor"
+STAGE_PUBLISHER = "publisher"
+STAGE_DONE = "done"
+STAGES = (STAGE_WRITER, STAGE_ILLUSTRATOR, STAGE_EDITOR, STAGE_PUBLISHER, STAGE_DONE)
+
+DEFAULT_POLICY = {"retry_delays_seconds": [30, 120], "max_attempts": 3, "blocked_retry_seconds": 1800}
+MAX_EVENTS = 40
+MAX_LOG = 200
+USER_AGENT = "NewsroomCoordinator/1.0 (+https://sozanhnedy-bot.github.io/-/)"
+
+
+# ----------------------------------------------------------------------------
+# وقت
+# ----------------------------------------------------------------------------
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def iso(moment: datetime | None = None) -> str:
+    moment = moment or now_utc()
+    return moment.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def parse_ts(value: object) -> datetime | None:
+    """يقبل ISO وأيضًا تنسيق الخلاصات الكلاسيكي (RFC 822) مثل Sat, 26 Dec 2026 14:00:00 GMT."""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    parsed: datetime | None = None
+    try:
+        parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            from email.utils import parsedate_to_datetime
+            parsed = parsedate_to_datetime(text)
+        except (TypeError, ValueError):
+            return None
+    if parsed is None:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+
+# ----------------------------------------------------------------------------
+# الطابور
+# ----------------------------------------------------------------------------
+def empty_queue() -> dict:
+    return {
+        "schema_version": 1,
+        "updated_at": iso(),
+        "policy": dict(DEFAULT_POLICY),
+        "items": [],
+        "log": [],
+    }
+
+
+def load_queue() -> dict:
+    if not QUEUE_PATH.is_file():
+        return empty_queue()
+    try:
+        data = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+    except ValueError:
+        return empty_queue()
+    if not isinstance(data, dict):
+        return empty_queue()
+    data.setdefault("schema_version", 1)
+    data.setdefault("items", [])
+    data.setdefault("log", [])
+    policy = data.get("policy") if isinstance(data.get("policy"), dict) else {}
+    merged = dict(DEFAULT_POLICY)
+    merged.update({k: v for k, v in policy.items() if v is not None})
+    data["policy"] = merged
+    return data
+
+
+def save_queue(queue: dict) -> None:
+    queue["updated_at"] = iso()
+    QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    handle, temp_path = tempfile.mkstemp(dir=str(QUEUE_PATH.parent), prefix=".queue-", suffix=".json")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            json.dump(queue, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        os.replace(temp_path, QUEUE_PATH)
+    finally:
+        if os.path.exists(temp_path):
+            os.unlink(temp_path)
+
+
+def get_item(queue: dict, request_id: str) -> dict | None:
+    for item in queue.get("items", []):
+        if str(item.get("request_id")) == request_id:
+            return item
+    return None
+
+
+def require_item(queue: dict, request_id: str) -> dict:
+    item = get_item(queue, request_id)
+    if item is None:
+        raise RobotError(f"مفيش شغلانة بالكود {request_id} في الطابور.")
+    return item
+
+
+def next_request_id(queue: dict) -> str:
+    day = now_utc().strftime("%Y%m%d")
+    used = 0
+    for item in queue.get("items", []):
+        rid = str(item.get("request_id") or "")
+        if rid.startswith(f"NR-{day}-"):
+            try:
+                used = max(used, int(rid.rsplit("-", 1)[1]))
+            except (IndexError, ValueError):
+                continue
+    return f"NR-{day}-{used + 1:04d}"
+
+
+def make_item(request_id: str, topic: dict) -> dict:
+    return {
+        "request_id": request_id,
+        "created_at": iso(),
+        "updated_at": iso(),
+        "state": STATE_QUEUED,
+        "stage": STAGE_WRITER,
+        "attempts": {},
+        "next_attempt_at": None,
+        "last_error_ar": None,
+        "topic": topic,
+        "article": None,
+        "image": None,
+        "publication": None,
+        "events": [],
+    }
+
+
+def record_event(item: dict, robot: str, state: str, reason_ar: str, detail: str | None = None) -> None:
+    item["updated_at"] = iso()
+    event = {"at": iso(), "robot": robot, "state": state, "reason_ar": reason_ar}
+    if detail:
+        event["detail"] = detail
+    events = item.setdefault("events", [])
+    events.append(event)
+    if len(events) > MAX_EVENTS:
+        del events[: len(events) - MAX_EVENTS]
+
+
+def log_run(queue: dict, robot: str, status: str, reason_ar: str, request_id: str | None = None) -> None:
+    entries = queue.setdefault("log", [])
+    entry = {"at": iso(), "robot": robot, "status": status, "reason_ar": reason_ar}
+    if request_id:
+        entry["request_id"] = request_id
+    entries.append(entry)
+    if len(entries) > MAX_LOG:
+        del entries[: len(entries) - MAX_LOG]
+
+
+def begin(item: dict, robot: str) -> None:
+    """تسجيل بدء التنفيذ مرة واحدة، سواء بدأه المنسّق أو الروبوت بنفسه."""
+    already = (item.get("state") == STATE_RUNNING
+               and (item.get("events") or [{}])[-1].get("robot") == robot)
+    item["state"] = STATE_RUNNING
+    if not already:
+        record_event(item, robot, STATE_RUNNING, f"بدأ {robot} التنفيذ.")
+
+
+def advance(item: dict, robot: str, next_stage: str, reason_ar: str) -> None:
+    item["stage"] = next_stage
+    item["state"] = STATE_QUEUED
+    item["next_attempt_at"] = None
+    item["last_error_ar"] = None
+    record_event(item, robot, STATE_QUEUED, reason_ar)
+
+
+def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
+                  target_stage: str | None = None, retryable: bool = True) -> None:
+    """يسجّل فشل خطوة: إعادة محاولة ٣٠ ثم ١٢٠ ثانية، وبعدها فشل نهائي بسبب عربي."""
+    policy = queue.get("policy") or DEFAULT_POLICY
+    delays = list(policy.get("retry_delays_seconds") or DEFAULT_POLICY["retry_delays_seconds"])
+    attempts = item.setdefault("attempts", {})
+    attempts[robot] = int(attempts.get(robot, 0)) + 1
+    count = attempts[robot]
+    item["last_error_ar"] = reason_ar
+    if retryable and count <= len(delays):
+        wait = int(delays[count - 1])
+        item["state"] = STATE_QUEUED
+        item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+        if target_stage:
+            item["stage"] = target_stage
+        record_event(item, robot, STATE_QUEUED,
+                     f"{reason_ar} (محاولة {count}: إعادة بعد {wait} ثانية)")
+        return
+    item["state"] = STATE_FAILED
+    item["next_attempt_at"] = None
+    record_event(item, robot, STATE_FAILED, f"{reason_ar} (محاولة {count}: توقّف نهائي)")
+
+
+def block_item(queue: dict, item: dict, robot: str, reason_ar: str, *, target_stage: str | None = None) -> None:
+    """حالة انتظار لشرط خارجي: تُسجَّل بسببها وتُعاد المحاولة بعد نصف ساعة."""
+    policy = queue.get("policy") or DEFAULT_POLICY
+    wait = int(policy.get("blocked_retry_seconds") or DEFAULT_POLICY["blocked_retry_seconds"])
+    item["state"] = STATE_BLOCKED
+    item["last_error_ar"] = reason_ar
+    item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+    if target_stage:
+        item["stage"] = target_stage
+    record_event(item, robot, STATE_BLOCKED, f"{reason_ar} (متوقّف: إعادة بعد {wait // 60} دقيقة)")
+
+
+# ----------------------------------------------------------------------------
+# أخطاء الروبوتات
+# ----------------------------------------------------------------------------
+class RobotError(Exception):
+    """فشل عادي: يُعاد بعد ٣٠ ثم ١٢٠ ثانية."""
+
+    retryable = True
+
+    def __init__(self, reason_ar: str, *, target_stage: str | None = None):
+        super().__init__(reason_ar)
+        self.reason_ar = reason_ar
+        self.target_stage = target_stage
+
+
+class Rejection(RobotError):
+    """رفض المحرر: الشغلانة ترجع لمرحلة سابقة بسبب عربي."""
+
+    def __init__(self, reason_ar: str, *, target_stage: str):
+        super().__init__(reason_ar, target_stage=target_stage)
+
+
+class Blocked(RobotError):
+    """شرط خارجي مش جاهز: تُسجَّل الحالة blocked وتُعاد المحاولة بعد نصف ساعة."""
+
+
+class Fatal(RobotError):
+    retryable = False
+
+
+def run_robot(robot: str, request_id: str | None = None) -> int:
+    """يشغّل روبوتًا في عملية مستقلة، ويُرجع كود الخروج."""
+    module = f"newsroom.{robot}"
+    command = [sys.executable, "-m", module]
+    if request_id:
+        command += ["--request-id", request_id]
+    completed = subprocess.run(command, cwd=str(ROOT))
+    return completed.returncode
+
+
+# ----------------------------------------------------------------------------
+# Git: الطابور ملف في الريبو، فالتغيير يتدفع بعد كل خطوة
+# ----------------------------------------------------------------------------
+def git_commit(paths: list[str], message: str) -> bool:
+    if (os.environ.get("NEWSROOM_COMMIT") or "").strip() not in {"1", "true", "yes"}:
+        print(f"[git] skip commit (NEWSROOM_COMMIT off): {message}", flush=True)
+        return False
+    commands = [
+        ["git", "config", "user.name", "github-actions[bot]"],
+        ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
+        ["git", "add", "--"] + paths,
+    ]
+    for command in commands:
+        subprocess.run(command, cwd=str(ROOT), check=False)
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=str(ROOT))
+    if staged.returncode == 0:
+        print(f"[git] nothing to commit: {message}", flush=True)
+        return False
+    commit = subprocess.run(["git", "commit", "-m", message], cwd=str(ROOT), check=False)
+    if commit.returncode != 0:
+        print("[git] commit failed", flush=True)
+        return False
+    for attempt in range(1, 4):
+        if subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"],
+                          cwd=str(ROOT), check=False).returncode == 0:
+            if subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=str(ROOT), check=False).returncode == 0:
+                print(f"[git] pushed: {message}", flush=True)
+                return True
+        print(f"[git] push attempt {attempt} failed", flush=True)
+        subprocess.run(["sleep", str(attempt * 5)], cwd=str(ROOT), check=False)
+    return False
+
+
+# ----------------------------------------------------------------------------
+# HTTP والنصوص
+# ----------------------------------------------------------------------------
+def http_get(url: str, *, timeout: int = 25) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read()
+
+
+def trigger_pages_deploy() -> bool:
+    """يطلب بناء الموقع، لأن دفعة من GITHUB_TOKEN لا تشغّل سير النشر تلقائيًا.
+
+    الصورة تُنشر من داخل المستودع، والبلوجر يسحبها من رابط الموقع؛ فلو الموقع ما اتبناش
+    بعد آخر دفعة، الصورة مش هتظهر. النداء هنا يغطي هذه الفجوة ويسجّل نتيجته.
+    """
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if not token or not repo:
+        print("[deploy] مفيش GITHUB_TOKEN أو GITHUB_REPOSITORY، فمش هنقدر نطلب بناء الموقع", flush=True)
+        return False
+    workflow = (os.environ.get("PAGES_DEPLOY_WORKFLOW") or "verify-and-deploy.yml").strip()
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
+    request = urllib.request.Request(
+        url, data=json.dumps({"ref": "main"}).encode(), method="POST",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": USER_AGENT,
+        })
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            ok = 200 <= response.status < 300
+    except Exception as exc:  # noqa: BLE001 - الفشل هنا يُسجّل ولا يوقف النشر
+        print(f"[deploy] طلب البناء فشل: {type(exc).__name__}", flush=True)
+        return False
+    print(f"[deploy] طلب بناء الموقع: {'تم' if ok else 'مرفوض'}", flush=True)
+    return ok
+
+
+def http_head_ok(url: str, *, timeout: int = 20) -> bool:
+    try:
+        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return 200 <= response.status < 300
+    except Exception:
+        return False
+
+
+ARABIC_DIACRITICS = re.compile(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]")
+
+
+def normalize_ar(value: object) -> str:
+    text = str(value or "")
+    text = ARABIC_DIACRITICS.sub("", text)
+    text = (text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+                .replace("ى", "ي").replace("ة", "ه").replace("ؤ", "و").replace("ئ", "ي"))
+    text = text.lower()
+    text = re.sub(r"[^\w\u0621-\u064a0-9]+", " ", text)
+    return " ".join(text.split())
+
+
+STOPWORDS = {
+    "في", "من", "علي", "عن", "الي", "ان", "مع", "بعد", "قبل", "خلال", "هذا", "هذه",
+    "ذلك", "التي", "الذي", "كما", "قال", "وقال", "يوم", "امس", "اليوم", "غدا", "الان",
+    "بين", "ضد", "حول", "عند", "حتي", "كل", "بعض", "ما", "لا", "لم", "لن", "هو",
+    "هي", "هم", "كان", "كانت", "قد", "او", "ثم", "لكن", "بل", "منذ", "نحو", "دون",
+    "غير", "اكبر", "اكثر", "اقل", "جديد", "جديده", "عاجل", "بالفيديو", "صور",
+    "فيديو", "تقرير", "خاص", "اول", "اولي", "ايضا", "بشكل", "الذين", "وفي",
+}
+
+
+def tokens_of(text: object) -> set[str]:
+    words = {word for word in normalize_ar(text).split() if len(word) > 2}
+    return {word for word in words if word not in STOPWORDS}
+
+
+def jaccard(left: set[str], right: set[str]) -> float:
+    if not left or not right:
+        return 0.0
+    return len(left & right) / len(left | right)
+
+
+def strip_tags(markup: str) -> str:
+    text = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", markup)
+    text = re.sub(r"(?i)<br\s*/?>", "\n", text)
+    text = re.sub(r"(?i)</(p|div|h[1-6]|li|blockquote)>", "\n", text)
+    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    text = html_lib.unescape(text)
+    text = text.replace("\u00a0", " ")
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n".join(line for line in lines if len(line) > 30)
+
+
+def page_text(markup: str, limit: int = 6000) -> str:
+    return strip_tags(markup)[:limit]
+
+
+def jpeg_bytes_ok(payload: bytes) -> bool:
+    return len(payload) > 30000 and payload[:3] == b"\xff\xd8\xff"
+
+
+def word_count(text: str) -> int:
+    return len([word for word in re.split(r"\s+", str(text or "").strip()) if word])
+
+
+def ai_client():
+    api_key = (os.environ.get("AI_API_KEY") or os.environ.get("OPENAI_API_KEY") or "").strip()
+    if not api_key:
+        raise Blocked("مفتاح الذكاء الاصطناعي AI_API_KEY مش متسجّل في أسرار الريبو، فمفيش كتابة ولا رسم.")
+    base_url = (os.environ.get("AI_BASE_URL") or os.environ.get("OPENAI_BASE_URL") or "").strip()
+    model = (os.environ.get("AI_MODEL") or os.environ.get("OPENAI_MODEL") or "gemini-3.5-flash-lite").strip()
+    try:
+        from openai import OpenAI
+    except ModuleNotFoundError:
+        raise Fatal("حزمة openai مش متثبتة على السيرفر؛ لازم requirements.txt تتثبت قبل التشغيل.")
+    return OpenAI(api_key=api_key, base_url=base_url or None), model
+
+
+def ai_text(client, model: str, system: str, prompt: str, *, temperature: float = 0.4,
+            max_tokens: int = 4096) -> str:
+    response = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        temperature=temperature,
+        max_tokens=max_tokens,
+    )
+    choices = getattr(response, "choices", None) or []
+    message = getattr(choices[0], "message", None) if choices else None
+    return str(getattr(message, "content", "") or "")
+
+
+def json_from_model(raw: str) -> dict:
+    text = str(raw or "").strip()
+    text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
+    text = re.sub(r"\s*```$", "", text).strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        raise RobotError("ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.")
+    try:
+        payload = json.loads(text[start:end + 1])
+    except ValueError as exc:
+        raise RobotError(f"ردّ الكاتب مش JSON صالح ({type(exc).__name__}).")
+    if not isinstance(payload, dict):
+        raise RobotError("ردّ الكاتب JSON لكنه مش كائن بيانات.")
+    return payload
+
+
+def robot_main(robot: str, handler) -> int:
+    """غلاف موحّد: أي استثناء يتحول لحالة مسجّلة في الطابور بسبب عربي، وكود خروج 1."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description=f"روبوت {robot} في غرفة الأخبار")
+    parser.add_argument("--request-id", default="", help="كود الشغلانة في الطابور")
+    args = parser.parse_args()
+    queue = load_queue()
+    item = None
+    if args.request_id:
+        try:
+            item = require_item(queue, args.request_id)
+        except RobotError as exc:
+            print(f"::error::{exc.reason_ar}", flush=True)
+            return 1
+    try:
+        handler(queue, item)
+        return 0
+    except Blocked as exc:
+        if item is not None:
+            block_item(queue, item, robot, exc.reason_ar, target_stage=exc.target_stage)
+            save_queue(queue)
+        else:
+            log_run(queue, robot, "blocked", exc.reason_ar)
+            save_queue(queue)
+        print(f"::error::{exc.reason_ar}", flush=True)
+        return 1
+    except Rejection as exc:
+        if item is not None:
+            apply_failure(queue, item, exc.target_stage or robot, exc.reason_ar,
+                          target_stage=exc.target_stage)
+            save_queue(queue)
+        print(f"::error::{exc.reason_ar}", flush=True)
+        return 1
+    except RobotError as exc:
+        if item is not None:
+            apply_failure(queue, item, robot, exc.reason_ar,
+                          target_stage=exc.target_stage, retryable=exc.retryable)
+            save_queue(queue)
+        else:
+            log_run(queue, robot, "failed", exc.reason_ar)
+            save_queue(queue)
+        print(f"::error::{exc.reason_ar}", flush=True)
+        return 1
+    except Exception as exc:  # noqa: BLE001 - أي عطل غير متوقع لازم يتسجّل
+        reason = f"عطل غير متوقع في {robot}: {type(exc).__name__}: {str(exc)[:300]}"
+        if item is not None:
+            apply_failure(queue, item, robot, reason)
+            save_queue(queue)
+        else:
+            log_run(queue, robot, "failed", reason)
+            save_queue(queue)
+        print(f"::error::{reason}", flush=True)
+        return 1

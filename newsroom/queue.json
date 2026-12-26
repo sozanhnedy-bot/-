@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-26T16:00:00Z",
+  "policy": {
+    "retry_delays_seconds": [30, 120],
+    "max_attempts": 3,
+    "blocked_retry_seconds": 1800
+  },
+  "items": [],
+  "log": []
+}

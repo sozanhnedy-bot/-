@@ -1,0 +1,208 @@
+"""كاتب: يكتب المقال العربي من نصوص المصادر التي جلبها الرادار.
+
+شرط النشر: مصدران على الأقل مذكوران بالاسم مع رابطهما، وفقرة أصلية واحدة لقراءة
+غرفة الأخبار لا تضيف رقمًا ولا واقعة جديدة. لو خرج النص ناقصًا يُرفض هنا ويُسجَّل السبب.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import urllib.parse
+
+from . import common
+
+LABELS = ["مصر", "العالم العربي", "العالم", "سياسة", "اقتصاد", "تكنولوجيا",
+          "رياضة", "صحة", "علوم", "تقارير", "ثقافة", "بيئة"]
+MIN_WORDS = 300
+MAX_WORDS = 1000
+ORIGINAL_HEADING = "قراءة غرفة الأخبار"
+DISCLOSURE = (
+    "هذا تقرير أعدّته غرفة الأخبار الآلية اعتمادًا على ما نشرته المصادر المذكورة أعلاه، "
+    "ولم تُضف إليه معلومة من خارجها. الصياغة عربية، وكل مصدر مذكور بالاسم مع رابطه."
+)
+
+SYSTEM = (
+    "أنت كاتب أخبار عربي محترف في غرفة أخبار رقمية. تكتب بالعربية الفصحى الحديثة، "
+    "بأسلوب خبري مباشر، وتلتزم حرفيًا بالمعلومات الموجودة في نصوص المصادر التي تُعطى لك. "
+    "ممنوع اختراع رقم أو اسم أو اقتباس أو تاريخ غير موجود في النصوص. "
+    "تجيب بـ JSON فقط دون أي شرح قبله أو بعده."
+)
+
+PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص المصادر التالية.
+
+قواعد ملزمة:
+1. لا تكتب أي رقم أو اسم أو اقتباس أو تاريخ غير موجود في النصوص.
+2. اذكر كل مصدر بالاسم داخل النص عند نقل معلومة عنه، مثل: «وبحسب {first_source}».
+3. أضف قسمًا واحدًا عنوانه «{original_heading}» فيه فقرة أصلية واحدة تحليلية بصياغتك أنت،
+   لا تضيف واقعة ولا رقمًا جديدًا، وتشرح فقط دلالة ما ورد في المصادر.
+4. الطول بين ٤٥٠ و٦٥٠ كلمة، و٥ إلى ٨ فقرات، مع عنوانين فرعيين على الأكثر بصيغة <h2>.
+5. لا تذكر أنك ذكاء اصطناعي، ولا تكتب ملاحظات للقارئ.
+6. اختر label واحدًا فقط من هذه القائمة: {labels}.
+7. أعد JSON بالمفاتيح التالية حصرًا:
+   title (نص)، labels (قائمة بعنصر واحد من القائمة أعلاه)، html (فقرات HTML بصيغة
+   <p dir="rtl"> و<h2 dir="rtl">)، text (نفس النص بدون وسوم)، sources (قائمة كائنات
+   فيها name و url لكل مصدر استخدمته).
+
+المصادر:
+{sources}
+"""
+
+
+def host_of(url: str) -> str:
+    return urllib.parse.urlparse(str(url or "")).netloc.lower()
+
+
+def fetch_source_text(source: dict) -> str:
+    try:
+        payload = common.http_get(source["url"], timeout=25)
+        markup = payload.decode("utf-8", "replace")
+        text = common.page_text(markup, 5000)
+    except Exception as exc:  # noqa: BLE001 - الفشل هنا ليس فشلًا: نكمل بملخص الخلاصة
+        print(f"[writer] تعذّر جلب {source['url']}: {type(exc).__name__}", flush=True)
+        text = ""
+    summary = str(source.get("summary") or "").strip()
+    if len(text) < 400 and summary:
+        text = (summary + "\n" + text).strip()
+    return text[:5000]
+
+
+def build_sources_block(sources: list[dict]) -> str:
+    blocks = []
+    for index, source in enumerate(sources, start=1):
+        body = fetch_source_text(source)
+        if not body:
+            continue
+        blocks.append(f"[المصدر {index}] الاسم: {source['name']}\nالرابط: {source['url']}\nالنص:\n{body}")
+    return "\n\n".join(blocks)
+
+
+def clean_html(markup: str) -> str:
+    text = str(markup or "").strip()
+    text = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", "", text)
+    text = re.sub(r"(?i)<p(?!\s)", '<p dir="rtl"', text)
+    text = re.sub(r"(?i)<h2(?!\s)", '<h2 dir="rtl"', text)
+    if not re.search(r"(?i)<p", text):
+        paragraphs = [chunk.strip() for chunk in re.split(r"\n{2,}", text) if chunk.strip()]
+        text = "\n".join(f'<p dir="rtl">{chunk}</p>' for chunk in paragraphs)
+    return text
+
+
+def validate(payload: dict, topic: dict) -> dict:
+    title = " ".join(str(payload.get("title") or "").split())
+    if not 15 <= len(title) <= 160:
+        raise common.RobotError("عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر.",
+                                target_stage=common.STAGE_WRITER)
+    html = clean_html(payload.get("html") or "")
+    text = str(payload.get("text") or "").strip() or common.strip_tags(html)
+    if html.count("<p") < 4:
+        raise common.RobotError("المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
+                                target_stage=common.STAGE_WRITER)
+    words = common.word_count(re.sub(r"(?s)<[^>]+>", " ", html))
+    if words < MIN_WORDS:
+        raise common.RobotError(f"المقال {words} كلمة وأقل من الحد {MIN_WORDS}، فرجع للكاتب.",
+                                target_stage=common.STAGE_WRITER)
+    if words > MAX_WORDS:
+        raise common.RobotError(f"المقال {words} كلمة وأطول من الحد {MAX_WORDS}، فرجع للكاتب.",
+                                target_stage=common.STAGE_WRITER)
+    if ORIGINAL_HEADING not in html:
+        raise common.RobotError(f"المقال مافيهوش فقرة «{ORIGINAL_HEADING}»، فرجع للكاتب.",
+                                target_stage=common.STAGE_WRITER)
+
+    supplied = {str(source["url"]): source["name"] for source in topic.get("sources", [])}
+    by_host = {host_of(url): (name, url) for url, name in supplied.items()}
+    by_name = {common.normalize_ar(name): (name, url) for url, name in supplied.items()}
+    named = []
+    for source in payload.get("sources") or []:
+        if not isinstance(source, dict):
+            continue
+        url = str(source.get("url") or "").strip()
+        name = str(source.get("name") or "").strip()
+        if url in supplied:
+            named.append({"name": supplied[url], "url": url})
+            continue
+        host = host_of(url)
+        if host and host in by_host:
+            matched_name, matched_url = by_host[host]
+            named.append({"name": matched_name, "url": matched_url})
+            continue
+        key = common.normalize_ar(name)
+        if key and key in by_name:
+            matched_name, matched_url = by_name[key]
+            named.append({"name": matched_name, "url": matched_url})
+    seen_urls = set()
+    unique = []
+    for source in named:
+        if source["url"] in seen_urls:
+            continue
+        seen_urls.add(source["url"])
+        unique.append(source)
+    named = unique
+    if len(named) < 2:
+        raise common.RobotError("المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب.",
+                                target_stage=common.STAGE_WRITER)
+    for source in named:
+        if common.normalize_ar(source["name"]) not in common.normalize_ar(html):
+            raise common.RobotError(f"اسم المصدر «{source['name']}» مش مذكور في نص المقال، فرجع للكاتب.",
+                                    target_stage=common.STAGE_WRITER)
+
+    labels = [label for label in (payload.get("labels") or []) if label in LABELS]
+    if not labels:
+        labels = ["تقارير"]
+
+    return {
+        "title": title,
+        "html": html,
+        "text": text,
+        "labels": labels[:2],
+        "sources": named,
+        "word_count": words,
+        "prepared_at": common.iso(),
+    }
+
+
+def handler(queue: dict, item: dict | None) -> None:
+    if item is None:
+        raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
+    topic = item.get("topic") or {}
+    sources = topic.get("sources") or []
+    if len(sources) < 2:
+        raise common.Rejection("الطلب وصل الكاتب بمصدر واحد أو بدون مصادر، فرجع للرادار.",
+                               target_stage="radar")
+    common.begin(item, "writer")
+    common.save_queue(queue)
+
+    block = build_sources_block(sources)
+    if len(block) < 500:
+        raise common.RobotError("نصوص المصادر فاضية أو قصيرة جدًا، فمفيش مقال يتكتب منها.")
+
+    client, model = common.ai_client()
+    prompt = PROMPT.format(original_heading=ORIGINAL_HEADING,
+                           first_source=sources[0]["name"],
+                           labels="، ".join(LABELS),
+                           sources=block)
+    raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.45, max_tokens=6000)
+    article = validate(common.json_from_model(raw), topic)
+
+    article["html"] = (article["html"]
+                       + f'\n<p dir="rtl"><small>{DISCLOSURE}</small></p>'
+                       + "\n<p dir=\"rtl\"><small>المصادر: "
+                       + " · ".join(f'<a href="{s["url"]}" rel="nofollow noopener">{s["name"]}</a>'
+                                    for s in article["sources"])
+                       + "</small></p>")
+    item["article"] = article
+    common.advance(item, "writer", common.STAGE_ILLUSTRATOR,
+                   f"الكاتب سلّم مقال «{article['title']}» ({article['word_count']} كلمة، "
+                   f"{len(article['sources'])} مصادر).")
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"], f"newsroom: كاتب كتب {item['request_id']}")
+    print(json.dumps({"request_id": item["request_id"], "title": article["title"],
+                      "words": article["word_count"]}, ensure_ascii=False), flush=True)
+
+
+def main() -> int:
+    return common.robot_main("writer", handler)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
