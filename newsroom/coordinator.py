@@ -177,8 +177,15 @@ def main() -> int:
         return 0
 
     queue = common.load_queue()
+    before = str(queue.get("updated_at") or "")
     final = run_pass(queue, max(1, args.max_steps))
     print(summary(final), flush=True)
+    # لو الجولة عملت حاجة وفضل شغل مستحق، نكمّل بجولة جديدة بدل ما نستنى cron مش مضمون.
+    progressed = str(final.get("updated_at") or "") != before
+    if progressed and common.due_items(final):
+        pushed = common.dispatch_workflow("newsroom.yml")
+        print(f"[coordinator] فيه شغل مستحق بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
+              flush=True)
     return 0
 
 

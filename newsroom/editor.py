@@ -119,6 +119,9 @@ def check_quotes(item: dict) -> None:
             if not text:
                 continue
             text_norm = common.normalize_ar(text)
+            # اسم موقع لاتيني قصير («RTL» أو «BBC») مش اقتباس كلام
+            if not re.search(r"[\u0600-\u06FF]", text) and len(text_norm.split()) <= 3:
+                continue
             if text_norm and len(text_norm.split()) <= 3 and any(
                     text_norm in name for name in normalized_names if name):
                 continue
@@ -184,8 +187,15 @@ def check(queue: dict, item: dict) -> None:
     if len(named) < 2 or len(named_hosts) < 2:
         raise common.Rejection("المقال ما استندش لمصدرين مختلفين مع روابطهما، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
+    html_norm = common.normalize_ar(article.get("html"))
     for source in named:
-        if common.normalize_ar(source.get("name")) not in common.normalize_ar(article.get("html")):
+        # الاسم الكامل، أو أول كلمتين منه، أو اسم النطاق: كلها تعتبر تسمية للمصدر
+        name_norm = common.normalize_ar(source.get("name"))
+        short_name = " ".join(name_norm.split()[:2])
+        host_label = common.normalize_ar(host_of(source["url"]).split(".")[0])
+        if not ((name_norm and name_norm in html_norm)
+                or (short_name and short_name in html_norm)
+                or (host_label and host_label in html_norm)):
             raise common.Rejection(f"المصدر «{source.get('name')}» مش مذكور في نص المقال، فرجع للكاتب.",
                                    target_stage=common.STAGE_WRITER)
 
