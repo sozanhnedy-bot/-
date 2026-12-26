@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T21:42:58Z",
+  "updated_at": "2026-12-26T21:43:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,9 +205,9 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T21:42:58Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-26T21:43:06Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -275,17 +275,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0002.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0002.jpg",
-        "prompt": "A heavy stone mountain range under dark stormy clouds, struck by a sharp beam of light.",
+        "prompt": "A ruined concrete fortress amid smoke and glowing embers under a dark, tense twilight sky.",
         "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 59659,
+        "bytes": 42268,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
-        "alt": "الجيش الإسرائيلي يعلن استهداف رئيس أركان حزب الله في منطقة جبل لبنان",
+        "alt": "غارة إسرائيلية تستهدف رئيس أركان حزب الله بوسط لبنان وسط تصعيد متواصل",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T21:15:57Z"
+        "generated_at": "2026-12-26T21:43:06Z"
       },
       "publication": null,
       "events": [
@@ -378,6 +378,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T21:43:06Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (41 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ]
     },
