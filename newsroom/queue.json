@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:41:39Z",
+  "updated_at": "2026-12-26T22:41:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -481,8 +481,8 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T22:36:01Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T22:41:40Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "illustrator": 1,
@@ -622,8 +622,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "جملة قريبة أوي من نص «مجلة سيدتي» (تشابه 38%): «كما يشارك في الأدوار الرئيسية للكبار ممثلون مثل جانيت مكتير في دور مينيرفا مكغوناغال، وجون». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-26T22:41:40Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-26T22:41:40Z"
     },
     {
       "request_id": "NR-20261226-0004",
