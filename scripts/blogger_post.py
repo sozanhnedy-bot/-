@@ -817,7 +817,7 @@ def main() -> int:
         raw = ""
         for call_attempt in (1, 2):
             try:
-                raw = article.call_model(client, model, prompt)
+                raw, finish = article.call_model_detail(client, model, prompt)
                 break
             except Exception as exc:
                 name = type(exc).__name__
@@ -840,7 +840,7 @@ def main() -> int:
                     note(f"Model call failed twice ({name}); nothing published today.")
                     return 0
                 time.sleep(3)
-        text, finish = raw, ""
+        text = raw
         draft = article.parse_model_json(text)
         if draft is None:
             # Say why, in the log, instead of only "not valid JSON": a cut-off answer and a
