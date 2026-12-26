@@ -130,21 +130,56 @@ jobs:
       - name: Commit the drawing
         env:
           NAME: ${{ steps.req.outputs.name }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/news-images
-          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "Draw an illustration for ${NAME}"
-          for attempt in 1 2 3 4 5 6 7 8; do
-            if git push origin HEAD:main; then echo "pushed on attempt ${attempt}"; exit 0; fi
-            echo "push attempt ${attempt} rejected; rebasing"
-            git pull --rebase --autostash origin main || true
-            sleep 5
-          done
-          echo "::error::could not push the drawing after 8 attempts"
-          exit 1
+          # The newsroom pipeline commits to main every few seconds, so a plain "git push" from a
+          # detached checkout loses the race and can report success without landing. Write the file
+          # through the contents API instead: it reports a conflict, and we retry with a fresh sha.
+          python - "assets/news-images/gen-${NAME}.jpg" "assets/news-images/gen-${NAME}-final.jpg" <<'PYCODE'
+          import base64, json, os, sys, time, urllib.error, urllib.request
+
+          token = os.environ["GH_TOKEN"]
+          repo = os.environ["REPO"]
+          api = f"https://api.github.com/repos/{repo}/contents/"
+          headers = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "WorldNewsIllustration/1.0"}
+
+          def request(url, method="GET", payload=None):
+              data = json.dumps(payload).encode() if payload is not None else None
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              if data is not None:
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.loads(response.read() or b"{}")
+
+          def put(path, body):
+              url = api + path
+              for attempt in range(1, 9):
+                  sha = None
+                  try:
+                      sha = request(url).get("sha")
+                  except urllib.error.HTTPError as exc:
+                      if exc.code != 404:
+                          print(f"{path}: read failed {exc.code}")
+                  payload = {"message": f"Add {os.path.basename(path)}", "content": base64.b64encode(body).decode(), "branch": "main"}
+                  if sha:
+                      payload["sha"] = sha
+                  try:
+                      request(url, "PUT", payload)
+                      print(f"{path}: committed on attempt {attempt}")
+                      return
+                  except urllib.error.HTTPError as exc:
+                      print(f"{path}: attempt {attempt} HTTP {exc.code}")
+                      time.sleep(3 * attempt)
+              print(f"::error::could not commit {path}")
+              raise SystemExit(1)
+
+          for path in sys.argv[1:]:
+              with open(path, "rb") as handle:
+                  put(path, handle.read())
+          PYCODE
 
       - name: Wait for the committed image to be served
         env:
