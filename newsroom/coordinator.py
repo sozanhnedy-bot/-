@@ -14,6 +14,7 @@ from . import common
 
 STALE_RUNNING_SECONDS = 900
 RADAR_COOLDOWN_SECONDS = 1200
+SOON_RETRY_SECONDS = 420
 ROBOTS = {
     common.STAGE_WRITER: "writer",
     common.STAGE_ILLUSTRATOR: "illustrator",
@@ -182,9 +183,22 @@ def main() -> int:
     print(summary(final), flush=True)
     # لو الجولة عملت حاجة وفضل شغل مستحق، نكمّل بجولة جديدة بدل ما نستنى cron مش مضمون.
     progressed = str(final.get("updated_at") or "") != before
-    if progressed and common.due_items(final):
+    due_now = common.due_items(final)
+    # لو فيه شغل مستحق دلوقتي، أو فيه إعادة محاولة بعد دقايق قليلة، نكمّل بجولة جديدة
+    # بدل ما نستنى cron مش مضمون.
+    soon = False
+    if not due_now:
+        now = common.now_utc()
+        for item in final.get("items", []):
+            if str(item.get("state")) not in (common.STATE_QUEUED, common.STATE_BLOCKED):
+                continue
+            when = common.parse_ts(item.get("next_attempt_at"))
+            if when is not None and (when - now).total_seconds() <= SOON_RETRY_SECONDS:
+                soon = True
+                break
+    if progressed and (due_now or soon):
         pushed = common.dispatch_workflow("newsroom.yml")
-        print(f"[coordinator] فيه شغل مستحق بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
+        print(f"[coordinator] فيه شغل جاي بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
               flush=True)
     return 0
 

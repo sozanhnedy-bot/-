@@ -23,6 +23,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_ROOT = "https://www.googleapis.com/blogger/v3"
 IMAGE_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_WAIT_SECONDS") or 600)
 IMAGE_POLL_SECONDS = 20
+RAW_WAIT_SECONDS = 240
 
 
 def credentials() -> dict:
@@ -87,6 +88,17 @@ def media_gate(queue: dict, item: dict) -> None:
     # فالفحص بيطلب نسخة جديدة بوسم وقت عشان ما يقراش البايتات القديمة.
     stamp = str(int(time.time()))
     raw_url = f"https://raw.githubusercontent.com/{repo}/main/{relative}?v={stamp}"
+    # الصورة بتتكتب في الريبو قبل الفحص بلحظات، وraw بيرجع 404 لدقايق؛ نستنى الأول
+    # بدل ما البوابة ترفضها وهي أصلاً مش موجودة.
+    deadline = time.time() + RAW_WAIT_SECONDS
+    while time.time() < deadline and not common.http_head_ok(raw_url):
+        print(f"[publisher] الصورة لسه ما وصلتش لرابط raw: {relative}", flush=True)
+        time.sleep(15)
+        stamp = str(int(time.time()))
+        raw_url = f"https://raw.githubusercontent.com/{repo}/main/{relative}?v={stamp}"
+    if not common.http_head_ok(raw_url):
+        raise common.Blocked(f"الصورة {relative} لسه ما ظهرتش على رابط raw بعد "
+                             f"{RAW_WAIT_SECONDS // 60} دقايق، والنشر بيستنى.")
     try:
         completed = subprocess.run(
             [sys.executable, str(script), "--image-url", raw_url, "--json"],
