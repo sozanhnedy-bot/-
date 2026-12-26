@@ -53,7 +53,16 @@ def access_token(creds: dict) -> str:
     return token
 
 
-GATE_SCRIPT = common.ROOT / "scripts" / "validate_media.py"
+GATE_SCRIPTS = ("media_gate2.py", "validate_media.py")
+
+
+def gate_script():
+    """بوابة الميديا في الريبو. الاسم اتغيّر مرة، فبندوّر على أي نسخة موجودة."""
+    for name in GATE_SCRIPTS:
+        path = common.ROOT / "scripts" / name
+        if path.is_file():
+            return path
+    return None
 
 
 def media_gate(queue: dict, item: dict) -> None:
@@ -68,9 +77,11 @@ def media_gate(queue: dict, item: dict) -> None:
     if not relative:
         raise common.Rejection("مفيش صورة مرفقة بالطلب، فرجع للرسّام.",
                                target_stage=common.STAGE_ILLUSTRATOR)
-    if not GATE_SCRIPT.is_file():
-        raise common.Blocked("بوابة الميديا scripts/validate_media.py مش موجودة في الريبو، "
-                             "والنشر بيستنى ترجع.")
+    script = gate_script()
+    if script is None:
+        raise common.Blocked("بوابة الميديا مش موجودة في الريبو (بندوّر على "
+                             + " أو ".join(f"scripts/{name}" for name in GATE_SCRIPTS)
+                             + ")، والنشر بيستنى ترجع.")
     repo = (os.environ.get("GITHUB_REPOSITORY") or "sozanhnedy-bot/-").strip()
     # نسخة الصورة ممكن تتبدل على نفس المسار (إعادة توليد)، ورابط raw بيتخزن مؤقتًا دقايق،
     # فالفحص بيطلب نسخة جديدة بوسم وقت عشان ما يقراش البايتات القديمة.
@@ -78,7 +89,7 @@ def media_gate(queue: dict, item: dict) -> None:
     raw_url = f"https://raw.githubusercontent.com/{repo}/main/{relative}?v={stamp}"
     try:
         completed = subprocess.run(
-            [sys.executable, str(GATE_SCRIPT), "--image-url", raw_url, "--json"],
+            [sys.executable, str(script), "--image-url", raw_url, "--json"],
             cwd=str(common.ROOT), capture_output=True, text=True, timeout=180)
     except Exception as exc:  # noqa: BLE001
         raise common.Blocked(f"بوابة الميديا ما اشتغلتش ({type(exc).__name__})، والنشر بيستنى.")
