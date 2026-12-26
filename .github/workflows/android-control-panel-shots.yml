@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'android-app/**'
+      - '.github/scripts/capture_control_panel.sh'
       - '.github/workflows/android-control-panel-shots.yml'
 
 permissions:
@@ -78,35 +79,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
-          script: |
-            set -uo pipefail
-            APK=android-app/app/build/outputs/apk/debug/app-debug.apk
-            test -f "$APK" || { echo "::error::no debug APK at $APK"; exit 1; }
-            adb install -r "$APK"
-
-            shoot() {
-              tab="$1"; name="$2"; marker="$3"
-              adb shell am start -S -W \
-                -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity \
-                --ez panel true --ei tab "$tab" >/dev/null 2>&1
-              sleep 12
-              adb exec-out screencap -p > "$name"
-              bytes=$(wc -c < "$name")
-              echo "$name: $bytes bytes"
-              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-              if adb shell cat /sdcard/ui.xml | grep -q "$marker"; then
-                echo "$name: «$marker» is on screen"
-              else
-                echo "::error::$name does not show «$marker»; the screen did not draw"
-                exit 1
-              fi
-              test "$bytes" -gt 15000 || { echo "::error::$name looks blank ($bytes bytes)"; exit 1; }
-            }
-
-            shoot 0 shot-1-status.png "آخر خبر منشور"
-            shoot 1 shot-2-posts.png "من عين الخبر"
-            shoot 2 shot-3-videos.png "فيديو على القناة"
-            ls -l shot-*.png
+          script: bash .github/scripts/capture_control_panel.sh
 
       - name: Keep the shots in the repo
         if: always()
