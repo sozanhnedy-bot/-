@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:30:33Z",
+  "updated_at": "2026-12-26T23:30:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T23:30:33Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T23:30:35Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -291,12 +291,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T21:15:48Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب سلّم مقال «الجيش الإسرائيلي يعلن استهداف رئيس أركان حزب الله في منطقة جبل لبنان» (400 كلمة، 3 مصادر)."
-        },
         {
           "at": "2026-12-26T21:15:50Z",
           "robot": "illustrator",
@@ -530,9 +524,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «الجيش الإسرائيلي يستهدف رئيس أركان حزب الله في غارة بوسط لبنان وتصعيد ميداني بغزة» (352 كلمة، 4 مصادر)."
+        },
+        {
+          "at": "2026-12-26T23:30:35Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T23:30:25Z"
+      "started_at": "2026-12-26T23:30:35Z"
     },
     {
       "request_id": "NR-20261226-0003",
