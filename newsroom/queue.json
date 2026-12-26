@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T21:36:49Z",
+  "updated_at": "2026-12-26T21:41:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T21:20:26Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T21:41:12Z",
+      "state": "running",
       "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
@@ -346,6 +346,12 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة للتحرير: الخبر اتكتب قبل قواعد الأصالة، فالمحرر يعيد فحصه والتشابه قبل النشر. وبوابة الميديا بقت scripts/media_gate2.py."
+        },
+        {
+          "at": "2026-12-26T21:41:12Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ]
     },
