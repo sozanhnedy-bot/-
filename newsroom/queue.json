@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:49:49Z",
+  "updated_at": "2026-12-26T16:50:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,9 +13,9 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:49:49Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-26T16:50:00Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -84,7 +84,21 @@
         "word_count": 471,
         "prepared_at": "2026-12-26T16:49:47Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261226-0001.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0001.jpg",
+        "prompt": "Sharp metal debris falling from a night sky over a modern glowing city silhouette, dramatic lighting.",
+        "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 48355,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "مقتل امرأتين وإصابة العشرات جراء سقوط شظايا صاروخ أُعترض فوق الرياض",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-26T16:50:00Z"
+      },
       "publication": null,
       "events": [
         {
@@ -122,6 +136,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T16:50:00Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (47 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ]
     }
