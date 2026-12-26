@@ -195,6 +195,10 @@ def begin(item: dict, robot: str) -> None:
     already = (item.get("state") == STATE_RUNNING
                and (item.get("events") or [{}])[-1].get("robot") == robot)
     item["state"] = STATE_RUNNING
+    # وقت البدء لازم يتجدّد كل مرة، وإلا استرجاع الشغلانة المتوقفة بيحسبها قديمة
+    # ويرجّعها للطابور وهي لسه شغالة.
+    item["started_at"] = iso()
+    item["updated_at"] = iso()
     if not already:
         record_event(item, robot, STATE_RUNNING, f"بدأ {robot} التنفيذ.")
 
@@ -277,7 +281,10 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
     command = [sys.executable, "-m", module]
     if request_id:
         command += ["--request-id", request_id]
-    completed = subprocess.run(command, cwd=str(ROOT))
+    env = dict(os.environ)
+    # المنسّق هو اللي بيمشي على الخطوات بالترتيب، فمايحتاجش الروبوت يدفع اللي بعده
+    env["NEWSROOM_IN_PASS"] = "1"
+    completed = subprocess.run(command, cwd=str(ROOT), env=env)
     return completed.returncode
 
 
@@ -699,6 +706,8 @@ def _last_robot_log(queue: dict, robot: str) -> datetime | None:
 
 def chain_next(robot: str) -> bool:
     """يدفع الروبوت اللي عليه الدور بعد خطوة ناجحة. لو مفيش شغل، يبعت للرادار بعد فترة."""
+    if (os.environ.get("NEWSROOM_IN_PASS") or "").strip() == "1":
+        return False
     queue = load_queue()
     ready = due_items(queue)
     if ready:
