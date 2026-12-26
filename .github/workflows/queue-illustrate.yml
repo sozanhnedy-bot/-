@@ -15,6 +15,12 @@ on:
 permissions:
   contents: write
 
+# Several requests can land at once. Running them one at a time keeps every push clean
+# instead of five runs rebasing into each other, and each run only takes about a minute.
+concurrency:
+  group: queue-illustrate
+  cancel-in-progress: false
+
 jobs:
   illustrate:
     runs-on: ubuntu-latest
@@ -27,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
           fetch-depth: 2
           persist-credentials: true
 
@@ -42,8 +48,8 @@ jobs:
         id: req
         run: |
           set -euo pipefail
-          file=$(git diff --name-only HEAD~1 HEAD -- 'queue/draw-*.json' | head -1)
-          if [ -z "$file" ]; then echo "::error::no draw request in this push"; exit 1; fi
+          file=$(git diff --name-only HEAD^ HEAD -- 'queue/draw-*.json' | head -1)
+          if [ -z "$file" ]; then echo "::error::no draw request in the commit that triggered this run"; exit 1; fi
           echo "file=$file" >> "$GITHUB_OUTPUT"
           for key in name prompt post_id caption alt; do
             value=$(python -c "import json;print(json.load(open('$file')).get('$key',''))")
@@ -129,13 +135,13 @@ jobs:
           git add assets/news-images
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "Draw an illustration for ${NAME}"
-          for attempt in 1 2 3 4 5; do
+          for attempt in 1 2 3 4 5 6 7 8; do
             if git push origin HEAD:main; then echo "pushed on attempt ${attempt}"; exit 0; fi
             echo "push attempt ${attempt} rejected; rebasing"
             git pull --rebase --autostash origin main || true
             sleep 5
           done
-          echo "::error::could not push the drawing after 5 attempts"
+          echo "::error::could not push the drawing after 8 attempts"
           exit 1
 
       - name: Wait for the committed image to be served
