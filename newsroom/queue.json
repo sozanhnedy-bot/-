@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:17:14Z",
+  "updated_at": "2026-12-26T23:17:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -529,15 +529,15 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T23:17:14Z",
-      "state": "running",
+      "updated_at": "2026-12-26T23:17:16Z",
+      "state": "failed",
       "stage": "editor",
       "attempts": {
         "illustrator": 1,
-        "writer": 2
+        "writer": 3
       },
       "next_attempt_at": null,
-      "last_error_ar": null,
+      "last_error_ar": "جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 28%): «وبحسب «الشرق الأوسط»، يمتد المشروع التلفزيوني على مدى عقد من الزمن بواقع موسم لكل رواية من». لازم تتكتب من جديد بأسلوبنا.",
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -736,9 +736,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:17:16Z",
+          "robot": "writer",
+          "state": "failed",
+          "reason_ar": "جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 28%): «وبحسب «الشرق الأوسط»، يمتد المشروع التلفزيوني على مدى عقد من الزمن بواقع موسم لكل رواية من». لازم تتكتب من جديد بأسلوبنا. (محاولة 3: توقّف نهائي)"
         }
       ],
-      "started_at": "2026-12-26T23:17:14Z"
+      "started_at": "2026-12-26T23:17:16Z"
     },
     {
       "request_id": "NR-20261226-0004",
