@@ -205,14 +205,12 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:34:56Z",
-      "state": "failed",
-      "stage": "editor",
-      "attempts": {
-        "writer": 3
-      },
+      "updated_at": "2026-12-26T22:39:00Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
       "next_attempt_at": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «rtl»، فرجع للكاتب.",
+      "last_error_ar": null,
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -432,6 +430,12 @@
           "robot": "writer",
           "state": "failed",
           "reason_ar": "اقتباس بدون اسم مصدره: «rtl»، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
+        },
+        {
+          "at": "2026-12-26T22:39:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة تشغيل يدوية بعد إصلاح فحص الاقتباس (اسم الموقع بين علامتي تنصيص مش اقتباس)."
         }
       ]
     },
