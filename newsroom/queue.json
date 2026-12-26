@@ -205,14 +205,12 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T23:16:24Z",
-      "state": "failed",
-      "stage": "editor",
-      "attempts": {
-        "writer": 3
-      },
+      "updated_at": "2026-12-26T23:29:00Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
       "next_attempt_at": null,
-      "last_error_ar": "اقتباس أطول من سطر (392 حرف): «https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%»، فرجع للكاتب.",
+      "last_error_ar": null,
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -522,6 +520,12 @@
           "robot": "writer",
           "state": "failed",
           "reason_ar": "اقتباس أطول من سطر (392 حرف): «https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%»، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
+        },
+        {
+          "at": "2026-12-26T23:29:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للكاتب بعد تحسين تعليمات الكتابة (ممنوع نسخ ٨ كلمات، وممنوع روابط بين علامتي تنصيص)."
         }
       ],
       "started_at": "2026-12-26T23:16:24Z"
@@ -529,15 +533,12 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T23:17:16Z",
-      "state": "failed",
-      "stage": "editor",
-      "attempts": {
-        "illustrator": 1,
-        "writer": 3
-      },
+      "updated_at": "2026-12-26T23:29:00Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
       "next_attempt_at": null,
-      "last_error_ar": "جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 28%): «وبحسب «الشرق الأوسط»، يمتد المشروع التلفزيوني على مدى عقد من الزمن بواقع موسم لكل رواية من». لازم تتكتب من جديد بأسلوبنا.",
+      "last_error_ar": null,
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -742,6 +743,12 @@
           "robot": "writer",
           "state": "failed",
           "reason_ar": "جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 28%): «وبحسب «الشرق الأوسط»، يمتد المشروع التلفزيوني على مدى عقد من الزمن بواقع موسم لكل رواية من». لازم تتكتب من جديد بأسلوبنا. (محاولة 3: توقّف نهائي)"
+        },
+        {
+          "at": "2026-12-26T23:29:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للكاتب بعد تحسين تعليمات الكتابة (ممنوع نسخ ٨ كلمات، وممنوع روابط بين علامتي تنصيص)."
         }
       ],
       "started_at": "2026-12-26T23:17:16Z"
@@ -749,14 +756,12 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-26T23:18:18Z",
+      "updated_at": "2026-12-26T23:29:00Z",
       "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 2
-      },
-      "next_attempt_at": "2026-12-26T23:20:18Z",
-      "last_error_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 17%): «وفي سياق متصل، أعلنت وزارة الأوقاف عبر صفحتها الرسمية تفاصيل الحلقات الجديدة، وبحسب «بوابة». لازم تتكتب من جديد بأسلوبنا.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "دولة التلاوة",
         "primary_url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
@@ -889,6 +894,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 17%): «وفي سياق متصل، أعلنت وزارة الأوقاف عبر صفحتها الرسمية تفاصيل الحلقات الجديدة، وبحسب «بوابة». لازم تتكتب من جديد بأسلوبنا. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-26T23:29:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للكاتب بعد تحسين تعليمات الكتابة (ممنوع نسخ ٨ كلمات، وممنوع روابط بين علامتي تنصيص)."
         }
       ],
       "started_at": "2026-12-26T23:18:18Z"
