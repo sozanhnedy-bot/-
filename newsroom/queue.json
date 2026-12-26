@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:35:59Z",
+  "updated_at": "2026-12-26T22:36:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -438,14 +438,15 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T22:35:59Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-26T22:36:01Z",
+      "state": "queued",
+      "stage": "writer",
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-26T22:36:31Z",
+      "last_error_ar": "جملة قريبة أوي من نص «مجلة سيدتي» (تشابه 38%): «كما يشارك في الأدوار الرئيسية للكبار ممثلون مثل جانيت مكتير في دور مينيرفا مكغوناغال، وجون». لازم تتكتب من جديد بأسلوبنا.",
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -572,6 +573,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:36:01Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "جملة قريبة أوي من نص «مجلة سيدتي» (تشابه 38%): «كما يشارك في الأدوار الرئيسية للكبار ممثلون مثل جانيت مكتير في دور مينيرفا مكغوناغال، وجون». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ]
     },
