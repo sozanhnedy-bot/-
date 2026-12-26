@@ -840,7 +840,25 @@ def main() -> int:
                     note(f"Model call failed twice ({name}); nothing published today.")
                     return 0
                 time.sleep(3)
-        draft = article.parse_model_json(raw)
+        text, finish = raw, ""
+        draft = article.parse_model_json(text)
+        if draft is None:
+            # Say why, in the log, instead of only "not valid JSON": a cut-off answer and a
+            # chatty one look identical from the outside and need different fixes.
+            print(f"[blogger] unparsable output (finish_reason={finish or 'unknown'}); first 200 chars: {text[:200]!r}")
+            repair_prompt = (
+                "الرد السابق لم يكن JSON صالحًا. أعد إرسال نفس المقال ككائن JSON واحد فقط، "
+                "بدون أي شرح أو نص قبله أو بعده، وبنفس المخطط المطلوب في التعليمات.\n\n"
+                "الرد السابق:\n" + text[:8000]
+            )
+            try:
+                text, finish = article.call_model_detail(client, model, repair_prompt)
+            except Exception as exc:
+                print(f"[blogger] repair call failed: {type(exc).__name__}")
+                text = ""
+            draft = article.parse_model_json(text)
+            if draft is None:
+                print(f"[blogger] still unparsable after one repair (finish_reason={finish or 'unknown'}); first 200 chars: {text[:200]!r}")
         problems = article.validate_report(draft, sources)
         print(f"[blogger] attempt {attempt} | sources={len(sources)} | problems={len(problems)}")
         for problem in problems:
