@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:53:11Z",
+  "updated_at": "2026-12-26T16:53:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,9 +13,9 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:53:11Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-26T16:53:13Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {
         "writer": 1,
         "illustrator": 1
@@ -173,6 +173,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T16:53:13Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة سليمة، وطول مناسب."
         }
       ]
     }
