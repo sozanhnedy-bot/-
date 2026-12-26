@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:41:27Z",
+  "updated_at": "2026-12-26T22:41:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,9 +205,9 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:41:27Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-26T22:41:35Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -273,17 +273,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0002.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0002.jpg",
-        "prompt": "A distant mountain range under a stormy sky, illuminated by a harsh flash of sudden light.",
+        "prompt": "Dark silhouette of an airport terminal under stormy skies, illuminated by distant explosion light and smoke.",
         "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 71091,
+        "bytes": 54290,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
-        "alt": "تصعيد عسكري إسرائيلي يستهدف رئيس أركان حزب الله في جبل لبنان وسط تداعيات ميدانية واسعة",
+        "alt": "غارة إسرائيلية تستهدف مسؤولاً عسكرياً كبيراً في لبنان واحتجاجات مطار بيروت",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T22:34:51Z"
+        "generated_at": "2026-12-26T22:41:35Z"
       },
       "publication": null,
       "events": [
@@ -454,9 +454,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:41:35Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (53 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-26T22:41:27Z"
+      "started_at": "2026-12-26T22:41:29Z"
     },
     {
       "request_id": "NR-20261226-0003",
