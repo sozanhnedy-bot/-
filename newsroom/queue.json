@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:51:24Z",
+  "updated_at": "2026-12-26T23:51:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -551,14 +551,14 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-26T23:51:24Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-26T23:51:25Z",
+      "state": "queued",
+      "stage": "illustrator",
       "attempts": {
-        "illustrator": 1
+        "illustrator": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-26T23:53:25Z",
+      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -634,7 +634,19 @@
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:51:16Z"
+        "generated_at": "2026-12-26T23:51:16Z",
+        "gate": {
+          "ok": false,
+          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2026-12-26T23:51:25Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798329085"
+        }
       },
       "publication": null,
       "events": [
@@ -847,9 +859,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-26T23:51:25Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-26T23:51:24Z"
+      "started_at": "2026-12-26T23:51:25Z"
     },
     {
       "request_id": "NR-20261226-0004",
