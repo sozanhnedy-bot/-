@@ -1,8 +1,8 @@
 name: Newsroom · تقرير يومي
 
-# تقرير يومي بحالة الطابور: عدد الشغلانات بكل حالة، آخر نشر، وأسباب التوقف بالعربي.
-# يكتب newsroom/status.md و data/newsroom-status.json ويدفعهم، فأي حد يقدر يقرأ حالة
-# غرفة الأخبار من غير ما يفتح Actions.
+# تقرير يومي بحالة الطابور: آخر نشر، عدد الشغلانات المتوقفة، صور من إنتاجنا مقابل المنشور،
+# وأسباب التوقف بالعربي. يكتب newsroom/status.md و data/newsroom-status.json ويدفعهم،
+# وفيهم needs_attention عشان أي رقابة تقرر من غير تفسير.
 
 on:
   schedule:
@@ -59,7 +59,11 @@ jobs:
               if moment and (latest is None or moment > latest[0]):
                   latest = (moment, item)
 
+          ours = [i for i in published
+                  if str((i.get("image") or {}).get("rights") or "") == "ai_generated"]
           stuck = [i for i in items if i.get("state") in ("blocked", "failed")]
+          stopped_for_image = [i for i in stuck if "صورة" in str(i.get("last_error_ar") or "")]
+
           reasons = []
           for item in stuck[-5:]:
               reasons.append(f"{item.get('request_id')} {item.get('state')}: "
@@ -69,6 +73,8 @@ jobs:
           elif (now - latest[0]).total_seconds() > 24 * 3600:
               hours = (now - latest[0]).total_seconds() / 3600
               reasons.append(f"آخر نشر قبل {hours:.0f} ساعة، أي أكثر من ٢٤ ساعة.")
+          if len(ours) < len(published):
+              reasons.append(f"{len(published) - len(ours)} خبر منشور بغير صورة من إنتاجنا.")
           for entry in [e for e in queue.get("log", []) if str(e.get("status")) == "failed"][-3:]:
               reasons.append(f"جولة فاشلة {entry.get('at')}: {(entry.get('reason_ar') or '')[:120]}")
 
@@ -80,6 +86,8 @@ jobs:
                        f"{(latest[1].get('publication') or {}).get('url')}")
           stuck_line = (f"تحتاج مراجعة: {len(stuck)} شغلانة (blocked + failed) · "
                         f"queued: {counts.get('queued', 0)} · running: {counts.get('running', 0)}")
+          image_line = (f"صور من إنتاجنا: {len(ours)} من {len(published)} خبر منشور"
+                        + (f" · أخبار اتوقفت بسبب صورة: {len(stopped_for_image)}" if stopped_for_image else ""))
 
           def row(item):
               title = ((item.get("article") or {}).get("title") or (item.get("topic") or {}).get("title") or "")[:70]
@@ -87,12 +95,15 @@ jobs:
               reason = item.get("last_error_ar") or ""
               gate = (item.get("image") or {}).get("gate") or {}
               gate_note = "مقبولة" if gate.get("ok") else (gate.get("reason_ar") or "")
+              trend = (item.get("topic") or {}).get("trend") or {}
+              trend_note = f"{trend.get('title')} (#{trend.get('rank')})" if trend else "—"
               return (f"| {item.get('request_id')} | {item.get('state')} | {item.get('stage')} | "
-                      f"{title} | {url or '—'} | {gate_note[:60] or '—'} | {reason[:80] or '—'} |")
+                      f"{trend_note} | {title} | {url or '—'} | {gate_note[:50] or '—'} | {reason[:70] or '—'} |")
 
           lines = [
               last_line,
               stuck_line,
+              image_line,
               "",
               "# حالة غرفة الأخبار",
               "",
@@ -103,10 +114,10 @@ jobs:
               "",
               "## الشغلانات",
               "",
-              "| الكود | الحالة | المرحلة | العنوان | الرابط | بوابة الصورة | سبب التوقف |",
-              "| --- | --- | --- | --- | --- | --- | --- |",
+              "| الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |",
+              "| --- | --- | --- | --- | --- | --- | --- | --- |",
           ]
-          lines += [row(i) for i in items[-30:]] or ["| — | — | — | لا شغلانات بعد | — | — | — |"]
+          lines += [row(i) for i in items[-30:]] or ["| — | — | — | — | لا شغلانات بعد | — | — | — |"]
           if needs_attention:
               lines += ["", "## محتاج مراجعة", ""] + [f"- {r}" for r in reasons]
           Path("newsroom/status.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -120,14 +131,21 @@ jobs:
                   "request_id": latest[1].get("request_id"),
                   "title": (latest[1].get("article") or {}).get("title"),
               },
+              "images_ours": len(ours),
+              "published_total": len(published),
+              "stopped_for_image": [{"request_id": i.get("request_id"),
+                                     "reason_ar": i.get("last_error_ar")} for i in stopped_for_image],
               "counts": {s: counts.get(s, 0) for s in states},
               "items": [{"request_id": i.get("request_id"), "state": i.get("state"), "stage": i.get("stage"),
                          "title": (i.get("article") or {}).get("title") or (i.get("topic") or {}).get("title"),
+                         "trend": (i.get("topic") or {}).get("trend"),
                          "url": (i.get("publication") or {}).get("url"),
+                         "image_ours": str((i.get("image") or {}).get("rights") or "") == "ai_generated",
                          "image_gate_ok": ((i.get("image") or {}).get("gate") or {}).get("ok"),
                          "last_error_ar": i.get("last_error_ar")} for i in items[-100:]],
           }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(json.dumps({"needs_attention": needs_attention, "reason": attention_reason_ar}, ensure_ascii=False))
+          print(json.dumps({"needs_attention": needs_attention, "images_ours": len(ours),
+                            "published_total": len(published)}, ensure_ascii=False))
           PYCODE
       - name: ادفع التقرير
         run: |
