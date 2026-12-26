@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T23:17:16Z",
+  "updated_at": "2026-12-26T23:17:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -749,8 +749,8 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-26T22:42:58Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T23:17:17Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -851,9 +851,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «منافسات محتدمة في برنامج «دولة التلاوة» مع مشاركة نخبة من المواهب القرآنية» (376 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-26T23:17:17Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T22:42:47Z"
+      "started_at": "2026-12-26T23:17:17Z"
     }
   ],
   "log": [
