@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:53:02Z",
+  "updated_at": "2026-12-26T16:53:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,15 +13,15 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:53:02Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-26T16:53:10Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1,
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-26T16:50:35Z",
-      "last_error_ar": "وصف الصورة مش بيمنع النص المحروق، فرجع للرسّام.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "الدفاع المدني السعودي: مقتل امرأتين وإصابة 24 إثر اعتراض صاروخ فوق الرياض",
         "primary_url": "https://www.bbc.com/arabic/articles/cm200w28pj07o?at_medium=RSS&at_campaign=rss",
@@ -88,17 +88,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0001.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0001.jpg",
-        "prompt": "Sharp metal debris falling from a night sky over a modern glowing city silhouette, dramatic lighting.",
+        "prompt": "Bright interceptor flash in a dark Riyadh night sky above empty modern skyscrapers casting long shadows.",
         "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 48355,
+        "bytes": 54160,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "مقتل امرأتين وإصابة العشرات جراء سقوط شظايا صاروخ أُعترض فوق الرياض",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T16:50:00Z"
+        "generated_at": "2026-12-26T16:53:10Z"
       },
       "publication": null,
       "events": [
@@ -161,6 +161,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T16:53:10Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (52 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ]
     }
