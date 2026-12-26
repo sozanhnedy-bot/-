@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T22:41:25Z",
+  "updated_at": "2026-12-26T22:41:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,8 +205,8 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-26T22:41:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T22:41:27Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -448,9 +448,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «غارة إسرائيلية تستهدف مسؤولاً عسكرياً كبيراً في لبنان واحتجاجات مطار بيروت» (395 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-26T22:41:27Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T22:41:15Z"
+      "started_at": "2026-12-26T22:41:27Z"
     },
     {
       "request_id": "NR-20261226-0003",
