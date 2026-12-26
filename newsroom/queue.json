@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26T16:49:47Z",
+  "updated_at": "2026-12-26T16:49:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,8 +13,8 @@
     {
       "request_id": "NR-20261226-0001",
       "created_at": "2026-12-26T16:45:21Z",
-      "updated_at": "2026-12-26T16:49:47Z",
-      "state": "queued",
+      "updated_at": "2026-12-26T16:49:49Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -116,6 +116,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «مقتل امرأتين وإصابة العشرات جراء سقوط شظايا صاروخ أُعترض فوق الرياض» (471 كلمة، 4 مصادر)."
+        },
+        {
+          "at": "2026-12-26T16:49:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ]
     }
