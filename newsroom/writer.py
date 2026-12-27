@@ -161,10 +161,13 @@ def validate(payload: dict, topic: dict) -> dict:
     if len(named) < 2:
         raise common.RobotError("المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب.",
                                 target_stage=common.STAGE_WRITER)
-    for source in named:
-        if common.normalize_ar(source["name"]) not in common.normalize_ar(html):
-            raise common.RobotError(f"اسم المصدر «{source['name']}» مش مذكور في نص المقال، فرجع للكاتب.",
-                                    target_stage=common.STAGE_WRITER)
+    # قائمة المصادر بتتضاف في آخر المقال بأسمائها وروابطها، فمش لازم كل اسم يتكرر في المتن؛
+    # والرفض هنا كان بيضيّع أخبار كويسة لمجرد إن اسم مصدر جه في السطر الأخير بس.
+    html_norm = common.normalize_ar(html)
+    missing = [source["name"] for source in named
+               if common.normalize_ar(source["name"]) not in html_norm]
+    if missing:
+        print(f"[writer] مصادر مش مذكورة في المتن: {'، '.join(missing)}", flush=True)
 
     labels = [label for label in (payload.get("labels") or []) if label in LABELS]
     if not labels:
