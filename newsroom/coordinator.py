@@ -27,6 +27,7 @@ LONG_RUN_HOURS = 5.0
 HEARTBEAT_MINUTES = 27
 HEARTBEAT_STALE_MINUTES = 40
 MIN_TAIL_SECONDS = 300
+MAX_BLOCKED_BEFORE_PAUSE = 5
 ROBOTS = {
     common.STAGE_WRITER: "writer",
     common.STAGE_ILLUSTRATOR: "illustrator",
@@ -75,6 +76,29 @@ def pick(queue: dict) -> dict | None:
     return candidates[0]
 
 
+def active_soon(queue: dict, seconds: int = SOON_RETRY_SECONDS) -> bool:
+    """فيه شغل شغّال دلوقتي أو مستحق خلال ثوانٍ؟ الشغلانة المتوقفة (blocked) مش شغل شغّال.
+
+    من غير التفرقة دي، شغلانة واحدة blocked كانت بتوقف الرادار معاها: الطابور بيبقى
+    «فيه شغل مفتوح» فمايشغّلش رادار، والموقع يقف ساعات من غير خبر جديد.
+    """
+    now = common.now_utc()
+    for item in queue.get("items", []):
+        state = str(item.get("state"))
+        if state == common.STATE_RUNNING:
+            return True
+        if state not in (common.STATE_QUEUED, common.STATE_BLOCKED):
+            continue
+        when = common.parse_ts(item.get("next_attempt_at"))
+        if when is None or (when - now).total_seconds() <= seconds:
+            return True
+    return False
+
+
+def blocked_count(queue: dict) -> int:
+    return sum(1 for item in queue.get("items", []) if str(item.get("state")) == common.STATE_BLOCKED)
+
+
 def recently_published(queue: dict) -> bool:
     """يمنع الرادار من طلب خبر جديد قبل ما يعدّي وقت كافٍ على آخر نشر.
 
@@ -119,8 +143,16 @@ def run_pass(queue: dict, max_steps: int) -> dict:
 
         item = pick(queue)
         if item is None:
-            if not open_items(queue) and not radar_recent(queue) and not recently_published(queue):
-                print("[coordinator] الطابور فاضي من الشغل المستحق: نشغّل الرادار", flush=True)
+            # الشغلانة المتوقفة (blocked) مستنية مراجعة أو إعادة بعيدة، فما تمنعش الرادار
+            # يجيب خبر جديد. لو الشغلانات المتوقفة كترت (٥ أو أكتر) بنوقف الطلبات الجديدة
+            # لحد ما حد يبصّ عليها، عشان ما نحرقش محاولات على الفاضي.
+            paused = blocked_count(queue) >= MAX_BLOCKED_BEFORE_PAUSE
+            if paused:
+                print("[coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة", flush=True)
+                break
+            if (not active_soon(queue) and not radar_recent(queue)
+                    and not recently_published(queue)):
+                print("[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار", flush=True)
                 common.run_robot("radar")
                 common.git_commit(["newsroom/queue.json"], "newsroom: الرادار حدّث الطابور")
                 steps += 1
