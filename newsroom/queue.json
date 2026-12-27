@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:18:44Z",
+  "updated_at": "2026-12-27T06:18:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1530,6 +1530,65 @@
         }
       ],
       "started_at": "2026-12-27T06:18:36Z"
+    },
+    {
+      "request_id": "NR-20261227-0003",
+      "created_at": "2026-12-27T06:18:48Z",
+      "updated_at": "2026-12-27T06:18:48Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "درجة حرارة",
+        "primary_url": "https://www.okaz.com.sa/variety/na/2282660",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-27T06:10:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/variety/na/2282660",
+            "summary": "انخفاض الحرارة 6 درجات.. مصر تستعد لأجواء شديدة البرودة",
+            "published_at": "2026-12-27T06:10:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4449474",
+            "summary": "أمطار وبرد قارس.. الأرصاد تحذر من انخفاض الحرارة لـ 6 درجات وتكشف تفاصيل طقس 5 أيام",
+            "published_at": "2026-12-27T06:10:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%B7%D9%82%D8%B3-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D8%B6%D8%B7%D8%B1%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%AD%D8%A9-%D8%B9%D9%84%D9%89/7669475",
+            "summary": "حالة الطقس اليوم الأحد 27 ديسمبر 2026.. اضطراب الملاحة على هذه المحافظات",
+            "published_at": "2026-12-27T06:10:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "درجة حرارة",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "2000+",
+          "appeared_at": "2026-12-27T06:10:00Z"
+        },
+        "picked_at": "2026-12-27T06:18:48Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T06:18:48Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «درجة حرارة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T06:10:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -1807,6 +1866,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T06:18:48Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0003: الرادار طلب خبرًا من ترند «درجة حرارة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T06:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0003"
     }
   ]
 }
