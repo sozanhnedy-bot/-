@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:46:33Z",
+  "updated_at": "2026-12-27T00:46:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -901,9 +901,9 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:46:33Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-27T00:46:37Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -982,16 +982,29 @@
         "alt": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:44:31Z"
+        "generated_at": "2026-12-27T00:44:31Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-27T00:46:36Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798332395"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "1306729254047608174",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_225.html",
+        "labels": [
+          "ثقافة"
+        ],
+        "published_at": "2026-12-27T02:46:36+02:00"
+      },
       "events": [
-        {
-          "at": "2026-12-26T23:34:13Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 24%): «وفي ذات السياق، نشرت «بوابة الشروق» تفاصيل الحلقة الرابعة عشرة من البرنامج، مبينة أن وزارة». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
-        },
         {
           "at": "2026-12-26T23:51:27Z",
           "robot": "writer",
@@ -1225,9 +1238,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:46:37Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_225.html"
         }
       ],
-      "started_at": "2026-12-27T00:46:33Z"
+      "started_at": "2026-12-27T00:46:35Z"
     }
   ],
   "log": [
@@ -1404,6 +1423,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T00:46:37Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261226-0004 على البلوجر.",
+      "request_id": "NR-20261226-0004"
     }
   ]
 }
