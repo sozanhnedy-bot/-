@@ -285,8 +285,15 @@ class Fatal(RobotError):
     retryable = False
 
 
+ROBOT_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_ROBOT_TIMEOUT_SECONDS") or 1500)
+
+
 def run_robot(robot: str, request_id: str | None = None) -> int:
-    """يشغّل روبوتًا في عملية مستقلة، ويُرجع كود الخروج."""
+    """يشغّل روبوتًا في عملية مستقلة، ويُرجع كود الخروج.
+
+    لكل روبوت سقف زمني: روبوت اتعلّق على نداء شبكة ما يقدرش يوقف الجولة الطويلة كلها.
+    لما يتعدّى السقف، العملية بتتقفل والمنسّق بيسجّل المحاولة كفاشلة ويكمّل.
+    """
     module = f"newsroom.{robot}"
     command = [sys.executable, "-m", module]
     if request_id:
@@ -294,8 +301,14 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
     env = dict(os.environ)
     # المنسّق هو اللي بيمشي على الخطوات بالترتيب، فمايحتاجش الروبوت يدفع اللي بعده
     env["NEWSROOM_IN_PASS"] = "1"
-    completed = subprocess.run(command, cwd=str(ROOT), env=env)
-    return completed.returncode
+    try:
+        completed = subprocess.run(command, cwd=str(ROOT), env=env,
+                                   timeout=ROBOT_TIMEOUT_SECONDS)
+        return completed.returncode
+    except subprocess.TimeoutExpired:
+        print(f"[pass] {robot} اتعلّق أكتر من {ROBOT_TIMEOUT_SECONDS // 60} دقيقة واتقفل",
+              flush=True)
+        return 124
 
 
 # ----------------------------------------------------------------------------

@@ -28,6 +28,9 @@ HEARTBEAT_MINUTES = 27
 HEARTBEAT_STALE_MINUTES = 40
 MIN_TAIL_SECONDS = 300
 MAX_BLOCKED_BEFORE_PAUSE = 5
+# حارس النبضة: لو النبضة الواحدة عدّت السقف ده، العملية تتقفل بحالة مسجّلة بدل ما
+# الجولة الطويلة كلها تعلّق من غير نبضات (حصل فعلًا ٢٧ ديسمبر: ٤٥ دقيقة بدون نبضة).
+WATCHDOG_SECONDS = int(os.environ.get("NEWSROOM_BEAT_WATCHDOG_SECONDS") or 2400)
 ROBOTS = {
     common.STAGE_WRITER: "writer",
     common.STAGE_ILLUSTRATOR: "illustrator",
@@ -232,6 +235,31 @@ def log_heartbeat(queue: dict, beat: int, hours_left: float) -> None:
                    f"نبض {beat} في الجولة الطويلة ({states}) · باقي {hours_left:.1f} ساعة.")
 
 
+def watchdog_stop(beat: int) -> None:
+    """حارس النبضة: بيسجّل السبب في الطابور وبعدين يقفل العملية، عشان الجولة ما تعلّقش."""
+    import threading
+    reason = (f"النبضة {beat} عدّت {WATCHDOG_SECONDS // 60} دقيقة من غير ما تخلص، "
+              "فالعملية اتقفلت ومسجّلت السبب. الجولة اللي بعدها هتاخد الشغل من الطابور.")
+    print(f"[loop] {reason}", flush=True)
+    try:
+        queue = common.load_queue()
+        common.log_run(queue, "coordinator", "failed", reason)
+        common.save_queue(queue)
+        common.git_commit(["newsroom/queue.json"], "newsroom: قفل نبضة معلّقة")
+    except Exception:  # noqa: BLE001 - الحارس نفسه ما يفشّلش
+        pass
+    os._exit(70)
+
+
+def beat_start(beat: int) -> None:
+    """تسجيل بداية النبضة قبل أي شغل: لو الشغل علّق، آخر سطر في الطابور يقول إمتى بدأ."""
+    queue = common.load_queue()
+    common.log_run(queue, "coordinator", "beat_start",
+                   f"النبضة {beat} بدأت في الجولة الطويلة.")
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"], f"newsroom: بداية النبضة {beat}")
+
+
 def heartbeat_pass(max_steps: int, extra_passes: int = 3) -> dict:
     """نبضة واحدة: جولة كاملة، ولو فيه إعادة محاولة قريبة بنستناها جوه نفس النبضة."""
     maybe_daily_report()
@@ -280,13 +308,20 @@ def long_run(hours: float, heartbeat_minutes: int, max_steps: int) -> int:
     while True:
         beat += 1
         began = time.monotonic()
+        import threading
+        guard = threading.Timer(WATCHDOG_SECONDS, watchdog_stop, args=(beat,))
+        guard.daemon = True
+        guard.start()
         try:
+            beat_start(beat)
             final = heartbeat_pass(max_steps)
         except Exception as exc:  # noqa: BLE001 - نبضة واقعة ما تسقّطش الجولة كلها
             print(f"[loop] النبض {beat} وقع: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
             final = common.load_queue()
             common.log_run(final, "coordinator", "failed",
                            f"النبض {beat} في الجولة الطويلة وقع: {type(exc).__name__}.")
+        finally:
+            guard.cancel()
         left = max(0.0, deadline - time.monotonic()) / 3600
         log_heartbeat(final, beat, left)
         common.save_queue(final)
