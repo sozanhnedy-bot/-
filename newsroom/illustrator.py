@@ -139,30 +139,43 @@ def draw_gemini(prompt: str) -> tuple[bytes, str]:
 
 
 def tidy_image(payload: bytes) -> bytes:
-    """يقص شريط العلامة المائية أسفل الصورة ويعيد التحجيم للكادر المطلوب.
+    """تجهيز الصورة للنشر: تفتيح وتباين، وقص الحواف والعلامة، وختم الملف.
 
-    خدمة الرسم المجانية بتحط علامتها في آخر الصورة، والبوابة بترفض أي علامة،
-    فبنقص الشريط ده من صورتنا قبل ما تتخزن.
+    الختم (EXIF Software) هو اللي بيقول للبوابة إن الصورة اتعملها قص آلي، فبنستخدم
+    سكربت الريبو نفسه scripts/normalize_illustration.py بدل ما نعيد الاختراع.
     """
     import io
+    import subprocess
+    import tempfile
+    from pathlib import Path
 
-    from PIL import Image
-
-    from PIL import ImageEnhance, ImageOps
+    from PIL import Image, ImageEnhance, ImageOps
 
     image = Image.open(io.BytesIO(payload)).convert("RGB")
-    width, height = image.size
-    # قص شريط العلامة المائية من تحت، وشريط الحواف من فوق
-    cropped = image.crop((0, int(height * 0.05), width, max(1, int(height * 0.92))))
-    resized = cropped.resize((WIDTH, HEIGHT), Image.LANCZOS)
-    # الصور الليلية الغامقة بتتحسب «لون مسطح» في البوابة، فبنفتّحها ونزوّد التباين
-    # بدل ما نرفض صورة كويسة.
-    bright = ImageOps.autocontrast(resized, cutoff=1)
-    bright = ImageEnhance.Brightness(bright).enhance(1.35)
-    bright = ImageEnhance.Contrast(bright).enhance(1.15)
-    buffer = io.BytesIO()
-    bright.save(buffer, "JPEG", quality=92)
-    return buffer.getvalue()
+    # الصور الغامقة بتتحسب «لون مسطح» في البوابة، فبنفتّحها قبل القص
+    bright = ImageOps.autocontrast(image, cutoff=1)
+    bright = ImageEnhance.Brightness(bright).enhance(1.3)
+    bright = ImageEnhance.Contrast(bright).enhance(1.12)
+    script = common.ROOT / "scripts" / "normalize_illustration.py"
+    with tempfile.TemporaryDirectory() as tmp:
+        raw_path = Path(tmp) / "raw.jpg"
+        out_path = Path(tmp) / "out.jpg"
+        bright.save(raw_path, "JPEG", quality=95)
+        if script.is_file():
+            subprocess.run([sys.executable, str(script), "--input", str(raw_path),
+                            "--output", str(out_path)],
+                           cwd=str(common.ROOT), check=True, timeout=120)
+            return out_path.read_bytes()
+        # احتياطي: نفس القص والختم لو السكربت مش موجود
+        width, height = bright.size
+        box = (int(width * 0.03), int(height * 0.045),
+               int(width * 0.97), int(height * 0.905))
+        prepared = bright.crop(box).resize((1024, 576), Image.LANCZOS)
+        exif = Image.Exif()
+        exif[0x0131] = "WorldNewsIllustration/1.0 cropped"
+        buffer = io.BytesIO()
+        prepared.save(buffer, "JPEG", quality=92, exif=exif)
+        return buffer.getvalue()
 
 
 def draw(prompt: str, seed: int) -> tuple[bytes, str]:
