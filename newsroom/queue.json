@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:00:41Z",
+  "updated_at": "2026-12-27T21:00:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3280,6 +3280,65 @@
         }
       ],
       "started_at": "2026-12-27T19:19:58Z"
+    },
+    {
+      "request_id": "NR-20261227-0012",
+      "created_at": "2026-12-27T21:00:44Z",
+      "updated_at": "2026-12-27T21:00:44Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "نادي أرسنال",
+        "primary_url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%81%D9%8A-%D9%85%D9%88%D9%82%D9%81-%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3--%D8%A7%D9%93%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%88%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%B3%D8%A7%D9%86-%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86-%D9%8A%D8%AC%D9%87%D8%B2%D8%A7%D9%86-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%85%D8%AF%D9%88%D9%8A%D8%A9-%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF/blte30fae6d912b94e5",
+        "primary_source": "Kooora",
+        "category": "arab",
+        "published_at": "2026-12-27T20:40:00Z",
+        "sources": [
+          {
+            "name": "Kooora",
+            "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%81%D9%8A-%D9%85%D9%88%D9%82%D9%81-%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3--%D8%A7%D9%93%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%88%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%B3%D8%A7%D9%86-%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86-%D9%8A%D8%AC%D9%87%D8%B2%D8%A7%D9%86-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%85%D8%AF%D9%88%D9%8A%D8%A9-%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF/blte30fae6d912b94e5",
+            "summary": "انقلاب في موقف فينيسيوس.. آرسنال وباريس سان جيرمان يجهزان ضربة مدوية لريال مدريد",
+            "published_at": "2026-12-27T20:40:00Z"
+          },
+          {
+            "name": "يلاكورة",
+            "url": "https://www.yallakora.com/la-liga/3034/news/579847/%D8%A8%D8%AF%D9%8A%D9%84-%D8%AC%D8%A7%D9%87%D8%B2-%D9%88%D8%AA%D9%87%D9%85%D9%8A%D8%B4-%D9%85%D8%AA%D9%83%D8%B1%D8%B1-%D9%83%D9%8A%D9%81-%D8%A7%D9%86%D9%82%D9%84%D8%A8%D8%AA-%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D8%A9-%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3-%D9%81%D9%8A-%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF-",
+            "summary": "بديل جاهز وتهميش متكرر.. كيف انقلبت معادلة فينيسيوس في ريال مدريد؟",
+            "published_at": "2026-12-27T20:40:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/26/%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3-%D9%8A%D9%81%D8%A7%D8%B6%D9%84-%D8%A8%D9%8A%D9%86-%D8%B3%D8%A7%D9%86-%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86-%D9%88%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D8%B1%D8%AD%D9%8A%D9%84-%D8%B9%D9%86-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%84/7669062",
+            "summary": "فينيسيوس يفاضل بين سان جيرمان وآرسنال قبل الرحيل عن الريال",
+            "published_at": "2026-12-27T20:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "نادي أرسنال",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-27T20:40:00Z"
+        },
+        "picked_at": "2026-12-27T21:00:44Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T21:00:44Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «نادي أرسنال» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T20:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -3965,6 +4024,19 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 1 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-27T21:00:42Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-27T21:00:44Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0012: الرادار طلب خبرًا من ترند «نادي أرسنال» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T20:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0012"
     }
   ]
 }
