@@ -1,0 +1,154 @@
+package com.threadsdocumentarynews.app
+
+import android.content.Context
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.FunctionDeclaration
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.Schema
+import com.google.firebase.ai.type.Tool
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
+
+/**
+ * The desk editor: the chat as an orchestrator over the agents in [Agents].
+ *
+ * There is no verb list and no whitelist here. His sentence goes to the model as it is, with the
+ * agents table and the skills index in the prompt, and the model answers with a short line in his
+ * dialect plus the agent calls it wants - in order. The editor app runs those calls in that order
+ * and writes one status line per agent, so he watches the newsroom work instead of waiting for a
+ * black box. Every action the app can take is a declared function here; a sentence that names no
+ * action is answered in words and nothing runs.
+ */
+object ChatAgent {
+
+    private const val MODEL_NAME = "gemini-3.5-flash-lite"
+
+    /** One agent call: which agent, and what it was asked to do. */
+    data class Call(val name: String, val args: Map<String, String>)
+
+    /** One turn: what the desk says back, and the calls to run in order. */
+    data class Turn(val text: String, val calls: List<Call>)
+
+    private const val HOUSE_RULES = """
+أنت مكتب التحرير جوه تطبيق مونتاج ونشر عربي، وبترد على صاحب التطبيق بالمصري، زي محادثة عادية قصيرة.
+شغلك إنك تفهم طلبه وتنفّذه بالوكلاء اللي تحت، مش إنك تشرح ولا تنصح.
+
+الوكلاء المتاحين (ناديهم بالاسم الإنجليزي):
+${'$'}AGENTS
+
+قواعد التنفيذ:
+- نادي الوكلاء بالترتيب الصح: الكاتب الأول، بعدين الرسّام، بعدين المحرر، بعدين الرندر. النشر آخر حاجة ولو اتطلب.
+- كل نداء وكيل = شغل حقيقي بيتنفّذ. متقولش إنك عملت حاجة من غير ما تنادي الوكيل بتاعها.
+- طلب فيه أكتر من خطوة (مثال: فيديو) = أكتر من نداء في نفس الرد، بالترتيب.
+- لو الطلب مجرد كلام أو سؤال أو رأي: رد عليه في سطرين، من غير أي نداء.
+- متطلبش من المستخدم يكتب بصيغة معينة، ومتقولش «اكتب صورة أو سكريبت». أي موضوع هو موضوع بنشتغل عليه زي ما هو.
+- ردك في الشات: سطر واحد أو سطرين بالكتير، بتقول بتعمل إيه. الناتج نفسه بيطلع من الوكلاء.
+
+حدود ثابتة:
+- مفيش أرقام مخترعة، ومفيش مصادر مخترعة، ومفيش إسناد أو حديث من غير تحقق. لو المعلومة مش متأكد منها، سيبها للكاتب يقول إنها محتاجة مصدر.
+- مفيش اعتذار مطوّل ولا كلام عن نفسك.
+"""
+
+    private const val SKILL_RULES = """
+قبل ما تنادي وكيل، حمّل مهارته بـ load_skill لو محتاج تفاصيلها. المهارات المتاحة:
+${'$'}SKILLS
+"""
+
+    /**
+     * One turn of the conversation: his order in, the desk's line plus the agent calls out.
+     * Blocking on purpose - the editor calls it from its own worker thread.
+     */
+    @JvmStatic
+    fun reply(context: Context, order: String, history: List<String>): Turn = runBlocking {
+        withContext(Dispatchers.IO) {
+            if (!FirebaseAiSetup.initialize(context.applicationContext)) {
+                throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
+            }
+            val prompt = buildString {
+                append(HOUSE_RULES.replace("${'$'}AGENTS", Agents.table()))
+                append(SKILL_RULES.replace("${'$'}SKILLS", Skills.index(context).ifEmpty { "- مفيش مهارات متاحة\n" }))
+                if (history.isNotEmpty()) {
+                    append("\nآخر كلام في الشات:\n")
+                    for (line in history.takeLast(8)) append("- ").append(line).append('\n')
+                }
+                append("\nطلب المستخدم دلوقتي: ").append(order)
+            }
+            val response = model().generateContent(prompt)
+            val calls = ArrayList<Call>()
+            for (part in response.functionCalls) {
+                val flat = LinkedHashMap<String, String>()
+                for ((key, value) in part.args) flat[key] = plain(value.toString())
+                calls.add(Call(part.name, flat))
+            }
+            Turn(response.text?.trim().orEmpty(), calls)
+        }
+    }
+
+    /** The agent's own standing prompt, so the work is done under its rules and not the desk's. */
+    @JvmStatic
+    fun agentPrompt(id: String): String = Agents.byId(id)?.prompt.orEmpty()
+
+    private fun model() = Firebase.ai(backend = GenerativeBackend.googleAI())
+        .generativeModel(MODEL_NAME, tools = listOf(Tool.functionDeclarations(declarations())))
+
+    private fun declarations(): List<FunctionDeclaration> {
+        val list = ArrayList<FunctionDeclaration>()
+        for (agent in Agents.all) {
+            list.add(
+                FunctionDeclaration(
+                    agent.id,
+                    agent.label + ": " + agent.job + " المهارة: " + agent.skill,
+                    mapOf("task" to Schema.string("الشغل المطلوب من الوكيل ده، بجملة واحدة واضحة."))
+                )
+            )
+        }
+        list.add(FunctionDeclaration("list_skills", "يعرض المهارات المتاحة في التطبيق.", emptyMap()))
+        list.add(
+            FunctionDeclaration(
+                "load_skill",
+                "يحمّل مهارة قبل التنفيذ. ناديه قبل ما تشتغل لو المهارة موجودة.",
+                mapOf("name" to Schema.string("اسم المهارة زي ما ظهر في القائمة."))
+            )
+        )
+        list.add(
+            FunctionDeclaration(
+                "set_template",
+                "يظبط قالب الكارت: اللون وعاجل/عادي.",
+                mapOf(
+                    "color" to Schema.string("أحمر أو كحلي أو أسود أو أخضر."),
+                    "breaking" to Schema.string("اكتب true لو عاجل، وغير كده سيبها فاضية.")
+                )
+            )
+        )
+        list.add(FunctionDeclaration("open_library", "يفتح مكتبة الصور في التطبيق.", emptyMap()))
+        list.add(
+            FunctionDeclaration(
+                "publish_post",
+                "ينشر بوست على منصة. القناة مقفولة لحد ما التوكن يوصل.",
+                mapOf(
+                    "platform" to Schema.string("x أو facebook أو youtube أو site."),
+                    "text" to Schema.string("نص البوست المطلوب نشره.")
+                )
+            )
+        )
+        list.add(
+            FunctionDeclaration(
+                "update_site",
+                "يحدّث الموقع. القناة مقفولة لحد ما التوكن يوصل.",
+                mapOf("change" to Schema.string("التغيير المطلوب على الموقع."))
+            )
+        )
+        return list
+    }
+
+    /** A JSON string as the app wants it: the text without its quotes. */
+    private fun plain(raw: String): String {
+        var text = raw.trim()
+        if (text.length >= 2 && text.startsWith("\"") && text.endsWith("\"")) {
+            text = text.substring(1, text.length - 1)
+        }
+        return text.replace("\\n", "\n").replace("\\\"", "\"")
+    }
+}

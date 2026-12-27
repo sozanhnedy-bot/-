@@ -205,6 +205,15 @@ public final class EditorActivity extends Activity {
     private FrameLayout sheetScrim;
     private LinearLayout sheetBody;
     private TextView chatLog;
+    /** The chat so far, as lines, so the desk reads the conversation and not just the last order. */
+    private final java.util.ArrayList<String> chatHistory = new java.util.ArrayList<>();
+    /** The last skill the desk loaded, so the agent that runs next works from it. */
+    private String loadedSkillName = "";
+    private String loadedSkillBody = "";
+    /** True on the turn where the desk asked for a video, so the chain runs once and not twice. */
+    private boolean videoTurn;
+    /** The sentence the desk is answering, so a tool call with an empty task still has a subject. */
+    private String lastOrderText = "";
     /** The chat screen's thread: one bubble per message, instead of one growing text block. */
     private LinearLayout chatThread;
     /** The centred hint shown while the thread is empty, hidden by the first message. */
@@ -1842,6 +1851,7 @@ public final class EditorActivity extends Activity {
     }
 
     private void chatAppend(String line) {
+        rememberChat(line == null ? "" : "أنت: " + line);
         if (chatThread != null) {
             addBubble(line, false);
             return;
@@ -1858,6 +1868,7 @@ public final class EditorActivity extends Activity {
 
     /** His own line: same bubble, his side, filled. */
     private void chatAppendMine(String line) {
+        rememberChat(line == null ? "" : "أنا: " + line);
         if (chatThread != null) {
             addBubble(line, true);
             return;
@@ -1923,41 +1934,6 @@ public final class EditorActivity extends Activity {
             this.face = face;
             this.audio = audio;
         }
-    }
-
-    /**
-     * The chat is a command surface, not an assistant: one sentence in, one order out. Adding a
-     * command means adding a kind here and a case in runOrder, never another branch in the middle.
-     * The size and duration are read here so a later video order already carries them.
-     */
-    private ChatOrder parseOrder(String raw) {
-        String text = raw == null ? "" : raw.trim();
-        String lower = text.toLowerCase(Locale.ROOT);
-        String kind = ChatOrder.UNKNOWN;
-        // A video order is checked before the picture words: «اعمل لي فيديو عن كود» names a video,
-        // and the picture branch would otherwise answer it with a single image.
-        if (lower.contains("افاتار") || lower.contains("أفاتار") || lower.contains("avatar")
-                || lower.contains("وش بيتكلم") || lower.contains("كلام على الصورة")) {
-            kind = ChatOrder.AVATAR;
-        } else if (lower.contains("فيديو") || lower.contains("موشن") || lower.contains("ريل")
-                || lower.contains("reel") || lower.contains("motion") || lower.contains("video")) {
-            kind = ChatOrder.VIDEO;
-        } else if (lower.contains("صورة") || lower.contains("صور") || lower.contains("ارسم")
-                || lower.contains("image") || lower.contains("picture")) {
-            kind = ChatOrder.IMAGE;
-        } else if (lower.contains("سكريبت") || lower.contains("سيناريو")) {
-            kind = ChatOrder.SCRIPT;
-        } else if (lower.contains("بوست") || lower.contains("منشور")) {
-            kind = ChatOrder.POST;
-        } else if (lower.contains("تراجع") || lower.contains("الغاء") || lower.contains("إلغاء")) {
-            kind = ChatOrder.UNDO;
-        } else if (lower.contains("نشر") || lower.contains("انشر")) {
-            kind = ChatOrder.PUBLISH;
-        }
-        int[] size = ratioIn(lower);
-        return new ChatOrder(kind, text, size[0], size[1], secondsIn(lower),
-                ChatOrder.AVATAR.equals(kind) ? lastChatImageUri : null,
-                ChatOrder.AVATAR.equals(kind) ? chatAudioUri : null);
     }
 
     private static int[] ratioIn(String text) {
@@ -2035,14 +2011,15 @@ public final class EditorActivity extends Activity {
         }
         android.util.Log.i("WorldNewsEditor", "chat order: " + text);
         chatAppendMine(text);
-        if (applyTemplateOrder(text)) return;
         // While a video script is on the table, the next line is either an approval or an edit of
         // that script - not a new order. A line that names a video starts over.
         if (pendingVideoScenes != null && !text.toLowerCase(Locale.ROOT).contains("فيديو")) {
             handlePlanReply(text);
             return;
         }
-        runOrder(parseOrder(text));
+        // Everything else goes to the desk. There is no verb list here any more: the sentence goes
+        // as it is, and the agents it names are the action.
+        runAgent(text);
     }
 
     /**
@@ -2051,10 +2028,8 @@ public final class EditorActivity extends Activity {
      * order that names a template AND a colour or «عاجل», so a sentence that merely contains the
      * word قالب still goes to the model like any other.
      */
-    private boolean applyTemplateOrder(String text) {
-        String lower = text.toLowerCase(Locale.ROOT);
-        boolean namesTemplate = lower.contains("قالب") || lower.contains("القالب") || lower.contains("ثيم");
-        if (!namesTemplate) return false;
+    private boolean setTemplate(String color, boolean breaking) {
+        String lower = color == null ? "" : color.toLowerCase(Locale.ROOT);
         int palette = -1;
         // Same order the painter draws: 0 red, 1 navy, 2 black, 3 green. The old mapping sent
         // «أسود» to 1, which is navy, and «أزرق» to 3, which is green.
@@ -2062,8 +2037,10 @@ public final class EditorActivity extends Activity {
         else if (lower.contains("كحلي") || lower.contains("أزرق") || lower.contains("ازرق")) palette = 1;
         else if (lower.contains("أسود") || lower.contains("اسود")) palette = 2;
         else if (lower.contains("أخضر") || lower.contains("اخضر")) palette = 3;
-        boolean breaking = lower.contains("عاجل");
-        if (palette < 0 && !breaking) return false;
+        if (palette < 0 && !breaking) {
+            chatAppend("القالب محتاج لون: أحمر، كحلي، أسود، أو أخضر.");
+            return false;
+        }
         if (palette >= 0) paletteIndex = palette;
         if (breaking) breakingNews = true;
         final String[] names = {"أحمر + أبيض + كحلي", "كحلي + أحمر", "أسود + أبيض", "أخضر + أبيض"};
@@ -2136,6 +2113,172 @@ public final class EditorActivity extends Activity {
                 }
             });
         }).start();
+    }
+
+    /** The chat as the desk reads it: the last lines, with who said them. */
+    private void rememberChat(String line) {
+        if (line == null || line.trim().isEmpty()) return;
+        chatHistory.add(line.trim());
+        while (chatHistory.size() > 20) chatHistory.remove(0);
+    }
+
+    private java.util.List<String> chatHistorySnapshot() {
+        return new java.util.ArrayList<>(chatHistory);
+    }
+
+    /**
+     * The chat as an orchestrator: his sentence goes to the desk as it is, the desk answers and
+     * names the agents to run, and they run in that order with one status line each. There is no
+     * verb list and no whitelist any more - any subject, any phrasing - and a sentence that names
+     * no action is answered in words with nothing running behind it.
+     */
+    private void runAgent(final String order) {
+        lastOrderText = order;
+        new Thread(() -> {
+            ChatAgent.Turn turn = null;
+            String failure = null;
+            try {
+                turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot());
+            } catch (Throwable error) {
+                failure = error.getMessage() == null || error.getMessage().trim().isEmpty()
+                        ? error.getClass().getSimpleName() : error.getMessage();
+            }
+            final ChatAgent.Turn result = turn;
+            final String why = failure;
+            runOnUiThread(() -> {
+                if (why != null) {
+                    android.util.Log.i("WorldNewsEditor", "agent turn failed: " + why);
+                    chatAppend("مش قادر أوصل للموديل دلوقتي (" + why + "). جرّب تاني بعد شوية.");
+                    return;
+                }
+                String line = result.getText() == null ? "" : result.getText().trim();
+                if (!line.isEmpty()) chatAppend(line);
+                java.util.List<ChatAgent.Call> calls = result.getCalls();
+                android.util.Log.i("WorldNewsEditor", "agent turn: calls=" + calls.size()
+                        + " text=" + (line.isEmpty() ? "-" : line));
+                if (calls.isEmpty()) return;
+                videoTurn = false;
+                for (ChatAgent.Call call : calls) {
+                    if ("render".equals(call.getName()) || "artist".equals(call.getName())) videoTurn = true;
+                }
+                for (ChatAgent.Call call : calls) runTool(call);
+            });
+        }).start();
+    }
+
+    /** One agent call, run where the app can do it: the editor, the image service, the renderer. */
+    private void runTool(ChatAgent.Call call) {
+        String name = call.getName() == null ? "" : call.getName();
+        java.util.Map<String, String> args = call.getArgs();
+        String task = argOf(args, "task");
+        Agents.Spec spec = Agents.byId(name);
+        if (spec != null && !task.isEmpty()) chatAppend(spec.getLabel() + ": " + shortTask(task));
+        android.util.Log.i("WorldNewsEditor", "agent call: " + name + " task=" + task
+                + " videoTurn=" + videoTurn);
+        switch (name) {
+            case "writer": {
+                String subject = task.isEmpty() ? lastOrderText : task;
+                // The desk decides; this only stops a video order landing as plain text when the
+                // desk called the writer and forgot the render step.
+                boolean asVideo = videoTurn || namesVideo(subject);
+                runOrder(new ChatOrder(asVideo ? ChatOrder.VIDEO : ChatOrder.SCRIPT,
+                        subject, 0, 0, 0, null, null));
+                return;
+            }
+            case "artist":
+                // In a video turn the chain draws every scene itself; calling it twice would pay
+                // for the same pictures again.
+                if (videoTurn) return;
+                runOrder(new ChatOrder(ChatOrder.IMAGE, task.isEmpty() ? lastOrderText : task,
+                        0, 0, 0, null, null));
+                return;
+            case "editor":
+                if (videoTurn) return;
+                if (!runEditCommand(task.isEmpty() ? lastOrderText : task)) {
+                    chatAppend("المحرر: مفيش حاجة على التايم لاين أعدّلها. ضيف صورة أو فيديو الأول.");
+                }
+                return;
+            case "voice":
+                chatAppend("الصوت: التعليق بيتسجّل مع الفيديو نفسه. اطلب فيديو وأنا أحطه عليه.");
+                return;
+            case "render":
+                if (videoTurn) return;
+                if (pendingVideoScenes != null) renderPendingPlan();
+                else chatAppend("الرندر: مفيش سكريبت مستني. اطلب فيديو الأول وأنا أرندر.");
+                return;
+            case "publisher":
+                chatAppend("الناشر: النشر من التطبيق لسه مقفول. السكريبت والبوست جاهزين تنشرهم بنفسك.");
+                return;
+            case "radar":
+                openRadar();
+                return;
+            case "list_skills": {
+                String index = Skills.index(getApplicationContext());
+                chatAppend(index.isEmpty() ? "مفيش مهارات محمّلة في البناء ده."
+                        : "المهارات المتاحة:\n" + index.trim());
+                return;
+            }
+            case "load_skill": {
+                String wanted = argOf(args, "name");
+                String body = Skills.body(getApplicationContext(), wanted);
+                if (body == null) {
+                    chatAppend("مفيش مهارة بالاسم ده. اطلب «المهارات» وأنا أعرض المتاح.");
+                    return;
+                }
+                loadedSkillName = wanted;
+                loadedSkillBody = body;
+                android.util.Log.i("WorldNewsEditor", "skill loaded: " + wanted
+                        + " chars=" + body.length());
+                chatAppend("استخدمت: " + wanted);
+                return;
+            }
+            case "set_template":
+                setTemplate(argOf(args, "color"), "true".equalsIgnoreCase(argOf(args, "breaking")));
+                return;
+            case "open_library":
+                if (sheetScrim != null) openSheet("صور جاهزة");
+                else chatAppend("المكتبة: افتح المحرر الأول وأنا أفتحها.");
+                return;
+            case "publish_post":
+                chatAppend("الناشر: قناة «" + argOf(args, "platform")
+                        + "» لسه مش موصولة بالتوكن، فمفيش نشر من هنا. النص جاهز تنشره بنفسك.");
+                return;
+            case "update_site":
+                chatAppend("الناشر: تحديث الموقع لسه مش موصول بالتوكن. التغيير محفوظ في الشات.");
+                return;
+            default:
+                android.util.Log.i("WorldNewsEditor", "agent call unknown: " + name);
+        }
+    }
+
+    /** True when the sentence itself says video, so a writer-only turn still renders one. */
+    private static boolean namesVideo(String text) {
+        String lower = text == null ? "" : text.toLowerCase(Locale.ROOT);
+        return lower.contains("فيديو") || lower.contains("موشن") || lower.contains("ريل")
+                || lower.contains("reel") || lower.contains("motion") || lower.contains("video");
+    }
+
+    private static String argOf(java.util.Map<String, String> args, String key) {
+        if (args == null) return "";
+        String value = args.get(key);
+        return value == null ? "" : value.trim();
+    }
+
+    /** The task in one short line, so the status line stays a status line. */
+    private static String shortTask(String task) {
+        String text = task == null ? "" : task.trim();
+        if (text.length() > 60) text = text.substring(0, 60) + "…";
+        return text;
+    }
+
+    /** The radar lives in its own screen; the chat reaches it without going through the launcher. */
+    private void openRadar() {
+        try {
+            startActivity(new Intent(this, RadarActivity.class));
+            chatAppend("الرادار: بفتحه لك.");
+        } catch (Throwable error) {
+            chatAppend("الرادار: مقدرتش أفتحه (" + error.getClass().getSimpleName() + ").");
+        }
     }
 
     private boolean runEditCommand(String text) {
@@ -4182,7 +4325,7 @@ public final class EditorActivity extends Activity {
                 if (videoOrderInChat && percent >= 25 && percent / 25 != videoChatPercent / 25) {
                     videoChatPercent = percent;
                     final int shown = percent;
-                    runOnUiThread(() -> chatAppend("جاري الرندر… " + shown + "%"));
+                    runOnUiThread(() -> chatAppend("الرندر: " + shown + "%"));
                 }
             }
 
@@ -5117,6 +5260,7 @@ public final class EditorActivity extends Activity {
             if (!scenes.get(i).caption.isEmpty()) text.append(" — ").append(scenes.get(i).caption);
         }
         text.append("\n\nتمام أرندر، أو عدّل بكلامك: «خلّيها ٣٠ ثانية»، «شيل المشهد التاني»، «ابدأ بسطر كود».");
+        chatAppend("الكاتب: خلّص السكريبت (" + scenes.size() + " مشاهد).");
         chatAppend(text.toString());
         status("السكريبت جاهز. قولي «تمام» وأرندر.");
         android.util.Log.i("WorldNewsEditor", "video script ready: scenes=" + scenes.size() + " seconds=" + seconds);
@@ -5191,7 +5335,7 @@ public final class EditorActivity extends Activity {
             for (int i = 0; i < scenes.size(); i++) {
                 final int number = i + 1;
                 final int total = scenes.size();
-                runOnUiThread(() -> chatAppend("بجيب صورة المشهد " + number + " من " + total + "…"));
+                runOnUiThread(() -> chatAppend("الرسّام: صورة " + number + " من " + total + "…"));
                 try {
                     images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
                 } catch (Throwable error) {
@@ -5219,7 +5363,7 @@ public final class EditorActivity extends Activity {
             }
             String narrationPath = null;
             if (script.length() > 0) {
-                runOnUiThread(() -> chatAppend("بسجّل التعليق الصوتي…"));
+                runOnUiThread(() -> chatAppend("الصوت: بيسجّل التعليق…"));
                 try {
                     narrationPath = GeminiSpeech.generateWavBlocking(getApplicationContext(),
                             script.toString().trim(), "Kore");
@@ -5360,7 +5504,7 @@ public final class EditorActivity extends Activity {
         int total = per * count;
         android.util.Log.i("WorldNewsEditor", "video order built: scenes=" + count
                 + " per=" + per + " total=" + total + " tone=" + tone);
-        chatAppend("المشاهد جاهزة: " + count + " مشهد، حوالي " + total + " ثانية"
+        chatAppend("المحرر: ظبط التايم لاين — " + count + " مشهد، حوالي " + total + " ثانية"
                 + (narrationPath == null ? " (من غير تعليق صوتي)" : " مع تعليق صوتي") + ". ببدأ الرندر…");
         videoOrderInChat = true;
         videoChatPercent = -1;
