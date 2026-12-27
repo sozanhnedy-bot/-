@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:41:59Z",
+  "updated_at": "2026-12-27T15:49:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8,6 +8,7 @@
     ],
     "max_attempts": 3,
     "blocked_retry_seconds": 1800,
+    "exhausted_retry_seconds": 21600,
     "min_hours_between_posts": 1
   },
   "items": [
@@ -2694,8 +2695,8 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-27T15:41:59Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T15:49:00Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -2822,9 +2823,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اقتباس بدون اسم مصدره: «مصراوي»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-27T15:49:00Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T15:41:59Z"
+      "started_at": "2026-12-27T15:49:00Z"
     }
   ],
   "log": [
