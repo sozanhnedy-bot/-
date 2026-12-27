@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:18:39Z",
+  "updated_at": "2026-12-27T00:18:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,9 +896,9 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:18:39Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T00:18:49Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -967,29 +967,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0004.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0004.jpg",
-        "prompt": "An open ancient book on a wooden desk under a warm spotlight in a quiet library.",
-        "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "prompt": "Bright sunlight illuminates an ornate wooden podium holding an open traditional book in a grand hall.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 58505,
+        "bytes": 228080,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:55:50Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "لون مسطح بلا تفاصيل يغطي 65% من الكادر: كارت نص أو صورة فاضية.",
-          "checks": {
-            "source": true,
-            "fill": false,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-26T23:55:56Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798329356"
-        }
+        "generated_at": "2026-12-27T00:18:49Z"
       },
       "publication": null,
       "events": [
@@ -1184,9 +1172,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:18:49Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (222 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T00:18:39Z"
+      "started_at": "2026-12-27T00:18:41Z"
     }
   ],
   "log": [
