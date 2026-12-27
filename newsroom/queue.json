@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:55:09Z",
+  "updated_at": "2026-12-27T22:21:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4677,6 +4677,12 @@
       "robot": "coordinator",
       "status": "heartbeat",
       "reason_ar": "نبض 3 في الجولة الطويلة (blocked: 2 · done: 14 · failed: 1) · باقي 4.1 ساعة."
+    },
+    {
+      "at": "2026-12-27T22:21:41Z",
+      "robot": "coordinator",
+      "status": "beat_start",
+      "reason_ar": "النبضة 4 بدأت في الجولة الطويلة."
     }
   ]
 }
