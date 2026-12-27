@@ -44,13 +44,81 @@ if os.path.exists(CFG_PATH):
         pass
 
 
+TESSDATA = os.environ.get('MEDIA_GATE_TESSDATA') or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'tessdata')
+ARA_URL = ('https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/'
+           'main/ara.traineddata')
+
+
+def _sys_tessdata():
+    """مسار tessdata النظامي (فيه eng و configs/tsv)."""
+    import glob
+    cands = glob.glob('/usr/share/tesseract-ocr/*/tessdata') + ['/usr/share/tessdata',
+                                                               '/usr/local/share/tessdata']
+    for c in cands:
+        if os.path.isdir(os.path.join(c, 'configs')):
+            return c
+    return None
+
+
+def _ensure_ara():
+    """يجهّز tessdata محلي: ara منزّلة + eng و configs/tsv من النظام.
+
+    لازم كده لأن تمرير --tessdata-dir بيخلي tesseract يدوّر على configs/tsv
+    جوه نفس المجلد، ومجلد النظام غير قابل للكتابة.
+    """
+    try:
+        os.makedirs(TESSDATA, exist_ok=True)
+    except OSError:
+        return False
+    sysdir = _sys_tessdata()
+    if sysdir:
+        import shutil
+        for item in ('configs', 'tessconfigs'):
+            src, dst = os.path.join(sysdir, item), os.path.join(TESSDATA, item)
+            if os.path.isdir(src) and not os.path.isdir(dst):
+                try:
+                    shutil.copytree(src, dst)
+                except OSError:
+                    pass
+        for item in ('eng.traineddata', 'osd.traineddata', 'pdf.ttf'):
+            src, dst = os.path.join(sysdir, item), os.path.join(TESSDATA, item)
+            if os.path.exists(src) and not os.path.exists(dst):
+                try:
+                    shutil.copy2(src, dst)
+                except OSError:
+                    pass
+    path = os.path.join(TESSDATA, 'ara.traineddata')
+    if not (os.path.exists(path) and os.path.getsize(path) > 100000):
+        try:
+            import urllib.request
+            tmp = path + '.part'
+            urllib.request.urlretrieve(ARA_URL, tmp)
+            os.replace(tmp, path)
+        except Exception:
+            return False
+    return os.path.exists(os.path.join(TESSDATA, 'configs', 'tsv'))
+
+
+def _langs():
+    """لغات الـOCR المتاحة: eng دائمًا، وara لو الملف موجود."""
+    langs = ['eng']
+    if _ensure_ara():
+        langs.insert(0, 'ara')
+    return '+'.join(langs)
+
+
 def _ocr(img, psm='11'):
-    """OCR عبر tesseract (eng) — يرجع [(word, conf)] من مخرج tsv."""
+    """OCR عبر tesseract (ara+eng لو متاحة) — يرجع [(word, conf)] من مخرج tsv."""
     with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as f:
         p = f.name
     try:
         img.save(p)
-        r = subprocess.run(['tesseract', p, 'stdout', '-l', 'eng', '--psm', psm, 'tsv'],
+        cmd = ['tesseract', p, 'stdout', '-l', _langs(), '--psm', psm]
+        if os.path.isdir(TESSDATA):
+            cmd += ['--tessdata-dir', TESSDATA]
+        cmd += ['tsv']
+        r = subprocess.run(cmd,
                            capture_output=True, text=True, timeout=120)
         out = []
         for line in (r.stdout or '').splitlines()[1:]:
@@ -75,6 +143,19 @@ def _ocr(img, psm='11'):
 def _words(img, psm='11', minconf=60.0):
     return [t for t, c in _ocr(img, psm)
             if c >= minconf and len(t.strip('.,:;|_-()[]\'"')) >= 3]
+
+
+def _burned_text_words(img):
+    """عدّ كلمات النص المحروق: أعلى ناتج من مسحين (صفحة كاملة + نص متفرق).
+
+    العربي على الكروت بيطلع بثقة أقل من الإنجليزي، فالعتبة 45 مع ara.
+    """
+    best = []
+    for psm, minconf in (('3', 45.0), ('11', 60.0)):
+        w = _words(img, psm=psm, minconf=minconf)
+        if len(w) > len(best):
+            best = w
+    return best
 
 
 def _flat_share(im):
@@ -186,8 +267,9 @@ def gate(path, out_dir=None):
     if block > BLOCK_MAX:
         res['reasons'].append(f'visible compression blockiness {block:.2f} > {BLOCK_MAX}')
 
-    words = _words(im)
+    words = _burned_text_words(im)
     res['metrics']['ocr_words'] = len(words)
+    res['metrics']['ocr_lang'] = _langs()
     if len(words) > OCR_MAX_WORDS:
         res['reasons'].append(f'burned text {len(words)} words > {OCR_MAX_WORDS}')
 
@@ -237,7 +319,7 @@ def log_line(r):
     verdict = 'PASS' if r['ok'] else 'FAIL'
     line = (f"- {verdict} | {os.path.basename(r['file'])} | flat {m.get('flat_pct')}% | "
             f"colors {m.get('unique_colors')} | edges {m.get('edge_pct')}% | "
-            f"block {m.get('blockiness')} | ocr {m.get('ocr_words')} | "
+            f"block {m.get('blockiness')} | ocr {m.get('ocr_words')} ({m.get('ocr_lang')}) | "
             f"{'ok' if r['ok'] else '; '.join(r['reasons'])}\n")
     return line
 
