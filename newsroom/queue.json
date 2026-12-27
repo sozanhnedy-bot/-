@@ -3497,6 +3497,12 @@
       "robot": "coordinator",
       "status": "heartbeat",
       "reason_ar": "نبض 5 في الجولة الطويلة (blocked: 1 · done: 11 · failed: 1) · باقي 3.2 ساعة."
+    },
+    {
+      "at": "2026-12-27T17:55:37Z",
+      "robot": "coordinator",
+      "status": "cancelled",
+      "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
     }
   ]
 }
