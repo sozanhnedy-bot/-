@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:26:01Z",
+  "updated_at": "2026-12-27T19:26:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3917,6 +3917,12 @@
       "status": "done",
       "reason_ar": "نشر NR-20261227-0011 على البلوجر.",
       "request_id": "NR-20261227-0011"
+    },
+    {
+      "at": "2026-12-27T19:26:04Z",
+      "robot": "coordinator",
+      "status": "heartbeat",
+      "reason_ar": "نبض 4 في الجولة الطويلة (blocked: 1 · done: 13 · failed: 1) · باقي 3.5 ساعة."
     }
   ]
 }
