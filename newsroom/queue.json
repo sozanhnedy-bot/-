@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T10:26:03Z",
+  "updated_at": "2026-12-27T10:27:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1999,14 +1999,15 @@
     {
       "request_id": "NR-20261227-0005",
       "created_at": "2026-12-27T09:10:54Z",
-      "updated_at": "2026-12-27T10:26:03Z",
-      "state": "running",
+      "updated_at": "2026-12-27T10:27:26Z",
+      "state": "queued",
       "stage": "illustrator",
       "attempts": {
-        "writer": 2
+        "writer": 2,
+        "illustrator": 1
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-27T10:27:56Z",
+      "last_error_ar": "خدمة Pollinations ما رجّعتش صورة صالحة.",
       "topic": {
         "title": "dane paterson",
         "primary_url": "https://www.bbc.com/sport/cricket/live/ckg8d7m3z8nt",
@@ -2119,9 +2120,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T10:27:26Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "خدمة Pollinations ما رجّعتش صورة صالحة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-27T10:26:03Z"
+      "started_at": "2026-12-27T10:26:05Z"
     }
   ],
   "log": [
