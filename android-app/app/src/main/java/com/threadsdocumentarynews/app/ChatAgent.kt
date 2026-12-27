@@ -138,7 +138,7 @@ ${'$'}SKILLS
     }
 
     /** One model call: the text it answered and the calls it asked for. */
-    private fun ask(prompt: String): Turn {
+    private suspend fun ask(prompt: String): Turn {
         val response = model().generateContent(prompt)
         val calls = ArrayList<Call>()
         for (part in response.functionCalls) {
