@@ -2,10 +2,12 @@ name: Newsroom queue
 
 # غرفة أخبار آلية: طابور حالة في المستودع، ومنسّق يشغّل الروبوت المسؤول عن كل شغلانة.
 #
-# كل ساعة: جولة منسّق واحدة كشبكة أمان. الروبوتات ليها workflows مستقلة بتوقيتها،
-# والمنسّق هنا بيكمّل أي شغلانة سايبة دورها أو اتقطعت. المنسّق لا ينتظر أحدًا: كل روبوت عملية مستقلة تكتب
-# حالتها في newsroom/queue.json، وكل خطوة تُدفع إلى main حتى تبقى الحالة في المستودع
-# لا في ذاكرة تشغيل.
+# الجولة الطويلة هي اللي بتخلّي الغرفة تلف لوحدها: تشغيل واحد يعيش ٥ ساعات، جواه نبضة كل
+# ٢٧ دقيقة (جولة منسّق كاملة)، وفي الآخر يطلب الجولة اللي بعده بـworkflow_dispatch.
+# جداول GitHub بتضيع كتير، فمش معتمدين عليها: الcron هنا شبكة أمان بس، والتشغيل الجاي
+# بيتبعت من جوه التشغيل الحالي.
+# المنسّق لا ينتظر أحدًا: كل روبوت عملية مستقلة تكتب حالتها في newsroom/queue.json،
+# وكل خطوة تُدفع إلى main حتى تبقى الحالة في المستودع لا في ذاكرة تشغيل.
 #
 # الروبوتات: radar · writer · illustrator · editor · publisher
 # الحالات: queued · running · blocked · done · failed
@@ -39,7 +41,8 @@ concurrency:
 jobs:
   newsroom:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # الجولة الطويلة ٥ ساعات (٣٠٠ دقيقة) + هامش للدفع النهائي؛ حد GitHub ٦ ساعات.
+    timeout-minutes: 340
     env:
       PYTHONUNBUFFERED: "1"
       NEWSROOM_COMMIT: "1"
@@ -99,9 +102,9 @@ jobs:
             python -m "newsroom.${ROBOT}" --request-id "${REQUEST_ID}"
           fi
 
-      - name: Run the coordinator
+      - name: Run the coordinator - long run 5 hours, heartbeat every 27 minutes
         if: inputs.robot == ''
-        run: python -m newsroom.coordinator --once --max-steps 8
+        run: python -m newsroom.coordinator --loop --hours 5 --heartbeat-minutes 27 --max-steps 8
 
       - name: Print the queue
         if: always()
