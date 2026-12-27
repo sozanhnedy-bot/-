@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T13:04:16Z",
+  "updated_at": "2026-12-27T13:09:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2366,9 +2366,9 @@
     {
       "request_id": "NR-20261227-0007",
       "created_at": "2026-12-27T13:02:42Z",
-      "updated_at": "2026-12-27T13:04:16Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-27T13:09:39Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -2447,9 +2447,28 @@
         "alt": "النصر يستعد لمواجهة الوصل الآسيوية بقائمة بديلة وسط انتقادات حادة لموعد اللقاء",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T13:04:09Z"
+        "generated_at": "2026-12-27T13:04:09Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-27T13:09:39Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0007.jpg?v=1798376978"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "2820260543791646479",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_597.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-27T15:09:39+02:00"
+      },
       "events": [
         {
           "at": "2026-12-27T13:02:42Z",
@@ -2498,9 +2517,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T13:09:39Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_597.html"
         }
       ],
-      "started_at": "2026-12-27T13:04:16Z"
+      "started_at": "2026-12-27T13:04:17Z"
     }
   ],
   "log": [
@@ -2966,6 +2991,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261227-0007: الرادار طلب خبرًا من ترند «النصر ضد الوصل» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T12:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0007"
+    },
+    {
+      "at": "2026-12-27T13:09:39Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261227-0007 على البلوجر.",
       "request_id": "NR-20261227-0007"
     }
   ]
