@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import sys
 from collections import Counter
 
@@ -15,6 +16,7 @@ from . import common
 STALE_RUNNING_SECONDS = 900
 RADAR_COOLDOWN_SECONDS = 1200
 SOON_RETRY_SECONDS = 420
+MAX_IDLE_SLEEP_SECONDS = 1500
 ROBOTS = {
     common.STAGE_WRITER: "writer",
     common.STAGE_ILLUSTRATOR: "illustrator",
@@ -200,7 +202,48 @@ def main() -> int:
         pushed = common.dispatch_workflow("newsroom.yml")
         print(f"[coordinator] فيه شغل جاي بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
               flush=True)
+        return 0
+
+    # الطابور فاضي: نستنى لحد ما الرادار يبقى مسموح له (حد الساعة بين النشرات)،
+    # وبعدين نشغّله في نفس الجولة. كده الغرفة بتلف لوحدها حتى لو الcron ما اشتغلش.
+    if not open_items(final):
+        wait = radar_wait_seconds(final)
+        if wait is None:
+            print("[coordinator] مفيش شغل ولا انتظار: الجولة خلصت", flush=True)
+            return 0
+        nap = max(0, min(int(wait), MAX_IDLE_SLEEP_SECONDS))
+        print(f"[coordinator] الطابور فاضي: نستنى {nap} ثانية وبعدها الرادار", flush=True)
+        time.sleep(nap)
+        common.run_robot("radar")
+        final = run_pass(common.load_queue(), max(1, args.max_steps))
+        print(summary(final), flush=True)
+        if not open_items(final):
+            pushed = common.dispatch_workflow("newsroom.yml")
+            print(f"[coordinator] لسه فاضي: جولة جديدة بعد شوية: {'تم' if pushed else 'مش ممكن'}",
+                  flush=True)
     return 0
+
+
+def radar_wait_seconds(queue: dict) -> int | None:
+    """ثواني الانتظار لحد ما الرادار يبقى مسموح له يضيف طلب جديد."""
+    policy = queue.get("policy") or {}
+    hours = float(policy.get("min_hours_between_posts") or 4)
+    newest = None
+    for item in queue.get("items", []):
+        moment = common.parse_ts((item.get("publication") or {}).get("published_at"))
+        if moment and (newest is None or moment > newest):
+            newest = moment
+    waits = []
+    if newest is not None:
+        left = hours * 3600 - (common.now_utc() - newest).total_seconds()
+        waits.append(max(0.0, left))
+    last_radar = common._last_robot_log(queue, "radar")
+    if last_radar is not None:
+        left = RADAR_COOLDOWN_SECONDS - (common.now_utc() - last_radar).total_seconds()
+        waits.append(max(0.0, left))
+    if not waits:
+        return 0
+    return int(max(waits))
 
 
 if __name__ == "__main__":

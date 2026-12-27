@@ -728,8 +728,9 @@ def chain_next(robot: str) -> bool:
     last = _last_robot_log(queue, "radar")
     if last is not None and (now_utc() - last).total_seconds() < CHAIN_RADAR_COOLDOWN_SECONDS:
         return False
-    pushed = dispatch_workflow(STAGE_WORKFLOWS["radar"])
-    print(f"[chain] الطابور خلص: دفع الرادار: {'تم' if pushed else 'مش ممكن'}", flush=True)
+    # الطابور خلص: المنسّق هو اللي بيستنى معاد الرادار ويشغّله، فبندفعه هو
+    pushed = dispatch_workflow("newsroom.yml")
+    print(f"[chain] الطابور خلص: دفع المنسّق لجولة جديدة: {'تم' if pushed else 'مش ممكن'}", flush=True)
     return pushed
 
 
