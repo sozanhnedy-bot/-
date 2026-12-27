@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T01:28:19Z",
+  "updated_at": "2026-12-27T03:22:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1254,6 +1254,65 @@
         }
       ],
       "started_at": "2026-12-27T00:46:35Z"
+    },
+    {
+      "request_id": "NR-20261227-0001",
+      "created_at": "2026-12-27T03:22:44Z",
+      "updated_at": "2026-12-27T03:22:44Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "حادث تصادم قطارين",
+        "primary_url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D8%AA%D8%B5%D8%A7%D8%AF%D9%85-%D9%82%D8%B7%D8%A7%D8%B1%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%88%D9%81%D8%A7%D8%A9-%D8%B4%D8%AE%D8%B5-%D9%88%D8%A7%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A7%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA-%D8%AA%D8%B3%D8%AA%D9%86%D9%81%D8%B1",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-27T02:00:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D8%AA%D8%B5%D8%A7%D8%AF%D9%85-%D9%82%D8%B7%D8%A7%D8%B1%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%88%D9%81%D8%A7%D8%A9-%D8%B4%D8%AE%D8%B5-%D9%88%D8%A7%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A7%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA-%D8%AA%D8%B3%D8%AA%D9%86%D9%81%D8%B1",
+            "summary": "تصادم قطارين في مصر.. وفاة شخص وإصابة آخر والسلطات تستنفر",
+            "published_at": "2026-12-27T02:00:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/27/%D8%A7%D9%84%D8%AF%D9%81%D8%B9-%D8%A8%D8%A3%D9%88%D9%86%D8%A7%D8%B4-%D9%84%D8%B1%D9%81%D8%B9-%D8%A2%D8%AB%D8%A7%D8%B1-%D8%AD%D8%A7%D8%AF%D8%AB-%D9%82%D8%B7%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%B7%D9%88%D9%8A%D9%84%D8%A9-%D8%A8%D8%A7%D9%84%D8%AF%D9%82%D9%87%D9%84%D9%8A%D8%A9-%D9%88%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9/7669891",
+            "summary": "الدفع بأوناش لرفع آثار حادث قطاري الطويلة بالدقهلية وإعادة الحركة",
+            "published_at": "2026-12-27T02:00:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4449409",
+            "summary": "وفاة مساعد قائد قطار وإصابة راكب في حادث تصادم قطارين بالدقهلية.. والسكة الحديد تكشف التفاصيل",
+            "published_at": "2026-12-27T02:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "حادث تصادم قطارين",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-27T02:00:00Z"
+        },
+        "picked_at": "2026-12-27T03:22:44Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T03:22:44Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «حادث تصادم قطارين» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T02:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -1474,6 +1533,13 @@
       "robot": "radar",
       "status": "empty",
       "reason_ar": "آخر نشر قبل 0.3 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
+    },
+    {
+      "at": "2026-12-27T03:22:44Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0001: الرادار طلب خبرًا من ترند «حادث تصادم قطارين» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T02:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0001"
     }
   ]
 }
