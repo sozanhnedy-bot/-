@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T12:42:41Z",
+  "updated_at": "2026-12-27T13:02:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2362,6 +2362,65 @@
         }
       ],
       "started_at": "2026-12-27T11:45:30Z"
+    },
+    {
+      "request_id": "NR-20261227-0007",
+      "created_at": "2026-12-27T13:02:42Z",
+      "updated_at": "2026-12-27T13:02:42Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "النصر ضد الوصل",
+        "primary_url": "https://www.alarabiya.net/sport/2026/12/26/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D9%88%D8%B5%D9%84-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1-%D9%84%D8%A7-%D9%8A%D8%B9%D8%B1%D9%81-%D8%A7%D9%84%D8%AE%D8%B3%D8%A7%D8%B1%D8%A9-",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-27T12:40:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/sport/2026/12/26/%D9%82%D8%A8%D9%84-%D8%A7%D9%84%D9%88%D8%B5%D9%84-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1-%D9%84%D8%A7-%D9%8A%D8%B9%D8%B1%D9%81-%D8%A7%D9%84%D8%AE%D8%B3%D8%A7%D8%B1%D8%A9-",
+            "summary": "قبل الوصل.. النصر بعد \"السوبر\" لا يعرف الخسارة",
+            "published_at": "2026-12-27T12:40:00Z"
+          },
+          {
+            "name": "صحيفة الرياضية",
+            "url": "https://arriyadiyah.com/907980/%D8%A7%D9%84%D9%86%D8%B5%D8%B1..-%D9%83%D9%88%D9%85%D8%A7%D9%86-%D9%8A%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%A8%D8%AF%D9%84%D8%A7%D8%A1-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%88%D8%B5%D9%84",
+            "summary": "النصر.. كومان يقود البدلاء أمام الوصل",
+            "published_at": "2026-12-27T12:40:00Z"
+          },
+          {
+            "name": "CNN Arabic",
+            "url": "https://arabic.cnn.com/sport/article/2026/12/26/ange-postecoglou-date-of-the-al-nassr-al-wasl-match",
+            "summary": "\"أمر سخيف\".. بوستيكوغلو ينفجر غضبًا بسبب موعد مباراة النصر والوصل",
+            "published_at": "2026-12-27T12:40:00Z"
+          }
+        ],
+        "cluster_size": 4,
+        "source_mode": "trend",
+        "trend": {
+          "title": "النصر ضد الوصل",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "1000+",
+          "appeared_at": "2026-12-27T12:40:00Z"
+        },
+        "picked_at": "2026-12-27T13:02:42Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T13:02:42Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «النصر ضد الوصل» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T12:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -2821,6 +2880,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T13:02:42Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0007: الرادار طلب خبرًا من ترند «النصر ضد الوصل» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T12:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0007"
     }
   ]
 }
