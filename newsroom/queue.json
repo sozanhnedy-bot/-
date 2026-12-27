@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T11:45:28Z",
+  "updated_at": "2026-12-27T11:50:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2202,9 +2202,9 @@
     {
       "request_id": "NR-20261227-0006",
       "created_at": "2026-12-27T11:44:56Z",
-      "updated_at": "2026-12-27T11:45:28Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-27T11:50:32Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -2283,9 +2283,28 @@
         "alt": "سائق مصري يخطف قلوب السائحين.. «بوكيه اليوسفي» يتصدر السوشيال ميديا",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T11:45:21Z"
+        "generated_at": "2026-12-27T11:45:21Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-27T11:50:32Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0006.jpg?v=1798372231"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "8235423939805489792",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_972.html",
+        "labels": [
+          "تقارير"
+        ],
+        "published_at": "2026-12-27T13:50:32+02:00"
+      },
       "events": [
         {
           "at": "2026-12-27T11:44:56Z",
@@ -2334,9 +2353,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T11:50:32Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_972.html"
         }
       ],
-      "started_at": "2026-12-27T11:45:28Z"
+      "started_at": "2026-12-27T11:45:30Z"
     }
   ],
   "log": [
@@ -2758,6 +2783,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261227-0006: الرادار طلب خبرًا من ترند «يوسفي» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T10:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0006"
+    },
+    {
+      "at": "2026-12-27T11:50:32Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261227-0006 على البلوجر.",
       "request_id": "NR-20261227-0006"
     }
   ]
