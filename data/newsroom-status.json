@@ -1,18 +1,21 @@
 {
-  "generated_at": "2026-12-26T17:12:11Z",
+  "generated_at": "2026-12-27T05:42:50Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
-    "published_at": "2026-12-26T18:55:38+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_228.html",
-    "request_id": "NR-20261226-0001",
-    "title": "مقتل امرأتين وإصابة العشرات جراء سقوط شظايا صاروخ أُعترض فوق الرياض"
+    "published_at": "2026-12-27T05:30:04+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_493.html",
+    "request_id": "NR-20261227-0001",
+    "title": "تفاصيل حادث تصادم قطارين في محافظة الدقهلية"
   },
+  "images_ours": 5,
+  "published_total": 5,
+  "stopped_for_image": [],
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
-    "done": 1,
+    "done": 5,
     "failed": 0
   },
   "items": [
@@ -21,9 +24,94 @@
       "state": "done",
       "stage": "done",
       "title": "مقتل امرأتين وإصابة العشرات جراء سقوط شظايا صاروخ أُعترض فوق الرياض",
+      "trend": null,
       "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_228.html",
+      "image_ours": true,
       "image_gate_ok": null,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261226-0002",
+      "state": "done",
+      "stage": "done",
+      "title": "الجيش الإسرائيلي يستهدف رئيس أركان حزب الله في غارة بوسط لبنان وتصعيد ميداني بغزة",
+      "trend": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_27.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261226-0003",
+      "state": "done",
+      "stage": "done",
+      "title": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
+      "trend": {
+        "title": "مسلسل هاري بوتر الجديد",
+        "rank": 5,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "100+",
+        "appeared_at": "2026-12-26T21:00:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_601.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261226-0004",
+      "state": "done",
+      "stage": "done",
+      "title": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
+      "trend": {
+        "title": "دولة التلاوة",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-26T20:40:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_225.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0001",
+      "state": "done",
+      "stage": "done",
+      "title": "تفاصيل حادث تصادم قطارين في محافظة الدقهلية",
+      "trend": {
+        "title": "حادث تصادم قطارين",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-27T02:00:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_493.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0002",
+      "state": "queued",
+      "stage": "writer",
+      "title": "نائب أمير منطقة الرياض",
+      "trend": {
+        "title": "نائب أمير منطقة الرياض",
+        "rank": 7,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "2000+",
+        "appeared_at": "2026-12-27T00:00:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب."
     }
   ]
 }
