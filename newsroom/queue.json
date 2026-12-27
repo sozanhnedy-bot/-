@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T17:57:42Z",
+  "updated_at": "2026-12-27T17:58:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2911,9 +2911,9 @@
     {
       "request_id": "NR-20261227-0010",
       "created_at": "2026-12-27T17:56:29Z",
-      "updated_at": "2026-12-27T17:57:42Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T17:58:39Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -2979,7 +2979,21 @@
         "word_count": 369,
         "prepared_at": "2026-12-27T17:57:40Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261227-0010.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0010.jpg",
+        "prompt": "Two white and red jerseys face a blue jersey on a sunlit green football pitch, casting sharp shadows.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 110793,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "الزمالك يتحدى بيراميدز في قمة الدوري المصري وعيون الأهلي على مواجهة الاتحاد",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-27T17:58:39Z"
+      },
       "publication": null,
       "events": [
         {
@@ -3005,9 +3019,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T17:58:39Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (108 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T17:57:42Z"
+      "started_at": "2026-12-27T17:57:44Z"
     }
   ],
   "log": [
