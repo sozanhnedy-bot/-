@@ -17,6 +17,11 @@ on:
         required: false
         default: "false"
         type: string
+      replacements:
+        description: "تصحيحات نصية، كل تصحيح في سطر بصيغة من=إلى (اختياري)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -48,10 +53,14 @@ jobs:
         env:
           REQUEST_ID: ${{ inputs.request_id }}
           DRY_RUN: ${{ inputs.dry_run }}
+          REPLACEMENTS: ${{ inputs.replacements }}
         run: |
           set -euo pipefail
-          if [ "${DRY_RUN}" = "true" ]; then
-            python -m newsroom.restore_post --request-id "${REQUEST_ID}" --dry-run
-          else
-            python -m newsroom.restore_post --request-id "${REQUEST_ID}"
-          fi
+          ARGS=(--request-id "${REQUEST_ID}")
+          if [ "${DRY_RUN}" = "true" ]; then ARGS+=(--dry-run); fi
+          while IFS= read -r line; do
+            line="$(printf '%s' "$line" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+            [ -z "$line" ] && continue
+            ARGS+=(--replace "$line")
+          done <<< "${REPLACEMENTS:-}"
+          python -m newsroom.restore_post "${ARGS[@]}"
