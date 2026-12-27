@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:51:23Z",
+  "updated_at": "2026-12-27T19:18:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3071,6 +3071,65 @@
         }
       ],
       "started_at": "2026-12-27T17:58:48Z"
+    },
+    {
+      "request_id": "NR-20261227-0011",
+      "created_at": "2026-12-27T19:18:26Z",
+      "updated_at": "2026-12-27T19:18:26Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "\"خليك محضر خير\".. ساويرس يرد على دعوة محامٍ لاستدعاء كامل الوزير بعد مشادته مع نائب",
+        "primary_url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D9%86%D8%A7%D8%A6%D8%A8-%D8%B9%D9%84%D9%89-%D9%86%D9%81%D8%B3%D9%83-%D8%AA%D8%B4%D8%B9%D9%84-%D8%AE%D9%84%D8%A7%D9%81%D8%A7-%D8%A8%D9%8A%D9%86-%D9%88%D8%B2%D9%8A%D8%B1-%D9%85%D8%B5%D8%B1%D9%8A-%D9%88%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86%D9%8A",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-27T19:00:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D9%86%D8%A7%D8%A6%D8%A8-%D8%B9%D9%84%D9%89-%D9%86%D9%81%D8%B3%D9%83-%D8%AA%D8%B4%D8%B9%D9%84-%D8%AE%D9%84%D8%A7%D9%81%D8%A7-%D8%A8%D9%8A%D9%86-%D9%88%D8%B2%D9%8A%D8%B1-%D9%85%D8%B5%D8%B1%D9%8A-%D9%88%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86%D9%8A",
+            "summary": "\"نائب على نفسك\".. تشعل خلافاً بين وزير مصري وبرلماني",
+            "published_at": "2026-12-27T19:00:00Z"
+          },
+          {
+            "name": "CNN Arabic",
+            "url": "https://arabic.cnn.com/middle-east/article/2026/12/27/sawiris-responds-to-a-call-to-summon-kamel-el-wazir",
+            "summary": "\"خليك محضر خير\".. ساويرس يرد على دعوة محامٍ لاستدعاء كامل الوزير بعد مشادته مع نائب",
+            "published_at": "2026-12-27T19:00:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4449151",
+            "summary": "خلال تفقد القطار السريع وواجب العزاء.. ماذا حدث بين وزير النقل ونائب محافظة قنا؟",
+            "published_at": "2026-12-27T19:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "كامل الوزير",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-27T19:00:00Z"
+        },
+        "picked_at": "2026-12-27T19:18:26Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T19:18:26Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «كامل الوزير» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T19:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -3699,6 +3758,13 @@
       "robot": "coordinator",
       "status": "heartbeat",
       "reason_ar": "نبض 3 في الجولة الطويلة (blocked: 1 · done: 12 · failed: 1) · باقي 4.1 ساعة."
+    },
+    {
+      "at": "2026-12-27T19:18:26Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0011: الرادار طلب خبرًا من ترند «كامل الوزير» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T19:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0011"
     }
   ]
 }
