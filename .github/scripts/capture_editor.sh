@@ -896,6 +896,8 @@ if [ -n "$VIDEO" ] && [ "$VIDEO" != "$BEFORE_VIDEO" ]; then
   if [ -s order-video.mp4 ]; then
     echo "video bytes: $(wc -c < order-video.mp4)"
     ffprobe -v error -show_entries format=duration -of default=nw=1 order-video.mp4 2>&1 | head -3 || true
+    echo "--- does the file carry a voice track ---"
+    ffprobe -v error -select_streams a -show_entries stream=codec_name,channels,sample_rate -of default=nw=1 order-video.mp4 2>&1 | head -5 || true
     for at in 1 6 12 20; do
       ffmpeg -y -v error -ss "$at" -i order-video.mp4 -frames:v 1 "video-frame-$at.png" >/dev/null 2>&1 || true
       if [ -s "video-frame-$at.png" ]; then
@@ -907,6 +909,43 @@ if [ -n "$VIDEO" ] && [ "$VIDEO" != "$BEFORE_VIDEO" ]; then
 else
   echo "::error::the video order produced no file"
   FAILED=1
+fi
+
+# ---- G. the radar and the portal from the home screen ----
+# He says they disappeared. They are still in HomeActivity's tools grid, so this proves whether the
+# tiles are on the screen and whether tapping them opens anything.
+echo "--- G. the radar and the portal from the home screen ---"
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb shell am start -W -n "$LAUNCHER" || true
+wait_activity HomeActivity || FAILED=1
+sleep 6
+# The tools grid sits under the cards, so it has to be scrolled to before its tiles can be tapped.
+adb shell input swipe 540 1800 540 900 300 || true
+sleep 3
+shoot shot-home-tools.png || FAILED=1
+cp shot-home-tools.png docs/screenshots/home-tools.png 2>/dev/null || true
+echo "--- what the home screen shows after scrolling ---"
+texts 2>/dev/null | head -30 || true
+if tap_text "ترندات"; then
+  sleep 7
+  shoot shot-radar.png || FAILED=1
+  cp shot-radar.png docs/screenshots/radar.png 2>/dev/null || true
+  echo "--- what the radar shows ---"
+  texts 2>/dev/null | head -15 || true
+  adb shell input keyevent KEYCODE_BACK || true
+  sleep 3
+else
+  echo "::warning::no «ترندات» tile on the home screen"
+fi
+if tap_text "البوابة"; then
+  sleep 7
+  shoot shot-portal.png || FAILED=1
+  cp shot-portal.png docs/screenshots/portal.png 2>/dev/null || true
+  echo "--- what the portal shows ---"
+  texts 2>/dev/null | head -15 || true
+else
+  echo "::warning::no «البوابة» tile on the home screen"
 fi
 
 # ---- the picker, once the app's own export is in the gallery ----
