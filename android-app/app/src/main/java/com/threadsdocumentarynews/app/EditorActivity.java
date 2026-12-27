@@ -1882,6 +1882,7 @@ public final class EditorActivity extends Activity {
         static final String UNDO = "undo";
         static final String PUBLISH = "publish";
         static final String AVATAR = "avatar";
+        static final String VIDEO = "video";
         static final String UNKNOWN = "unknown";
 
         final String kind;
@@ -1911,7 +1912,15 @@ public final class EditorActivity extends Activity {
         String text = raw == null ? "" : raw.trim();
         String lower = text.toLowerCase(Locale.ROOT);
         String kind = ChatOrder.UNKNOWN;
-        if (lower.contains("صورة") || lower.contains("صور") || lower.contains("ارسم")
+        // A video order is checked before the picture words: «اعمل لي فيديو عن كود» names a video,
+        // and the picture branch would otherwise answer it with a single image.
+        if (lower.contains("افاتار") || lower.contains("أفاتار") || lower.contains("avatar")
+                || lower.contains("وش بيتكلم") || lower.contains("كلام على الصورة")) {
+            kind = ChatOrder.AVATAR;
+        } else if (lower.contains("فيديو") || lower.contains("موشن") || lower.contains("ريل")
+                || lower.contains("reel") || lower.contains("motion") || lower.contains("video")) {
+            kind = ChatOrder.VIDEO;
+        } else if (lower.contains("صورة") || lower.contains("صور") || lower.contains("ارسم")
                 || lower.contains("image") || lower.contains("picture")) {
             kind = ChatOrder.IMAGE;
         } else if (lower.contains("سكريبت") || lower.contains("سيناريو")) {
@@ -1922,9 +1931,6 @@ public final class EditorActivity extends Activity {
             kind = ChatOrder.UNDO;
         } else if (lower.contains("نشر") || lower.contains("انشر")) {
             kind = ChatOrder.PUBLISH;
-        } else if (lower.contains("افاتار") || lower.contains("أفاتار") || lower.contains("avatar")
-                || lower.contains("وش بيتكلم") || lower.contains("كلام على الصورة")) {
-            kind = ChatOrder.AVATAR;
         }
         int[] size = ratioIn(lower);
         return new ChatOrder(kind, text, size[0], size[1], secondsIn(lower),
@@ -1959,6 +1965,9 @@ public final class EditorActivity extends Activity {
             case ChatOrder.IMAGE:
                 chatAppend("بجيب الصورة…");
                 generateImage(order.text);
+                return;
+            case ChatOrder.VIDEO:
+                startVideoOrder(order);
                 return;
             case ChatOrder.SCRIPT:
                 runChatAction(1, order.text);
@@ -4140,6 +4149,13 @@ public final class EditorActivity extends Activity {
         running.export(request, new VideoExportEngine.Listener() {
             @Override public void onProgress(int percent) {
                 status("جارٍ التصدير… " + percent + "%");
+                // A video order speaks in the chat, not only in the status bar: the wait is the part
+                // he cannot see, and silence reads as "it did nothing".
+                if (videoOrderInChat && percent >= 25 && percent / 25 != videoChatPercent / 25) {
+                    videoChatPercent = percent;
+                    final int shown = percent;
+                    runOnUiThread(() -> chatAppend("جاري الرندر… " + shown + "%"));
+                }
             }
 
             @Override public void onCompleted(File file) {
@@ -4159,11 +4175,23 @@ public final class EditorActivity extends Activity {
                             : "تم التصدير (" + size + ") وحفظته في الاستوديو، في مجلد World News.");
                 }
                 if (shareButton != null) shareButton.setVisibility(lastExportUri == null ? View.GONE : View.VISIBLE);
+                if (videoOrderInChat) {
+                    videoOrderInChat = false;
+                    videoOrderRunning = false;
+                    chatVideoReady(file);
+                }
             }
 
             @Override public void onError(Exception error) {
                 exporting = false;
                 status(exportFailure(error));
+                if (videoOrderInChat) {
+                    videoOrderInChat = false;
+                    videoOrderRunning = false;
+                    android.util.Log.i("WorldNewsEditor", "video order failed: render: "
+                            + (error == null ? "none" : error.getClass().getName() + ": " + error.getMessage()));
+                    chatAppend(exportFailure(error));
+                }
             }
         });
     }
@@ -4971,6 +4999,226 @@ public final class EditorActivity extends Activity {
                         : "الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.");
             });
         }).start();
+    }
+
+    // ---- the video order: plan, pictures, then the same engine the export uses ----
+    private boolean videoOrderRunning = false;
+    private boolean videoOrderInChat = false;
+    private int videoChatPercent = -1;
+
+    /** One scene of a video order: what the card says, and what the picture shows. */
+    private static final class VideoScene {
+        final String headline, caption, image;
+        VideoScene(String headline, String caption, String image) {
+            this.headline = headline;
+            this.caption = caption;
+            this.image = image;
+        }
+    }
+
+    /**
+     * «اعمل لي فيديو موشن جرافيك عن …»: the chat asks the model for a scene plan, fetches one
+     * picture per scene through the same Worker the picture order uses, puts the scenes on the
+     * timeline as card slides, and renders them with the engine the export already runs. Nothing
+     * leaves the phone except the words and the picture prompts, and no key is in the APK.
+     */
+    private void startVideoOrder(final ChatOrder order) {
+        if (videoOrderRunning) {
+            chatAppend("فيه فيديو بيتعمل دلوقتي. استنى لما يخلص وأعملك اللي بعده.");
+            return;
+        }
+        final int seconds = order.seconds > 0 ? order.seconds : 30;
+        final String lower = order.text.toLowerCase(Locale.ROOT);
+        final String tone = (lower.contains("سريع") || lower.contains("fast")) ? "fast"
+                : (lower.contains("هادي") || lower.contains("هادئ") || lower.contains("calm")) ? "calm" : "normal";
+        videoOrderRunning = true;
+        chatAppend("بجهّز خطة فيديو " + seconds + " ثانية" + ("fast".equals(tone) ? " بإيقاع سريع" : "calm".equals(tone) ? " بإيقاع هادي" : "") + "…");
+        status("بجهّز خطة الفيديو…");
+        new Thread(() -> {
+            String plan = null;
+            String failure = null;
+            try {
+                plan = ChatRouter.planVideo(getApplicationContext(), order.text, seconds, tone);
+            } catch (Throwable error) {
+                failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+            }
+            final java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(plan) : null;
+            if (failure == null && (scenes == null || scenes.size() < 2)) {
+                failure = "خطة الفيديو رجعت من غير مشاهد كفاية.";
+            }
+            final String planFailure = failure;
+            if (planFailure != null) {
+                android.util.Log.i("WorldNewsEditor", "video order failed: plan: " + planFailure);
+                runOnUiThread(() -> {
+                    videoOrderRunning = false;
+                    String line = "مقدرتش أجهّز خطة الفيديو: " + planFailure;
+                    chatAppend(line);
+                    status(line);
+                });
+                return;
+            }
+            final java.util.List<Uri> images = new java.util.ArrayList<>();
+            String imageFailure = null;
+            for (int i = 0; i < scenes.size(); i++) {
+                final int number = i + 1;
+                final int total = scenes.size();
+                runOnUiThread(() -> chatAppend("بجيب صورة المشهد " + number + " من " + total + "…"));
+                try {
+                    images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
+                } catch (Throwable error) {
+                    imageFailure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+                    break;
+                }
+            }
+            final String sceneFailure = imageFailure;
+            if (sceneFailure != null) {
+                android.util.Log.i("WorldNewsEditor", "video order failed: image: " + sceneFailure);
+                runOnUiThread(() -> {
+                    videoOrderRunning = false;
+                    String line = "الفيديو وقف عند صورة مشهد: " + sceneFailure;
+                    chatAppend(line);
+                    status(line);
+                });
+                return;
+            }
+            runOnUiThread(() -> buildVideoFromScenes(scenes, images, seconds, tone));
+        }).start();
+    }
+
+    /** The model answers with JSON; anything around it is dropped before parsing. */
+    private java.util.List<VideoScene> parseVideoPlan(String raw) {
+        if (raw == null) return null;
+        int start = raw.indexOf('{');
+        int end = raw.lastIndexOf('}');
+        if (start < 0 || end <= start) return null;
+        try {
+            org.json.JSONObject root = new org.json.JSONObject(raw.substring(start, end + 1));
+            org.json.JSONArray list = root.optJSONArray("scenes");
+            if (list == null) return null;
+            java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+            for (int i = 0; i < list.length(); i++) {
+                org.json.JSONObject item = list.optJSONObject(i);
+                if (item == null) continue;
+                String image = item.optString("image", "").trim();
+                if (image.isEmpty()) continue;
+                String headline = item.optString("headline", "").trim();
+                if (headline.isEmpty()) headline = "أخبار العالم";
+                scenes.add(new VideoScene(headline, item.optString("caption", "").trim(), image));
+            }
+            return scenes;
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    /** One picture from the Worker, saved in the app's cache. The caller deletes nothing: it is cache. */
+    private File fetchSceneImage(String english) throws Exception {
+        java.net.HttpURLConnection connection = null;
+        try {
+            java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev");
+            connection = (java.net.HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(60000);
+            connection.setReadTimeout(120000);
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            String body = "{\"prompt\":\"" + english.replace("\\", "\\\\").replace("\"", "\\\"")
+                    + "\",\"steps\":4}";
+            try (java.io.OutputStream out = connection.getOutputStream()) {
+                out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            int code = connection.getResponseCode();
+            if (code != 200) {
+                String message = readWorkerMessage(connection.getErrorStream());
+                throw new IllegalStateException(message == null || message.trim().isEmpty()
+                        ? ("خدمة الصور رجعت " + code) : message);
+            }
+            File saved = new File(getCacheDir(), "scene-" + System.currentTimeMillis() + ".jpg");
+            try (java.io.InputStream in = connection.getInputStream();
+                 java.io.FileOutputStream out = new java.io.FileOutputStream(saved)) {
+                byte[] buffer = new byte[1 << 16];
+                int read;
+                while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+            }
+            if (saved.length() == 0) throw new IllegalStateException("رجعت صورة فاضية.");
+            return saved;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    /**
+     * The scenes become the timeline, so the video he asked for is the video he gets - not the clips
+     * that happened to be open. The chat says so before it happens.
+     */
+    private void buildVideoFromScenes(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
+            int seconds, String tone) {
+        clips.clear();
+        clipDurations.clear();
+        clipStarts.clear();
+        clipZooms.clear();
+        clipFilters.clear();
+        clipCaptions.clear();
+        clipCredits.clear();
+        clipHeadlines.clear();
+        clipRotations.clear();
+        clipBrightness.clear();
+        clipContrast.clear();
+        clipSaturation.clear();
+        clipSharpen.clear();
+        clipVignette.clear();
+        clipWarmth.clear();
+        clipPanX.clear();
+        clipPanY.clear();
+        int count = Math.min(scenes.size(), images.size());
+        for (int i = 0; i < count; i++) addClipToTimeline(images.get(i));
+        int per = Math.max(2, Math.min(8, seconds / Math.max(1, count)));
+        defaultClipSeconds = per;
+        for (int i = 0; i < count && i < clipCaptions.size(); i++) {
+            clipCaptions.set(i, scenes.get(i).caption);
+            clipHeadlines.set(i, scenes.get(i).headline);
+            clipCredits.set(i, "");
+        }
+        cardVisible = true;
+        transitionMs = "fast".equals(tone) ? 250L : "calm".equals(tone) ? 900L : 400L;
+        selectedClip = 0;
+        normaliseClipLists();
+        // On the chat screen there is no timeline to redraw; the lists above are all the engine
+        // needs, and the video lands in the gallery and the chat either way.
+        if (!chatOnly) {
+            renderClips();
+            updateLibrary();
+            updateTimeReadout();
+            showClip(0);
+        }
+        int total = per * count;
+        android.util.Log.i("WorldNewsEditor", "video order built: scenes=" + count
+                + " per=" + per + " total=" + total + " tone=" + tone);
+        chatAppend("المشاهد جاهزة: " + count + " مشهد، حوالي " + total + " ثانية. ببدأ الرندر…");
+        videoOrderInChat = true;
+        videoChatPercent = -1;
+        export();
+    }
+
+    /** The finished file, said in the chat with a way to share it, not only a status line. */
+    private void chatVideoReady(File file) {
+        String size = file == null ? "" : String.format(Locale.US, "%.1f", file.length() / (1024f * 1024f)) + " ميجا";
+        chatAppend("الفيديو جاهز (" + size + ") ومحفوظ في الاستوديو في مجلد World News.");
+        if (chatThread != null) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.RIGHT);
+            TextView share = new TextView(this);
+            share.setText("شارك الفيديو");
+            share.setTextColor(DARK);
+            share.setTextSize(15);
+            share.setGravity(Gravity.CENTER);
+            share.setBackground(round(GOLD, 10));
+            share.setPadding(dp(14), dp(8), dp(14), dp(8));
+            share.setOnClickListener(v -> shareLastExport());
+            row.addView(share, new LinearLayout.LayoutParams(-2, -2));
+            chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
+        }
     }
 
     /** The Worker answers with JSON carrying message_ar; that sentence is what he should see. */

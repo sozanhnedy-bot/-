@@ -162,6 +162,49 @@ Request: $subject
         }
     }
 
+    /**
+     * A video order: the plan for a short motion piece, one scene per image.
+     *
+     * The chat cannot render video by talking, so this turns his sentence into the only thing the
+     * on-device engine needs: a handful of scenes, each with an Arabic headline, an Arabic line under
+     * it, and one English line for the image model. The shapes are fixed here so the caller never has
+     * to read prose: a JSON object with a title and a scenes array.
+     */
+    @JvmStatic
+    fun planVideo(context: Context, order: String, seconds: Int, tone: String): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            requireReady(context)
+            val scenes = when {
+                seconds <= 20 -> 4
+                seconds >= 40 -> 6
+                else -> 5
+            }
+            val mood = when (tone) {
+                "fast" -> "الإيقاع سريع ومتحمس، والجمل قصيرة."
+                "calm" -> "الإيقاع هادي وواثق، والجمل أطول شوية."
+                else -> "الإيقاع متوسط، زي نشرة أخبار."
+            }
+            val prompt = HOUSE_RULES + """
+
+هتعمل خطة فيديو موشن جرافيك مدته حوالي $seconds ثانية، عدد المشاهد $scenes. $mood
+الموضوع: $order
+
+قواعد إضافية:
+- لو الموضوع عن البرمجة أو الكود أو المطورين: المشهد الأول لازم يكون شاشة كود — سطور كود ملونة على شاشة داكنة، أو سطر كود بيتكتب. ده شرط، عشان المشاهد يبان إننا فهمنا الطلب.
+- عنوان كل مشهد: من كلمة لثلاث كلمات بالعربي، من غير نقطة في الآخر.
+- السطر اللي تحت العنوان: جملة واحدة قصيرة بالعربي، من 6 لـ 12 كلمة.
+- وصف الصورة بالإنجليزي: سطر واحد يوصف الصورة بس، من غير أي حروف عربية، وينتهي بـ: photorealistic documentary photo, no text, no watermark
+- مفيش أرقام ولا إحصاءات ولا مصادر مخترعة.
+
+رد بـ JSON بس، من غير أي كلام قبله أو بعده، بالشكل ده:
+{"title":"عنوان الفيديو","scenes":[{"headline":"...","caption":"...","image":"..."}]}
+"""
+            model().generateContent(prompt).text?.trim().orEmpty().ifEmpty {
+                throw IllegalStateException("Gemini رجع خطة فاضية. جرّب تاني.")
+            }
+        }
+    }
+
     private fun requireReady(context: Context) {
         if (!FirebaseAiSetup.initialize(context.applicationContext)) {
             throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
