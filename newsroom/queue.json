@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T17:57:40Z",
+  "updated_at": "2026-12-27T17:57:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2911,8 +2911,8 @@
     {
       "request_id": "NR-20261227-0010",
       "created_at": "2026-12-27T17:56:29Z",
-      "updated_at": "2026-12-27T17:57:40Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T17:57:42Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -2999,9 +2999,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «الزمالك يتحدى بيراميدز في قمة الدوري المصري وعيون الأهلي على مواجهة الاتحاد» (369 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-27T17:57:42Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T17:57:25Z"
+      "started_at": "2026-12-27T17:57:42Z"
     }
   ],
   "log": [
