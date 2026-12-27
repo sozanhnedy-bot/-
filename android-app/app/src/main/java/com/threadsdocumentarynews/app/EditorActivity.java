@@ -383,6 +383,28 @@ public final class EditorActivity extends Activity {
         editorButton.setOnClickListener(v -> startActivity(new Intent(this, EditorActivity.class)));
         bar.addView(editorButton, new LinearLayout.LayoutParams(dp(92), dp(40)));
 
+        // The launcher lands on this chat and never shows the home screen, so the tools grid - the
+        // radar and the portal included - had no way in from here. This is that way in: the home
+        // screen opens as a plain intent, which is exactly the case that does not bounce back.
+        TextView toolsButton = new TextView(this);
+        toolsButton.setText("الأدوات");
+        toolsButton.setTextColor(MUTED);
+        toolsButton.setTextSize(13);
+        toolsButton.setGravity(Gravity.CENTER);
+        GradientDrawable toolsEdge = round(0x00000000, 9);
+        toolsEdge.setStroke(dp(1), 0x66FFFFFF);
+        toolsButton.setBackground(toolsEdge);
+        toolsButton.setContentDescription("افتح الأدوات");
+        toolsButton.setOnClickListener(v -> {
+            Intent home = new Intent(this, HomeActivity.class);
+            home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(home);
+            finish();
+        });
+        LinearLayout.LayoutParams toolsParams = new LinearLayout.LayoutParams(dp(92), dp(40));
+        toolsParams.setMargins(0, 0, dp(6), 0);
+        bar.addView(toolsButton, toolsParams);
+
         // The panel sits beside «المحرر» and is drawn the same way: same outline, same height,
         // same muted label. The launcher lands straight on this screen, so the tools grid on the
         // home screen is never drawn for a normal tap and this button is the only way into it.

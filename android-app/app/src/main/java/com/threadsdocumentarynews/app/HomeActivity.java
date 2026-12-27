@@ -330,16 +330,18 @@ public class HomeActivity extends Activity {
      * transitions, publishing, the template tiles - are deliberately absent.
      */
     private View toolsGrid() {
+        // ترندات and البوابة sit in the first row now: they were last, below the fold, and he read
+        // that as "the radar was removed from the app".
         String[][] tools = {
-                {"\u2630", "لوحة التحكم", "لوحة"},
+                {"\u25C8", "ترندات", "رادار"},
+                {"\u25A4", "البوابة", "بوابة"},
                 {"\u2726", "الشات", "الشات"},
+                {"\u2630", "لوحة التحكم", "لوحة"},
                 {"\u25A6", "صور جاهزة من الإنترنت", "صور جاهزة"},
                 {"\u270E", "نصوص وتعليقات", "نصوص"},
                 {"\u25D0", "تأثيرات ودمج", "تأثيرات"},
                 {"\u266A", "صوتيات", "صوتيات"},
                 {"\u2699", "إعدادات الفيديو", "ضبط"},
-                {"\u25C8", "ترندات", "رادار"},
-                {"\u25A4", "البوابة", "بوابة"},
         };
 
         LinearLayout grid = new LinearLayout(this);
