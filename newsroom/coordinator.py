@@ -156,7 +156,17 @@ def run_pass(queue: dict, max_steps: int) -> dict:
             if (not active_soon(queue) and not radar_recent(queue)
                     and not recently_published(queue)):
                 print("[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار", flush=True)
-                common.run_robot("radar")
+                common.log_run(queue, "radar", "step_start",
+                               "الرادار بدأ يقرا الترند والخلاصات.")
+                common.save_queue(queue)
+                began = time.monotonic()
+                radar_code = common.run_robot("radar")
+                took = int(time.monotonic() - began)
+                queue = common.load_queue()
+                common.log_run(queue, "radar", "step_end" if radar_code == 0 else "step_failed",
+                               f"الرادار خلّص في {took} ثانية (كود {radar_code}).")
+                slow_note(queue, "radar", took)
+                common.save_queue(queue)
                 common.git_commit(["newsroom/queue.json"], "newsroom: الرادار حدّث الطابور")
                 steps += 1
                 continue
@@ -178,19 +188,28 @@ def run_pass(queue: dict, max_steps: int) -> dict:
 
         robot = ROBOTS[stage]
         common.begin(item, robot)
+        # بداية الخطوة باسم الروبوت والمرحلة والوقت: لو حصل تعليق، آخر سطر في الطابور
+        # بيقول الروبوت والخطوة من غير ما حد يقرا لوج Actions.
+        common.log_run(queue, robot, "step_start",
+                       f"{robot} بدأ على {request_id} (المرحلة {stage}).", request_id)
         common.save_queue(queue)
         common.git_commit(["newsroom/queue.json"], f"newsroom: بدء {robot} على {request_id}")
         print(f"[coordinator] {robot} → {request_id}", flush=True)
+        began = time.monotonic()
         code = common.run_robot(robot, request_id)
+        took = int(time.monotonic() - began)
 
         after = common.load_queue()
         updated = common.get_item(after, request_id)
+        common.log_run(after, robot, "step_end" if code == 0 else "step_failed",
+                       f"{robot} خلّص على {request_id} في {took} ثانية (كود {code}).", request_id)
+        slow_note(after, robot, took, request_id)
         if updated is None:
             print(f"[coordinator] {request_id} اختفت من الطابور بعد {robot}", flush=True)
         elif updated.get("state") == common.STATE_RUNNING:
             common.apply_failure(after, updated, robot,
                                  f"{robot} خرج بكود {code} بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.")
-            common.save_queue(after)
+        common.save_queue(after)
         common.git_commit(["newsroom/queue.json", "assets/news-images"],
                           f"newsroom: {robot} خلّص {request_id}")
         steps += 1
@@ -199,6 +218,19 @@ def run_pass(queue: dict, max_steps: int) -> dict:
     common.git_commit(["newsroom/queue.json", "assets/news-images", "data/blogger-api-state.json"],
                       "newsroom: تحديث الطابور بعد الجولة")
     return final
+
+
+SLOW_STEP_SECONDS = int(os.environ.get("NEWSROOM_SLOW_STEP_SECONDS") or 1200)
+
+
+def slow_note(queue: dict, robot: str, seconds: int, request_id: str | None = None) -> None:
+    """روبوت قرب من السقف الزمني: يتسجل بالاسم عشان يبان إنه بطيء مش عالق."""
+    if seconds < SLOW_STEP_SECONDS:
+        return
+    common.log_run(queue, robot, "slow",
+                   f"{robot} خد {seconds} ثانية (قرب من سقف "
+                   f"{common.ROBOT_TIMEOUT_SECONDS // 60} دقيقة) — بطيء مش عالق.",
+                   request_id)
 
 
 def heartbeat_recent(queue: dict, minutes: int = HEARTBEAT_STALE_MINUTES) -> bool:
