@@ -209,6 +209,29 @@ wait_activity() {
 }
 
 timeout 60 adb wait-for-device || true
+
+# ---- the update path: the published 1.8.2, then this build over it, with no uninstall ----
+# This is the exact thing he does on his phone, and the number Android decides it by is versionCode.
+# A refusal here is the bug he reported; a clean upgrade is the proof it is gone.
+echo "== update path: 1.8.2 installed, then this build over it"
+adb uninstall com.worldnews.newsapp >/dev/null 2>&1 || true
+curl -sSL --max-time 180 -o /tmp/published-1.8.2.apk \
+  "https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.8.2/world-news-editor-1.8.2-ce5dbbc.apk" \
+  || echo "::warning::could not download the published 1.8.2"
+if [ -s /tmp/published-1.8.2.apk ]; then
+  adb install /tmp/published-1.8.2.apk || echo "::error::the published 1.8.2 did not install on a clean emulator"
+  echo "before: $(adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode | tr -d '\r')"
+  if adb install -r "$APK"; then
+    echo "the new build installed over 1.8.2 without uninstalling"
+  else
+    echo "::error::the new build refused to install over 1.8.2"
+    FAILED=1
+  fi
+  echo "after:  $(adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode | tr -d '\r')"
+else
+  echo "::warning::the update path was not tested: no 1.8.2 to install first"
+fi
+
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 
 INSTALLED_PATH=$(adb shell pm path com.worldnews.newsapp 2>/dev/null | sed 's/package://' | tr -d '\r' | head -1)
@@ -1539,4 +1562,5 @@ if [ "$FAILED" -ne 0 ]; then
   exit 1
 fi
 echo "all checks passed"
+
 
