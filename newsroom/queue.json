@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T14:22:25Z",
+  "updated_at": "2026-12-27T14:22:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2530,8 +2530,8 @@
     {
       "request_id": "NR-20261227-0008",
       "created_at": "2026-12-27T14:22:10Z",
-      "updated_at": "2026-12-27T14:22:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T14:22:27Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -2618,9 +2618,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «تشيلسي يواجه كوفنتري سيتي في الدوري الإنجليزي وسط طموحات لتحسين المراكز» (323 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-27T14:22:27Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T14:22:15Z"
+      "started_at": "2026-12-27T14:22:27Z"
     }
   ],
   "log": [
