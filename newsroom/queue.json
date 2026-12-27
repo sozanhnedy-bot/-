@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T07:57:22Z",
+  "updated_at": "2026-12-27T07:58:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1785,9 +1785,9 @@
     {
       "request_id": "NR-20261227-0004",
       "created_at": "2026-12-27T07:35:50Z",
-      "updated_at": "2026-12-27T07:57:22Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-27T07:58:49Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 1
       },
@@ -1868,9 +1868,28 @@
         "alt": "تصعيد عسكري على حدود السودان وإثيوبيا ومطالبات دولية بوقف فوري لإطلاق النار",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T07:57:05Z"
+        "generated_at": "2026-12-27T07:57:05Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-27T07:58:48Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0004.jpg?v=1798358328"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "7503437706061172128",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_611.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2026-12-27T09:58:49+02:00"
+      },
       "events": [
         {
           "at": "2026-12-27T07:35:50Z",
@@ -1955,9 +1974,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T07:58:49Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_611.html"
         }
       ],
-      "started_at": "2026-12-27T07:57:22Z"
+      "started_at": "2026-12-27T07:57:24Z"
     }
   ],
   "log": [
@@ -2286,6 +2311,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T07:58:49Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261227-0004 على البلوجر.",
+      "request_id": "NR-20261227-0004"
     }
   ]
 }
