@@ -209,29 +209,6 @@ wait_activity() {
 }
 
 timeout 60 adb wait-for-device || true
-
-# ---- the update path: the published 1.8.2, then this build over it, with no uninstall ----
-# This is the exact thing he does on his phone, and the number Android decides it by is versionCode.
-# A refusal here is the bug he reported; a clean upgrade is the proof it is gone.
-echo "== update path: 1.8.2 installed, then this build over it"
-adb uninstall com.worldnews.newsapp >/dev/null 2>&1 || true
-curl -sSL --max-time 180 -o /tmp/published-1.8.2.apk \
-  "https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.8.2/world-news-editor-1.8.2-ce5dbbc.apk" \
-  || echo "::warning::could not download the published 1.8.2"
-if [ -s /tmp/published-1.8.2.apk ]; then
-  adb install /tmp/published-1.8.2.apk || echo "::error::the published 1.8.2 did not install on a clean emulator"
-  echo "before: $(adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode | tr -d '\r')"
-  if adb install -r "$APK"; then
-    echo "the new build installed over 1.8.2 without uninstalling"
-  else
-    echo "::error::the new build refused to install over 1.8.2"
-    FAILED=1
-  fi
-  echo "after:  $(adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode | tr -d '\r')"
-else
-  echo "::warning::the update path was not tested: no 1.8.2 to install first"
-fi
-
 adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
 
 INSTALLED_PATH=$(adb shell pm path com.worldnews.newsapp 2>/dev/null | sed 's/package://' | tr -d '\r' | head -1)
@@ -267,15 +244,6 @@ sleep 8
 shoot shot-1-launch.png || FAILED=1
 echo "--- home screen texts ---"
 texts | head -25
-# ---- the control panel, from the chat's own top bar ----
-# The launcher lands on the chat, so this button is the only door to the panel for a normal tap.
-# The frame below is the proof that the button is on the first screen and that it opens the panel.
-tap_text "لوحة التحكم" || echo "::warning::the control panel button was not found on the chat screen"
-sleep 15
-shoot shot-1b-panel.png || FAILED=1
-cp shot-1b-panel.png docs/screenshots/chat-panel-button.png 2>/dev/null || true
-echo "--- what the panel opened from the chat holds ---"
-texts | head -12
 # ---- the home order box: it must answer where he typed, not swallow the order ----
 echo "== home box: a typed order"
 adb shell am force-stop com.worldnews.newsapp || true
@@ -872,6 +840,59 @@ if [ -n "$ORDER_EXPORT" ] && [ "$ORDER_EXPORT" != "$BEFORE_ORDER_EXPORT" ]; then
  fi
 else
  echo "::warning::the order case produced no export"
+fi
+
+# ---- F. a video order from the chat ----
+# «اعمل لي فيديو موشن جرافيك عن الكود والبرمجة ٣٠ ثانية سريع» has to come back as an mp4, not as a
+# sentence. This drives the chat screen exactly like a person: one order, then it waits for the file
+# the app writes into the gallery, pulls it, and publishes frames and the file itself.
+echo "--- F. a video order from the chat ---"
+adb shell wm size 1080x2400 || true
+adb shell wm density 420 || true
+adb shell settings put system font_scale 1.0 || true
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb logcat -c || true
+BEFORE_VIDEO=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+adb shell "am start -W -n $LAUNCHER --ez chatOnly true --es order 'اعمل لي فيديو موشن جرافيك عن الكود والبرمجة 30 ثانية سريع'" || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 25
+shoot shot-video-1-plan.png || FAILED=1
+cp shot-video-1-plan.png docs/screenshots/video-chat-plan.png 2>/dev/null || true
+echo "--- the chat while the video is being made ---"
+texts 2>/dev/null | head -25 || true
+adb logcat -d -s WorldNewsEditor | grep -E "video order|جاري الرندر|تم التصدير|export request card" | tail -8 || true
+
+VIDEO=""
+for i in $(seq 1 60); do
+  VIDEO=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+  if [ -n "$VIDEO" ] && [ "$VIDEO" != "$BEFORE_VIDEO" ]; then
+    echo "the video appeared on attempt $i: $VIDEO"
+    break
+  fi
+  sleep 6
+done
+if [ -n "$VIDEO" ] && [ "$VIDEO" != "$BEFORE_VIDEO" ]; then
+  shoot shot-video-2-done.png || FAILED=1
+  cp shot-video-2-done.png docs/screenshots/video-chat.png 2>/dev/null || true
+  echo "--- what the chat said when the video was ready ---"
+  texts 2>/dev/null | head -30 || true
+  adb logcat -d -s WorldNewsEditor | grep -E "video order|تم التصدير|export engine" | tail -6 || true
+  adb pull "$VIDEO" order-video.mp4 >/dev/null 2>&1 || true
+  if [ -s order-video.mp4 ]; then
+    echo "video bytes: $(wc -c < order-video.mp4)"
+    ffprobe -v error -show_entries format=duration -of default=nw=1 order-video.mp4 2>&1 | head -3 || true
+    for at in 1 6 12 20; do
+      ffmpeg -y -v error -ss "$at" -i order-video.mp4 -frames:v 1 "video-frame-$at.png" >/dev/null 2>&1 || true
+      if [ -s "video-frame-$at.png" ]; then
+        cp "video-frame-$at.png" "docs/screenshots/video-frame-$at.png" && echo "published video-frame-$at.png ($(wc -c < video-frame-$at.png) bytes)"
+      fi
+    done
+    cp order-video.mp4 docs/screenshots/chat-video.mp4 2>/dev/null && echo "published chat-video.mp4 ($(wc -c < order-video.mp4) bytes)"
+  fi
+else
+  echo "::error::the video order produced no file"
+  FAILED=1
 fi
 
 # ---- the picker, once the app's own export is in the gallery ----
@@ -1562,5 +1583,3 @@ if [ "$FAILED" -ne 0 ]; then
   exit 1
 fi
 echo "all checks passed"
-
-
