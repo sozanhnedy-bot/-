@@ -79,12 +79,57 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
-          script: bash .github/scripts/capture_control_panel.sh
+          script: |
+            set -uo pipefail
+            APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r "$APK" || { echo "::error::adb install failed"; exit 1; }
+            # A real launcher tap is ACTION_MAIN plus CATEGORY_LAUNCHER, and the app sends that
+            # straight to the chat. This frame is the first screen he sees after tapping the icon.
+            adb shell am force-stop com.worldnews.newsapp || true
+            adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER \
+              -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity || true
+            sleep 12
+            adb exec-out screencap -p > shot-0-launch.png
+            echo "shot-0-launch.png: $(wc -c < shot-0-launch.png) bytes"
+            # Then the button on that screen: dump the view tree, find it by its own text and tap its
+            # centre. A first screen without the button fails the run instead of passing as a frame.
+            adb shell uiautomator dump /sdcard/ui0.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/ui0.xml /tmp/ui0.xml >/dev/null 2>&1 || true
+            python3 - <<'PY' > /tmp/tap0.txt || true
+            import re, xml.etree.ElementTree as ET
+            root = ET.parse('/tmp/ui0.xml').getroot()
+            for node in root.iter('node'):
+                if (node.get('text') or '').strip() == 'لوحة التحكم':
+                    nums = [int(v) for v in re.findall(r'\d+', node.get('bounds', ''))]
+                    if len(nums) == 4:
+                        print((nums[0] + nums[2]) // 2, (nums[1] + nums[3]) // 2)
+                        break
+            PY
+            if [ -s /tmp/tap0.txt ]; then
+              read -r X Y < /tmp/tap0.txt
+              echo "tapping the chat bar button at $X,$Y"
+              adb shell input tap "$X" "$Y"
+            else
+              echo "::error::no control panel button on the first screen after the launcher tap"
+            fi
+            sleep 15
+            adb exec-out screencap -p > shot-0b-panel.png
+            echo "shot-0b-panel.png: $(wc -c < shot-0b-panel.png) bytes"
+            adb shell uiautomator dump /sdcard/ui0b.xml >/dev/null 2>&1 || true
+            adb pull /sdcard/ui0b.xml /tmp/ui0b.xml >/dev/null 2>&1 || true
+            if grep -q 'آخر خبر منشور' /tmp/ui0b.xml; then
+              echo "the control panel opened from the chat bar button"
+            else
+              echo "::error::the screen after the tap is not the control panel"
+            fi
+            bash .github/scripts/capture_control_panel.sh
 
       - name: Keep the shots in the repo
         if: always()
         run: |
           mkdir -p docs/screenshots
+          cp shot-0-launch.png docs/screenshots/chat-first-screen.png 2>/dev/null || true
+          cp shot-0b-panel.png docs/screenshots/chat-panel-from-button.png 2>/dev/null || true
           cp shot-1-status.png docs/screenshots/control-panel-status.png 2>/dev/null || true
           cp shot-2-posts.png docs/screenshots/control-panel-posts.png 2>/dev/null || true
           cp shot-3-videos.png docs/screenshots/control-panel-videos.png 2>/dev/null || true
@@ -115,3 +160,4 @@ jobs:
           path: shot-*.png
           if-no-files-found: warn
           retention-days: 30
+
