@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T11:45:21Z",
+  "updated_at": "2026-12-27T11:45:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2202,8 +2202,8 @@
     {
       "request_id": "NR-20261227-0006",
       "created_at": "2026-12-27T11:44:56Z",
-      "updated_at": "2026-12-27T11:45:21Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T11:45:25Z",
+      "state": "running",
       "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
@@ -2316,9 +2316,15 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام ولّد صورة الغلاف (138 كيلوبايت، كادر 1200x675) بدون نص داخلها."
+        },
+        {
+          "at": "2026-12-27T11:45:25Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T11:45:16Z"
+      "started_at": "2026-12-27T11:45:25Z"
     }
   ],
   "log": [
