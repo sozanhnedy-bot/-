@@ -44,6 +44,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true",
                         help="اكتب حتى لو عنوان البوست الحالي مش مطابق")
+    parser.add_argument("--replace", action="append", default=[], metavar="من=إلى",
+                        help="تصحيح نصّي قبل الكتابة (يتكرر). لو «من» مش موجود، الأداة بتقف.")
     args = parser.parse_args()
 
     queue = common.load_queue()
@@ -63,6 +65,23 @@ def main() -> int:
         print(f"::error::الشغلانة {args.request_id} ملهاش نص محفوظ في الطابور", flush=True)
         return 1
 
+    html_text = str(article.get("html") or "")
+    missing = []
+    for pair in args.replace:
+        if "=" not in pair:
+            print(f"::error::تصحيح مش بصيغة من=إلى: {pair}", flush=True)
+            return 3
+        source, target = pair.split("=", 1)
+        if source not in html_text:
+            missing.append(source)
+            continue
+        html_text = html_text.replace(source, target)
+        print(f"تصحيح: «{source}» → «{target}»", flush=True)
+    if missing:
+        print("::error::النص مش فيه: " + " | ".join(missing) + " — ما كتبتش", flush=True)
+        return 3
+    if html_text != str(article.get("html") or ""):
+        article = dict(article, html=html_text)
     content = build_content(article, image)
     expected_title = str(article.get("title") or "").strip()
     creds = credentials()
@@ -89,6 +108,10 @@ def main() -> int:
         print("::error::عنوان البوست الحالي مش مطابق لعنوان الشغلانة، فما كتبتش. "
               "راجع البوست أو استخدم --force.", flush=True)
         return 2
+    for pair in args.replace:
+        source = pair.split("=", 1)[0]
+        if source and source not in before_content:
+            print(f"::warning::«{source}» مش موجود في نص البوست الحالي", flush=True)
     if before_content.strip() == content.strip():
         print("البوست أصلًا فيه النص الصح، مفيش حاجة تتكتب.", flush=True)
         return 0

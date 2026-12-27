@@ -170,7 +170,7 @@ def tidy_image(payload: bytes) -> bytes:
         width, height = bright.size
         box = (int(width * 0.03), int(height * 0.045),
                int(width * 0.97), int(height * 0.905))
-        prepared = bright.crop(box).resize((1024, 576), Image.LANCZOS)
+        prepared = bright.crop(box).resize((WIDTH, HEIGHT), Image.LANCZOS)
         exif = Image.Exif()
         exif[0x0131] = "WorldNewsIllustration/1.0 cropped"
         buffer = io.BytesIO()
