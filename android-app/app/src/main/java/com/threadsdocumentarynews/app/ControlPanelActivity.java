@@ -477,7 +477,7 @@ public final class ControlPanelActivity extends Activity {
                             Post post = new Post();
                             JSONObject title = entry.optJSONObject("title");
                             post.title = title == null ? "" : title.optString("$t", "");
-                            post.published = entry.optString("published", "");
+                            post.published = textOf(entry.opt("published"));
                             JSONArray links = entry.optJSONArray("link");
                             if (links != null) {
                                 for (int j = 0; j < links.length(); j++) {
@@ -810,34 +810,30 @@ public final class ControlPanelActivity extends Activity {
         long seconds = Math.max(0, (System.currentTimeMillis() - then) / 1000L);
         if (seconds < 60) return "دلوقتي";
         long minutes = seconds / 60;
-        if (minutes < 60) return "منذ " + minutes + " " + arabicMinutes(minutes);
+        if (minutes < 60) return "منذ " + arabicCount(minutes, "دقيقة", "دقيقتين", "دقايق");
         long hours = minutes / 60;
-        if (hours < 24) return "منذ " + hours + " " + arabicHours(hours);
+        if (hours < 24) return "منذ " + arabicCount(hours, "ساعة", "ساعتين", "ساعات");
         long days = hours / 24;
-        if (days < 30) return "منذ " + days + " " + arabicDays(days);
+        if (days < 30) return "منذ " + arabicCount(days, "يوم", "يومين", "أيام");
         SimpleDateFormat format = new SimpleDateFormat("d MMM yyyy", new Locale("ar"));
         return format.format(new Date(then));
     }
 
-    private static String arabicMinutes(long value) {
-        if (value == 1) return "دقيقة";
-        if (value == 2) return "دقيقتين";
-        if (value <= 10) return "دقايق";
-        return "دقيقة";
+    /**
+     * One, two and many: "منذ دقيقة" and "منذ ساعتين" already carry the number, so prefixing it
+     * again would read "منذ 2 ساعتين".
+     */
+    private static String arabicCount(long value, String one, String two, String many) {
+        if (value == 1) return one;
+        if (value == 2) return two;
+        if (value <= 10) return value + " " + many;
+        return value + " " + one;
     }
 
-    private static String arabicHours(long value) {
-        if (value == 1) return "ساعة";
-        if (value == 2) return "ساعتين";
-        if (value <= 10) return "ساعات";
-        return "ساعة";
-    }
-
-    private static String arabicDays(long value) {
-        if (value == 1) return "يوم";
-        if (value == 2) return "يومين";
-        if (value <= 10) return "أيام";
-        return "يوم";
+    /** A Blogger feed field is an object with a $t inside it; RSS gives a plain string. */
+    private static String textOf(Object value) {
+        if (value instanceof JSONObject) return ((JSONObject) value).optString("$t", "");
+        return value == null ? "" : String.valueOf(value);
     }
 
     private static long parseTime(String value) {
