@@ -1,0 +1,69 @@
+name: Apply the patch list
+
+# Reads queue/patch-list.json from the checkout and applies every entry: check the image against
+# the media gate, then patch that post's first image. No git diffing and no event parsing, because
+# picking "which request is mine" out of a moving main branch is what kept failing.
+
+on:
+  push:
+    paths:
+      - "queue/patch-list.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patch-list
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the image checks
+        run: python -m pip install --quiet pillow
+
+      - name: Apply every entry
+        run: |
+          set -uo pipefail
+          python - <<'PYCODE'
+          import json, subprocess, sys
+
+          entries = json.load(open("queue/patch-list.json"))["patches"]
+          failed = []
+          for entry in entries:
+              post_id, image_url = entry["post_id"], entry["image_url"]
+              print(f"=== {post_id} <- {image_url}", flush=True)
+              gate = subprocess.run([sys.executable, "scripts/media_gate2.py", "--image-url", image_url],
+                                    capture_output=True, text=True)
+              print("gate:", gate.stdout.strip() or gate.stderr.strip(), flush=True)
+              if gate.returncode != 0:
+                  failed.append((post_id, "gate rejected the image"))
+                  continue
+              args = [sys.executable, "scripts/patch_post_image.py", "--post-id", post_id, "--image-url", image_url]
+              if entry.get("caption"):
+                  args += ["--caption", entry["caption"]]
+              if entry.get("alt"):
+                  args += ["--alt", entry["alt"]]
+              patch = subprocess.run(args, capture_output=True, text=True)
+              print("patch:", patch.stdout.strip() or patch.stderr.strip(), flush=True)
+              if patch.returncode != 0:
+                  failed.append((post_id, "patch failed"))
+          print("FAILED:", failed, flush=True)
+          if failed:
+              raise SystemExit(1)
+          PYCODE
