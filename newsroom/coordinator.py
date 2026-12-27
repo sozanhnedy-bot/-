@@ -234,10 +234,19 @@ def slow_note(queue: dict, robot: str, seconds: int, request_id: str | None = No
 
 
 def heartbeat_recent(queue: dict, minutes: int = HEARTBEAT_STALE_MINUTES) -> bool:
-    """فيه جولة طويلة حيّة؟ آخر نبض مسجّل في الطابور قريب."""
+    """فيه جولة طويلة حيّة؟ آخر نبض مسجّل في الطابور قريب.
+
+    لو بعد آخر نبض اتسجل إن الجولة اتلغت أو وقعت أو خلصت، النبض ده مش دليل حياة:
+    الجولة اللي ولّدته انتهت، والتشغيل الجديد لازم يشتغل.
+    """
     now = common.now_utc()
     for entry in reversed(queue.get("log", [])):
-        if str(entry.get("robot")) != "coordinator" or str(entry.get("status")) != "heartbeat":
+        if str(entry.get("robot")) != "coordinator":
+            continue
+        status = str(entry.get("status"))
+        if status in {"cancelled", "failed", "success", "restart"}:
+            return False
+        if status != "heartbeat":
             continue
         moment = common.parse_ts(entry.get("at"))
         if moment is None:
