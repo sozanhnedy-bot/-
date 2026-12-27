@@ -2014,6 +2014,12 @@ public final class EditorActivity extends Activity {
         android.util.Log.i("WorldNewsEditor", "chat order: " + text);
         chatAppendMine(text);
         if (applyTemplateOrder(text)) return;
+        // While a video script is on the table, the next line is either an approval or an edit of
+        // that script - not a new order. A line that names a video starts over.
+        if (pendingVideoScenes != null && !text.toLowerCase(Locale.ROOT).contains("فيديو")) {
+            handlePlanReply(text);
+            return;
+        }
         runOrder(parseOrder(text));
     }
 
@@ -5005,6 +5011,13 @@ public final class EditorActivity extends Activity {
     private boolean videoOrderRunning = false;
     private boolean videoOrderInChat = false;
     private int videoChatPercent = -1;
+    // A plan he has seen and not approved yet: the chat holds it, and his next line either edits it
+    // or approves it. Nothing is rendered before that, which is the whole point of the step.
+    private java.util.List<VideoScene> pendingVideoScenes;
+    private String pendingVideoPlanJson;
+    private String pendingVideoTopic;
+    private int pendingVideoSeconds = 30;
+    private String pendingVideoTone = "normal";
 
     /** One scene of a video order: what the card says, and what the picture shows. */
     private static final class VideoScene {
@@ -5032,8 +5045,13 @@ public final class EditorActivity extends Activity {
         final String tone = (lower.contains("سريع") || lower.contains("fast")) ? "fast"
                 : (lower.contains("هادي") || lower.contains("هادئ") || lower.contains("calm")) ? "calm" : "normal";
         videoOrderRunning = true;
-        chatAppend("بجهّز خطة فيديو " + seconds + " ثانية" + ("fast".equals(tone) ? " بإيقاع سريع" : "calm".equals(tone) ? " بإيقاع هادي" : "") + "…");
-        status("بجهّز خطة الفيديو…");
+        pendingVideoScenes = null;
+        pendingVideoPlanJson = null;
+        pendingVideoSeconds = seconds;
+        pendingVideoTone = tone;
+        pendingVideoTopic = order.text;
+        chatAppend("بكتب السكريبت (" + seconds + " ثانية" + ("fast".equals(tone) ? "، إيقاع سريع" : "calm".equals(tone) ? "، إيقاع هادي" : "") + ")…");
+        status("بكتب سكريبت الفيديو…");
         new Thread(() -> {
             String plan = null;
             String failure = null;
@@ -5047,6 +5065,7 @@ public final class EditorActivity extends Activity {
                 failure = "خطة الفيديو رجعت من غير مشاهد كفاية.";
             }
             final String planFailure = failure;
+            final String planJson = plan;
             if (planFailure != null) {
                 android.util.Log.i("WorldNewsEditor", "video order failed: plan: " + planFailure);
                 runOnUiThread(() -> {
@@ -5057,6 +5076,94 @@ public final class EditorActivity extends Activity {
                 });
                 return;
             }
+            runOnUiThread(() -> showVideoPlan(scenes, planJson, seconds, tone));
+        }).start();
+    }
+
+    /** The script he approves: every scene, its line, and what to type to change it. */
+    private void showVideoPlan(java.util.List<VideoScene> scenes, String planJson, int seconds, String tone) {
+        videoOrderRunning = false;
+        pendingVideoScenes = scenes;
+        pendingVideoPlanJson = planJson;
+        pendingVideoSeconds = seconds;
+        pendingVideoTone = tone;
+        StringBuilder text = new StringBuilder();
+        int total = Math.max(2, Math.min(8, seconds / Math.max(1, scenes.size()))) * scenes.size();
+        text.append("السكريبت (").append(scenes.size()).append(" مشهد، حوالي ").append(total).append(" ثانية):");
+        for (int i = 0; i < scenes.size(); i++) {
+            text.append("\n").append(i + 1).append(") ").append(scenes.get(i).headline);
+            if (!scenes.get(i).caption.isEmpty()) text.append(" — ").append(scenes.get(i).caption);
+        }
+        text.append("\n\nتمام أرندر، أو عدّل بكلامك: «خلّيها ٣٠ ثانية»، «شيل المشهد التاني»، «ابدأ بسطر كود».");
+        chatAppend(text.toString());
+        status("السكريبت جاهز. قولي «تمام» وأرندر.");
+        android.util.Log.i("WorldNewsEditor", "video script ready: scenes=" + scenes.size() + " seconds=" + seconds);
+    }
+
+    /** His next line after the script: approval, or an edit the model applies to the same plan. */
+    private void handlePlanReply(String text) {
+        String lower = text.toLowerCase(Locale.ROOT);
+        boolean approval = lower.contains("تمام") || lower.contains("موافق") || lower.contains("ماشي")
+                || lower.contains("يلا") || lower.contains("رندر") || lower.contains("اعمله")
+                || lower.contains("كده حلو") || lower.contains("حلو كده") || lower.contains("ok");
+        if (approval) {
+            renderPendingPlan();
+            return;
+        }
+        if (videoOrderRunning) {
+            chatAppend("لسه بعدّل. استنى ثانية.");
+            return;
+        }
+        final int seconds = secondsIn(lower) > 0 ? secondsIn(lower) : pendingVideoSeconds;
+        final String tone = (lower.contains("سريع") || lower.contains("fast")) ? "fast"
+                : (lower.contains("هادي") || lower.contains("هادئ") || lower.contains("calm")) ? "calm"
+                : pendingVideoTone;
+        final String instruction = text;
+        final String currentPlan = pendingVideoPlanJson;
+        videoOrderRunning = true;
+        pendingVideoSeconds = seconds;
+        pendingVideoTone = tone;
+        chatAppend("بعدّل السكريبت…");
+        status("بعدّل السكريبت…");
+        new Thread(() -> {
+            String revised = null;
+            String failure = null;
+            try {
+                revised = ChatRouter.reviseVideoPlan(getApplicationContext(), currentPlan, instruction, seconds);
+            } catch (Throwable error) {
+                failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+            }
+            final java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(revised) : null;
+            if (failure == null && (scenes == null || scenes.size() < 2)) failure = "التعديل رجع من غير مشاهد.";
+            final String problem = failure;
+            final String planJson = revised;
+            runOnUiThread(() -> {
+                if (problem != null) {
+                    videoOrderRunning = false;
+                    android.util.Log.i("WorldNewsEditor", "video order failed: edit: " + problem);
+                    chatAppend("مقدرتش أعدّل السكريبت: " + problem);
+                    return;
+                }
+                showVideoPlan(scenes, planJson, seconds, tone);
+            });
+        }).start();
+    }
+
+    /** Approved: the pictures, then the timeline, then the render. */
+    private void renderPendingPlan() {
+        if (pendingVideoScenes == null) return;
+        if (videoOrderRunning) {
+            chatAppend("فيه فيديو بيتعمل دلوقتي. استنى لما يخلص.");
+            return;
+        }
+        final java.util.List<VideoScene> scenes = pendingVideoScenes;
+        final int seconds = pendingVideoSeconds;
+        final String tone = pendingVideoTone;
+        videoOrderRunning = true;
+        pendingVideoScenes = null;
+        pendingVideoPlanJson = null;
+        chatAppend("تمام. بجيب صور المشاهد وأرندر…");
+        new Thread(() -> {
             final java.util.List<Uri> images = new java.util.ArrayList<>();
             String imageFailure = null;
             for (int i = 0; i < scenes.size(); i++) {

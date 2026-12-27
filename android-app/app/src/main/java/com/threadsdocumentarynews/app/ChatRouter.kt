@@ -205,6 +205,34 @@ Request: $subject
         }
     }
 
+    /**
+     * An edit to a plan he has already seen: «خلّيها ٣٠ ثانية», «شيل المشهد التاني», «ابدأ بسطر كود».
+     *
+     * The plan comes back in, his words go in, the same JSON shape comes out. Nothing is rendered
+     * until he approves, so an edit is cheap and can happen as often as he likes.
+     */
+    @JvmStatic
+    fun reviseVideoPlan(context: Context, currentPlan: String, instruction: String, seconds: Int): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            requireReady(context)
+            val prompt = HOUSE_RULES + """
+
+دي خطة فيديو موشن جرافيك حالية:
+$currentPlan
+
+المستخدم عايز يعدّلها، وقال: $instruction
+المدة المطلوبة دلوقتي: حوالي $seconds ثانية.
+
+رجّع الخطة كاملة بعد التعديل، بنفس الشكل بالظبط، من غير أي كلام قبله أو بعده:
+{"title":"عنوان الفيديو","scenes":[{"headline":"...","caption":"...","image":"..."}]}
+لو الطلب مش تعديل على الفيديو، رجّع نفس الخطة زي ما هي.
+"""
+            model().generateContent(prompt).text?.trim().orEmpty().ifEmpty {
+                throw IllegalStateException("Gemini رجع خطة فاضية. جرّب تاني.")
+            }
+        }
+    }
+
     private fun requireReady(context: Context) {
         if (!FirebaseAiSetup.initialize(context.applicationContext)) {
             throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
