@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:15:07Z",
+  "updated_at": "2026-12-27T00:15:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,9 +205,9 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-27T00:15:07Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T00:15:17Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -277,38 +277,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0002.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0002.jpg",
-        "prompt": "A distant explosion illuminates a dark skyline over rolling hills, casting an ominous red glow across smoke.",
-        "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "prompt": "A cracked map under harsh sunlight, toy chess pieces scattered, and a shattered hourglass on stone.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 57524,
+        "bytes": 208453,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "الجيش الإسرائيلي يستهدف رئيس أركان حزب الله في غارة بوسط لبنان وتصعيد ميداني بغزة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-26T23:50:11Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "لون مسطح بلا تفاصيل يغطي 79% من الكادر: كارت نص أو صورة فاضية.",
-          "checks": {
-            "source": true,
-            "fill": false,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-26T23:50:17Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0002.jpg?v=1798329017"
-        }
+        "generated_at": "2026-12-27T00:15:17Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T22:34:55Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
         {
           "at": "2026-12-26T22:34:56Z",
           "robot": "writer",
@@ -542,9 +524,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:15:17Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (203 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T00:15:07Z"
+      "started_at": "2026-12-27T00:15:09Z"
     },
     {
       "request_id": "NR-20261226-0003",
