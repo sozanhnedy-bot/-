@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T10:26:00Z",
+  "updated_at": "2026-12-27T10:26:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1999,8 +1999,8 @@
     {
       "request_id": "NR-20261227-0005",
       "created_at": "2026-12-27T09:10:54Z",
-      "updated_at": "2026-12-27T10:26:00Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T10:26:03Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -2113,9 +2113,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «مواجهة حاسمة في اختبار الكريكيت بين جنوب إفريقيا وإنجلترا بمعقل سنتوريون» (304 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-27T10:26:03Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T10:25:51Z"
+      "started_at": "2026-12-27T10:26:03Z"
     }
   ],
   "log": [
