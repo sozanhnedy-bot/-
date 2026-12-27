@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:01:02Z",
+  "updated_at": "2026-12-27T21:01:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4085,6 +4085,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261227-0012 (المرحلة writer).",
+      "request_id": "NR-20261227-0012"
+    },
+    {
+      "at": "2026-12-27T21:01:05Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261227-0012 في 13 ثانية (كود 0).",
       "request_id": "NR-20261227-0012"
     }
   ]
