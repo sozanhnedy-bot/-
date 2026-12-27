@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T07:36:20Z",
+  "updated_at": "2026-12-27T07:55:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1436,8 +1436,8 @@
     {
       "request_id": "NR-20261227-0002",
       "created_at": "2026-12-27T04:40:56Z",
-      "updated_at": "2026-12-27T07:55:00Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T07:55:54Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -1531,9 +1531,15 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة للكاتب بمحاولات جديدة: المحاولة اللي فاتت رجعت مقال فاضي، والسبب ده مش سبب الخبر نفسه."
+        },
+        {
+          "at": "2026-12-27T07:55:54Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T06:18:36Z"
+      "started_at": "2026-12-27T07:55:54Z"
     },
     {
       "request_id": "NR-20261227-0003",
