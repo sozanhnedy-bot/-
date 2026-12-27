@@ -117,49 +117,14 @@ jobs:
       - name: Upload installable APK artifact
         uses: actions/upload-artifact@v7
         with:
-          name: World-News-v1.6.4-debug
+          name: World-News-debug
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 90
 
-      - name: Publish the APK as a release asset
-        if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
-          TAG="world-news-apk-1.6.4"
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG"               --title "World News 1.6.4 - installable APK"               --notes "Debug build of the World News Android app, installable straight from this page. The bundled FFmpeg engine is built for arm64-v8a devices only; the app states this on screen when the phone cannot export."
-          fi
-          ASSET="World-News-1.6.4-debug.apk"
-          gh release upload "$TAG" "$APK#$ASSET" --clobber
-
-      - name: Verify the published file is the file this build produced
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
-          TAG="world-news-apk-1.6.4"
-          ASSET_URL=$(gh release view "$TAG" --json assets --jq '.assets[0].url')
-          echo "asset api url: $ASSET_URL"
-          BUILT=$(sha256sum "$APK" | cut -d' ' -f1)
-          PUBLISHED=""
-          for attempt in 1 2 3 4 5; do
-            sleep 6
-            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-                 -H "Accept: application/octet-stream" "$ASSET_URL" -o /tmp/published.apk || continue
-            PUBLISHED=$(sha256sum /tmp/published.apk | cut -d' ' -f1)
-            if [ "$BUILT" = "$PUBLISHED" ]; then break; fi
-          done
-          echo "built:     $BUILT"
-          echo "published: $PUBLISHED"
-          if [ "$BUILT" != "$PUBLISHED" ]; then
-            echo "The release asset does not match the APK this build produced."
-            exit 1
-          fi
+      # The debug APK is kept as an artifact and never published. It used to be uploaded to a release
+      # tag fixed at 1.6.4, so that release page held a current build labelled with a version from
+      # eleven days earlier - a second way to hand over the wrong file.
 
       # The release build is what he actually feels: no debuggable flag, no debug overhead. It is
       # built from the same commit as the debug APK above, and its name carries the version and the
@@ -213,3 +178,32 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets | sort_by(.created_at) | reverse | .[].name'
           echo "release asset: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET}"
           echo "sha256: $(sha256sum "$APK" | cut -d' ' -f1)"
+
+      # apk-latest no longer holds an APK. A fixed file name is what let a stale download in his
+      # Downloads folder keep installing an old build, so that tag now carries one text file that
+      # names the current version and its exact link, and nothing installs from the old name.
+      - name: Point apk-latest at this version, as a pointer only
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          APK=android-app/app/build/outputs/apk/release/app-release.apk
+          VERSION=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          SHA=$(git rev-parse --short HEAD)
+          ASSET="world-news-editor-${VERSION}-${SHA}.apk"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/world-news-apk-${VERSION}/${ASSET}"
+          POINTER=/tmp/latest-apk.txt
+          {
+            echo "latest version: ${VERSION}"
+            echo "download: ${URL}"
+            echo "published: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "This release holds a pointer, not an APK. Install from the versioned file above:"
+            echo "its name carries the version, so a file already on the phone cannot be mistaken for it."
+          } > "$POINTER"
+          gh release delete apk-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create apk-latest "$POINTER" \
+            --title "Latest World News APK - pointer" \
+            --notes "This release holds latest-apk.txt, which names the current version and its download link. The APK itself lives in the versioned release, so every download has its version in its name."
+          echo "apk-latest now points at ${URL}"
