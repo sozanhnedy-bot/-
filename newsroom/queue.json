@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:08:52Z",
+  "updated_at": "2026-12-26T23:55:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -205,14 +205,12 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-27T00:08:52Z",
-      "state": "running",
+      "updated_at": "2026-12-27T00:09:30Z",
+      "state": "queued",
       "stage": "illustrator",
-      "attempts": {
-        "illustrator": 1
-      },
-      "next_attempt_at": "2026-12-27T00:08:45Z",
-      "last_error_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 89% من الكادر: كارت نص أو صورة فاضية.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -279,32 +277,80 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0002.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0002.jpg",
-        "prompt": "A distant explosion lights up a ruined cityscape under a dark, tense night sky.",
-        "style": "wide editorial illustration filling the frame, richly detailed, dense texture, many small elements across the whole frame, painterly, muted ink and paper palette, no large empty areas, no flat single-colour regions, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "prompt": "A distant explosion illuminates a dark skyline over rolling hills, casting an ominous red glow across smoke.",
+        "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 94805,
+        "bytes": 57524,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "الجيش الإسرائيلي يستهدف رئيس أركان حزب الله في غارة بوسط لبنان وتصعيد ميداني بغزة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:07:51Z",
+        "generated_at": "2026-12-26T23:50:11Z",
         "gate": {
           "ok": false,
-          "reason_ar": "لون مسطح بلا تفاصيل يغطي 89% من الكادر: كارت نص أو صورة فاضية.",
+          "reason_ar": "لون مسطح بلا تفاصيل يغطي 79% من الكادر: كارت نص أو صورة فاضية.",
           "checks": {
             "source": true,
             "fill": false,
             "watermark": false,
             "size": true
           },
-          "checked_at": "2026-12-27T00:08:15Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0002.jpg?v=1798330094"
+          "checked_at": "2026-12-26T23:50:17Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0002.jpg?v=1798329017"
         }
       },
       "publication": null,
       "events": [
+        {
+          "at": "2026-12-26T22:34:43Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:34:51Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (69 كيلوبايت، كادر 1200x675) بدون نص داخلها."
+        },
+        {
+          "at": "2026-12-26T22:34:55Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:34:56Z",
+          "robot": "writer",
+          "state": "failed",
+          "reason_ar": "اقتباس بدون اسم مصدره: «rtl»، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
+        },
+        {
+          "at": "2026-12-26T22:39:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة تشغيل يدوية بعد إصلاح فحص الاقتباس (اسم الموقع بين علامتي تنصيص مش اقتباس)."
+        },
+        {
+          "at": "2026-12-26T22:41:13Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:41:25Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب سلّم مقال «غارة إسرائيلية تستهدف مسؤولاً عسكرياً كبيراً في لبنان واحتجاجات مطار بيروت» (395 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-26T22:41:27Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
         {
           "at": "2026-12-26T22:41:35Z",
           "robot": "illustrator",
@@ -498,62 +544,20 @@
           "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: لون مسطح بلا تفاصيل يغطي 79% من الكادر: كارت نص أو صورة فاضية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
         },
         {
-          "at": "2026-12-27T00:06:00Z",
+          "at": "2026-12-27T00:09:30Z",
           "robot": "coordinator",
           "state": "queued",
-          "reason_ar": "إعادة للرسّام بعد تحسين التوليد: قص علامة الخدمة، بذرة مختلفة لكل محاولة، وتفاصيل أكتر في الكادر."
-        },
-        {
-          "at": "2026-12-27T00:07:43Z",
-          "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
-        },
-        {
-          "at": "2026-12-27T00:07:51Z",
-          "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "الرسّام ولّد صورة الغلاف (92 كيلوبايت، كادر 1200x675) بدون نص داخلها."
-        },
-        {
-          "at": "2026-12-27T00:07:53Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
-        {
-          "at": "2026-12-27T00:07:55Z",
-          "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
-        },
-        {
-          "at": "2026-12-27T00:07:57Z",
-          "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
-        },
-        {
-          "at": "2026-12-27T00:08:15Z",
-          "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 89% من الكادر: كارت نص أو صورة فاضية. (محاولة 1: إعادة بعد 30 ثانية)"
-        },
-        {
-          "at": "2026-12-27T00:08:52Z",
-          "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "reason_ar": "إعادة للرسّام بعد تفتيح الصورة وزيادة التباين عشان تعدّي فحص اللون المسطح في البوابة."
         }
       ],
-      "started_at": "2026-12-27T00:08:52Z"
+      "started_at": "2026-12-26T23:50:16Z"
     },
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:08:49Z",
+      "updated_at": "2026-12-27T00:09:30Z",
       "state": "queued",
-      "stage": "editor",
+      "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -622,20 +626,50 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0003.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0003.jpg",
-        "prompt": "Magical castle illuminated by glowing wands under a starry night sky, casting a warm mysterious light",
-        "style": "wide editorial illustration filling the frame, richly detailed, dense texture, many small elements across the whole frame, painterly, muted ink and paper palette, no large empty areas, no flat single-colour regions, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "prompt": "A glowing magic wand pointing at a dark television screen casting colorful light in a dim room.",
+        "style": "wide editorial illustration filling the frame, painterly, atmospheric, muted ink and paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 119400,
+        "bytes": 64134,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:08:49Z"
+        "generated_at": "2026-12-26T23:54:46Z",
+        "gate": {
+          "ok": false,
+          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2026-12-26T23:54:52Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798329292"
+        }
       },
       "publication": null,
       "events": [
+        {
+          "at": "2026-12-26T21:36:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب سلّم مقال «انطلاق عرض مسلسل هاري بوتر الجديد وسط آراء متباينة» (354 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-26T21:36:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-26T22:34:26Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
         {
           "at": "2026-12-26T22:34:58Z",
           "robot": "illustrator",
@@ -859,30 +893,18 @@
           "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
         },
         {
-          "at": "2026-12-27T00:06:00Z",
+          "at": "2026-12-27T00:09:30Z",
           "robot": "coordinator",
           "state": "queued",
-          "reason_ar": "إعادة للرسّام بعد تحسين التوليد: قص علامة الخدمة، بذرة مختلفة لكل محاولة، وتفاصيل أكتر في الكادر."
-        },
-        {
-          "at": "2026-12-27T00:08:17Z",
-          "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
-        },
-        {
-          "at": "2026-12-27T00:08:49Z",
-          "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "الرسّام ولّد صورة الغلاف (116 كيلوبايت، كادر 1200x675) بدون نص داخلها."
+          "reason_ar": "إعادة للرسّام بعد تفتيح الصورة وزيادة التباين عشان تعدّي فحص اللون المسطح في البوابة."
         }
       ],
-      "started_at": "2026-12-27T00:08:19Z"
+      "started_at": "2026-12-26T23:54:52Z"
     },
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:06:00Z",
+      "updated_at": "2026-12-27T00:09:30Z",
       "state": "queued",
       "stage": "illustrator",
       "attempts": {},
@@ -1160,10 +1182,10 @@
           "reason_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 65% من الكادر: كارت نص أو صورة فاضية. (محاولة 2: إعادة بعد 120 ثانية)"
         },
         {
-          "at": "2026-12-27T00:06:00Z",
+          "at": "2026-12-27T00:09:30Z",
           "robot": "coordinator",
           "state": "queued",
-          "reason_ar": "إعادة للرسّام بعد تحسين التوليد: قص علامة الخدمة، بذرة مختلفة لكل محاولة، وتفاصيل أكتر في الكادر."
+          "reason_ar": "إعادة للرسّام بعد تفتيح الصورة وزيادة التباين عشان تعدّي فحص اللون المسطح في البوابة."
         }
       ],
       "started_at": "2026-12-26T23:55:56Z"
