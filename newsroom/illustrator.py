@@ -23,10 +23,10 @@ WIDTH = 1200
 HEIGHT = 675
 ENDPOINT = "https://image.pollinations.ai/prompt/"
 GEMINI_IMAGE_MODEL = (os.environ.get("GEMINI_IMAGE_MODEL") or "gemini-2.5-flash-image").strip()
-STYLE = ("wide editorial illustration filling the frame, richly detailed, dense texture, many small "
-         "elements across the whole frame, painterly, muted ink and paper palette, no large empty "
-         "areas, no flat single-colour regions, no text, no letters, no numbers, no signage, "
-         "no logos, no watermark, no faces, no people")
+STYLE = ("wide editorial illustration filling the frame, bright daylight scene, high contrast, "
+         "colourful, richly detailed, dense texture, many small elements across the whole frame, "
+         "painterly, no large empty areas, no flat single-colour regions, no night scene, "
+         "no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people")
 CAPTION = ("صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، "
            "واستُخدمت لتغطية الخبر فقط.")
 CREDIT = "الصورة: توليد آلي"
@@ -39,7 +39,9 @@ SCENE_SYSTEM = (
 SCENE_PROMPT = (
     "Turn this Arabic headline into one short English scene description (maximum 18 words) for a "
     "symbolic editorial illustration.\n"
-    "Rules: describe places, objects, light and atmosphere; never name a person and never describe "
+    "Rules: describe places, objects, light and atmosphere in daylight with strong contrast and "
+    "several distinct elements; never a night scene and never one huge dark or empty area; "
+    "never name a person and never describe "
     "a face; never include text, letters, numbers, logos or signage; do not show bodies, blood or "
     "graphic violence; do not claim to show the actual event.\n"
     "Headline: {title}\n"
@@ -146,12 +148,20 @@ def tidy_image(payload: bytes) -> bytes:
 
     from PIL import Image
 
+    from PIL import ImageEnhance, ImageOps
+
     image = Image.open(io.BytesIO(payload)).convert("RGB")
     width, height = image.size
-    cropped = image.crop((0, 0, width, max(1, int(height * 0.92))))
+    # قص شريط العلامة المائية من تحت، وشريط الحواف من فوق
+    cropped = image.crop((0, int(height * 0.05), width, max(1, int(height * 0.92))))
     resized = cropped.resize((WIDTH, HEIGHT), Image.LANCZOS)
+    # الصور الليلية الغامقة بتتحسب «لون مسطح» في البوابة، فبنفتّحها ونزوّد التباين
+    # بدل ما نرفض صورة كويسة.
+    bright = ImageOps.autocontrast(resized, cutoff=1)
+    bright = ImageEnhance.Brightness(bright).enhance(1.35)
+    bright = ImageEnhance.Contrast(bright).enhance(1.15)
     buffer = io.BytesIO()
-    resized.save(buffer, "JPEG", quality=92)
+    bright.save(buffer, "JPEG", quality=92)
     return buffer.getvalue()
 
 
