@@ -23,6 +23,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -239,6 +240,33 @@ def download(url: str, destination: Path, attempts: int = 4) -> bool:
     return False
 
 
+def normalize(path: Path) -> None:
+    """يمرّر الصورة على سكربت التنضيف: قص العلامة، ختم EXIF، وإخراج 1200×675.
+
+    الخدمة المجانية بترجّع أحيانًا 1024×576، والبوابة المشتركة (tools/media_gate2.py)
+    بترفض أي حاجة أصغر من 1200×675. التنضيف بيضمن المقاس بدل ما نستنى الخدمة.
+    """
+    script = ROOT / "scripts" / "normalize_illustration.py"
+    if not script.is_file():
+        note("normalize_illustration.py مش موجود؛ الصورة هتفضل بمقاس الخدمة")
+        return
+    tmp = path.with_suffix(".normalized.jpg")
+    try:
+        done = subprocess.run([sys.executable, str(script), "--input", str(path),
+                               "--output", str(tmp)], cwd=str(ROOT),
+                              capture_output=True, text=True, timeout=120)
+        if done.returncode == 0 and tmp.is_file() and tmp.stat().st_size > 8192:
+            tmp.replace(path)
+            note(f"normalized {path.name} to 1200x675")
+            return
+        note(f"normalize failed for {path.name}: {(done.stderr or done.stdout or '')[:160]}")
+    except Exception as exc:  # noqa: BLE001 - التنضيف مش سبب كافٍ لضياع الصورة
+        note(f"normalize failed for {path.name}: {type(exc).__name__}")
+    finally:
+        if tmp.is_file():
+            tmp.unlink(missing_ok=True)
+
+
 def generate_for_item(item: dict) -> bool:
     """Draw one illustration for this story and record it on the item.
 
@@ -253,6 +281,7 @@ def generate_for_item(item: dict) -> bool:
     source_url = image_url_for(prompt, seed_for(item))
     if not download(source_url, ROOT / relative):
         return False
+    normalize(ROOT / relative)
     item.update({
         "image_url": relative,
         "image_rights_status": RIGHTS_STATUS,
