@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-27T07:11:12Z",
-  "attempted_at": "2026-12-27T07:11:12Z",
-  "run_id": "52073261819",
-  "run_number": "178",
-  "event": "workflow_run",
+  "run_at": "2026-12-27T11:56:22Z",
+  "attempted_at": "2026-12-27T11:56:22Z",
+  "run_id": "52104671196",
+  "run_number": "179",
+  "event": "schedule",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
   "trend_note": "الرادار لم ينتج ملفًا حديثًا",
@@ -14,8 +14,7 @@
     "مستبعد: موضوع رياضة — الكلمة المطابقة: «لاعب»": 1,
     "رُفض في الفحص من قبل": 1,
     "نُشر أو كُتب عنه من قبل": 4,
-    "لا يرقى إلى الحد الوثائقي (0 من 2 كلمات وثائقية)": 1,
-    "أقدم من 36 ساعة": 20
+    "أقدم من 36 ساعة": 21
   },
   "gate": {
     "passed": false,
@@ -39,19 +38,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-25T22:55:58Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-26T02:20:01Z",
       "topic_id": null,
@@ -184,6 +170,19 @@
     },
     {
       "at": "2026-12-27T07:11:12Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-27T11:56:22Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
