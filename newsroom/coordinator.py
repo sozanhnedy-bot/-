@@ -17,6 +17,7 @@ STALE_RUNNING_SECONDS = 900
 RADAR_COOLDOWN_SECONDS = 1200
 SOON_RETRY_SECONDS = 420
 MAX_IDLE_SLEEP_SECONDS = 1500
+DAILY_REPORT_MAX_AGE_HOURS = 20
 ROBOTS = {
     common.STAGE_WRITER: "writer",
     common.STAGE_ILLUSTRATOR: "illustrator",
@@ -179,6 +180,7 @@ def main() -> int:
         print(summary(common.load_queue()))
         return 0
 
+    maybe_daily_report()
     queue = common.load_queue()
     before = str(queue.get("updated_at") or "")
     final = run_pass(queue, max(1, args.max_steps))
@@ -222,6 +224,26 @@ def main() -> int:
             print(f"[coordinator] لسه فاضي: جولة جديدة بعد شوية: {'تم' if pushed else 'مش ممكن'}",
                   flush=True)
     return 0
+
+
+def maybe_daily_report() -> None:
+    """التقرير اليومي كان بيعتمد على cron مش مضمون؛ لو التقرير قديم بنشغّله من هنا."""
+    path = common.ROOT / "data" / "newsroom-status.json"
+    age_hours = None
+    if path.is_file():
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            moment = common.parse_ts(payload.get("generated_at"))
+            if moment is not None:
+                age_hours = (common.now_utc() - moment).total_seconds() / 3600
+        except ValueError:
+            age_hours = None
+    if age_hours is not None and age_hours < DAILY_REPORT_MAX_AGE_HOURS:
+        return
+    pushed = common.dispatch_workflow("newsroom-daily-report.yml")
+    shown = "مش معروف" if age_hours is None else f"{age_hours:.0f} ساعة"
+    print(f"[coordinator] تقرير الحالة قديم ({shown}): تشغيل التقرير: {'تم' if pushed else 'مش ممكن'}",
+          flush=True)
 
 
 def radar_wait_seconds(queue: dict) -> int | None:
