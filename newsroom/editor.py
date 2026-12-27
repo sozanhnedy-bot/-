@@ -122,14 +122,16 @@ def check_quotes(item: dict) -> None:
             # رابط بين علامتي تنصيص مش اقتباس كلام
             if "http" in text.lower() or "www." in text.lower() or text.count("/") >= 2:
                 continue
-            # كلمة واحدة بين علامتي تنصيص اسم أو مصطلح، مش اقتباس كلام
-            if len(text_norm.split()) <= 1:
-                continue
             # اسم موقع لاتيني قصير («RTL» أو «BBC») مش اقتباس كلام
             if not re.search(r"[\u0600-\u06FF]", text) and len(text_norm.split()) <= 3:
                 continue
             if text_norm and len(text_norm.split()) <= 3 and any(
                     text_norm in name for name in normalized_names if name):
+                continue
+            # اسم جهة أو علامة بين علامتي تنصيص («سكاي سبورت»، «مصراوي») مش اقتباس كلام:
+            # كلمتين أو أقل مش جملة تُنقل، والمصدر بيتسمى بالعربي بينما اسمه في القائمة
+            # ممكن يكون لاتيني، فما ينفعش نقارن الاسم بالحرف.
+            if text_norm and len(text_norm.split()) <= 2:
                 continue
             if len(text) > MAX_QUOTE_CHARS:
                 raise common.Rejection(f"اقتباس أطول من سطر ({len(text)} حرف): «{text[:60]}»، فرجع للكاتب.",
