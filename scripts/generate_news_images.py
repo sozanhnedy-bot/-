@@ -43,8 +43,10 @@ CAPTION = (
     "واستُخدمت لتغطية الخبر فقط."
 )
 RIGHTS_STATUS = "ai_generated"
-WIDTH = 1024
-HEIGHT = 576
+# البوابة المشتركة (tools/media_gate2.py) بتشترط 1200×675 على الأقل، فبنطلب المقاس
+# ده من الخدمة. لو الخدمة رجّعت أصغر، شغّل الصورة على scripts/normalize_illustration.py.
+WIDTH = 1200
+HEIGHT = 675
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 MIN_IMAGE_BYTES = 8 * 1024
 ALLOWED_STATUSES = {
