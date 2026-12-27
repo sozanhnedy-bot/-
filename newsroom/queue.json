@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T07:15:48Z",
+  "updated_at": "2026-12-27T07:35:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1694,6 +1694,65 @@
         }
       ],
       "started_at": "2026-12-27T06:19:20Z"
+    },
+    {
+      "request_id": "NR-20261227-0004",
+      "created_at": "2026-12-27T07:35:50Z",
+      "updated_at": "2026-12-27T07:35:50Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "أزمة «القلابات» تفاقم التوتر بين السودان وإثيوبيا",
+        "primary_url": "https://www.alarabiya.net/arab-and-world/sudan/2026/12/27/%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D9%8A%D9%88%D8%AB%D9%82-%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D8%A7%D9%81-%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA-%D9%84%D9%84%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-27T07:20:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/sudan/2026/12/27/%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A-%D9%8A%D9%88%D8%AB%D9%82-%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D8%A7%D9%81-%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA-%D9%84%D9%84%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D8%B3%D8%B1%D9%8A%D8%B9",
+            "summary": "الجيش السوداني يوثق ضرب مركبات للدعم السريع قادمة من إثيوبيا",
+            "published_at": "2026-12-27T07:20:00Z"
+          },
+          {
+            "name": "الجزيرة نت",
+            "url": "https://www.aljazeera.net/news/2026/12/26/%D9%84%D9%8A%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%83%D8%AB%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9-%D9%86%D8%AA-%D8%AA%D9%83%D8%B4%D9%81",
+            "summary": "ليلة المسيّرات الكثيفة.. الجزيرة نت تكشف خفايا المعارك على حدود السودان وإثيوبيا",
+            "published_at": "2026-12-27T07:20:00Z"
+          },
+          {
+            "name": "CNN Arabic",
+            "url": "https://arabic.cnn.com/middle-east/article/2026/12/27/us-statement-saf-positions-gedaref-blue-nile-states-attacks-sudan",
+            "summary": "الخارجية الأمريكية تعلق على هجمات الدعم السريع الأخيرة في السودان",
+            "published_at": "2026-12-27T07:20:00Z"
+          }
+        ],
+        "cluster_size": 4,
+        "source_mode": "trend",
+        "trend": {
+          "title": "القلابات",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "200+",
+          "appeared_at": "2026-12-27T07:20:00Z"
+        },
+        "picked_at": "2026-12-27T07:35:50Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T07:35:50Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «القلابات» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T07:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -2009,6 +2068,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T07:35:50Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0004: الرادار طلب خبرًا من ترند «القلابات» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T07:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0004"
     }
   ]
 }
