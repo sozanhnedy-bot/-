@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:41:57Z",
+  "updated_at": "2026-12-27T15:41:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2694,12 +2694,14 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-27T15:41:57Z",
-      "state": "running",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "updated_at": "2026-12-27T15:41:59Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-27T15:42:29Z",
+      "last_error_ar": "اقتباس بدون اسم مصدره: «مصراوي»، فرجع للكاتب.",
       "topic": {
         "title": "بعد 25 عاماً على طرح العملة الأوروبية الموحدة... ألمانيا أكبر المستفيدين من اليورو",
         "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%A7%D9%84%D9%8A%D9%88%D8%B1%D9%88-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A8%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1/7670391",
@@ -2814,9 +2816,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-27T15:41:59Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اقتباس بدون اسم مصدره: «مصراوي»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-27T15:41:57Z"
+      "started_at": "2026-12-27T15:41:59Z"
     }
   ],
   "log": [
