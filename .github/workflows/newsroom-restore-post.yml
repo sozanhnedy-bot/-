@@ -1,0 +1,57 @@
+name: Newsroom · إرجاع بوست
+
+# يرجّع محتوى بوست منشور من نسخته المحفوظة في newsroom/queue.json (المقال + الصورة + الليبل).
+# اتعمل بعد ما محرر البلوجر كتب محتوى خبر تاني جوّا بوست بتاعنا بالغلط.
+# مش بيمس العنوان ولا الليبل ولا حالة النشر: PATCH على content بس، وبيتحقق بعد الكتابة.
+# له مجموعة انتظار خاصة به، عشان يشتغل فورًا ومش يستنى جولة المنسّق الطويلة.
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "كود الشغلانة، مثل NR-20261227-0003"
+        required: true
+        type: string
+      dry_run:
+        description: "true = اعرض الفرق بس من غير كتابة"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsroom-restore
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+        timeout-minutes: 5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: أرجّع المحتوى الأصلي
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            python -m newsroom.restore_post --request-id "${REQUEST_ID}" --dry-run
+          else
+            python -m newsroom.restore_post --request-id "${REQUEST_ID}"
+          fi
