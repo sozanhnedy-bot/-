@@ -25,6 +25,8 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+        # خطوة السحب بتعلّق أحيانًا على GitHub؛ بعد ٥ دقايق تتقفل بدل ما تقفل الغرفة كلها
+        timeout-minutes: 5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
