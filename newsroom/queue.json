@@ -205,14 +205,12 @@
     {
       "request_id": "NR-20261226-0002",
       "created_at": "2026-12-26T21:15:36Z",
-      "updated_at": "2026-12-27T00:20:14Z",
-      "state": "blocked",
-      "stage": "publisher",
-      "attempts": {
-        "illustrator": 2
-      },
-      "next_attempt_at": "2026-12-27T00:50:14Z",
-      "last_error_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية.",
+      "updated_at": "2026-12-27T00:40:00Z",
+      "state": "queued",
+      "stage": "illustrator",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
         "primary_url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
@@ -544,6 +542,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
+        },
+        {
+          "at": "2026-12-27T00:40:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للرسّام بعد ربط التنضيف بسكربت الريبو normalize_illustration (قص + ختم الملف) اللي البوابة بتطلبه."
         }
       ],
       "started_at": "2026-12-27T00:20:14Z"
@@ -551,14 +555,12 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:24:25Z",
-      "state": "blocked",
-      "stage": "publisher",
-      "attempts": {
-        "illustrator": 2
-      },
-      "next_attempt_at": "2026-12-27T00:54:25Z",
-      "last_error_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية.",
+      "updated_at": "2026-12-27T00:40:00Z",
+      "state": "queued",
+      "stage": "illustrator",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -889,6 +891,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
+        },
+        {
+          "at": "2026-12-27T00:40:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للرسّام بعد ربط التنضيف بسكربت الريبو normalize_illustration (قص + ختم الملف) اللي البوابة بتطلبه."
         }
       ],
       "started_at": "2026-12-27T00:24:24Z"
@@ -896,14 +904,12 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:25:45Z",
-      "state": "blocked",
-      "stage": "publisher",
-      "attempts": {
-        "illustrator": 2
-      },
-      "next_attempt_at": "2026-12-27T00:55:45Z",
-      "last_error_ar": "الصورة اترفضت من بوابة الميديا مرتين: لون مسطح بلا تفاصيل يغطي 76% من الكادر: كارت نص أو صورة فاضية. محتاجة مراجعة بشرية.",
+      "updated_at": "2026-12-27T00:40:00Z",
+      "state": "queued",
+      "stage": "illustrator",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "دولة التلاوة",
         "primary_url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
@@ -1234,6 +1240,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: لون مسطح بلا تفاصيل يغطي 76% من الكادر: كارت نص أو صورة فاضية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
+        },
+        {
+          "at": "2026-12-27T00:40:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للرسّام بعد ربط التنضيف بسكربت الريبو normalize_illustration (قص + ختم الملف) اللي البوابة بتطلبه."
         }
       ],
       "started_at": "2026-12-27T00:25:45Z"
