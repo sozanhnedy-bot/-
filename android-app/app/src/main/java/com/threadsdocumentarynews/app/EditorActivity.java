@@ -382,6 +382,24 @@ public final class EditorActivity extends Activity {
         editorButton.setContentDescription("افتح المحرر");
         editorButton.setOnClickListener(v -> startActivity(new Intent(this, EditorActivity.class)));
         bar.addView(editorButton, new LinearLayout.LayoutParams(dp(92), dp(40)));
+
+        // The panel sits beside «المحرر» and is drawn the same way: same outline, same height,
+        // same muted label. The launcher lands straight on this screen, so the tools grid on the
+        // home screen is never drawn for a normal tap and this button is the only way into it.
+        TextView panelButton = new TextView(this);
+        panelButton.setText("لوحة التحكم");
+        panelButton.setTextColor(MUTED);
+        panelButton.setTextSize(13);
+        panelButton.setGravity(Gravity.CENTER);
+        panelButton.setSingleLine(true);
+        panelButton.setContentDescription("افتح لوحة التحكم");
+        GradientDrawable panelEdge = round(0x00000000, 9);
+        panelEdge.setStroke(dp(1), 0x66FFFFFF);
+        panelButton.setBackground(panelEdge);
+        panelButton.setOnClickListener(v -> openControlPanelFromChat());
+        LinearLayout.LayoutParams panelParams = new LinearLayout.LayoutParams(dp(104), dp(40));
+        panelParams.setMargins(0, 0, dp(8), 0);
+        bar.addView(panelButton, panelParams);
         column.addView(bar, new LinearLayout.LayoutParams(-1, -2));
 
         // The thread fills everything between the title and the field, and the hint sits in the
@@ -398,7 +416,7 @@ public final class EditorActivity extends Activity {
         threadArea.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
 
         chatEmptyHint = new TextView(this);
-        chatEmptyHint.setText("اكتب طلبك تحت: صورة، سكريبت، أو بوست.");
+        chatEmptyHint.setText("اكتب اللي عايزه بأي صيغة، وأنا أرد عليك.");
         chatEmptyHint.setTextColor(MUTED);
         chatEmptyHint.setTextSize(15);
         chatEmptyHint.setGravity(Gravity.CENTER);
@@ -413,7 +431,7 @@ public final class EditorActivity extends Activity {
         inputRow.setGravity(Gravity.CENTER_VERTICAL);
         final android.widget.EditText field = new android.widget.EditText(this);
         chatFieldRef = field;
-        field.setHint("اعمل لي صورة…");
+        field.setHint("اكتب رسالتك…");
         field.setTextColor(WHITE);
         field.setHintTextColor(MUTED);
         field.setTextSize(16);
@@ -477,6 +495,16 @@ public final class EditorActivity extends Activity {
     private void openChatScreen() {
         startActivity(new Intent(this, EditorActivity.class).putExtra("chatOnly", true));
         finish();
+    }
+
+    /** The control panel, opened from the chat's own top bar. */
+    private void openControlPanelFromChat() {
+        try {
+            startActivity(new Intent(this, ControlPanelActivity.class));
+        } catch (Exception error) {
+            android.widget.Toast.makeText(this, "مقدرتش أفتح لوحة التحكم. جرّب تاني بعد شوية.",
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 
     /** Pictures made on the chat screen become the editor's last clips the moment it opens. */
@@ -5677,3 +5705,4 @@ public final class EditorActivity extends Activity {
         }
     }
                                                                   }
+
