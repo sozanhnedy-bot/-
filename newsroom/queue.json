@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:19:57Z",
+  "updated_at": "2026-12-27T19:26:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3075,9 +3075,9 @@
     {
       "request_id": "NR-20261227-0011",
       "created_at": "2026-12-27T19:18:26Z",
-      "updated_at": "2026-12-27T19:19:57Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-27T19:26:01Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 1
       },
@@ -3158,9 +3158,30 @@
         "alt": "أزمة مشادة وزير النقل ونائب قنا تتفاعل.. وساويرس يدخل على الخط",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T19:19:50Z"
+        "generated_at": "2026-12-27T19:19:50Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-27T19:26:01Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0011.jpg?v=1798399560",
+          "script": "scripts/media_gate2.py",
+          "fallback_from": "tools/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "4818129989945579614",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_585.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2026-12-27T21:26:01+02:00"
+      },
       "events": [
         {
           "at": "2026-12-27T19:18:26Z",
@@ -3245,9 +3266,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T19:26:01Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_585.html"
         }
       ],
-      "started_at": "2026-12-27T19:19:57Z"
+      "started_at": "2026-12-27T19:19:58Z"
     }
   ],
   "log": [
@@ -3882,6 +3909,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261227-0011: الرادار طلب خبرًا من ترند «كامل الوزير» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T19:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0011"
+    },
+    {
+      "at": "2026-12-27T19:26:01Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261227-0011 على البلوجر.",
       "request_id": "NR-20261227-0011"
     }
   ]
