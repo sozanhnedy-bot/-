@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T01:08:28Z",
+  "updated_at": "2026-12-27T01:08:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -556,14 +556,14 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T01:08:28Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T01:08:39Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 2
       },
-      "next_attempt_at": "2026-12-27T00:48:28Z",
-      "last_error_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 61% من الكادر: كارت نص أو صورة فاضية.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -629,38 +629,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0003.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0003.jpg",
-        "prompt": "Bright daylight streams over an open antique book, a glowing magic wand, and scattered theatrical masks.",
+        "prompt": "Bright daylight illuminates a weathered spellbook on a wooden desk, surrounded by glowing magic wands, sharp contrasting shadows, and scattered floating quills.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 104915,
+        "bytes": 123655,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:45:28Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "لون مسطح بلا تفاصيل يغطي 61% من الكادر: كارت نص أو صورة فاضية.",
-          "checks": {
-            "source": true,
-            "fill": false,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-27T00:46:28Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798332388"
-        }
+        "generated_at": "2026-12-27T01:08:39Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T23:51:25Z",
-          "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. (محاولة 2: إعادة بعد 120 ثانية)"
-        },
         {
           "at": "2026-12-26T23:54:37Z",
           "robot": "illustrator",
@@ -894,9 +876,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T01:08:39Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (120 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T01:08:28Z"
+      "started_at": "2026-12-27T01:08:31Z"
     },
     {
       "request_id": "NR-20261226-0004",
