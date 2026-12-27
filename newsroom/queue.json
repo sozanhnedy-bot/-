@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:18:37Z",
+  "updated_at": "2026-12-27T00:18:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,8 +896,8 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:09:30Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T00:18:39Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -1178,9 +1178,15 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة للرسّام بعد تفتيح الصورة وزيادة التباين عشان تعدّي فحص اللون المسطح في البوابة."
+        },
+        {
+          "at": "2026-12-27T00:18:39Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-26T23:55:56Z"
+      "started_at": "2026-12-27T00:18:39Z"
     }
   ],
   "log": [
