@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:04:56Z",
+  "updated_at": "2026-12-27T21:04:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3284,14 +3284,14 @@
     {
       "request_id": "NR-20261227-0012",
       "created_at": "2026-12-27T21:00:44Z",
-      "updated_at": "2026-12-27T21:04:56Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-27T21:04:58Z",
+      "state": "blocked",
+      "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-28T03:04:58Z",
+      "last_error_ar": "اقتباس بدون اسم مصدره: «سكاي سبورت»، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "نادي أرسنال",
         "primary_url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%81%D9%8A-%D9%85%D9%88%D9%82%D9%81-%D9%81%D9%8A%D9%86%D9%8A%D8%B3%D9%8A%D9%88%D8%B3--%D8%A7%D9%93%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%88%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3-%D8%B3%D8%A7%D9%86-%D8%AC%D9%8A%D8%B1%D9%85%D8%A7%D9%86-%D9%8A%D8%AC%D9%87%D8%B2%D8%A7%D9%86-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%85%D8%AF%D9%88%D9%8A%D8%A9-%D9%84%D8%B1%D9%8A%D8%A7%D9%84-%D9%85%D8%AF%D8%B1%D9%8A%D8%AF/blte30fae6d912b94e5",
@@ -3478,9 +3478,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-27T21:04:58Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "اقتباس بدون اسم مصدره: «سكاي سبورت»، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-27T21:04:56Z"
+      "started_at": "2026-12-27T21:04:58Z"
     }
   ],
   "log": [
@@ -4303,6 +4309,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261227-0012 (المرحلة editor).",
+      "request_id": "NR-20261227-0012"
+    },
+    {
+      "at": "2026-12-27T21:04:58Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261227-0012 في 0 ثانية (كود 1).",
       "request_id": "NR-20261227-0012"
     }
   ]
