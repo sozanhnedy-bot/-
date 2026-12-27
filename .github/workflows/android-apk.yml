@@ -146,7 +146,7 @@ jobs:
           echo "the release APK is signed and not debuggable"
 
       - name: Publish the release APK with its version and commit in the name
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -183,7 +183,7 @@ jobs:
       # Downloads folder keep installing an old build, so that tag now carries one text file that
       # names the current version and its exact link, and nothing installs from the old name.
       - name: Point apk-latest at this version, as a pointer only
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
