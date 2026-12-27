@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T17:37:00Z",
+  "updated_at": "2026-12-27T17:56:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2907,6 +2907,65 @@
         }
       ],
       "started_at": "2026-12-27T15:54:00Z"
+    },
+    {
+      "request_id": "NR-20261227-0010",
+      "created_at": "2026-12-27T17:56:29Z",
+      "updated_at": "2026-12-27T17:56:29Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "الأهرام ضد الزمالك",
+        "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%8A%D8%B5%D9%84-%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AC%D9%88%D9%8A-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D9%81%D9%89-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A/7670810",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-27T17:20:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/27/%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%8A%D8%B5%D9%84-%D9%85%D9%84%D8%B9%D8%A8-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%AC%D9%88%D9%8A-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D9%81%D9%89-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A/7670810",
+            "summary": "الزمالك يصل ملعب الدفاع الجوي استعدادا لمواجهة بيراميدز فى الدوري",
+            "published_at": "2026-12-27T17:20:00Z"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "url": "https://aawsat.com/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/5357060-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%8A%D8%AA%D8%AD%D8%AF%D9%89-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D9%84%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%A2%D9%85%D8%A7%D9%84%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D9%82%D8%A8",
+            "summary": "الدوري المصري: الزمالك يتحدى بيراميدز لإنقاذ آماله في اللقب",
+            "published_at": "2026-12-27T17:20:00Z"
+          },
+          {
+            "name": "يلاكورة",
+            "url": "https://www.yallakora.com/egyptian-league/3031/news/579822/%D8%A8%D9%8A%D9%86-%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83-%D9%88%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87-%D9%87%D9%84-%D9%8A%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF-%D9%86%D8%A7%D8%B5%D8%B1-%D9%85%D9%86%D8%B3%D9%8A-%D8%B0%D8%A7%D9%83%D8%B1%D8%AA%D9%87-%D8%A7%D9%84%D8%AA%D9%87%D8%AF%D9%8A%D9%81%D9%8A%D8%A9-%D8%A3%D9%85%D8%A7%D9%85-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-",
+            "summary": "بين إنقاذ الزمالك والبحث عن نفسه.. هل يستعيد ناصر منسي ذاكرته التهديفية أمام بيراميدز؟",
+            "published_at": "2026-12-27T17:20:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "الأهرام ضد الزمالك",
+          "rank": 2,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "2000+",
+          "appeared_at": "2026-12-27T17:20:00Z"
+        },
+        "picked_at": "2026-12-27T17:56:29Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T17:56:29Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «الأهرام ضد الزمالك» (ترتيب 2 في google_trends_sa، ظهر 2026-12-27T17:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -3503,6 +3562,13 @@
       "robot": "coordinator",
       "status": "cancelled",
       "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
+    },
+    {
+      "at": "2026-12-27T17:56:29Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0010: الرادار طلب خبرًا من ترند «الأهرام ضد الزمالك» (ترتيب 2 في google_trends_sa، ظهر 2026-12-27T17:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0010"
     }
   ]
 }
