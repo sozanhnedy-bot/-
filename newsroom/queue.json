@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T09:11:12Z",
+  "updated_at": "2026-12-27T09:12:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1999,14 +1999,14 @@
     {
       "request_id": "NR-20261227-0005",
       "created_at": "2026-12-27T09:10:54Z",
-      "updated_at": "2026-12-27T09:11:12Z",
+      "updated_at": "2026-12-27T09:12:25Z",
       "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2026-12-27T09:11:42Z",
-      "last_error_ar": "اسم المصدر «Cricinfo» مش مذكور في نص المقال، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-27T09:14:25Z",
+      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب.",
       "topic": {
         "title": "dane paterson",
         "primary_url": "https://www.bbc.com/sport/cricket/live/ckg8d7m3z8nt",
@@ -2066,9 +2066,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اسم المصدر «Cricinfo» مش مذكور في نص المقال، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-27T09:12:08Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-27T09:12:25Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-27T09:10:59Z"
+      "started_at": "2026-12-27T09:12:08Z"
     }
   ],
   "log": [
