@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:22:15Z",
+  "updated_at": "2026-12-27T00:22:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,9 +896,9 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:22:15Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-27T00:22:16Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {
         "illustrator": 1
       },
@@ -983,12 +983,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T21:44:42Z",
-          "robot": "radar",
-          "state": "queued",
-          "reason_ar": "الرادار طلب خبرًا من ترند «دولة التلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-26T20:40:00Z) من 3 مصادر."
-        },
         {
           "at": "2026-12-26T22:36:02Z",
           "robot": "writer",
@@ -1222,9 +1216,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:22:16Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-27T00:22:15Z"
+      "started_at": "2026-12-27T00:22:16Z"
     }
   ],
   "log": [
