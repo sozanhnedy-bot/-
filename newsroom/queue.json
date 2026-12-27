@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:19:18Z",
+  "updated_at": "2026-12-27T06:24:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1534,9 +1534,9 @@
     {
       "request_id": "NR-20261227-0003",
       "created_at": "2026-12-27T06:18:48Z",
-      "updated_at": "2026-12-27T06:19:18Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-27T06:24:43Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -1615,9 +1615,28 @@
         "alt": "مصر تستعد لموجة شديدة البرودة وانخفاض تدريجي في الحرارة يصل إلى 6 درجات",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T06:19:11Z"
+        "generated_at": "2026-12-27T06:19:11Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-27T06:24:42Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0003.jpg?v=1798352682"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "2843222481650944948",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/6.html",
+        "labels": [
+          "مصر"
+        ],
+        "published_at": "2026-12-27T08:24:43+02:00"
+      },
       "events": [
         {
           "at": "2026-12-27T06:18:48Z",
@@ -1666,9 +1685,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T06:24:43Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/6.html"
         }
       ],
-      "started_at": "2026-12-27T06:19:18Z"
+      "started_at": "2026-12-27T06:19:20Z"
     }
   ],
   "log": [
@@ -1952,6 +1977,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261227-0003: الرادار طلب خبرًا من ترند «درجة حرارة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T06:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0003"
+    },
+    {
+      "at": "2026-12-27T06:24:43Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261227-0003 على البلوجر.",
       "request_id": "NR-20261227-0003"
     }
   ]
