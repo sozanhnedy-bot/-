@@ -23,10 +23,26 @@ shoot() {
   adb exec-out screencap -p > "$name"
   bytes=$(wc -c < "$name")
   echo "$name: $bytes bytes"
-  adb shell uiautomator dump /sdcard/ui.xml > /tmp/dump.txt 2>&1
-  cat /tmp/dump.txt
-  adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
-  if grep -q "$marker" /tmp/ui.xml; then
+  # The panel fetches its data over the network, and the emulator's first request after a cold boot
+  # can take longer than one fixed sleep. A single miss used to fail the run and hide every shot
+  # taken after it, so the check now waits: four dumps, ten seconds apart, before it calls it.
+  found=0
+  attempt=1
+  while [ "$attempt" -le 4 ]; do
+    adb shell uiautomator dump /sdcard/ui.xml > /tmp/dump.txt 2>&1
+    cat /tmp/dump.txt
+    adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+    if grep -q "$marker" /tmp/ui.xml; then
+      found=1
+      break
+    fi
+    echo "$name: the expected line is not there yet (attempt $attempt of 4), waiting 10s"
+    sleep 10
+    adb exec-out screencap -p > "$name"
+    bytes=$(wc -c < "$name")
+    attempt=$((attempt + 1))
+  done
+  if [ "$found" -eq 1 ]; then
     echo "$name: the tab's data is on screen"
   else
     echo "::error::$name does not show the expected line: $marker"
@@ -41,3 +57,4 @@ shoot 0 shot-1-status.png "آخر خبر منشور"
 shoot 1 shot-2-posts.png "من عين الخبر"
 shoot 2 shot-3-videos.png "فيديو على القناة"
 ls -l shot-*.png
+
