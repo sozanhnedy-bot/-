@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T22:48:41Z",
+  "updated_at": "2026-12-27T22:48:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3693,6 +3693,65 @@
         }
       ],
       "started_at": "2026-12-27T21:28:23Z"
+    },
+    {
+      "request_id": "NR-20261227-0014",
+      "created_at": "2026-12-27T22:48:51Z",
+      "updated_at": "2026-12-27T22:48:51Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "crystal palace f.c. vs arsenal f.c. standings",
+        "primary_url": "https://www.bbc.com/sport/football/live/cqgkk72m5rlnt",
+        "primary_source": "BBC",
+        "category": "arab",
+        "published_at": "2026-12-27T21:10:00Z",
+        "sources": [
+          {
+            "name": "BBC",
+            "url": "https://www.bbc.com/sport/football/live/cqgkk72m5rlnt",
+            "summary": "Crystal Palace 1-1 Arsenal: Gunners frustrated by struggling Eagles",
+            "published_at": "2026-12-27T21:10:00Z"
+          },
+          {
+            "name": "Arsenal.com",
+            "url": "https://www.arsenal.com/news/team-news-dowman-one-of-four-changes-for-palace-trip-agjbH7m2SBqp",
+            "summary": "Team news: Dowman one of four changes for Palace trip",
+            "published_at": "2026-12-27T21:10:00Z"
+          },
+          {
+            "name": "Sky Sports",
+            "url": "https://www.skysports.com/football/live-blog/13626778/crystal-palace-vs-arsenal-live-premier-league-score-updates-news-prediction-line-ups-and-how-to-watch-or-stream",
+            "summary": "Crystal Palace vs Arsenal LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+            "published_at": "2026-12-27T21:10:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "crystal palace f.c. vs arsenal f.c. standings",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "2000+",
+          "appeared_at": "2026-12-27T21:10:00Z"
+        },
+        "picked_at": "2026-12-27T22:48:51Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T22:48:51Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «crystal palace f.c. vs arsenal f.c. standings» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T21:10:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -4695,6 +4754,19 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 5 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-27T22:48:48Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-27T22:48:51Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0014: الرادار طلب خبرًا من ترند «crystal palace f.c. vs arsenal f.c. standings» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T21:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0014"
     }
   ]
 }
