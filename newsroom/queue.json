@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:25:32Z",
+  "updated_at": "2026-12-27T00:25:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,14 +896,14 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:25:32Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T00:25:39Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 2
       },
-      "next_attempt_at": "2026-12-27T00:25:09Z",
-      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "دولة التلاوة",
         "primary_url": "https://www.youm7.com/story/2026/12/26/%D9%85%D8%AD%D9%85%D8%AF-%D8%A3%D9%8A%D9%85%D9%86-%D9%8A%D8%A8%D9%87%D8%B1-%D8%B9%D8%B4%D8%A7%D9%82-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%88%D8%A9-%D8%A8%D8%B5%D9%88%D8%AA%D9%87-%D9%81%D9%8A-%D8%B3%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%AD%D8%AC-%D8%A8%D9%80/7668900",
@@ -969,38 +969,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0004.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0004.jpg",
-        "prompt": "Bright daylight illuminates an open wooden podium with an old microphone and a glowing classic book.",
+        "prompt": "Bright daylight illuminates an open wooden podium holding an ancient leather book, surrounded by glowing microphones.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 166870,
+        "bytes": 124561,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:22:13Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
-          "checks": {
-            "source": true,
-            "fill": true,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-27T00:23:09Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798330989"
-        }
+        "generated_at": "2026-12-27T00:25:39Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T22:42:58Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب سلّم مقال «منافسات محتدمة في برنامج «دولة التلاوة» مع مشاركة نخبة من المواهب القرآنية» (376 كلمة، 3 مصادر)."
-        },
         {
           "at": "2026-12-26T23:17:17Z",
           "robot": "illustrator",
@@ -1234,9 +1216,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:25:39Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (121 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T00:25:32Z"
+      "started_at": "2026-12-27T00:25:34Z"
     }
   ],
   "log": [
