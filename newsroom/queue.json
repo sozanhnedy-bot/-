@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:20:15Z",
+  "updated_at": "2026-12-27T00:21:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -551,14 +551,14 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:20:15Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T00:21:10Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-27T00:19:07Z",
-      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -624,38 +624,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0003.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0003.jpg",
-        "prompt": "A sunlit vintage library filled with floating glowing letters, magic wands, and diverse magical artifacts.",
+        "prompt": "Sunlit open books, glowing magic wands, and diverse theatrical masks under bright daylight casting sharp shadows.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 109095,
+        "bytes": 104706,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:16:18Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
-          "checks": {
-            "source": true,
-            "fill": true,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-27T00:18:37Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798330717"
-        }
+        "generated_at": "2026-12-27T00:21:10Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T22:41:51Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب سلّم مقال «انطلاق عرض مسلسل هاري بوتر الجديد وسط تفاعل واسع من الجمهور والنقاد» (387 كلمة، 3 مصادر)."
-        },
         {
           "at": "2026-12-26T22:41:54Z",
           "robot": "illustrator",
@@ -889,9 +871,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:21:10Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (102 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T00:20:15Z"
+      "started_at": "2026-12-27T00:20:16Z"
     },
     {
       "request_id": "NR-20261226-0004",
