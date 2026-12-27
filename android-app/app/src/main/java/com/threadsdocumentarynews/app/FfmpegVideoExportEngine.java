@@ -811,6 +811,24 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         return slash >= 0 ? last.substring(slash + 1) : last;
     }
 
+    /**
+     * The same audibility test the export applies, exposed so a caller can drop a dead track
+     * before the export starts instead of losing the whole render to it.
+     */
+    public static boolean narrationHasSound(String path) {
+        if (path == null || path.trim().isEmpty()) return false;
+        try {
+            FFmpegSession session = FFmpegKit.execute("-hide_banner -nostats -i " + q(path)
+                    + " -map 0:a:0 -af volumedetect -f null -");
+            String output = session.getAllLogsAsString();
+            if (output == null || output.trim().isEmpty()) output = session.getOutput();
+            double mean = parseVolumeDb(output, "mean_volume");
+            return !Double.isNaN(mean) && mean > -50.0;
+        } catch (Throwable error) {
+            return false;
+        }
+    }
+
     /** Refuses a narration file with no audible sound, naming the file and the reason. */
     private void assertNarrationAudible(String path, String name) {
         long durationMs = probeDurationMs(path);
