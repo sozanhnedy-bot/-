@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:18:48Z",
+  "updated_at": "2026-12-27T06:18:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1534,8 +1534,8 @@
     {
       "request_id": "NR-20261227-0003",
       "created_at": "2026-12-27T06:18:48Z",
-      "updated_at": "2026-12-27T06:18:48Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T06:18:50Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -1587,8 +1587,15 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «درجة حرارة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T06:10:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-27T06:18:50Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-27T06:18:50Z"
     }
   ],
   "log": [
