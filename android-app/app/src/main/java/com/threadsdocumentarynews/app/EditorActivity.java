@@ -5188,7 +5188,26 @@ public final class EditorActivity extends Activity {
                 });
                 return;
             }
-            runOnUiThread(() -> buildVideoFromScenes(scenes, images, seconds, tone));
+            // The voice track: the script's own lines, read by Gemini's Arabic voice. A piece with
+            // pictures and no narration is a slideshow, and that is not what he asked for.
+            StringBuilder script = new StringBuilder();
+            for (VideoScene scene : scenes) {
+                if (!scene.caption.isEmpty()) script.append(scene.caption).append(". ");
+                else if (!scene.headline.isEmpty()) script.append(scene.headline).append(". ");
+            }
+            String narrationPath = null;
+            if (script.length() > 0) {
+                runOnUiThread(() -> chatAppend("بسجّل التعليق الصوتي…"));
+                try {
+                    narrationPath = GeminiSpeech.generateWavBlocking(getApplicationContext(),
+                            script.toString().trim(), "Kore");
+                } catch (Throwable error) {
+                    android.util.Log.i("WorldNewsEditor", "video order: tts failed: "
+                            + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+                }
+            }
+            final String narration = narrationPath;
+            runOnUiThread(() -> buildVideoFromScenes(scenes, images, seconds, tone, narration));
         }).start();
     }
 
@@ -5259,7 +5278,7 @@ public final class EditorActivity extends Activity {
      * that happened to be open. The chat says so before it happens.
      */
     private void buildVideoFromScenes(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
-            int seconds, String tone) {
+            int seconds, String tone, String narrationPath) {
         clips.clear();
         clipDurations.clear();
         clipStarts.clear();
@@ -5279,8 +5298,26 @@ public final class EditorActivity extends Activity {
         clipPanY.clear();
         int count = Math.min(scenes.size(), images.size());
         for (int i = 0; i < count; i++) addClipToTimeline(images.get(i));
+        // The narration decides the length: a voice track cut off mid-sentence is worse than a
+        // video that runs a little longer than he asked for.
+        long audioMs = 0L;
+        if (narrationPath != null) {
+            android.media.MediaPlayer probe = new android.media.MediaPlayer();
+            try {
+                probe.setDataSource(narrationPath);
+                probe.prepare();
+                audioMs = probe.getDuration();
+            } catch (Exception ignored) {
+            } finally {
+                probe.release();
+            }
+        }
         int per = Math.max(2, Math.min(8, seconds / Math.max(1, count)));
+        if (audioMs > 0) {
+            per = (int) Math.max(2, Math.min(15, Math.round((audioMs / 1000.0) / Math.max(1, count)) + 1));
+        }
         defaultClipSeconds = per;
+        narrationUri = narrationPath == null ? null : Uri.fromFile(new File(narrationPath));
         for (int i = 0; i < count && i < clipCaptions.size(); i++) {
             clipCaptions.set(i, scenes.get(i).caption);
             clipHeadlines.set(i, scenes.get(i).headline);
@@ -5301,7 +5338,8 @@ public final class EditorActivity extends Activity {
         int total = per * count;
         android.util.Log.i("WorldNewsEditor", "video order built: scenes=" + count
                 + " per=" + per + " total=" + total + " tone=" + tone);
-        chatAppend("المشاهد جاهزة: " + count + " مشهد، حوالي " + total + " ثانية. ببدأ الرندر…");
+        chatAppend("المشاهد جاهزة: " + count + " مشهد، حوالي " + total + " ثانية"
+                + (narrationPath == null ? " (من غير تعليق صوتي)" : " مع تعليق صوتي") + ". ببدأ الرندر…");
         videoOrderInChat = true;
         videoChatPercent = -1;
         export();
