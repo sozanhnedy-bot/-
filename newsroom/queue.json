@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:55:02Z",
+  "updated_at": "2026-12-27T21:55:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4637,6 +4637,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261227-0009 (المرحلة illustrator).",
+      "request_id": "NR-20261227-0009"
+    },
+    {
+      "at": "2026-12-27T21:55:05Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261227-0009 في 8 ثانية (كود 0).",
       "request_id": "NR-20261227-0009"
     }
   ]
