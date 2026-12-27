@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:18:34Z",
+  "updated_at": "2026-12-27T06:18:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1436,13 +1436,13 @@
     {
       "request_id": "NR-20261227-0002",
       "created_at": "2026-12-27T04:40:56Z",
-      "updated_at": "2026-12-27T06:18:34Z",
-      "state": "running",
+      "updated_at": "2026-12-27T06:18:44Z",
+      "state": "failed",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-27T04:44:19Z",
+      "next_attempt_at": null,
       "last_error_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب.",
       "topic": {
         "title": "نائب أمير منطقة الرياض",
@@ -1521,9 +1521,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-27T06:18:44Z",
+          "robot": "writer",
+          "state": "failed",
+          "reason_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
         }
       ],
-      "started_at": "2026-12-27T06:18:34Z"
+      "started_at": "2026-12-27T06:18:36Z"
     }
   ],
   "log": [
