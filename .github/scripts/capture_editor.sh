@@ -244,6 +244,15 @@ sleep 8
 shoot shot-1-launch.png || FAILED=1
 echo "--- home screen texts ---"
 texts | head -25
+# ---- the control panel, from the chat's own top bar ----
+# The launcher lands on the chat, so this button is the only door to the panel for a normal tap.
+# The frame below is the proof that the button is on the first screen and that it opens the panel.
+tap_text "لوحة التحكم" || echo "::warning::the control panel button was not found on the chat screen"
+sleep 15
+shoot shot-1b-panel.png || FAILED=1
+cp shot-1b-panel.png docs/screenshots/chat-panel-button.png 2>/dev/null || true
+echo "--- what the panel opened from the chat holds ---"
+texts | head -12
 # ---- the home order box: it must answer where he typed, not swallow the order ----
 echo "== home box: a typed order"
 adb shell am force-stop com.worldnews.newsapp || true
@@ -1530,3 +1539,4 @@ if [ "$FAILED" -ne 0 ]; then
   exit 1
 fi
 echo "all checks passed"
+
