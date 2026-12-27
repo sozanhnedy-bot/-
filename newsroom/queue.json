@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T22:53:54Z",
+  "updated_at": "2026-12-27T22:53:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4935,6 +4935,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261227-0014 على البلوجر.",
+      "request_id": "NR-20261227-0014"
+    },
+    {
+      "at": "2026-12-27T22:53:57Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261227-0014 في 265 ثانية (كود 0).",
       "request_id": "NR-20261227-0014"
     }
   ]
