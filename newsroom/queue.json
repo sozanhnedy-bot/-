@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:42:30Z",
+  "updated_at": "2026-12-27T00:43:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -556,9 +556,9 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:42:30Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T00:43:26Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -627,38 +627,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0003.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0003.jpg",
-        "prompt": "A sunlit vintage theater marquee displaying a magic wand and lightning bolt amid swirling paper ticket stubs.",
+        "prompt": "An open book glowing in bright daylight on a wooden table, surrounded by floating magic wands and swirling colorful smoke.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 185350,
+        "bytes": 101669,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:24:17Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
-          "checks": {
-            "source": true,
-            "fill": true,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-27T00:24:25Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798331064"
-        }
+        "generated_at": "2026-12-27T00:43:26Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T23:31:07Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب سلّم مقال «انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة» (419 كلمة، 3 مصادر)."
-        },
         {
           "at": "2026-12-26T23:31:08Z",
           "robot": "illustrator",
@@ -892,9 +874,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:43:26Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (99 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T00:42:30Z"
+      "started_at": "2026-12-27T00:42:32Z"
     },
     {
       "request_id": "NR-20261226-0004",
