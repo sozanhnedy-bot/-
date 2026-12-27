@@ -1,12 +1,15 @@
 """منسّق: يقرأ الطابور، يختار الشغلانة المستحقة، ويشغّل الروبوت المسؤول عنها كعملية مستقلة.
 
-الطابور هو الحالة الوحيدة. المنسّق لا يحتفظ بشيء في ذاكرته بين الخطوات، ولا ينتظر روبوتًا
+بالإضافة لجولة واحدة (--once) فيه جولة طويلة (--loop): خمس ساعات في نفس التشغيل،
+نبض كل ٢٧ دقيقة، وفي الآخر تطلب الجولة اللي بعدها بـworkflow_dispatch، لأن
+جداول GitHub بتضيع. الطابور هو الحالة الوحيدة. المنسّق لا يحتفظ بشيء في ذاكرته بين الخطوات، ولا ينتظر روبوتًا
 أكثر من مهلة العملية نفسها: لو خرج الروبوت بدون تحديث، يسجّل الفشل بسبب عربي ويكمّل.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 import sys
 from collections import Counter
@@ -17,7 +20,13 @@ STALE_RUNNING_SECONDS = 900
 RADAR_COOLDOWN_SECONDS = 1200
 SOON_RETRY_SECONDS = 420
 MAX_IDLE_SLEEP_SECONDS = 1500
-DAILY_REPORT_MAX_AGE_HOURS = 20
+# الجولة الطويلة: خمس ساعات في نفس التشغيل، ونبض كل ٢٥-٣٠ دقيقة، وفي الآخر
+# الجولة بتطلب اللي بعدها بـworkflow_dispatch. جداول GitHub بتضيع، فالحلقة
+# دي هي اللي بتخلّي الغرفة تلف لوحدها.
+LONG_RUN_HOURS = 5.0
+HEARTBEAT_MINUTES = 27
+HEARTBEAT_STALE_MINUTES = 40
+MIN_TAIL_SECONDS = 300
 ROBOTS = {
     common.STAGE_WRITER: "writer",
     common.STAGE_ILLUSTRATOR: "illustrator",
@@ -157,6 +166,115 @@ def run_pass(queue: dict, max_steps: int) -> dict:
     return final
 
 
+def heartbeat_recent(queue: dict, minutes: int = HEARTBEAT_STALE_MINUTES) -> bool:
+    """فيه جولة طويلة حيّة؟ آخر نبض مسجّل في الطابور قريب."""
+    now = common.now_utc()
+    for entry in reversed(queue.get("log", [])):
+        if str(entry.get("robot")) != "coordinator" or str(entry.get("status")) != "heartbeat":
+            continue
+        moment = common.parse_ts(entry.get("at"))
+        if moment is None:
+            continue
+        return (now - moment).total_seconds() < minutes * 60
+    return False
+
+
+def soon_retry_seconds(queue: dict) -> int | None:
+    """أقرب إعادة محاولة جاية كام ثانية: بخلّي النبضة تستنى دقايق بدل ما تروح لنبضة تانية."""
+    now = common.now_utc()
+    waits = []
+    for item in queue.get("items", []):
+        if str(item.get("state")) not in (common.STATE_QUEUED, common.STATE_BLOCKED):
+            continue
+        when = common.parse_ts(item.get("next_attempt_at"))
+        if when is None:
+            return 0
+        waits.append(max(0, int((when - now).total_seconds())))
+    return min(waits) if waits else None
+
+
+def log_heartbeat(queue: dict, beat: int, hours_left: float) -> None:
+    counts = Counter(str(item.get("state")) for item in queue.get("items", []))
+    states = " · ".join(f"{state}: {counts[state]}" for state in common.STATES if counts[state]) or "فاضي"
+    common.log_run(queue, "coordinator", "heartbeat",
+                   f"نبض {beat} في الجولة الطويلة ({states}) · باقي {hours_left:.1f} ساعة.")
+
+
+def heartbeat_pass(max_steps: int, extra_passes: int = 3) -> dict:
+    """نبضة واحدة: جولة كاملة، ولو فيه إعادة محاولة قريبة بنستناها جوه نفس النبضة."""
+    maybe_daily_report()
+    final = run_pass(common.load_queue(), max_steps)
+    for _ in range(extra_passes):
+        if common.due_items(final):
+            break
+        soon = soon_retry_seconds(final)
+        if soon is None or soon > SOON_RETRY_SECONDS:
+            break
+        nap = max(5, min(soon + 2, SOON_RETRY_SECONDS))
+        print(f"[loop] إعادة محاولة بعد {nap} ثانية: نستناها ونكمّل في نفس النبضة", flush=True)
+        time.sleep(nap)
+        final = run_pass(common.load_queue(), max_steps)
+    return final
+
+
+def request_next_run() -> int:
+    """الجولة الطويلة خلصت: تطلب اللي بعدها، ولو فشلت تسجّل السبب بالعربي."""
+    for attempt in range(1, 4):
+        if common.dispatch_workflow("newsroom.yml"):
+            print("[loop] الجولة الطويلة خلصت وطلبت الجولة اللي بعدها", flush=True)
+            queue = common.load_queue()
+            common.log_run(queue, "coordinator", "restart",
+                           "الجولة الطويلة خلصت وطلبت الجولة اللي بعدها.")
+            common.save_queue(queue)
+            common.git_commit(["newsroom/queue.json"], "newsroom: طلب جولة طويلة جديدة")
+            return 0
+        print(f"[loop] طلب الجولة الجديدة فشل (محاولة {attempt} من ٣)", flush=True)
+        time.sleep(15 * attempt)
+    reason = ("الجولة الطويلة خلصت وما قدرتش تطلب الجولة اللي بعدها؛ الغرفة محتاجة "
+              "تشغيل يدوي أو cron لحد ما تتصلح صلاحية التشغيل.")
+    print(f"[loop] {reason}", flush=True)
+    queue = common.load_queue()
+    common.log_run(queue, "coordinator", "failed", reason)
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"], "newsroom: تعذّر طلب جولة جديدة")
+    return 1
+
+
+def long_run(hours: float, heartbeat_minutes: int, max_steps: int) -> int:
+    """جولة واحدة طويلة: نبضة كل heartbeat_minutes، وبتقفل نفسها في الآخر بجولة جديدة."""
+    started = time.monotonic()
+    deadline = started + max(0.2, hours) * 3600
+    beat = 0
+    while True:
+        beat += 1
+        began = time.monotonic()
+        try:
+            final = heartbeat_pass(max_steps)
+        except Exception as exc:  # noqa: BLE001 - نبضة واقعة ما تسقّطش الجولة كلها
+            print(f"[loop] النبض {beat} وقع: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+            final = common.load_queue()
+            common.log_run(final, "coordinator", "failed",
+                           f"النبض {beat} في الجولة الطويلة وقع: {type(exc).__name__}.")
+        left = max(0.0, deadline - time.monotonic()) / 3600
+        log_heartbeat(final, beat, left)
+        common.save_queue(final)
+        common.git_commit(["newsroom/queue.json"], f"newsroom: نبض {beat} في الجولة الطويلة")
+        print(f"[loop] النبض {beat} خلص · باقي {left:.1f} ساعة", flush=True)
+        if deadline - time.monotonic() < MIN_TAIL_SECONDS:
+            # أقل من ٥ دقايق على آخر الجولة: مش مستاهل نبضة جديدة، الجولة اللي بعدها
+            # هتلقط الشغل اللي فاضل.
+            break
+        spent = time.monotonic() - began
+        nap = min(heartbeat_minutes * 60 - spent, deadline - time.monotonic())
+        while nap > 0:
+            chunk = min(300, nap)
+            time.sleep(chunk)
+            nap -= chunk
+            if nap > 0:
+                print(f"[loop] نايم {int(nap)} ثانية على النبض اللي بعده", flush=True)
+    return request_next_run()
+
+
 def summary(queue: dict) -> str:
     counts = Counter(str(item.get("state")) for item in queue.get("items", []))
     lines = [f"الطابور: {len(queue.get('items', []))} شغلانة · "
@@ -174,11 +292,28 @@ def main() -> int:
     parser.add_argument("--once", action="store_true", help="جولة واحدة ثم خروج")
     parser.add_argument("--max-steps", type=int, default=8, help="أقصى عدد خطوات في الجولة")
     parser.add_argument("--status", action="store_true", help="اطبع حالة الطابور فقط")
+    parser.add_argument("--loop", action="store_true",
+                        help="جولة طويلة: نبض كل ٢٥-٣٠ دقيقة لحد ما الوقت يخلص")
+    parser.add_argument("--hours", type=float, default=LONG_RUN_HOURS,
+                        help="طول الجولة الطويلة بالساعات (الافتراضي ٥)")
+    parser.add_argument("--heartbeat-minutes", type=int, default=HEARTBEAT_MINUTES,
+                        help="الفاصل بين نبضتين في الجولة الطويلة (٢٥-٣٠)")
     args = parser.parse_args()
 
     if args.status:
         print(summary(common.load_queue()))
         return 0
+
+    if args.loop:
+        queue = common.load_queue()
+        # cron بيفضل يولّع تشغيلات على نفس مجموعة الانتظار؛ لو فيه جولة طويلة حيّة
+        # النبض بتاعها قريب، التشغيل ده مالوش لازمة ويخرج فورًا.
+        if (os.environ.get("GITHUB_EVENT_NAME") or "").strip() == "schedule" and heartbeat_recent(queue):
+            print("[loop] فيه جولة طويلة حيّة (نبض قريب): التشغيل ده مش محتاج يشتغل", flush=True)
+            return 0
+        print(f"[loop] جولة طويلة {args.hours:g} ساعة · نبض كل {args.heartbeat_minutes} دقيقة",
+              flush=True)
+        return long_run(args.hours, max(5, args.heartbeat_minutes), max(1, args.max_steps))
 
     maybe_daily_report()
     queue = common.load_queue()
@@ -227,23 +362,34 @@ def main() -> int:
 
 
 def maybe_daily_report() -> None:
-    """التقرير اليومي كان بيعتمد على cron مش مضمون؛ لو التقرير قديم بنشغّله من هنا."""
-    path = common.ROOT / "data" / "newsroom-status.json"
-    age_hours = None
-    if path.is_file():
+    """التقرير اليومي بيتكتب جوه الجولة في وقته (٥ UTC)، ولو الكود وقع ندفع سير العمل بتاعه."""
+    try:
+        from . import report
+    except Exception as exc:  # noqa: BLE001 - التقرير مش شرط لنجاح النبضة
+        print(f"[coordinator] موديول التقرير مش متاح ({type(exc).__name__}): هنجرّب سير العمل",
+              flush=True)
+        report = None
+    due = True
+    if report is not None:
         try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-            moment = common.parse_ts(payload.get("generated_at"))
-            if moment is not None:
-                age_hours = (common.now_utc() - moment).total_seconds() / 3600
-        except ValueError:
-            age_hours = None
-    if age_hours is not None and age_hours < DAILY_REPORT_MAX_AGE_HOURS:
+            due = report.is_due()
+        except Exception:  # noqa: BLE001
+            due = True
+    if not due:
         return
+    if report is not None:
+        try:
+            summary = report.write_report()
+            common.git_commit(["newsroom/status.md", "data/newsroom-status.json"],
+                              "newsroom: تقرير الحالة اليومي")
+            print(f"[coordinator] كتبت التقرير اليومي: {summary['published_total']} منشور · "
+                  f"{summary['images_ours']} بصورة من إنتاجنا", flush=True)
+            return
+        except Exception as exc:  # noqa: BLE001 - لو الكتابة وقعت، السير بيبقى خطة بديلة
+            print(f"[coordinator] تعذّر كتابة التقرير ({type(exc).__name__}): دفع سير العمل بدلًا منه",
+                  flush=True)
     pushed = common.dispatch_workflow("newsroom-daily-report.yml")
-    shown = "مش معروف" if age_hours is None else f"{age_hours:.0f} ساعة"
-    print(f"[coordinator] تقرير الحالة قديم ({shown}): تشغيل التقرير: {'تم' if pushed else 'مش ممكن'}",
-          flush=True)
+    print(f"[coordinator] تشغيل التقرير اليومي: {'تم' if pushed else 'مش ممكن'}", flush=True)
 
 
 def radar_wait_seconds(queue: dict) -> int | None:

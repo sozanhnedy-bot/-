@@ -39,7 +39,7 @@ STAGE_PUBLISHER = "publisher"
 STAGE_DONE = "done"
 STAGES = (STAGE_WRITER, STAGE_ILLUSTRATOR, STAGE_EDITOR, STAGE_PUBLISHER, STAGE_DONE)
 
-DEFAULT_POLICY = {"retry_delays_seconds": [30, 120], "max_attempts": 3, "blocked_retry_seconds": 1800}
+DEFAULT_POLICY = {"retry_delays_seconds": [30, 120], "max_attempts": 3, "blocked_retry_seconds": 1800, "exhausted_retry_seconds": 21600}
 MAX_EVENTS = 40
 MAX_LOG = 200
 USER_AGENT = "NewsroomCoordinator/1.0 (+https://sozanhnedy-bot.github.io/-/)"
@@ -213,7 +213,7 @@ def advance(item: dict, robot: str, next_stage: str, reason_ar: str) -> None:
 
 def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
                   target_stage: str | None = None, retryable: bool = True) -> None:
-    """يسجّل فشل خطوة: إعادة محاولة ٣٠ ثم ١٢٠ ثانية، وبعدها فشل نهائي بسبب عربي."""
+    """يسجّل فشل خطوة: إعادة محاولة ٣٠ ثم ١٢٠ ثانية، وبعدها blocked (مش failed) بسبب عربي."""
     policy = queue.get("policy") or DEFAULT_POLICY
     delays = list(policy.get("retry_delays_seconds") or DEFAULT_POLICY["retry_delays_seconds"])
     attempts = item.setdefault("attempts", {})
@@ -229,9 +229,19 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
         record_event(item, robot, STATE_QUEUED,
                      f"{reason_ar} (محاولة {count}: إعادة بعد {wait} ثانية)")
         return
-    item["state"] = STATE_FAILED
-    item["next_attempt_at"] = None
-    record_event(item, robot, STATE_FAILED, f"{reason_ar} (محاولة {count}: توقّف نهائي)")
+    # المحاولات خلصت: الحالة blocked مش failed. الحالة دي معناها «محتاجة مراجعة بشرية»
+    # وبتظهر في التقرير اليومي؛ failed كان بيخلّي الشغلانة تختفي من غير ما حد ياخد باله.
+    wait = int(policy.get("exhausted_retry_seconds")
+               or DEFAULT_POLICY["exhausted_retry_seconds"])
+    final_reason = (f"{reason_ar} — توقفت بعد {count} محاولات فاشلة في {robot}، "
+                    f"ومحتاجة مراجعة بشرية قبل ما تحاول تاني.")
+    item["state"] = STATE_BLOCKED
+    item["last_error_ar"] = final_reason
+    item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+    if target_stage:
+        item["stage"] = target_stage
+    record_event(item, robot, STATE_BLOCKED,
+                 f"{final_reason} (إعادة بعد {max(1, wait // 3600)} ساعة)")
 
 
 def block_item(queue: dict, item: dict, robot: str, reason_ar: str, *, target_stage: str | None = None) -> None:
