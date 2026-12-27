@@ -70,6 +70,32 @@ jobs:
       # The panel is not exported, so each tab is opened through the launcher's "panel" extra. The
       # marker string is a line that only renders when the tab's data actually arrived, so a screen
       # that drew its frame and nothing else cannot pass as a photograph of working data.
+      # The install-over test always runs against the two newest published versions, so a new release
+      # is covered by the run its own push starts. The release for this very build can still be
+      # uploading when the job begins, so this waits for it and then writes the two download links to
+      # files: no shell variable has to survive into the emulator script.
+      - name: Resolve the two newest published versions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          WANT=$(sed -n "s/^def APP_VERSION_NAME = '\([^']*\)'.*/\1/p" android-app/app/build.gradle | head -1)
+          echo "this build is $WANT"
+          for attempt in $(seq 1 30); do
+            gh release view "world-news-apk-${WANT}" >/dev/null 2>&1 && break
+            echo "world-news-apk-${WANT} is not published yet; waiting 20s (attempt $attempt of 30)"
+            sleep 20
+          done
+          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name' \
+            | sed -n 's/^world-news-apk-//p' | sort -V | tail -2 > /tmp/upgrade-versions.txt
+          test "$(wc -l < /tmp/upgrade-versions.txt)" -ge 2 || { echo "::error::fewer than two published versions to test"; exit 1; }
+          PREV=$(sed -n 1p /tmp/upgrade-versions.txt)
+          NEW=$(sed -n 2p /tmp/upgrade-versions.txt)
+          echo "previous: $PREV   newest: $NEW"
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/world-news-apk-${PREV}" --jq '.assets[0].browser_download_url' > /tmp/upgrade-prev-url.txt
+          gh api "repos/${GITHUB_REPOSITORY}/releases/tags/world-news-apk-${NEW}" --jq '.assets[0].browser_download_url' > /tmp/upgrade-new-url.txt
+          cat /tmp/upgrade-prev-url.txt /tmp/upgrade-new-url.txt
+
       - name: Boot the emulator and photograph the control panel
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
@@ -101,27 +127,34 @@ jobs:
             adb shell uiautomator dump /sdcard/ui0b.xml >/dev/null 2>&1 || true
             adb pull /sdcard/ui0b.xml /tmp/ui0b.xml >/dev/null 2>&1 || true
             grep -q 'آخر خبر منشور' /tmp/ui0b.xml && echo "the control panel opened from the chat bar button" || echo "::error::the screen after the tap is not the control panel"
-            # ---- the update path: the three published files, each installed over the last ----
-            # This is what he does on his phone, with no uninstall between steps. versionCode is the
-            # number Android compares, so it is printed after every install and kept in a file that
-            # is committed with the shots: the log is not readable from here, the repo is.
-            echo "== update path, no uninstall between steps" > upgrade-path.txt
+            # ---- the update path: the previous published version, then the newest over it ----
+            # This is what he does on his phone, with no uninstall between the two. versionCode is the
+            # number Android compares, so it is printed after each install and the result is asserted:
+            # a build that will not install over the last one fails this run instead of passing.
+            echo "== update path: previous release installed, then the newest over it, no uninstall" > upgrade-path.txt
+            echo "previous: $(sed -n 1p /tmp/upgrade-versions.txt)   newest: $(sed -n 2p /tmp/upgrade-versions.txt)" >> upgrade-path.txt
             adb uninstall com.worldnews.newsapp >/dev/null 2>&1 || true
-            curl -sSL --max-time 180 -o /tmp/pub-1.8.1.apk https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.8.1/world-news-editor-1.8.1-97bd70e.apk || true
-            adb install /tmp/pub-1.8.1.apk >> upgrade-path.txt 2>&1 || true
-            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode >> upgrade-path.txt || true
-            curl -sSL --max-time 180 -o /tmp/pub-1.8.2.apk https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.8.2/world-news-editor-1.8.2-ce5dbbc.apk || true
-            adb install -r /tmp/pub-1.8.2.apk >> upgrade-path.txt 2>&1 || true
-            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode >> upgrade-path.txt || true
-            curl -sSL --max-time 180 -o /tmp/pub-1.8.3.apk "$(curl -sSL --max-time 60 https://github.com/sozanhnedy-bot/-/releases/download/apk-latest/latest-apk.txt | sed -n 's/^download: //p')" || true
-            adb install -r /tmp/pub-1.8.3.apk >> upgrade-path.txt 2>&1 || true
-            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode >> upgrade-path.txt || true
+            curl -sSL --max-time 240 -o /tmp/prev.apk "$(cat /tmp/upgrade-prev-url.txt)" || true
+            adb install /tmp/prev.apk >> upgrade-path.txt 2>&1 || true
+            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode | sed 's/[^0-9]*\([0-9]*\).*/\1/' > /tmp/before-code.txt || true
+            echo "before: versionCode=$(cat /tmp/before-code.txt)" >> upgrade-path.txt
+            curl -sSL --max-time 240 -o /tmp/new.apk "$(cat /tmp/upgrade-new-url.txt)" || true
+            adb install -r /tmp/new.apk >> upgrade-path.txt 2>&1 || true
+            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode | sed 's/[^0-9]*\([0-9]*\).*/\1/' > /tmp/after-code.txt || true
+            echo "after: versionCode=$(cat /tmp/after-code.txt)" >> upgrade-path.txt
             adb shell am force-stop com.worldnews.newsapp || true
             adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity || true
             sleep 14
             adb exec-out screencap -p > shot-0c-upgraded.png
             echo "shot-0c-upgraded.png: $(wc -c < shot-0c-upgraded.png) bytes" >> upgrade-path.txt
             cat upgrade-path.txt
+            if [ -s /tmp/before-code.txt ] && [ -s /tmp/after-code.txt ] && [ "$(cat /tmp/after-code.txt)" -gt "$(cat /tmp/before-code.txt)" ]; then
+              echo "versionCode went up: $(cat /tmp/before-code.txt) -> $(cat /tmp/after-code.txt)" >> upgrade-path.txt
+            else
+              echo "::error::the newest build did not install over the previous one (versionCode $(cat /tmp/before-code.txt 2>/dev/null) -> $(cat /tmp/after-code.txt 2>/dev/null))"
+              echo "failed: the newest build did not install over the previous one" >> upgrade-path.txt
+              exit 1
+            fi
       - name: Keep the shots in the repo
         if: always()
         run: |
@@ -160,6 +193,7 @@ jobs:
           path: shot-*.png
           if-no-files-found: warn
           retention-days: 30
+
 
 
 
