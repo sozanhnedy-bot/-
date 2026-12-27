@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:51:46Z",
+  "updated_at": "2026-12-27T15:51:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2695,8 +2695,8 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-27T15:51:46Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T15:51:49Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -2867,9 +2867,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «تراجع سعر اليورو مقابل الجنيه في البنوك المصرية بمنتصف تعاملات الأحد» (308 كلمة، 2 مصادر)."
+        },
+        {
+          "at": "2026-12-27T15:51:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T15:51:37Z"
+      "started_at": "2026-12-27T15:51:49Z"
     }
   ],
   "log": [
