@@ -101,12 +101,35 @@ jobs:
             adb shell uiautomator dump /sdcard/ui0b.xml >/dev/null 2>&1 || true
             adb pull /sdcard/ui0b.xml /tmp/ui0b.xml >/dev/null 2>&1 || true
             grep -q 'آخر خبر منشور' /tmp/ui0b.xml && echo "the control panel opened from the chat bar button" || echo "::error::the screen after the tap is not the control panel"
+            # ---- the update path: the three published files, each installed over the last ----
+            # This is what he does on his phone, with no uninstall between steps. versionCode is the
+            # number Android compares, so it is printed after every install and kept in a file that
+            # is committed with the shots: the log is not readable from here, the repo is.
+            echo "== update path, no uninstall between steps" > upgrade-path.txt
+            adb uninstall com.worldnews.newsapp >/dev/null 2>&1 || true
+            curl -sSL --max-time 180 -o /tmp/pub-1.8.1.apk https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.8.1/world-news-editor-1.8.1-97bd70e.apk || true
+            adb install /tmp/pub-1.8.1.apk >> upgrade-path.txt 2>&1 || true
+            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode >> upgrade-path.txt || true
+            curl -sSL --max-time 180 -o /tmp/pub-1.8.2.apk https://github.com/sozanhnedy-bot/-/releases/download/world-news-apk-1.8.2/world-news-editor-1.8.2-ce5dbbc.apk || true
+            adb install -r /tmp/pub-1.8.2.apk >> upgrade-path.txt 2>&1 || true
+            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode >> upgrade-path.txt || true
+            curl -sSL --max-time 180 -o /tmp/pub-1.8.3.apk "$(curl -sSL --max-time 60 https://github.com/sozanhnedy-bot/-/releases/download/apk-latest/latest-apk.txt | sed -n 's/^download: //p')" || true
+            adb install -r /tmp/pub-1.8.3.apk >> upgrade-path.txt 2>&1 || true
+            adb shell dumpsys package com.worldnews.newsapp | grep -m1 versionCode >> upgrade-path.txt || true
+            adb shell am force-stop com.worldnews.newsapp || true
+            adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity || true
+            sleep 14
+            adb exec-out screencap -p > shot-0c-upgraded.png
+            echo "shot-0c-upgraded.png: $(wc -c < shot-0c-upgraded.png) bytes" >> upgrade-path.txt
+            cat upgrade-path.txt
       - name: Keep the shots in the repo
         if: always()
         run: |
           mkdir -p docs/screenshots
           cp shot-0-launch.png docs/screenshots/chat-first-screen.png 2>/dev/null || true
           cp shot-0b-panel.png docs/screenshots/chat-panel-from-button.png 2>/dev/null || true
+          cp shot-0c-upgraded.png docs/screenshots/after-upgrade.png 2>/dev/null || true
+          cp upgrade-path.txt docs/screenshots/upgrade-path.txt 2>/dev/null || true
           cp shot-1-status.png docs/screenshots/control-panel-status.png 2>/dev/null || true
           cp shot-2-posts.png docs/screenshots/control-panel-posts.png 2>/dev/null || true
           cp shot-3-videos.png docs/screenshots/control-panel-videos.png 2>/dev/null || true
@@ -137,6 +160,7 @@ jobs:
           path: shot-*.png
           if-no-files-found: warn
           retention-days: 30
+
 
 
 
