@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T03:22:47Z",
+  "updated_at": "2026-12-27T03:22:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1258,12 +1258,14 @@
     {
       "request_id": "NR-20261227-0001",
       "created_at": "2026-12-27T03:22:44Z",
-      "updated_at": "2026-12-27T03:22:47Z",
-      "state": "running",
+      "updated_at": "2026-12-27T03:22:56Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-27T03:23:26Z",
+      "last_error_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب.",
       "topic": {
         "title": "حادث تصادم قطارين",
         "primary_url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D8%AA%D8%B5%D8%A7%D8%AF%D9%85-%D9%82%D8%B7%D8%A7%D8%B1%D9%8A%D9%86-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%88%D9%81%D8%A7%D8%A9-%D8%B4%D8%AE%D8%B5-%D9%88%D8%A7%D8%B5%D8%A7%D8%A8%D8%A9-%D8%A7%D8%AE%D8%B1-%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA-%D8%AA%D8%B3%D8%AA%D9%86%D9%81%D8%B1",
@@ -1317,9 +1319,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-27T03:22:56Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-27T03:22:47Z"
+      "started_at": "2026-12-27T03:22:49Z"
     }
   ],
   "log": [
