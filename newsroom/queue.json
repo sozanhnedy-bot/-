@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:27:41Z",
+  "updated_at": "2026-12-27T21:27:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3487,6 +3487,65 @@
         }
       ],
       "started_at": "2026-12-27T21:04:58Z"
+    },
+    {
+      "request_id": "NR-20261227-0013",
+      "created_at": "2026-12-27T21:27:44Z",
+      "updated_at": "2026-12-27T21:27:44Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "جورجينا رودريغيز",
+        "primary_url": "https://www.okaz.com.sa/variety/na/2282896",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-27T20:30:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/variety/na/2282896",
+            "summary": "لم تعجبه تهنئتها.. رونالدو يقاطع جورجينا ويطالبها بإعادتها بلغة أخرى",
+            "published_at": "2026-12-27T20:30:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/27/%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%8A%D8%AA%D8%AC%D8%A7%D9%87%D9%84-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D8%B3%D9%85%D8%A7%D8%B3-%D9%88%D9%8A%D8%B4%D8%B9%D9%84-%D8%A7%D9%84%D8%AC%D8%AF%D9%84-%D8%AD%D9%88%D9%84-%D8%A7%D8%B9%D8%AA%D9%86%D8%A7%D9%82%D9%87-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85-%D9%85%D8%A7-%D8%A7%D9%84%D9%82%D8%B5%D8%A9/7670054",
+            "summary": "رونالدو يتجاهل الكريسماس ويشعل الجدل حول اعتناقه الإسلام.. ما القصة؟",
+            "published_at": "2026-12-27T20:30:00Z"
+          },
+          {
+            "name": "Kooora",
+            "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%B4%D8%AC%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85--%D8%AC%D9%88%D8%B1%D8%AC%D9%8A%D9%86%D8%A7-%D8%AA%D8%AD%D9%88%D9%91%D9%84-%D9%82%D8%B5%D8%B1-%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A%D8%A7%D9%86%D9%88-%D8%A7%D9%95%D9%84%D9%89-%D8%AA%D8%AD%D9%81%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%82%D8%A8%D9%84-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF/blt41894f2fe65437dc",
+            "summary": "\"شجرة العام\".. جورجينا تحوّل قصر كريستيانو إلى تحفة فنية قبل \"عيد الميلاد\"",
+            "published_at": "2026-12-27T20:30:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "جورجينا رودريغيز",
+          "rank": 2,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-27T20:30:00Z"
+        },
+        "picked_at": "2026-12-27T21:27:44Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T21:27:44Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «جورجينا رودريغيز» (ترتيب 2 في google_trends_sa، ظهر 2026-12-27T20:30:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -4329,6 +4388,19 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 2 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-27T21:27:42Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-27T21:27:44Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0013: الرادار طلب خبرًا من ترند «جورجينا رودريغيز» (ترتيب 2 في google_trends_sa، ظهر 2026-12-27T20:30:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0013"
     }
   ]
 }
