@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T22:48:51Z",
+  "updated_at": "2026-12-27T22:48:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4767,6 +4767,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261227-0014: الرادار طلب خبرًا من ترند «crystal palace f.c. vs arsenal f.c. standings» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T21:10:00Z) من 3 مصادر.",
       "request_id": "NR-20261227-0014"
+    },
+    {
+      "at": "2026-12-27T22:48:53Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
