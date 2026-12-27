@@ -2137,11 +2137,17 @@ public final class EditorActivity extends Activity {
         new Thread(() -> {
             ChatAgent.Turn turn = null;
             String failure = null;
-            try {
-                turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot());
-            } catch (Throwable error) {
-                failure = error.getMessage() == null || error.getMessage().trim().isEmpty()
-                        ? error.getClass().getSimpleName() : error.getMessage();
+            // One retry, as the desk is meant to: a single failed turn is not a failed order.
+            for (int attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot());
+                    failure = null;
+                    break;
+                } catch (Throwable error) {
+                    failure = error.getMessage() == null || error.getMessage().trim().isEmpty()
+                            ? error.getClass().getSimpleName() : error.getMessage();
+                    android.util.Log.i("WorldNewsEditor", "agent turn attempt " + attempt + " failed: " + failure);
+                }
             }
             final ChatAgent.Turn result = turn;
             final String why = failure;
@@ -5220,10 +5226,15 @@ public final class EditorActivity extends Activity {
         new Thread(() -> {
             String plan = null;
             String failure = null;
-            try {
-                plan = ChatRouter.planVideo(getApplicationContext(), order.text, seconds, tone);
-            } catch (Throwable error) {
-                failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+            for (int attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    plan = ChatRouter.planVideo(getApplicationContext(), order.text, seconds, tone);
+                    failure = null;
+                    break;
+                } catch (Throwable error) {
+                    failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+                    android.util.Log.i("WorldNewsEditor", "video order: plan attempt " + attempt + " failed: " + failure);
+                }
             }
             final java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(plan) : null;
             if (failure == null && (scenes == null || scenes.size() < 2)) {
@@ -5336,12 +5347,20 @@ public final class EditorActivity extends Activity {
                 final int number = i + 1;
                 final int total = scenes.size();
                 runOnUiThread(() -> chatAppend("الرسّام: صورة " + number + " من " + total + "…"));
-                try {
-                    images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
-                } catch (Throwable error) {
-                    imageFailure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
-                    break;
+                boolean got = false;
+                for (int attempt = 1; attempt <= 2 && !got; attempt++) {
+                    try {
+                        images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
+                        got = true;
+                        imageFailure = null;
+                    } catch (Throwable error) {
+                        imageFailure = error.getMessage() == null
+                                ? error.getClass().getSimpleName() : error.getMessage();
+                        android.util.Log.i("WorldNewsEditor", "video order: image " + number
+                                + " attempt " + attempt + " failed: " + imageFailure);
+                    }
                 }
+                if (!got) break;
             }
             final String sceneFailure = imageFailure;
             if (sceneFailure != null) {

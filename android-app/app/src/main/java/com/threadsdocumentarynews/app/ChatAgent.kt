@@ -78,9 +78,8 @@ ${'$'}SKILLS
             val response = model().generateContent(prompt)
             val calls = ArrayList<Call>()
             for (part in response.functionCalls) {
-                val flat = LinkedHashMap<String, String>()
-                for ((key, value) in part.args) flat[key] = plain(value.toString())
-                calls.add(Call(part.name, flat))
+                val call = readCall(part)
+                if (call != null) calls.add(call)
             }
             Turn(response.text?.trim().orEmpty(), calls)
         }
@@ -141,6 +140,31 @@ ${'$'}SKILLS
             )
         )
         return list
+    }
+
+    /**
+     * One function call, read through the SDK's own getters.
+     *
+     * The argument map is typed with kotlinx.serialization's JsonElement, which firebase-ai keeps
+     * internal, so naming that type here does not compile. Reflection reads the same getters the
+     * SDK exposes without putting the type in this file's signatures.
+     */
+    private fun readCall(part: Any): Call? {
+        return try {
+            val name = part.javaClass.getMethod("getName").invoke(part)?.toString().orEmpty()
+            if (name.isEmpty()) return null
+            val flat = LinkedHashMap<String, String>()
+            val args = part.javaClass.getMethod("getArgs").invoke(part)
+            if (args is Map<*, *>) {
+                for ((key, value) in args) {
+                    flat[key?.toString().orEmpty()] = plain(value?.toString().orEmpty())
+                }
+            }
+            Call(name, flat)
+        } catch (error: Throwable) {
+            android.util.Log.i("WorldNewsEditor", "agent call unreadable: " + error.message)
+            null
+        }
     }
 
     /** A JSON string as the app wants it: the text without its quotes. */
