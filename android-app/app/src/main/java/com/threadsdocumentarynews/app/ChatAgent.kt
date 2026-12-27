@@ -71,9 +71,27 @@ ${'$'}SKILLS
             if (!FirebaseAiSetup.initialize(context.applicationContext)) {
                 throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
             }
+            val closest = SkillIndex.search(context, order, 8)
+            val skillLines = buildString {
+                val local = Skills.index(context)
+                if (local.isNotEmpty()) {
+                    append("مهارات التطبيق:\n").append(local)
+                }
+                if (closest.isNotEmpty()) {
+                    append("\nأقرب مهارات من فهرس الـ391 لطلب المستخدم:\n")
+                    for (entry in closest) {
+                        append("- ").append(entry.id).append(" · ").append(entry.cat)
+                            .append(" · امتى: ").append(entry.whenTo)
+                        if (entry.steps.isNotEmpty()) append(" · خطواتها: ").append(entry.steps.joinToString(" / "))
+                        append('\n')
+                    }
+                } else {
+                    append("\nمفيش مهارة في الفهرس تطابق طلبه — قول ده بصراحة في سطر، وكمّل ببرومبت الوكيل العام.\n")
+                }
+            }
             val base = buildString {
                 append(HOUSE_RULES.replace("${'$'}AGENTS", Agents.table()))
-                append(SKILL_RULES.replace("${'$'}SKILLS", Skills.index(context).ifEmpty { "- مفيش مهارات متاحة\n" }))
+                append(SKILL_RULES.replace("${'$'}SKILLS", skillLines.ifEmpty { "- مفيش مهارات متاحة\n" }))
                 if (history.isNotEmpty()) {
                     append("\nآخر كلام في الشات:\n")
                     for (line in history.takeLast(8)) append("- ").append(line).append('\n')
@@ -90,7 +108,9 @@ ${'$'}SKILLS
                 var found = false
                 for (call in turn.calls) {
                     val name = call.args["name"].orEmpty().trim()
-                    val body = Skills.body(context, name)
+                    val localBody = Skills.body(context, name)
+                    val entry = if (localBody == null) SkillIndex.byId(context, name) else null
+                    val body = localBody ?: (if (entry != null) SkillIndex.body(entry) else null)
                     if (body != null) {
                         loaded[name.lowercase()] = body
                         found = true
