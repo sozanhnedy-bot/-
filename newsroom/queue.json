@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:02:25Z",
+  "updated_at": "2026-12-27T21:04:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3284,8 +3284,8 @@
     {
       "request_id": "NR-20261227-0012",
       "created_at": "2026-12-27T21:00:44Z",
-      "updated_at": "2026-12-27T21:02:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T21:04:26Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -3448,9 +3448,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اقتباس بدون اسم مصدره: «يلا كورة»، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-27T21:04:26Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T21:02:25Z"
+      "started_at": "2026-12-27T21:04:26Z"
     }
   ],
   "log": [
@@ -4238,6 +4244,13 @@
       "robot": "editor",
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261227-0012 في 0 ثانية (كود 1).",
+      "request_id": "NR-20261227-0012"
+    },
+    {
+      "at": "2026-12-27T21:04:26Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261227-0012 (المرحلة writer).",
       "request_id": "NR-20261227-0012"
     }
   ]
