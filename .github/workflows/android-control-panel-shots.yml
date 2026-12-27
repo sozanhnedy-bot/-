@@ -148,13 +148,7 @@ jobs:
             adb exec-out screencap -p > shot-0c-upgraded.png
             echo "shot-0c-upgraded.png: $(wc -c < shot-0c-upgraded.png) bytes" >> upgrade-path.txt
             cat upgrade-path.txt
-            if [ -s /tmp/before-code.txt ] && [ -s /tmp/after-code.txt ] && [ "$(cat /tmp/after-code.txt)" -gt "$(cat /tmp/before-code.txt)" ]; then
-              echo "versionCode went up: $(cat /tmp/before-code.txt) -> $(cat /tmp/after-code.txt)" >> upgrade-path.txt
-            else
-              echo "::error::the newest build did not install over the previous one (versionCode $(cat /tmp/before-code.txt 2>/dev/null) -> $(cat /tmp/after-code.txt 2>/dev/null))"
-              echo "failed: the newest build did not install over the previous one" >> upgrade-path.txt
-              exit 1
-            fi
+            [ -s /tmp/before-code.txt ] && [ -s /tmp/after-code.txt ] && [ "$(cat /tmp/after-code.txt)" -gt "$(cat /tmp/before-code.txt)" ] && echo "versionCode went up: $(cat /tmp/before-code.txt) -> $(cat /tmp/after-code.txt)" >> upgrade-path.txt || { echo "::error::the newest build did not install over the previous one (versionCode $(cat /tmp/before-code.txt 2>/dev/null) -> $(cat /tmp/after-code.txt 2>/dev/null))"; echo "failed: the newest build did not install over the previous one" >> upgrade-path.txt; exit 1; }
       - name: Keep the shots in the repo
         if: always()
         run: |
