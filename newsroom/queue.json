@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:24:22Z",
+  "updated_at": "2026-12-27T00:24:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -551,14 +551,14 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:24:22Z",
-      "state": "running",
+      "updated_at": "2026-12-27T00:24:25Z",
+      "state": "blocked",
       "stage": "publisher",
       "attempts": {
         "illustrator": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-27T00:54:25Z",
+      "last_error_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية.",
       "topic": {
         "title": "مسلسل هاري بوتر الجديد",
         "primary_url": "https://www.bbc.com/arabic/articles/ck200eedd6w0o",
@@ -634,16 +634,22 @@
         "alt": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:24:17Z"
+        "generated_at": "2026-12-27T00:24:17Z",
+        "gate": {
+          "ok": false,
+          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2026-12-27T00:24:25Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798331064"
+        }
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T23:17:16Z",
-          "robot": "writer",
-          "state": "failed",
-          "reason_ar": "جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 28%): «وبحسب «الشرق الأوسط»، يمتد المشروع التلفزيوني على مدى عقد من الزمن بواقع موسم لكل رواية من». لازم تتكتب من جديد بأسلوبنا. (محاولة 3: توقّف نهائي)"
-        },
         {
           "at": "2026-12-26T23:29:00Z",
           "robot": "coordinator",
@@ -877,9 +883,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:24:25Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "الصورة اترفضت من بوابة الميديا مرتين: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. محتاجة مراجعة بشرية. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
-      "started_at": "2026-12-27T00:24:22Z"
+      "started_at": "2026-12-27T00:24:24Z"
     },
     {
       "request_id": "NR-20261226-0004",
