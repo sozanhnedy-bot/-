@@ -25,8 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
-          fetch-depth: 1
+          ref: main
+          fetch-depth: 2
 
       - uses: actions/setup-python@v5
         with:
@@ -39,19 +39,8 @@ jobs:
         id: req
         run: |
           set -euo pipefail
-          # The push payload names the files this push added: that is the request, exactly.
-          # Diffing the checkout picked up the wrong commit whenever another push landed first.
-          file=$(python - "$GITHUB_EVENT_PATH" <<'PYCODE'
-          import json, sys
-          event = json.load(open(sys.argv[1]))
-          names = []
-          for commit in event.get("commits", []):
-              names += commit.get("added", []) + commit.get("modified", [])
-          picked = [n for n in names if n.startswith("queue/patch-") and n.endswith(".json")]
-          print(picked[-1] if picked else "")
-          PYCODE
-          )
-          if [ -z "$file" ]; then echo "::error::no patch request in the push that triggered this run"; exit 1; fi
+          file=$(git diff --name-only HEAD~1 HEAD -- 'queue/patch-*.json' | head -1)
+          if [ -z "$file" ]; then echo "no request file in this push"; exit 1; fi
           echo "file=$file" >> "$GITHUB_OUTPUT"
           post=$(python -c "import json,sys;print(json.load(open('$file')).get('post_id',''))")
           image=$(python -c "import json,sys;print(json.load(open('$file')).get('image_url',''))")
