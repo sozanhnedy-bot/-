@@ -310,6 +310,66 @@ python3 /tmp/texts.py 2>/dev/null | head -40 || true
 echo "--- ai log lines ---"
 adb logcat -d 2>/dev/null | grep -iE 'firebase|gemini|appcheck|permission|403|AI Logic|IllegalState|Exception|generativelanguage' | grep -viE 'Phenotype|BugleRcs' | tail -40 || true
 
+# ---- the chat's own buttons: «الأدوات» and «لوحة التحكم» ----
+# The launcher lands on the chat, so these two buttons are the only way out of it. A run that
+# photographed the chat but never pressed them left both unproven, and the tools grid - with the
+# radar and the portal on it - was the thing he said had disappeared.
+echo "== the chat's buttons"
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity \
+  || echo "am start reported a non-zero status"
+sleep 8
+tap_text "الشات" || echo "the chat tile was not on the home screen"
+sleep 8
+shoot shot-chat-bar.png || FAILED=1
+cp shot-chat-bar.png docs/screenshots/chat-bar.png 2>/dev/null || true
+echo "--- the chat bar, before pressing anything ---"
+texts | head -8
+if ! texts | grep -q "الأدوات"; then
+  echo "::error::the chat bar has no «الأدوات» button"
+  FAILED=1
+fi
+tap_text "الأدوات" || echo "::warning::«الأدوات» was not tappable"
+sleep 6
+if wait_activity HomeActivity; then
+  shoot shot-tools-grid.png || FAILED=1
+  cp shot-tools-grid.png docs/screenshots/chat-tools-grid.png 2>/dev/null || true
+  echo "--- the tools grid the chat opened ---"
+  texts | head -14
+  if texts | grep -q "ترندات"; then
+    tap_text "ترندات" || true
+    sleep 6
+    if wait_activity RadarActivity; then
+      shoot shot-radar-from-chat.png || true
+      cp shot-radar-from-chat.png docs/screenshots/radar-from-chat.png 2>/dev/null || true
+      echo "radar opened from the chat's tools grid"
+    else
+      echo "::warning::«ترندات» did not open RadarActivity"
+    fi
+  else
+    echo "::warning::the tools grid has no «ترندات» row"
+  fi
+else
+  echo "::error::«الأدوات» did not open the home screen"
+  FAILED=1
+fi
+# The panel button is the second way out, drawn beside «الأدوات». It is photographed on its own so
+# a build that loses it is caught here instead of by him.
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity || true
+sleep 8
+tap_text "الشات" || true
+sleep 8
+tap_text "لوحة التحكم" || echo "::warning::«لوحة التحكم» was not tappable"
+sleep 6
+if wait_activity ControlPanelActivity; then
+  shoot shot-control-panel-from-chat.png || true
+  cp shot-control-panel-from-chat.png docs/screenshots/chat-control-panel.png 2>/dev/null || true
+  echo "control panel opened from the chat's bar"
+else
+  echo "::warning::«لوحة التحكم» did not open ControlPanelActivity"
+fi
+
 # ---- the image order, in Arabic, the way he writes it ----
 # The worker draws from an English prompt only: an Arabic sentence reached it whole and came back as
 # a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so the harness
