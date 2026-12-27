@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T07:59:42Z",
+  "updated_at": "2026-12-27T07:59:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1436,14 +1436,14 @@
     {
       "request_id": "NR-20261227-0002",
       "created_at": "2026-12-27T04:40:56Z",
-      "updated_at": "2026-12-27T07:59:42Z",
-      "state": "running",
+      "updated_at": "2026-12-27T07:59:52Z",
+      "state": "failed",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-27T07:59:17Z",
-      "last_error_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "اسم المصدر «صحيفة عاجل» مش مذكور في نص المقال، فرجع للكاتب.",
       "topic": {
         "title": "نائب أمير منطقة الرياض",
         "primary_url": "https://www.okaz.com.sa/local/na/2282815",
@@ -1620,9 +1620,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-27T07:59:52Z",
+          "robot": "writer",
+          "state": "failed",
+          "reason_ar": "اسم المصدر «صحيفة عاجل» مش مذكور في نص المقال، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
         }
       ],
-      "started_at": "2026-12-27T07:59:42Z"
+      "started_at": "2026-12-27T07:59:44Z"
     },
     {
       "request_id": "NR-20261227-0003",
