@@ -13,7 +13,9 @@ import argparse
 import sys
 from pathlib import Path
 
-WIDTH, HEIGHT = 1024, 576
+# البوابة المشتركة (tools/media_gate2.py) بتشترط 1200×675 على الأقل، فالتنضيف
+# بيخرج بالمقاس ده بدل 1024×576.
+WIDTH, HEIGHT = 1200, 675
 CROP = {"left": 0.03, "right": 0.03, "top": 0.045, "bottom": 0.095}
 MARKER = "WorldNewsIllustration/1.0 cropped"
 
