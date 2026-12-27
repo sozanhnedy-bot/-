@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T22:48:53Z",
+  "updated_at": "2026-12-27T22:48:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3697,8 +3697,8 @@
     {
       "request_id": "NR-20261227-0014",
       "created_at": "2026-12-27T22:48:51Z",
-      "updated_at": "2026-12-27T22:48:51Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T22:48:55Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -3750,8 +3750,15 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «crystal palace f.c. vs arsenal f.c. standings» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T21:10:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-27T22:48:55Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-27T22:48:55Z"
     }
   ],
   "log": [
@@ -4773,6 +4780,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-27T22:48:55Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261227-0014 (المرحلة writer).",
+      "request_id": "NR-20261227-0014"
     }
   ]
 }
