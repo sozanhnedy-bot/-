@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:54:54Z",
+  "updated_at": "2026-12-27T21:54:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2700,8 +2700,8 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-27T21:54:51Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T21:54:55Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 3,
@@ -2925,9 +2925,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «تراجع سعر اليورو أمام الجنيه بمنتصف تعاملات الأحد في البنوك المصرية» (316 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-27T21:54:55Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T21:54:43Z"
+      "started_at": "2026-12-27T21:54:55Z"
     },
     {
       "request_id": "NR-20261227-0010",
@@ -4618,6 +4624,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261227-0009 في 10 ثانية (كود 0).",
+      "request_id": "NR-20261227-0009"
+    },
+    {
+      "at": "2026-12-27T21:54:55Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261227-0009 (المرحلة illustrator).",
       "request_id": "NR-20261227-0009"
     }
   ]
