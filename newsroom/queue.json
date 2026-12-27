@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T11:24:55Z",
+  "updated_at": "2026-12-27T11:44:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2198,6 +2198,65 @@
         }
       ],
       "started_at": "2026-12-27T10:28:33Z"
+    },
+    {
+      "request_id": "NR-20261227-0006",
+      "created_at": "2026-12-27T11:44:56Z",
+      "updated_at": "2026-12-27T11:44:56Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "يوسفي",
+        "primary_url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D8%A7%D9%84%D9%8A%D9%88%D8%B3%D9%81%D9%8A-%D9%88%D8%B1%D8%A7%D8%A1-%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B5%D8%AF%D8%B1%D8%AA-%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%B3%D8%A7%D8%A6%D9%82-%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D9%81%D8%A7%D8%AC%D8%A6-%D8%B3%D8%A7%D8%A6%D8%AD%D8%A9-%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-27T10:50:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/27/%D8%A7%D9%84%D9%8A%D9%88%D8%B3%D9%81%D9%8A-%D9%88%D8%B1%D8%A7%D8%A1-%D8%AD%D9%83%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B5%D8%AF%D8%B1%D8%AA-%D9%85%D9%88%D8%A7%D9%82%D8%B9-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%B3%D8%A7%D8%A6%D9%82-%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D9%81%D8%A7%D8%AC%D8%A6-%D8%B3%D8%A7%D8%A6%D8%AD%D8%A9-%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-",
+            "summary": "سائحة روسية تطلب اليوسفي من سائق مصري.. فتفاجأ برد فعله",
+            "published_at": "2026-12-27T10:50:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/27/%C2%AB%D8%A8%D9%88%D9%83%D9%8A%D9%87-%D8%A7%D9%84%D9%8A%D9%88%D8%B3%D9%81%D9%89%C2%BB-%D9%85%D8%AD%D9%85%D8%AF-%D9%86%D8%A7%D8%AC%D8%AD-%D8%B3%D8%A7%D8%A6%D9%82-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%82%D8%AF%D9%85%D8%AA%D9%87-%D9%84%D9%84%D8%B3%D8%A7%D8%A6%D8%AD%D8%A9-%D9%85%D9%86-%D8%A8%D8%A7%D8%A8/7669952",
+            "summary": "«بوكيه اليوسفى».. محمد ناجح سائق السيارة: قدمته للسائحة من باب كرم الضيافة",
+            "published_at": "2026-12-27T10:50:00Z"
+          },
+          {
+            "name": "الجزيرة نت",
+            "url": "https://www.ajnet.me/news/2026/12/27/%D8%BA%D8%B5%D9%86-%D9%8A%D9%88%D8%B3%D9%81%D9%8A-%D9%8A%D8%AE%D8%B7%D9%81-%D9%82%D9%84%D9%88%D8%A8-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD-%D9%82%D8%B5%D8%A9-%D8%B3%D8%A7%D8%A6%D9%82",
+            "summary": "فاكهة اليوسفي تخطف قلوب السياح.. قصة سائق مصري أشعلت مواقع التواصل",
+            "published_at": "2026-12-27T10:50:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "يوسفي",
+          "rank": 2,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "500+",
+          "appeared_at": "2026-12-27T10:50:00Z"
+        },
+        "picked_at": "2026-12-27T11:44:56Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T11:44:56Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «يوسفي» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T10:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -2613,6 +2672,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T11:44:56Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0006: الرادار طلب خبرًا من ترند «يوسفي» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T10:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0006"
     }
   ]
 }
