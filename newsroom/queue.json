@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T03:30:04Z",
+  "updated_at": "2026-12-27T03:55:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1672,6 +1672,12 @@
       "status": "done",
       "reason_ar": "نشر NR-20261227-0001 على البلوجر.",
       "request_id": "NR-20261227-0001"
+    },
+    {
+      "at": "2026-12-27T03:55:07Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.4 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
     }
   ]
 }
