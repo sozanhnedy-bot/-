@@ -90,29 +90,36 @@ public final class CardLayout {
             brandLeft = cardLeft + pad; brandRight = cardRight - pad;
             brandTop = cardTop + pad; brandBottom = brandTop + 0.050f * s;
 
-            headlineSize = 0.062f * s;      // a three-line headline has to fill the column
-            captionSize = 0.030f * s;
+            // Sizes he set himself, on the exported 1920x1080 frame: a headline of 84px and a
+            // line of 36px under it, 24px apart. At 1080 short side that is 0.078 / 0.034 / 0.022.
+            headlineSize = 0.078f * s;
+            captionSize = 0.034f * s;
             tickerSize = 0.026f * s;
             brandSize = 0.024f * s;
             badgeSize = 0.028f * s;
-            headlineMaxLines = 4;
+            headlineMaxLines = 3;
             captionMaxLines = 2;
-            textGap = 0.016f * s;
+            textGap = 0.022f * s;
 
             footerTop = cardBottom - 0.080f * s;
 
-            float photoW = 0.44f * (cardRight - cardLeft);
+            // The picture takes 55% of the card and the full column height, with no white band
+            // above or below it; the text column is the other 45%.
+            float photoW = 0.55f * (cardRight - cardLeft);
             photoRight = cardRight - pad;
             photoLeft = photoRight - photoW;
             photoTop = brandBottom + 0.020f * s;
             photoBottom = footerTop - 0.020f * s;
 
             textLeft = cardLeft + pad;
-            textRight = photoLeft - 0.030f * s;
-            // Headline pinned to the top of the column and the credit pinned to its foot, so the
-            // space between them is structural instead of one void under a crowded block.
-            textTop = photoTop;
-            captionBottom = photoBottom;
+            textRight = photoLeft - 0.025f * s;
+            // The block is centred in the column instead of pinned to its top: a short headline
+            // used to leave 60% of the card empty under it, which reads as a broken card.
+            float blockH = (measuredHeadline > 0f ? measuredHeadline : headlineMaxLines * headlineSize * 1.30f)
+                    + (measuredCaption > 0f ? measuredCaption + textGap : 0f);
+            float columnH = Math.max(0f, photoBottom - photoTop);
+            textTop = photoTop + Math.max(0f, (columnH - blockH) / 2f);
+            captionBottom = textTop + blockH;
             textBottom = 0f;
             textAnchoredTop = true;
 
