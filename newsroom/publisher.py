@@ -55,14 +55,42 @@ def access_token(creds: dict) -> str:
 
 
 GATE_SCRIPTS = ("media_gate2.py", "validate_media.py")
+# البوابة المشتركة اللي بوت الأخبار بيرفعها على نفس الريبو (tools/media_gate2.py)
+# بحدودها في tools/media_gate2.json. أول ما تبقى موجودة هي اللي تحكم قبل النشر،
+# وبوابتنا القديمة تبقى خطة بديلة لو لسه ما اترفعتش.
+SHARED_GATE = common.ROOT / "tools" / "media_gate2.py"
+SHARED_GATE_CONFIG = common.ROOT / "tools" / "media_gate2.json"
 
 
 def gate_script():
-    """بوابة الميديا في الريبو. الاسم اتغيّر مرة، فبندوّر على أي نسخة موجودة."""
+    """بوابة الميديا في الريبو: المشتركة أولًا، وبعدها نسخ scripts."""
+    if SHARED_GATE.is_file():
+        return SHARED_GATE
     for name in GATE_SCRIPTS:
         path = common.ROOT / "scripts" / name
         if path.is_file():
             return path
+    return None
+
+
+def gate_supports_config(script) -> bool:
+    """هل البوابة دي بتقبل --config؟ (البوابة المشتركة بس هي اللي ليها ملف حدود)."""
+    if not SHARED_GATE_CONFIG.is_file() or script != SHARED_GATE:
+        return False
+    try:
+        completed = subprocess.run([sys.executable, str(script), "--help"],
+                                   cwd=str(common.ROOT), capture_output=True, text=True,
+                                   timeout=60)
+    except Exception:  # noqa: BLE001
+        return False
+    return "--config" in ((completed.stdout or "") + (completed.stderr or ""))
+
+
+def verdict_ok(verdict: dict) -> bool | None:
+    """نتيجة البوابة: ok أو passed أو valid. None يعني شكل نتيجة مش معروف (يتعامل كرفض)."""
+    for key in ("ok", "passed", "valid", "accepted"):
+        if key in verdict:
+            return bool(verdict[key])
     return None
 
 
@@ -99,10 +127,12 @@ def media_gate(queue: dict, item: dict) -> None:
     if not common.http_head_ok(raw_url):
         raise common.Blocked(f"الصورة {relative} لسه ما ظهرتش على رابط raw بعد "
                              f"{RAW_WAIT_SECONDS // 60} دقايق، والنشر بيستنى.")
+    command = [sys.executable, str(script), "--image-url", raw_url, "--json"]
+    if gate_supports_config(script):
+        command += ["--config", str(SHARED_GATE_CONFIG)]
     try:
         completed = subprocess.run(
-            [sys.executable, str(script), "--image-url", raw_url, "--json"],
-            cwd=str(common.ROOT), capture_output=True, text=True, timeout=180)
+            command, cwd=str(common.ROOT), capture_output=True, text=True, timeout=180)
     except Exception as exc:  # noqa: BLE001
         raise common.Blocked(f"بوابة الميديا ما اشتغلتش ({type(exc).__name__})، والنشر بيستنى.")
     verdict = {}
@@ -116,12 +146,17 @@ def media_gate(queue: dict, item: dict) -> None:
                 continue
     if not verdict:
         raise common.Blocked("بوابة الميديا ما رجّعتش نتيجة مفهومة، والنشر بيستنى.")
-    item.setdefault("image", {})["gate"] = {"ok": bool(verdict.get("ok")),
+    ok = verdict_ok(verdict)
+    if ok is None:
+        raise common.Blocked("بوابة الميديا رجّعت نتيجة بشكل مش معروف "
+                             f"({script.name})، والنشر بيستنى لحد ما تتظبط.")
+    item.setdefault("image", {})["gate"] = {"ok": ok,
                                             "reason_ar": verdict.get("reason"),
                                             "checks": verdict.get("checks"),
                                             "checked_at": common.iso(),
-                                            "url": raw_url}
-    if verdict.get("ok"):
+                                            "url": raw_url,
+                                            "script": f"{script.parent.name}/{script.name}"}
+    if ok:
         return
     reason = str(verdict.get("reason") or "بوابة الميديا رفضت الصورة بدون سبب مكتوب.")
     tried = int((item.get("attempts") or {}).get(common.STAGE_ILLUSTRATOR, 0))
