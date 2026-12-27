@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:02:22Z",
+  "updated_at": "2026-12-27T21:02:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3284,8 +3284,8 @@
     {
       "request_id": "NR-20261227-0012",
       "created_at": "2026-12-27T21:00:44Z",
-      "updated_at": "2026-12-27T21:02:19Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T21:02:23Z",
+      "state": "running",
       "stage": "editor",
       "attempts": {
         "writer": 1
@@ -3436,9 +3436,15 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام ولّد صورة الغلاف (128 كيلوبايت، كادر 1200x675) بدون نص داخلها."
+        },
+        {
+          "at": "2026-12-27T21:02:23Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T21:02:12Z"
+      "started_at": "2026-12-27T21:02:23Z"
     }
   ],
   "log": [
@@ -4212,6 +4218,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261227-0012 في 10 ثانية (كود 0).",
+      "request_id": "NR-20261227-0012"
+    },
+    {
+      "at": "2026-12-27T21:02:23Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261227-0012 (المرحلة editor).",
       "request_id": "NR-20261227-0012"
     }
   ]
