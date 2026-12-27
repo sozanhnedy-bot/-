@@ -1436,14 +1436,12 @@
     {
       "request_id": "NR-20261227-0002",
       "created_at": "2026-12-27T04:40:56Z",
-      "updated_at": "2026-12-27T06:18:44Z",
-      "state": "failed",
+      "updated_at": "2026-12-27T07:55:00Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
+      "attempts": {},
       "next_attempt_at": null,
-      "last_error_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب.",
+      "last_error_ar": null,
       "topic": {
         "title": "نائب أمير منطقة الرياض",
         "primary_url": "https://www.okaz.com.sa/local/na/2282815",
@@ -1527,6 +1525,12 @@
           "robot": "writer",
           "state": "failed",
           "reason_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب. (محاولة 3: توقّف نهائي)"
+        },
+        {
+          "at": "2026-12-27T07:55:00Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة للكاتب بمحاولات جديدة: المحاولة اللي فاتت رجعت مقال فاضي، والسبب ده مش سبب الخبر نفسه."
         }
       ],
       "started_at": "2026-12-27T06:18:36Z"
