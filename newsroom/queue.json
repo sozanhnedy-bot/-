@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:23:09Z",
+  "updated_at": "2026-12-27T00:24:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -551,8 +551,8 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:21:17Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T00:24:10Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "illustrator": 2
@@ -650,12 +650,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T23:16:25Z",
-          "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
         {
           "at": "2026-12-26T23:16:37Z",
           "robot": "writer",
@@ -889,9 +883,15 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 74% من الكادر: كارت نص أو صورة فاضية. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-27T00:24:10Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T00:21:17Z"
+      "started_at": "2026-12-27T00:24:10Z"
     },
     {
       "request_id": "NR-20261226-0004",
