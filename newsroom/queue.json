@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:49:35Z",
+  "updated_at": "2026-12-27T15:51:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2695,8 +2695,8 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-27T15:49:35Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T15:51:36Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -2859,9 +2859,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اقتباس بدون اسم مصدره: «مصراوي»، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-27T15:51:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T15:49:35Z"
+      "started_at": "2026-12-27T15:51:36Z"
     }
   ],
   "log": [
