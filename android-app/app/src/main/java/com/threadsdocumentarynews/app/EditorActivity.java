@@ -420,10 +420,24 @@ public final class EditorActivity extends Activity {
         chatEmptyHint.setTextColor(MUTED);
         chatEmptyHint.setTextSize(15);
         chatEmptyHint.setGravity(Gravity.CENTER);
+        // The version sits under the hint on the first screen: he has been asked «which build is on
+        // your phone» with no way to answer, and a guess is what made the last two rounds confusing.
+        TextView chatVersion = new TextView(this);
+        chatVersion.setText("الإصدار " + versionLine());
+        chatVersion.setTextColor(0x88FFFFFF);
+        chatVersion.setTextSize(12);
+        chatVersion.setGravity(Gravity.CENTER);
+        LinearLayout hintColumn = new LinearLayout(this);
+        hintColumn.setOrientation(LinearLayout.VERTICAL);
+        hintColumn.setGravity(Gravity.CENTER);
+        hintColumn.addView(chatEmptyHint, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams versionParams = new LinearLayout.LayoutParams(-1, -2);
+        versionParams.setMargins(0, dp(10), 0, 0);
+        hintColumn.addView(chatVersion, versionParams);
         FrameLayout.LayoutParams hintParams = new FrameLayout.LayoutParams(-1, -2);
         hintParams.gravity = Gravity.CENTER;
         hintParams.setMargins(dp(28), 0, dp(28), 0);
-        threadArea.addView(chatEmptyHint, hintParams);
+        threadArea.addView(hintColumn, hintParams);
         column.addView(threadArea, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         LinearLayout inputRow = new LinearLayout(this);
@@ -495,6 +509,16 @@ public final class EditorActivity extends Activity {
     private void openChatScreen() {
         startActivity(new Intent(this, EditorActivity.class).putExtra("chatOnly", true));
         finish();
+    }
+
+    /** «1.8.3 (10803)» - the name and the code Android compares, read from the installed package. */
+    private String versionLine() {
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.versionName + " (" + info.versionCode + ")";
+        } catch (Throwable error) {
+            return "";
+        }
     }
 
     /** The control panel, opened from the chat's own top bar. */
@@ -5705,4 +5729,5 @@ public final class EditorActivity extends Activity {
         }
     }
                                                                   }
+
 

@@ -148,6 +148,10 @@ public final class ControlPanelActivity extends Activity {
         titles.addView(title);
         TextView sub = text("الموقع والأخبار والفيديوهات في مكان واحد", 12, MUTED, false);
         titles.addView(sub);
+        // The two numbers that decide whether an update installs, on screen: versionName and
+        // versionCode. Without them «which build is on my phone» is a guess.
+        TextView build = text("الإصدار " + versionLine(), 11, MUTED, false);
+        titles.addView(build);
         row.addView(titles, new LinearLayout.LayoutParams(0, -2, 1f));
 
         TextView refresh = text("تحديث", 13, ACCENT, true);
@@ -157,6 +161,16 @@ public final class ControlPanelActivity extends Activity {
         refresh.setOnClickListener(v -> showTab(tab));
         row.addView(refresh);
         return row;
+    }
+
+    /** «1.8.3 (10803)» - the name and the code Android compares, read from the installed package. */
+    private String versionLine() {
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.versionName + " (" + info.versionCode + ")";
+        } catch (Throwable error) {
+            return "";
+        }
     }
 
     private View tabRow() {
@@ -857,3 +871,4 @@ public final class ControlPanelActivity extends Activity {
         executor.shutdownNow();
     }
 }
+
