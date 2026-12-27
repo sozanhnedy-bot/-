@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T14:22:27Z",
+  "updated_at": "2026-12-27T14:23:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2530,9 +2530,9 @@
     {
       "request_id": "NR-20261227-0008",
       "created_at": "2026-12-27T14:22:10Z",
-      "updated_at": "2026-12-27T14:22:27Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T14:23:25Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -2598,7 +2598,21 @@
         "word_count": 323,
         "prepared_at": "2026-12-27T14:22:25Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261227-0008.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0008.jpg",
+        "prompt": "A vibrant green soccer pitch under bright daylight with two contrasting tactical boards and golden trophy silhouettes.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 111359,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "تشيلسي يواجه كوفنتري سيتي في الدوري الإنجليزي وسط طموحات لتحسين المراكز",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-27T14:23:25Z"
+      },
       "publication": null,
       "events": [
         {
@@ -2624,9 +2638,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T14:23:25Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (108 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T14:22:27Z"
+      "started_at": "2026-12-27T14:22:29Z"
     }
   ],
   "log": [
