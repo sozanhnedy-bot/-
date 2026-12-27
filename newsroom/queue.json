@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:24:25Z",
+  "updated_at": "2026-12-27T00:25:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -896,8 +896,8 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:23:09Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T00:25:32Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "illustrator": 2
@@ -995,12 +995,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T22:42:45Z",
-          "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
         {
           "at": "2026-12-26T22:42:58Z",
           "robot": "writer",
@@ -1234,9 +1228,15 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-27T00:25:32Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T00:23:09Z"
+      "started_at": "2026-12-27T00:25:32Z"
     }
   ],
   "log": [
