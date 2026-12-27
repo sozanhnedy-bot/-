@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T04:20:55Z",
+  "updated_at": "2026-12-27T04:40:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -1432,6 +1432,65 @@
         }
       ],
       "started_at": "2026-12-27T03:24:22Z"
+    },
+    {
+      "request_id": "NR-20261227-0002",
+      "created_at": "2026-12-27T04:40:56Z",
+      "updated_at": "2026-12-27T04:40:56Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "نائب أمير منطقة الرياض",
+        "primary_url": "https://www.okaz.com.sa/local/na/2282815",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-27T00:00:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/local/na/2282815",
+            "summary": "صاروخ حوثي يحرم 3 أطفال من أمهم المصرية ويصيب والدهم في الرياض",
+            "published_at": "2026-12-27T00:00:00Z"
+          },
+          {
+            "name": "صحيفة عاجل",
+            "url": "https://ajel.sa/audio/ajel-brief/ajel-brief-2026-12-27-morning",
+            "summary": "موجز الصباح — الأحد 27 ديسمبر 2026",
+            "published_at": "2026-12-27T00:00:00Z"
+          },
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/saudi-today/2026/12/27/%D9%86%D8%A7%D8%A6%D8%A8-%D8%A7%D9%85%D9%8A%D8%B1-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%8A%D8%AA%D9%81%D9%82%D8%AF-%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%A8%D9%8A%D9%86-%D8%AC%D8%B1%D8%A7%D8%A1-%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D8%B9%D9%8A%D8%A7%D9%86-%D9%85%D8%AF%D9%86%D9%8A%D8%A9-",
+            "summary": "نائب أمير الرياض يتفقد المصابين جراء اعتداء الحوثي على أعيان مدنية",
+            "published_at": "2026-12-27T00:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "نائب أمير منطقة الرياض",
+          "rank": 7,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "2000+",
+          "appeared_at": "2026-12-27T00:00:00Z"
+        },
+        "picked_at": "2026-12-27T04:40:56Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-27T04:40:56Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «نائب أمير منطقة الرياض» (ترتيب 7 في google_trends_sa، ظهر 2026-12-27T00:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -1696,6 +1755,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T04:40:56Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261227-0002: الرادار طلب خبرًا من ترند «نائب أمير منطقة الرياض» (ترتيب 7 في google_trends_sa، ظهر 2026-12-27T00:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261227-0002"
     }
   ]
 }
