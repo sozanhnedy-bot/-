@@ -123,16 +123,42 @@ object SkillIndex {
     private fun tokens(value: String): List<String> {
         val folded = StringBuilder()
         for (ch in value.lowercase()) {
-            when (ch) {
-                'أ', 'إ', 'آ', 'ٱ' -> folded.append('ا')
-                'ى' -> folded.append('ي')
-                'ة' -> folded.append('ه')
-                'ؤ' -> folded.append('و')
-                'ئ' -> folded.append('ي')
-                '\u064B', '\u064C', '\u064D', '\u064E', '\u064F', '\u0650', '\u0651', '\u0652' -> Unit
-                '،', '،', '.', ',', '·', ':', '؛', '(', ')', '"', '\'' -> folded.append(' ')
-                else -> folded.append(ch)
+            val mapped = when (ch) {
+                'أ' -> 'ا'
+                'إ' -> 'ا'
+                'آ' -> 'ا'
+                'ٱ' -> 'ا'
+                'ى' -> 'ي'
+                'ة' -> 'ه'
+                'ؤ' -> 'و'
+                'ئ' -> 'ي'
+                '\u064B' -> ' '
+                '\u064C' -> ' '
+                '\u064D' -> ' '
+                '\u064E' -> ' '
+                '\u064F' -> ' '
+                '\u0650' -> ' '
+                '\u0651' -> ' '
+                '\u0652' -> ' '
+                '.' -> ' '
+                ',' -> ' '
+                ';' -> ' '
+                ':' -> ' '
+                '(' -> ' '
+                ')' -> ' '
+                '"' -> ' '
+                '\'' -> ' '
+                else -> ch
             }
+            if (mapped == '\u064B' || mapped == '\u064C' || mapped == '\u064D' || mapped == '\u064E'
+                || mapped == '\u064F' || mapped == '\u0650' || mapped == '\u0651' || mapped == '\u0652') {
+                continue
+            }
+            if (mapped == '،' || mapped == '·' || mapped == '؛' || mapped == '…' || mapped == '\u060C') {
+                folded.append(' ')
+                continue
+            }
+            folded.append(mapped)
         }
         return folded.toString().split(' ').map { it.trim() }.filter { it.length >= 3 }.distinct()
     }
