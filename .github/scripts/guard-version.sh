@@ -17,13 +17,23 @@ set -euo pipefail
 
 GRADLE="${1:-android-app/app/build.gradle}"
 
-CODE=$(sed -n 's/.*versionCode \([0-9][0-9]*\).*/\1/p' "$GRADLE" | head -1)
-NAME=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" "$GRADLE" | head -1)
-if [ -z "${CODE:-}" ] || [ -z "${NAME:-}" ]; then
-  echo "::error::could not read versionCode/versionName from $GRADLE"
+# The name is the single source. The code is derived from it in build.gradle (1.8.3 -> 10803), so
+# the two can never disagree and a hand-edited code cannot fall behind the name and refuse to install.
+NAME=$(sed -n "s/^def APP_VERSION_NAME = '\([^']*\)'.*/\1/p" "$GRADLE" | head -1)
+if [ -z "${NAME:-}" ]; then
+  NAME=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" "$GRADLE" | head -1)
+fi
+if [ -z "${NAME:-}" ]; then
+  echo "::error::could not read the version name from $GRADLE"
   exit 1
 fi
-echo "build.gradle says versionCode $CODE, versionName $NAME"
+MAJOR=${NAME%%.*}; REST=${NAME#*.}; MINOR=${REST%%.*}; PATCH=${REST#*.}
+CODE=$(( 10#$MAJOR * 10000 + 10#$MINOR * 100 + 10#$PATCH ))
+echo "build.gradle says versionName $NAME, which is versionCode $CODE"
+if ! grep -q 'versionCode appVersionCode' "$GRADLE"; then
+  echo "::error::versionCode is not derived from the version name any more; a hand-edited code can fall behind the name and the APK will refuse to install"
+  exit 1
+fi
 
 if grep -q "debugImplementation 'com.google.firebase:firebase-appcheck-debug'" "$GRADLE"; then
   echo "::error::firebase-appcheck-debug is debug-only again; compileReleaseKotlin cannot resolve it"
@@ -47,3 +57,4 @@ if [ -n "${LATEST:-}" ]; then
 fi
 
 echo "guard passed: $NAME ($CODE) is not older than anything published, and the release classpath is intact"
+
