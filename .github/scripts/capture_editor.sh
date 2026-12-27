@@ -859,6 +859,20 @@ wait_activity EditorActivity || FAILED=1
 sleep 25
 shoot shot-video-1-plan.png || FAILED=1
 cp shot-video-1-plan.png docs/screenshots/video-chat-plan.png 2>/dev/null || true
+echo "--- the script the chat wrote ---"
+texts 2>/dev/null | head -30 || true
+adb logcat -d -s WorldNewsEditor | grep -E "video script ready|video order" | tail -4 || true
+
+# He approves before anything renders, and the harness approves the way a person does: type in the
+# field and press send. "ok" is one of the words the chat accepts, and adb can type it.
+tap_class "android.widget.EditText" || echo "::warning::no chat field to approve from"
+sleep 1
+adb shell input text "ok" || true
+sleep 1
+tap_text "ابعت" || echo "::warning::no «ابعت» button"
+sleep 3
+shoot shot-video-1b-approved.png || FAILED=1
+cp shot-video-1b-approved.png docs/screenshots/video-chat-approved.png 2>/dev/null || true
 echo "--- the chat while the video is being made ---"
 texts 2>/dev/null | head -25 || true
 adb logcat -d -s WorldNewsEditor | grep -E "video order|جاري الرندر|تم التصدير|export request card" | tail -8 || true
