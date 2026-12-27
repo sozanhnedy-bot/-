@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:43:34Z",
+  "updated_at": "2026-12-27T00:44:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -901,9 +901,9 @@
     {
       "request_id": "NR-20261226-0004",
       "created_at": "2026-12-26T21:44:42Z",
-      "updated_at": "2026-12-27T00:43:34Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T00:44:31Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -972,38 +972,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261226-0004.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0004.jpg",
-        "prompt": "Bright daylight illuminates an open wooden podium holding an ancient leather book, surrounded by glowing microphones.",
+        "prompt": "Bright daylight studio with old microphones, open holy books, musical notes, and vintage radios under warm sunlight.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 124561,
+        "bytes": 128841,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T00:25:39Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "لون مسطح بلا تفاصيل يغطي 76% من الكادر: كارت نص أو صورة فاضية.",
-          "checks": {
-            "source": true,
-            "fill": false,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-27T00:25:45Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798331145"
-        }
+        "generated_at": "2026-12-27T00:44:31Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T23:34:00Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب سلّم مقال «منافسات محتدمة في برنامج «دولة التلاوة» وسط ترقب واسع لجوائز المليوني جنيه» (396 كلمة، 3 مصادر)."
-        },
         {
           "at": "2026-12-26T23:34:01Z",
           "robot": "illustrator",
@@ -1237,9 +1219,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T00:44:31Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (125 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T00:43:34Z"
+      "started_at": "2026-12-27T00:43:36Z"
     }
   ],
   "log": [
