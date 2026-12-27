@@ -218,6 +218,10 @@ public final class EditorActivity extends Activity {
     private LinearLayout chatThread;
     /** The centred hint shown while the thread is empty, hidden by the first message. */
     private TextView chatEmptyHint;
+    /** The one live progress card: agent, step, percent. One order, one bar. */
+    private LinearLayout chatProgressCard;
+    private TextView chatProgressLabel;
+    private android.widget.ProgressBar chatProgressBar;
     private ScrollView sheetScroll;
     private LinearLayout propBody;
     private float musicGain = 0.18f;
@@ -447,7 +451,7 @@ public final class EditorActivity extends Activity {
         threadArea.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
 
         chatEmptyHint = new TextView(this);
-        chatEmptyHint.setText("اكتب اللي عايزه بأي صيغة، وأنا أرد عليك.");
+        chatEmptyHint.setText("اكتب اللي عايزه بأي صيغة، وأنا أنفّذه.\nفيديو · صورة · سكريبت · بوست");
         chatEmptyHint.setTextColor(MUTED);
         chatEmptyHint.setTextSize(15);
         chatEmptyHint.setGravity(Gravity.CENTER);
@@ -525,6 +529,39 @@ public final class EditorActivity extends Activity {
         inputRow.addView(mic, micParams);
 
         column.addView(inputRow, new LinearLayout.LayoutParams(-1, -2));
+
+        // Four chips under the field. They write a ready sentence into it - they never limit what
+        // he may type, and the field still takes any phrasing he likes.
+        LinearLayout quick = new LinearLayout(this);
+        quick.setOrientation(LinearLayout.HORIZONTAL);
+        quick.setGravity(Gravity.RIGHT);
+        String[][] presets = {
+                {"فيديو", "اعمل فيديو عن "},
+                {"صورة", "اعمل صورة عن "},
+                {"سكريبت", "اكتب سكريبت عن "},
+                {"بوست", "اكتب بوست عن "}
+        };
+        for (String[] preset : presets) {
+            TextView chip = new TextView(this);
+            chip.setText(preset[0]);
+            chip.setTextColor(WHITE);
+            chip.setTextSize(13);
+            chip.setGravity(Gravity.CENTER);
+            GradientDrawable chipEdge = round(0x00000000, 12);
+            chipEdge.setStroke(dp(1), 0x55FFFFFF);
+            chip.setBackground(chipEdge);
+            chip.setPadding(dp(14), dp(6), dp(14), dp(6));
+            chip.setContentDescription("اكتب طلب " + preset[0]);
+            chip.setOnClickListener(v -> {
+                field.setText(preset[1]);
+                field.setSelection(field.getText().length());
+                field.requestFocus();
+            });
+            LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(-2, -2);
+            chipParams.setMargins(0, dp(8), dp(6), 0);
+            quick.addView(chip, chipParams);
+        }
+        column.addView(quick, new LinearLayout.LayoutParams(-1, -2));
 
         screen.addView(column, new FrameLayout.LayoutParams(-1, -1));
         setContentView(screen);
@@ -1850,6 +1887,213 @@ public final class EditorActivity extends Activity {
         status("الدمج بقى " + mode + " على المقطع " + (blendLayerClip + 1) + ".");
     }
 
+    /** A card in the thread: full width, the chat's own surface, its own edges. */
+    private void chatCard(android.view.View card) {
+        if (chatThread == null || card == null) return;
+        if (chatEmptyHint != null) chatEmptyHint.setVisibility(View.GONE);
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(0, dp(4), 0, dp(4));
+        row.addView(card, new LinearLayout.LayoutParams(-1, -2));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
+    }
+
+    private LinearLayout cardShell() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = round(INERT, 14);
+        bg.setStroke(dp(1), 0x33FFFFFF);
+        card.setBackground(bg);
+        card.setPadding(dp(12), dp(10), dp(12), dp(10));
+        return card;
+    }
+
+    private TextView cardTitle(String text) {
+        TextView title = new TextView(this);
+        title.setText(text);
+        title.setTextColor(WHITE);
+        title.setTextSize(15);
+        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        title.setGravity(Gravity.RIGHT);
+        return title;
+    }
+
+    private TextView chipButton(String label, int bg, int ink, android.view.View.OnClickListener action) {
+        TextView chip = new TextView(this);
+        chip.setText(label);
+        chip.setTextColor(ink);
+        chip.setTextSize(13);
+        chip.setGravity(Gravity.CENTER);
+        chip.setBackground(round(bg, 12));
+        chip.setPadding(dp(16), dp(8), dp(16), dp(8));
+        chip.setOnClickListener(action);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
+        params.setMargins(dp(6), 0, 0, 0);
+        chip.setLayoutParams(params);
+        return chip;
+    }
+
+    /**
+     * The script as a card: one row per scene with its number, its headline and its line. A row is
+     * tappable, and tapping it writes the edit order into the field - so a scene is changed by
+     * touching it or by typing, never by remembering a syntax.
+     */
+    private void addScriptCard(java.util.List<VideoScene> scenes) {
+        if (scenes == null || scenes.isEmpty() || chatThread == null) return;
+        LinearLayout card = cardShell();
+        card.addView(cardTitle("السكريبت · " + scenes.size() + " مشاهد"), new LinearLayout.LayoutParams(-1, -2));
+        TextView hint = new TextView(this);
+        hint.setText("اضغط على مشهد لتعديله، أو اكتب تعديلك تحت.");
+        hint.setTextColor(MUTED);
+        hint.setTextSize(12);
+        hint.setGravity(Gravity.RIGHT);
+        LinearLayout.LayoutParams hintParams = new LinearLayout.LayoutParams(-1, -2);
+        hintParams.setMargins(0, dp(2), 0, dp(6));
+        card.addView(hint, hintParams);
+        for (int i = 0; i < scenes.size(); i++) {
+            final int number = i + 1;
+            final VideoScene scene = scenes.get(i);
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(6), dp(7), dp(6), dp(7));
+            row.setBackground(round(0x14FFFFFF, 10));
+            TextView badge = new TextView(this);
+            badge.setText(String.valueOf(number));
+            badge.setTextColor(WHITE);
+            badge.setTextSize(13);
+            badge.setGravity(Gravity.CENTER);
+            badge.setBackground(round(RED, 10));
+            row.addView(badge, new LinearLayout.LayoutParams(dp(26), dp(26)));
+            LinearLayout words = new LinearLayout(this);
+            words.setOrientation(LinearLayout.VERTICAL);
+            TextView headline = new TextView(this);
+            headline.setText(scene.headline);
+            headline.setTextColor(WHITE);
+            headline.setTextSize(15);
+            headline.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            words.addView(headline, new LinearLayout.LayoutParams(-1, -2));
+            if (!scene.caption.isEmpty()) {
+                TextView caption = new TextView(this);
+                caption.setText(scene.caption);
+                caption.setTextColor(MUTED);
+                caption.setTextSize(12);
+                words.addView(caption, new LinearLayout.LayoutParams(-1, -2));
+            }
+            LinearLayout.LayoutParams wordsParams = new LinearLayout.LayoutParams(0, -2, 1f);
+            wordsParams.setMargins(dp(8), 0, dp(8), 0);
+            row.addView(words, wordsParams);
+            row.setOnClickListener(v -> {
+                if (chatFieldRef == null) return;
+                chatFieldRef.setText("عدّل المشهد " + number + ": ");
+                chatFieldRef.setSelection(chatFieldRef.getText().length());
+                chatFieldRef.requestFocus();
+            });
+            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(-1, -2);
+            rowParams.setMargins(0, dp(3), 0, dp(3));
+            card.addView(row, rowParams);
+        }
+        chatCard(card);
+    }
+
+    /** One live bar for the whole order: which agent is working, what step, and how far. */
+    private void chatProgress(String agent, String step, int percent) {
+        if (chatThread == null) return;
+        if (chatProgressCard == null || chatProgressCard.getParent() == null) {
+            LinearLayout card = cardShell();
+            chatProgressLabel = new TextView(this);
+            chatProgressLabel.setTextColor(WHITE);
+            chatProgressLabel.setTextSize(14);
+            chatProgressLabel.setGravity(Gravity.RIGHT);
+            card.addView(chatProgressLabel, new LinearLayout.LayoutParams(-1, -2));
+            chatProgressBar = new android.widget.ProgressBar(this, null,
+                    android.R.attr.progressBarStyleHorizontal);
+            chatProgressBar.setMax(100);
+            LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(-1, dp(6));
+            barParams.setMargins(0, dp(9), 0, dp(2));
+            card.addView(chatProgressBar, barParams);
+            chatProgressCard = card;
+            chatCard(card);
+        }
+        if (chatProgressLabel == null || chatProgressBar == null) return;
+        chatProgressLabel.setText(agent + " · " + step + (percent >= 0 ? " · " + percent + "%" : ""));
+        if (percent < 0) {
+            chatProgressBar.setIndeterminate(true);
+        } else {
+            chatProgressBar.setIndeterminate(false);
+            chatProgressBar.setProgress(Math.max(0, Math.min(100, percent)));
+        }
+        try {
+            chatProgressBar.setProgressTintList(android.content.res.ColorStateList.valueOf(RED));
+        } catch (Throwable ignored) { }
+    }
+
+    /** The finished file as a card: a frame of it, its length and size, and what he can do next. */
+    private void addVideoCard(File file) {
+        if (file == null || chatThread == null) return;
+        LinearLayout card = cardShell();
+        card.addView(cardTitle("الفيديو جاهز"), new LinearLayout.LayoutParams(-1, -2));
+        android.widget.ImageView thumb = new android.widget.ImageView(this);
+        thumb.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+        thumb.setBackgroundColor(DARK);
+        String meta = "";
+        try {
+            android.media.MediaMetadataRetriever reader = new android.media.MediaMetadataRetriever();
+            reader.setDataSource(file.getAbsolutePath());
+            android.graphics.Bitmap frame = reader.getFrameAtTime(1_000_000L,
+                    android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+            if (frame != null) thumb.setImageBitmap(frame);
+            String ms = reader.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION);
+            String w = reader.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH);
+            String h = reader.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT);
+            reader.release();
+            long durationMs = ms == null ? 0L : Long.parseLong(ms);
+            meta = String.format(Locale.US, "%d.%d ثانية · %sx%s · %.1f ميجا",
+                    durationMs / 1000, (durationMs % 1000) / 100,
+                    w == null ? "-" : w, h == null ? "-" : h,
+                    file.length() / (1024f * 1024f));
+        } catch (Throwable error) {
+            meta = String.format(Locale.US, "%.1f ميجا", file.length() / (1024f * 1024f));
+        }
+        LinearLayout.LayoutParams thumbParams = new LinearLayout.LayoutParams(-1, dp(150));
+        thumbParams.setMargins(0, dp(8), 0, dp(8));
+        card.addView(thumb, thumbParams);
+        TextView metaLine = new TextView(this);
+        metaLine.setText(meta);
+        metaLine.setTextColor(MUTED);
+        metaLine.setTextSize(12);
+        metaLine.setGravity(Gravity.RIGHT);
+        card.addView(metaLine, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.RIGHT);
+        actions.addView(chipButton("تشغيل", RED, WHITE, v -> openLastExport()));
+        actions.addView(chipButton("تنزيل", INERT, WHITE, v -> shareLastExport()));
+        actions.addView(chipButton("نشر", INERT, WHITE,
+                v -> chatAppend("النشر من التطبيق لسه مش متاح. الملف جاهز تنشره بنفسك.")));
+        LinearLayout.LayoutParams actionsParams = new LinearLayout.LayoutParams(-1, -2);
+        actionsParams.setMargins(0, dp(9), 0, 0);
+        card.addView(actions, actionsParams);
+        chatCard(card);
+    }
+
+    /** Opens the last export in whatever player the phone has. */
+    private void openLastExport() {
+        if (lastExportUri == null) {
+            chatAppend("مفيش فيديو جاهز دلوقتي.");
+            return;
+        }
+        try {
+            Intent view = new Intent(Intent.ACTION_VIEW);
+            view.setDataAndType(lastExportUri, "video/mp4");
+            view.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(view);
+        } catch (Throwable error) {
+            chatAppend("مقدرتش أفتح الفيديو على الجهاز (" + error.getClass().getSimpleName() + ").");
+        }
+    }
+
     private void chatAppend(String line) {
         rememberChat(line == null ? "" : "أنت: " + line);
         if (chatThread != null) {
@@ -2134,6 +2378,7 @@ public final class EditorActivity extends Activity {
      */
     private void runAgent(final String order) {
         lastOrderText = order;
+        chatProgressCard = null;
         new Thread(() -> {
             ChatAgent.Turn turn = null;
             String failure = null;
@@ -4331,7 +4576,7 @@ public final class EditorActivity extends Activity {
                 if (videoOrderInChat && percent >= 25 && percent / 25 != videoChatPercent / 25) {
                     videoChatPercent = percent;
                     final int shown = percent;
-                    runOnUiThread(() -> chatAppend("الرندر: " + shown + "%"));
+                    runOnUiThread(() -> chatProgress("الرندر", "تصدير", 80 + (int) (shown * 0.2f)));
                 }
             }
 
@@ -5272,7 +5517,7 @@ public final class EditorActivity extends Activity {
         }
         text.append("\n\nتمام أرندر، أو عدّل بكلامك: «خلّيها ٣٠ ثانية»، «شيل المشهد التاني»، «ابدأ بسطر كود».");
         chatAppend("الكاتب: خلّص السكريبت (" + scenes.size() + " مشاهد).");
-        chatAppend(text.toString());
+        addScriptCard(scenes);
         status("السكريبت جاهز. قولي «تمام» وأرندر.");
         android.util.Log.i("WorldNewsEditor", "video script ready: scenes=" + scenes.size() + " seconds=" + seconds);
     }
@@ -5346,7 +5591,8 @@ public final class EditorActivity extends Activity {
             for (int i = 0; i < scenes.size(); i++) {
                 final int number = i + 1;
                 final int total = scenes.size();
-                runOnUiThread(() -> chatAppend("الرسّام: صورة " + number + " من " + total + "…"));
+                runOnUiThread(() -> chatProgress("الرسّام", "صورة " + number + " من " + total,
+                        (int) ((number - 1) * 70f / Math.max(1, total))));
                 boolean got = false;
                 for (int attempt = 1; attempt <= 2 && !got; attempt++) {
                     try {
@@ -5382,7 +5628,7 @@ public final class EditorActivity extends Activity {
             }
             String narrationPath = null;
             if (script.length() > 0) {
-                runOnUiThread(() -> chatAppend("الصوت: بيسجّل التعليق…"));
+                runOnUiThread(() -> chatProgress("الصوت", "بيسجّل التعليق", 78));
                 try {
                     narrationPath = GeminiSpeech.generateWavBlocking(getApplicationContext(),
                             script.toString().trim(), "Kore");
@@ -5534,6 +5780,8 @@ public final class EditorActivity extends Activity {
     private void chatVideoReady(File file) {
         String size = file == null ? "" : String.format(Locale.US, "%.1f", file.length() / (1024f * 1024f)) + " ميجا";
         chatAppend("الفيديو جاهز (" + size + ") ومحفوظ في الاستوديو في مجلد World News.");
+        addVideoCard(file);
+        chatProgressCard = null;
         if (chatThread != null) {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.RIGHT);
