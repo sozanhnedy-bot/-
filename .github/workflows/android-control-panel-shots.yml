@@ -80,7 +80,6 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: |
-            set -uo pipefail
             APK=android-app/app/build/outputs/apk/debug/app-debug.apk
             adb install -r "$APK" || { echo "::error::adb install failed"; exit 1; }
             # A real launcher tap is ACTION_MAIN plus CATEGORY_LAUNCHER, and the app sends that
@@ -160,4 +159,5 @@ jobs:
           path: shot-*.png
           if-no-files-found: warn
           retention-days: 30
+
 
