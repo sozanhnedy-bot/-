@@ -948,6 +948,75 @@ else
   echo "::warning::no «البوابة» tile on the home screen"
 fi
 
+# ---- H. a real editing session on the stage ----
+# He says the picture does not grow under two fingers and that nothing is lined up. This walks the
+# stage the way a person does - two fingers on the picture, then a drag - and reads the app's own
+# gesture log after each one, so "the gesture is dead" and "the gesture works but the result is
+# wrong" stop looking the same.
+echo "--- H. an editing session on the stage ---"
+adb shell wm size 1080x2400 || true
+adb shell wm density 420 || true
+adb shell settings put system font_scale 1.0 || true
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+adb logcat -c || true
+adb shell am start -W -n "$LAUNCHER" --ez starter true --ez card true || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 10
+shoot shot-stage-1-open.png || FAILED=1
+cp shot-stage-1-open.png docs/screenshots/stage-1-open.png 2>/dev/null || true
+
+TOUCH_DEV=$(adb shell 'for d in /dev/input/event*; do if getevent -pl $d 2>/dev/null | grep -q ABS_MT_POSITION_X; then echo $d; break; fi; done' | tr -d '\r')
+echo "touch device: ${TOUCH_DEV:-none}"
+if [ -n "$TOUCH_DEV" ]; then
+  adb shell "getevent -pl $TOUCH_DEV" 2>/dev/null | grep -E "name:|ABS_MT_POSITION_X|ABS_MT_POSITION_Y|ABS_MT_SLOT|ABS_MT_TRACKING_ID" | head -8 || true
+  MAX_X=$(adb shell "getevent -pl $TOUCH_DEV" 2>/dev/null | grep -A2 "ABS_MT_POSITION_X" | grep -o "max [0-9]*" | head -1 | awk '{print $2}')
+  MAX_Y=$(adb shell "getevent -pl $TOUCH_DEV" 2>/dev/null | grep -A2 "ABS_MT_POSITION_Y" | grep -o "max [0-9]*" | head -1 | awk '{print $2}')
+  echo "touch range: ${MAX_X:-?} x ${MAX_Y:-?}"
+  python3 - "${MAX_X:-32767}" "${MAX_Y:-32767}" "$TOUCH_DEV" > /tmp/pinch.sh <<'PYPINCH'
+import sys
+maxx, maxy, dev = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+sx, sy = maxx / 1080.0, maxy / 2400.0
+def px(x): return max(0, min(maxx, int(x * sx)))
+def py(y): return max(0, min(maxy, int(y * sy)))
+cx, cy = 540, 700          # the stage, above the timeline
+a, b = 90, 260             # finger distance: in, then out
+lines = []
+def se(t, c, v): lines.append("sendevent %s %d %d %d" % (dev, t, c, v))
+se(3, 47, 0); se(3, 57, 100); se(3, 53, px(cx - a)); se(3, 54, py(cy)); se(3, 58, 70)
+se(3, 47, 1); se(3, 57, 101); se(3, 53, px(cx + a)); se(3, 54, py(cy)); se(3, 58, 70)
+se(1, 330, 1); se(0, 0, 0)
+for i in range(1, 11):
+    d = a + (b - a) * i / 10.0
+    se(3, 47, 0); se(3, 53, px(cx - d)); se(3, 54, py(cy))
+    se(3, 47, 1); se(3, 53, px(cx + d)); se(3, 54, py(cy))
+    se(0, 0, 0)
+se(3, 47, 0); se(3, 57, -1)
+se(3, 47, 1); se(3, 57, -1)
+se(1, 330, 0); se(0, 0, 0)
+print("\n".join(lines))
+PYPINCH
+  adb push /tmp/pinch.sh /data/local/tmp/pinch.sh >/dev/null 2>&1 || echo "::warning::could not push the pinch script"
+  adb shell sh /data/local/tmp/pinch.sh || echo "::warning::the pinch injection reported an error"
+  sleep 3
+  shoot shot-stage-2-pinch.png || FAILED=1
+  cp shot-stage-2-pinch.png docs/screenshots/stage-2-pinch.png 2>/dev/null || true
+  echo "--- what the app logged for the pinch ---"
+  adb logcat -d -s WorldNewsEditor | grep -E "pinch zoom|stage drag|pan" | tail -4 || true
+else
+  echo "::warning::no multitouch device found, so the pinch was not injected"
+fi
+
+# One finger drags the picture: the same gesture a person makes to move it inside the card.
+adb shell input swipe 540 700 700 620 400 || true
+sleep 2
+shoot shot-stage-3-drag.png || FAILED=1
+cp shot-stage-3-drag.png docs/screenshots/stage-3-drag.png 2>/dev/null || true
+echo "--- what the app logged for the drag ---"
+adb logcat -d -s WorldNewsEditor | grep -E "pinch zoom|drag|zoom" | tail -5 || true
+echo "--- the stage texts after the two gestures ---"
+texts 2>/dev/null | head -20 || true
+
 # ---- the picker, once the app's own export is in the gallery ----
 echo "--- the picker ---"
 adb shell input keyevent KEYCODE_BACK || true
