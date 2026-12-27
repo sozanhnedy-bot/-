@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:19:43Z",
+  "updated_at": "2026-12-27T19:19:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3075,9 +3075,9 @@
     {
       "request_id": "NR-20261227-0011",
       "created_at": "2026-12-27T19:18:26Z",
-      "updated_at": "2026-12-27T19:19:43Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-27T19:19:50Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -3148,17 +3148,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261227-0011.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0011.jpg",
-        "prompt": "Daylight parliamentary hall with a raised wooden podium, sharp shadows, scattered papers, and a bright spotlight.",
+        "prompt": "A bright daylight train station office with a desk, scattered papers, miniature model trains, and a ringing telephone.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 123920,
+        "bytes": 164972,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
-        "alt": "أزمة مشادة وزير النقل ونائب قنا تتفاعل وسط مطالبات برلمانية وردود فعل واسعة",
+        "alt": "أزمة مشادة وزير النقل ونائب قنا تتفاعل.. وساويرس يدخل على الخط",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T19:18:50Z"
+        "generated_at": "2026-12-27T19:19:50Z"
       },
       "publication": null,
       "events": [
@@ -3221,9 +3221,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-27T19:19:50Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (161 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-27T19:19:43Z"
+      "started_at": "2026-12-27T19:19:44Z"
     }
   ],
   "log": [
