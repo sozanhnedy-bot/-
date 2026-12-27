@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T00:43:30Z",
+  "updated_at": "2026-12-27T00:43:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -556,8 +556,8 @@
     {
       "request_id": "NR-20261226-0003",
       "created_at": "2026-12-26T21:34:41Z",
-      "updated_at": "2026-12-27T00:43:30Z",
-      "state": "queued",
+      "updated_at": "2026-12-27T00:43:31Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
@@ -641,12 +641,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-26T23:33:41Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
         {
           "at": "2026-12-26T23:33:44Z",
           "robot": "editor",
@@ -880,9 +874,15 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-27T00:43:31Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
-      "started_at": "2026-12-27T00:43:30Z"
+      "started_at": "2026-12-27T00:43:31Z"
     },
     {
       "request_id": "NR-20261226-0004",
