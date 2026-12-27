@@ -23,9 +23,10 @@ WIDTH = 1200
 HEIGHT = 675
 ENDPOINT = "https://image.pollinations.ai/prompt/"
 GEMINI_IMAGE_MODEL = (os.environ.get("GEMINI_IMAGE_MODEL") or "gemini-2.5-flash-image").strip()
-STYLE = ("wide editorial illustration filling the frame, painterly, atmospheric, muted ink and "
-         "paper palette, no text, no letters, no numbers, no signage, no logos, no watermark, "
-         "no faces, no people")
+STYLE = ("wide editorial illustration filling the frame, richly detailed, dense texture, many small "
+         "elements across the whole frame, painterly, muted ink and paper palette, no large empty "
+         "areas, no flat single-colour regions, no text, no letters, no numbers, no signage, "
+         "no logos, no watermark, no faces, no people")
 CAPTION = ("صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، "
            "واستُخدمت لتغطية الخبر فقط.")
 CREDIT = "الصورة: توليد آلي"
@@ -135,12 +136,33 @@ def draw_gemini(prompt: str) -> tuple[bytes, str]:
     raise common.RobotError("نموذج الصور في Gemini رد بدون صورة صالحة.")
 
 
+def tidy_image(payload: bytes) -> bytes:
+    """يقص شريط العلامة المائية أسفل الصورة ويعيد التحجيم للكادر المطلوب.
+
+    خدمة الرسم المجانية بتحط علامتها في آخر الصورة، والبوابة بترفض أي علامة،
+    فبنقص الشريط ده من صورتنا قبل ما تتخزن.
+    """
+    import io
+
+    from PIL import Image
+
+    image = Image.open(io.BytesIO(payload)).convert("RGB")
+    width, height = image.size
+    cropped = image.crop((0, 0, width, max(1, int(height * 0.92))))
+    resized = cropped.resize((WIDTH, HEIGHT), Image.LANCZOS)
+    buffer = io.BytesIO()
+    resized.save(buffer, "JPEG", quality=92)
+    return buffer.getvalue()
+
+
 def draw(prompt: str, seed: int) -> tuple[bytes, str]:
+    """Gemini الأول لأنه بيرسم رسمة توضيحية بدون علامة، وPollinations احتياطي."""
     try:
-        return draw_pollinations(prompt, seed)
-    except common.RobotError as exc:
-        print(f"[illustrator] {exc.reason_ar} نجرّب Gemini", flush=True)
-    return draw_gemini(prompt)
+        return draw_gemini(prompt)
+    except Exception as exc:  # noqa: BLE001 - لو نموذج الصور مش متاح نكمل بالخدمة المجانية
+        print(f"[illustrator] Gemini للصور مش متاح ({type(exc).__name__})، نجرّب Pollinations",
+              flush=True)
+    return draw_pollinations(prompt, seed)
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -155,8 +177,15 @@ def handler(queue: dict, item: dict | None) -> None:
 
     topic = item.get("topic") or {}
     prompt = scene_prompt(article["title"], topic.get("category"))
-    seed = int(hashlib.sha256(item["request_id"].encode()).hexdigest()[:8], 16) % 1000000
+    attempt = int((item.get("attempts") or {}).get("illustrator", 0))
+    seed = (int(hashlib.sha256(item["request_id"].encode()).hexdigest()[:8], 16)
+            + attempt * 7919) % 1000000
     payload, kind = draw(prompt, seed)
+    try:
+        payload = tidy_image(payload)
+        kind = "jpg"
+    except Exception as exc:  # noqa: BLE001 - التنضيف مساعد، والفشل فيه مايوقفش الرسم
+        print(f"[illustrator] تعذّر تنضيف الصورة ({type(exc).__name__})", flush=True)
 
     common.IMAGE_DIR.mkdir(parents=True, exist_ok=True)
     relative = f"assets/news-images/gen-{item['request_id'].lower()}.{kind}"
