@@ -706,8 +706,6 @@ def _last_robot_log(queue: dict, robot: str) -> datetime | None:
 
 def chain_next(robot: str) -> bool:
     """يدفع الروبوت اللي عليه الدور بعد خطوة ناجحة. لو مفيش شغل، يبعت للرادار بعد فترة."""
-    if (os.environ.get("NEWSROOM_IN_PASS") or "").strip() == "1":
-        return False
     queue = load_queue()
     ready = due_items(queue)
     if ready:
