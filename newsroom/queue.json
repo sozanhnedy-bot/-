@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T21:55:08Z",
+  "updated_at": "2026-12-27T21:55:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4671,6 +4671,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261227-0009 في 0 ثانية (كود 1).",
       "request_id": "NR-20261227-0009"
+    },
+    {
+      "at": "2026-12-27T21:55:09Z",
+      "robot": "coordinator",
+      "status": "heartbeat",
+      "reason_ar": "نبض 3 في الجولة الطويلة (blocked: 2 · done: 14 · failed: 1) · باقي 4.1 ساعة."
     }
   ]
 }
