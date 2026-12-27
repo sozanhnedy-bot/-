@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:54:00Z",
+  "updated_at": "2026-12-27T15:54:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3467,6 +3467,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-27T15:54:01Z",
+      "robot": "coordinator",
+      "status": "heartbeat",
+      "reason_ar": "نبض 1 في الجولة الطويلة (blocked: 1 · done: 11 · failed: 1) · باقي 4.9 ساعة."
     }
   ]
 }
