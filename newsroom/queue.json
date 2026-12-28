@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:18:00Z",
+  "updated_at": "2026-12-28T14:24:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9,7 +9,10 @@
     "max_attempts": 3,
     "blocked_retry_seconds": 1800,
     "exhausted_retry_seconds": 21600,
-    "min_hours_between_posts": 1
+    "min_hours_between_posts": 1,
+    "thin_hosts": {
+      "www.alarabiya.net": 1
+    }
   },
   "items": [
     {
@@ -5168,14 +5171,14 @@
     {
       "request_id": "NR-20261228-0006",
       "created_at": "2026-12-28T14:16:54Z",
-      "updated_at": "2026-12-28T14:18:00Z",
-      "state": "queued",
-      "stage": "writer",
+      "updated_at": "2026-12-28T14:24:55Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {
         "writer": 2
       },
-      "next_attempt_at": "2026-12-28T14:20:00Z",
-      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تكفي لتوليد تقرير يبلغ الحد الأدنى المطلوب وهو 350 كلمة وفقاً للقواعد الصارمة.",
+      "next_attempt_at": null,
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تكفي لكتابة تقرير بالهيكل المطلوب وبالحد الأدنى البالغ 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص.",
       "topic": {
         "title": "بعد الهجوم الأمريكي على كوبا.. هل تتحرك الصين عسكريا ضد تايوان؟",
         "primary_url": "https://www.alarabiya.net/arab-and-world/american-elections-2016/2026/12/28/%D9%85%D9%86%D8%B4%D9%88%D8%B1-%D9%84%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%AA%D8%B3%D8%A7%D8%A4%D9%84%D8%A7%D8%AA-%D8%AD%D9%88%D9%84-%D8%AA%D8%A7%D9%8A%D9%88%D8%A7%D9%86-%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D9%86",
@@ -5247,9 +5250,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تكفي لتوليد تقرير يبلغ الحد الأدنى المطلوب وهو 350 كلمة وفقاً للقواعد الصارمة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-28T14:24:51Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-28T14:24:55Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تكفي لكتابة تقرير بالهيكل المطلوب وبالحد الأدنى البالغ 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
         }
       ],
-      "started_at": "2026-12-28T14:17:53Z"
+      "started_at": "2026-12-28T14:24:51Z"
     }
   ],
   "log": [
