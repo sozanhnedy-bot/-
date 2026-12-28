@@ -162,9 +162,9 @@ public final class CollageRenderer {
             shadowPaint.setColor(Color.argb(140, 0, 0, 0));
             shadowPaint.setMaskFilter(new android.graphics.BlurMaskFilter(box.width() * 0.02f,
                     android.graphics.BlurMaskFilter.Blur.NORMAL));
-            Path shadow = tornPath(box.left + box.width() * 0.012f, box.top + box.height() * 0.03f,
+            Path shadowPath = tornPath(box.left + box.width() * 0.012f, box.top + box.height() * 0.03f,
                     box.right + box.width() * 0.012f, box.bottom + box.height() * 0.03f, rng, box.width() * 0.008f);
-            canvas.drawPath(shadow, shadowPaint);
+            canvas.drawPath(shadowPath, shadowPaint);
         }
         Path paper = tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.008f);
         Paint paperPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -355,7 +355,8 @@ public final class CollageRenderer {
                 0, 0, contrast, 0, shift,
                 0, 0, 0, 1, 0}));
         paint.setColorFilter(new android.graphics.ColorMatrixColorFilter(matrix));
-        canvas.drawBitmap(photo, null, new RectF(left, top, left + drawW, top + drawH), paint);
+        canvas.drawBitmap(photo, new android.graphics.Rect(0, 0, photo.getWidth(), photo.getHeight()),
+                new RectF(left, top, left + drawW, top + drawH), paint);
     }
 
     private static float clamp(float value) {
