@@ -6675,6 +6675,74 @@ public final class EditorActivity extends Activity {
      * colours, shapes, rules, the brand line and the scene number. The headline and the caption are
      * left to the card, which draws them - printing them here put every line on screen twice.
      */
+    /**
+     * One big drawn element per scene, in the brand's gold, in the band the card actually shows.
+     *
+     * The card crops the still to its middle band, so anything drawn near the top is invisible and a
+     * scene with no photograph looked empty. Each scene gets a different shape at a different
+     * position and size, so five designed scenes are not five copies of the same picture.
+     */
+    private void drawSceneIcon(Canvas canvas, String headline, int number, int width, int height) {
+        String head = headline == null ? "" : headline;
+        android.graphics.Paint line = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        line.setStyle(android.graphics.Paint.Style.STROKE);
+        line.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+        line.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+        line.setColor(0xE6E8C36A);
+        android.graphics.Paint fill = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        fill.setColor(0x22E8C36A);
+        float size = width * (number % 2 == 0 ? 0.34f : 0.42f);
+        float cx = width * (number % 3 == 0 ? 0.30f : number % 3 == 1 ? 0.50f : 0.70f);
+        float cy = height * 0.5f;
+        line.setStrokeWidth(Math.max(6f, size * 0.028f));
+
+        if (head.contains("مسجد") || head.contains("صلاة") || head.contains("تكبير") || head.contains("جامع")) {
+            android.graphics.RectF dome = new android.graphics.RectF(cx - size * 0.52f, cy - size * 0.42f,
+                    cx + size * 0.52f, cy + size * 0.22f);
+            canvas.drawArc(dome, 180f, 180f, true, fill);
+            canvas.drawArc(dome, 180f, 180f, false, line);
+            canvas.drawRect(cx - size * 0.52f, cy + size * 0.22f, cx + size * 0.52f, cy + size * 0.52f, line);
+            canvas.drawLine(cx + size * 0.78f, cy + size * 0.52f, cx + size * 0.78f, cy - size * 0.52f, line);
+            canvas.drawCircle(cx + size * 0.78f, cy - size * 0.60f, size * 0.07f, line);
+        } else if (head.contains("طفل") || head.contains("بهجة") || head.contains("عيدية")) {
+            float r = size * 0.17f;
+            canvas.drawCircle(cx - size * 0.34f, cy - size * 0.18f, r, line);
+            canvas.drawCircle(cx, cy - size * 0.38f, r, line);
+            canvas.drawCircle(cx + size * 0.34f, cy - size * 0.10f, r, line);
+            canvas.drawLine(cx - size * 0.34f, cy + r, cx - size * 0.28f, cy + size * 0.48f, line);
+            canvas.drawLine(cx, cy - size * 0.20f, cx + size * 0.04f, cy + size * 0.30f, line);
+            canvas.drawLine(cx + size * 0.34f, cy + size * 0.06f, cx + size * 0.38f, cy + size * 0.52f, line);
+        } else if (head.contains("رحم") || head.contains("عائلة") || head.contains("لمة") || head.contains("بيت")) {
+            // A house: roof, body, door.
+            android.graphics.Path roof = new android.graphics.Path();
+            roof.moveTo(cx - size * 0.55f, cy - size * 0.05f);
+            roof.lineTo(cx, cy - size * 0.50f);
+            roof.lineTo(cx + size * 0.55f, cy - size * 0.05f);
+            canvas.drawPath(roof, line);
+            canvas.drawRect(cx - size * 0.42f, cy - size * 0.05f, cx + size * 0.42f, cy + size * 0.50f, line);
+            canvas.drawRect(cx - size * 0.12f, cy + size * 0.14f, cx + size * 0.12f, cy + size * 0.50f, line);
+        } else if (head.contains("فانوس") || head.contains("احتفال") || head.contains("زينة")) {
+            // A lantern: body, cap, base, glow.
+            canvas.drawRoundRect(new android.graphics.RectF(cx - size * 0.28f, cy - size * 0.34f,
+                    cx + size * 0.28f, cy + size * 0.34f), size * 0.16f, size * 0.16f, fill);
+            canvas.drawRoundRect(new android.graphics.RectF(cx - size * 0.28f, cy - size * 0.34f,
+                    cx + size * 0.28f, cy + size * 0.34f), size * 0.16f, size * 0.16f, line);
+            canvas.drawRect(cx - size * 0.20f, cy - size * 0.44f, cx + size * 0.20f, cy - size * 0.34f, line);
+            canvas.drawRect(cx - size * 0.20f, cy + size * 0.34f, cx + size * 0.20f, cy + size * 0.44f, line);
+            canvas.drawLine(cx, cy + size * 0.44f, cx, cy + size * 0.56f, line);
+        } else {
+            // Nothing to draw for this scene: a big clear mark, never an empty window.
+            canvas.drawCircle(cx, cy, size * 0.46f, fill);
+            canvas.drawCircle(cx, cy, size * 0.46f, line);
+            android.graphics.Paint digit = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            digit.setColor(0xFFE8C36A);
+            digit.setTextSize(size * 0.52f);
+            digit.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+            digit.setTextAlign(android.graphics.Paint.Align.CENTER);
+            canvas.drawText(arabicNumber(number), cx, cy + size * 0.18f, digit);
+        }
+    }
+
     /** Scene numbers in the digits he reads, so the title card is not half English. */
     private static String arabicNumber(int value) {
         String digits = "٠١٢٣٤٥٦٧٨٩";
@@ -6729,6 +6797,10 @@ public final class EditorActivity extends Activity {
         text.setColor(0xFFB9C4D4);
         text.setTextAlign(android.graphics.Paint.Align.LEFT);
         canvas.drawText("عين الخبر  •  AIN AL KHABAR", 70, 150, text);
+
+        // A drawn element inside the window, every scene: the card crops the still to the middle
+        // band, so an empty field reads as «nothing here» no matter how nice the gradient is.
+        drawSceneIcon(canvas, scene == null ? "" : scene.headline, number, width, height);
 
         // The headline is drawn by the card in the export, so it is not printed here again.
         File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
