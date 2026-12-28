@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:06:27Z",
+  "updated_at": "2026-12-28T01:06:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4059,14 +4059,14 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T01:06:27Z",
-      "state": "running",
+      "updated_at": "2026-12-28T01:06:31Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-28T01:06:26Z",
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"'",
+      "next_attempt_at": "2026-12-28T07:06:31Z",
+      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "شاروخان",
         "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%B0%D9%81-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%86-%D9%81%D9%8A%D9%84%D9%85-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-King-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%89/7669385",
@@ -4144,18 +4144,18 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-28T01:06:31Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-28T01:06:27Z"
+      "started_at": "2026-12-28T01:06:29Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-26T16:55:40Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-26T21:15:36Z",
       "robot": "radar",
@@ -5440,6 +5440,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261228-0003 (المرحلة writer).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T01:06:31Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261228-0003 في 1 ثانية (كود 1).",
       "request_id": "NR-20261228-0003"
     }
   ]
