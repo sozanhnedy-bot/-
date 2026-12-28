@@ -6,7 +6,6 @@ import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
@@ -16,19 +15,16 @@ import android.text.TextPaint;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Locale;
 
 /**
  * Draws one scene as a moving picture, frame by frame.
  *
- * A still card with a zoom on it is a slideshow, which is not what he asked for. Every element here
- * has its own timeline: the background grid crawls, the picture pushes in and is uncovered by a
- * moving mask, the icon draws itself, the headline arrives word by word and the caption line by
- * line, the ticker runs, and the scene ends on a different transition from the one before it.
- *
- * Frames are drawn at the size the caller asks for and written as JPEGs, because a phone cannot
- * hold a minute of 1080p frames in memory.
+ * The card with a picture on top and a title underneath is what he rejected: it is a poster with a
+ * zoom on it. Here the picture is the scene. It fills the frame or grows into it, the words are
+ * written on the picture over a scrim instead of under it, a cut-out detail drifts across the
+ * picture on its own, the frame changes size while the scene runs, and the three layouts take turns
+ * so two scenes in a row never look the same.
  */
 public final class SceneRenderer {
 
@@ -43,6 +39,8 @@ public final class SceneRenderer {
         public int number = 1;
         public int total = 1;
         public float seconds = 6f;
+        /** 0 full bleed, 1 the frame grows into the picture, 2 split with a drifting detail. */
+        public int layout = 0;
     }
 
     private SceneRenderer() { }
@@ -61,7 +59,7 @@ public final class SceneRenderer {
             float progress = Math.min(1f, t / Math.max(0.1f, scene.seconds));
             bitmap.eraseColor(style.paper);
             drawFrame(canvas, width, height, t, progress, scene, template, style);
-            File out = new File(dir, String.format(java.util.Locale.US, "frame-%05d.jpg", i));
+            File out = new File(dir, String.format(Locale.US, "frame-%05d.jpg", i));
             try (FileOutputStream stream = new FileOutputStream(out)) {
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 88, stream);
             }
@@ -74,132 +72,181 @@ public final class SceneRenderer {
     private static void drawFrame(Canvas canvas, int width, int height, float t, float progress,
             Scene scene, CardTemplate template, CardCatalog style) {
         float w = width, h = height, s = Math.min(w, h);
+        drawBackground(canvas, w, h, s, t, style);
+        switch (Math.floorMod(scene.layout, 3)) {
+            case 1: drawGrowingFrame(canvas, w, h, s, t, progress, scene, style); break;
+            case 2: drawSplit(canvas, w, h, s, t, progress, scene, style); break;
+            default: drawFullBleed(canvas, w, h, s, t, progress, scene, style); break;
+        }
+        drawBrand(canvas, w, h, s, scene, style);
+        if (template.ticker && template.tickerSize > 0f) drawTicker(canvas, w, h, s, t, scene, style);
+        drawCredit(canvas, w, h, s, scene, style, template.ticker && template.tickerSize > 0f);
+    }
 
-        // ---- the moving background: a crawling grid and a drifting glow ----
+    // ---------------------------------------------------------------- backgrounds
+
+    private static void drawBackground(Canvas canvas, float w, float h, float s, float t,
+            CardCatalog style) {
         Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
-        fill.setShader(new LinearGradient(0, 0, w, h, blend(style.paper, Color.WHITE, 0.10f),
+        fill.setShader(new LinearGradient(0, 0, w, h, blend(style.paper, Color.WHITE, 0.08f),
                 style.paper, Shader.TileMode.CLAMP));
         canvas.drawRect(0, 0, w, h, fill);
         Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
-        grid.setColor(Color.argb(26, 255, 255, 255));
+        grid.setColor(Color.argb(24, 255, 255, 255));
         grid.setStrokeWidth(Math.max(1f, s * 0.0022f));
         float step = s * 0.085f;
         float drift = (t * s * 0.045f) % step;
         for (float x = -step + drift; x < w + step; x += step) canvas.drawLine(x, 0, x, h, grid);
         for (float y = -step + drift * 0.6f; y < h + step; y += step) canvas.drawLine(0, y, w, y, grid);
-        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
-        glow.setColor(Color.argb(30, 232, 195, 106));
-        float gx = w * (0.25f + 0.12f * (float) Math.sin(t * 0.7f));
-        float gy = h * (0.30f + 0.08f * (float) Math.cos(t * 0.5f));
-        canvas.drawCircle(gx, gy, s * (0.34f + 0.03f * (float) Math.sin(t)), glow);
+    }
 
-        // ---- the card ----
-        RectF card = rect(template.card, w, h);
-        float radius = template.corner * s;
-        Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
-        shape.setColor(Color.argb(70, 0, 0, 0));
-        canvas.drawRoundRect(new RectF(card.left, card.top + s * 0.012f, card.right,
-                card.bottom + s * 0.012f), radius, radius, shape);
-        shape.setColor(blend(style.paper, Color.WHITE, 0.10f));
-        canvas.drawRoundRect(card, radius, radius, shape);
+    // ---------------------------------------------------------------- layout 0: the picture is the scene
 
-        // ---- the picture window: Ken Burns, uncovered by a moving mask ----
-        if (template.has(template.photo)) {
-            RectF window = rect(template.photo, w, h);
-            float windowRadius = Math.min(radius, s * 0.027f);
+    private static void drawFullBleed(Canvas canvas, float w, float h, float s, float t,
+            float progress, Scene scene, CardCatalog style) {
+        RectF frame = new RectF(0, 0, w, h);
+        if (!drawPhoto(canvas, scene.photo, frame, 1.06f + 0.10f * progress,
+                (progress - 0.5f) * w * 0.02f, 0f, 0f)) {
+            drawDesignedField(canvas, frame, t, progress, scene, style, s);
+        }
+        // The words are written on the picture, so a scrim goes under them, not a card.
+        Paint scrim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        scrim.setShader(new LinearGradient(0, h * 0.34f, 0, h,
+                new int[]{Color.TRANSPARENT, Color.argb(150, 0, 0, 0), Color.argb(232, 0, 0, 0)},
+                new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, h * 0.34f, w, h, scrim);
+        float left = w * 0.07f, right = w * 0.93f;
+        // A rule that draws itself across the frame above the headline.
+        Paint rule = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rule.setColor(style.accent);
+        rule.setStrokeWidth(Math.max(3f, s * 0.008f));
+        float ruleEnd = right - (right - left) * (1f - Math.min(1f, progress / 0.35f));
+        canvas.drawLine(right, h * 0.55f, ruleEnd, h * 0.55f, rule);
+        RectF head = new RectF(left, h * 0.575f, right, h * 0.78f);
+        drawWords(canvas, scene.headline, head, s * 0.082f, Color.WHITE, 2, t, 0.10f, 0.55f,
+                Layout.Alignment.ALIGN_CENTER);
+        if (!isBlank(scene.caption)) {
+            RectF cap = new RectF(left, h * 0.79f, right, h * 0.87f);
+            drawWords(canvas, scene.caption, cap, s * 0.036f, Color.argb(232, 255, 255, 255), 2,
+                    t, 0.45f, 0.9f, Layout.Alignment.ALIGN_CENTER);
+        }
+    }
+
+    // ---------------------------------------------------------------- layout 1: the frame grows into the picture
+
+    private static void drawGrowingFrame(Canvas canvas, float w, float h, float s, float t,
+            float progress, Scene scene, CardCatalog style) {
+        float grow = Math.min(1f, progress / 0.62f);
+        float eased = grow * grow * (3f - 2f * grow);
+        float inset = (1f - eased) * w * 0.17f;
+        RectF frame = new RectF(inset, inset * 0.9f, w - inset, h - inset * 0.9f);
+        float radius = (1f - eased) * s * 0.035f;
+        canvas.save();
+        Path clip = new Path();
+        clip.addRoundRect(frame, radius, radius, Path.Direction.CW);
+        canvas.clipPath(clip);
+        if (!drawPhoto(canvas, scene.photo, frame, 1.04f + 0.08f * progress, 0f, 0f, 0f)) {
+            drawDesignedField(canvas, frame, t, progress, scene, style, s);
+        }
+        Paint scrim = new Paint(Paint.ANTI_ALIAS_FLAG);
+        scrim.setShader(new LinearGradient(0, frame.bottom - frame.height() * 0.5f, 0,
+                frame.bottom, new int[]{Color.TRANSPARENT, Color.argb(226, 0, 0, 0)},
+                new float[]{0f, 1f}, Shader.TileMode.CLAMP));
+        canvas.drawRect(frame.left, frame.bottom - frame.height() * 0.5f, frame.right, frame.bottom, scrim);
+        canvas.restore();
+        // The frame line stays a moment after the frame has opened, so the growth is visible.
+        Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
+        edge.setStyle(Paint.Style.STROKE);
+        edge.setColor(Color.argb((int) (170 * (1f - eased * 0.7f)), 255, 255, 255));
+        edge.setStrokeWidth(Math.max(2f, s * 0.005f));
+        canvas.drawRoundRect(frame, radius, radius, edge);
+        float left = frame.left + w * 0.05f, right = frame.right - w * 0.05f;
+        RectF head = new RectF(left, frame.bottom - frame.height() * 0.34f, right,
+                frame.bottom - frame.height() * 0.10f);
+        drawWords(canvas, scene.headline, head, s * 0.074f, Color.WHITE, 2, t, 0.28f, 0.72f,
+                Layout.Alignment.ALIGN_CENTER);
+        if (!isBlank(scene.caption)) {
+            RectF cap = new RectF(left, frame.bottom - frame.height() * 0.10f, right,
+                    frame.bottom - frame.height() * 0.02f);
+            drawWords(canvas, scene.caption, cap, s * 0.034f, Color.argb(226, 255, 255, 255), 1,
+                    t, 0.6f, 0.95f, Layout.Alignment.ALIGN_CENTER);
+        }
+    }
+
+    // ---------------------------------------------------------------- layout 2: split, with a drifting detail
+
+    private static void drawSplit(Canvas canvas, float w, float h, float s, float t,
+            float progress, Scene scene, CardCatalog style) {
+        // Arabic reads right to left, so the picture takes the right and the words the left.
+        RectF frame = new RectF(w * 0.42f, 0, w, h);
+        canvas.save();
+        canvas.clipRect(frame);
+        if (!drawPhoto(canvas, scene.photo, frame, 1.05f + 0.07f * progress, 0f, 0f, 0f)) {
+            drawDesignedField(canvas, frame, t, progress, scene, style, s);
+        }
+        // A cut-out of the same picture, drifting across it: the shape inside the picture moves on
+        // its own instead of the whole picture sliding.
+        if (scene.photo != null && !scene.photo.isRecycled()) {
+            float radius = frame.width() * (0.20f + 0.02f * (float) Math.sin(t * 1.4f));
+            float cx = frame.centerX() + (float) Math.sin(t * 0.9f) * frame.width() * 0.22f;
+            float cy = frame.centerY() + (float) Math.cos(t * 0.7f) * frame.height() * 0.26f;
+            Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
+            ring.setStyle(Paint.Style.STROKE);
+            ring.setColor(style.accent);
+            ring.setStrokeWidth(Math.max(3f, s * 0.007f));
             canvas.save();
-            Path clip = new Path();
-            clip.addRoundRect(window, windowRadius, windowRadius, Path.Direction.CW);
-            canvas.clipPath(clip);
-            if (scene.photo != null && !scene.photo.isRecycled()) {
-                float push = 1f + 0.10f * progress;
-                float drawW = window.width() * push, drawH = window.height() * push;
-                float left = window.centerX() - drawW / 2f;
-                float top = window.centerY() - drawH / 2f;
-                // The mask: the picture is uncovered from one side over the first quarter.
-                float reveal = Math.min(1f, progress / 0.22f);
-                float edge = window.left + window.width() * reveal;
-                canvas.save();
-                canvas.clipRect(window.left, window.top, edge, window.bottom);
-                canvas.drawBitmap(scene.photo, null, new RectF(left, top, left + drawW, top + drawH),
-                        new Paint(Paint.FILTER_BITMAP_FLAG));
-                canvas.restore();
-                if (reveal < 1f) {
-                    Paint edgeLine = new Paint(Paint.ANTI_ALIAS_FLAG);
-                    edgeLine.setColor(style.ink);
-                    edgeLine.setStrokeWidth(Math.max(2f, s * 0.004f));
-                    canvas.drawLine(edge, window.top, edge, window.bottom, edgeLine);
-                }
-            } else {
-                drawDesignedField(canvas, window, t, progress, scene, style, s);
-            }
+            Path circle = new Path();
+            circle.addCircle(cx, cy, radius, Path.Direction.CW);
+            canvas.clipPath(circle);
+            int bw = scene.photo.getWidth(), bh = scene.photo.getHeight();
+            RectF src = new RectF(bw * 0.18f, bh * 0.12f, bw * 0.82f, bh * 0.88f);
+            canvas.drawBitmap(scene.photo, src, new RectF(cx - radius, cy - radius, cx + radius,
+                    cy + radius), new Paint(Paint.FILTER_BITMAP_FLAG));
             canvas.restore();
-            if (template.has(template.badge) && scene.breaking) {
-                RectF badge = rect(template.badge, w, h);
-                Paint b = new Paint(Paint.ANTI_ALIAS_FLAG);
-                b.setColor(style.accent);
-                canvas.drawRoundRect(badge, badge.height() / 2f, badge.height() / 2f, b);
-                text(canvas, "عاجل", badge, s * 0.030f, Color.WHITE, 1, Layout.Alignment.ALIGN_CENTER, 0f);
-            }
+            canvas.drawCircle(cx, cy, radius, ring);
         }
+        // A wipe from the picture into the words.
+        Paint fade = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fade.setShader(new LinearGradient(frame.left, 0, frame.left + w * 0.10f, 0,
+                Color.argb(180, 0, 0, 0), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+        canvas.drawRect(frame.left, 0, frame.left + w * 0.10f, h, fade);
+        canvas.restore();
+        Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bar.setColor(style.accent);
+        float barTop = h * 0.5f - h * 0.22f * Math.min(1f, progress / 0.4f);
+        float barBottom = h * 0.5f + h * 0.22f * Math.min(1f, progress / 0.4f);
+        canvas.drawRect(frame.left - s * 0.006f, barTop, frame.left, barBottom, bar);
+        float left = w * 0.06f, right = frame.left - w * 0.045f;
+        RectF head = new RectF(left, h * 0.20f, right, h * 0.62f);
+        drawWords(canvas, scene.headline, head, s * 0.070f, style.text, 3, t, 0.08f, 0.55f,
+                Layout.Alignment.ALIGN_CENTER);
+        if (!isBlank(scene.caption)) {
+            RectF cap = new RectF(left, h * 0.64f, right, h * 0.80f);
+            drawWords(canvas, scene.caption, cap, s * 0.033f, style.soft, 3, t, 0.42f, 0.9f,
+                    Layout.Alignment.ALIGN_CENTER);
+        }
+        Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dot.setColor(style.accent);
+        canvas.drawCircle(right - s * 0.012f, h * 0.86f, s * 0.008f, dot);
+    }
 
-        // ---- the brand line ----
-        if (template.has(template.brand)) {
-            RectF brand = rect(template.brand, w, h);
-            Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
-            bar.setColor(blend(style.paper, Color.WHITE, 0.16f));
-            canvas.drawRoundRect(brand, brand.height() / 2f, brand.height() / 2f, bar);
-            text(canvas, "عين الخبر  •  AIN AL KHABAR", brand, s * 0.024f, style.ink, 1,
-                    Layout.Alignment.ALIGN_CENTER, 0f);
-        }
+    // ---------------------------------------------------------------- pieces
 
-        // ---- the words: headline word by word, caption line by line ----
-        if (template.has(template.text)) {
-            RectF area = rect(template.text, w, h);
-            drawWords(canvas, scene.headline, area, template.headlineSize * s, style.text,
-                    template.headlineLines, t, 0.10f, 0.55f);
-            if (scene.caption != null && !scene.caption.trim().isEmpty()) {
-                RectF lower = new RectF(area.left, area.top + area.height() * 0.52f, area.right,
-                        area.bottom + area.height() * 0.20f);
-                drawWords(canvas, scene.caption, lower, template.captionSize * s, blend(style.text, style.paper, 0.25f),
-                        template.captionLines, t, 0.45f, 0.85f);
-            }
-        }
-
-        // ---- the ticker, running ----
-        if (template.ticker && template.tickerSize > 0f) {
-            float barTop = h * (template.footer > 0f ? template.footer : 0.88f);
-            Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
-            bar.setColor(blend(style.paper, Color.BLACK, 0.35f));
-            canvas.drawRect(card.left, barTop, card.right, card.bottom, bar);
-            Paint accent = new Paint(Paint.ANTI_ALIAS_FLAG);
-            accent.setColor(style.accent);
-            canvas.drawRect(card.left, barTop, card.right, barTop + s * 0.006f, accent);
-            String line = scene.ticker == null || scene.ticker.trim().isEmpty()
-                    ? "عين الخبر  •  آخر التطورات" : scene.ticker.trim();
-            Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
-            tp.setColor(style.soft);
-            tp.setTextSize(template.tickerSize * s);
-            tp.setTypeface(Typeface.create(style.font, Typeface.NORMAL));
-            float textWidth = tp.measureText(line) + s * 0.06f;
-            float offset = (t * s * 0.09f) % Math.max(1f, textWidth);
-            canvas.save();
-            canvas.clipRect(card.left, barTop, card.right, card.bottom);
-            for (float x = card.right - offset; x > card.left - textWidth; x -= textWidth) {
-                canvas.drawText(line, x, barTop + (card.bottom - barTop) * 0.66f, tp);
-            }
-            canvas.restore();
-        }
-
-        // ---- the credit, small, at the end of the card ----
-        if (scene.credit != null && !scene.credit.trim().isEmpty()) {
-            Paint note = new Paint(Paint.ANTI_ALIAS_FLAG);
-            note.setColor(style.soft);
-            note.setTextSize(s * 0.016f);
-            note.setTextAlign(Paint.Align.RIGHT);
-            note.setTypeface(Typeface.create(style.font, Typeface.NORMAL));
-            canvas.drawText(scene.credit.trim(), card.right - s * 0.03f, card.bottom - s * 0.016f, note);
-        }
+    /**
+     * Draws the photo over the whole rect, centre-cropped so it can never leave a gap, pushed in and
+     * shifted for the move. Returns false when there is no picture to draw.
+     */
+    private static boolean drawPhoto(Canvas canvas, Bitmap photo, RectF window, float push,
+            float dx, float dy, float unused) {
+        if (photo == null || photo.isRecycled()) return false;
+        float cover = Math.max(window.width() / Math.max(1f, photo.getWidth()),
+                window.height() / Math.max(1f, photo.getHeight())) * push;
+        float drawW = photo.getWidth() * cover, drawH = photo.getHeight() * cover;
+        float left = window.centerX() - drawW / 2f + dx;
+        float top = window.centerY() - drawH / 2f + dy;
+        canvas.drawBitmap(photo, null, new RectF(left, top, left + drawW, top + drawH),
+                new Paint(Paint.FILTER_BITMAP_FLAG));
+        return true;
     }
 
     /** The drawn field for a scene with no photograph: gradient, rules, and an icon that draws itself. */
@@ -223,14 +270,13 @@ public final class SceneRenderer {
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeCap(Paint.Cap.ROUND);
         line.setStrokeJoin(Paint.Join.ROUND);
-        line.setColor(style.ink);
+        line.setColor(blend(style.text, Color.WHITE, 0.15f));
         line.setStrokeWidth(Math.max(3f, size * 0.03f));
         Paint soft = new Paint(Paint.ANTI_ALIAS_FLAG);
         soft.setColor(Color.argb((int) (40 * grow), 232, 195, 106));
 
         String head = scene.headline == null ? "" : scene.headline;
         if (head.contains("مسجد") || head.contains("صلاة") || head.contains("تكبير") || head.contains("جامع")) {
-            // The dome draws itself: the arc sweeps in with progress.
             RectF dome = new RectF(cx - size * 0.55f, cy - size * 0.45f, cx + size * 0.55f, cy + size * 0.25f);
             canvas.drawArc(dome, 180f, 180f * grow, true, soft);
             canvas.drawArc(dome, 180f, 180f * grow, false, line);
@@ -269,12 +315,61 @@ public final class SceneRenderer {
         }
     }
 
+    private static void drawBrand(Canvas canvas, float w, float h, float s, Scene scene,
+            CardCatalog style) {
+        TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(Color.argb(235, 255, 255, 255));
+        paint.setTextSize(s * 0.028f);
+        paint.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setShadowLayer(s * 0.006f, 0, s * 0.002f, Color.argb(160, 0, 0, 0));
+        canvas.drawText("عين الخبر  •  AIN AL KHABAR", w / 2f, s * 0.055f, paint);
+    }
+
+    private static void drawTicker(Canvas canvas, float w, float h, float s, float t, Scene scene,
+            CardCatalog style) {
+        float barTop = h * 0.885f;
+        Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bar.setColor(Color.argb(200, 0, 0, 0));
+        canvas.drawRect(0, barTop, w, h, bar);
+        Paint accent = new Paint(Paint.ANTI_ALIAS_FLAG);
+        accent.setColor(style.accent);
+        canvas.drawRect(0, barTop, w, barTop + s * 0.006f, accent);
+        String line = firstNonEmpty(scene.ticker, scene.caption, scene.headline, "عين الخبر");
+        Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG);
+        tp.setColor(Color.argb(240, 255, 255, 255));
+        tp.setTextSize(s * 0.032f);
+        tp.setTypeface(Typeface.create(style.font, Typeface.NORMAL));
+        float textWidth = tp.measureText(line) + s * 0.10f;
+        float gap = Math.max(textWidth, w);
+        float offset = (t * s * 0.09f) % gap;
+        canvas.save();
+        canvas.clipRect(0, barTop, w, h);
+        for (float x = w - offset; x > -textWidth; x -= gap) {
+            canvas.drawText(line, x, barTop + (h - barTop) * 0.66f, tp);
+        }
+        canvas.restore();
+    }
+
+    private static void drawCredit(Canvas canvas, float w, float h, float s, Scene scene,
+            CardCatalog style, boolean ticker) {
+        if (isBlank(scene.credit)) return;
+        Paint note = new Paint(Paint.ANTI_ALIAS_FLAG);
+        note.setColor(Color.argb(210, 255, 255, 255));
+        note.setTextSize(s * 0.019f);
+        note.setTextAlign(Paint.Align.LEFT);
+        note.setTypeface(Typeface.create(style.font, Typeface.NORMAL));
+        note.setShadowLayer(s * 0.005f, 0, s * 0.001f, Color.argb(180, 0, 0, 0));
+        float y = ticker ? h * 0.885f - s * 0.014f : h - s * 0.020f;
+        canvas.drawText(scene.credit.trim(), s * 0.030f, y, note);
+    }
+
     /**
      * Words arrive one at a time: each one slides up and fades in, so two frames half a second apart
      * show a different number of words. This is the part that makes it motion graphics.
      */
     private static void drawWords(Canvas canvas, String value, RectF area, float size, int color,
-            int maxLines, float t, float startAt, float endAt) {
+            int maxLines, float t, float startAt, float endAt, Layout.Alignment align) {
         String text = value == null ? "" : value.trim();
         if (text.isEmpty()) return;
         String[] words = text.split("\\s+");
@@ -290,21 +385,21 @@ public final class SceneRenderer {
             if (i > 0) shown.append(' ');
             shown.append(words[i]);
         }
-        // The word that arrived last is still travelling: it slides up and fades in.
         int lastIndex = revealed - 1;
         float lastStart = startAt + span * (lastIndex / (float) Math.max(1, words.length));
         float age = Math.min(1f, (t - lastStart) / 0.28f);
         float lift = (1f - age) * size * 0.55f;
-        int alpha = (int) (255 * (0.35f + 0.65f * age));
+        int alpha = (int) (255 * (0.30f + 0.70f * age));
 
         TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         paint.setColor(color);
         paint.setTextSize(size);
         paint.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
         paint.setAlpha(alpha);
+        paint.setShadowLayer(size * 0.09f, 0, size * 0.02f, Color.argb(170, 0, 0, 0));
         StaticLayout layout = StaticLayout.Builder
                 .obtain(shown.toString(), 0, shown.length(), paint, (int) area.width())
-                .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                .setAlignment(align)
                 .setMaxLines(maxLines)
                 .setLineSpacing(size * 0.22f, 1f)
                 .setIncludePad(false)
@@ -315,26 +410,15 @@ public final class SceneRenderer {
         canvas.restore();
     }
 
-    private static void text(Canvas canvas, String value, RectF box, float size, int color,
-            int maxLines, Layout.Alignment align, float lift) {
-        TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(color);
-        paint.setTextSize(size);
-        paint.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
-        StaticLayout layout = StaticLayout.Builder
-                .obtain(value, 0, value.length(), paint, (int) box.width())
-                .setAlignment(align)
-                .setMaxLines(maxLines)
-                .setIncludePad(false)
-                .build();
-        canvas.save();
-        canvas.translate(box.left, box.centerY() - layout.getHeight() / 2f + lift);
-        layout.draw(canvas);
-        canvas.restore();
+    private static boolean isBlank(String value) {
+        return value == null || value.trim().isEmpty();
     }
 
-    private static RectF rect(float[] r, float w, float h) {
-        return new RectF(r[0] * w, r[1] * h, r[2] * w, r[3] * h);
+    private static String firstNonEmpty(String... values) {
+        for (String value : values) {
+            if (value != null && !value.trim().isEmpty()) return value.trim();
+        }
+        return "";
     }
 
     private static int blend(int from, int to, float amount) {

@@ -6764,6 +6764,8 @@ public final class EditorActivity extends Activity {
                     scene.breaking = breakingNews && template.has(template.badge);
                     scene.number = number;
                     scene.total = sceneCount;
+                    // Two scenes in a row never share a layout: the picture is the scene, not a card.
+                    scene.layout = (number - 1) % 3;
                     scene.seconds = each;
                     scene.photo = decodeScenePhoto(images.get(i), renderWidth);
                     File dir = new File(work, "scene" + i);
