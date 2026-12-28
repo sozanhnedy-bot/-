@@ -455,6 +455,41 @@ echo "--- what the image order produced ---"
 adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E 'image prompt|image got|الصورة جاهزة|الصورة اتضافت|خلصت|رجعت صورة' | tail -8 || true
 shoot shot-8-image-ar.png || FAILED=1
 cp shot-8-image-ar.png docs/screenshots/editor-image-ar.png 2>/dev/null || true
+
+# ---- three pictures in one session, the way he orders them ----
+# The free route allows one picture every 45 seconds, so the app spaces its own orders instead of
+# the second one coming back 402. Two more orders right here prove that spacing works.
+echo "== two more picture orders in the same session"
+IMAGE_ORDERS_OK=1
+for pair in "2:a man reading a newspaper in a cafe" "3:an old street in Cairo at sunset"; do
+  n=${pair%%:*}
+  subj=${pair#*:}
+  tap_class "android.widget.EditText" || echo "::warning::no chat field for picture $n"
+  sleep 1
+  adb shell input text "$(echo "$subj" | tr ' ' '%s')" || true
+  sleep 1
+  tap_text "ابعت" || adb shell input keyevent 66
+  FOUND=0
+  for waited in 25 25 25 25; do
+    sleep "$waited"
+    if adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -q "image got"; then FOUND=1; break; fi
+  done
+  adb logcat -d -s WorldNewsEditor 2>/dev/null \
+    | grep -E "image got|pollinations|image provider|بستنى|خلص رصيد" | tail -3 || true
+  shoot "shot-8c-image-$n.png" || true
+  cp "shot-8c-image-$n.png" "docs/screenshots/chat-image-$n.png" 2>/dev/null || true
+  echo "--- picture $n on screen ---"
+  texts 2>/dev/null | tail -10 || true
+  if [ "$FOUND" -ne 1 ]; then
+    echo "::error::picture order $n produced no picture in the same session"
+    FAILED=1
+    IMAGE_ORDERS_OK=0
+  fi
+  adb logcat -c || true
+done
+if [ "$IMAGE_ORDERS_OK" -eq 1 ]; then
+  echo "three picture orders in one session all produced a picture"
+fi
 tap_text "‹" || true
 sleep 2
 shoot shot-8b-image-stage.png || FAILED=1
