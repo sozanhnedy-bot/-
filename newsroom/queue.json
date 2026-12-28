@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:50:48Z",
+  "updated_at": "2026-12-28T05:50:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4390,8 +4390,8 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:50:04Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T05:50:49Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -4572,18 +4572,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «عودة قوية لشاروخان بفيلم «King» وتعديلات عاجلة بعد أزمة قانونية» (426 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T05:50:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T05:49:51Z"
+      "started_at": "2026-12-28T05:50:49Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T04:20:57Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T04:40:56Z",
       "robot": "radar",
@@ -5882,6 +5882,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261228-0002 في 5 ثانية (كود 0).",
       "request_id": "NR-20261228-0002"
+    },
+    {
+      "at": "2026-12-28T05:50:49Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0003 (المرحلة illustrator).",
+      "request_id": "NR-20261228-0003"
     }
   ]
 }
