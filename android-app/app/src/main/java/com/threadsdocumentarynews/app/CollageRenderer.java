@@ -126,6 +126,7 @@ public final class CollageRenderer {
 
         // The note card with two lines, over the print's lower corner.
         float cardIn = powerOut(clamp((t - 0.40f) / 0.5f), 3f);
+        if (blank(scene.line1) && !blank(scene.credit)) scene.line1 = scene.credit;
         if (cardIn > 0f && (!blank(scene.line1) || !blank(scene.line2))) {
             // The card hangs off the print's bottom edge by a quarter of its own height: it reads as
             // pinned on top of the print, not dropped across the middle of the picture.
@@ -142,7 +143,7 @@ public final class CollageRenderer {
         // The red annotation draws itself stroke by stroke.
         float drawStart = 0.80f, drawEnd = 1.55f;
         float drawn = clamp((t - drawStart) / (drawEnd - drawStart));
-        if (drawn > 0f) drawAnnotation(canvas, w, h, drawn, scene.seed);
+        if (drawn > 0f) drawAnnotation(canvas, print, drawn, scene.seed);
 
         canvas.restore();
 
@@ -165,6 +166,26 @@ public final class CollageRenderer {
     }
 
     // ---------------------------------------------------------------- pieces
+
+    /** A newspaper clipping drawn on the phone when the picture never arrived: never an empty box. */
+    private static void drawClipping(Canvas canvas, RectF box, float border, float tear, Random rng) {
+        Paint hatch = new Paint(Paint.ANTI_ALIAS_FLAG);
+        hatch.setColor(Color.parseColor("#DCD5C4"));
+        canvas.drawRect(box.left + border, box.top + border, box.right - border,
+                box.bottom - border, hatch);
+        Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+        line.setColor(Color.parseColor("#C4BCA8"));
+        line.setStrokeWidth(Math.max(1f, box.width() * 0.002f));
+        for (float y = box.top + border; y < box.bottom - border; y += box.height() * 0.045f) {
+            canvas.drawLine(box.left + border, y, box.right - border, y, line);
+        }
+        Paint band = new Paint(Paint.ANTI_ALIAS_FLAG);
+        band.setColor(Color.parseColor("#26241F"));
+        float bandTop = box.top + box.height() * 0.40f;
+        canvas.drawRect(box.left + border, bandTop, box.right - border,
+                bandTop + box.height() * 0.14f, band);
+    }
+
 
     /** A torn piece of paper: a ragged outline, a cream border, the picture inside, a shadow under. */
     private static void drawTornCard(Canvas canvas, RectF box, float tilt, float lift, Bitmap photo,
@@ -199,6 +220,9 @@ public final class CollageRenderer {
         cut.setStrokeWidth(Math.max(1.5f, box.width() * 0.0026f));
         canvas.drawPath(paper, cut);
         float border = box.width() * 0.022f;
+        if (photo == null || photo.isRecycled()) {
+            drawClipping(canvas, box, border, tear, rng);
+        }
         if (photo != null && !photo.isRecycled()) {
             canvas.save();
             canvas.clipPath(tornPath(box.left + border, box.top + border, box.right - border,
@@ -219,21 +243,25 @@ public final class CollageRenderer {
         paint.setColor(YELLOW);
         canvas.drawPath(tornPath(box.left, box.top, box.right, box.bottom, rng, box.height() * 0.06f), paint);
         if (!blank(title)) {
+            // A long title used to run off both ends of the strip. The size comes down until the
+            // words fit, and the strip clips whatever is left.
             TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
             text.setColor(INK);
-            text.setTextSize(box.height() * 0.62f);
             text.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
             text.setTextAlign(Paint.Align.CENTER);
-            StaticLayout layout = StaticLayout.Builder
-                    .obtain(title, 0, title.length(), text, (int) (box.width() * 0.9f))
-                    .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                    .setMaxLines(1)
-                    .setIncludePad(false)
-                    .build();
+            float usable = box.width() * 0.92f;
+            float size = box.height() * 0.58f;
+            String shown = title.trim();
+            for (int pass = 0; pass < 14; pass++) {
+                text.setTextSize(size);
+                if (text.measureText(shown) <= usable || size < box.height() * 0.24f) break;
+                size *= 0.92f;
+            }
             canvas.save();
-            canvas.translate(box.centerX() - box.width() * 0.45f,
-                    box.centerY() - layout.getHeight() / 2f);
-            layout.draw(canvas);
+            canvas.clipRect(box.left + box.width() * 0.03f, box.top,
+                    box.right - box.width() * 0.03f, box.bottom);
+            canvas.drawText(shown, box.centerX(),
+                    box.centerY() + size * 0.34f, text);
             canvas.restore();
         }
         canvas.restore();
@@ -288,9 +316,12 @@ public final class CollageRenderer {
     }
 
     /** A red circle drawn by hand, stroke by stroke: at half progress it is a half circle. */
-    private static void drawAnnotation(Canvas canvas, float w, float h, float progress, int seed) {
+    private static void drawAnnotation(Canvas canvas, RectF print, float progress, int seed) {
         Random rng = new Random(seed * 104729L);
-        float cx = w * 0.60f, cy = h * 0.645f, rx = w * 0.30f, ry = h * 0.075f;
+        // Drawn on the print itself: a mark floating on the wall beside the picture reads as a bug.
+        float cx = print.centerX() + print.width() * 0.04f;
+        float cy = print.centerY() + print.height() * 0.16f;
+        float rx = print.width() * 0.30f, ry = print.height() * 0.13f;
         int total = 96;
         int upto = Math.max(2, (int) (total * progress));
         Path path = new Path();
@@ -304,7 +335,7 @@ public final class CollageRenderer {
         Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
         red.setColor(RED);
         red.setStyle(Paint.Style.STROKE);
-        red.setStrokeWidth(Math.max(3f, w * 0.0037f));
+        red.setStrokeWidth(Math.max(3f, print.width() * 0.0055f));
         red.setStrokeCap(Paint.Cap.ROUND);
         red.setStrokeJoin(Paint.Join.ROUND);
         canvas.drawPath(path, red);
