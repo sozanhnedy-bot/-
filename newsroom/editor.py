@@ -46,8 +46,54 @@ LONG_GRAM = 10
 MAX_QUOTE_CHARS = 140
 
 
+# الأرقام والنسب والفواصل ما تتحسبش في التشابه: جملة أسعار البنوك أغلبها أسماء بنوك
+# وأرقام لازم تفضل زي المصدر، فلو حسبناها كان أي صياغة ليها بتتقاس عليها وتترفض.
+NUMBER_NOISE_RE = re.compile(r"[0-9\u0660-\u0669\u06f0-\u06f9][0-9\u0660-\u0669\u06f0-\u06f9.,\u066b\u066c\u066a%]*"
+                             r"|[%\u066a\u066c\u066b]")
+URL_RE = re.compile(r"https?://\S+", re.I)
+ARABIC_DIGITS = str.maketrans("\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"
+                              "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9",
+                              "01234567890123456789")
+
+
+def plain_text(markup: str) -> str:
+    """نص المقال من غير وسوم ومن غير روابط (الروابط فيها أرقام تواريخ مش أرقام الخبر)."""
+    text = common.strip_tags(str(markup or "").replace("</p>", ".\n</p>"))
+    return URL_RE.sub(" ", text)
+
+
 def words_of(text: str) -> list[str]:
     return [word for word in common.normalize_ar(text).split() if word]
+
+
+def similarity_words(text: str) -> list[str]:
+    """كلمات للمقارنة بعد شيل الأرقام والنسب والفواصل والمسافات الزايدة من الطرفين."""
+    cleaned = NUMBER_NOISE_RE.sub(" ", plain_text(text))
+    return [word for word in common.normalize_ar(cleaned).split() if word]
+
+
+def numbers_of(text: str) -> set[str]:
+    """أرقام النص بصيغة موحّدة: أرقام لاتينية، فاصلة عشرية واحدة، بلا فواصل آلاف."""
+    values: set[str] = set()
+    for raw in re.findall(r"[0-9\u0660-\u0669\u06f0-\u06f9][0-9\u0660-\u0669\u06f0-\u06f9.,\u066b\u066c]*",
+                          str(text or "")):
+        token = raw.translate(ARABIC_DIGITS).replace("\u066b", ".").replace("\u066c", "")
+        if token.count(",") and token.count("."):
+            token = token.replace(",", "")
+        elif token.count(",") == 1 and len(token.split(",")[-1]) == 3 and "." not in token:
+            token = token.replace(",", "")
+        else:
+            token = token.replace(",", ".")
+        if token.count(".") > 1:
+            head, _, tail = token.rpartition(".")
+            token = head.replace(".", "") + "." + tail
+        token = token.strip(".")
+        if not token:
+            continue
+        if "." in token:
+            token = token.rstrip("0").rstrip(".")
+        values.add(token)
+    return values
 
 
 def grams(words: list[str], size: int) -> set[tuple]:
@@ -56,10 +102,13 @@ def grams(words: list[str], size: int) -> set[tuple]:
     return {tuple(words[i:i + size]) for i in range(len(words) - size + 1)}
 
 
+def all_sentences(markup: str) -> list[str]:
+    parts = re.split(r"(?<=[.!؟؟])\s+|\n+", plain_text(markup))
+    return [" ".join(part.split()) for part in parts if part.strip()]
+
+
 def sentences_of(markup: str) -> list[str]:
-    text = common.strip_tags(str(markup or "").replace("</p>", ".\n</p>"))
-    parts = re.split(r"(?<=[.!؟؟])\s+|\n+", text)
-    return [" ".join(part.split()) for part in parts if len(" ".join(part.split())) >= 40]
+    return [sentence for sentence in all_sentences(markup) if len(sentence) >= 40]
 
 
 def load_source_texts(request_id: str) -> list[dict]:
@@ -82,10 +131,10 @@ def check_similarity(item: dict) -> None:
                                target_stage=common.STAGE_WRITER)
     source_grams = []
     for source in sources:
-        words = words_of(source["text"])
+        words = similarity_words(source["text"])
         source_grams.append((source, grams(words, SIMILARITY_GRAM), grams(words, LONG_GRAM)))
     for sentence in sentences_of(article.get("html")):
-        words = words_of(sentence)
+        words = similarity_words(sentence)
         own = grams(words, SIMILARITY_GRAM)
         if not own:
             continue
@@ -96,6 +145,27 @@ def check_similarity(item: dict) -> None:
                 raise common.Rejection(
                     f"جملة قريبة أوي من نص «{source.get('name')}» (تشابه {shared:.0%}): "
                     f"«{sentence[:90]}». لازم تتكتب من جديد بأسلوبنا.",
+                    target_stage=common.STAGE_WRITER)
+
+
+def check_numbers(item: dict) -> None:
+    """الأرقام لازم تكون من المصدر: الصياغة حرة، لكن ممنوع رقم مخترع أو متغيّر.
+
+    ده اللي بيسمح للكاتب يعيد ترتيب جملة الأرقام بأسلوبه من غير ما يخترع رقم.
+    """
+    article = item.get("article") or {}
+    sources = load_source_texts(str(item.get("request_id")))
+    if not sources:
+        return
+    known: set[str] = set()
+    for source in sources:
+        known |= numbers_of(plain_text(source["text"]))
+    for sentence in all_sentences(article.get("html")):
+        for number in sorted(numbers_of(sentence)):
+            if number not in known:
+                raise common.Rejection(
+                    f"رقم مش موجود في نصوص المصادر: «{number}» في «{sentence[:90]}». "
+                    "الأرقام لازم تفضل زي المصدر.",
                     target_stage=common.STAGE_WRITER)
 
 
@@ -230,6 +300,7 @@ def check(queue: dict, item: dict) -> None:
 
     check_image_ownership(item)
     check_similarity(item)
+    check_numbers(item)
     check_quotes(item)
 
 
