@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:04:44Z",
+  "updated_at": "2026-12-28T03:08:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3863,9 +3863,9 @@
     {
       "request_id": "NR-20261228-0001",
       "created_at": "2026-12-28T00:09:49Z",
-      "updated_at": "2026-12-28T03:04:44Z",
-      "state": "queued",
-      "stage": "publisher",
+      "updated_at": "2026-12-28T03:08:58Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -3944,9 +3944,32 @@
         "alt": "أرسنال يكتفي بتعادل أمام كريستال بالاس ويتقلص الفارق في صدارة الدوري الإنجليزي",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-28T03:02:40Z"
+        "generated_at": "2026-12-28T03:02:40Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-28T03:08:56Z",
+          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261228-0001.jpg?v=1798427336",
+          "script": "scripts/media_gate2.py",
+          "fallback_from": "tools/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "3223620766237295859",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_699.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-28T05:08:57+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0001.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-28T00:09:49Z",
@@ -4031,9 +4054,21 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-28T03:06:54Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-28T03:08:58Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_699.html"
         }
       ],
-      "started_at": "2026-12-28T03:04:44Z"
+      "started_at": "2026-12-28T03:06:54Z"
     },
     {
       "request_id": "NR-20261228-0002",
@@ -4241,18 +4276,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-26T23:32:47Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-26T23:34:15Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-26T23:52:12Z",
       "robot": "coordinator",
@@ -5536,6 +5559,13 @@
       "robot": "writer",
       "status": "queued",
       "reason_ar": "إعادة فورية لثلاث شغلانات كانت متوقفة على عطل KeyError في قالب الكاتب بعد إصلاحه على main (e254d95)."
+    },
+    {
+      "at": "2026-12-28T03:08:58Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261228-0001 على البلوجر.",
+      "request_id": "NR-20261228-0001"
     }
   ]
 }
