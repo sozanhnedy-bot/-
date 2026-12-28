@@ -699,6 +699,25 @@ def append_topic_log(entry: dict) -> bool:
                       f"topics: {clean.get('platform')} · {clean.get('topic')}")
 
 
+def _keep_line(line: str) -> bool:
+    """السطر يتحفظ لو فيه حرف أو رقم — حتى لو قصير.
+
+    الفلتر القديم كان بيرمي أي سطر ≤ ٣٠ حرف، فعناصر القوائم القصيرة كانت بتختفي:
+    «معدل البطالة 5.5%» في آخر قائمة جريدة المال كان في الصفحة وضاع من النص،
+    والفحص كان بيعتبر الرقم مش موجود في المصدر.
+    """
+    stripped = str(line or "").strip()
+    if not stripped:
+        return False
+    if len(stripped) > 30:
+        return True
+    # رقم في سطر قصير = محتوى أكيد (معدل البطالة 5.5%).
+    if re.search(r"[0-9\u0660-\u0669\u06f0-\u06f9]", stripped):
+        return True
+    # سطر قصير من ٣ كلمات أو أكتر = جملة/عنصر قائمة، مش زرار تنقّل.
+    return len(stripped.split()) >= 3
+
+
 def strip_tags(markup: str) -> str:
     text = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", markup)
     text = re.sub(r"(?i)<br\s*/?>", "\n", text)
@@ -707,7 +726,7 @@ def strip_tags(markup: str) -> str:
     text = html_lib.unescape(text)
     text = text.replace("\u00a0", " ")
     lines = [" ".join(line.split()) for line in text.splitlines()]
-    return "\n".join(line for line in lines if len(line) > 30)
+    return "\n".join(line for line in lines if _keep_line(line))
 
 
 def page_text(markup: str, limit: int = 6000) -> str:
