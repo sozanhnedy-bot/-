@@ -218,9 +218,25 @@ def run_pass(queue: dict, max_steps: int) -> dict:
         steps += 1
 
     final = common.load_queue()
-    common.git_commit(["newsroom/queue.json", "assets/news-images", "data/blogger-api-state.json"],
+    # status.md بيتكتب من نفس الطابور ده في كل جولة، فأرقامه هي أرقام الطابور مش رقم قديم.
+    refresh_status(final)
+    common.git_commit(["newsroom/queue.json", "assets/news-images", "data/blogger-api-state.json",
+                       "newsroom/status.md", "data/newsroom-status.json"],
                       "newsroom: تحديث الطابور بعد الجولة")
     return final
+
+
+def refresh_status(queue: dict) -> None:
+    """يحدّث status.md من الطابور اللي في الإيد — ما يعيدش قراءة ملف ولا يوقف الجولة."""
+    try:
+        from . import report
+    except Exception as exc:  # noqa: BLE001 - الحالة مش شرط لنجاح الجولة
+        print(f"[coordinator] موديول التقرير مش متاح ({type(exc).__name__})", flush=True)
+        return
+    try:
+        report.write_status(queue)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[coordinator] تعذّر تحديث status.md ({type(exc).__name__})", flush=True)
 
 
 SLOW_STEP_SECONDS = int(os.environ.get("NEWSROOM_SLOW_STEP_SECONDS") or 1200)

@@ -151,9 +151,11 @@ def build(queue: dict, now: datetime | None = None) -> dict:
     return {"markdown": "\n".join(lines) + "\n", "json": payload}
 
 
-def write_report(now: datetime | None = None) -> dict:
-    """يكتب الملفين ويرجع ملخص التقرير."""
-    queue = common.load_queue()
+def write_status(queue: dict, now: datetime | None = None) -> dict:
+    """يكتب status.md و status.json من الطابور اللي في الإيد.
+
+    كل الأرقام بتتحسب من نفس الطابور، فمافيش رقم مكتوب بإيد ولا قراءة لملف حالة قديم.
+    """
     built = build(queue, now)
     STATUS_MD.write_text(built["markdown"], encoding="utf-8")
     STATUS_JSON.write_text(json.dumps(built["json"], ensure_ascii=False, indent=2) + "\n",
@@ -164,6 +166,11 @@ def write_report(now: datetime | None = None) -> dict:
             "published_total": payload["published_total"],
             "counts": payload["counts"],
             "generated_at": payload["generated_at"]}
+
+
+def write_report(now: datetime | None = None, queue: dict | None = None) -> dict:
+    """التقرير اليومي: نفس الكتابة، والطابور بيتقرأ من الملف بس لو مش متبعت."""
+    return write_status(queue if queue is not None else common.load_queue(), now)
 
 
 def main() -> int:
