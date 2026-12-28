@@ -34,7 +34,7 @@ MIN_W, MIN_H = 1200, 675
 BLOCK_MAX = 1.75       # نسبة blockiness المسموحة
 RELEVANCE_MIN = 0.20   # أقل نسبة تغطية لكلمات الموضوع في نص الصورة
 SYNONYMS = {}          # مرادفات الموضوع ← كلمات بديلة في وصف الصورة
-LOG = '/downloads/topics-log.md'
+LOG = os.environ.get('MEDIA_GATE_LOG') or '/downloads/topics-log.md'
 CFG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'media_gate2.json')
 if os.path.exists(CFG_PATH):
     try:
@@ -418,6 +418,19 @@ def log_line(r):
     return line
 
 
+def append_log(results):
+    """سطر لكل صورة في السجل. لو المسار مش متاح (CI مثلاً) نتخطى بهدوء بدل ما نقع."""
+    parent = os.path.dirname(LOG)
+    try:
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(LOG, 'a', encoding='utf-8') as f:
+            for r in results:
+                f.write(log_line(r))
+    except OSError:
+        return
+
+
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith('--')]
     out_dir = None
@@ -442,9 +455,7 @@ def main(argv):
         # البديل المحلي المتولّد عندنا: مقبول بالتصميم، وكابشنه بيقول إنه تعبيري.
         results = [{'file': p, 'ok': True, 'reasons': ['local-fallback — مقبولة بالتصميم'],
                     'metrics': {'local_fallback': True}} for p in args]
-        with open(LOG, 'a', encoding='utf-8') as f:
-            for r in results:
-                f.write(log_line(r))
+        append_log(results)
         if '--json' in argv:
             print(json.dumps(results, ensure_ascii=False, indent=1))
         else:
@@ -455,9 +466,7 @@ def main(argv):
         print(__doc__)
         return 2
     results = [gate(p, out_dir, topic, desc) for p in args]
-    with open(LOG, 'a', encoding='utf-8') as f:
-        for r in results:
-            f.write(log_line(r))
+    append_log(results)
     if '--json' in argv:
         print(json.dumps(results, ensure_ascii=False, indent=1))
     else:
