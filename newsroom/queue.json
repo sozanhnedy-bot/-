@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T02:25:44Z",
+  "updated_at": "2026-12-28T02:24:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3863,14 +3863,12 @@
     {
       "request_id": "NR-20261228-0001",
       "created_at": "2026-12-28T00:09:49Z",
-      "updated_at": "2026-12-28T00:12:33Z",
-      "state": "blocked",
+      "updated_at": "2026-12-28T02:24:08Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
-      "next_attempt_at": "2026-12-28T06:12:33Z",
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "premier league",
         "primary_url": "https://www.bbc.com/sport/football/articles/ck86634eg437o",
@@ -3954,6 +3952,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-28T02:24:08Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "تصفير يدوي بعد إصلاح قالب الكاتب (أقواس مثال JSON) — إعادة فورية بموافقة المشرف."
         }
       ],
       "started_at": "2026-12-28T00:12:32Z"
@@ -3961,14 +3965,12 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T00:39:29Z",
-      "state": "blocked",
+      "updated_at": "2026-12-28T02:24:08Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
-      "next_attempt_at": "2026-12-28T06:39:29Z",
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "كرياتين",
         "primary_url": "https://www.alarabiya.net/science/2026/12/27/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D9%84%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%8A%D9%86",
@@ -4052,6 +4054,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-28T02:24:08Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "تصفير يدوي بعد إصلاح قالب الكاتب (أقواس مثال JSON) — إعادة فورية بموافقة المشرف."
         }
       ],
       "started_at": "2026-12-28T00:39:28Z"
@@ -4059,14 +4067,12 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T01:06:31Z",
-      "state": "blocked",
+      "updated_at": "2026-12-28T02:24:08Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
-      "next_attempt_at": "2026-12-28T07:06:31Z",
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "شاروخان",
         "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%B0%D9%81-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%86-%D9%81%D9%8A%D9%84%D9%85-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-King-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%89/7669385",
@@ -4150,12 +4156,30 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-28T02:24:08Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "تصفير يدوي بعد إصلاح قالب الكاتب (أقواس مثال JSON) — إعادة فورية بموافقة المشرف."
         }
       ],
       "started_at": "2026-12-28T01:06:29Z"
     }
   ],
   "log": [
+    {
+      "at": "2026-12-26T23:32:47Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-26T23:34:15Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
     {
       "at": "2026-12-26T23:52:12Z",
       "robot": "coordinator",
@@ -5435,16 +5459,10 @@
       "reason_ar": "نبض 1 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 5.0 ساعة."
     },
     {
-      "at": "2026-12-28T02:25:42Z",
-      "robot": "coordinator",
-      "status": "beat_start",
-      "reason_ar": "النبضة 2 بدأت في الجولة الطويلة."
-    },
-    {
-      "at": "2026-12-28T02:25:44Z",
-      "robot": "coordinator",
-      "status": "heartbeat",
-      "reason_ar": "نبض 2 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 4.5 ساعة."
+      "at": "2026-12-28T02:24:08Z",
+      "robot": "writer",
+      "status": "queued",
+      "reason_ar": "إعادة فورية لثلاث شغلانات كانت متوقفة على عطل KeyError في قالب الكاتب بعد إصلاحه على main (e254d95)."
     }
   ]
 }
