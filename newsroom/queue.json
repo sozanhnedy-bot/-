@@ -4912,13 +4912,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T13:02:42Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261227-0007: الرادار طلب خبرًا من ترند «النصر ضد الوصل» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T12:40:00Z) من 3 مصادر.",
-      "request_id": "NR-20261227-0007"
-    },
-    {
       "at": "2026-12-27T13:09:39Z",
       "robot": "publisher",
       "status": "done",
@@ -6229,6 +6222,12 @@
     },
     {
       "at": "2026-12-28T11:27:03Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-28T11:28:27Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
