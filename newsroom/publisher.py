@@ -356,7 +356,7 @@ def recent_posts(creds: dict, token: str, limit: int = 100) -> list[dict]:
     return [post for post in items if isinstance(post, dict)]
 
 
-def find_existing_post(creds: dict, token: str, title: str) -> dict | None:
+def find_existing_post(creds: dict, token: str, title: str, item: dict | None = None) -> dict | None:
     """البوست ممكن يكون اتنشر فعلًا قبل ما دفعة الطابور تفشل، فالطابور يفضل فاكره معلّق.
 
     بنقرأ المدونة نفسها: لو نفس العنوان موجود، الناشر يسجّله منشور بدل ما ينشره تاني.
@@ -364,16 +364,32 @@ def find_existing_post(creds: dict, token: str, title: str) -> dict | None:
     wanted = common.normalize_ar(title)
     if not wanted:
         return None
+    started = time.time()
     try:
         posts = recent_posts(creds, token)
     except Exception as exc:  # noqa: BLE001 - فشل القراءة ما يمنعش النشر
         print(f"[publisher] قراءة بوستات المدونة فشلت ({type(exc).__name__}) — هنشر عادي",
               flush=True)
+        if item is not None:
+            item["blog_check"] = {"checked_at": common.iso(), "ok": False,
+                                  "error": type(exc).__name__,
+                                  "seconds": round(time.time() - started, 2)}
         return None
+    elapsed = round(time.time() - started, 2)
+    found = None
     for post in posts:
         if common.normalize_ar(post.get("title") or "") == wanted:
-            return post
-    return None
+            found = post
+            break
+    # بنسجّل نتيجة القراءة في الطلب نفسه، عشان تبان من غير ما حد يفتح لوج الـrun.
+    if item is not None:
+        item["blog_check"] = {"checked_at": common.iso(), "ok": True,
+                              "posts_read": len(posts), "seconds": elapsed,
+                              "matched": bool(found),
+                              "matched_url": (found or {}).get("url")}
+    print(f"[publisher] قراءة المدونة: {len(posts)} بوست في {elapsed}ث — "
+          + ("لقيت البوست المطابق" if found else "مفيش عنوان مطابق، هننشر"), flush=True)
+    return found
 
 
 def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
@@ -435,7 +451,7 @@ def handler(queue: dict, item: dict | None) -> None:
     token = access_token(creds)
     # قبل النشر: المدونة نفسها هي الحكم. دفعة الطابور ممكن تفشل بعد نشر ناجح،
     # فالطابور يفضل فاكس الشغلانة معلّقة — هنا بنسجّلها done بدل ما ننشر نسخة تانية.
-    existing = find_existing_post(creds, token, str(article.get("title") or ""))
+    existing = find_existing_post(creds, token, str(article.get("title") or ""), item)
     if existing:
         mark_already_published(queue, item, article, image, existing)
         return
