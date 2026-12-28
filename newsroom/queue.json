@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:11:42Z",
+  "updated_at": "2026-12-28T03:12:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3324,9 +3324,9 @@
     {
       "request_id": "NR-20261227-0012",
       "created_at": "2026-12-27T21:00:44Z",
-      "updated_at": "2026-12-28T03:11:42Z",
+      "updated_at": "2026-12-28T03:12:49Z",
       "state": "queued",
-      "stage": "editor",
+      "stage": "publisher",
       "attempts": {
         "writer": 3
       },
@@ -3548,9 +3548,21 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام ولّد صورة الغلاف (168 كيلوبايت، كادر 1200x675) بدون نص داخلها."
+        },
+        {
+          "at": "2026-12-28T03:12:49Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-28T03:12:49Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-28T03:11:34Z"
+      "started_at": "2026-12-28T03:12:49Z"
     },
     {
       "request_id": "NR-20261227-0013",
