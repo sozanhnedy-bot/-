@@ -1007,7 +1007,9 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
     private static String stillMotion(MediaInput input, int width, int height) {
         int frames = Math.max(2, Math.round(input.durationMs * FPS / 1000f));
         boolean inward = (input.index % 2) == 0;
-        String expression = inward ? "min(1.0+0.0016*on,1.08)" : "max(1.08-0.0016*on,1.0)";
+        // The comma inside the expression has to be escaped: the graph is handed to ffmpeg as one
+        // string, and an unescaped comma ends the filter's options - that failure cost a whole run.
+        String expression = inward ? "min(1.0+0.0016*on\\,1.08)" : "max(1.08-0.0016*on\\,1.0)";
         return ",zoompan=z='" + expression + "':d=" + frames + ":s=" + width + "x" + height
                 + ":fps=" + FPS;
     }
