@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-28T15:52:32Z",
+  "generated_at": "2026-12-28T16:38:49Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261228-0005 blocked: مصادر غير كافية للكتابة: الحقائق التفصيلية غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب — توقفت بعد 3 محاولات فا",
   "last_publication": {
-    "published_at": "2026-12-28T13:36:53+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_195.html",
-    "request_id": "NR-20261228-0004",
-    "title": "الشيخة حسينة تواجه منعاً من دخول بنغلاديش وسط توترات أمنية واشتباكات حدودية"
+    "published_at": "2026-12-28T18:38:42+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_76.html",
+    "request_id": "NR-20261228-0007",
+    "title": "عبدالله السدحان يخوض تجربة عالمية جديدة بفيلم «المدينة والغريب» في مهرجان روتردام"
   },
-  "images_ours": 21,
-  "published_total": 21,
+  "images_ours": 22,
+  "published_total": 22,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 1,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 1,
-    "done": 21,
+    "done": 22,
     "failed": 1
   },
   "items": [
@@ -440,9 +440,9 @@
     },
     {
       "request_id": "NR-20261228-0007",
-      "state": "queued",
-      "stage": "writer",
-      "title": "عبدالله السدحان يخوض تجربة عالمية جديدة ببطولة الفيلم القصير \"المدينة والغريب\" في روتردام",
+      "state": "done",
+      "stage": "done",
+      "title": "عبدالله السدحان يخوض تجربة عالمية جديدة بفيلم «المدينة والغريب» في مهرجان روتردام",
       "trend": {
         "title": "عبد الله السدحان",
         "rank": 1,
@@ -451,10 +451,10 @@
         "traffic": "100+",
         "appeared_at": "2026-12-28T15:30:00Z"
       },
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_76.html",
       "image_ours": true,
-      "image_gate_ok": null,
-      "last_error_ar": "جملة قريبة أوي من نص «عكاظ» (تشابه 67%): «يشارك في تجسيد شخصيات العمل إلى جانب السدحان كل من مصطفى مبارك وعبدالرحيم الشربجي وجعفر عب». لازم تتكتب من جديد بأسلوبنا."
+      "image_gate_ok": true,
+      "last_error_ar": null
     }
   ]
 }
