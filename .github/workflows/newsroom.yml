@@ -2,10 +2,12 @@ name: Newsroom queue
 
 # غرفة أخبار آلية: طابور حالة في المستودع، ومنسّق يشغّل الروبوت المسؤول عن كل شغلانة.
 #
-# الجولة الطويلة هي اللي بتخلّي الغرفة تلف لوحدها: تشغيل واحد يعيش ٥ ساعات، جواه نبضة كل
-# ٢٧ دقيقة (جولة منسّق كاملة)، وفي الآخر يطلب الجولة اللي بعده بـworkflow_dispatch.
-# جداول GitHub بتضيع كتير، فمش معتمدين عليها: الcron هنا شبكة أمان بس، والتشغيل الجاي
-# بيتبعت من جوه التشغيل الحالي.
+# الغرفة بتلف بجولة واحدة قصيرة بتخلّف نفسها: كل تشغيل بيعمل جولة منسّق واحدة (--once)
+# بمهلة محدودة، وفي الآخر يبعت التشغيل اللي بعده بـworkflow_dispatch — بس لو مفيش
+# تشغيل تاني مستني في الطابور، عشان ما تتراكمش جولات ورا بعضها.
+# الجولة الطويلة القديمة (٥ ساعات) اتشالت: كانت بتقفل مجموعة الـconcurrency ساعات،
+# وأي جولة جديدة كانت بتستنى وراها بدل ما تشتغل.
+# جداول GitHub بتضيع كتير، فمش معتمدين عليها: الcron هنا شبكة أمان كل ٣ ساعات بس.
 # المنسّق لا ينتظر أحدًا: كل روبوت عملية مستقلة تكتب حالتها في newsroom/queue.json،
 # وكل خطوة تُدفع إلى main حتى تبقى الحالة في المستودع لا في ذاكرة تشغيل.
 #
@@ -15,7 +17,8 @@ name: Newsroom queue
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    # شبكة أمان فقط: لو السلسلة انقطعت (إلغاء يدوي أو خطأ)، الجولة دي ترجّعها.
+    - cron: "17 */3 * * *"
 
   workflow_dispatch:
     inputs:
@@ -41,8 +44,9 @@ concurrency:
 jobs:
   newsroom:
     runs-on: ubuntu-latest
-    # الجولة الطويلة ٥ ساعات (٣٠٠ دقيقة) + هامش للدفع النهائي؛ حد GitHub ٦ ساعات.
-    timeout-minutes: 340
+    # الجولة قصيرة: منسّق مرة واحدة + خطوات الروبوتات. المهلة دي بتمنع أي جولة عالقة
+    # إنها تقعد ساعات وتقفل الطابور وراها.
+    timeout-minutes: 30
     env:
       PYTHONUNBUFFERED: "1"
       NEWSROOM_COMMIT: "1"
@@ -102,9 +106,11 @@ jobs:
             python -m "newsroom.${ROBOT}" --request-id "${REQUEST_ID}"
           fi
 
-      - name: Run the coordinator - long run 5 hours, heartbeat every 27 minutes
+      - name: Run one coordinator round
         if: inputs.robot == ''
-        run: python -m newsroom.coordinator --loop --hours 5 --heartbeat-minutes 27 --max-steps 8
+        # مهلة الخطوة نفسها: لو المنسّق علّق جوه خطوة، التشغيل يتقفل بدل ما يقفل الطابور.
+        timeout-minutes: 20
+        run: python -m newsroom.coordinator --once --max-steps 8
 
       - name: Print the queue
         if: always()
@@ -157,3 +163,24 @@ jobs:
           done
           echo "::error::ما قدرناش ندفع سجل الجولة بعد ثلاث محاولات"
           exit 1
+
+      - name: Schedule the next round (self-reschedule)
+        if: always() && inputs.robot == '' && !cancelled()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/newsroom.yml/runs"
+          queued=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json"             "${api}?status=queued&per_page=20" | python -c "import json,sys; print(len(json.load(sys.stdin).get('workflow_runs', [])))")
+          in_progress=$(curl -sS -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json"             "${api}?status=in_progress&per_page=20" | python -c "import json,sys; print(len(json.load(sys.stdin).get('workflow_runs', [])))")
+          if [ "${queued}" -gt 0 ]; then
+            echo "فيه ${queued} جولة مستنية في الطابور بالفعل — مش هبعت واحدة كمان."
+            exit 0
+          fi
+          echo "مفيش جولة مستنية (شغالة الآن: ${in_progress}) — هبعت الجولة اللي بعدها."
+          code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST             -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/newsroom.yml/dispatches"             -d '{"ref":"main"}')
+          if [ "${code}" != "204" ]; then
+            echo "::error::إرسال الجولة الجاية فشل (HTTP ${code})"
+            exit 1
+          fi
+          echo "الجولة الجاية اتبعتت."
