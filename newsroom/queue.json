@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:38:14Z",
+  "updated_at": "2026-12-28T16:38:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5451,12 +5451,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T21:27:42Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
       "at": "2026-12-27T21:27:44Z",
       "robot": "radar",
       "status": "queued",
@@ -6781,6 +6775,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 348 حرف (النهاية 427)",
+      "request_id": "NR-20261228-0007"
+    },
+    {
+      "at": "2026-12-28T16:38:18Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261228-0007 في 22 ثانية (كود 0).",
       "request_id": "NR-20261228-0007"
     }
   ]
