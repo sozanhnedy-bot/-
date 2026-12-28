@@ -120,6 +120,10 @@ public final class EditorActivity extends Activity {
         android.content.SharedPreferences prefs = getSharedPreferences("world_news", MODE_PRIVATE);
         if (!prefs.getBoolean(TEMPLATE_PENDING_PREF, false)) return;
         paletteIndex = prefs.getInt(TEMPLATE_PALETTE_PREF, paletteIndex);
+        // The card catalog is the single source of the style and the templates, so it is loaded
+        // before anything draws a card.
+        CardCatalog.get(getApplicationContext());
+        CardCatalog.select(prefs.getString(TEMPLATE_ID_PREF, CardCatalog.selectedId));
         breakingNews = prefs.getBoolean(TEMPLATE_BREAKING_PREF, breakingNews);
         cardVisible = true;
         prefs.edit().remove(TEMPLATE_PENDING_PREF).apply();
@@ -183,6 +187,7 @@ public final class EditorActivity extends Activity {
     private Uri stickerUri;
     private android.graphics.Bitmap stickerBitmap;
     private float stickerX = 0.5f, stickerY = 0.5f, stickerScale = 0f;
+    private static final String TEMPLATE_ID_PREF = "template_id";
     private int paletteIndex = 1;
     private boolean breakingNews = true;
     private LinearLayout libraryControls;
@@ -1225,6 +1230,42 @@ public final class EditorActivity extends Activity {
         // list said أسود for 1 and أزرق for 3, so «أسود + أبيض» drew navy and «أزرق» drew green -
         // a mismatch the strip's own frame made obvious.
         final String[] names = {"أحمر + أبيض + كحلي", "كحلي + أحمر", "أسود + أبيض", "أخضر + أبيض"};
+        // The templates come first: each one is a different card, not a colour on the same card.
+        final CardCatalog catalog = CardCatalog.get(this);
+        final LinearLayout templateRow = new LinearLayout(this);
+        templateRow.setOrientation(LinearLayout.HORIZONTAL);
+        templateRow.setPadding(0, 0, 0, dp(6));
+        row.addView(templateRow, new LinearLayout.LayoutParams(-2, -2));
+        final int tplW = dp(96), tplH = dp(96);
+        final java.util.List<ImageView> templateChips = new java.util.ArrayList<>();
+        for (final CardTemplate template : catalog.templates) {
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(dp(3), dp(3), dp(3), dp(3));
+            cell.setBackground(round(CardCatalog.selectedId.equals(template.id) ? GOLD : INERT, 9));
+            ImageView thumb = new ImageView(this);
+            thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            cell.addView(thumb, new LinearLayout.LayoutParams(tplW, tplH));
+            TextView label = new TextView(this);
+            label.setText(template.name);
+            label.setTextSize(10);
+            label.setTextColor(MUTED);
+            label.setGravity(Gravity.CENTER);
+            label.setMaxLines(1);
+            cell.addView(label, new LinearLayout.LayoutParams(tplW, -2));
+            cell.setOnClickListener(v -> {
+                CardCatalog.select(template.id);
+                getSharedPreferences("world_news", MODE_PRIVATE).edit()
+                        .putString(TEMPLATE_ID_PREF, template.id).apply();
+                status("القالب بقى «" + template.name + "».");
+                android.util.Log.i("WorldNewsEditor", "template selected: " + template.id);
+                if (cardOverlay != null) cardOverlay.invalidate();
+                showSection("قوالب");
+            });
+            templateChips.add(thumb);
+            templateRow.addView(cell, new LinearLayout.LayoutParams(-2, -2));
+        }
         final ImageView[] chips = new ImageView[8];
         // Three across, and the width is measured from the pixels rather than guessed: four at 96dp
         // still ran off the sheet's left edge (the frame showed the first column cut in half), and
@@ -1270,6 +1311,34 @@ public final class EditorActivity extends Activity {
         final int width = outputW, height = outputH;
         final String head = headline, lower = lowerThird, tick = ticker;
         new Thread(() -> {
+            // The five real templates first, each drawn by the same painter the export uses.
+            String restore = CardCatalog.selectedId;
+            for (int i = 0; i < catalog.templates.size(); i++) {
+                final int index = i;
+                CardTemplate template = catalog.templates.get(i);
+                try {
+                    CardCatalog.select(template.id);
+                    ArrayList<Uri> placeholder = new ArrayList<>(clips);
+                    if (placeholder.isEmpty()) {
+                        placeholder.add(Uri.fromFile(new File(getCacheDir(), "template-preview.png")));
+                    }
+                    VideoExportRequest preview = new VideoExportRequest(
+                            placeholder, null, null, head, lower, tick,
+                            new File(getCacheDir(), "template-preview.mp4"), width, height,
+                            defaultClipSeconds, musicGain, "breaking".equals(template.id), 1);
+                    android.graphics.Bitmap still =
+                            FfmpegVideoExportEngine.renderCardStill(preview, lower, head, "");
+                    final android.graphics.Bitmap small =
+                            android.graphics.Bitmap.createScaledBitmap(still, tplW, tplH, true);
+                    still.recycle();
+                    runOnUiThread(() -> {
+                        if (index < templateChips.size()) templateChips.get(index).setImageBitmap(small);
+                    });
+                } catch (Throwable error) {
+                    android.util.Log.i("WorldNewsEditor", "template thumb " + index + " failed: " + error);
+                }
+            }
+            CardCatalog.select(restore);
             for (int i = 0; i < 8; i++) {
                 final int index = i;
                 try {
@@ -7003,8 +7072,15 @@ public final class EditorActivity extends Activity {
     private final class EditorCardOverlay extends CanvasOverlay {
         EditorCardOverlay() { super(false); }
         @Override public void onDraw(Canvas canvas, long presentationTimeUs) {
-            CardPainter.paint(canvas, canvas.getWidth(), canvas.getHeight(), headline, caption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, presentationTimeUs, false, shownCredit());
+            CardTemplate template = CardCatalog.currentTemplate();
+            CardCatalog catalog = CardCatalog.current();
+            if (template != null && catalog != null) {
+                CardTemplates.paint(canvas, canvas.getWidth(), canvas.getHeight(), template, catalog,
+                        headline, caption, ticker, breakingNews, presentationTimeUs, false, shownCredit());
+            } else {
+                CardPainter.paint(canvas, canvas.getWidth(), canvas.getHeight(), headline, caption, ticker, true,
+                        CardPainter.NAVY_WHITE_RED, presentationTimeUs, false, shownCredit());
+            }
             // The overlay layer travels through this path too: a sticker that shows in the preview
             // and is missing from the exported file is the one failure he would call a lie.
             if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {

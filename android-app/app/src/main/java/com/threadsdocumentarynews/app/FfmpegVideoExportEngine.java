@@ -638,6 +638,18 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         float shortSide = Math.min(width, height);
         OverlayPalette palette = OverlayPalette.from(request.getColorPalette());
         Canvas canvas = new Canvas(bitmap);
+        // One template, one painter: the card in the file is the card on the phone.
+        CardTemplate template = CardCatalog.currentTemplate();
+        CardCatalog catalog = CardCatalog.current();
+        if (template != null && catalog != null) {
+            String head = headlineOverride != null && !headlineOverride.trim().isEmpty()
+                    ? headlineOverride.trim() : request.getHeadline();
+            String cap = captionOverride != null ? captionOverride.trim() : request.getLowerThird();
+            CardTemplates.paint(canvas, width, height, template, catalog, head, cap,
+                    request.getTicker(), request.isBreakingNews(),
+                    (long) (timeSeconds * 1000000L), true, creditLine);
+            return;
+        }
             Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
             Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
             canvas.drawColor(palette.background);
@@ -780,13 +792,21 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
      * measured here so the photo window can grow into the space a short headline leaves.
      */
     private static CardLayout cardFor(VideoExportRequest request) {
-        CardLayout base = CardLayout.of(request.getWidth(), request.getHeight());
+        // The chosen template from assets/catalog-style.json decides the geometry, so the window the
+        // clip is scaled into and the window the card leaves clear are the same rectangle.
+        CardTemplate template = CardCatalog.currentTemplate();
+        CardLayout base = template != null
+                ? CardLayout.of(request.getWidth(), request.getHeight(), template, 0f, 0f)
+                : CardLayout.of(request.getWidth(), request.getHeight());
         String headline = request.getHeadline().trim().isEmpty() ? "أخبار العالم" : request.getHeadline();
         StaticLayout head = buildLayout(headline, base.textWidth(), base.headlineSize, base.headlineMaxLines, 0);
         String lower = request.getLowerThird().trim();
         StaticLayout cap = lower.isEmpty() ? null
                 : buildLayout(lower, base.textWidth(), base.captionSize, base.captionMaxLines, 0);
-        return CardLayout.of(request.getWidth(), request.getHeight(),
+        return template != null
+                ? CardLayout.of(request.getWidth(), request.getHeight(), template,
+                        head.getHeight(), cap == null ? 0f : cap.getHeight())
+                : CardLayout.of(request.getWidth(), request.getHeight(),
                 head.getHeight(), cap == null ? 0f : cap.getHeight());
     }
 

@@ -135,6 +135,58 @@ public final class CardLayout {
         tickerGap = 0.035f * w;
     }
 
+
+    /**
+     * The same layout, built from a template in assets/catalog-style.json.
+     *
+     * Every rect is a fraction of the canvas and every size a fraction of the short side, so one
+     * template describes the card at any size, and the preview and the export read the same numbers.
+     */
+    public static CardLayout of(int width, int height, CardTemplate template,
+            float measuredHeadline, float measuredCaption) {
+        return new CardLayout(width, height, template, measuredHeadline, measuredCaption);
+    }
+
+    private CardLayout(int width, int height, CardTemplate t, float measuredHeadline,
+            float measuredCaption) {
+        this.portrait = height >= width;
+        this.width = width;
+        this.height = height;
+        float w = width, h = height;
+        float s = Math.min(w, h);
+        this.shortSide = s;
+
+        cardLeft = t.card[0] * w; cardTop = t.card[1] * h;
+        cardRight = t.card[2] * w; cardBottom = t.card[3] * h;
+        corner = t.corner * s;
+
+        brandLeft = t.brand[0] * w; brandTop = t.brand[1] * h;
+        brandRight = t.brand[2] * w; brandBottom = t.brand[3] * h;
+
+        photoLeft = t.photo[0] * w; photoTop = t.photo[1] * h;
+        photoRight = t.photo[2] * w; photoBottom = t.photo[3] * h;
+
+        badgeLeft = t.badge[0] * w; badgeTop = t.badge[1] * h;
+        badgeRight = t.badge[2] * w; badgeBottom = t.badge[3] * h;
+
+        textLeft = t.text[0] * w; textTop = t.text[1] * h;
+        textRight = t.text[2] * w; textBottom = t.text[3] * h;
+
+        headlineSize = t.headlineSize * s;
+        captionSize = t.captionSize * s;
+        tickerSize = t.tickerSize * s;
+        brandSize = 0.026f * s;
+        badgeSize = 0.030f * s;
+        headlineMaxLines = t.headlineLines;
+        captionMaxLines = Math.max(1, t.captionLines);
+        textGap = 0.012f * s;
+        textAnchoredTop = true;
+        captionBottom = textBottom;
+        footerTop = t.footer * h;
+        tickerFade = 0.06f;
+        tickerGap = 0.035f * w;
+    }
+
     public static CardLayout of(int width, int height) {
         return of(width, height, 0f, 0f);
     }
