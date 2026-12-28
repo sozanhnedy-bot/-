@@ -13,8 +13,10 @@ permissions:
   contents: write
   actions: write
 
+# مجموعة تشغيل مستقلة للكاتب: مجموعة «newsroom» المشتركة بين كل الروبوتات بتسمح
+# برن واحد معلّق فقط، فكل نبضة جديدة كانت تلغي نبضة الكاتب المعلّقة (28 ديسمبر).
 concurrency:
-  group: newsroom
+  group: newsroom-writer
   cancel-in-progress: false
 
 jobs:
