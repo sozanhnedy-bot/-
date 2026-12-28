@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:08:33Z",
+  "updated_at": "2026-12-28T13:08:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4976,9 +4976,9 @@
     {
       "request_id": "NR-20261228-0005",
       "created_at": "2026-12-28T13:08:12Z",
-      "updated_at": "2026-12-28T13:08:33Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-28T13:08:37Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -5044,7 +5044,24 @@
         "word_count": 337,
         "prepared_at": "2026-12-28T13:08:28Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261228-0005.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0005.jpg",
+        "prompt": "Sunlit modern airport terminal with digital boarding gates, glowing automated scanners, discarded paper cards, and busy check-in desks.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 115099,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
+        "alt": "المطارات المصرية تعمم إلغاء كارت الجوازات الورقي لجميع المسافرين المحليين",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-28T13:08:37Z"
+      },
       "publication": null,
       "events": [
         {
@@ -5070,9 +5087,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T13:08:37Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (112 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T13:08:33Z"
+      "started_at": "2026-12-28T13:08:35Z"
     }
   ],
   "log": [
