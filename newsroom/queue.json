@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:48:29Z",
+  "updated_at": "2026-12-28T05:48:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4277,9 +4277,9 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:48:29Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-28T05:48:39Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -4345,7 +4345,21 @@
         "word_count": 437,
         "prepared_at": "2026-12-28T05:48:24Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261228-0003.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0003.jpg",
+        "prompt": "A golden movie crown rests on a stack of legal documents under bright daylight with sharp shadows.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 94116,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "فيلم شاروخان الجديد «King» يتصدر شباك التذاكر ويواجه أزمة رقابية وقانونية",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-28T05:48:39Z"
+      },
       "publication": null,
       "events": [
         {
@@ -4413,9 +4427,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T05:48:39Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (91 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T05:48:29Z"
+      "started_at": "2026-12-28T05:48:30Z"
     }
   ],
   "log": [
