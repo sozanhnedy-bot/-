@@ -14,6 +14,7 @@ on:
     branches: [skills-auto]
     paths:
       - '.github/workflows/templates-only.yml'
+      - '.github/scripts/capture_templates.sh'
 
 permissions:
   contents: write
@@ -241,3 +242,4 @@ jobs:
             /tmp/templates-report.txt
           if-no-files-found: warn
           retention-days: 30
+
