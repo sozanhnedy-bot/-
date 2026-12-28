@@ -6042,7 +6042,7 @@ public final class EditorActivity extends Activity {
                 // is made here rather than answering with an apology.
                 android.util.Log.i("WorldNewsEditor", "video order: model plan unusable ("
                         + (failure == null ? "no scenes" : failure) + "), using the local plan");
-                scenes = localVideoPlan(order.text, seconds);
+                scenes = templatePlan(order.text);
                 failure = null;
             }
             final java.util.List<VideoScene> finalScenes = scenes;
@@ -6242,32 +6242,145 @@ public final class EditorActivity extends Activity {
         }).start();
     }
 
-    /** The model answers with JSON; anything around it is dropped before parsing. */
+    /**
+     * The model answers with JSON, and the shape of that JSON is not ours to choose: it arrives as an
+     * object with a list inside, or as the list itself, and the keys differ from answer to answer.
+     * The old parser only accepted {"scenes":[{"image":...}]} and silently threw away a whole plan
+     * that used «visual» or «title» - the video then fell back to one repeated headline.
+     */
     private java.util.List<VideoScene> parseVideoPlan(String raw) {
         if (raw == null) return null;
-        int start = raw.indexOf('{');
-        int end = raw.lastIndexOf('}');
-        if (start < 0 || end <= start) return null;
-        try {
-            org.json.JSONObject root = new org.json.JSONObject(raw.substring(start, end + 1));
-            org.json.JSONArray list = root.optJSONArray("scenes");
-            if (list == null) return null;
-            java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
-            for (int i = 0; i < list.length(); i++) {
-                org.json.JSONObject item = list.optJSONObject(i);
-                if (item == null) continue;
-                String image = item.optString("image", "").trim();
-                if (image.isEmpty()) continue;
-                String headline = item.optString("headline", "").trim();
-                if (headline.isEmpty()) headline = "أخبار العالم";
-                scenes.add(new VideoScene(headline, item.optString("caption", "").trim(), image));
+        int objectStart = raw.indexOf('{');
+        int arrayStart = raw.indexOf('[');
+        if (arrayStart >= 0 && (objectStart < 0 || arrayStart < objectStart)) {
+            int arrayEnd = raw.lastIndexOf(']');
+            if (arrayEnd > arrayStart) {
+                java.util.List<VideoScene> fromArray = scenesFromArray(raw.substring(arrayStart, arrayEnd + 1));
+                if (fromArray != null && fromArray.size() >= 2) return fromArray;
             }
-            return scenes;
+        }
+        if (objectStart < 0) return null;
+        int objectEnd = raw.lastIndexOf('}');
+        if (objectEnd <= objectStart) return null;
+        try {
+            org.json.JSONObject root = new org.json.JSONObject(raw.substring(objectStart, objectEnd + 1));
+            for (String key : new String[]{"scenes", "shots", "plan", "script", "items", "beats"}) {
+                org.json.JSONArray list = root.optJSONArray(key);
+                if (list == null) continue;
+                java.util.List<VideoScene> scenes = scenesFromArray(list.toString());
+                if (scenes != null && !scenes.isEmpty()) return scenes;
+            }
+            return null;
         } catch (Exception error) {
             return null;
         }
     }
 
+    /** One list of scenes, whatever the keys are called. A scene is never dropped for a missing key. */
+    private java.util.List<VideoScene> scenesFromArray(String json) {
+        try {
+            org.json.JSONArray list = new org.json.JSONArray(json);
+            java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+            for (int i = 0; i < list.length(); i++) {
+                org.json.JSONObject item = list.optJSONObject(i);
+                if (item == null) {
+                    String plain = list.optString(i, "").trim();
+                    if (!plain.isEmpty()) scenes.add(new VideoScene(trimTo(plain, 60), plain, plain));
+                    continue;
+                }
+                String headline = firstNonEmpty(item, "headline", "title", "heading", "scene", "text", "line");
+                String caption = firstNonEmpty(item, "caption", "description", "voiceover", "narration",
+                        "body", "detail", "subtitle");
+                String image = firstNonEmpty(item, "image", "visual", "prompt", "picture", "image_prompt",
+                        "visual_prompt", "image_description");
+                if (headline.isEmpty()) headline = caption;
+                if (headline.isEmpty() && image.isEmpty()) continue;
+                if (headline.isEmpty()) headline = image;
+                if (image.isEmpty()) image = headline;
+                scenes.add(new VideoScene(trimTo(headline, 60), caption, image));
+            }
+            return scenes.isEmpty() ? null : scenes;
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    private static String firstNonEmpty(org.json.JSONObject item, String... keys) {
+        for (String key : keys) {
+            String value = item.optString(key, "").trim();
+            if (!value.isEmpty()) return value;
+        }
+        return "";
+    }
+
+    private static String trimTo(String value, int max) {
+        String out = value == null ? "" : value.trim();
+        return out.length() > max ? out.substring(0, max).trim() : out;
+    }
+
+    /** The subject of his order without the command words: «اعمل لي فيديو عن عيد الفطر مثلا» → «عيد الفطر». */
+    private static String extractTopic(String orderText) {
+        String text = orderText == null ? "" : orderText.trim();
+        String[] strip = {"اعمل لي", "اعملي", "اعمل", "عايز", "عاوز", "عايزك", "فيديو", "موشن", "جرافيك",
+                "عن", "مثلا", "مثلاً", "بس", "يكون", "خليه", "خليها", "سريع", "هادي", "ثانية",
+                "ثواني", "دقيقة", "من فضلك", "لو سمحت", "make", "a", "video", "about", "fast",
+                "second", "seconds", "please"};
+        String topic = text;
+        for (String word : strip) topic = topic.replace(word, " ");
+        topic = topic.replaceAll("\\s+", " ").trim();
+        if (topic.isEmpty()) topic = text;
+        if (topic.length() > 40) topic = topic.substring(0, 40).trim();
+        return topic;
+    }
+
+    /**
+     * Fixed scene roles for the kind of order, used when the model's own plan cannot be read.
+     *
+     * The old fallback repeated his sentence as every scene's headline, so a video order came out as
+     * «اعمل لي فيديو عن عيد الفطر مثلا» five times - his words, not content. Each role here is a
+     * different scene with a different meaning, and the subject he named sits inside them. The
+     * English line is what the picture search understands; nothing here states a fact.
+     */
+    private java.util.List<VideoScene> templatePlan(String orderText) {
+        String topic = extractTopic(orderText);
+        String text = orderText == null ? "" : orderText;
+        String[][] roles;
+        if (text.contains("عيد") || text.contains("رمضان") || text.contains("فطر") || text.contains("أضحى")
+                || text.contains("حج") || text.contains("مولد")) {
+            roles = new String[][]{
+                    {topic, "eid celebration lanterns night"},
+                    {"تكبيرات العيد", "mosque silhouette calligraphy lights"},
+                    {"صلاة العيد", "eid prayer congregation outdoors"},
+                    {"زكاة الفطر", "charity food donation box"},
+                    {"لمّة العائلة", "family gathering feast table"}};
+        } else if (text.contains("خبر") || text.contains("عاجل") || text.contains("أنباء")) {
+            roles = new String[][]{
+                    {topic, "newsroom breaking story desk"},
+                    {"التفاصيل", "documents desk close up"},
+                    {"الأطراف", "people meeting discussion"},
+                    {"السياق", "city street wide context"},
+                    {"ما بعد ذلك", "sunrise horizon calm"}};
+        } else if (text.contains("منتج") || text.contains("سعر") || text.contains("عرض")) {
+            roles = new String[][]{
+                    {topic, "product studio shot"},
+                    {"الميزات", "product close up detail"},
+                    {"الاستخدام", "person using product hands"},
+                    {"المقارنة", "two products side by side"},
+                    {"السعر", "price tag shopping"}};
+        } else {
+            roles = new String[][]{
+                    {topic, "editorial title background"},
+                    {"الفكرة", "idea sketch lightbulb desk"},
+                    {"التفاصيل", "close up detail texture"},
+                    {"الأثر", "people walking city evening"},
+                    {"الخلاصة", "horizon calm closing"}};
+        }
+        java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+        for (String[] role : roles) scenes.add(new VideoScene(role[0], "", role[1]));
+        android.util.Log.i("WorldNewsEditor", "video order: template plan scenes=" + scenes.size()
+                + " topic=\"" + topic + "\"");
+        return scenes;
+    }
 
     /**
      * A plan made here, on the phone, when the model's plan came back unusable.
@@ -6279,8 +6392,9 @@ public final class EditorActivity extends Activity {
      */
     private java.util.List<VideoScene> localVideoPlan(String topic, int seconds) {
         String subject = topic == null ? "" : topic.trim();
-        String[] strip = {"اعمل لي", "اعملي", "اعمل", "فيديو", "موشن", "جرافيك", "عن", "سريع",
-                "هادي", "ثانية", "ثواني", "make", "a", "video", "about", "fast", "second", "seconds"};
+        String[] strip = {"اعمل لي", "اعملي", "اعمل", "عايز", "عاوز", "فيديو", "موشن", "جرافيك", "عن",
+                "مثلا", "مثلاً", "بس", "يكون", "خليه", "خليها", "سريع", "هادي", "ثانية", "ثواني",
+                "make", "a", "video", "about", "fast", "second", "seconds"};
         String headline = subject;
         for (String word : strip) headline = headline.replace(word, " ");
         headline = headline.replaceAll("\\s+", " ").trim();

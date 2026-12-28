@@ -239,9 +239,13 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             String stillGeometry = "setsar=1,fps=" + FPS;
             StringBuilder graph = new StringBuilder();
             for (MediaInput input : inputs) {
-                String chain = input.rawStill != null
-                        ? (input.spec.filter == null ? stillGeometry : stillGeometry + "," + input.spec.filter)
-                        : clipGeometry(geometry, input.spec, windowWidth, windowHeight);
+                String chain;
+                if (input.rawStill != null) {
+                    chain = stillGeometry + stillMotion(input, request.getWidth(), request.getHeight());
+                    if (input.spec.filter != null) chain = chain + "," + input.spec.filter;
+                } else {
+                    chain = clipGeometry(geometry, input.spec, windowWidth, windowHeight);
+                }
                 graph.append('[').append(input.index).append(":v]")
                         .append(chain)
                         .append(",trim=duration=").append(seconds(input.durationMs))
@@ -990,6 +994,22 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         File[] children = file.listFiles();
         if (children != null) for (File child : children) deleteRecursively(child);
         delete(file);
+    }
+
+    /**
+     * A slow push on every still, alternating to a slow pull on the next scene.
+     *
+     * A card drawn as one flat picture gave five identical frames per scene, and a file that never
+     * moves is what he called «فيديو فاضي» even after the frame was no longer empty. The move is
+     * gentle - eight percent over the whole scene - so the words stay readable while the picture
+     * breathes. trim=duration below keeps exactly one pass, so the push never restarts mid-scene.
+     */
+    private static String stillMotion(MediaInput input, int width, int height) {
+        int frames = Math.max(2, Math.round(input.durationMs * FPS / 1000f));
+        boolean inward = (input.index % 2) == 0;
+        String expression = inward ? "min(1.0+0.0016*on,1.08)" : "max(1.08-0.0016*on,1.0)";
+        return ",zoompan=z='" + expression + "':d=" + frames + ":s=" + width + "x" + height
+                + ":fps=" + FPS;
     }
 
     /**
