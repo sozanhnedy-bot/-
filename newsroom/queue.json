@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:47:55Z",
+  "updated_at": "2026-12-28T15:47:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5269,8 +5269,8 @@
     {
       "request_id": "NR-20261228-0007",
       "created_at": "2026-12-28T15:47:50Z",
-      "updated_at": "2026-12-28T15:47:50Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T15:47:57Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -5322,18 +5322,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «عبد الله السدحان» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T15:30:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-28T15:47:57Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-28T15:47:57Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T21:01:19Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261227-0012 في 10 ثانية (كود 0).",
-      "request_id": "NR-20261227-0012"
-    },
     {
       "at": "2026-12-27T21:01:20Z",
       "robot": "editor",
@@ -6660,6 +6660,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-28T15:47:57Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261228-0007 (المرحلة writer).",
+      "request_id": "NR-20261228-0007"
     }
   ]
 }
