@@ -27,8 +27,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-OWN_HOSTS = ("raw.githubusercontent.com", "sozanhnedy-bot.github.io")
-OWN_PATHS = ("/sozanhnedy-bot/-/",)
+# صورنا بتتقدّم من GitHub Pages بس: raw.githubusercontent مش بيمشي على كارت
+# البوست (بروكسي lh3 بيقطعه)، فالبوابة ما تقبلش غير دومين Pages.
+OWN_HOSTS = ("sozanhnedy-bot.github.io",)
+OWN_PATHS = ("/-/assets/news-images/",)
 USER_AGENT = "WorldNewsMediaGate/1.0 (+https://sozanhnedy-bot.github.io/-/)"
 MIN_WIDTH = 800
 # The blog's text cards are a navy field with a small gold icon and a burned headline.
