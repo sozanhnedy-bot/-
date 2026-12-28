@@ -226,12 +226,18 @@ for name in "فيديو" "عاجل" "لوحة" "شريط سفلي" "رقم"; do
     echo "--- template $name, sheet open ---"
     texts 2>/dev/null | head -8 || true
     adb logcat -d -s WorldNewsEditor | grep -iE "template|card catalog" | tail -3 || true
-    # The sheet covers the lower half; the card is the top half. Close it so the geometry is whole.
-    if tap_text "✕ إغلاق" sheet; then
+    # The sheet covers the lower half; the card is the top half. BACK closes the sheet, and it is
+    # the one control that was actually there: the ✕ label was never found on screen, so every
+    # shot kept the sheet open and the card stayed half hidden.
+    if texts 2>/dev/null | grep -q "اختيار صور وفيديوهات"; then
+      adb shell input keyevent 4 || true
       sleep 3
       shoot "shot-template-$name-stage.png" || true
       cp "shot-template-$name-stage.png" "docs/screenshots/template-$name-stage.png" 2>/dev/null || true
       echo "--- template $name, sheet closed ---"
+      if texts 2>/dev/null | grep -q "اختيار صور وفيديوهات"; then
+        echo "::warning::the sheet is still open after $name"
+      fi
       adb logcat -d -s WorldNewsEditor | grep -iE "template|selected" | tail -3 || true
       # reopen for the next chip
       for _ in 1 2 3 4; do
@@ -256,7 +262,7 @@ done
 echo "--- a template filled from the chat ---"
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
-adb shell "am start -W -n $LAUNCHER --ez starter true --es section 'الشات' --es order 'اعمل بوست عن القاهرة بالليل واختار قالب عاجل'" || echo "am start reported a non-zero status"
+adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل بوست عن القاهرة بالليل واختار قالب عاجل'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 for i in $(seq 1 12); do
   sleep 10
