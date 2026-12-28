@@ -301,7 +301,8 @@ def check_quotes(item: dict) -> None:
     for paragraph in re.split(r"(?i)</p>", html):
         plain = common.strip_tags(paragraph)
         plain_norm = common.normalize_ar(plain)
-        for quote in re.findall(r"«([^»]{1,400})»|\"([^\"]{1,400})\"", paragraph):
+        # الفحص على النص الظاهر بس: خصائص الوسوم (style="..." وsrc="...") مش اقتباس كلام.
+        for quote in re.findall(r"«([^»]{1,400})»|\"([^\"]{1,400})\"", plain):
             text = (quote[0] or quote[1] or "").strip()
             if not text:
                 continue
