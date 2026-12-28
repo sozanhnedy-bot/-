@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:06:31Z",
+  "updated_at": "2026-12-28T01:06:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4157,13 +4157,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-26T21:15:36Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261226-0002 للخبر: عاجل: الجيش الإسرائيلي يعلن استهداف قيادي كبير في حزب الله",
-      "request_id": "NR-20261226-0002"
-    },
-    {
       "at": "2026-12-26T21:20:28Z",
       "robot": "coordinator",
       "status": "success",
@@ -5448,6 +5441,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261228-0003 في 1 ثانية (كود 1).",
       "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T01:06:33Z",
+      "robot": "coordinator",
+      "status": "heartbeat",
+      "reason_ar": "نبض 10 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 0.9 ساعة."
     }
   ]
 }
