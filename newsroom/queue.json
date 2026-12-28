@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:58:30Z",
+  "updated_at": "2026-12-28T05:59:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4390,9 +4390,9 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:58:30Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-28T05:59:51Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 1,
         "illustrator": 2
@@ -4474,9 +4474,32 @@
         "alt": "عودة قوية لشاروخان بفيلم «King» وتعديلات عاجلة بعد أزمة قانونية",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-28T05:58:20Z"
+        "generated_at": "2026-12-28T05:58:20Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-28T05:58:32Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0003.jpg",
+          "script": "scripts/media_gate2.py",
+          "fallback_from": "tools/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "2854394766591691314",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/king.html",
+        "labels": [
+          "ثقافة"
+        ],
+        "published_at": "2026-12-28T07:58:33+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0003.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-28T01:03:45Z",
@@ -4675,19 +4698,26 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-28T05:59:51Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/king.html"
         }
       ],
-      "started_at": "2026-12-28T05:58:30Z"
+      "started_at": "2026-12-28T05:58:32Z",
+      "blog_check": {
+        "checked_at": "2026-12-28T05:58:33Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.47,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T10:33:56Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261227-0005 على البلوجر.",
-      "request_id": "NR-20261227-0005"
-    },
     {
       "at": "2026-12-27T10:59:00Z",
       "robot": "radar",
@@ -5995,6 +6025,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261228-0003 (المرحلة publisher).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T05:59:51Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261228-0003 على البلوجر.",
       "request_id": "NR-20261228-0003"
     }
   ]
