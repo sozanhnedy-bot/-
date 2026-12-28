@@ -106,7 +106,13 @@ def _last_json(stdout: str) -> object | None:
     return None
 
 
-def run_shared_gate(local_file) -> dict | None:
+def gate_extra_args(image: dict | None) -> list[str]:
+    """البديل المحلي المتولّد بياخد علم صريح للبوابة بدل ما يتقبل بالصدفة."""
+    rights = str((image or {}).get("rights") or "")
+    return ["--local-fallback"] if rights == "generated_local" else []
+
+
+def run_shared_gate(local_file, image: dict | None = None) -> dict | None:
     """البوابة المشتركة (tools/media_gate2.py) على ملف الصورة المحلي.
 
     بترجع None لو البوابة وقعت أو مخرجاتها مش مفهومة، عشان النشر يقع على البوابة المحلية.
@@ -115,7 +121,8 @@ def run_shared_gate(local_file) -> dict | None:
         raise common.Blocked(f"ملف الصورة {local_file.name} مش في نسخة الريبو، فالبوابة المشتركة "
                              "ما تقدرش تفحصه والنشر بيستنى.")
     try:
-        completed = subprocess.run([sys.executable, str(SHARED_GATE), str(local_file), "--json"],
+        completed = subprocess.run([sys.executable, str(SHARED_GATE), str(local_file), "--json"]
+                                   + gate_extra_args(image),
                                    cwd=str(common.ROOT), capture_output=True, text=True, timeout=240)
     except Exception as exc:  # noqa: BLE001
         print(f"[publisher] البوابة المشتركة ما اشتغلتش ({type(exc).__name__}): هرجع للمحلية",
@@ -134,11 +141,12 @@ def run_shared_gate(local_file) -> dict | None:
             "script": f"tools/{SHARED_GATE.name}"}
 
 
-def run_local_gate(script, image_url: str) -> dict:
+def run_local_gate(script, image_url: str, image: dict | None = None) -> dict:
     """البوابة المحلية (scripts/) على رابط الصورة على دومين Pages، بنفس عقدها القديم."""
     try:
         completed = subprocess.run(
-            [sys.executable, str(script), "--image-url", image_url, "--json"],
+            [sys.executable, str(script), "--image-url", image_url, "--json"]
+            + gate_extra_args(image),
             cwd=str(common.ROOT), capture_output=True, text=True, timeout=180)
     except Exception as exc:  # noqa: BLE001
         raise common.Blocked(f"بوابة الميديا ما اشتغلتش ({type(exc).__name__})، والنشر بيستنى.")
@@ -201,7 +209,7 @@ def media_gate(queue: dict, item: dict) -> None:
     verdict = None
     fallback_from = None
     if script == SHARED_GATE:
-        verdict = run_shared_gate(common.ROOT / relative)
+        verdict = run_shared_gate(common.ROOT / relative, image)
         if verdict is None:
             fallback_from = f"tools/{SHARED_GATE.name}"
             local = None
@@ -214,9 +222,9 @@ def media_gate(queue: dict, item: dict) -> None:
                 raise common.Blocked("البوابة المشتركة وقعت ومفيش بوابة محلية بديلة، "
                                      "والنشر بيستنى.")
             print(f"[publisher] رجعت للبوابة المحلية {local.name}", flush=True)
-            verdict = run_local_gate(local, check_url)
+            verdict = run_local_gate(local, check_url, image)
     else:
-        verdict = run_local_gate(script, check_url)
+        verdict = run_local_gate(script, check_url, image)
 
     gate_record = {"ok": verdict["ok"],
                    "reason_ar": verdict.get("reason_ar"),
