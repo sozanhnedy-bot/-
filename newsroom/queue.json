@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:38:47Z",
+  "updated_at": "2026-12-28T20:48:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5510,16 +5510,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261228-0008",
+      "created_at": "2026-12-28T20:48:04Z",
+      "updated_at": "2026-12-28T20:48:04Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "عمرو واكد",
+        "primary_url": "https://www.almasryalyoum.com/news/details/4451169",
+        "primary_source": "المصري اليوم",
+        "category": "arab",
+        "published_at": "2026-12-28T20:20:00Z",
+        "sources": [
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4451169",
+            "summary": "إحالة عمرو واكد وخالد أبو النجا وبلال فضل و15 آخرين للمحاكمة الجنائية",
+            "published_at": "2026-12-28T20:20:00Z"
+          },
+          {
+            "name": "صدى البلد",
+            "url": "https://www.elbalad.news/7235197",
+            "summary": "تأجيل محاكمة عمرو واكد و17 آخرين في قضية التحريض والأخبار الكاذبة",
+            "published_at": "2026-12-28T20:20:00Z"
+          },
+          {
+            "name": "البوابة نيوز",
+            "url": "https://www.albawabhnews.com/5454330",
+            "summary": "إحالة عمرو واكد وخالد أبو النجا وبلال فضل و15 آخرين للمحاكمة الجنائية بتهمة تمويل الإرهاب",
+            "published_at": "2026-12-28T20:20:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "عمرو واكد",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-28T20:20:00Z"
+        },
+        "picked_at": "2026-12-28T20:48:04Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T20:48:04Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «عمرو واكد» (ترتيب 1 في google_trends_eg، ظهر 2026-12-28T20:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T21:28:22Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261227-0013 (المرحلة publisher).",
-      "request_id": "NR-20261227-0013"
-    },
     {
       "at": "2026-12-27T21:33:26Z",
       "robot": "publisher",
@@ -6846,6 +6898,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-28T20:48:04Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0008: الرادار طلب خبرًا من ترند «عمرو واكد» (ترتيب 1 في google_trends_eg، ظهر 2026-12-28T20:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0008"
     }
   ]
 }
