@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:16:49Z",
+  "updated_at": "2026-12-28T14:16:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5164,21 +5164,68 @@
         }
       ],
       "started_at": "2026-12-28T14:16:38Z"
+    },
+    {
+      "request_id": "NR-20261228-0006",
+      "created_at": "2026-12-28T14:16:54Z",
+      "updated_at": "2026-12-28T14:16:54Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "بعد الهجوم الأمريكي على كوبا.. هل تتحرك الصين عسكريا ضد تايوان؟",
+        "primary_url": "https://www.alarabiya.net/arab-and-world/american-elections-2016/2026/12/28/%D9%85%D9%86%D8%B4%D9%88%D8%B1-%D9%84%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%AA%D8%B3%D8%A7%D8%A4%D9%84%D8%A7%D8%AA-%D8%AD%D9%88%D9%84-%D8%AA%D8%A7%D9%8A%D9%88%D8%A7%D9%86-%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D9%86",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-28T13:50:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/american-elections-2016/2026/12/28/%D9%85%D9%86%D8%B4%D9%88%D8%B1-%D9%84%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%AA%D8%B3%D8%A7%D8%A4%D9%84%D8%A7%D8%AA-%D8%AD%D9%88%D9%84-%D8%AA%D8%A7%D9%8A%D9%88%D8%A7%D9%86-%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D9%86",
+            "summary": "منشور لترامب يثير تساؤلات.. حول \"تايوان والصين\"",
+            "published_at": "2026-12-28T13:50:00Z"
+          },
+          {
+            "name": "مونت كارلو الدولية",
+            "url": "https://www.mc-doualiya.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%85%D8%B1%D8%A9/20261228-%D8%AA%D8%A7%D9%8A%D9%88%D8%A7%D9%86-%D8%AA%D8%B5%D9%81-%D8%A8%D9%80-%D8%A7%D9%84%D9%85%D8%BA%D9%84%D9%88%D8%B7%D8%A9-%D8%AA%D8%B5%D8%B1%D9%8A%D8%AD%D8%A7%D8%AA-%D9%85%D9%86%D8%B3%D9%88%D8%A8%D8%A9-%D8%A5%D9%84%D9%89-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%B9%D9%86-%D8%BA%D8%B2%D9%88-%D8%B5%D9%8A%D9%86%D9%8A-%D9%85%D8%AD%D8%AA%D9%85%D9%84",
+            "summary": "تايوان تصف بـ\"المغلوطة\" تصريحات منسوبة إلى ترامب عن غزو صيني محتمل",
+            "published_at": "2026-12-28T13:50:00Z"
+          },
+          {
+            "name": "الشرق بلومبرغ",
+            "url": "https://asharqbusiness.com/economics/161938/%D8%AA%D8%B1%D9%85%D8%A8-%D9%8A%D8%B3%D9%85%D8%AD-%D8%A8%D8%AA%D9%85%D8%B1%D9%8A%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%8A%D9%82%D9%8A%D8%AF-%D9%88%D8%B5%D9%88%D9%84-%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A6%D9%82/",
+            "summary": "ترمب يرفض توقيع قانون تقييد وصول الصين إلى رقائق الذكاء الاصطناعي",
+            "published_at": "2026-12-28T13:50:00Z"
+          }
+        ],
+        "cluster_size": 4,
+        "source_mode": "trend",
+        "trend": {
+          "title": "تايوان",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "200+",
+          "appeared_at": "2026-12-28T13:50:00Z"
+        },
+        "picked_at": "2026-12-28T14:16:54Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T14:16:54Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «تايوان» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T13:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T20:18:03Z",
-      "robot": "coordinator",
-      "status": "cancelled",
-      "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
-    },
-    {
-      "at": "2026-12-27T20:19:35Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T21:00:41Z",
       "robot": "coordinator",
@@ -6500,6 +6547,19 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261228-0005 في 10 ثانية (كود 1).",
       "request_id": "NR-20261228-0005"
+    },
+    {
+      "at": "2026-12-28T14:16:51Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-28T14:16:54Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0006: الرادار طلب خبرًا من ترند «تايوان» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T13:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0006"
     }
   ]
 }
