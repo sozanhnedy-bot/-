@@ -5484,6 +5484,92 @@ public final class EditorActivity extends Activity {
         generateImage(text);
     }
 
+
+    /**
+     * A picture from Pollinations: one GET, JPEG bytes back, no key and no account.
+     *
+     * The free route allows one picture every 45 seconds per network, and it says how long to wait
+     * in the error body - so the wait is read from its own words, never guessed. The picture comes
+     * back 1024x576 with a corner watermark; the crop below is the documented recipe: up to
+     * 1280x720 and cut 1200x675 from x=40, which removes the watermark and keeps 16:9 exact.
+     */
+    private File pictureFromPollinations(String prompt, int seed) {
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            java.net.HttpURLConnection connection = null;
+            try {
+                String encoded = java.net.URLEncoder.encode(prompt, "UTF-8").replace("+", "%20");
+                java.net.URL url = new java.net.URL("https://image.pollinations.ai/prompt/" + encoded
+                        + "?width=1280&height=720&nologo=true&seed=" + seed + "&model=flux");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(120000);
+                int code = connection.getResponseCode();
+                if (code == 200) {
+                    File raw = new File(getCacheDir(), "poll-" + System.currentTimeMillis() + ".jpg");
+                    try (java.io.InputStream in = connection.getInputStream();
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(raw)) {
+                        byte[] buffer = new byte[1 << 16];
+                        int read;
+                        while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+                    }
+                    android.util.Log.i("WorldNewsEditor", "pollinations image: bytes=" + raw.length()
+                            + " attempt=" + attempt);
+                    return cropPollinationsWatermark(raw);
+                }
+                String body = readAll(connection.getErrorStream());
+                int wait = retryAfterSeconds(body);
+                android.util.Log.i("WorldNewsEditor", "pollinations " + code + " wait=" + wait
+                        + " body=" + (body == null ? "" : body.trim()));
+                if ((code == 402 || code == 429) && wait > 0 && attempt < 3) {
+                    // Its own number, not a backoff of mine.
+                    Thread.sleep((wait + 1) * 1000L);
+                    continue;
+                }
+                return null;
+            } catch (Exception error) {
+                android.util.Log.i("WorldNewsEditor", "pollinations failed: " + error);
+                return null;
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        }
+        return null;
+    }
+
+    /** «Retry after 16s» read as 16, so the wait is the site's and not a guess. */
+    private static int retryAfterSeconds(String body) {
+        if (body == null) return 0;
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("Retry after (\\d+)s").matcher(body);
+        if (matcher.find()) {
+            try {
+                return Math.min(120, Integer.parseInt(matcher.group(1)));
+            } catch (NumberFormatException ignored) { }
+        }
+        return 0;
+    }
+
+    /** The documented crop: 1280x720, then 1200x675 from x=40 - the corner watermark goes with it. */
+    private File cropPollinationsWatermark(File raw) {
+        android.graphics.Bitmap src = android.graphics.BitmapFactory.decodeFile(raw.getAbsolutePath());
+        if (src == null) return raw;
+        android.graphics.Bitmap scaled = android.graphics.Bitmap.createScaledBitmap(src, 1280, 720, true);
+        android.graphics.Bitmap cropped = android.graphics.Bitmap.createBitmap(scaled, 40, 0, 1200, 675);
+        File out = new File(getCacheDir(), "image-" + System.currentTimeMillis() + ".jpg");
+        try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
+            cropped.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
+        } catch (Exception error) {
+            return raw;
+        } finally {
+            if (cropped != src) cropped.recycle();
+            if (scaled != src) scaled.recycle();
+            src.recycle();
+        }
+        android.util.Log.i("WorldNewsEditor", "pollinations crop: " + out.length() + " bytes 1200x675");
+        return out.length() > 0 ? out : raw;
+    }
+
     private void generateImage(String prompt) {
         final String text = prompt == null ? "" : prompt.trim();
         if (text.isEmpty()) {
@@ -5512,10 +5598,13 @@ public final class EditorActivity extends Activity {
         status("بجيب الصورة…");
         new Thread(() -> {
             String failure = null;
-            File saved = null;
+            File saved = pictureFromPollinations(english, (int) (System.currentTimeMillis() % 100000));
             boolean quotaGone = false;
             java.net.HttpURLConnection connection = null;
-            try {
+            if (saved != null && saved.length() > 0) {
+                // The first provider answered with a picture; the second one is not called.
+                android.util.Log.i("WorldNewsEditor", "image provider: pollinations");
+            } else try {
                 java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev");
                 connection = (java.net.HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("POST");
@@ -5819,6 +5908,18 @@ public final class EditorActivity extends Activity {
                                 + " attempt " + attempt + " failed: " + imageFailure);
                     }
                 }
+                if (!got) {
+                    // The order is a video, not a picture order: a scene the worker could not draw
+                    // is drawn here so the file still exists at the end.
+                    File drawn = drawSceneCard(scenes.get(i), number, total);
+                    if (drawn != null) {
+                        images.add(Uri.fromFile(drawn));
+                        got = true;
+                        imageFailure = null;
+                        android.util.Log.i("WorldNewsEditor",
+                                "video order: scene " + number + " drawn on the phone");
+                    }
+                }
                 if (!got) break;
             }
             final String sceneFailure = imageFailure;
@@ -5998,6 +6099,85 @@ public final class EditorActivity extends Activity {
         videoOrderInChat = true;
         videoChatPercent = -1;
         export();
+    }
+
+
+    /**
+     * One scene drawn on the phone: the same card the export draws, as a still.
+     *
+     * A video order used to stop dead when the picture service answered «الرصيد خلص» - the free
+     * allowance is 60 pictures a day and one video is six of them. The order is a video, so a
+     * scene with no picture from the worker is drawn here instead: background, headline, caption and
+     * the brand line, in the app's own colours. No substitution of his subject, no empty render.
+     */
+    private File drawSceneCard(VideoScene scene, int number, int total) {
+        int width = 1080, height = 1920;
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
+                width, height, android.graphics.Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        // The navy field with a red band at the top, the palette the cards already use.
+        canvas.drawColor(0xFF0E1524);
+        paint.setColor(0xFFD32F2F);
+        canvas.drawRect(0, 0, width, 14, paint);
+        paint.setColor(0xFF16203A);
+        canvas.drawRect(60, 300, width - 60, height - 460, paint);
+
+        paint.setColor(0xFFFFFFFF);
+        paint.setTextSize(74);
+        paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        paint.setTextAlign(android.graphics.Paint.Align.RIGHT);
+        drawWrapped(canvas, paint, scene.headline == null ? "" : scene.headline,
+                width - 120, 460, 88, 6);
+
+        if (scene.caption != null && !scene.caption.isEmpty()) {
+            paint.setColor(0xFFB9C2D0);
+            paint.setTextSize(46);
+            paint.setTypeface(android.graphics.Typeface.DEFAULT);
+            drawWrapped(canvas, paint, scene.caption, width - 120, 900, 60, 8);
+        }
+
+        paint.setColor(0xFFD32F2F);
+        paint.setTextSize(40);
+        paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        canvas.drawText(number + " / " + total, 120, height - 210, paint);
+        paint.setColor(0xFFFFFFFF);
+        paint.setTextSize(44);
+        canvas.drawText("عين الخبر · AIN AL KHABAR", width - 120, height - 200, paint);
+
+        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
+        try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
+        } catch (Exception error) {
+            android.util.Log.i("WorldNewsEditor", "scene card draw failed: " + error);
+            return null;
+        } finally {
+            bitmap.recycle();
+        }
+        return out.length() > 0 ? out : null;
+    }
+
+    /** Right-aligned wrapped text, one line at a time, so an Arabic headline is never cut mid-word. */
+    private void drawWrapped(Canvas canvas, android.graphics.Paint paint, String text,
+                             int right, int top, int lineHeight, int maxLines) {
+        if (text == null || text.trim().isEmpty()) return;
+        String[] words = text.trim().split("\\s+");
+        StringBuilder line = new StringBuilder();
+        int y = top;
+        int used = 0;
+        for (String word : words) {
+            String attempt = line.length() == 0 ? word : line + " " + word;
+            if (paint.measureText(attempt) > right - 120 && line.length() > 0) {
+                canvas.drawText(line.toString(), right, y, paint);
+                y += lineHeight;
+                used++;
+                if (used >= maxLines) return;
+                line = new StringBuilder(word);
+            } else {
+                line = new StringBuilder(attempt);
+            }
+        }
+        if (line.length() > 0) canvas.drawText(line.toString(), right, y, paint);
     }
 
     /** The finished file, said in the chat with a way to share it, not only a status line. */
