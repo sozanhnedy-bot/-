@@ -995,41 +995,38 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             Listener callback) throws Exception {
         if (frameDirs == null || frameDirs.isEmpty()) throw new IllegalArgumentException("no frames");
         if (output == null) throw new IllegalArgumentException("no output");
-        float transition = 0.45f;
-        StringBuilder command = new StringBuilder("-y ");
-        for (File dir : frameDirs) {
-            command.append("-framerate ").append(fps).append(" -i ")
-                    .append(q(new File(dir, "frame-%05d.jpg").getAbsolutePath())).append(' ');
-        }
         boolean audio = narrationPath != null && new File(narrationPath).isFile();
-        if (audio) command.append("-i ").append(q(narrationPath)).append(' ');
-        StringBuilder filter = new StringBuilder();
-        int count = frameDirs.size();
-        for (int i = 0; i < count; i++) {
-            filter.append('[').append(i).append(":v]scale=").append(targetWidth).append(':').append(targetHeight)
-                    .append(":flags=lanczos,setsar=1,format=yuv420p[v").append(i).append("];");
+        File work = new File(output.getParentFile() == null ? context.getCacheDir()
+                : context.getCacheDir(), "assemble-" + System.currentTimeMillis());
+        if (!work.isDirectory() && !work.mkdirs()) throw new IllegalStateException("no work dir");
+        // One encode per scene, then a stream copy to join them. A chain of xfades over five 1080p
+        // inputs ran past ten minutes on the phone and produced nothing; this finishes in one.
+        java.util.List<File> segments = new java.util.ArrayList<>();
+        for (int i = 0; i < frameDirs.size(); i++) {
+            File segment = new File(work, String.format(Locale.US, "seg-%02d.mp4", i));
+            String command = "-y -framerate " + fps + " -i "
+                    + q(new File(frameDirs.get(i), "frame-%05d.jpg").getAbsolutePath())
+                    + " -vf " + q("scale=" + targetWidth + ":" + targetHeight
+                    + ":flags=lanczos,setsar=1,format=yuv420p")
+                    + " -c:v libx264 -preset veryfast -crf 20 -r " + fps + " -an "
+                    + q(segment.getAbsolutePath());
+            execute(command, "encode scene " + (i + 1));
+            if (!segment.isFile() || segment.length() == 0) {
+                throw new IllegalStateException("scene " + (i + 1) + " encoded to nothing");
+            }
+            segments.add(segment);
+            progress(callback, 10 + (int) (80f * (i + 1) / frameDirs.size()));
         }
-        String[] moves = {"fade", "wipeleft", "slideup", "wiperight", "circleopen", "slideleft", "fade"};
-        float offset = 0f;
-        String last = "v0";
-        for (int i = 1; i < count; i++) {
-            float length = seconds != null && i - 1 < seconds.size() ? seconds.get(i - 1) : 6f;
-            offset += Math.max(transition * 2f, length) - transition;
-            String label = "x" + i;
-            filter.append('[').append(last).append("][v").append(i).append("]xfade=transition=")
-                    .append(moves[i % moves.length]).append(":duration=").append(transition)
-                    .append(":offset=").append(String.format(Locale.US, "%.3f", offset))
-                    .append('[').append(label).append("];");
-            last = label;
+        File list = new File(work, "concat.txt");
+        try (java.io.PrintWriter writer = new java.io.PrintWriter(list, "UTF-8")) {
+            for (File segment : segments) writer.println("file '" + segment.getAbsolutePath() + "'");
         }
-        String graph = filter.substring(0, filter.length() - 1);
-        command.append("-filter_complex ").append(q(graph));
-        command.append(" -map ").append(q("[" + last + "]"));
-        if (audio) command.append(" -map ").append(count).append(":a -af apad -c:a aac -b:a 128k");
-        command.append(" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r ").append(fps)
-                .append(" -shortest -movflags +faststart ").append(q(output.getAbsolutePath()));
-        progress(callback, 5);
-        execute(command.toString(), "animated assemble");
+        StringBuilder join = new StringBuilder("-y -f concat -safe 0 -i ").append(q(list.getAbsolutePath()));
+        if (audio) join.append(" -i ").append(q(narrationPath));
+        join.append(" -c:v copy");
+        if (audio) join.append(" -map 0:v -map 1:a -af apad -c:a aac -b:a 128k -shortest");
+        join.append(" -movflags +faststart ").append(q(output.getAbsolutePath()));
+        execute(join.toString(), "join scenes");
         progress(callback, 100);
         if (!output.isFile() || output.length() == 0) {
             throw new IllegalStateException("ffmpeg reported success but wrote no file");
