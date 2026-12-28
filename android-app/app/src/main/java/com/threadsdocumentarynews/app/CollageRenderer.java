@@ -113,17 +113,29 @@ public final class CollageRenderer {
         if (yearIn > 0f && scene.year != null && !scene.year.isEmpty()) {
             TextPaint yearPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
             yearPaint.setColor(YELLOW);
-            yearPaint.setTextSize(h * 0.115f * (0.9f + 0.1f * yearIn));
+            yearPaint.setTextSize(h * 0.105f * (0.9f + 0.1f * yearIn));
             yearPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
             yearPaint.setTextAlign(Paint.Align.CENTER);
             yearPaint.setAlpha((int) (255 * yearIn));
-            canvas.drawText(scene.year, w * 0.62f, h * 0.135f + (1f - yearIn) * h * 0.02f, yearPaint);
+            // Measured and clamped: a number running off the edge reads as a mistake.
+            float yearWidth = yearPaint.measureText(scene.year);
+            float yearX = Math.max(w * 0.08f + yearWidth / 2f,
+                    Math.min(w * 0.92f - yearWidth / 2f, w * 0.60f));
+            canvas.drawText(scene.year, yearX, h * 0.115f + (1f - yearIn) * h * 0.02f, yearPaint);
         }
 
         // The note card with two lines, over the print's lower corner.
         float cardIn = powerOut(clamp((t - 0.40f) / 0.5f), 3f);
         if (cardIn > 0f && (!blank(scene.line1) || !blank(scene.line2))) {
-            RectF card = new RectF(w * 0.28f, h * 0.585f, w * 0.94f, h * 0.585f + h * 0.115f);
+            // The card hangs off the print's bottom edge by a quarter of its own height: it reads as
+            // pinned on top of the print, not dropped across the middle of the picture.
+            float lineSize = h * 0.026f;
+            int lines = blank(scene.line2) ? 1 : 2;
+            float pad = lineSize * 0.9f;
+            float cardH = lines * lineSize * 1.75f + pad * 2f;
+            float cardW = w * 0.66f;
+            float cardTop = print.bottom - cardH * 0.25f;
+            RectF card = new RectF(w * 0.94f - cardW, cardTop, w * 0.94f, cardTop + cardH);
             drawNoteCard(canvas, card, -1.4f, (1f - cardIn) * h * 0.04f, scene, w, h, rng, cardIn);
         }
 
@@ -169,10 +181,23 @@ public final class CollageRenderer {
                     box.right + box.width() * 0.012f, box.bottom + box.height() * 0.03f, rng, box.width() * 0.008f);
             canvas.drawPath(shadowPath, shadowPaint);
         }
-        Path paper = tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.008f);
+        // The tear takes 1-4% of the shorter side, the way a hand tears paper.
+        float tear = Math.min(box.width(), box.height()) * 0.022f;
+        Path paper = tornPath(box.left, box.top, box.right, box.bottom, rng, tear);
         Paint paperPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         paperPaint.setColor(PAPER);
+        if (blur > 0.5f) {
+            paperPaint.setMaskFilter(new android.graphics.BlurMaskFilter(blur,
+                    android.graphics.BlurMaskFilter.Blur.NORMAL));
+        }
         canvas.drawPath(paper, paperPaint);
+        paperPaint.setMaskFilter(null);
+        // A 2 px cut edge, the shine of the knife.
+        Paint cut = new Paint(Paint.ANTI_ALIAS_FLAG);
+        cut.setStyle(Paint.Style.STROKE);
+        cut.setColor(CUT_EDGE);
+        cut.setStrokeWidth(Math.max(1.5f, box.width() * 0.0026f));
+        canvas.drawPath(paper, cut);
         float border = box.width() * 0.022f;
         if (photo != null && !photo.isRecycled()) {
             canvas.save();
@@ -225,14 +250,24 @@ public final class CollageRenderer {
         canvas.drawPath(tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.012f), paint);
         TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         text.setColor(INK);
-        text.setTextSize(h * 0.030f);
+        text.setTextSize(h * 0.026f);
         text.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
         text.setAlpha((int) (255 * alpha));
-        float y = box.top + box.height() * 0.30f;
+        float pad = box.width() * 0.06f;
+        float y = box.top + box.height() * 0.22f;
         for (String line : new String[]{scene.line1, scene.line2}) {
             if (blank(line)) continue;
-            canvas.drawText(line, box.right - box.width() * 0.06f, y, text);
-            y += box.height() * 0.34f;
+            StaticLayout layout = StaticLayout.Builder
+                    .obtain(line, 0, line.length(), text, (int) (box.width() - pad * 2f))
+                    .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                    .setMaxLines(1)
+                    .setIncludePad(false)
+                    .build();
+            canvas.save();
+            canvas.translate(box.left + pad, y);
+            layout.draw(canvas);
+            canvas.restore();
+            y += box.height() * 0.40f;
         }
         canvas.restore();
     }
