@@ -189,7 +189,11 @@ def check_numbers(item: dict) -> None:
         return
     known: set[str] = set()
     for source in sources:
-        known |= numbers_of(plain_text(source["text"]))
+        text = plain_text(source["text"])
+        known |= numbers_of(text)
+        # «seven» في المصدر = 7، فالمقال يقدر يقول «7». نفس الحكاية للعربي المكتوب بالحروف.
+        for value in written_numbers(text):
+            known.add(str(value))
     for sentence in all_sentences(article.get("html")):
         for number in sorted(numbers_of(sentence)):
             if number not in known:
@@ -227,6 +231,59 @@ AR_THOUSANDS = {
 }
 # كلمات مبهمة أو جَمعية: «عشرات» و«مئات» و«آلاف» مش عدد محدد، فمش بنفحصها.
 AR_VAGUE = {"عشرات", "مئات", "آلاف", "الاف", "ملايين"}
+# الأعداد بالإنجليزي في المصادر الأجنبية: «seven» في المصدر = 7، فالمقال يقدر يقول «7».
+EN_NUMBERS = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+    "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+    "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17,
+    "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40,
+    "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90,
+}
+EN_SCALES = {"hundred": 100, "thousand": 1000, "million": 1000000, "billion": 1000000000}
+EN_VAGUE = {"dozens", "hundreds", "thousands", "millions", "billions", "scores"}
+
+
+def _en_word(token: str) -> str:
+    return re.sub(r"[^a-z]", "", str(token or "").lower())
+
+
+def _en_scan(tokens: list[str], found: dict[int, str]) -> None:
+    """يقرا سلاسل الأعداد الإنجليزية: «seven» = 7، «twenty one» = 21، «two million» = 2,000,000."""
+    index = 0
+    while index < len(tokens):
+        word = _en_word(tokens[index])
+        if word in EN_VAGUE:
+            index += 1
+            continue
+        if word not in EN_NUMBERS and word not in EN_SCALES:
+            index += 1
+            continue
+        total = 0
+        current = 0
+        phrase = []
+        cursor = index
+        while cursor < len(tokens):
+            word = _en_word(tokens[cursor])
+            if word in EN_VAGUE:
+                cursor += 1
+                continue
+            if word in EN_NUMBERS:
+                current += EN_NUMBERS[word]
+            elif word in EN_SCALES:
+                scale = EN_SCALES[word]
+                if scale == 100:
+                    current = (current or 1) * 100
+                else:
+                    total += (current or 1) * scale
+                    current = 0
+            else:
+                break
+            phrase.append(tokens[cursor])
+            cursor += 1
+        value = total + current
+        if value:
+            found.setdefault(value, " ".join(phrase))
+        index = cursor if cursor > index else index + 1
 AR_MIN_CHECKED = 3
 
 
@@ -264,6 +321,7 @@ def written_numbers(text: str) -> dict[int, str]:
     """
     tokens = [token for token in re.split(r"\s+", str(text or "")) if token]
     found: dict[int, str] = {}
+    _en_scan(tokens, found)
     index = 0
     while index < len(tokens):
         value = _ar_value(tokens[index])
