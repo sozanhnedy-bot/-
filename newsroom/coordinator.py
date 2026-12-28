@@ -26,6 +26,10 @@ MAX_IDLE_SLEEP_SECONDS = 600
 # شغل مفتوح بس مش مستحق الآن: نستناه جوه الجولة لحد سقف النوم، ولو لسه بعيد نطلب جولة
 # جديدة — بس لو الاستحقاق قريب. الأبعد من كده يتساب للجولة المجدولة (cron).
 OPEN_WAIT_MAX_SECONDS = 1800
+# الرادار في جولة الانتظار: مرة كل ساعة بالكتير، وسلسلة جولات فاضية محدودة عشان
+# ما نلفّش على الفاضي (كل جولة بتنام لحد ١٠ دقايق، ف٦ جولات ≈ ساعة).
+RADAR_MIN_GAP_SECONDS = 3600
+IDLE_CHAIN_MAX = 6
 # الجولة الطويلة: خمس ساعات في نفس التشغيل، ونبض كل ٢٥-٣٠ دقيقة، وفي الآخر
 # الجولة بتطلب اللي بعدها بـworkflow_dispatch. جداول GitHub بتضيع، فالحلقة
 # دي هي اللي بتخلّي الغرفة تلف لوحدها.
@@ -66,6 +70,32 @@ def open_items(queue: dict) -> list[dict]:
     return [item for item in queue.get("items", [])
             if item.get("state") in {common.STATE_QUEUED, common.STATE_RUNNING,
                                      common.STATE_BLOCKED}]
+
+
+def radar_allowed(queue: dict) -> bool:
+    """هل عدّى ساعة على آخر رادار؟ (أو ما اشتغلش خالص)."""
+    last = common._last_robot_log(queue, "radar")
+    if last is None:
+        return True
+    return (common.now_utc() - last).total_seconds() >= RADAR_MIN_GAP_SECONDS
+
+
+def run_radar_round(queue: dict, max_steps: int) -> dict:
+    """يشغّل الرادار جوه الجولة، وبعده جولة لو الرادار جاب شغل مستحق."""
+    common.log_run(queue, "radar", "step_start",
+                   "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد.")
+    common.save_queue(queue)
+    began = time.monotonic()
+    code = common.run_robot("radar")
+    took = int(time.monotonic() - began)
+    queue = common.load_queue()
+    common.log_run(queue, "radar", "step_end" if code == 0 else "step_failed",
+                   f"الرادار خلّص في جولة الانتظار في {took} ثانية (كود {code}).")
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"], "newsroom: رادار في جولة الانتظار")
+    if common.due_items(queue):
+        return run_pass(common.load_queue(), max(1, max_steps))
+    return queue
 
 
 def open_wait_seconds(queue: dict) -> int | None:
@@ -480,6 +510,9 @@ def main() -> int:
                 soon = True
                 break
     if progressed and (due_now or soon):
+        if (final.get("policy") or {}).get("idle_chain"):
+            final.setdefault("policy", {})["idle_chain"] = 0
+            common.save_queue(final)
         pushed = common.dispatch_workflow("newsroom.yml")
         print(f"[coordinator] فيه شغل جاي بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
               flush=True)
@@ -491,9 +524,37 @@ def main() -> int:
     wait = open_wait_seconds(final)
     if wait is not None:
         if wait > OPEN_WAIT_MAX_SECONDS:
-            print(f"[coordinator] فيه شغل مفتوح مستحق بعد {wait // 60} دقيقة — أطول من "
-                  f"{OPEN_WAIT_MAX_SECONDS // 60} دقيقة، فسايبناه للجولة المجدولة (cron).",
-                  flush=True)
+            # كل المفتوح بعيد: مش هنستنى حد، بس الموقع لازم يفضل بينشر. نشغّل الرادار
+            # (مرة كل ساعة بالكتير) وبعده جولة لو جاب حاجة.
+            if not radar_allowed(final):
+                left = max(0, RADAR_MIN_GAP_SECONDS - int(
+                    (common.now_utc() - (common._last_robot_log(final, "radar") or common.now_utc()))
+                    .total_seconds()))
+                print(f"[coordinator] كله بعيد والرادار لسه في فترته: فاضل {left // 60} دقيقة.",
+                      flush=True)
+                return 0
+            final = run_radar_round(final, args.max_steps)
+            print(summary(final), flush=True)
+            if not common.due_items(final):
+                reason = "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+                print(f"[coordinator] {reason}", flush=True)
+                queue_now = common.load_queue()
+                chain = int((queue_now.get("policy") or {}).get("idle_chain") or 0) + 1
+                if chain <= IDLE_CHAIN_MAX:
+                    queue_now.setdefault("policy", {})["idle_chain"] = chain
+                    common.log_run(queue_now, "coordinator", "restart", reason)
+                    common.save_queue(queue_now)
+                    common.git_commit(["newsroom/queue.json"],
+                                      "newsroom: رادار فاضي — طلب جولة جديدة")
+                    pushed = common.dispatch_workflow("newsroom.yml")
+                    print(f"[coordinator] طلب الجولة الجاية ({chain}/{IDLE_CHAIN_MAX}): "
+                          f"{'تم' if pushed else 'مش ممكن'}", flush=True)
+                else:
+                    queue_now.setdefault("policy", {})["idle_chain"] = 0
+                    common.save_queue(queue_now)
+                    print("[coordinator] السلسلة وصلت حدها: نسيب الجولة للـcron", flush=True)
+            else:
+                common.save_queue(final)
             return 0
         nap = max(0, min(wait, MAX_IDLE_SLEEP_SECONDS))
         if nap:
