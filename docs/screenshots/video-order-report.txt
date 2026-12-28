@@ -1,0 +1,161 @@
+Performing Streamed Install
+Success
+--- exports before the order ---
+none
+--- the order, in his words ---
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2404
+WaitTime: 2458
+Complete
+in front: EditorActivity
+captured shot-video-order-1-plan.png on attempt 1 (190985 bytes)
+--- what the chat answered ---
+✕
+⋮
+تصدير
+00:00 / 00:25
+▶
+⛶
+فيديو
+نص
+صوت
+تأثيرات
+الكارت
+5.0ث
++
+‹
+الكارت
+قص
+نصوص
+صوتيات
+قوالب
+فلاتر
+✕  إغلاق
+وسائط
+صور جاهزة
+قوالب
+نصوص
+‹
+اختيار صور وفيديوهات
+5 مقطع
+1. صورة · jpg
+2. صورة · jpg
+3. صورة · jpg
+4. صورة · jpg
+5. صورة · jpg
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+
+بكتب السكريبت (30 ثانية)…
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+12-28 15:41:18.214  3927  3927 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+12-28 15:41:22.360  3927  4134 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
+12-28 15:41:22.363  3927  4134 I WorldNewsEditor: video order: local plan scenes=5 headline=عيد الفطر مثلا بس يكون
+12-28 15:41:22.366  3927  3927 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 15:41:23.518  3927  4445 I WorldNewsEditor: video order: scene 1 drawn on the phone
+12-28 15:41:24.212  3927  4445 I WorldNewsEditor: video order: scene 2 drawn on the phone
+12-28 15:41:24.893  3927  4445 I WorldNewsEditor: video order: scene 3 drawn on the phone
+12-28 15:41:25.277  3927  4445 I WorldNewsEditor: video order: scene 4 drawn on the phone
+12-28 15:41:25.678  3927  4445 I WorldNewsEditor: video order: scene 5 drawn on the phone
+12-28 15:41:26.038  3927  4445 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
+12-28 15:41:26.205  3927  3927 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 15:41:26.218  3927  3927 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400 credits=[, , , , ] captions=[, , , , ]
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798472483337.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798472484050.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798472484747.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798472485181.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798472485571.jpg (6000ms, image=true)
+still waiting after 60s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+بصمة البناء: 3ec55bf · 2026-12-28T15:38:54Z · اتحطت: 28/12 15:41
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798472483337.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798472484050.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798472484747.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798472485181.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798472485571.jpg (6000ms, image=true)
+still waiting after 120s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+بصمة البناء: 3ec55bf · 2026-12-28T15:38:54Z · اتحطت: 28/12 15:41
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798472483337.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798472484050.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798472484747.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798472485181.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798472485571.jpg (6000ms, image=true)
+the export appeared on attempt 14 (about 140s): /sdcard/Movies/World News/world-news-1798472486218.mp4
+--- what the file is ---
+codec_name=h264
+width=1920
+height=1080
+nb_frames=852
+codec_name=aac
+nb_frames=1332
+duration=28.400000
+size=1341355
+--- black stretches (0.5s or longer) ---
+duration: 28.400000
+published video-order-frame-1.png at 2.3666666666666667s (144149 bytes)
+published video-order-frame-2.png at 7.099999999999999s (143942 bytes)
+published video-order-frame-3.png at 11.833333333333334s (130836 bytes)
+published video-order-frame-4.png at 16.566666666666666s (130836 bytes)
+published video-order-frame-5.png at 21.3s (130836 bytes)
+published video-order-frame-6.png at 26.03333333333333s (130691 bytes)
+frames pulled: 6, distinct: 4
+--- what the file is on the device ---
+/sdcard/Movies/World News/world-news-1798472486218.mp4
+--- the app's own last words ---
+12-28 15:41:26.218  3927  3927 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400 credits=[, , , , ] captions=[, , , , ]
+12-28 15:41:26.219  3927  3927 I WorldNewsEditor: جارٍ التصدير… 0%
+12-28 15:41:26.229  3927  3927 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 15:41:26.237  3927  3927 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=7039 totalMs=25000 stepMs=1000 contentPx=6806 halfPanelPx=453
+12-28 15:41:26.245  3927  3927 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-28 15:41:26.301  3927  3927 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798472483337.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798472484050.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798472484747.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798472485181.jpg (6000ms, image=true)
+12-28 15:41:28.769  3927  4690 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798472485571.jpg (6000ms, image=true)
+12-28 15:41:29.419  3927  3927 I WorldNewsEditor: جارٍ التصدير… 12%
+12-28 15:41:54.555  3927  3927 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 15:41:54.556  3927  3927 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 15:41:54.556  3927  3927 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 15:41:54.556  3927  3927 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 15:41:54.556  3927  3927 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 15:41:54.945  3927  3927 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=7514
+12-28 15:41:54.988  3927  3927 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-28 15:41:55.134  3927  3927 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 15:41:55.137  3927  3927 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=7757 totalMs=28000 stepMs=1000 contentPx=7514 halfPanelPx=453
+12-28 15:41:55.170  3927  3927 I WorldNewsEditor: pinch zoom: 1.0 window=525x410 picture=525x295 aspect=1.7777778 stage=1048x590
+12-28 15:41:55.181  3927  3927 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-28 15:41:55.182  3927  3927 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 15:41:55.643  3927  3927 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 15:43:54.212  3927  3927 I WorldNewsEditor: جارٍ التصدير… 72%
+12-28 15:43:54.244  3927  3927 I WorldNewsEditor: جارٍ التصدير… 100%
+12-28 15:43:54.375  3927  3927 I WorldNewsEditor: export engine fallback=false file=world-news-1798472486218.mp4
+12-28 15:43:54.375  3927  3927 I WorldNewsEditor: تم التصدير (1.3 ميجا) وحفظته في الاستوديو، في مجلد World News.
+the order produced a file and its frames are published
