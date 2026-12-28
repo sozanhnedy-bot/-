@@ -8,6 +8,7 @@ from __future__ import annotations
 import html as html_lib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -24,6 +25,10 @@ API_ROOT = "https://www.googleapis.com/blogger/v3"
 IMAGE_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_WAIT_SECONDS") or 600)
 IMAGE_POLL_SECONDS = 20
 RAW_WAIT_SECONDS = 240
+PUBLISH_VERIFY_SECONDS = int(os.environ.get("NEWSROOM_PUBLISH_VERIFY_SECONDS") or 180)
+PUBLISH_VERIFY_POLL_SECONDS = 15
+# اسم الصورة المتولّدة جوه فيه رقم الطلب اللي اتولدت له؛ ده اللي بيربط الصورة بالخبر.
+IMAGE_NAME_RE = re.compile(r"^assets/news-images/gen-nr-(?P<rid>\d{8}-\d{4})\.(?:jpe?g|png|webp)$")
 
 
 def credentials() -> dict:
@@ -267,6 +272,65 @@ def record_state(entry: dict) -> None:
     BLOGGER_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def check_image_binding(queue: dict, item: dict) -> None:
+    """الصورة لازم تكون بتاعة الطلب ده بالتحديد، مش طلب تاني ولا مستخدمة في مكان تاني.
+
+    اسم الصورة المتولّدة فيه رقم الطلب؛ لو فيه رقم تاني، أو نفس الملف مربوط بطلب تاني
+    في الطابور، الشغلانة ترجع للرسّام يولّد صورة للخبر ده. ده اللي يمنع تبديل الصور
+    بين الأخبار بدل ما التبديل يوصل للقارئ.
+    """
+    image = item.get("image") or {}
+    relative = str(image.get("path") or "").strip()
+    request_id = str(item.get("request_id") or "").strip()
+    if not relative.startswith("assets/news-images/"):
+        raise common.Blocked(f"مسار الصورة {relative} مش جوه مجلد صور الموقع، والنشر مستني مراجعة.")
+    match = IMAGE_NAME_RE.match(relative)
+    if match:
+        rid_in_name = match.group("rid").lower()
+        expected = request_id.lower()
+        if expected.startswith("nr-"):
+            expected = expected[3:]
+        if rid_in_name != expected:
+            raise common.Rejection(
+                f"الصورة {relative} متولدة للطلب NR-{rid_in_name.upper()} مش للطلب {request_id}، "
+                "فرجع للرسّام.", target_stage=common.STAGE_ILLUSTRATOR)
+    for other in queue.get("items") or []:
+        if other is item or str(other.get("request_id") or "") == request_id:
+            continue
+        other_path = str((other.get("image") or {}).get("path") or "").strip()
+        if other_path and other_path == relative:
+            raise common.Rejection(
+                f"الصورة {relative} مربوطة كمان بالطلب {other.get('request_id')}، "
+                "فمينفعش تتنشر في خبرين. رجع للرسّام.", target_stage=common.STAGE_ILLUSTRATOR)
+
+
+def verify_published_image(post_url: str, image_url: str) -> None:
+    """بعد النشر: يتأكد إن البوست بيعرض صورة الخبر نفسه فعلًا.
+
+    بيفتح صفحة البوست المنشورة ويدوّر على رابط الصورة (أو اسم ملفها، لأن البلوجر
+    بيلفّ الروابط أحيانًا). لو ما لقهاش، البوست بيتسجّل blocked مع رابطه عشان
+    يتراجع، بدل ما يعدّي وهو شايل صورة غلط.
+    """
+    name = image_url.rsplit("/", 1)[-1]
+    problem = "الصفحة ما اتقرتش"
+    deadline = time.time() + PUBLISH_VERIFY_SECONDS
+    while True:
+        try:
+            page = common.http_get(post_url, timeout=30).decode("utf-8", "replace")
+        except Exception as exc:  # noqa: BLE001 - أي فشل قراءة معناه إن التحقق ما تمّش
+            problem = f"قراءة البوست فشلت ({type(exc).__name__})"
+        else:
+            if image_url and (image_url in page or (name and name in page)):
+                return
+            problem = "الصفحة ظهرت بس من غير صورة الخبر"
+        if time.time() >= deadline:
+            break
+        time.sleep(PUBLISH_VERIFY_POLL_SECONDS)
+    raise common.Blocked(
+        f"البوست اتنشر ({post_url}) بس الصفحة مش بتعرض صورة الخبر {image_url} — {problem}. "
+        "محتاج مراجعة قبل ما يتحسب منشور.")
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
@@ -275,6 +339,7 @@ def handler(queue: dict, item: dict | None) -> None:
     if not article.get("title") or not image.get("path"):
         raise common.Rejection("الناشر وصله طلب بدون مقال أو بدون صورة، فرجع للمحرر.",
                                target_stage=common.STAGE_EDITOR)
+    check_image_binding(queue, item)
 
     creds = credentials()
     missing = [name for name, value in (
@@ -321,7 +386,17 @@ def handler(queue: dict, item: dict | None) -> None:
         "url": post_url,
         "labels": payload["labels"],
         "published_at": published_at,
+        "image_url": str(image.get("url") or ""),
+        "image_verified": False,
     }
+    common.save_queue(queue)
+    try:
+        verify_published_image(post_url, item["publication"]["image_url"])
+    except common.RobotError as exc:
+        common.record_event(item, "publisher", common.STATE_BLOCKED, str(exc))
+        common.save_queue(queue)
+        raise
+    item["publication"]["image_verified"] = True
     item["state"] = common.STATE_DONE
     item["stage"] = common.STAGE_DONE
     item["next_attempt_at"] = None
@@ -339,6 +414,8 @@ def handler(queue: dict, item: dict | None) -> None:
         "published_at": published_at,
         "prepared_at": article.get("prepared_at"),
         "image_path": image.get("path"),
+        "image_url": item["publication"]["image_url"],
+        "image_verified": item["publication"]["image_verified"],
     })
     # سجل المواضيع المشترك: بعد النشر بس، وبنفس الشكل المتفق عليه مع وكيل إكس.
     topic = item.get("topic") or {}
