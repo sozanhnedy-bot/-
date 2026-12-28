@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:48:27Z",
+  "updated_at": "2026-12-28T05:48:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4277,8 +4277,8 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:48:24Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T05:48:29Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -4407,18 +4407,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «فيلم شاروخان الجديد «King» يتصدر شباك التذاكر ويواجه أزمة رقابية وقانونية» (437 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T05:48:29Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T05:48:13Z"
+      "started_at": "2026-12-28T05:48:29Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T00:25:46Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T00:42:27Z",
       "robot": "publisher",
@@ -5706,6 +5706,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0003 في 14 ثانية (كود 0).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T05:48:29Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0003 (المرحلة illustrator).",
       "request_id": "NR-20261228-0003"
     }
   ]
