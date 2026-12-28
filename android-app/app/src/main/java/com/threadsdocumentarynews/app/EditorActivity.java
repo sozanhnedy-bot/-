@@ -220,6 +220,8 @@ public final class EditorActivity extends Activity {
     private TextView chatEmptyHint;
     /** The one live progress card: agent, step, percent. One order, one bar. */
     private LinearLayout chatProgressCard;
+    /** The empty-chat hint and the version line, hidden as soon as the chat has a message. */
+    private LinearLayout chatHintColumn;
     private TextView chatProgressLabel;
     private android.widget.ProgressBar chatProgressBar;
     private ScrollView sheetScroll;
@@ -473,6 +475,9 @@ public final class EditorActivity extends Activity {
         hintParams.gravity = Gravity.CENTER;
         hintParams.setMargins(dp(28), 0, dp(28), 0);
         threadArea.addView(hintColumn, hintParams);
+        // Held so the whole column goes when the first message arrives: the version line is for the
+        // empty screen, and left on screen it printed itself across the middle of a written post.
+        chatHintColumn = hintColumn;
         column.addView(threadArea, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         LinearLayout inputRow = new LinearLayout(this);
@@ -2128,6 +2133,7 @@ public final class EditorActivity extends Activity {
     private void addBubble(String line, boolean mine) {
         if (line == null || line.trim().isEmpty()) return;
         if (chatEmptyHint != null) chatEmptyHint.setVisibility(View.GONE);
+        if (chatHintColumn != null) chatHintColumn.setVisibility(View.GONE);
         TextView bubble = new TextView(this);
         bubble.setText(line.trim());
         bubble.setTextColor(mine ? DARK : WHITE);
@@ -6123,27 +6129,17 @@ public final class EditorActivity extends Activity {
         paint.setColor(0xFF16203A);
         canvas.drawRect(60, 300, width - 60, height - 460, paint);
 
-        paint.setColor(0xFFFFFFFF);
-        paint.setTextSize(74);
-        paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        paint.setTextAlign(android.graphics.Paint.Align.RIGHT);
-        drawWrapped(canvas, paint, scene.headline == null ? "" : scene.headline,
-                width - 120, 460, 88, 6);
-
-        if (scene.caption != null && !scene.caption.isEmpty()) {
-            paint.setColor(0xFFB9C2D0);
-            paint.setTextSize(46);
-            paint.setTypeface(android.graphics.Typeface.DEFAULT);
-            drawWrapped(canvas, paint, scene.caption, width - 120, 900, 60, 8);
+        // No words here. The export draws the headline and the caption on the card itself, so text
+        // painted on this panel printed every line twice. This is the picture's stand-in: a quiet
+        // field in the card's own colours and nothing else.
+        android.graphics.Paint fade = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        fade.setShader(new android.graphics.LinearGradient(0, 300, 0, height - 460,
+                0xFF1B2742, 0xFF0E1524, android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawRect(60, 300, width - 60, height - 460, fade);
+        paint.setColor(0x22FFFFFF);
+        for (int line = 360; line < height - 500; line += 46) {
+            canvas.drawRect(90, line, width - 90, line + 1, paint);
         }
-
-        paint.setColor(0xFFD32F2F);
-        paint.setTextSize(40);
-        paint.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        canvas.drawText(number + " / " + total, 120, height - 210, paint);
-        paint.setColor(0xFFFFFFFF);
-        paint.setTextSize(44);
-        canvas.drawText("عين الخبر · AIN AL KHABAR", width - 120, height - 200, paint);
 
         File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
         try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
