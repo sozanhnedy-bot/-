@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:03:41Z",
+  "updated_at": "2026-12-28T01:03:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4055,6 +4055,65 @@
         }
       ],
       "started_at": "2026-12-28T00:39:28Z"
+    },
+    {
+      "request_id": "NR-20261228-0003",
+      "created_at": "2026-12-28T01:03:45Z",
+      "updated_at": "2026-12-28T01:03:45Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "شاروخان",
+        "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%B0%D9%81-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%86-%D9%81%D9%8A%D9%84%D9%85-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-King-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%89/7669385",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-27T22:50:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%B0%D9%81-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%86-%D9%81%D9%8A%D9%84%D9%85-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-King-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%89/7669385",
+            "summary": "حذف مشهد من فيلم شاروخان King بعد إنذار قانونى",
+            "published_at": "2026-12-27T22:50:00Z"
+          },
+          {
+            "name": "بوابة الشروق",
+            "url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=25122026&id=6532efa4-5532-4c04-ad6a-9056bd2b6ad0",
+            "summary": "قبل مشاهدته في السينما.. ما هي أبرز تقييمات فيلم كينج لـ شاروخان؟",
+            "published_at": "2026-12-27T22:50:00Z"
+          },
+          {
+            "name": "www.hiamag.com",
+            "url": "https://www.hiamag.com/%D8%AA%D8%B1%D9%81%D9%8A%D9%87-%D9%88%D9%81%D9%86%D9%88%D9%86/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/1809851-%D8%A8%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A7%D8%A8%D9%86%D8%AA%D9%87-%D8%B3%D9%88%D9%87%D8%A7%D9%86%D8%A7-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-%D9%8A%D8%B9%D9%88%D8%AF-%D8%A8%D8%B9%D8%AF-3-%D8%B3%D9%86%D9%88%D8%A7%D8%AA-%D9%88%D9%8A%D8%AA%D9%81%D9%88%D9%82-%D8%B9%D9%84%D9%89-%D8%A3%D8%A8%D8%B7%D8%A7%D9%84-%D9%85%D8%A7%D8%B1%D9%81%D9%84-%D9%81%D9%8A",
+            "summary": "بمشاركة ابنته سوهانا.. شاروخان يعود بعد 3 سنوات ويتفوق على أبطال مارفل في شباك التذاكر الهندي",
+            "published_at": "2026-12-27T22:50:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "شاروخان",
+          "rank": 2,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-27T22:50:00Z"
+        },
+        "picked_at": "2026-12-28T01:03:45Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T01:03:45Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «شاروخان» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T22:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -5321,6 +5380,19 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 10 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-28T01:03:42Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-28T01:03:45Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0003: الرادار طلب خبرًا من ترند «شاروخان» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T22:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0003"
     }
   ]
 }
