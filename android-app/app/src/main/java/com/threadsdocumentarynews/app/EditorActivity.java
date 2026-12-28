@@ -6193,6 +6193,9 @@ public final class EditorActivity extends Activity {
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
                         got = true;
+                        // The generation error is spent: the scene has a picture now. Leaving it set
+                        // aborted the whole order after every scene had already been filled.
+                        imageFailure = null;
                         android.util.Log.i("WorldNewsEditor", "video order: scene " + number
                                 + " from the stock library, credit=\"" + stock[1] + "\"");
                     }
