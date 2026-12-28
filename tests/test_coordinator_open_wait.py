@@ -36,6 +36,7 @@ class OpenWaitTests(unittest.TestCase):
 
         with mock.patch.object(coordinator, "maybe_daily_report", lambda: None), \
              mock.patch.object(coordinator, "run_pass", fake_pass), \
+             mock.patch.object(coordinator, "run_radar_round", lambda q, n: q), \
              mock.patch.object(coordinator.time, "sleep", fake_sleep), \
              mock.patch.object(coordinator.common, "load_queue", lambda: dict(queue)), \
              mock.patch.object(coordinator.common, "save_queue", lambda q: None), \
@@ -57,12 +58,13 @@ class OpenWaitTests(unittest.TestCase):
         reasons = [r for _, _, r in logged if "مش مستحق" in r]
         self.assertTrue(reasons, logged)
 
-    def test_item_blocked_for_an_hour_is_left_to_the_cron(self):
+    def test_item_blocked_for_an_hour_does_not_sleep_inside_the_round(self):
+        # الشغل البعيد مايتستناش جوه الجولة؛ بس الجولة بتشغّل الرادار وتطلب اللي بعدها
+        # (سلوك ٢٨ ديسمبر: الموقع لازم يفضل بينشر، والرادار مرة كل ساعة).
         code, slept, dispatched, logged = self.run_round(
             queue_with(3600, state=common.STATE_BLOCKED))
         self.assertEqual(code, 0)
         self.assertEqual(slept, [])
-        self.assertEqual(dispatched, [], "الشغل البعيد مايطلبش جولة سريعة")
 
     def test_wait_helper_returns_soonest_open_item(self):
         self.assertIsNone(coordinator.open_wait_seconds({"items": []}))
