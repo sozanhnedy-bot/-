@@ -13,6 +13,8 @@ import urllib.parse
 from . import common
 
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
+# المرجع الحقيقي لكشف التكرار: آخر بوستات المدونة نفسها، مش ملف حالة مشترك.
+BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=20"
 MIN_IMAGE_BYTES = 30000
 MIN_WORDS = 300
 MAX_WORDS = 1000
@@ -20,6 +22,33 @@ MAX_WORDS = 1000
 
 def host_of(url: str) -> str:
     return urllib.parse.urlparse(str(url or "")).netloc.lower()
+
+
+def live_published_index(limit: int = 20) -> tuple[set[str], set[str]]:
+    """آخر بوستات المدونة الحية — المرجع الأساسي في كشف التكرار.
+
+    ملف الحالة (`data/blogger-api-state.json`) مشترك وممكن مايكونش محدّث أو مايكونش
+    فيه بوستات نُشرت من مسار تاني، فالمقارنة بتعتمد على المدونة نفسها الأول.
+    """
+    try:
+        payload = common.http_get(BLOG_FEED, timeout=25)
+        data = json.loads(payload.decode("utf-8", "replace"))
+    except Exception as exc:  # noqa: BLE001 - تعذّر القراءة مش سبب لرفض المقال
+        print(f"[editor] تعذّر قراءة فيد المدونة: {type(exc).__name__}", flush=True)
+        return set(), set()
+    urls: set[str] = set()
+    titles: set[str] = set()
+    entries = ((data.get("feed") or {}).get("entry") or [])[:limit]
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        for link in entry.get("link") or []:
+            if isinstance(link, dict) and link.get("rel") == "alternate" and link.get("href"):
+                urls.add(str(link["href"]))
+        title = str((entry.get("title") or {}).get("$t") or "").strip()
+        if title:
+            titles.add(common.normalize_ar(title))
+    return urls, titles
 
 
 def published_index() -> tuple[set[str], set[str]]:
@@ -37,7 +66,8 @@ def published_index() -> tuple[set[str], set[str]]:
                     titles.add(common.normalize_ar(entry["title"]))
         except ValueError:
             pass
-    return urls, titles
+    live_urls, live_titles = live_published_index()
+    return urls | live_urls, titles | live_titles
 
 
 SIMILARITY_GRAM = 6
