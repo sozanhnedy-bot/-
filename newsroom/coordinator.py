@@ -490,6 +490,7 @@ def main() -> int:
         return long_run(args.hours, max(5, args.heartbeat_minutes), max(1, args.max_steps))
 
     maybe_daily_report()
+    round_start = common.now_utc()
     queue = common.load_queue()
     before = str(queue.get("updated_at") or "")
     final = run_pass(queue, max(1, args.max_steps))
@@ -524,17 +525,20 @@ def main() -> int:
     wait = open_wait_seconds(final)
     if wait is not None:
         if wait > OPEN_WAIT_MAX_SECONDS:
-            # كل المفتوح بعيد: مش هنستنى حد، بس الموقع لازم يفضل بينشر. نشغّل الرادار
-            # (مرة كل ساعة بالكتير) وبعده جولة لو جاب حاجة.
-            if not radar_allowed(final):
-                left = max(0, RADAR_MIN_GAP_SECONDS - int(
-                    (common.now_utc() - (common._last_robot_log(final, "radar") or common.now_utc()))
-                    .total_seconds()))
-                print(f"[coordinator] كله بعيد والرادار لسه في فترته: فاضل {left // 60} دقيقة.",
-                      flush=True)
-                return 0
-            final = run_radar_round(final, args.max_steps)
-            print(summary(final), flush=True)
+            # كل المفتوح بعيد: مش هنستنى حد، بس الموقع لازم يفضل بينشر.
+            # الرادار ممكن يكون اشتغل خلاص جوه الجولة العادية (run_pass بيشغّله لما
+            # مفيش شغل مستحق)، فما نكررش النداء في نفس الجولة.
+            last_radar = common._last_robot_log(final, "radar")
+            ran_now = last_radar is not None and last_radar >= round_start
+            if not ran_now:
+                if not radar_allowed(final):
+                    left = max(0, RADAR_MIN_GAP_SECONDS - int(
+                        (common.now_utc() - (last_radar or common.now_utc())).total_seconds()))
+                    print(f"[coordinator] كله بعيد والرادار لسه في فترته: فاضل {left // 60} دقيقة.",
+                          flush=True)
+                    return 0
+                final = run_radar_round(final, args.max_steps)
+                print(summary(final), flush=True)
             if not common.due_items(final):
                 reason = "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
                 print(f"[coordinator] {reason}", flush=True)
