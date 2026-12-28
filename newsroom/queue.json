@@ -5403,13 +5403,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T21:02:22Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261227-0012 في 10 ثانية (كود 0).",
-      "request_id": "NR-20261227-0012"
-    },
-    {
       "at": "2026-12-27T21:02:23Z",
       "robot": "editor",
       "status": "step_start",
@@ -6735,6 +6728,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261228-0007 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0007"
+    },
+    {
+      "at": "2026-12-28T15:48:29Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
