@@ -5439,13 +5439,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T21:04:56Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261227-0012 (المرحلة editor).",
-      "request_id": "NR-20261227-0012"
-    },
-    {
       "at": "2026-12-27T21:04:58Z",
       "robot": "editor",
       "status": "step_failed",
@@ -6770,6 +6763,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261228-0007 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0007"
+    },
+    {
+      "at": "2026-12-28T15:50:38Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
