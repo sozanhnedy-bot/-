@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:50:31Z",
+  "updated_at": "2026-12-28T05:50:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4524,13 +4524,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T03:22:44Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261227-0001: الرادار طلب خبرًا من ترند «حادث تصادم قطارين» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T02:00:00Z) من 3 مصادر.",
-      "request_id": "NR-20261227-0001"
-    },
-    {
       "at": "2026-12-27T03:22:59Z",
       "robot": "coordinator",
       "status": "success",
@@ -5822,6 +5815,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261228-0002 (المرحلة illustrator).",
+      "request_id": "NR-20261228-0002"
+    },
+    {
+      "at": "2026-12-28T05:50:34Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261228-0002 في 10 ثانية (كود 0).",
       "request_id": "NR-20261228-0002"
     }
   ]
