@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:58:42Z",
+  "updated_at": "2026-12-28T01:58:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4157,12 +4157,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-26T23:18:20Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-26T23:32:47Z",
       "robot": "coordinator",
       "status": "success",
@@ -5445,6 +5439,12 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 1 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-28T01:58:44Z",
+      "robot": "coordinator",
+      "status": "heartbeat",
+      "reason_ar": "نبض 1 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 5.0 ساعة."
     }
   ]
 }
