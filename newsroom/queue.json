@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:53:35Z",
+  "updated_at": "2026-12-28T05:54:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4390,8 +4390,8 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:53:35Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T05:54:48Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1,
@@ -4623,18 +4623,18 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 80% من الكادر: كارت نص أو صورة فاضية. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-28T05:54:48Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T05:51:33Z"
+      "started_at": "2026-12-28T05:54:48Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T07:15:48Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "آخر نشر قبل 0.9 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
-    },
     {
       "at": "2026-12-27T07:15:51Z",
       "robot": "coordinator",
@@ -5936,6 +5936,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-28T05:54:48Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0003 (المرحلة illustrator).",
+      "request_id": "NR-20261228-0003"
     }
   ]
 }
