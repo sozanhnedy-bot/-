@@ -370,6 +370,35 @@ else
   echo "::warning::«لوحة التحكم» did not open ControlPanelActivity"
 fi
 
+# ---- the post order: one sentence in, a written post out ----
+# The three things he named as the acceptance test are a post, a picture and a video. The picture
+# and the video have their own sections; this is the post, and it must come back as text he can
+# publish, not as an offer to write one.
+echo "== post order in the chat"
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell am start -W -n $LAUNCHER --ez chatOnly true \
+  --es order 'اكتب بوست عن ارتفاع أسعار الذهب في مصر الأسبوع ده' || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+for waited in 20 20 20; do
+  sleep "$waited"
+  dump_ui
+  echo "--- chat after a further ${waited}s ---"
+  python3 /tmp/texts.py 2>/dev/null | tail -14
+done
+shoot shot-9-post-order.png || FAILED=1
+cp shot-9-post-order.png docs/screenshots/chat-post-order.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+POST_TEXTS=$(python3 /tmp/texts.py 2>/dev/null)
+echo "--- the post the chat wrote ---"
+echo "$POST_TEXTS" | head -40
+if echo "$POST_TEXTS" | grep -q "الكابشن\|الهاشتاج\|العنوان"; then
+  echo "the chat answered with a post, not an offer to write one"
+else
+  echo "::warning::the post order did not come back as a structured post"
+fi
+adb logcat -d -s WorldNewsEditor | grep -E "agent turn|agent call|post" | tail -10 || true
+
 # ---- the image order, in Arabic, the way he writes it ----
 # The worker draws from an English prompt only: an Arabic sentence reached it whole and came back as
 # a mosque for «رجل على كرسي» and an empty room for «امرأة». adb cannot type Arabic, so the harness
