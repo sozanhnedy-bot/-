@@ -207,16 +207,20 @@ jobs:
           # main moves while the emulator runs (scheduled workflows and his own commits), and a
           # rebase here conflicts on the binary pictures. Keep our files, reset onto origin, put
           # them back, push. Three tries, because a run's pictures are the whole point of the run.
+          # The run's own branch, not main: a run on a feature branch was resetting onto main and
+          # then pushing to its branch, which is never a fast-forward, so three attempts failed and
+          # the pictures died with the runner.
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
           KEEP=$(mktemp -d)
           cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
           for attempt in 1 2 3; do
-            git fetch origin main || true
-            git reset --hard origin/main || true
+            git fetch origin "$BRANCH" || true
+            git reset --hard "origin/$BRANCH" || true
             mkdir -p docs/screenshots
             cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
             git add docs/screenshots
             git commit -m "Update editor screenshots" || exit 0
-            if git push; then exit 0; fi
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
             sleep 5
           done
           echo "::error::could not push the screenshots after three attempts"
