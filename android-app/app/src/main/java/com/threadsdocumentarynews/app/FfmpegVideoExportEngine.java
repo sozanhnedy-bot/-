@@ -996,7 +996,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         if (frameDirs == null || frameDirs.isEmpty()) throw new IllegalArgumentException("no frames");
         if (output == null) throw new IllegalArgumentException("no output");
         float transition = 0.45f;
-        StringBuilder command = new StringBuilder("ffmpeg -y ");
+        StringBuilder command = new StringBuilder("-y ");
         for (File dir : frameDirs) {
             command.append("-framerate ").append(fps).append(" -i ")
                     .append(q(new File(dir, "frame-%05d.jpg").getAbsolutePath())).append(' ');
