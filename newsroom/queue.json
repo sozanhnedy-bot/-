@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:12:30Z",
+  "updated_at": "2026-12-28T00:12:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3863,14 +3863,14 @@
     {
       "request_id": "NR-20261228-0001",
       "created_at": "2026-12-28T00:09:49Z",
-      "updated_at": "2026-12-28T00:12:30Z",
-      "state": "running",
+      "updated_at": "2026-12-28T00:12:33Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-28T00:12:29Z",
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"'",
+      "next_attempt_at": "2026-12-28T06:12:33Z",
+      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "premier league",
         "primary_url": "https://www.bbc.com/sport/football/articles/ck86634eg437o",
@@ -3948,9 +3948,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-28T00:12:33Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-28T00:12:30Z"
+      "started_at": "2026-12-28T00:12:32Z"
     }
   ],
   "log": [
@@ -5124,6 +5130,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261228-0001 (المرحلة writer).",
+      "request_id": "NR-20261228-0001"
+    },
+    {
+      "at": "2026-12-28T00:12:33Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261228-0001 في 1 ثانية (كود 1).",
       "request_id": "NR-20261228-0001"
     }
   ]
