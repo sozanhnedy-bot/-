@@ -44,10 +44,11 @@ public final class CollageRenderer {
 
     // The theme, in one place. Colours and sizes are the reference's own.
     private static final int WALL = Color.parseColor("#0A0A0A");
-    private static final int YELLOW = Color.parseColor("#F2E317");
-    private static final int INK = Color.parseColor("#0C0C0C");
-    private static final int CREAM = Color.parseColor("#E8E4D8");
-    private static final int RED = Color.parseColor("#D62828");
+    private static final int YELLOW = Color.parseColor("#F7C500");
+    private static final int INK = Color.parseColor("#26241F");
+    private static final int PAPER = Color.parseColor("#F6F1E4");
+    private static final int CUT_EDGE = Color.parseColor("#FCF8ED");
+    private static final int RED = Color.parseColor("#E1251B");
     private static final int TAPE = Color.parseColor("#E8E2C4");
 
     private CollageRenderer() { }
@@ -83,14 +84,16 @@ public final class CollageRenderer {
         canvas.save();
         canvas.scale(zoom, zoom, w / 2f, h / 2f);
 
-        float settle = Math.min(1f, t / 0.55f);
-        float enter = easeOut(settle);
+        // Paper flies in: 0.9 s, blur 34 px to 0, and it settles at a 2-5 degree tilt.
+        float settle = Math.min(1f, t / 0.9f);
+        float enter = powerOut(settle, 4f);
+        float enterBlur = (1f - enter) * 34f;
 
         // The print: torn paper, tilted, with its shadow.
         RectF print = new RectF(w * 0.10f, h * 0.34f, w * 0.90f, h * 0.62f);
-        float printTilt = 3.0f - 2.0f * (1f - enter);
+        float printTilt = 2.0f + 1.6f * (1f - enter) + 0.9f * (float) Math.sin(t * 2.1f) * 0.25f;
         float printLift = (1f - enter) * h * 0.05f;
-        drawTornCard(canvas, print, printTilt, printLift, scene.photo, rng, t, true);
+        drawTornCard(canvas, print, printTilt, printLift, scene.photo, rng, t, true, enterBlur);
         // Tape at two corners, arriving with the print.
         if (enter > 0.4f) {
             drawTape(canvas, print.left + w * 0.02f, print.top + h * 0.005f, w * 0.20f, h * 0.030f, -7f);
@@ -98,7 +101,7 @@ public final class CollageRenderer {
         }
 
         // The marker strip with the title, landing just after the print.
-        float stripIn = easeOut(clamp((t - 0.14f) / 0.5f));
+        float stripIn = powerOut(clamp((t - 0.20f) / 0.4f), 3f);
         if (stripIn > 0f) {
             RectF strip = new RectF(w * 0.05f, h * 0.215f, w * 0.95f, h * 0.215f + h * 0.075f);
             drawMarkerStrip(canvas, strip, -3.2f + 1.2f * (1f - stripIn), (1f - stripIn) * h * 0.03f,
@@ -118,14 +121,14 @@ public final class CollageRenderer {
         }
 
         // The note card with two lines, over the print's lower corner.
-        float cardIn = easeOut(clamp((t - 0.30f) / 0.5f));
+        float cardIn = powerOut(clamp((t - 0.40f) / 0.5f), 3f);
         if (cardIn > 0f && (!blank(scene.line1) || !blank(scene.line2))) {
             RectF card = new RectF(w * 0.28f, h * 0.585f, w * 0.94f, h * 0.585f + h * 0.115f);
-            drawNoteCard(canvas, card, -2.4f, (1f - cardIn) * h * 0.04f, scene, w, h, rng, cardIn);
+            drawNoteCard(canvas, card, -1.4f, (1f - cardIn) * h * 0.04f, scene, w, h, rng, cardIn);
         }
 
         // The red annotation draws itself stroke by stroke.
-        float drawStart = 0.75f, drawEnd = 1.55f;
+        float drawStart = 0.80f, drawEnd = 1.55f;
         float drawn = clamp((t - drawStart) / (drawEnd - drawStart));
         if (drawn > 0f) drawAnnotation(canvas, w, h, drawn, scene.seed);
 
@@ -153,10 +156,10 @@ public final class CollageRenderer {
 
     /** A torn piece of paper: a ragged outline, a cream border, the picture inside, a shadow under. */
     private static void drawTornCard(Canvas canvas, RectF box, float tilt, float lift, Bitmap photo,
-            Random rng, float t, boolean shadow) {
+            Random rng, float t, boolean shadow, float blur) {
         canvas.save();
         canvas.rotate(tilt, box.centerX(), box.centerY());
-        canvas.translate(0, lift);
+        canvas.translate(0, lift + (float) Math.sin(t * (2 * Math.PI / 1.5f)) * box.height() * 0.012f);
         if (shadow) {
             Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             shadowPaint.setColor(Color.argb(140, 0, 0, 0));
@@ -168,13 +171,13 @@ public final class CollageRenderer {
         }
         Path paper = tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.008f);
         Paint paperPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paperPaint.setColor(CREAM);
+        paperPaint.setColor(PAPER);
         canvas.drawPath(paper, paperPaint);
         float border = box.width() * 0.022f;
         if (photo != null && !photo.isRecycled()) {
             canvas.save();
             canvas.clipPath(tornPath(box.left + border, box.top + border, box.right - border,
-                    box.bottom - border, rng, box.width() * 0.006f));
+                    box.bottom - border, rng, tear * 0.8f));
             drawCover(canvas, photo, new RectF(box.left + border, box.top + border,
                     box.right - border, box.bottom - border), 1.02f);
             canvas.restore();
@@ -217,7 +220,7 @@ public final class CollageRenderer {
         canvas.rotate(tilt, box.centerX(), box.centerY());
         canvas.translate(0, lift);
         Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setColor(CREAM);
+        paint.setColor(PAPER);
         paint.setAlpha((int) (255 * alpha));
         canvas.drawPath(tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.012f), paint);
         TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -257,7 +260,7 @@ public final class CollageRenderer {
         int upto = Math.max(2, (int) (total * progress));
         Path path = new Path();
         for (int i = 0; i < upto; i++) {
-            double a = Math.toRadians(-30 + i * (380.0 / total));
+            double a = Math.toRadians(-30 + i * (403.0 / total));
             float jitter = 1f + (rng.nextFloat() - 0.5f) * 0.05f;
             float px = cx + (float) Math.cos(a) * rx * jitter;
             float py = cy + (float) Math.sin(a) * ry * jitter;
@@ -266,7 +269,7 @@ public final class CollageRenderer {
         Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
         red.setColor(RED);
         red.setStyle(Paint.Style.STROKE);
-        red.setStrokeWidth(w * 0.010f);
+        red.setStrokeWidth(Math.max(3f, w * 0.0037f));
         red.setStrokeCap(Paint.Cap.ROUND);
         red.setStrokeJoin(Paint.Join.ROUND);
         canvas.drawPath(path, red);
@@ -348,7 +351,7 @@ public final class CollageRenderer {
         Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
         android.graphics.ColorMatrix matrix = new android.graphics.ColorMatrix();
         matrix.setSaturation(0f);
-        float contrast = 1.12f, shift = 12f;
+        float contrast = 1.06f, shift = 8f;
         matrix.postConcat(new android.graphics.ColorMatrix(new float[]{
                 contrast, 0, 0, 0, shift,
                 0, contrast, 0, 0, shift,
@@ -361,6 +364,10 @@ public final class CollageRenderer {
 
     private static float clamp(float value) {
         return Math.max(0f, Math.min(1f, value));
+    }
+
+    private static float powerOut(float value, float power) {
+        return (float) (1f - Math.pow(1f - clamp(value), power));
     }
 
     private static float easeOut(float value) {
