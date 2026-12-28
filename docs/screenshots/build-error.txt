@@ -1,5 +1,6 @@
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:165: error: variable shadow is already defined in method drawTornCard(Canvas,RectF,float,float,Bitmap,Random,float,boolean)
 /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneRenderer.java:203: error: no suitable method found for drawBitmap(Bitmap,RectF,RectF,Paint)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
@@ -9,13 +10,8 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
   /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneRenderer.java:203: error: no suitable method found for drawBitmap(Bitmap,RectF,RectF,Paint)
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:165: error: variable shadow is already defined in method drawTornCard(Canvas,RectF,float,float,Bitmap,Random,float,boolean)
   Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:optimizeReleaseResources FROM-CACHE
@@ -28,6 +24,9 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Task :app:compileDebugKotlin
 
 > Task :app:compileReleaseJavaWithJavac
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:165: error: variable shadow is already defined in method drawTornCard(Canvas,RectF,float,float,Bitmap,Random,float,boolean)
+            Path shadow = tornPath(box.left + box.width() * 0.012f, box.top + box.height() * 0.03f,
+                 ^
 /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneRenderer.java:203: error: no suitable method found for drawBitmap(Bitmap,RectF,RectF,Paint)
             canvas.drawBitmap(scene.photo, src, new RectF(cx - radius, cy - radius, cx + radius,
                   ^
@@ -40,7 +39,7 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-1 error
+2 errors
 
 > Task :app:compileReleaseJavaWithJavac FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
@@ -61,12 +60,15 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
         (argument mismatch; RectF cannot be converted to Rect)
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:165: error: variable shadow is already defined in method drawTornCard(Canvas,RectF,float,float,Bitmap,Random,float,boolean)
+              Path shadow = tornPath(box.left + box.width() * 0.012f, box.top + box.height() * 0.03f,
+                   ^
   Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-  1 error
+  2 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 34s
+BUILD FAILED in 30s
 66 actionable tasks: 35 executed, 31 from cache
