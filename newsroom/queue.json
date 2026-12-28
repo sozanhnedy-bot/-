@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:09:41Z",
+  "updated_at": "2026-12-28T00:09:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3859,6 +3859,65 @@
         }
       ],
       "started_at": "2026-12-27T22:49:31Z"
+    },
+    {
+      "request_id": "NR-20261228-0001",
+      "created_at": "2026-12-28T00:09:49Z",
+      "updated_at": "2026-12-28T00:09:49Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "premier league",
+        "primary_url": "https://www.bbc.com/sport/football/articles/ck86634eg437o",
+        "primary_source": "BBC",
+        "category": "arab",
+        "published_at": "2026-12-27T21:20:00Z",
+        "sources": [
+          {
+            "name": "BBC",
+            "url": "https://www.bbc.com/sport/football/articles/ck86634eg437o",
+            "summary": "Two wins and no clean sheets in nine - Arsenal keep giving other clubs hope",
+            "published_at": "2026-12-27T21:20:00Z"
+          },
+          {
+            "name": "Yahoo",
+            "url": "https://ca.sports.yahoo.com/news/gunners-defence-exposed-once-again-212738155.html",
+            "summary": "Gunners' defence exposed once again",
+            "published_at": "2026-12-27T21:20:00Z"
+          },
+          {
+            "name": "London Evening Standard",
+            "url": "https://www.standard.co.uk/sport/football/arteta-arsenal-fc-priority-transfer-b1310364.html",
+            "summary": "Arteta has new Arsenal priority as repeat issue threatens to undermine title defence",
+            "published_at": "2026-12-27T21:20:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "premier league",
+          "rank": 4,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "500+",
+          "appeared_at": "2026-12-27T21:20:00Z"
+        },
+        "picked_at": "2026-12-28T00:09:49Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T00:09:49Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «premier league» (ترتيب 4 في google_trends_sa، ظهر 2026-12-27T21:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -4979,6 +5038,19 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 8 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-28T00:09:45Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-28T00:09:49Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0001: الرادار طلب خبرًا من ترند «premier league» (ترتيب 4 في google_trends_sa، ظهر 2026-12-27T21:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0001"
     }
   ]
 }
