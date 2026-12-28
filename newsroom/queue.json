@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:39:26Z",
+  "updated_at": "2026-12-28T00:39:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3961,14 +3961,14 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T00:39:26Z",
-      "state": "running",
+      "updated_at": "2026-12-28T00:39:29Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-28T00:39:25Z",
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"'",
+      "next_attempt_at": "2026-12-28T06:39:29Z",
+      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "كرياتين",
         "primary_url": "https://www.alarabiya.net/science/2026/12/27/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D9%84%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%8A%D9%86",
@@ -4046,9 +4046,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-28T00:39:29Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-28T00:39:26Z"
+      "started_at": "2026-12-28T00:39:28Z"
     }
   ],
   "log": [
@@ -5295,6 +5301,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261228-0002 (المرحلة writer).",
+      "request_id": "NR-20261228-0002"
+    },
+    {
+      "at": "2026-12-28T00:39:29Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261228-0002 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0002"
     }
   ]
