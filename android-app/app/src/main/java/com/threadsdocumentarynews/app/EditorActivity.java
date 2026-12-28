@@ -2947,6 +2947,94 @@ public final class EditorActivity extends Activity {
         loadThumb(thumb, item.optString("thumb_url", imageUrl));
     }
 
+    /**
+     * The generation allowance is out, so the chat offers real stock pictures he can tap instead of
+     * stopping at a refusal. Offered, never applied: a picture he did not ask for is worse than none.
+     */
+    private void offerStockChoices(final String englishPrompt) {
+        final String query = stockQueryFor(englishPrompt);
+        if (query.isEmpty()) return;
+        new Thread(() -> {
+            org.json.JSONArray results = null;
+            java.net.HttpURLConnection connection = null;
+            try {
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("POST");
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(60000);
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
+                        + "\",\"count\":3,\"orientation\":\"landscape\"}";
+                try (java.io.OutputStream out = connection.getOutputStream()) {
+                    out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+                if (connection.getResponseCode() == 200) {
+                    String json = readAll(connection.getInputStream());
+                    results = new org.json.JSONObject(json).optJSONArray("results");
+                }
+            } catch (Exception error) {
+                results = null;
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final org.json.JSONArray found = results;
+            runOnUiThread(() -> {
+                if (found == null || found.length() == 0) {
+                    android.util.Log.i("WorldNewsEditor", "stock offer: nothing came back for \"" + query + "\"");
+                    return;
+                }
+                android.util.Log.i("WorldNewsEditor", "stock offer: " + found.length()
+                        + " pictures for \"" + query + "\"");
+                addStockChoices(found);
+            });
+        }).start();
+    }
+
+    /** The order in the words a stock search understands: the English description, without the
+     *  boilerplate the generation prompt carries, and no longer than six words. */
+    private static String stockQueryFor(String englishPrompt) {
+        String query = englishPrompt == null ? "" : englishPrompt.trim();
+        int cut = query.indexOf(", photorealistic");
+        if (cut > 0) query = query.substring(0, cut);
+        String[] words = query.split("\\s+");
+        if (words.length > 6) {
+            StringBuilder kept = new StringBuilder();
+            for (int i = 0; i < 6; i++) {
+                if (i > 0) kept.append(' ');
+                kept.append(words[i]);
+            }
+            query = kept.toString();
+        }
+        return query.trim();
+    }
+
+    /** Up to three tappable stock pictures, in the chat, right under the honest line. */
+    private void addStockChoices(final org.json.JSONArray items) {
+        if (chatThread == null) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.RIGHT);
+        row.setPadding(0, dp(4), 0, dp(4));
+        for (int i = 0; i < items.length() && i < 3; i++) {
+            final org.json.JSONObject item = items.optJSONObject(i);
+            if (item == null) continue;
+            ImageView thumb = new ImageView(this);
+            thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            thumb.setBackground(round(INERT, 8));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(96), 1f);
+            params.setMargins(dp(4), 0, dp(4), 0);
+            row.addView(thumb, params);
+            final String imageUrl = item.optString("image_url", "");
+            final String creditLine = item.optString("credit_line", "");
+            thumb.setOnClickListener(v -> downloadStockImage(imageUrl, creditLine));
+            loadThumb(thumb, item.optString("thumb_url", imageUrl));
+        }
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
+    }
+
     private void downloadStockImage(final String imageUrl, final String creditLine) {
         if (imageUrl == null || imageUrl.isEmpty()) {
             status("الصورة دي ملهاش رابط.");
@@ -5758,14 +5846,16 @@ public final class EditorActivity extends Activity {
             runOnUiThread(() -> {
                 if (problem != null) {
                     if (quota) {
-                        // Said plainly, with the limits and when they come back, and nothing is put
-                        // on the timeline in its place. The stock library is still his to open from
-                        // its own button; it is never chosen for him.
-                        String line = "الصور المجانية خلصت دلوقتي: 20 صورة في الساعة و60 في اليوم، "
-                                + "والعدّاد يرجع 2 بعد منتصف الليل بتوقيت القاهرة. "
-                                + "استنى ساعة وجرّب تاني، أو ضيف صورة من موبايلك.";
+                        // Out of allowance is not a dead end and not a silent substitution: one
+                        // honest line, then real stock pictures he can tap, then the retry. Nothing
+                        // reaches the timeline unless he taps one.
+                        String line = "التوليد مش متاح دلوقتي (رصيد الصور المجاني خلص). "
+                                + "دي صور جاهزة من المكتبة — دوس على واحدة تبقى مقطع، "
+                                + "أو جرّب التوليد تاني بعد نص الليل.";
                         status(line);
                         chatAppend(line);
+                        offerStockChoices(english);
+                        chatAppendRetry(english);
                         return;
                     }
                     status(problem);
