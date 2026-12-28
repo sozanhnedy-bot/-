@@ -117,12 +117,13 @@ public final class EditorActivity extends Activity {
 
     /** Takes the template the chat screen picked, once, so the editor exports the card he asked for. */
     private void adoptPendingTemplate() {
+        // The card catalog is the single source of the style and the templates, so it is loaded
+        // before anything draws a card - and before the early return, or a video order that never
+        // adopted a chat template exported with the old card painter instead of the chosen template.
+        CardCatalog.get(getApplicationContext());
         android.content.SharedPreferences prefs = getSharedPreferences("world_news", MODE_PRIVATE);
         if (!prefs.getBoolean(TEMPLATE_PENDING_PREF, false)) return;
         paletteIndex = prefs.getInt(TEMPLATE_PALETTE_PREF, paletteIndex);
-        // The card catalog is the single source of the style and the templates, so it is loaded
-        // before anything draws a card.
-        CardCatalog.get(getApplicationContext());
         CardCatalog.select(prefs.getString(TEMPLATE_ID_PREF, CardCatalog.selectedId));
         breakingNews = prefs.getBoolean(TEMPLATE_BREAKING_PREF, breakingNews);
         cardVisible = true;

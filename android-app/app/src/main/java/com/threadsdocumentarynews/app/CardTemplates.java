@@ -75,13 +75,13 @@ public final class CardTemplates {
             text(canvas, "عين الخبر  •  AIN AL KHABAR", brand, s * 0.026f, style.paper, 1);
         }
 
-        // The badge, when the template has one.
-        if (template.has(template.badge)) {
+        // The badge, when the template has one and the story is actually breaking. A red «عاجل» on
+        // an Eid video is a claim nobody made, and «الآن» is still a badge he never asked for.
+        if (breaking && template.has(template.badge)) {
             RectF badge = rect(template.badge, w, h);
-            shape.setColor(breaking ? style.accent : blend(style.paper, Color.WHITE, 0.18f));
+            shape.setColor(style.accent);
             canvas.drawRoundRect(badge, badge.height() / 2f, badge.height() / 2f, shape);
-            text(canvas, breaking ? "عاجل" : "الآن", badge, s * 0.030f,
-                    breaking ? Color.WHITE : style.ink, 1);
+            text(canvas, "عاجل", badge, s * 0.030f, Color.WHITE, 1);
         }
 
         // The words.
