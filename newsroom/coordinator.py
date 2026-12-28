@@ -23,6 +23,9 @@ SOON_RETRY_SECONDS = 420
 # جوه الخطوة بيحرق تشغيل كامل على لا شيء (حصل ٢٨ ديسمبر: جولة قعدت ٢١ دقيقة
 # مستنية نافذة الرادار وضربت سقف الخطوة).
 MAX_IDLE_SLEEP_SECONDS = 600
+# شغل مفتوح بس مش مستحق الآن: نستناه جوه الجولة لحد سقف النوم، ولو لسه بعيد نطلب جولة
+# جديدة — بس لو الاستحقاق قريب. الأبعد من كده يتساب للجولة المجدولة (cron).
+OPEN_WAIT_MAX_SECONDS = 1800
 # الجولة الطويلة: خمس ساعات في نفس التشغيل، ونبض كل ٢٥-٣٠ دقيقة، وفي الآخر
 # الجولة بتطلب اللي بعدها بـworkflow_dispatch. جداول GitHub بتضيع، فالحلقة
 # دي هي اللي بتخلّي الغرفة تلف لوحدها.
@@ -63,6 +66,20 @@ def open_items(queue: dict) -> list[dict]:
     return [item for item in queue.get("items", [])
             if item.get("state") in {common.STATE_QUEUED, common.STATE_RUNNING,
                                      common.STATE_BLOCKED}]
+
+
+def open_wait_seconds(queue: dict) -> int | None:
+    """أقرب وقت شغل مفتوح هيبقى مستحق فيه. None = مفيش شغل مفتوح خالص."""
+    items = open_items(queue)
+    if not items:
+        return None
+    now = common.now_utc()
+    soonest = None
+    for item in items:
+        when = common.parse_ts(item.get("next_attempt_at"))
+        left = 0.0 if when is None else max(0.0, (when - now).total_seconds())
+        soonest = left if soonest is None else min(soonest, left)
+    return int(soonest or 0)
 
 
 def due(item: dict, now) -> bool:
@@ -466,6 +483,36 @@ def main() -> int:
         pushed = common.dispatch_workflow("newsroom.yml")
         print(f"[coordinator] فيه شغل جاي بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
               flush=True)
+        return 0
+
+    # فيه شغل مفتوح بس مش مستحق دلوقتي (شغلانة راجعة للكاتب بعد دقيقة أو اتنين مثلًا).
+    # نستنى جوه الجولة لحد سقف النوم، وبعدها نطلب الجولة اللي بعدها — بدل ما نرجع 0
+    # من غير حاجة ونسيب الشغلانة تستنى الـcron (حصل ٢٨ ديسمبر مع NR-20261228-0005).
+    wait = open_wait_seconds(final)
+    if wait is not None:
+        if wait > OPEN_WAIT_MAX_SECONDS:
+            print(f"[coordinator] فيه شغل مفتوح مستحق بعد {wait // 60} دقيقة — أطول من "
+                  f"{OPEN_WAIT_MAX_SECONDS // 60} دقيقة، فسايبناه للجولة المجدولة (cron).",
+                  flush=True)
+            return 0
+        nap = max(0, min(wait, MAX_IDLE_SLEEP_SECONDS))
+        if nap:
+            print(f"[coordinator] فيه شغل مفتوح مستحق بعد {wait} ثانية: نستنى {nap} ثانية",
+                  flush=True)
+            time.sleep(nap)
+            final = run_pass(common.load_queue(), max(1, args.max_steps))
+            print(summary(final), flush=True)
+        if open_items(final) and not common.due_items(final):
+            minutes = max(1, int(round((open_wait_seconds(final) or 0) / 60)))
+            reason = (f"الشغل المفتوح لسه مش مستحق بعد {nap // 60} دقايق انتظار — "
+                      f"الجولة الجاية بعد {minutes} دقيقة.")
+            print(f"[coordinator] {reason}", flush=True)
+            queue_now = common.load_queue()
+            common.log_run(queue_now, "coordinator", "restart", reason)
+            common.save_queue(queue_now)
+            common.git_commit(["newsroom/queue.json"], "newsroom: انتظار شغل مفتوح — طلب جولة جديدة")
+            pushed = common.dispatch_workflow("newsroom.yml")
+            print(f"[coordinator] طلب الجولة الجاية: {'تم' if pushed else 'مش ممكن'}", flush=True)
         return 0
 
     # الطابور فاضي: نستنى لحد ما الرادار يبقى مسموح له (حد الساعة بين النشرات)،
