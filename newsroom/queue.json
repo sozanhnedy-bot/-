@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:38:36Z",
+  "updated_at": "2026-12-28T16:38:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5269,8 +5269,8 @@
     {
       "request_id": "NR-20261228-0007",
       "created_at": "2026-12-28T15:47:50Z",
-      "updated_at": "2026-12-28T16:38:33Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T16:38:38Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {
         "writer": 2
@@ -5468,19 +5468,18 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-28T16:38:38Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T16:38:32Z"
+      "started_at": "2026-12-28T16:38:38Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T21:28:04Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261227-0013 (المرحلة illustrator).",
-      "request_id": "NR-20261227-0013"
-    },
     {
       "at": "2026-12-27T21:28:15Z",
       "robot": "illustrator",
@@ -6807,6 +6806,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261228-0007 في 3 ثانية (كود 0).",
+      "request_id": "NR-20261228-0007"
+    },
+    {
+      "at": "2026-12-28T16:38:38Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261228-0007 (المرحلة publisher).",
       "request_id": "NR-20261228-0007"
     }
   ]
