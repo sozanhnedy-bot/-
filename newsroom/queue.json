@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:12:49Z",
+  "updated_at": "2026-12-28T03:12:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -299,7 +299,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T00:42:26Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0002.jpg?v=1798332146"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0002.jpg?v=1798332146"
         }
       },
       "publication": {
@@ -651,7 +651,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T01:08:49Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0003.jpg?v=1798333729"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0003.jpg?v=1798333729"
         }
       },
       "publication": {
@@ -1001,7 +1001,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T00:46:36Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261226-0004.jpg?v=1798332395"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261226-0004.jpg?v=1798332395"
         }
       },
       "publication": {
@@ -1353,7 +1353,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T03:30:03Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0001.jpg?v=1798342203"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0001.jpg?v=1798342203"
         }
       },
       "publication": {
@@ -1731,7 +1731,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T06:24:42Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0003.jpg?v=1798352682"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0003.jpg?v=1798352682"
         }
       },
       "publication": {
@@ -1897,7 +1897,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T07:58:48Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0004.jpg?v=1798358328"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0004.jpg?v=1798358328"
         }
       },
       "publication": {
@@ -2100,7 +2100,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T10:33:55Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0005.jpg?v=1798367635"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0005.jpg?v=1798367635"
         }
       },
       "publication": {
@@ -2300,7 +2300,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T11:50:32Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0006.jpg?v=1798372231"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0006.jpg?v=1798372231"
         }
       },
       "publication": {
@@ -2464,7 +2464,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T13:09:39Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0007.jpg?v=1798376978"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0007.jpg?v=1798376978"
         }
       },
       "publication": {
@@ -2628,7 +2628,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T14:29:38Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0008.jpg?v=1798381778"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0008.jpg?v=1798381778"
         }
       },
       "publication": {
@@ -2700,15 +2700,12 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-27T21:55:08Z",
-      "state": "blocked",
+      "updated_at": "2026-12-28T03:12:13Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 4,
-        "illustrator": 1
-      },
-      "next_attempt_at": "2026-12-28T03:55:08Z",
-      "last_error_ar": "جملة قريبة أوي من نص «اليوم السابع» (تشابه 38%): «وبحسب البيانات المعلنة، سجل سعر اليورو في البنك المركزي المصري 57.56 جنيه للشراء و57.72 جن». لازم تتكتب من جديد بأسلوبنا. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": "مراجعة بشرية: الجملة الرقمية كانت قريبة من «اليوم السابع». اكتب أسعار الشراء والبيع بجملة من ترتيبك انت (مثال: «سعر الشراء 57.56 جنيه مقابل 57.72 جنيه للبيع»)، ومتبدأش بـ«وبحسب البيانات المعلنة»، ومتكررش ترتيب الجملة الأصلية. الأرقام لازم تفضل زي ما هي في المصدر.",
       "topic": {
         "title": "بعد 25 عاماً على طرح العملة الأوروبية الموحدة... ألمانيا أكبر المستفيدين من اليورو",
         "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%A7%D9%84%D9%8A%D9%88%D8%B1%D9%88-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A8%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-27-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1/7670391",
@@ -2951,7 +2948,15 @@
           "reason_ar": "جملة قريبة أوي من نص «اليوم السابع» (تشابه 38%): «وبحسب البيانات المعلنة، سجل سعر اليورو في البنك المركزي المصري 57.56 جنيه للشراء و57.72 جن». لازم تتكتب من جديد بأسلوبنا. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-27T21:55:08Z"
+      "started_at": "2026-12-27T21:55:08Z",
+      "history": [
+        {
+          "at": "2026-12-28T03:12:13Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "مراجعة بشرية من غرفة الأخبار: إعادة بمحاولات مصفّرة مع ملاحظة محرر محددة."
+        }
+      ]
     },
     {
       "request_id": "NR-20261227-0010",
@@ -3048,7 +3053,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T18:05:31Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0010.jpg?v=1798394730"
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0010.jpg?v=1798394730"
         }
       },
       "publication": {
@@ -3214,7 +3219,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T19:26:01Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0011.jpg?v=1798399560",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0011.jpg?v=1798399560",
           "script": "scripts/media_gate2.py",
           "fallback_from": "tools/media_gate2.py"
         }
@@ -3324,9 +3329,9 @@
     {
       "request_id": "NR-20261227-0012",
       "created_at": "2026-12-27T21:00:44Z",
-      "updated_at": "2026-12-28T03:12:49Z",
+      "updated_at": "2026-12-28T03:11:42Z",
       "state": "queued",
-      "stage": "publisher",
+      "stage": "editor",
       "attempts": {
         "writer": 3
       },
@@ -3548,21 +3553,9 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام ولّد صورة الغلاف (168 كيلوبايت، كادر 1200x675) بدون نص داخلها."
-        },
-        {
-          "at": "2026-12-28T03:12:49Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
-        {
-          "at": "2026-12-28T03:12:49Z",
-          "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-28T03:12:49Z"
+      "started_at": "2026-12-28T03:11:34Z"
     },
     {
       "request_id": "NR-20261227-0013",
@@ -3659,7 +3652,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T21:33:26Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0013.jpg?v=1798407205",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0013.jpg?v=1798407205",
           "script": "scripts/media_gate2.py",
           "fallback_from": "tools/media_gate2.py"
         }
@@ -3825,7 +3818,7 @@
             "size": true
           },
           "checked_at": "2026-12-27T22:53:53Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261227-0014.jpg?v=1798412033",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0014.jpg?v=1798412033",
           "script": "scripts/media_gate2.py",
           "fallback_from": "tools/media_gate2.py"
         }
@@ -3991,7 +3984,7 @@
             "size": true
           },
           "checked_at": "2026-12-28T03:08:56Z",
-          "url": "https://raw.githubusercontent.com/sozanhnedy-bot/-/main/assets/news-images/gen-nr-20261228-0001.jpg?v=1798427336",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0001.jpg?v=1798427336",
           "script": "scripts/media_gate2.py",
           "fallback_from": "tools/media_gate2.py"
         }

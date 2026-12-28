@@ -24,7 +24,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_ROOT = "https://www.googleapis.com/blogger/v3"
 IMAGE_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_WAIT_SECONDS") or 600)
 IMAGE_POLL_SECONDS = 20
-RAW_WAIT_SECONDS = 240
+PAGES_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_URL_WAIT_SECONDS") or 300)
 PUBLISH_VERIFY_SECONDS = int(os.environ.get("NEWSROOM_PUBLISH_VERIFY_SECONDS") or 180)
 PUBLISH_VERIFY_POLL_SECONDS = 15
 # اسم الصورة المتولّدة جوه فيه رقم الطلب اللي اتولدت له؛ ده اللي بيربط الصورة بالخبر.
@@ -134,11 +134,11 @@ def run_shared_gate(local_file) -> dict | None:
             "script": f"tools/{SHARED_GATE.name}"}
 
 
-def run_local_gate(script, raw_url: str) -> dict:
-    """البوابة المحلية (scripts/) على رابط raw، بنفس عقدها القديم."""
+def run_local_gate(script, image_url: str) -> dict:
+    """البوابة المحلية (scripts/) على رابط الصورة على دومين Pages، بنفس عقدها القديم."""
     try:
         completed = subprocess.run(
-            [sys.executable, str(script), "--image-url", raw_url, "--json"],
+            [sys.executable, str(script), "--image-url", image_url, "--json"],
             cwd=str(common.ROOT), capture_output=True, text=True, timeout=180)
     except Exception as exc:  # noqa: BLE001
         raise common.Blocked(f"بوابة الميديا ما اشتغلتش ({type(exc).__name__})، والنشر بيستنى.")
@@ -155,10 +155,18 @@ def run_local_gate(script, raw_url: str) -> dict:
             "script": f"{script.parent.name}/{script.name}"}
 
 
+def pages_url(relative: str, image: dict | None = None) -> str:
+    """رابط الصورة على دومين Pages بتاع الموقع؛ raw.githubusercontent ممنوع في أي مكان."""
+    stored = str((image or {}).get("url") or "").strip()
+    if stored.startswith(common.SITE_URL):
+        return stored
+    return common.SITE_URL + relative.lstrip("/")
+
+
 def media_gate(queue: dict, item: dict) -> None:
     """بوابة الميديا قبل النشر: المشتركة tools/media_gate2.py، والمحلية بديل لو وقعت.
 
-    الفحص على الصورة نفسها؛ ورابط raw بنستناه لأنه المصدر اللي البلوجر بيسحب منه.
+    الفحص على الصورة نفسها؛ ورابط Pages بنستناه لأنه المصدر اللي البلوجر بيسحب منه.
     أي رفض يرجع الشغلانة للرسّام يعيد التوليد، وبعد محاولتين تتوقف blocked بسبب عربي.
     """
     image = item.get("image") or {}
@@ -171,22 +179,24 @@ def media_gate(queue: dict, item: dict) -> None:
         raise common.Blocked("بوابة الميديا مش موجودة في الريبو (لا tools/media_gate2.py ولا "
                              + " أو ".join(f"scripts/{name}" for name in GATE_SCRIPTS)
                              + ")، والنشر بيستنى ترجع.")
-    repo = (os.environ.get("GITHUB_REPOSITORY") or "sozanhnedy-bot/-").strip()
-    # نسخة الصورة ممكن تتبدل على نفس المسار (إعادة توليد)، ورابط raw بيتخزن مؤقتًا دقايق،
+    # رابط raw ممنوع هنا: جيت‌هَب بيبعت عليه CSP default-src 'none' فالبلوجر بيحوّل الصورة
+    # لكارت أسود. الفحص كله على دومين Pages بتاع الموقع.
+    image_url = pages_url(relative, image)
+    # نسخة الصورة ممكن تتبدل على نفس المسار (إعادة توليد)، والـCDN بيخزّن نسخة قديمة دقايق،
     # فالفحص بيطلب نسخة جديدة بوسم وقت عشان ما يقراش البايتات القديمة.
     stamp = str(int(time.time()))
-    raw_url = f"https://raw.githubusercontent.com/{repo}/main/{relative}?v={stamp}"
-    # الصورة بتتكتب في الريبو قبل الفحص بلحظات، وraw بيرجع 404 لدقايق؛ نستنى الأول
+    check_url = f"{image_url}?v={stamp}"
+    # الصورة بتتكتب في الريبو قبل الفحص بلحظات، والصفحة بتتبني بعدها بدقايق؛ نستنى الأول
     # بدل ما البوابة ترفضها وهي أصلاً مش موجودة.
-    deadline = time.time() + RAW_WAIT_SECONDS
-    while time.time() < deadline and not common.http_head_ok(raw_url):
-        print(f"[publisher] الصورة لسه ما وصلتش لرابط raw: {relative}", flush=True)
+    deadline = time.time() + PAGES_WAIT_SECONDS
+    while time.time() < deadline and not common.http_head_ok(check_url):
+        print(f"[publisher] الصورة لسه ما ظهرتش على دومين Pages: {relative}", flush=True)
         time.sleep(15)
         stamp = str(int(time.time()))
-        raw_url = f"https://raw.githubusercontent.com/{repo}/main/{relative}?v={stamp}"
-    if not common.http_head_ok(raw_url):
-        raise common.Blocked(f"الصورة {relative} لسه ما ظهرتش على رابط raw بعد "
-                             f"{RAW_WAIT_SECONDS // 60} دقايق، والنشر بيستنى.")
+        check_url = f"{image_url}?v={stamp}"
+    if not common.http_head_ok(check_url):
+        raise common.Blocked(f"الصورة {relative} لسه ما ظهرتش على {image_url} بعد "
+                             f"{PAGES_WAIT_SECONDS // 60} دقايق، والنشر بيستنى.")
 
     verdict = None
     fallback_from = None
@@ -204,15 +214,15 @@ def media_gate(queue: dict, item: dict) -> None:
                 raise common.Blocked("البوابة المشتركة وقعت ومفيش بوابة محلية بديلة، "
                                      "والنشر بيستنى.")
             print(f"[publisher] رجعت للبوابة المحلية {local.name}", flush=True)
-            verdict = run_local_gate(local, raw_url)
+            verdict = run_local_gate(local, check_url)
     else:
-        verdict = run_local_gate(script, raw_url)
+        verdict = run_local_gate(script, check_url)
 
     gate_record = {"ok": verdict["ok"],
                    "reason_ar": verdict.get("reason_ar"),
                    "checks": verdict.get("checks"),
                    "checked_at": common.iso(),
-                   "url": raw_url,
+                   "url": image_url,
                    "script": verdict.get("script")}
     if fallback_from:
         gate_record["fallback_from"] = fallback_from
