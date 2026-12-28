@@ -376,8 +376,10 @@ fi
 # publish, not as an offer to write one.
 echo "== post order in the chat"
 adb shell am force-stop com.worldnews.newsapp || true
-adb shell am start -W -n $LAUNCHER --ez chatOnly true \
-  --es order 'اكتب بوست عن ارتفاع أسعار الذهب في مصر الأسبوع ده' || echo "am start reported a non-zero status"
+# The whole device command goes in one quoted string: handed to adb as separate argv items, the
+# device shell re-splits the sentence and «بوست» lands as the package name (pkg=بوست), so the app
+# receives «اكتب» alone and answers nothing. This is how the post order silently failed twice.
+adb shell "am start -W -n $LAUNCHER --ez chatOnly true --es order 'اكتب بوست عن ارتفاع أسعار الذهب في مصر الأسبوع ده'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 for waited in 20 20 20; do
   sleep "$waited"
@@ -404,8 +406,7 @@ adb logcat -d -s WorldNewsEditor | grep -E "agent turn|agent call|post" | tail -
 # place the Arabic one does: a written post with the title, the caption and the hashtags.
 echo "== post order in English"
 adb shell am force-stop com.worldnews.newsapp || true
-adb shell am start -W -n $LAUNCHER --ez chatOnly true \
-  --es order 'write a post about gold prices in Egypt this week' || echo "am start reported a non-zero status"
+adb shell "am start -W -n $LAUNCHER --ez chatOnly true --es order 'write a post about gold prices in Egypt this week'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 for waited in 20 20; do
   sleep "$waited"
