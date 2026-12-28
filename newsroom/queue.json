@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:09:48Z",
+  "updated_at": "2026-12-28T13:10:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4976,14 +4976,14 @@
     {
       "request_id": "NR-20261228-0005",
       "created_at": "2026-12-28T13:08:12Z",
-      "updated_at": "2026-12-28T13:09:48Z",
-      "state": "running",
+      "updated_at": "2026-12-28T13:10:01Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2026-12-28T13:09:14Z",
-      "last_error_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 24%): «أكد وزير الطيران المدني الدكتور سامح الحفني بحسب ما نشرته صحيفة «المصري اليوم» أن هذا التو». لازم تتكتب من جديد بأسلوبنا.",
+      "next_attempt_at": "2026-12-28T13:12:01Z",
+      "last_error_ar": "المقال 289 كلمة وأقل من الحد 300، فرجع للكاتب.",
       "topic": {
         "title": "مطار دمشق بديل محتمل لـ\"رفيق الحريري\".. هل يتكرر سيناريو 2006؟",
         "primary_url": "https://www.almasryalyoum.com/news/details/4450735",
@@ -5113,18 +5113,18 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-28T13:10:01Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 289 كلمة وأقل من الحد 300، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T13:09:48Z"
+      "started_at": "2026-12-28T13:09:51Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T17:55:37Z",
-      "robot": "coordinator",
-      "status": "cancelled",
-      "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
-    },
     {
       "at": "2026-12-27T17:56:29Z",
       "robot": "radar",
@@ -6449,6 +6449,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261228-0005 (المرحلة writer).",
+      "request_id": "NR-20261228-0005"
+    },
+    {
+      "at": "2026-12-28T13:10:01Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261228-0005 في 10 ثانية (كود 1).",
       "request_id": "NR-20261228-0005"
     }
   ]
