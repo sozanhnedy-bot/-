@@ -2771,7 +2771,13 @@ public final class EditorActivity extends Activity {
                     chatAppend(failure);
                     return;
                 }
-                chatAppend(result == null || result.trim().isEmpty() ? "مفيش رد. جرّب تاني." : result.trim());
+                String written = result == null ? "" : result.trim();
+                chatAppend(written.isEmpty() ? "مفيش رد. جرّب تاني." : written);
+                if (!written.isEmpty()) {
+                    // A post or a script he can save and share, not a paragraph stuck in the chat.
+                    chatOutputActions(null, "text/plain", written,
+                            (kind == 1 ? "سكريبت-" : "بوست-") + System.currentTimeMillis() + ".txt");
+                }
             });
         }).start();
     }
@@ -4986,6 +4992,142 @@ public final class EditorActivity extends Activity {
         return target;
     }
 
+
+    /**
+     * The buttons under an output: save it on the phone, and share it.
+     *
+     * A result that only exists inside the chat is not a result - he asked for a picture, an mp4, a
+     * script or a post he can take out of the app. So every output carries its own two buttons: one
+     * that writes the file to the phone's own storage (gallery for pictures, Downloads for text) and
+     * one that hands it to any other app through the share sheet.
+     */
+    private void chatOutputActions(final File file, final String mime, final String text, final String name) {
+        if (chatThread == null) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.RIGHT);
+        row.setPadding(0, 0, 0, dp(6));
+        TextView save = new TextView(this);
+        save.setText("تنزيل");
+        save.setTextColor(WHITE);
+        save.setTextSize(13);
+        save.setGravity(Gravity.CENTER);
+        save.setBackground(round(GOLD, 10));
+        save.setPadding(dp(14), dp(7), dp(14), dp(7));
+        save.setOnClickListener(v -> saveOutput(file, mime, text, name));
+        TextView share = new TextView(this);
+        share.setText("مشاركة");
+        share.setTextColor(WHITE);
+        share.setTextSize(13);
+        share.setGravity(Gravity.CENTER);
+        share.setBackground(round(INERT, 10));
+        share.setPadding(dp(14), dp(7), dp(14), dp(7));
+        LinearLayout.LayoutParams shareParams = new LinearLayout.LayoutParams(-2, -2);
+        shareParams.setMargins(dp(6), 0, 0, 0);
+        row.addView(share, shareParams);
+        row.addView(save, new LinearLayout.LayoutParams(-2, -2));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        share.setOnClickListener(v -> shareOutput(file, mime, text, name));
+    }
+
+    /** Writes the output where the phone keeps it: gallery for a picture, Downloads for text. */
+    private void saveOutput(File file, String mime, String text, String name) {
+        Uri saved = null;
+        if (file != null && file.isFile()) {
+            saved = mime != null && mime.startsWith("image/")
+                    ? publishImageToGallery(file, name)
+                    : publishToGallery(file);
+        } else if (text != null && !text.trim().isEmpty()) {
+            saved = publishTextToDownloads(name == null || name.isEmpty() ? "ناتج.txt" : name, text);
+        }
+        if (saved == null) {
+            status("مقدرتش أحفظ الملف على الجهاز. جرّب تاني.");
+            chatAppend("مقدرتش أحفظ الملف على الجهاز. جرّب تاني.");
+            return;
+        }
+        String where = mime != null && mime.startsWith("image/")
+                ? "الاستوديو، في مجلد Pictures/World News"
+                : (file == null ? "التنزيلات، في مجلد Download/World News" : "الاستوديو، في مجلد World News");
+        status("اتحفظ في " + where + ".");
+        chatAppend("اتحفظ على الجهاز: " + where + ".");
+    }
+
+    /** The share sheet, with the saved content uri so the other app can actually read the file. */
+    private void shareOutput(File file, String mime, String text, String name) {
+        Intent share = new Intent(Intent.ACTION_SEND);
+        if (file != null && file.isFile()) {
+            Uri uri = mime != null && mime.startsWith("image/")
+                    ? publishImageToGallery(file, name) : publishToGallery(file);
+            if (uri == null) {
+                status("مقدرتش أجهّز الملف للمشاركة. جرّب «تنزيل» الأول.");
+                return;
+            }
+            share.setType(mime == null ? "application/octet-stream" : mime);
+            share.putExtra(Intent.EXTRA_STREAM, uri);
+            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } else if (text != null && !text.trim().isEmpty()) {
+            share.setType("text/plain");
+            share.putExtra(Intent.EXTRA_TEXT, text.trim());
+        } else {
+            return;
+        }
+        startActivity(Intent.createChooser(share, "مشاركة الناتج"));
+    }
+
+    /** The picture into the phone's gallery, so it downloads to the device and not only to the chat. */
+    private Uri publishImageToGallery(File file, String name) {
+        if (file == null || !file.isFile()) return null;
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME,
+                name == null || name.isEmpty() ? file.getName() : name);
+        values.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+        values.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH,
+                Environment.DIRECTORY_PICTURES + "/World News");
+        values.put(android.provider.MediaStore.Images.Media.IS_PENDING, 1);
+        Uri target = getContentResolver().insert(
+                android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (target == null) return null;
+        try (java.io.InputStream in = new java.io.FileInputStream(file);
+             java.io.OutputStream out = getContentResolver().openOutputStream(target)) {
+            if (out == null) throw new java.io.IOException("no output stream");
+            byte[] buffer = new byte[1 << 16];
+            int read;
+            while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+        } catch (Exception error) {
+            getContentResolver().delete(target, null, null);
+            return null;
+        }
+        values.clear();
+        values.put(android.provider.MediaStore.Images.Media.IS_PENDING, 0);
+        getContentResolver().update(target, values, null, null);
+        return target;
+    }
+
+    /** A written post or script as a real file in Downloads, where he can pick it up. */
+    private Uri publishTextToDownloads(String name, String text) {
+        if (text == null || text.trim().isEmpty()) return null;
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+        values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "text/plain");
+        values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
+                Environment.DIRECTORY_DOWNLOADS + "/World News");
+        values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri target = getContentResolver().insert(
+                android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+        if (target == null) return null;
+        try (java.io.OutputStream out = getContentResolver().openOutputStream(target)) {
+            if (out == null) throw new java.io.IOException("no output stream");
+            out.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Exception error) {
+            getContentResolver().delete(target, null, null);
+            return null;
+        }
+        values.clear();
+        values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0);
+        getContentResolver().update(target, values, null, null);
+        return target;
+    }
+
     private void shareLastExport() {
         if (lastExportUri == null) {
             status("مفيش فيديو متصدّر لسه.");
@@ -5460,6 +5602,9 @@ public final class EditorActivity extends Activity {
                     thumbParams.setMargins(0, dp(4), 0, dp(6));
                     row.addView(thumb, thumbParams);
                     chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+                    // The picture he can take out of the app, not one that only lives in the chat.
+                    chatOutputActions(result, "image/jpeg", null,
+                            "صورة-" + System.currentTimeMillis() + ".jpg");
                 } else if (chatImages != null) {
                     ImageView thumb = new ImageView(this);
                     thumb.setImageURI(Uri.fromFile(result));
