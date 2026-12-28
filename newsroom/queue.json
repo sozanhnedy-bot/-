@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T04:07:54Z",
+  "updated_at": "2026-12-28T04:08:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4170,12 +4170,14 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T04:07:54Z",
+      "updated_at": "2026-12-28T04:08:55Z",
       "state": "queued",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "stage": "writer",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-28T04:09:25Z",
+      "last_error_ar": "جملة قريبة أوي من نص «عكاظ» (تشابه 20%): «أشارت مراجعة علمية صدرت عام 2025 في مجلة «Nutrition Reviews» وشملت ست دراسات بإجمالي 1542 ». لازم تتكتب من جديد بأسلوبنا.",
       "topic": {
         "title": "كرياتين",
         "primary_url": "https://www.alarabiya.net/science/2026/12/27/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D9%84%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%8A%D9%86",
@@ -4326,9 +4328,21 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام ولّد صورة الغلاف (132 كيلوبايت، كادر 1200x675) بدون نص داخلها."
+        },
+        {
+          "at": "2026-12-28T04:08:55Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-28T04:08:55Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "جملة قريبة أوي من نص «عكاظ» (تشابه 20%): «أشارت مراجعة علمية صدرت عام 2025 في مجلة «Nutrition Reviews» وشملت ست دراسات بإجمالي 1542 ». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T04:07:48Z"
+      "started_at": "2026-12-28T04:08:55Z"
     },
     {
       "request_id": "NR-20261228-0003",
