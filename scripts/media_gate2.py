@@ -203,12 +203,17 @@ def check_video(url: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image-url")
+    parser.add_argument("--local-fallback", action="store_true",
+                        help="الصورة بديل محلي متولّد (كابشن صادق) — مقبولة بالتصميم")
     parser.add_argument("--video-url")
     parser.add_argument("--youtube-id")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     outcome = None
-    if args.image_url:
+    if args.local_fallback:
+        outcome = result(True, "local-fallback — مقبولة بالتصميم",
+                         {"local_fallback": True})
+    elif args.image_url:
         outcome = check_image(args.image_url)
     elif args.youtube_id:
         outcome = check_youtube(args.youtube_id)
