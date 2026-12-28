@@ -6152,6 +6152,13 @@ public final class EditorActivity extends Activity {
             return;
         }
         final java.util.List<VideoScene> scenes = pendingVideoScenes;
+        // The plan's own words decide whether this is a religious or national occasion: the order
+        // text is gone by now, and the scenes carry the subject anyway.
+        StringBuilder planWords = new StringBuilder();
+        for (VideoScene scene : scenes) {
+            planWords.append(scene.headline).append(' ').append(scene.image).append(' ');
+        }
+        final boolean culturalOrder = isCulturalOrder(planWords.toString());
         final int seconds = pendingVideoSeconds;
         final String tone = pendingVideoTone;
         videoOrderRunning = true;
@@ -6187,7 +6194,7 @@ public final class EditorActivity extends Activity {
                     // Generation refused (the free allowance is per day and a video is six
                     // pictures), so the stock library answers next, with the scene's own words as
                     // the query and its credit line kept on the clip.
-                    String query = sceneStockQuery(scenes.get(i));
+                    String query = sceneStockQuery(scenes.get(i), culturalOrder);
                     String[] stock = fetchSceneStock(query);
                     if (stock != null) {
                         images.add(Uri.fromFile(new File(stock[0])));
@@ -6434,7 +6441,7 @@ public final class EditorActivity extends Activity {
      * العائلة» - a wrong picture is worse than no picture, so a cultural scene asks for its own
      * place and people first. Anything else falls back to the description the plan came with.
      */
-    private static String sceneStockQuery(VideoScene scene) {
+    private static String sceneStockQuery(VideoScene scene, boolean cultural) {
         String head = scene == null || scene.headline == null ? "" : scene.headline;
         String mapped = null;
         if (head.contains("عائلة") || head.contains("لمة") || head.contains("لمّة") || head.contains("أسرة")) {
@@ -6449,13 +6456,34 @@ public final class EditorActivity extends Activity {
             mapped = "mosque minaret egypt";
         } else if (head.contains("صلاة") || head.contains("مسجد") || head.contains("جامع")) {
             mapped = "mosque egypt courtyard";
-        } else if (head.contains("فانوس") || head.contains("زينة") || head.contains("زينة") || head.contains("استقبال")) {
+        } else if (head.contains("فانوس") || head.contains("زينة") || head.contains("استقبال")) {
             mapped = "eid lanterns egypt";
+        } else if (head.contains("هلال") || head.contains("رؤية")) {
+            mapped = "crescent moon night sky";
+        } else if (head.contains("صائم") || head.contains("صيام") || head.contains("إفطار") || head.contains("سحور")) {
+            mapped = "iftar table ramadan food";
+        } else if (head.contains("رحم") || head.contains("أقارب") || head.contains("زيارة")) {
+            mapped = "egyptian family visiting home";
+        } else if (head.contains("فرحة") || head.contains("بهجة") || head.contains("احتفال")) {
+            mapped = "eid celebration egypt street";
+        } else if (head.contains("ختام") || head.contains("نهاية")) {
+            mapped = "eid lanterns night cairo";
         }
         if (mapped != null) return mapped;
+        // A cultural scene with no matching words gets no picture at all: the designed field is
+        // cleaner than a photograph of the wrong people in the wrong country.
+        if (cultural) return null;
         String image = scene == null || scene.image == null ? "" : scene.image.trim();
         if (image.matches(".*[A-Za-z].*")) return image;
         return head;
+    }
+
+    /** An order about a religious or national occasion: its pictures have to be of that place. */
+    private static boolean isCulturalOrder(String text) {
+        if (text == null) return false;
+        return text.contains("عيد") || text.contains("رمضان") || text.contains("فطر")
+                || text.contains("أضحى") || text.contains("حج") || text.contains("مولد")
+                || text.contains("مصر") || text.contains("مصري");
     }
 
     /** «Photo by X on Pixabay» in the words and the script he reads: «الصورة: X — Pixabay». */
