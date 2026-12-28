@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:45:23Z",
+  "updated_at": "2026-12-28T14:16:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4976,8 +4976,8 @@
     {
       "request_id": "NR-20261228-0005",
       "created_at": "2026-12-28T13:08:12Z",
-      "updated_at": "2026-12-28T13:45:22Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T14:16:36Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -5149,18 +5149,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "مصادر غير كافية للكتابة: الحقائق التفصيلية غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-28T14:16:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T13:45:14Z"
+      "started_at": "2026-12-28T14:16:36Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T20:16:56Z",
-      "robot": "coordinator",
-      "status": "beat_start",
-      "reason_ar": "النبضة 1 بدأت في الجولة الطويلة."
-    },
     {
       "at": "2026-12-27T20:16:58Z",
       "robot": "coordinator",
@@ -6486,6 +6486,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-28T14:16:36Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261228-0005 (المرحلة writer).",
+      "request_id": "NR-20261228-0005"
     }
   ]
 }
