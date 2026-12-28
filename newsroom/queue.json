@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T04:30:05Z",
+  "updated_at": "2026-12-28T05:14:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -2700,9 +2700,9 @@
     {
       "request_id": "NR-20261227-0009",
       "created_at": "2026-12-27T15:41:27Z",
-      "updated_at": "2026-12-28T04:00:00Z",
-      "state": "queued",
-      "stage": "publisher",
+      "updated_at": "2026-12-28T05:14:25Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -2783,7 +2783,14 @@
         "has_burned_text": false,
         "generated_at": "2026-12-27T21:55:02Z"
       },
-      "publication": null,
+      "publication": {
+        "id": "3623218506517509856",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_616.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2026-12-28T06:03:26+02:00"
+      },
       "events": [
         {
           "at": "2026-12-27T15:41:27Z",
@@ -2958,6 +2965,12 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "فحص المحرر الكامل (تشابه/أرقام/اقتباس/ملكية صورة/مصادر/تكرار) عدّى محليًا على نسخة origin/main — تقدّم للناشر."
+        },
+        {
+          "at": "2026-12-28T05:14:25Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "البوست حي على blog-post_616 (نُشر 06:03 EAT) واتعدّل هيكله للخمسة أقسام 06:35 — سُجّل done لمنع نشر مكرر."
         }
       ],
       "started_at": "2026-12-27T21:55:08Z",
@@ -5653,6 +5666,12 @@
       "robot": "editor",
       "status": "queued",
       "reason_ar": "NR-20261228-0002: إعادة صياغة بشرية للفقرة العلمية بعد رفض النقل الحرفي، والفحوص عدّت."
+    },
+    {
+      "at": "2026-12-28T05:14:25Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "تسجيل NR-20261227-0009 done بعد ما البوست اتنشر واتعدّل هيكله."
     }
   ]
 }
