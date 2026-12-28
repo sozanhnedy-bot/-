@@ -169,6 +169,123 @@ def check_numbers(item: dict) -> None:
                     target_stage=common.STAGE_WRITER)
 
 
+AR_UNITS = {
+    "واحد": 1, "واحدة": 1, "اثنان": 2, "اثنين": 2, "اثنتان": 2, "اثنتين": 2,
+    "ثلاثة": 3, "ثلاث": 3, "أربعة": 4, "أربع": 4, "خمسة": 5, "خمس": 5,
+    "ستة": 6, "ست": 6, "سبعة": 7, "سبع": 7, "ثمانية": 8, "ثماني": 8,
+    "تسعة": 9, "تسع": 9, "عشرة": 10, "عشر": 10,
+}
+AR_ORDINALS = {
+    "أولى": 1, "اولى": 1, "حادية": 1, "ثانية": 2, "ثالثة": 3, "رابعة": 4,
+    "خامسة": 5, "سادسة": 6, "سابعة": 7, "ثامنة": 8, "تاسعة": 9, "عاشرة": 10,
+}
+AR_TENS = {
+    "عشرون": 20, "عشرين": 20, "ثلاثون": 30, "ثلاثين": 30, "أربعون": 40, "أربعين": 40,
+    "خمسون": 50, "خمسين": 50, "ستون": 60, "ستين": 60, "سبعون": 70, "سبعين": 70,
+    "ثمانون": 80, "ثمانين": 80, "تسعون": 90, "تسعين": 90,
+}
+AR_HUNDREDS = {
+    "مئة": 100, "مائة": 100, "مية": 100, "مئتان": 200, "مائتان": 200,
+    "مئتين": 200, "ميتين": 200, "ثلاثمئة": 300, "ثلاثمائة": 300,
+    "أربعمئة": 400, "أربعمائة": 400, "خمسمئة": 500, "خمسمائة": 500,
+    "ستمئة": 600, "ستمائة": 600, "سبعمئة": 700, "سبعمائة": 700,
+    "ثمانمئة": 800, "ثمانمائة": 800, "تسعمئة": 900, "تسعمائة": 900,
+}
+AR_THOUSANDS = {
+    "ألف": 1000, "الف": 1000, "ألفان": 2000, "ألفين": 2000,
+    "مليون": 1000000, "مليونان": 2000000, "مليونين": 2000000,
+}
+# كلمات مبهمة أو جَمعية: «عشرات» و«مئات» و«آلاف» مش عدد محدد، فمش بنفحصها.
+AR_VAGUE = {"عشرات", "مئات", "آلاف", "الاف", "ملايين"}
+AR_MIN_CHECKED = 3
+
+
+def _ar_clean(word: str) -> str:
+    word = common.strip_diacritics(word) if hasattr(common, "strip_diacritics") else word
+    for mark in ("\u064b", "\u064c", "\u064d", "\u064e", "\u064f", "\u0650",
+                 "\u0651", "\u0652", "\u0670", "\u0640"):
+        word = word.replace(mark, "")
+    return word.strip("\u060c\u061b.,:;!?\"'«»()[]")
+
+
+def _ar_value(word: str) -> int | None:
+    """قيمة كلمة عدد عربية واحدة، مع تجريد «ال» و«و» البادئة."""
+    word = _ar_clean(word)
+    if not word or word in AR_VAGUE:
+        return None
+    candidates = [word]
+    if word.startswith("و") and len(word) > 2:
+        candidates.append(word[1:])
+    for candidate in list(candidates):
+        if candidate.startswith("ال") and len(candidate) > 3:
+            candidates.append(candidate[2:])
+    for candidate in candidates:
+        for table in (AR_UNITS, AR_ORDINALS, AR_TENS, AR_HUNDREDS, AR_THOUSANDS):
+            if candidate in table:
+                return table[candidate]
+    return None
+
+
+def written_numbers(text: str) -> dict[int, str]:
+    """الأعداد المكتوبة بالحروف في نص: {القيمة: أول صيغة ظهرت بها}.
+
+    بيفهم «خمسة وعشرين» = 25 و«الخامسة والستين» = 65، وبيتجاهل الكلمات الجمعية
+    زي «عشرات» و«مئات» لأنها مش عدد محدد.
+    """
+    tokens = [token for token in re.split(r"\s+", str(text or "")) if token]
+    found: dict[int, str] = {}
+    index = 0
+    while index < len(tokens):
+        value = _ar_value(tokens[index])
+        if value is None:
+            index += 1
+            continue
+        phrase = tokens[index]
+        total = value
+        cursor = index + 1
+        # التركيب: وحدة + عشرات/مئات/آلاف  («خمسة وعشرين» / «الخامسة والستين»)
+        while cursor < len(tokens) and tokens[cursor].startswith("و"):
+            nxt = _ar_value(tokens[cursor])
+            if nxt is None or nxt < 10 or total >= 100:
+                break
+            total += nxt
+            phrase += " " + tokens[cursor]
+            cursor += 1
+        if not (phrase.startswith("و") and cursor == index + 1):
+            found.setdefault(total, phrase)
+        index = cursor
+    return found
+
+
+def check_written_numbers(item: dict, sources: list[dict] | None = None) -> None:
+    """الأعداد المكتوبة بالحروف لازم تكون من المصدر كمان، مش الأرقام بس.
+
+    الحادثة: «فوق سن الخامسة والستين» اتحوّلت في بوست منشور لـ«الخامسة والخميس»،
+    وفحص الأرقام ما شافهاش لأنها كلمات.
+    """
+    article = item.get("article") or {}
+    sources = sources if sources is not None else load_source_texts(str(item.get("request_id")))
+    if not sources:
+        return
+    known: set[int] = set()
+    for source in sources:
+        text = plain_text(source.get("text") or "")
+        known |= set(written_numbers(text))
+        for raw in numbers_of(text):
+            try:
+                known.add(int(float(raw)))
+            except ValueError:
+                continue
+    for sentence in all_sentences(article.get("html")):
+        for value, phrase in written_numbers(sentence).items():
+            if value < AR_MIN_CHECKED or value in known:
+                continue
+            raise common.Rejection(
+                f"عدد مكتوب بالحروف مش موجود في نصوص المصادر: «{phrase}» (= {value}) "
+                f"في «{sentence[:90]}». الأعداد لازم تفضل زي المصدر.",
+                target_stage=common.STAGE_WRITER)
+
+
 def check_quotes(item: dict) -> None:
     """الاقتباس الحرفي: بين علامتي تنصيص، مع اسم المصدر، وبحد أقصى سطر قصير.
 
@@ -301,6 +418,7 @@ def check(queue: dict, item: dict) -> None:
     check_image_ownership(item)
     check_similarity(item)
     check_numbers(item)
+    check_written_numbers(item)
     check_quotes(item)
 
 
