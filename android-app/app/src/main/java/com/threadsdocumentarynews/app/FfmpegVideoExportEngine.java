@@ -653,7 +653,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             RectF brand = new RectF(card.brandLeft, card.brandTop, card.brandRight, card.brandBottom);
             shape.setColor(palette.softPanel);
             canvas.drawRoundRect(brand, shortSide * 0.018f, shortSide * 0.018f, shape);
-            drawText(canvas, "WORLD NEWS  •  أخبار العالم", brand.left, brand.centerY() - card.brandSize * 0.62f,
+            drawText(canvas, "عين الخبر  •  AIN AL KHABAR", brand.left, brand.centerY() - card.brandSize * 0.62f,
                     brand.width(), card.brandSize, 1, palette.ink);
 
             RectF photo = new RectF(card.photoLeft, card.photoTop, card.photoRight, card.photoBottom);
@@ -687,7 +687,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             text.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
             text.setTextAlign(Paint.Align.LEFT);
             String ticker = request.getTicker().trim().isEmpty() ? "آخر التطورات" : request.getTicker().trim();
-            String moving = ticker + "   •   WORLD NEWS   •   ";
+            String moving = ticker + "   •   عين الخبر   •   ";
             float textWidth = text.measureText(moving);
             float period = textWidth + card.tickerGap;
             float offset = VideoTransitionMath.tickerOffset((long) (timeSeconds * 1_000_000L), period, shortSide * 0.09f);

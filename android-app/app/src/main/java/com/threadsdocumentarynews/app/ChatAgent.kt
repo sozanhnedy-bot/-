@@ -52,8 +52,13 @@ ${'$'}AGENTS
 """
 
     private const val SKILL_RULES = """
-قبل ما تنادي وكيل، حمّل مهارته بـ load_skill لو محتاج تفاصيلها. المهارات المتاحة:
+المهارات المتاحة (معرّف · امتى تستخدمها · أهم خطواتها):
 ${'$'}SKILLS
+
+قبل أي شغل: اختار المهارة اللي تناسب الطلب من الفهرس ده ونادي load_skill بمعرّفها،
+وبعدها نفّذ خطواتها بالوكلاء. متسألش المستخدم «تحب أعمل إيه» — اختار انت.
+لو مفيش مهارة مناسبة في الفهرس، قول كده في سطر واحد بصراحة، وكمّل بالوكيل العام،
+ومتخترعش مهارة ولا تدّعي إن فيه مهارة مش موجودة.
 """
 
     /**
@@ -66,23 +71,81 @@ ${'$'}SKILLS
             if (!FirebaseAiSetup.initialize(context.applicationContext)) {
                 throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
             }
-            val prompt = buildString {
+            val closest = SkillIndex.search(context, order, 8)
+            val skillLines = buildString {
+                val local = Skills.index(context)
+                if (local.isNotEmpty()) {
+                    append("مهارات التطبيق:\n").append(local)
+                }
+                if (closest.isNotEmpty()) {
+                    append("\nأقرب مهارات من فهرس الـ391 لطلب المستخدم:\n")
+                    for (entry in closest) {
+                        append("- ").append(entry.id).append(" · ").append(entry.cat)
+                            .append(" · امتى: ").append(entry.whenTo)
+                        if (entry.steps.isNotEmpty()) append(" · خطواتها: ").append(entry.steps.joinToString(" / "))
+                        append('\n')
+                    }
+                } else {
+                    append("\nمفيش مهارة في الفهرس تطابق طلبه — قول ده بصراحة في سطر، وكمّل ببرومبت الوكيل العام.\n")
+                }
+            }
+            val base = buildString {
                 append(HOUSE_RULES.replace("${'$'}AGENTS", Agents.table()))
-                append(SKILL_RULES.replace("${'$'}SKILLS", Skills.index(context).ifEmpty { "- مفيش مهارات متاحة\n" }))
+                append(SKILL_RULES.replace("${'$'}SKILLS", skillLines.ifEmpty { "- مفيش مهارات متاحة\n" }))
                 if (history.isNotEmpty()) {
                     append("\nآخر كلام في الشات:\n")
                     for (line in history.takeLast(8)) append("- ").append(line).append('\n')
                 }
                 append("\nطلب المستخدم دلوقتي: ").append(order)
             }
-            val response = model().generateContent(prompt)
-            val calls = ArrayList<Call>()
-            for (part in response.functionCalls) {
-                val call = readCall(part)
-                if (call != null) calls.add(call)
+            // The order, the skill it picked, that skill's steps, then the work. The first answer
+            // is often only «load_skill»: the second turn carries the body of what it chose, so the
+            // steps are in front of the model while it decides which agents to call.
+            val loaded = LinkedHashMap<String, String>()
+            var turn = ask(base)
+            var rounds = 0
+            while (rounds < 2 && turn.calls.isNotEmpty() && turn.calls.all { it.name == "load_skill" }) {
+                var found = false
+                for (call in turn.calls) {
+                    val name = call.args["name"].orEmpty().trim()
+                    val localBody = Skills.body(context, name)
+                    val entry = if (localBody == null) SkillIndex.byId(context, name) else null
+                    val body = localBody ?: (if (entry != null) SkillIndex.body(entry) else null)
+                    if (body != null) {
+                        loaded[name.lowercase()] = body
+                        found = true
+                    }
+                }
+                if (!found) break
+                val withSkills = buildString {
+                    append(base)
+                    append("\n\nالمهارات اللي اخترتها (طبّق خطواتها حرفيًا):\n")
+                    for ((name, body) in loaded) append("\n# ").append(name).append('\n').append(body).append('\n')
+                }
+                val next = ask(withSkills)
+                if (next.calls.isEmpty()) {
+                    turn = next
+                    break
+                }
+                turn = next
+                rounds++
             }
-            Turn(response.text?.trim().orEmpty(), calls)
+            val named = ArrayList<Call>()
+            for (name in loaded.keys) named.add(Call("load_skill", mapOf("name" to name)))
+            named.addAll(turn.calls)
+            Turn(turn.text, named)
         }
+    }
+
+    /** One model call: the text it answered and the calls it asked for. */
+    private suspend fun ask(prompt: String): Turn {
+        val response = model().generateContent(prompt)
+        val calls = ArrayList<Call>()
+        for (part in response.functionCalls) {
+            val call = readCall(part)
+            if (call != null) calls.add(call)
+        }
+        return Turn(response.text?.trim().orEmpty(), calls)
     }
 
     /** The agent's own standing prompt, so the work is done under its rules and not the desk's. */

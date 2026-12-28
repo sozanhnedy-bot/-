@@ -12,7 +12,7 @@ import java.io.File
  */
 object Skills {
 
-    data class Skill(val name: String, val whenTo: String, val body: String)
+    data class Skill(val name: String, val whenTo: String, val steps: String, val body: String)
 
     private const val DIR = "skills"
 
@@ -53,7 +53,8 @@ object Skills {
         val text = StringBuilder()
         for (skill in skills) {
             text.append("- ").append(skill.name)
-            if (skill.whenTo.isNotEmpty()) text.append(" (").append(skill.whenTo).append(')')
+            if (skill.whenTo.isNotEmpty()) text.append(" · امتى: ").append(skill.whenTo)
+            if (skill.steps.isNotEmpty()) text.append(" · خطواتها: ").append(skill.steps)
             text.append('\n')
         }
         return text.toString()
@@ -92,6 +93,7 @@ object Skills {
     private fun parse(name: String, text: String): Skill? {
         var realName = name
         var whenTo = ""
+        var steps = ""
         val body = StringBuilder()
         var inHeader = true
         for (rawLine in text.lines()) {
@@ -104,12 +106,16 @@ object Skills {
                 whenTo = line.substringAfter("when:").trim()
                 continue
             }
+            if (inHeader && line.startsWith("steps:")) {
+                steps = line.substringAfter("steps:").trim()
+                continue
+            }
             if (inHeader && line.isBlank()) continue
             inHeader = false
             body.append(line).append('\n')
         }
         val content = body.toString().trim()
         if (content.isEmpty()) return null
-        return Skill(realName, whenTo, content)
+        return Skill(realName, whenTo, steps, content)
     }
 }
