@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:50:41Z",
+  "updated_at": "2026-12-28T05:50:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4140,9 +4140,9 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T05:50:41Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-28T05:50:44Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 2
       },
@@ -4223,9 +4223,32 @@
         "alt": "دراسات حديثة تكشف فوائد محتملة للكرياتين في دعم الذاكرة وطاقة الدماغ",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-28T05:50:31Z"
+        "generated_at": "2026-12-28T05:50:31Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-28T05:50:43Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0002.jpg",
+          "script": "scripts/media_gate2.py",
+          "fallback_from": "tools/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "3901755778030359396",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_610.html",
+        "labels": [
+          "صحة"
+        ],
+        "published_at": "2026-12-28T07:50:44+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0002.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-28T00:36:45Z",
@@ -4346,9 +4369,23 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-28T05:50:44Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_610.html"
         }
       ],
-      "started_at": "2026-12-28T05:50:41Z"
+      "started_at": "2026-12-28T05:50:43Z",
+      "blog_check": {
+        "checked_at": "2026-12-28T05:50:43Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.27,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "request_id": "NR-20261228-0003",
@@ -4541,12 +4578,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T03:55:10Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T04:20:55Z",
       "robot": "radar",
@@ -5842,6 +5873,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261228-0002 (المرحلة publisher).",
+      "request_id": "NR-20261228-0002"
+    },
+    {
+      "at": "2026-12-28T05:50:44Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261228-0002 على البلوجر.",
       "request_id": "NR-20261228-0002"
     }
   ]
