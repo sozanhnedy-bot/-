@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:37:13Z",
+  "updated_at": "2026-12-28T13:08:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4972,21 +4972,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261228-0005",
+      "created_at": "2026-12-28T13:08:12Z",
+      "updated_at": "2026-12-28T13:08:12Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "مطار دمشق بديل محتمل لـ\"رفيق الحريري\".. هل يتكرر سيناريو 2006؟",
+        "primary_url": "https://www.almasryalyoum.com/news/details/4450735",
+        "primary_source": "المصري اليوم",
+        "category": "arab",
+        "published_at": "2026-12-28T12:50:00Z",
+        "sources": [
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4450735",
+            "summary": "المطارات المصرية تعمم إلغاء كارت الجوازات الورقي للمسافرين المصريين في 13 مطارًا دوليًا",
+            "published_at": "2026-12-28T12:50:00Z"
+          },
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/28/%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%83%D8%A7%D8%B1%D8%AA-%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-13-%D9%85%D8%B7%D8%A7%D8%B1%D8%A7-%D8%AA%D8%A8%D8%AF%D8%A7-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D9%84%D9%85%D9%86%D8%B9-%D8%A7%D9%84%D8%AA%D9%83%D8%AF%D8%B3",
+            "summary": "نهاية الكارت الورقي للمصريين.. 13 مطاراً تبدأ التنفيذ لمنع التكدس",
+            "published_at": "2026-12-28T12:50:00Z"
+          },
+          {
+            "name": "الوطن",
+            "url": "https://www.elwatannews.com/news/details/8424415",
+            "summary": "تسهيلات جديدة لدخول السائحين إلى مصر.. تفاصيل منظومة QR Code",
+            "published_at": "2026-12-28T12:50:00Z"
+          }
+        ],
+        "cluster_size": 4,
+        "source_mode": "trend",
+        "trend": {
+          "title": "مطار",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-28T12:50:00Z"
+        },
+        "picked_at": "2026-12-28T13:08:12Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T13:08:12Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «مطار» (ترتيب 1 في google_trends_eg، ظهر 2026-12-28T12:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T14:55:33Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "آخر نشر قبل 0.4 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
-    },
-    {
-      "at": "2026-12-27T14:55:36Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T15:21:26Z",
       "robot": "radar",
@@ -6299,6 +6346,19 @@
       "robot": "coordinator",
       "status": "failure",
       "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+    },
+    {
+      "at": "2026-12-28T13:08:09Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-28T13:08:12Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0005: الرادار طلب خبرًا من ترند «مطار» (ترتيب 1 في google_trends_eg، ظهر 2026-12-28T12:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0005"
     }
   ]
 }
