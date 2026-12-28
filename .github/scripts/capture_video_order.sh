@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+# Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
+# «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
+set -uo pipefail
+
+( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
+WATCHDOG=$!
+exec > >(tee /tmp/video-order-report.txt) 2>&1
+publish_report() {
+  sleep 1
+  mkdir -p docs/screenshots
+  cp /tmp/video-order-report.txt docs/screenshots/video-order-report.txt 2>/dev/null || true
+}
+trap 'kill "$WATCHDOG" 2>/dev/null || true; publish_report' EXIT
+
+cat > /tmp/texts.py <<'TEXTS'
+import xml.etree.ElementTree as ET, sys
+try:
+    root = ET.parse('/tmp/ui.xml').getroot()
+except Exception:
+    sys.exit(0)
+for node in root.iter('node'):
+    text = (node.get('text') or '').strip()
+    if text:
+        print(text)
+TEXTS
+
+APK="android-app/app/build/outputs/apk/release/app-release.apk"
+LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
+FINDER_ALL='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null'
+FAILED=0
+
+shoot() {
+  local name="$1" attempt
+  for attempt in 1 2 3 4 5; do
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+    if adb exec-out screencap -p > "$name" 2>/dev/null && [ -s "$name" ]; then
+      echo "captured $name on attempt $attempt ($(wc -c < "$name") bytes)"
+      return 0
+    fi
+    timeout 30 adb wait-for-device || true
+    sleep 5
+  done
+  echo "::error::could not capture $name"
+  return 1
+}
+
+dump_ui() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+}
+texts() { dump_ui; python3 /tmp/texts.py 2>/dev/null; }
+
+wait_activity() {
+  local want="$1" i
+  for i in $(seq 1 30); do
+    if adb shell dumpsys activity activities 2>/dev/null | grep -qE "(mResumedActivity|topResumedActivity).*$want"; then
+      echo "in front: $want"
+      return 0
+    fi
+    sleep 1
+  done
+  echo "::warning::$want never came to the front"
+  return 1
+}
+
+timeout 90 adb wait-for-device || true
+adb install -r "$APK" || { echo "::error::the APK did not install"; exit 1; }
+adb shell settings put global hide_error_dialogs 1 || true
+for perm in android.permission.READ_MEDIA_VIDEO android.permission.READ_MEDIA_IMAGES android.permission.RECORD_AUDIO; do
+  adb shell pm grant com.worldnews.newsapp "$perm" 2>/dev/null || echo "could not grant $perm"
+done
+
+adb shell wm size 1080x2400 || true
+adb shell wm density 420 || true
+adb shell settings put system font_scale 1.0 || true
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+
+BEFORE=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
+echo "--- exports before the order ---"
+echo "${BEFORE:-none}"
+
+# ---- his own words, one quoted word group, exactly as he said them ----
+echo "--- the order, in his words ---"
+adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك'" || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+sleep 15
+shoot shot-video-order-1-plan.png || FAILED=1
+cp shot-video-order-1-plan.png docs/screenshots/video-order-1-plan.png 2>/dev/null || true
+echo "--- what the chat answered ---"
+texts 2>/dev/null | head -45 || true
+adb logcat -d -s WorldNewsEditor | grep -E "chat order|video order|scene|render|export" | tail -25 || true
+
+# ---- wait for the file the app writes, and watch it happen ----
+EXPORT=""
+for i in $(seq 1 60); do
+  NOW=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
+  NEW=$(comm -13 <(printf '%s\n' "$BEFORE" | sort) <(printf '%s\n' "$NOW" | sort) 2>/dev/null | head -1)
+  if [ -n "${NEW:-}" ]; then
+    EXPORT="$NEW"
+    echo "the export appeared on attempt $i (about $((i*10))s): $EXPORT"
+    break
+  fi
+  if [ $((i % 6)) -eq 0 ]; then
+    echo "still waiting after $((i*10))s"
+    texts 2>/dev/null | tail -8 || true
+    adb logcat -d -s WorldNewsEditor | grep -E "video order|scene|render|export|ffmpeg" | tail -6 || true
+  fi
+  sleep 10
+done
+
+if [ -z "$EXPORT" ]; then
+  echo "::error::the video order wrote no file at all"
+  shoot shot-video-order-2-nofile.png || true
+  cp shot-video-order-2-nofile.png docs/screenshots/video-order-2-nofile.png 2>/dev/null || true
+  texts 2>/dev/null | head -30 || true
+  adb logcat -d -s WorldNewsEditor | tail -40 || true
+  exit 1
+fi
+
+adb pull "$EXPORT" video-order.mp4 >/dev/null 2>&1 || true
+if [ ! -s video-order.mp4 ]; then
+  echo "::error::the export could not be pulled off the device"
+  exit 1
+fi
+cp video-order.mp4 docs/screenshots/video-order.mp4
+echo "--- what the file is ---"
+ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames \
+  -of default=nw=1 video-order.mp4 || true
+echo "--- black stretches (0.5s or longer) ---"
+ffmpeg -v error -i video-order.mp4 -vf blackdetect=d=0.5:pix_th=0.10 -f null - 2>&1 | head -20 || true
+
+# Six frames out of the file itself: the proof is the picture, not the byte count.
+DUR=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 video-order.mp4 2>/dev/null | head -1)
+echo "duration: ${DUR:-unknown}"
+for i in 1 2 3 4 5 6; do
+  T=$(python3 -c "
+d=float('${DUR:-10}' or 10)
+print(max(0.2, d*($i-0.5)/6.0))" 2>/dev/null || echo "$i")
+  ffmpeg -v error -ss "$T" -i video-order.mp4 -frames:v 1 "video-frame-$i.png" -y >/dev/null 2>&1 || true
+  if [ -s "video-frame-$i.png" ]; then
+    cp "video-frame-$i.png" "docs/screenshots/video-order-frame-$i.png"
+    echo "published video-order-frame-$i.png at ${T}s ($(wc -c < video-frame-$i.png) bytes)"
+  fi
+done
+echo "--- what the file is on the device ---"
+echo "$EXPORT"
+echo "--- the app's own last words ---"
+adb logcat -d -s WorldNewsEditor | tail -30 || true
+
+cp /tmp/video-order-report.txt docs/screenshots/video-order-report.txt 2>/dev/null || true
+if [ "$FAILED" -ne 0 ]; then
+  echo "::error::the order did not reach the editor; the shots above are the evidence"
+  exit 1
+fi
+echo "the order produced a file and its frames are published"
