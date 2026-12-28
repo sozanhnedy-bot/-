@@ -253,7 +253,7 @@ STOP_AR = set("""في من على عن إلى الي مع هذا هذه ذلك �
 def _norm_ar(text):
     t = AR_DIAC.sub('', text or '')
     t = ''.join(AR_MAP.get(ch, ch) for ch in t)
-    t = re.sub('[^\w\u0600-\u06FF]+', ' ', t)
+    t = re.sub(r'[^\w\u0600-\u06FF]+', ' ', t)
     return t.lower()
 
 
