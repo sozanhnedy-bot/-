@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 11: the scene renderer - frames drawn in the app, text word by word, picture uncovered.
+# Run 12: same renderer, ffmpeg called with arguments only (no binary name).
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
