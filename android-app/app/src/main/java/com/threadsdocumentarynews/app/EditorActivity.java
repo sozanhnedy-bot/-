@@ -2247,6 +2247,32 @@ public final class EditorActivity extends Activity {
         }
     }
 
+    /**
+     * One local read of the order, then the tool runs on the original sentence.
+     *
+     * Nothing here asks the model which tool to use. A picture order becomes a picture, a post
+     * order becomes a written post, a video order becomes a rendered file, and a sentence that
+     * asks for nothing to be made is answered in words by the desk.
+     */
+    private void dispatchOrder(final String text) {
+        final String kind = OrderClassifier.kind(text);
+        android.util.Log.i("WorldNewsEditor", "order kind: " + kind + " text=" + text);
+        if (OrderClassifier.CHAT.equals(kind)) {
+            // A verb with no kind is the one case the app cannot settle alone, so it asks once
+            // instead of guessing at his expense.
+            if (namesAction(text)) {
+                chatAppend("أعملها إزاي: بوست، صورة، سكريبت، ولا فيديو؟");
+                status("قولي النوع وأنا أنفّذ.");
+                return;
+            }
+            runAgent(text);
+            return;
+        }
+        final int[] ratio = ratioIn(text);
+        final int seconds = secondsIn(text);
+        runOrder(new ChatOrder(kind, text, ratio[0], ratio[1], seconds, null, null));
+    }
+
     private void routeChat(String raw) {
         String text = raw == null ? "" : raw.trim();
         if (text.isEmpty()) {
@@ -2261,9 +2287,10 @@ public final class EditorActivity extends Activity {
             handlePlanReply(text);
             return;
         }
-        // Everything else goes to the desk. There is no verb list here any more: the sentence goes
-        // as it is, and the agents it names are the action.
-        runAgent(text);
+        // The app decides what the sentence is asking for; the model only writes the words that go
+        // inside it. A model asked to choose the tool is a model that answers «تمام، إحنا جاهزين»
+        // to a video order.
+        dispatchOrder(text);
     }
 
     /**
@@ -5321,18 +5348,21 @@ public final class EditorActivity extends Activity {
             status("اكتب وصف الصورة الأول.");
             return;
         }
-        final String english = englishForImage(text);
+        String english = englishForImage(text);
         if (english.isEmpty()) {
             final String refusal = imageRewriteRefusal;
             if (refusal != null && !refusal.isEmpty()) {
+                // A refusal is an answer, and it is said as it came. Nothing is put on the timeline
+                // in the picture's place.
                 String line = "الموديل رفض الوصف، وقال: " + refusal;
                 status(line);
                 chatAppend(line);
-            } else {
-                status("مش قادر أحوّل الوصف للإنجليزي، والصور محتاجة وصف إنجليزي.");
-                chatAppend("مش قادر أحوّل الوصف للإنجليزي دلوقتي. جرّب تاني، أو اكتب الوصف بالإنجليزي.");
+                return;
             }
-            return;
+            // The model said nothing usable. The order still runs: the sentence goes to the worker
+            // as it is rather than turning a picture order into a question.
+            english = text;
+            android.util.Log.i("WorldNewsEditor", "image prompt: model silent, sending the order as it is");
         }
         chatAppend("الوصف اللي راح للموديل: " + english);
         status("بجيب الصورة…");
@@ -5459,6 +5489,8 @@ public final class EditorActivity extends Activity {
     private String pendingVideoTopic;
     private int pendingVideoSeconds = 30;
     private String pendingVideoTone = "normal";
+    /** A video order renders as soon as its script is written; an edit still waits for «تمام». */
+    private boolean videoAutoRender;
 
     /** One scene of a video order: what the card says, and what the picture shows. */
     private static final class VideoScene {
@@ -5486,6 +5518,7 @@ public final class EditorActivity extends Activity {
         final String tone = (lower.contains("سريع") || lower.contains("fast")) ? "fast"
                 : (lower.contains("هادي") || lower.contains("هادئ") || lower.contains("calm")) ? "calm" : "normal";
         videoOrderRunning = true;
+        videoAutoRender = true;
         pendingVideoScenes = null;
         pendingVideoPlanJson = null;
         pendingVideoSeconds = seconds;
@@ -5543,8 +5576,15 @@ public final class EditorActivity extends Activity {
         text.append("\n\nتمام أرندر، أو عدّل بكلامك: «خلّيها ٣٠ ثانية»، «شيل المشهد التاني»، «ابدأ بسطر كود».");
         chatAppend("الكاتب: خلّص السكريبت (" + scenes.size() + " مشاهد).");
         addScriptCard(scenes);
-        status("السكريبت جاهز. قولي «تمام» وأرندر.");
         android.util.Log.i("WorldNewsEditor", "video script ready: scenes=" + scenes.size() + " seconds=" + seconds);
+        // The order is the approval. He asked for a video, so the video is rendered - waiting for
+        // «تمام» was the step that turned an order into a conversation.
+        if (videoAutoRender) {
+            videoAutoRender = false;
+            renderPendingPlan();
+        } else {
+            status("السكريبت جاهز. قولي «تمام» وأرندر.");
+        }
     }
 
     /** His next line after the script: approval, or an edit the model applies to the same plan. */
@@ -5568,6 +5608,7 @@ public final class EditorActivity extends Activity {
         final String instruction = text;
         final String currentPlan = pendingVideoPlanJson;
         videoOrderRunning = true;
+        videoAutoRender = false;
         pendingVideoSeconds = seconds;
         pendingVideoTone = tone;
         chatAppend("بعدّل السكريبت…");
