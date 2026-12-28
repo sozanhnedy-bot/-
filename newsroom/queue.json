@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:36:41Z",
+  "updated_at": "2026-12-28T00:36:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3957,6 +3957,65 @@
         }
       ],
       "started_at": "2026-12-28T00:12:32Z"
+    },
+    {
+      "request_id": "NR-20261228-0002",
+      "created_at": "2026-12-28T00:36:45Z",
+      "updated_at": "2026-12-28T00:36:45Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "كرياتين",
+        "primary_url": "https://www.alarabiya.net/science/2026/12/27/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D9%84%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%8A%D9%86",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-27T20:50:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/science/2026/12/27/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D9%84%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%8A%D9%86",
+            "summary": "مكمل شهير قد يحسن الذاكرة ويقوي العضلات دون ممارسة الرياضة",
+            "published_at": "2026-12-27T20:50:00Z"
+          },
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/variety/na/2282730",
+            "summary": "هل يصبح الكرياتين سلاحاً جديداً لمقاومة النسيان؟",
+            "published_at": "2026-12-27T20:50:00Z"
+          },
+          {
+            "name": "https://capsulah.com/",
+            "url": "https://capsulah.com/n/KtJ4Uwx",
+            "summary": "ليس لصحة العضلات فقط.. الكرياتين يعزز طاقة الدماغ ويساعد في مقاومة آثار السهر والإجهاد الذهني",
+            "published_at": "2026-12-27T20:50:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "كرياتين",
+          "rank": 6,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-27T20:50:00Z"
+        },
+        "picked_at": "2026-12-28T00:36:45Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T00:36:45Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «كرياتين» (ترتيب 6 في google_trends_sa، ظهر 2026-12-27T20:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
@@ -5150,6 +5209,19 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 9 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-28T00:36:43Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-28T00:36:45Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0002: الرادار طلب خبرًا من ترند «كرياتين» (ترتيب 6 في google_trends_sa، ظهر 2026-12-27T20:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0002"
     }
   ]
 }
