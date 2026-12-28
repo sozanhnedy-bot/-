@@ -14,7 +14,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: newsroom
+  group: newsroom-illustrator
   cancel-in-progress: false
 
 jobs:

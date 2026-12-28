@@ -14,7 +14,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: newsroom
+  group: newsroom-editor
   cancel-in-progress: false
 
 jobs:
