@@ -993,6 +993,24 @@ else
  echo "::warning::the order case produced no export"
 fi
 
+# ---- E2. every card template, one shot each ----
+# The templates are geometry, not colours: each one has to be photographed on its own so the shapes
+# can be compared, and the video order below fills one of them with a real chat order.
+echo "--- E2. the card templates ---"
+tap_text "قوالب" || echo "::warning::no «قوالب» tile for the templates"
+sleep 5
+for name in "فيديو" "عاجل" "لوحة" "شريط سفلي" "رقم"; do
+  if tap_text "$name"; then
+    sleep 3
+    shoot "shot-template-$name.png" || true
+    cp "shot-template-$name.png" "docs/screenshots/template-$name.png" 2>/dev/null || true
+    echo "--- template $name ---"
+    texts 2>/dev/null | head -6 || true
+  else
+    echo "::warning::template «$name» is not on the sheet"
+  fi
+done
+
 # ---- F. a video order from the chat ----
 # «اعمل لي فيديو موشن جرافيك عن الكود والبرمجة ٣٠ ثانية سريع» has to come back as an mp4, not as a
 # sentence. This drives the chat screen exactly like a person: one order, then it waits for the file
