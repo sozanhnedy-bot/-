@@ -1,78 +1,74 @@
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:90: error: incompatible types: bad type in conditional expression
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
+Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
+Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6529: error: variable out is already defined in method drawSceneCard(VideoScene,int,int)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 FAILURE: Build failed with an exception.
-Execution failed for task ':app:compileDebugJavaWithJavac'.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:90: error: incompatible types: bad type in conditional expression
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
-                    : "left".equals(template.align) ? Layout.Alignment.ALIGN_NORMAL
-                                                                      ^
-    bad type in conditional expression
-      Alignment cannot be converted to int
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
-                    : Layout.Alignment.ALIGN_CENTER;
-                                      ^
-    bad type in conditional expression
-      Alignment cannot be converted to int
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
-                    template.headlineLines, style.text, align);
-                                                        ^
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
-                        template.captionLines, style.ink, align);
-                                                          ^
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6529: error: variable out is already defined in method drawSceneCard(VideoScene,int,int)
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:optimizeReleaseResources FROM-CACHE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:compileReleaseKotlin
+> Task :app:compileDebugKotlin
+
+> Task :app:compileReleaseJavaWithJavac
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+        canvas.drawText(arabicNumber(number) + " / " + arabicNumber(total), width - 70, 150, text);
+                        ^
+  symbol:   method arabicNumber(int)
+  location: class EditorActivity
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+        canvas.drawText(arabicNumber(number) + " / " + arabicNumber(total), width - 70, 150, text);
+                                                       ^
+  symbol:   method arabicNumber(int)
+  location: class EditorActivity
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6529: error: variable out is already defined in method drawSceneCard(VideoScene,int,int)
+        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
+                                                                                                                       ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-5 errors
+3 errors
 
-> Task :app:compileDebugJavaWithJavac FAILED
+> Task :app:compileReleaseJavaWithJavac FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileDebugJavaWithJavac'.
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Compilation failed; see the compiler output below.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:90: error: incompatible types: bad type in conditional expression
-              int align = "right".equals(template.align) ? Layout.Alignment.ALIGN_OPPOSITE
-                                                                           ^
-      Alignment cannot be converted to int
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
-                      : "left".equals(template.align) ? Layout.Alignment.ALIGN_NORMAL
-                                                                        ^
-      bad type in conditional expression
-        Alignment cannot be converted to int
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
-                      : Layout.Alignment.ALIGN_CENTER;
-                                        ^
-      bad type in conditional expression
-        Alignment cannot be converted to int
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
-                      template.headlineLines, style.text, align);
-                                                          ^
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
-                          template.captionLines, style.ink, align);
-                                                            ^
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-  5 errors
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6529: error: variable out is already defined in method drawSceneCard(VideoScene,int,int)
+          File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
+                                                                                                                         ^
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+          canvas.drawText(arabicNumber(number) + " / " + arabicNumber(total), width - 70, 150, text);
+                          ^
+    symbol:   method arabicNumber(int)
+    location: class EditorActivity
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6522: error: cannot find symbol
+          canvas.drawText(arabicNumber(number) + " / " + arabicNumber(total), width - 70, 150, text);
+                                                         ^
+    symbol:   method arabicNumber(int)
+    location: class EditorActivity
+  3 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 47s
-25 actionable tasks: 25 executed
+BUILD FAILED in 22s
+66 actionable tasks: 35 executed, 31 from cache
