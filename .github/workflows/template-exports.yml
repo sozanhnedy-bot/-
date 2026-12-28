@@ -1,0 +1,244 @@
+name: One exported file per card template
+
+# Boots a real emulator, installs the real debug APK, launches the real EditorActivity and
+# photographs it. This exists because a green build said nothing about whether the screen drew:
+# the preview had zero width for four builds and every build was green. A blank or crashed
+# launch fails this workflow instead of producing an empty picture that reads as a pass.
+
+on:
+  workflow_dispatch:
+  # A push that touches this file is the only way to start a workflow that does not exist on the
+  # default branch yet: the Actions page only lists workflows that are on main, so "Run workflow"
+  # is not there to press. Scoped to this branch so the merge to main does not start another run.
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/template-exports.yml'
+      - '.github/scripts/capture_template_exports.sh'
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  templates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      # ffmpeg is what turns the exported mp4 into a frame: the proof for the stock credit is a
+      # picture pulled out of the file, and the runner image does not ship ffmpeg.
+      - name: Install ffmpeg for pulling frames out of the exports
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
+
+      # The version and the App Check artifact are checked before anything is compiled: a stale
+      # staged copy of build.gradle once reverted both, which fails the release build outright and
+      # would publish a build labelled with an older version.
+      - name: Guard the version and the App Check artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/guard-version.sh android-app/app/build.gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK the emulator will run
+        working-directory: android-app
+        env:
+          # The signing key lives in the repository secrets and nowhere else. It used to sit in the
+          # tree with its passwords written as literals in build.gradle, which published the private
+          # key; that file is gone and this is the only way a build gets signed now.
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_FILE: ${{ github.workspace }}/release-signing.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::KEYSTORE_BASE64 is not set; refusing to build an APK that cannot be shipped"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          echo "signing key written: $(wc -c < "$KEYSTORE_FILE") bytes"
+          # The commit and the build time go into the APK itself. versionName does not move between
+          # builds, so without this neither he nor we can tell which build is on his phone.
+          mkdir -p app/src/main/assets
+          printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > app/src/main/assets/build-info.txt
+          echo "build stamp: $(cat app/src/main/assets/build-info.txt | tr '\n' ' ')"
+          # The gradle output is kept when the build fails and published with the shots: a failed
+          # build used to say only "exit code 1", which cost a run to diagnose every time.
+          set +e
+          ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee /tmp/gradle-build.log
+          BUILD_STATUS=${PIPESTATUS[0]}
+          set -e
+          if [ "$BUILD_STATUS" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/docs/screenshots"
+            grep -E "error:|e: |FAILURE|Execution failed|Could not" /tmp/gradle-build.log | tail -60 \
+              > "$GITHUB_WORKSPACE/docs/screenshots/build-error.txt" || true
+            tail -60 /tmp/gradle-build.log >> "$GITHUB_WORKSPACE/docs/screenshots/build-error.txt" || true
+            echo "::error::the gradle build failed; the last lines are in docs/screenshots/build-error.txt"
+            exit "$BUILD_STATUS"
+          fi
+          DEBUG_APK=app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$DEBUG_APK"
+          test -f "$RELEASE_APK"
+          # The certificate the key in the secret actually carries. The APK must match THIS
+          # fingerprint: "not CN=Android Debug" was satisfied by a debug build signed with a private
+          # key, which is what shipped for weeks - a private signature does not turn debug mode off.
+          EXPECTED=$("$JAVA_HOME/bin/keytool" -list -v -keystore "$KEYSTORE_FILE" \
+            -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
+            | grep -m1 'SHA256:' | sed 's/.*SHA256: //' | tr -d ':' | tr 'A-F' 'a-f')
+          echo "expected certificate sha256: $EXPECTED"
+          test -n "$EXPECTED" || { echo "::error::could not read the certificate from the keystore"; exit 1; }
+          for APK in "$DEBUG_APK" "$RELEASE_APK"; do
+            ACTUAL=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" \
+              | grep -m1 -i 'SHA-256 digest' | sed 's/.*: //' | tr -d ':' | tr 'A-F' 'a-f')
+            echo "$APK certificate sha256: $ACTUAL"
+            if [ "$ACTUAL" != "$EXPECTED" ]; then
+              echo "::error::$APK is not signed with the key in the secret"
+              exit 1
+            fi
+          done
+          echo "--- the published build must not be debuggable, and must not carry the harness door ---"
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$RELEASE_APK" | grep -q 'application-debuggable'; then
+            echo "::error::the release APK is marked debuggable"
+            exit 1
+          fi
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$DEBUG_APK" | grep -q 'application-debuggable'; then
+            echo "debug APK is debuggable, as expected (emulator only, never published)"
+          else
+            echo "::error::the debug APK is not debuggable; the harness door would not work"
+            exit 1
+          fi
+          for marker in worldnews_harness harness-order.txt "harness image order"; do
+            if unzip -p "$RELEASE_APK" 'classes*.dex' | grep -q "$marker"; then
+              echo "::error::the release APK still contains the harness hook: $marker"
+              exit 1
+            fi
+          done
+          echo "release APK carries no harness hook"
+
+      # Nothing is published from here any more. This workflow used to push the release APK to a
+      # fixed tag, `apk-latest`, under a fixed file name - and a fixed name is exactly what let an
+      # old download in his Downloads folder keep installing an old build. Every version is published
+      # by android-apk.yml with its version in the file name, and apk-latest carries only a pointer.
+
+      - name: Keep the debug APK as a build artifact, never published
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot the emulator, order each template from the chat, and pull a frame per file
+        # One order and one screenshot: minutes of work, with room for the refused request to come back.
+        timeout-minutes: 60
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/capture_template_exports.sh
+
+      - name: Publish the shots in the log
+        if: always()
+        run: |
+          python3 -m pip install --quiet --user pillow || true
+          python3 .github/scripts/assert_not_blank.py --inline shot-order-video.png shot-order-panel.png || true
+
+      - name: Keep the shots in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          for f in shot-order-*.png frame-*.png export-*.mp4; do
+            [ -s "$f" ] && cp "$f" "docs/screenshots/${f#shot-}" || true
+          done
+          git config user.name screenshot-bot
+          git config user.email screenshot-bot@users.noreply.github.com
+          git add docs/screenshots
+          git commit -m "Update editor screenshots" || exit 0
+          # main moves while the emulator runs (scheduled workflows and his own commits), and a
+          # rebase here conflicts on the binary pictures. Keep our files, reset onto origin, put
+          # them back, push. Three tries, because a run's pictures are the whole point of the run.
+          # The run's own branch, not main: a run on a feature branch was resetting onto main and
+          # then pushing to its branch, which is never a fast-forward, so three attempts failed and
+          # the pictures died with the runner.
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH" || true
+            git reset --hard "origin/$BRANCH" || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Update editor screenshots" || exit 0
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push the screenshots after three attempts"
+          exit 1
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: template-export-frames
+          path: |
+            shot-*.png
+            /tmp/template-exports-report.txt
+            frame-*.png
+          if-no-files-found: warn
+          retention-days: 30
+
