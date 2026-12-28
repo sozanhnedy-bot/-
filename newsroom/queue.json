@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:26:49Z",
+  "updated_at": "2026-12-28T11:26:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,9 +4725,9 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:26:49Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-28T11:26:53Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 1,
         "writer": 1
@@ -4799,17 +4799,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261228-0004.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0004.jpg",
-        "prompt": "A winding border highway under harsh daylight, with stopped vehicles, heavy storm clouds, and distant barricades.",
+        "prompt": "A guarded border gate with raised barricades under bright daylight, surrounded by rolling green hills and tension.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 119970,
-        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
-        "credit": "الصورة: توليد آلي",
-        "alt": "الشيخة حسينة تصل إلى الحدود الهندية تمهيداً للعودة إلى بنغلاديش وسط توترات أمنية وحظر مرتقب",
-        "rights": "ai_generated",
+        "bytes": 118056,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
+        "alt": "الشيخة حسينة تواجه منعاً من دخول بنغلاديش وسط توترات أمنية واشتباكات حدودية",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-28T11:15:54Z"
+        "generated_at": "2026-12-28T11:26:53Z"
       },
       "publication": null,
       "events": [
@@ -4884,9 +4887,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T11:26:53Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (115 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T11:26:49Z"
+      "started_at": "2026-12-28T11:26:50Z"
     }
   ],
   "log": [
