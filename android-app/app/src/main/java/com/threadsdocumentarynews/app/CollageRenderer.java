@@ -251,10 +251,12 @@ public final class CollageRenderer {
             text.setTextAlign(Paint.Align.CENTER);
             float usable = box.width() * 0.92f;
             float size = box.height() * 0.58f;
-            String shown = title.trim();
+            // A title, not a sentence: the strip carries the first few words, and the rest of the
+            // order stays in the note card. Shrinking a whole sentence to fit made it unreadable.
+            String shown = firstWords(title.trim(), 4);
             for (int pass = 0; pass < 14; pass++) {
                 text.setTextSize(size);
-                if (text.measureText(shown) <= usable || size < box.height() * 0.24f) break;
+                if (text.measureText(shown) <= usable || size < box.height() * 0.34f) break;
                 size *= 0.92f;
             }
             canvas.save();
@@ -439,6 +441,17 @@ public final class CollageRenderer {
     private static float easeOut(float value) {
         float v = clamp(value);
         return 1f - (1f - v) * (1f - v);
+    }
+
+
+    private static String firstWords(String value, int count) {
+        String[] words = value.split("\\s+");
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < words.length && i < count; i++) {
+            if (i > 0) out.append(' ');
+            out.append(words[i]);
+        }
+        return out.toString();
     }
 
     private static boolean blank(String value) {
