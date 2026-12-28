@@ -6755,6 +6755,8 @@ public final class EditorActivity extends Activity {
                     scene.line1 = scenes.get(i).caption == null ? "" : scenes.get(i).caption;
                     scene.line2 = "";
                     scene.credit = i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "";
+                    // No date is drawn unless the scene text carries one: an invented year is worse
+                    // than no year.
                     scene.year = yearIn(scene.title + " " + scene.line1);
                     scene.seed = number;
                     scene.seconds = each;

@@ -278,14 +278,14 @@ public final class CollageRenderer {
         arabic.setTextSize(h * 0.021f);
         arabic.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
         arabic.setTextAlign(Paint.Align.CENTER);
-        canvas.drawText("عين الخبر", w / 2f, h - h * 0.048f, arabic);
+        canvas.drawText("موشن جرافيك", w / 2f, h - h * 0.048f, arabic);
         TextPaint latin = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         latin.setColor(Color.parseColor("#9A9A9A"));
         latin.setTextSize(h * 0.012f);
         latin.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
         latin.setTextAlign(Paint.Align.CENTER);
         latin.setLetterSpacing(0.14f);
-        canvas.drawText("AIN AL KHABAR", w / 2f, h - h * 0.026f, latin);
+        canvas.drawText("MOTION GRAPHIC", w / 2f, h - h * 0.026f, latin);
     }
 
     /** Grain and vignette, drawn last so they sit over the whole collage. */
