@@ -333,14 +333,19 @@ def git_commit(paths: list[str], message: str) -> bool:
     if commit.returncode != 0:
         print("[git] commit failed", flush=True)
         return False
-    for attempt in range(1, 4):
+    # المراحل بقت في مجموعات تشغيل منفصلة، فممكن أكتر من روبوت يكتب في queue.json
+    # في نفس اللحظة: 6 محاولات بانتظار متزايد بدل 3.
+    for attempt in range(1, 7):
         if subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"],
                           cwd=str(ROOT), check=False).returncode == 0:
             if subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=str(ROOT), check=False).returncode == 0:
                 print(f"[git] pushed: {message}", flush=True)
                 return True
-        print(f"[git] push attempt {attempt} failed", flush=True)
-        subprocess.run(["sleep", str(attempt * 5)], cwd=str(ROOT), check=False)
+            print(f"[git] push attempt {attempt} failed (push rejected)", flush=True)
+        else:
+            print(f"[git] push attempt {attempt} failed (rebase conflict on {paths})", flush=True)
+        subprocess.run(["sleep", str(min(attempt * 5, 30))], cwd=str(ROOT), check=False)
+    print(f"[git] GAVE UP after 6 attempts: {message}", flush=True)
     return False
 
 
