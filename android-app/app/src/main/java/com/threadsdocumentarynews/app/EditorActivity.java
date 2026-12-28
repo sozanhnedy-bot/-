@@ -5821,23 +5821,18 @@ public final class EditorActivity extends Activity {
                     android.util.Log.i("WorldNewsEditor", "video order: plan attempt " + attempt + " failed: " + failure);
                 }
             }
-            final java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(plan) : null;
-            if (failure == null && (scenes == null || scenes.size() < 2)) {
-                failure = "خطة الفيديو رجعت من غير مشاهد كفاية.";
+            java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(plan) : null;
+            if (scenes == null || scenes.size() < 2) {
+                // The model did not give a usable plan. The order is still a video, so a plain plan
+                // is made here rather than answering with an apology.
+                android.util.Log.i("WorldNewsEditor", "video order: model plan unusable ("
+                        + (failure == null ? "no scenes" : failure) + "), using the local plan");
+                scenes = localVideoPlan(order.text, seconds);
+                failure = null;
             }
-            final String planFailure = failure;
+            final java.util.List<VideoScene> finalScenes = scenes;
             final String planJson = plan;
-            if (planFailure != null) {
-                android.util.Log.i("WorldNewsEditor", "video order failed: plan: " + planFailure);
-                runOnUiThread(() -> {
-                    videoOrderRunning = false;
-                    String line = "مقدرتش أجهّز خطة الفيديو: " + planFailure;
-                    chatAppend(line);
-                    status(line);
-                });
-                return;
-            }
-            runOnUiThread(() -> showVideoPlan(scenes, planJson, seconds, tone));
+            runOnUiThread(() -> showVideoPlan(finalScenes, planJson, seconds, tone));
         }).start();
     }
 
@@ -5942,7 +5937,10 @@ public final class EditorActivity extends Activity {
                 runOnUiThread(() -> chatProgress("الرسّام", "صورة " + number + " من " + total,
                         (int) ((number - 1) * 70f / Math.max(1, total))));
                 boolean got = false;
-                for (int attempt = 1; attempt <= 2 && !got; attempt++) {
+                // A scene from the local plan has no English prompt, so the worker is not asked at
+                // all: it is drawn here straight away.
+                boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");
+                for (int attempt = 1; attempt <= 2 && !got && !drawHere; attempt++) {
                     try {
                         images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
                         got = true;
@@ -6037,6 +6035,34 @@ public final class EditorActivity extends Activity {
         } catch (Exception error) {
             return null;
         }
+    }
+
+
+    /**
+     * A plan made here, on the phone, when the model's plan came back unusable.
+     *
+     * The order is a video, so the answer is a video: the topic becomes the headline of every scene,
+     * the seconds are split evenly, and the renderer draws the cards. It is plainer than a written
+     * script and it is still a file he can watch, which is the promise. No invented facts - the
+     * words are his own sentence.
+     */
+    private java.util.List<VideoScene> localVideoPlan(String topic, int seconds) {
+        String subject = topic == null ? "" : topic.trim();
+        String[] strip = {"اعمل لي", "اعملي", "اعمل", "فيديو", "موشن", "جرافيك", "عن", "سريع",
+                "هادي", "ثانية", "ثواني", "make", "a", "video", "about", "fast", "second", "seconds"};
+        String headline = subject;
+        for (String word : strip) headline = headline.replace(word, " ");
+        headline = headline.replaceAll("\\s+", " ").trim();
+        if (headline.isEmpty()) headline = subject;
+        if (headline.length() > 60) headline = headline.substring(0, 60).trim();
+        int count = Math.max(3, Math.min(6, Math.max(1, seconds) / 6));
+        java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            scenes.add(new VideoScene(headline, "", headline + " " + (i + 1)));
+        }
+        android.util.Log.i("WorldNewsEditor", "video order: local plan scenes=" + count
+                + " headline=" + headline);
+        return scenes;
     }
 
     /** One picture from the Worker, saved in the app's cache. The caller deletes nothing: it is cache. */
