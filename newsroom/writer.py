@@ -12,8 +12,10 @@ import urllib.parse
 
 from . import common
 
-LABELS = ["مصر", "العالم العربي", "العالم", "سياسة", "اقتصاد", "تكنولوجيا",
-          "رياضة", "صحة", "علوم", "تقارير", "ثقافة", "بيئة"]
+# أقسام الموقع الخمسة، بالمفرد زي ما هي على المدونة: سياسة · عالم · اقتصاد · رياضة · عرب.
+# أي صيغة تانية («العالم»، «العالم العربي»، …) بتعمل ليبل جديد مقطوع عن قسمه.
+LABELS = ["سياسة", "عالم", "اقتصاد", "رياضة", "عرب"]
+DEFAULT_LABEL = "عالم"
 MIN_WORDS = 300
 MAX_WORDS = 1000
 ORIGINAL_HEADING = "قراءة غرفة الأخبار"
@@ -109,7 +111,7 @@ def clean_html(markup: str) -> str:
     if not re.search(r"(?i)<p", text):
         paragraphs = [chunk.strip() for chunk in re.split(r"\n{2,}", text) if chunk.strip()]
         text = "\n".join(f'<p dir="rtl">{chunk}</p>' for chunk in paragraphs)
-    return text
+    return common.normalize_direction(text)
 
 
 def validate(payload: dict, topic: dict) -> dict:
@@ -181,7 +183,7 @@ def validate(payload: dict, topic: dict) -> dict:
 
     labels = [label for label in (payload.get("labels") or []) if label in LABELS]
     if not labels:
-        labels = ["تقارير"]
+        labels = [DEFAULT_LABEL]
 
     return {
         "title": title,

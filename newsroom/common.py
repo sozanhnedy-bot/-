@@ -45,6 +45,39 @@ RIGHTS_AI = "ai_generated"
 RIGHTS_LOCAL_FALLBACK = "generated_local"
 RIGHTS_OURS = (RIGHTS_AI, RIGHTS_LOCAL_FALLBACK)
 
+# اتجاه النص: قيم dir الصالحة هي rtl/ltr/auto بس. الموديل بيكتب أحيانًا "رتل"/"رمل"
+# (rtl/ltr على كيبورد عربي)، والقيمة دي مش صالحة فالمتصفح بيتجاهلها وياخد اتجاه الصفحة.
+# التصحيح بيرجّعها rtl — نفس اللي بيحصل في العرض دلوقتي، بس بسمة صالحة.
+DIR_VALUES = ("rtl", "ltr", "auto")
+DIR_DEFAULT = "rtl"
+DIR_CORRUPT = {"رتل": "rtl", "رمل": "rtl", "رتl": "rtl", "رمل ": "rtl"}
+DIR_ATTR_RE = re.compile(r'(?i)(\bdir\s*=\s*)(["\'])([^"\']*)\2')
+DIR_BARE_RE = re.compile(r'(?i)(\bdir\s*=\s*)(?!["\'])([^\s>"\']+)')
+
+
+def normalize_direction(markup: str) -> str:
+    """يصلّح قيم dir غير الصالحة في HTML المولّد بدل ما المتصفح يتجاهلها."""
+    if not markup:
+        return markup
+    text = str(markup)
+
+    def quoted(match: "re.Match") -> str:
+        head, quote, value = match.group(1), match.group(2), match.group(3)
+        clean = value.strip().lower()
+        if clean in DIR_VALUES:
+            return head + quote + clean + quote
+        return head + quote + DIR_CORRUPT.get(clean, DIR_DEFAULT) + quote
+
+    def bare(match: "re.Match") -> str:
+        head, value = match.group(1), match.group(2)
+        clean = value.strip().lower()
+        if clean in DIR_VALUES:
+            return head + clean
+        return head + DIR_CORRUPT.get(clean, DIR_DEFAULT)
+
+    text = DIR_ATTR_RE.sub(quoted, text)
+    return DIR_BARE_RE.sub(bare, text)
+
 DEFAULT_POLICY = {"retry_delays_seconds": [30, 120], "max_attempts": 3, "blocked_retry_seconds": 1800, "exhausted_retry_seconds": 21600}
 MAX_EVENTS = 40
 MAX_LOG = 200

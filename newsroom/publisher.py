@@ -272,7 +272,7 @@ def build_content(article: dict, image: dict) -> str:
     return (f'<figure dir="rtl" style="margin:0 0 1.2em">'
             f'<img src="{source}" alt="{alt}" style="width:100%;height:auto;border-radius:10px" />'
             f'<figcaption dir="rtl" style="font-size:.85em;color:#555">{footer}</figcaption>'
-            f'</figure>' + str(article.get("html") or ""))
+            f'</figure>' + common.normalize_direction(str(article.get("html") or "")))
 
 
 def record_state(entry: dict) -> None:
