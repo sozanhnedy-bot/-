@@ -152,26 +152,38 @@ jobs:
       - name: Keep the shots in the repo
         if: always()
         run: |
+          # These files live in their own directory on purpose. The editor screenshot workflow ends by
+          # copying its whole docs/screenshots over a fresh main, so anything written there can be
+          # reverted by a run that checked out before it existed - which is exactly what happened to
+          # upgrade-path.txt at 00:00. docs/app-checks is this workflow's alone.
+          mkdir -p docs/app-checks
+          cp shot-0-launch.png docs/app-checks/chat-first-screen.png 2>/dev/null || true
+          cp shot-0b-panel.png docs/app-checks/chat-panel-from-button.png 2>/dev/null || true
+          cp shot-0c-upgraded.png docs/app-checks/after-upgrade.png 2>/dev/null || true
+          cp upgrade-path.txt docs/app-checks/upgrade-path.txt 2>/dev/null || true
+          cp shot-1-status.png docs/app-checks/control-panel-status.png 2>/dev/null || true
+          cp shot-2-posts.png docs/app-checks/control-panel-posts.png 2>/dev/null || true
+          cp shot-3-videos.png docs/app-checks/control-panel-videos.png 2>/dev/null || true
           mkdir -p docs/screenshots
-          cp shot-0-launch.png docs/screenshots/chat-first-screen.png 2>/dev/null || true
-          cp shot-0b-panel.png docs/screenshots/chat-panel-from-button.png 2>/dev/null || true
-          cp shot-0c-upgraded.png docs/screenshots/after-upgrade.png 2>/dev/null || true
-          cp upgrade-path.txt docs/screenshots/upgrade-path.txt 2>/dev/null || true
           cp shot-1-status.png docs/screenshots/control-panel-status.png 2>/dev/null || true
           cp shot-2-posts.png docs/screenshots/control-panel-posts.png 2>/dev/null || true
           cp shot-3-videos.png docs/screenshots/control-panel-videos.png 2>/dev/null || true
           git config user.name control-panel-bot
           git config user.email control-panel-bot@users.noreply.github.com
-          git add docs/screenshots
+          git add docs/app-checks docs/screenshots
           git commit -m "Update control panel screenshots" || exit 0
           KEEP=$(mktemp -d)
           cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          KEEPCHECKS=$(mktemp -d)
+          cp -r docs/app-checks/. "$KEEPCHECKS"/ 2>/dev/null || true
           for attempt in 1 2 3; do
             git fetch origin main || true
             git reset --hard origin/main || true
             mkdir -p docs/screenshots
             cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
-            git add docs/screenshots
+            mkdir -p docs/app-checks
+            cp -r "$KEEPCHECKS"/. docs/app-checks/ 2>/dev/null || true
+            git add docs/app-checks docs/screenshots
             git commit -m "Update control panel screenshots" || exit 0
             if git push; then exit 0; fi
             sleep 5
@@ -187,6 +199,7 @@ jobs:
           path: shot-*.png
           if-no-files-found: warn
           retention-days: 30
+
 
 
 
