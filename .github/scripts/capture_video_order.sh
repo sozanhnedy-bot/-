@@ -144,6 +144,43 @@ print(max(0.2, d*($i-0.5)/6.0))" 2>/dev/null || echo "$i")
     echo "published video-order-frame-$i.png at ${T}s ($(wc -c < video-frame-$i.png) bytes)"
   fi
 done
+# ---- the gate itself: not empty, and actually moving ----
+python3 - <<'PYGATE'
+import hashlib, subprocess, sys
+frames = []
+for i in range(1, 7):
+    name = "video-frame-%d.png" % i
+    try:
+        data = open(name, "rb").read()
+    except Exception:
+        continue
+    if data:
+        frames.append((name, hashlib.md5(data).hexdigest()))
+if not frames:
+    print("::error::no frame could be pulled out of the exported file")
+    sys.exit(1)
+distinct = len({h for _, h in frames})
+print("frames pulled: %d, distinct: %d" % (len(frames), distinct))
+if distinct <= 1:
+    print("::error::every frame of the exported file is identical - the video does not move")
+    sys.exit(1)
+# How much of the frame is not the background colour: a file of flat navy is the empty video.
+try:
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", "video-order.mp4", "-vf",
+                          "signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    values = [float(line.split("=")[1]) for line in out.splitlines() if "YAVG" in line]
+    if values:
+        print("luma average over the file: min %.1f max %.1f" % (min(values), max(values)))
+        if max(values) - min(values) < 1.0:
+            print("::error::the luma never changes across the file - it is one static frame")
+            sys.exit(1)
+except Exception as error:
+    print("luma check skipped: %s" % error)
+PYGATE
+GATE=$?
+if [ "$GATE" -ne 0 ]; then FAILED=1; fi
+
 echo "--- what the file is on the device ---"
 echo "$EXPORT"
 echo "--- the app's own last words ---"
