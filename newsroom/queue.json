@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T02:54:58Z",
+  "updated_at": "2026-12-28T03:02:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3863,9 +3863,9 @@
     {
       "request_id": "NR-20261228-0001",
       "created_at": "2026-12-28T00:09:49Z",
-      "updated_at": "2026-12-28T02:54:58Z",
+      "updated_at": "2026-12-28T03:02:40Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -3931,7 +3931,21 @@
         "word_count": 446,
         "prepared_at": "2026-12-28T02:54:58Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261228-0001.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0001.jpg",
+        "prompt": "A bright green soccer pitch under harsh sunlight, a red and white scarf tangled in a white goal net, with scattered yellow referee cards and a silver trophy casting sharp shadows.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 138740,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "أرسنال يكتفي بتعادل أمام كريستال بالاس ويتقلص الفارق في صدارة الدوري الإنجليزي",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-28T03:02:40Z"
+      },
       "publication": null,
       "events": [
         {
@@ -3993,9 +4007,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «أرسنال يكتفي بتعادل أمام كريستال بالاس ويتقلص الفارق في صدارة الدوري الإنجليزي» (446 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T03:02:29Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T03:02:40Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (135 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T02:54:47Z"
+      "started_at": "2026-12-28T03:02:29Z"
     },
     {
       "request_id": "NR-20261228-0002",
