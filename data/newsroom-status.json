@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-28T01:57:44Z",
+  "generated_at": "2026-12-28T13:15:19Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0009 blocked: جملة قريبة أوي من نص «اليوم السابع» (تشابه 38%): «وبحسب البيانات المعلنة، سجل سعر اليورو في البنك المركزي المصري 57.56 ج · NR-20261227-0012 blocked: اقتباس بدون اسم مصدره: «سكاي سبورت»، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحا · NR-20261228-0001 blocked: عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما ت · NR-20261228-0002 blocked: عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما ت · NR-20261228-0003 blocked: عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما ت",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده ",
   "last_publication": {
-    "published_at": "2026-12-28T00:53:54+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_28.html",
-    "request_id": "NR-20261227-0014",
-    "title": "تعادل مثير بين أرسنال وكريستال بالاس في الدوري الإنجليزي"
+    "published_at": "2026-12-28T13:36:53+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_195.html",
+    "request_id": "NR-20261228-0004",
+    "title": "الشيخة حسينة تواجه منعاً من دخول بنغلاديش وسط توترات أمنية واشتباكات حدودية"
   },
-  "images_ours": 15,
-  "published_total": 15,
+  "images_ours": 21,
+  "published_total": 21,
   "stopped_for_image": [],
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 5,
-    "done": 15,
+    "blocked": 0,
+    "done": 21,
     "failed": 1
   },
   "items": [
@@ -223,8 +223,8 @@
     },
     {
       "request_id": "NR-20261227-0009",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "done",
+      "stage": "done",
       "title": "تراجع سعر اليورو أمام الجنيه بمنتصف تعاملات الأحد في البنوك المصرية",
       "trend": {
         "title": "يورو",
@@ -234,10 +234,10 @@
         "traffic": "100+",
         "appeared_at": "2026-12-27T15:30:00Z"
       },
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_616.html",
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "جملة قريبة أوي من نص «اليوم السابع» (تشابه 38%): «وبحسب البيانات المعلنة، سجل سعر اليورو في البنك المركزي المصري 57.56 جنيه للشراء و57.72 جن». لازم تتكتب من جديد بأسلوبنا. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261227-0010",
@@ -277,9 +277,9 @@
     },
     {
       "request_id": "NR-20261227-0012",
-      "state": "blocked",
-      "stage": "writer",
-      "title": "تغيرات مستقبل فينيسيوس مع ريال مدريد تفتح باب التكهنات باهتمام أرسنال وباريس سان جيرمان",
+      "state": "done",
+      "stage": "done",
+      "title": "انقلاب موقف فينيسيوس جونيور يشعل صراع الانتقالات بين أرسنال وباريس سان جيرمان",
       "trend": {
         "title": "نادي أرسنال",
         "rank": 1,
@@ -288,10 +288,10 @@
         "traffic": "100+",
         "appeared_at": "2026-12-27T20:40:00Z"
       },
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_466.html",
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «سكاي سبورت»، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261227-0013",
@@ -331,9 +331,9 @@
     },
     {
       "request_id": "NR-20261228-0001",
-      "state": "blocked",
-      "stage": "writer",
-      "title": "premier league",
+      "state": "done",
+      "stage": "done",
+      "title": "أرسنال يكتفي بتعادل أمام كريستال بالاس ويتقلص الفارق في صدارة الدوري الإنجليزي",
       "trend": {
         "title": "premier league",
         "rank": 4,
@@ -342,16 +342,16 @@
         "traffic": "500+",
         "appeared_at": "2026-12-27T21:20:00Z"
       },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_699.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261228-0002",
-      "state": "blocked",
-      "stage": "writer",
-      "title": "كرياتين",
+      "state": "done",
+      "stage": "done",
+      "title": "دراسات حديثة تكشف فوائد محتملة للكرياتين في دعم الذاكرة وطاقة الدماغ",
       "trend": {
         "title": "كرياتين",
         "rank": 6,
@@ -360,16 +360,16 @@
         "traffic": "100+",
         "appeared_at": "2026-12-27T20:50:00Z"
       },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_610.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261228-0003",
-      "state": "blocked",
-      "stage": "writer",
-      "title": "شاروخان",
+      "state": "done",
+      "stage": "done",
+      "title": "عودة قوية لشاروخان بفيلم «King» وتعديلات عاجلة بعد أزمة قانونية",
       "trend": {
         "title": "شاروخان",
         "rank": 2,
@@ -378,10 +378,46 @@
         "traffic": "100+",
         "appeared_at": "2026-12-27T22:50:00Z"
       },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/king.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261228-0004",
+      "state": "done",
+      "stage": "done",
+      "title": "الشيخة حسينة تواجه منعاً من دخول بنغلاديش وسط توترات أمنية واشتباكات حدودية",
+      "trend": {
+        "title": "شيخة حسينة",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "100+",
+        "appeared_at": "2026-12-28T09:40:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_195.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261228-0005",
+      "state": "queued",
+      "stage": "writer",
+      "title": "المطارات المصرية تعمم إلغاء كارت الجوازات الورقي لجميع المسافرين المحليين",
+      "trend": {
+        "title": "مطار",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-28T12:50:00Z"
+      },
       "url": null,
-      "image_ours": false,
+      "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "المقال 289 كلمة وأقل من الحد 300، فرجع للكاتب."
     }
   ]
 }
