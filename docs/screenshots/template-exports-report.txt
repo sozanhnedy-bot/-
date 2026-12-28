@@ -1,0 +1,182 @@
+Performing Streamed Install
+Success
+=== template video (فيديو) ===
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 4471
+WaitTime: 4487
+Complete
+captured shot-order-video.png (219845 bytes)
+--- the order as the app took it ---
+12-28 20:32:54.873  3199  3199 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر بقالب فيديو
+12-28 20:32:54.875  3199  3199 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:32:59.914  3199  3199 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:33:05.662  3199  3199 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+still waiting for video after 60s
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489982290.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489983209.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798489983922.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798489984720.jpg (6000ms, image=true)
+still waiting for video after 120s
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489982290.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489983209.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798489983922.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798489984720.jpg (6000ms, image=true)
+still waiting for video after 180s
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489982290.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489983209.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798489983922.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798489984720.jpg (6000ms, image=true)
+still waiting for video after 240s
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489982290.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798489983209.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798489983922.jpg (6000ms, image=true)
+12-28 20:33:08.406  3199  4098 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798489984720.jpg (6000ms, image=true)
+export for video appeared after about 260s: /sdcard/Movies/World News/world-news-1798489985679.mp4
+published template-export-video.png (191639 bytes) from 13153147 bytes of mp4
+12-28 20:32:53.015  3199  3199 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:32:54.875  3199  3199 I WorldNewsEditor: template from the order: video name="فيديو"
+=== template breaking (عاجل) ===
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2340
+WaitTime: 2345
+Complete
+captured shot-order-breaking.png (185512 bytes)
+--- the order as the app took it ---
+12-28 20:32:59.914  3199  3199 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:33:05.662  3199  3199 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 20:37:29.201  6378  6378 I WorldNewsEditor: chat order: اعمل لي فيديو عاجل عن عيد الفطر بقالب عاجل
+12-28 20:37:29.201  6378  6378 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:37:32.954  6378  6378 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:37:38.534  6378  6378 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+still waiting for breaking after 60s
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490255310.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490256263.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490257160.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490257973.jpg (6000ms, image=true)
+still waiting for breaking after 120s
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490255310.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490256263.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490257160.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490257973.jpg (6000ms, image=true)
+still waiting for breaking after 180s
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490255310.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490256263.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490257160.jpg (6000ms, image=true)
+12-28 20:37:38.960  6378  6488 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490257973.jpg (6000ms, image=true)
+export for breaking appeared after about 190s: /sdcard/Movies/World News/world-news-1798490258538.mp4
+published template-export-breaking.png (1030597 bytes) from 20375003 bytes of mp4
+12-28 20:32:53.015  3199  3199 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:32:54.875  3199  3199 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:37:28.225  6378  6378 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:37:29.201  6378  6378 I WorldNewsEditor: template from the order: video name="فيديو"
+=== template panel (لوحة) ===
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2389
+WaitTime: 2391
+Complete
+captured shot-order-panel.png (185345 bytes)
+--- the order as the app took it ---
+12-28 20:37:32.954  6378  6378 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:37:38.534  6378  6378 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 20:40:49.039  6724  6724 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر بقالب لوحة
+12-28 20:40:49.040  6724  6724 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:40:52.442  6724  6724 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:40:55.743  6724  6724 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+still waiting for panel after 60s
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490454313.jpg (6000ms, image=true)
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798490454734.jpg (6000ms, image=true)
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798490455027.jpg (6000ms, image=true)
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490455432.jpg (6000ms, image=true)
+still waiting for panel after 120s
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490454313.jpg (6000ms, image=true)
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798490454734.jpg (6000ms, image=true)
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798490455027.jpg (6000ms, image=true)
+12-28 20:40:56.061  6724  6827 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490455432.jpg (6000ms, image=true)
+export for panel appeared after about 180s: /sdcard/Movies/World News/world-news-1798490455745.mp4
+published template-export-panel.png (1888413 bytes) from 22158598 bytes of mp4
+12-28 20:37:28.225  6378  6378 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:37:29.201  6378  6378 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:40:47.978  6724  6724 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:40:49.040  6724  6724 I WorldNewsEditor: template from the order: video name="فيديو"
+=== template strip (شريط سفلي) ===
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2010
+WaitTime: 2014
+Complete
+captured shot-order-strip.png (187457 bytes)
+--- the order as the app took it ---
+12-28 20:40:52.442  6724  6724 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:40:55.743  6724  6724 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 20:43:58.210  7011  7011 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر بقالب شريط سفلي
+12-28 20:43:58.211  7011  7011 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:44:05.969  7011  7011 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:44:08.838  7011  7011 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+still waiting for strip after 60s
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490647502.jpg (6000ms, image=true)
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490647938.jpg (6000ms, image=true)
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798490648254.jpg (6000ms, image=true)
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798490648545.jpg (6000ms, image=true)
+still waiting for strip after 120s
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490647502.jpg (6000ms, image=true)
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490647938.jpg (6000ms, image=true)
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798490648254.jpg (6000ms, image=true)
+12-28 20:44:09.288  7011  7123 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798490648545.jpg (6000ms, image=true)
+export for strip appeared after about 180s: /sdcard/Movies/World News/world-news-1798490648839.mp4
+published template-export-strip.png (191639 bytes) from 13145504 bytes of mp4
+12-28 20:40:47.978  6724  6724 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:40:49.040  6724  6724 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:43:57.312  7011  7011 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:43:58.211  7011  7011 I WorldNewsEditor: template from the order: video name="فيديو"
+=== template stat (رقم) ===
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2271
+WaitTime: 2277
+Complete
+captured shot-order-stat.png (185690 bytes)
+--- the order as the app took it ---
+12-28 20:44:05.969  7011  7011 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:44:08.838  7011  7011 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 20:47:07.546  7337  7337 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر بقالب رقم
+12-28 20:47:07.546  7337  7337 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:47:14.895  7337  7337 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 20:47:17.518  7337  7337 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+still waiting for stat after 60s
+12-28 20:47:17.752  7337  7452 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798490836314.jpg (6000ms, image=true)
+12-28 20:47:17.752  7337  7452 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798490836573.jpg (6000ms, image=true)
+12-28 20:47:17.752  7337  7452 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490836946.jpg (6000ms, image=true)
+12-28 20:47:17.753  7337  7452 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798490837267.jpg (6000ms, image=true)
+still waiting for stat after 120s
+12-28 20:47:17.752  7337  7452 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798490836314.jpg (6000ms, image=true)
+12-28 20:47:17.752  7337  7452 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798490836573.jpg (6000ms, image=true)
+12-28 20:47:17.752  7337  7452 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-stock-1798490836946.jpg (6000ms, image=true)
+12-28 20:47:17.753  7337  7452 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798490837267.jpg (6000ms, image=true)
+export for stat appeared after about 180s: /sdcard/Movies/World News/world-news-1798490837520.mp4
+published template-export-stat.png (319972 bytes) from 22370867 bytes of mp4
+12-28 20:43:57.312  7011  7011 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:43:58.211  7011  7011 I WorldNewsEditor: template from the order: video name="فيديو"
+12-28 20:47:06.578  7337  7337 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 20:47:07.546  7337  7337 I WorldNewsEditor: template from the order: video name="فيديو"
+--- the five frames ---
+-rw-r--r-- 1 runner runner 1030597 Dec 28 20:40 frame-breaking.png
+-rw-r--r-- 1 runner runner 1888413 Dec 28 20:43 frame-panel.png
+-rw-r--r-- 1 runner runner  319972 Dec 28 20:50 frame-stat.png
+-rw-r--r-- 1 runner runner  191639 Dec 28 20:47 frame-strip.png
+-rw-r--r-- 1 runner runner  191639 Dec 28 20:37 frame-video.png
+--- how many distinct frames came out ---
+4
+every template exported a file and gave a frame
