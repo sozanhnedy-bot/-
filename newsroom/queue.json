@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:37:09Z",
+  "updated_at": "2026-12-28T11:37:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4976,13 +4976,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T14:22:10Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261227-0008: الرادار طلب خبرًا من ترند «تشيلسي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T14:10:00Z) من 3 مصادر.",
-      "request_id": "NR-20261227-0008"
-    },
-    {
       "at": "2026-12-27T14:29:39Z",
       "robot": "publisher",
       "status": "done",
@@ -6299,6 +6292,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261228-0004 على البلوجر.",
+      "request_id": "NR-20261228-0004"
+    },
+    {
+      "at": "2026-12-28T11:37:13Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261228-0004 في 21 ثانية (كود 0).",
       "request_id": "NR-20261228-0004"
     }
   ]
