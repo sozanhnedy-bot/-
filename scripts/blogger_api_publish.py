@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PENDING_PATH = ROOT / "data" / "pending-post.json"
 STATE_PATH = ROOT / "data" / "blogger-api-state.json"
+REFUSAL_PATH = ROOT / "data" / "publish-refused.json"
 SITE_URL = os.environ.get("BLOGGER_SITE_URL", "https://sozanhnedy-bot.github.io/-/").rstrip("/") + "/"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_ROOT = "https://www.googleapis.com/blogger/v3"
@@ -70,6 +71,25 @@ def image_is_live(source: str, timeout: int = 20) -> bool:
             return 200 <= response.status < 300
     except Exception:
         return False
+
+
+def refuse(post: dict, reason: str) -> int:
+    """Nothing reaches the blog without its picture; the reason is committed, not swallowed."""
+    record = {
+        "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "title": str(post.get("title") or ""),
+        "primary_url": str(post.get("primary_url") or ""),
+        "image_path": str(post.get("image_path") or ""),
+        "reason_ar": reason,
+    }
+    try:
+        REFUSAL_PATH.parent.mkdir(parents=True, exist_ok=True)
+        REFUSAL_PATH.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    note(reason)
+    print(f"::error::{reason}")
+    return 0
 
 
 def image_markup(post: dict) -> str:
@@ -162,6 +182,15 @@ def main() -> int:
         note("the prepared post has no title; nothing published")
         return 0
 
+    # An article with no picture is not the product: refuse the post rather than publish a
+    # bare page, and leave the reason where the next morning can read it.
+    image_path = str(post.get("image_path") or "").strip().lstrip("/")
+    if not image_path:
+        return refuse(post, "البوست مرفوض: مفيش صورة مرفقة، والمقال مش بينشر من غير صورة.")
+    picture = f"{SITE_URL}{image_path}"
+    if not image_is_live(picture):
+        return refuse(post, f"البوست مرفوض: الصورة {picture} مش متاحة على الموقع، ومش بننشر من غيرها.")
+
     if args.dry_run:
         print(json.dumps({"title": payload["title"], "labels": payload["labels"],
                           "image_path": post.get("image_path"),
@@ -202,6 +231,11 @@ def main() -> int:
         "image_path": post.get("image_path") or "",
     }
     record(state, entry)
+    # The prepared piece has been used: clear it so no later run publishes it again.
+    try:
+        PENDING_PATH.unlink()
+    except OSError:
+        pass
     note(f"published: {entry['url']}")
     print(json.dumps({"title": entry["title"], "url": entry["url"], "labels": entry["labels"]},
                      ensure_ascii=False, indent=2))
