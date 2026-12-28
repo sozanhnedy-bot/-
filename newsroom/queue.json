@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:51:28Z",
+  "updated_at": "2026-12-28T05:51:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4603,13 +4603,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T06:18:48Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261227-0003: الرادار طلب خبرًا من ترند «درجة حرارة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-27T06:10:00Z) من 3 مصادر.",
-      "request_id": "NR-20261227-0003"
-    },
-    {
       "at": "2026-12-27T06:24:43Z",
       "robot": "publisher",
       "status": "done",
@@ -5907,6 +5900,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0003 (المرحلة editor).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T05:51:30Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261228-0003 في 2 ثانية (كود 0).",
       "request_id": "NR-20261228-0003"
     }
   ]
