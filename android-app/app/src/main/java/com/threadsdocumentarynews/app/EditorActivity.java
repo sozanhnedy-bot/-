@@ -6187,8 +6187,7 @@ public final class EditorActivity extends Activity {
                     // Generation refused (the free allowance is per day and a video is six
                     // pictures), so the stock library answers next, with the scene's own words as
                     // the query and its credit line kept on the clip.
-                    String query = scenes.get(i).image.matches(".*[A-Za-z].*")
-                            ? scenes.get(i).image : scenes.get(i).headline;
+                    String query = sceneStockQuery(scenes.get(i));
                     String[] stock = fetchSceneStock(query);
                     if (stock != null) {
                         images.add(Uri.fromFile(new File(stock[0])));
@@ -6429,6 +6428,53 @@ public final class EditorActivity extends Activity {
     }
 
     /**
+     * What the picture search is asked for, per scene.
+     *
+     * A generic English description pulled a photograph of foreign women raising glasses for «لمة
+     * العائلة» - a wrong picture is worse than no picture, so a cultural scene asks for its own
+     * place and people first. Anything else falls back to the description the plan came with.
+     */
+    private static String sceneStockQuery(VideoScene scene) {
+        String head = scene == null || scene.headline == null ? "" : scene.headline;
+        String mapped = null;
+        if (head.contains("عائلة") || head.contains("لمة") || head.contains("لمّة") || head.contains("أسرة")) {
+            mapped = "egyptian family gathering home";
+        } else if (head.contains("زكاة") || head.contains("صدقة") || head.contains("تبرع")) {
+            mapped = "charity food donation boxes";
+        } else if (head.contains("عيدية") || head.contains("أطفال")) {
+            mapped = "egyptian children celebration";
+        } else if (head.contains("حلويات") || head.contains("كحك") || head.contains("بسكويت")) {
+            mapped = "arabic sweets kahk plate";
+        } else if (head.contains("تكبير") || head.contains("أذان") || head.contains("منارة")) {
+            mapped = "mosque minaret egypt";
+        } else if (head.contains("صلاة") || head.contains("مسجد") || head.contains("جامع")) {
+            mapped = "mosque egypt courtyard";
+        } else if (head.contains("فانوس") || head.contains("زينة") || head.contains("زينة") || head.contains("استقبال")) {
+            mapped = "eid lanterns egypt";
+        }
+        if (mapped != null) return mapped;
+        String image = scene == null || scene.image == null ? "" : scene.image.trim();
+        if (image.matches(".*[A-Za-z].*")) return image;
+        return head;
+    }
+
+    /** «Photo by X on Pixabay» in the words and the script he reads: «الصورة: X — Pixabay». */
+    private static String arabicCredit(String raw) {
+        String credit = raw == null ? "" : raw.trim();
+        if (credit.isEmpty()) return "";
+        String author = credit;
+        String source = "Pixabay";
+        if (author.startsWith("Photo by ")) author = author.substring("Photo by ".length());
+        int on = author.lastIndexOf(" on ");
+        if (on > 0) {
+            source = author.substring(on + 4).trim();
+            author = author.substring(0, on).trim();
+        }
+        if (author.isEmpty()) return "";
+        return "الصورة: " + author + " — " + source;
+    }
+
+    /**
      * One picture from the stock library, saved in the cache. Returns {path, credit line}, or null
      * when the library has nothing - and then the scene is drawn, never left empty.
      */
@@ -6480,7 +6526,7 @@ public final class EditorActivity extends Activity {
                 image.disconnect();
             }
             if (saved.length() == 0) return null;
-            return new String[]{saved.getAbsolutePath(), item.optString("credit_line", "")};
+            return new String[]{saved.getAbsolutePath(), arabicCredit(item.optString("credit_line", ""))};
         } catch (Exception error) {
             android.util.Log.i("WorldNewsEditor", "video order: stock failed: " + error);
             return null;

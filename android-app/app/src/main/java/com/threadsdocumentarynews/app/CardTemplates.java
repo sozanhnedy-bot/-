@@ -141,11 +141,13 @@ public final class CardTemplates {
         }
 
         if (credit != null && !credit.trim().isEmpty()) {
+            // Small, at the end of the card, in his own words: a Latin line across the top cut the
+            // design and read as a watermark.
             Paint note = new Paint(Paint.ANTI_ALIAS_FLAG);
             note.setColor(style.soft);
-            note.setTextSize(s * 0.022f);
+            note.setTextSize(s * 0.016f);
             note.setTextAlign(Paint.Align.RIGHT);
-            canvas.drawText(credit.trim(), card.right - s * 0.03f, card.top + s * 0.035f, note);
+            canvas.drawText(credit.trim(), card.right - s * 0.03f, card.bottom - s * 0.016f, note);
         }
     }
 
