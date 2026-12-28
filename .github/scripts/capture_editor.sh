@@ -376,8 +376,10 @@ fi
 # publish, not as an offer to write one.
 echo "== post order in the chat"
 adb shell am force-stop com.worldnews.newsapp || true
-adb shell am start -W -n $LAUNCHER --ez chatOnly true \
-  --es order 'اكتب بوست عن ارتفاع أسعار الذهب في مصر الأسبوع ده' || echo "am start reported a non-zero status"
+# The whole device command goes in one quoted string: handed to adb as separate argv items, the
+# device shell re-splits the sentence and «بوست» lands as the package name (pkg=بوست), so the app
+# receives «اكتب» alone and answers nothing. This is how the post order silently failed twice.
+adb shell "am start -W -n $LAUNCHER --ez chatOnly true --es order 'اكتب بوست عن ارتفاع أسعار الذهب في مصر الأسبوع ده'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 for waited in 20 20 20; do
   sleep "$waited"
@@ -398,6 +400,31 @@ else
   echo "::warning::the post order did not come back as a structured post"
 fi
 adb logcat -d -s WorldNewsEditor | grep -E "agent turn|agent call|post" | tail -10 || true
+
+# ---- the same post order in English, because he writes both ----
+# The classification is the app's own keyword read, so the English sentence has to land in the same
+# place the Arabic one does: a written post with the title, the caption and the hashtags.
+echo "== post order in English"
+adb shell am force-stop com.worldnews.newsapp || true
+adb shell "am start -W -n $LAUNCHER --ez chatOnly true --es order 'write a post about gold prices in Egypt this week'" || echo "am start reported a non-zero status"
+wait_activity EditorActivity || FAILED=1
+for waited in 20 20; do
+  sleep "$waited"
+  dump_ui
+done
+shoot shot-9b-post-order-en.png || FAILED=1
+cp shot-9b-post-order-en.png docs/screenshots/chat-post-order-en.png 2>/dev/null || true
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+EN_POST_TEXTS=$(python3 /tmp/texts.py 2>/dev/null)
+echo "--- the post the chat wrote in English ---"
+echo "$EN_POST_TEXTS" | head -40
+if echo "$EN_POST_TEXTS" | grep -q "الكابشن\|الهاشتاج\|العنوان"; then
+  echo "the English order came back as a structured post too"
+else
+  echo "::error::the English post order did not come back as a structured post"
+  FAILED=1
+fi
 
 # ---- the image order, in Arabic, the way he writes it ----
 # The worker draws from an English prompt only: an Arabic sentence reached it whole and came back as
@@ -952,14 +979,9 @@ echo "--- the script the chat wrote ---"
 texts 2>/dev/null | head -30 || true
 adb logcat -d -s WorldNewsEditor | grep -E "video script ready|video order" | tail -4 || true
 
-# He approves before anything renders, and the harness approves the way a person does: type in the
-# field and press send. "ok" is one of the words the chat accepts, and adb can type it.
-tap_class "android.widget.EditText" || echo "::warning::no chat field to approve from"
-sleep 1
-adb shell input text "ok" || true
-sleep 1
-tap_text "ابعت" || echo "::warning::no «ابعت» button"
-sleep 3
+# No approval step: the order is the approval and the app renders as soon as the script is written.
+# The shot here is the chat while the render runs, which is what a person sees.
+sleep 20
 shoot shot-video-1b-approved.png || FAILED=1
 cp shot-video-1b-approved.png docs/screenshots/video-chat-approved.png 2>/dev/null || true
 echo "--- the chat while the video is being made ---"
@@ -998,6 +1020,51 @@ if [ -n "$VIDEO" ] && [ "$VIDEO" != "$BEFORE_VIDEO" ]; then
 else
   echo "::error::the video order produced no file"
   FAILED=1
+fi
+
+# ---- F2. the same video order in English ----
+# Ten seconds, because the point is the path and not the length: the English sentence has to reach
+# the same renderer the Arabic one reaches.
+echo "--- F2. the video order in English ---"
+adb shell am force-stop com.worldnews.newsapp || true
+sleep 2
+BEFORE_VIDEO_EN=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+adb shell am start -W -n "$LAUNCHER" || true
+wait_activity HomeActivity || true
+sleep 6
+tap_text "الشات" || echo "::warning::no chat tile for the English video order"
+sleep 6
+tap_class "android.widget.EditText" || echo "::warning::no chat field for the English video order"
+sleep 1
+adb shell input text "make%sa%s10%ssecond%svideo%sabout%Cairo%straffic%sat%snight" || true
+sleep 1
+tap_text "ابعت" || adb shell input keyevent 66
+sleep 5
+adb logcat -c || true
+EN_VIDEO=""
+for i in $(seq 1 45); do
+  EN_VIDEO=$(adb shell "$FINDER" 2>/dev/null | tr -d '\r')
+  if [ -n "$EN_VIDEO" ] && [ "$EN_VIDEO" != "$BEFORE_VIDEO_EN" ]; then
+    echo "the English video appeared on attempt $i: $EN_VIDEO"
+    break
+  fi
+  sleep 6
+done
+shoot shot-video-en-done.png || true
+cp shot-video-en-done.png docs/screenshots/video-chat-en.png 2>/dev/null || true
+echo "--- the chat after the English video order ---"
+texts 2>/dev/null | head -25 || true
+adb logcat -d -s WorldNewsEditor | grep -E "order kind|video order|video script ready|تم التصدير" | tail -8 || true
+if [ -n "$EN_VIDEO" ] && [ "$EN_VIDEO" != "$BEFORE_VIDEO_EN" ]; then
+  adb pull "$EN_VIDEO" order-video-en.mp4 >/dev/null 2>&1 || true
+  if [ -s order-video-en.mp4 ]; then
+    echo "English video bytes: $(wc -c < order-video-en.mp4)"
+    ffprobe -v error -show_entries format=duration -of default=nw=1 order-video-en.mp4 2>&1 | head -3 || true
+    cp order-video-en.mp4 docs/screenshots/chat-video-en.mp4 2>/dev/null || true
+  fi
+else
+  # Extra coverage, not one of the four orders he named: reported, never fatal to the run.
+  echo "::warning::the English video order produced no file"
 fi
 
 # ---- G. the radar and the portal from the home screen ----
