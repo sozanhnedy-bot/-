@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:57:46Z",
+  "updated_at": "2026-12-28T01:57:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4157,13 +4157,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-26T21:44:42Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261226-0004: الرادار طلب خبرًا من ترند «دولة التلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-26T20:40:00Z) من 3 مصادر.",
-      "request_id": "NR-20261226-0004"
-    },
-    {
       "at": "2026-12-26T22:36:17Z",
       "robot": "coordinator",
       "status": "success",
@@ -5446,6 +5439,12 @@
       "robot": "coordinator",
       "status": "heartbeat",
       "reason_ar": "نبض 12 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 0.0 ساعة."
+    },
+    {
+      "at": "2026-12-28T01:57:48Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الجولة الطويلة خلصت وطلبت الجولة اللي بعدها."
     }
   ]
 }
