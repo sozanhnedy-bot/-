@@ -189,7 +189,9 @@ public final class EditorActivity extends Activity {
     private float stickerX = 0.5f, stickerY = 0.5f, stickerScale = 0f;
     private static final String TEMPLATE_ID_PREF = "template_id";
     private int paletteIndex = 1;
-    private boolean breakingNews = true;
+    // «عاجل» is a claim about the story, not a decoration. It used to default to true, so an Eid
+    // video went out with a red «عاجل» badge on every scene. It is off unless he asks for it.
+    private boolean breakingNews = false;
     private LinearLayout libraryControls;
     /** The row a selected tool's options appear in, in place of a sheet over the editor. */
     private android.widget.HorizontalScrollView optionsRow;
@@ -2226,6 +2228,12 @@ public final class EditorActivity extends Activity {
      * The chat is a router, not an assistant: the verb decides the action, and anything it cannot
      * place gets one short question back instead of a guess.
      */
+    /** The badge only when the order itself is a breaking-news order. */
+    private static boolean asksForBreaking(String text) {
+        if (text == null) return false;
+        return text.contains("عاجل") || text.toLowerCase(Locale.ROOT).contains("breaking");
+    }
+
     /** One order from the chat: what to make, and the parameters that came with it. */
     private static final class ChatOrder {
         static final String IMAGE = "image";
@@ -2280,6 +2288,7 @@ public final class EditorActivity extends Activity {
     private void runOrder(ChatOrder order) {
         switch (order.kind) {
             case ChatOrder.IMAGE:
+                breakingNews = asksForBreaking(order.text);
                 chatAppend("بجيب الصورة…");
                 generateImage(order.text);
                 return;
