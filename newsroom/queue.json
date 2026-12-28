@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:36:32Z",
+  "updated_at": "2026-12-28T11:36:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,15 +4725,15 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:36:32Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-28T11:36:38Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 2,
         "writer": 1
       },
-      "next_attempt_at": "2026-12-28T11:29:00Z",
-      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: generated_local، المسار: assets/news-images/gen-nr-20261228-0004.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "الشيخة حسينة تقول إن السلطات منعتها من العودة إلى بنغلاديش بعد عامين في المنفى",
         "primary_url": "https://www.aljazeera.net/news/2026/12/28/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D8%A9-%D8%AD%D8%B3%D9%8A%D9%86%D8%A9-%D8%AA%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
@@ -4799,11 +4799,11 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261228-0004.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0004.jpg",
-        "prompt": "A guarded border gate with raised barricades under bright daylight, surrounded by rolling green hills and tension.",
+        "prompt": "A heavily guarded border gate amid barbed wire under harsh daylight, with distant smoke and symbolic obstacles.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 118056,
+        "bytes": 111696,
         "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
         "credit": "الصورة: توليد محلي",
         "alt": "الشيخة حسينة تواجه منعاً من دخول بنغلاديش وسط توترات أمنية واشتباكات حدودية",
@@ -4812,7 +4812,7 @@
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-28T11:26:53Z"
+        "generated_at": "2026-12-28T11:36:38Z"
       },
       "publication": null,
       "events": [
@@ -4911,9 +4911,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T11:36:38Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (109 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T11:36:32Z"
+      "started_at": "2026-12-28T11:36:35Z"
     }
   ],
   "log": [
