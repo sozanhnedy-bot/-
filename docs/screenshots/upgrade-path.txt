@@ -1,10 +1,11 @@
-== update path: previous release installed, then the newest over it, no uninstall
-previous: 1.8.4   newest: 1.8.5
+== update path, no uninstall between steps
 Performing Streamed Install
 Success
-before: versionCode=10804
+    versionCode=18 minSdk=24 targetSdk=35
 Performing Streamed Install
 Success
-after: versionCode=10805
-shot-0c-upgraded.png: 88577 bytes
-versionCode went up: 10804 -> 10805
+    versionCode=19 minSdk=24 targetSdk=35
+Performing Streamed Install
+Success
+    versionCode=10804 minSdk=24 targetSdk=35
+shot-0c-upgraded.png: 87477 bytes
