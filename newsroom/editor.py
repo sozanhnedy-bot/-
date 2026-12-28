@@ -316,6 +316,55 @@ def check_written_numbers(item: dict, sources: list[dict] | None = None) -> None
                 target_stage=common.STAGE_WRITER)
 
 
+# أسماء البرامج والاتفاقات الرسمية بتتكتب بين علامتي تنصيص كتسمية، مش اقتباس كلام.
+# القاعدة: تبدأ بكلمة من دول + مفيش فعل + مفيش علامة نهاية جملة + 8 كلمات أو أقل.
+NAME_PREFIXES = ("شراكة", "إطار", "اطار", "مبادرة", "استراتيجية", "برنامج", "مشروع",
+                 "مؤتمر", "قمة", "اتفاق", "معاهدة", "قانون", "صندوق", "تحالف",
+                 "منصة", "خطة")
+NAME_MAX_WORDS = 8
+VERB_WORDS = {
+    "قال", "قالت", "يقول", "تقول", "أعلن", "أعلنت", "يعلن", "تعلن", "أكد", "أكدت",
+    "يؤكد", "تؤكد", "أشار", "أشارت", "يشير", "تشير", "أوضح", "أوضحت", "يوضح", "توضح",
+    "أضاف", "أضافت", "يضيف", "شدد", "شددت", "كشف", "كشفت", "بدأ", "بدأت", "يبدأ",
+    "تبدأ", "كان", "كانت", "يكون", "تكون", "سيتم", "سوف", "يستهدف", "تستهدف", "يهدف",
+    "تهدف", "نهدف", "نعمل", "يعمل", "تعمل", "أطلق", "أطلقت", "يطلق", "أقر", "أقرت",
+    "وافق", "وافقت", "رفض", "رفضت", "دعا", "دعت", "يدعو", "تدعو", "ناقش", "ناقشت",
+    "بحث", "بحثت", "يبحث", "تبحث", "تضمن", "يتضمن", "شمل", "تشمل", "بلغ", "بلغت",
+    "سجل", "سجلت", "وصل", "وصلت", "ارتفع", "ارتفعت", "انخفض", "انخفضت", "أصدر",
+    "أصدرت", "وقع", "وقعت", "وقّع", "وقّعت", "توقع", "تتوقع", "نفذ", "نفذت", "ينفذ",
+}
+
+
+def _has_verb(words: list[str]) -> bool:
+    for word in words:
+        if word in VERB_WORDS:
+            return True
+        # المستقبل: «ستستهدف» = «س» + «تستهدف»
+        if len(word) > 2 and word[0] in ("س", "ل") and word[1:] in VERB_WORDS:
+            return True
+    return False
+
+
+def looks_like_name(raw: str) -> bool:
+    """تسمية رسمية بين علامتي تنصيص (مش اقتباس كلام)؟"""
+    text = str(raw or "").strip()
+    if not text:
+        return False
+    # علامة نهاية جملة: «؟» أو «!» أو نقطة بعدها مسافة/آخر النص (مش نقطة رقم زي 2.0)
+    if re.search(r"[؟!?]|\.(?=\s|$)", text):
+        return False
+    words = common.normalize_ar(text).split()
+    if not words or len(words) > NAME_MAX_WORDS:
+        return False
+    # normalize_ar بيوحّد «ة» لـ«ه»، فبنقارن البادئة بالشكلين
+    first = words[0]
+    first_variants = {first, first.replace("ه", "ة")}
+    if not any(variant.startswith(prefix) for variant in first_variants
+               for prefix in NAME_PREFIXES):
+        return False
+    return not _has_verb(words)
+
+
 def check_quotes(item: dict) -> None:
     """الاقتباس الحرفي: بين علامتي تنصيص، مع اسم المصدر، وبحد أقصى سطر قصير.
 
@@ -350,6 +399,9 @@ def check_quotes(item: dict) -> None:
             # كلمتين أو أقل مش جملة تُنقل، والمصدر بيتسمى بالعربي بينما اسمه في القائمة
             # ممكن يكون لاتيني، فما ينفعش نقارن الاسم بالحرف.
             if text_norm and len(text_norm.split()) <= 2:
+                continue
+            # تسمية برنامج/اتفاق رسمي بين علامتي تنصيص مش اقتباس كلام
+            if looks_like_name(text):
                 continue
             if len(text) > MAX_QUOTE_CHARS:
                 raise common.Rejection(f"اقتباس أطول من سطر ({len(text)} حرف): «{text[:60]}»، فرجع للكاتب.",
