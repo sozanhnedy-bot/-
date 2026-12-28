@@ -5,12 +5,12 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5033
-WaitTime: 5044
+TotalTime: 4134
+WaitTime: 4153
 Complete
 in front: EditorActivity
 tapping قوالب at 884,2243
-captured shot-templates-sheet.png on attempt 1 (128680 bytes)
+captured shot-templates-sheet.png on attempt 1 (128198 bytes)
 --- what the sheet shows ---
 ✕
 ⋮
@@ -52,10 +52,10 @@ captured shot-templates-sheet.png on attempt 1 (128680 bytes)
 أسود + أبيض · عاجل
 أخضر + أبيض
 أخضر + أبيض · عاجل
-12-28 14:09:12.669  3584  3584 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 14:40:40.187  3274  3274 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
 template row centre y=919
 tapping chip فيديو at 898,919
-captured shot-template-فيديو.png on attempt 1 (128680 bytes)
+captured shot-template-فيديو.png on attempt 1 (127654 bytes)
 --- template فيديو, sheet open ---
 ✕
 ⋮
@@ -65,12 +65,14 @@ captured shot-template-فيديو.png on attempt 1 (128680 bytes)
 ⛶
 فيديو
 نص
-12-28 14:09:12.669  3584  3584 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-12-28 14:09:26.830  3584  3584 I WorldNewsEditor: template selected: video
-::warning::no control with the text ✕ إغلاق on screen
-::warning::the sheet would not close after template فيديو
+12-28 14:40:40.187  3274  3274 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 14:40:56.134  3274  3274 I WorldNewsEditor: template selected: video
+captured shot-template-فيديو-stage.png on attempt 1 (95799 bytes)
+--- template فيديو, sheet closed ---
+12-28 14:40:40.187  3274  3274 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 14:40:56.134  3274  3274 I WorldNewsEditor: template selected: video
 tapping chip عاجل at 630,919
-captured shot-template-عاجل.png on attempt 1 (129170 bytes)
+captured shot-template-عاجل.png on attempt 1 (128249 bytes)
 --- template عاجل, sheet open ---
 ✕
 ⋮
@@ -80,13 +82,16 @@ captured shot-template-عاجل.png on attempt 1 (129170 bytes)
 ⛶
 فيديو
 نص
-12-28 14:09:12.669  3584  3584 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-12-28 14:09:26.830  3584  3584 I WorldNewsEditor: template selected: video
-12-28 14:09:46.470  3584  3584 I WorldNewsEditor: template selected: breaking
-::warning::no control with the text ✕ إغلاق on screen
-::warning::the sheet would not close after template عاجل
+12-28 14:40:40.187  3274  3274 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 14:40:56.134  3274  3274 I WorldNewsEditor: template selected: video
+12-28 14:41:24.077  3274  3274 I WorldNewsEditor: template selected: breaking
+captured shot-template-عاجل-stage.png on attempt 1 (95799 bytes)
+--- template عاجل, sheet closed ---
+12-28 14:40:40.187  3274  3274 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-28 14:40:56.134  3274  3274 I WorldNewsEditor: template selected: video
+12-28 14:41:24.077  3274  3274 I WorldNewsEditor: template selected: breaking
 tapping chip لوحة at 362,919
-captured shot-template-لوحة.png on attempt 1 (126948 bytes)
+captured shot-template-لوحة.png on attempt 1 (126670 bytes)
 --- template لوحة, sheet open ---
 ✕
 ⋮
@@ -96,13 +101,16 @@ captured shot-template-لوحة.png on attempt 1 (126948 bytes)
 ⛶
 فيديو
 نص
-12-28 14:09:26.830  3584  3584 I WorldNewsEditor: template selected: video
-12-28 14:09:46.470  3584  3584 I WorldNewsEditor: template selected: breaking
-12-28 14:10:04.764  3584  3584 I WorldNewsEditor: template selected: panel
-::warning::no control with the text ✕ إغلاق on screen
-::warning::the sheet would not close after template لوحة
+12-28 14:40:56.134  3274  3274 I WorldNewsEditor: template selected: video
+12-28 14:41:24.077  3274  3274 I WorldNewsEditor: template selected: breaking
+12-28 14:41:50.418  3274  3274 I WorldNewsEditor: template selected: panel
+captured shot-template-لوحة-stage.png on attempt 1 (95683 bytes)
+--- template لوحة, sheet closed ---
+12-28 14:40:56.134  3274  3274 I WorldNewsEditor: template selected: video
+12-28 14:41:24.077  3274  3274 I WorldNewsEditor: template selected: breaking
+12-28 14:41:50.418  3274  3274 I WorldNewsEditor: template selected: panel
 tapping chip شريط سفلي at 211,919
-captured shot-template-شريط سفلي.png on attempt 1 (125652 bytes)
+captured shot-template-شريط سفلي.png on attempt 1 (125207 bytes)
 --- template شريط سفلي, sheet open ---
 ✕
 ⋮
@@ -112,14 +120,17 @@ captured shot-template-شريط سفلي.png on attempt 1 (125652 bytes)
 ⛶
 فيديو
 نص
-12-28 14:09:46.470  3584  3584 I WorldNewsEditor: template selected: breaking
-12-28 14:10:04.764  3584  3584 I WorldNewsEditor: template selected: panel
-12-28 14:10:22.890  3584  3584 I WorldNewsEditor: template selected: strip
-::warning::no control with the text ✕ إغلاق on screen
-::warning::the sheet would not close after template شريط سفلي
+12-28 14:41:24.077  3274  3274 I WorldNewsEditor: template selected: breaking
+12-28 14:41:50.418  3274  3274 I WorldNewsEditor: template selected: panel
+12-28 14:42:17.424  3274  3274 I WorldNewsEditor: template selected: strip
+captured shot-template-شريط سفلي-stage.png on attempt 1 (95736 bytes)
+--- template شريط سفلي, sheet closed ---
+12-28 14:41:24.077  3274  3274 I WorldNewsEditor: template selected: breaking
+12-28 14:41:50.418  3274  3274 I WorldNewsEditor: template selected: panel
+12-28 14:42:17.424  3274  3274 I WorldNewsEditor: template selected: strip
 «رقم» is not on screen yet; dragging the template row (1)
 tapping chip رقم at 337,919
-captured shot-template-رقم.png on attempt 1 (125215 bytes)
+captured shot-template-رقم.png on attempt 1 (124841 bytes)
 --- template رقم, sheet open ---
 ✕
 ⋮
@@ -129,21 +140,24 @@ captured shot-template-رقم.png on attempt 1 (125215 bytes)
 ⛶
 فيديو
 نص
-12-28 14:10:04.764  3584  3584 I WorldNewsEditor: template selected: panel
-12-28 14:10:22.890  3584  3584 I WorldNewsEditor: template selected: strip
-12-28 14:10:45.557  3584  3584 I WorldNewsEditor: template selected: stat
-::warning::no control with the text ✕ إغلاق on screen
-::warning::the sheet would not close after template رقم
+12-28 14:41:50.418  3274  3274 I WorldNewsEditor: template selected: panel
+12-28 14:42:17.424  3274  3274 I WorldNewsEditor: template selected: strip
+12-28 14:42:48.350  3274  3274 I WorldNewsEditor: template selected: stat
+captured shot-template-رقم-stage.png on attempt 1 (96504 bytes)
+--- template رقم, sheet closed ---
+12-28 14:41:50.418  3274  3274 I WorldNewsEditor: template selected: panel
+12-28 14:42:17.424  3274  3274 I WorldNewsEditor: template selected: strip
+12-28 14:42:48.350  3274  3274 I WorldNewsEditor: template selected: stat
 --- a template filled from the chat ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2139
-WaitTime: 2156
+TotalTime: 2441
+WaitTime: 2444
 Complete
 in front: EditorActivity
-captured shot-filled-chat.png on attempt 1 (286127 bytes)
+captured shot-filled-chat.png on attempt 1 (255338 bytes)
 --- what the chat wrote ---
 ✕
 ⋮
@@ -155,6 +169,7 @@ captured shot-filled-chat.png on attempt 1 (286127 bytes)
 نص
 صوت
 تأثيرات
+الكارت
 3.0ث
 +
 ‹
@@ -179,18 +194,18 @@ captured shot-filled-chat.png on attempt 1 (286127 bytes)
 تنبيه: مفيش مصدر مرفق بالطلب.
 محتاج مصدر: مفيش أرقام في الطلب.
 
-العنوان: القاهرة تتألق بأنوار الليل وسحر تاريخها
-النص: تشهد شوارع العاصمة المصرية حركة نشطة وأجواءً خاصة مع غياب شمس اليوم، حيث تتزين الميادين والمعالم التاريخية بالإضاءة الليلة التي تبين طابع المدينة العريق. وتجذب مناطق وسط البلد والكورنيش المواطنين الراغبين في الاستمتاع بالطقس والهادئ واللقاءات الاجتماعية، بينما تواصل المقاهي والمطاعم استقبال روادها حتى ساعات متأخرة في بيئة تعكس نبض الحياة المستمر بالمدينة.
-الكابشن: لقطات من سحر العاصمة المصرية وأجواء شوارعها الحية بعد الغروب.
-الهاشتاجات: #القاهرة #مصر #أخبار_القاهرة #القاهرة_ليلًا #أجواء_مصرية
+العنوان: القاهرة تتألق بجمالها الليلي.
+النص: تشهد شوارع وميادين العاصمة المصرية حيوية مستمرة خلال ساعات الليل، حيث تتزين المعالم التاريخية والحديثة بالإضاءة المتميزة التي تبرز الطابع المعماري الفريد للمدينة. وتستقبل الحدائق العامة والمناطق الحيوية المواطنين والزوار للاستمتاع بالأجواء المعتدلة والأنشطة المختلفة التي تميز سهرات القاهرة.
+الكابشن: جولة سريعة في أجواء القاهرة الساحرة بالليل.
+الهاشتاجات: #القاهرة #مصر #سهرات_ليلية #أخبار_القاهرة #القاهرة_ليلاً
 اعمل بوست عن القاهرة بالليل واختار قالب عاجل
-ابعت
 --- the app's own lines for the order ---
-12-28 14:11:05.792  6844  6844 I WorldNewsEditor: chat order: اعمل بوست عن القاهرة بالليل واختار قالب عاجل
-12-28 14:11:05.792  6844  6844 I WorldNewsEditor: order kind: post text=اعمل بوست عن القاهرة بالليل واختار قالب عاجل
+12-28 14:43:17.168  7261  7261 I WorldNewsEditor: chat order: اعمل بوست عن القاهرة بالليل واختار قالب عاجل
+12-28 14:43:17.169  7261  7261 I WorldNewsEditor: order kind: post text=اعمل بوست عن القاهرة بالليل واختار قالب عاجل
+12-28 14:43:22.579  7261  7261 I WorldNewsEditor: card filled from the post: headline="تنبيه: مفيش مصدر مرفق بالطلب." caption=180 chars
 ::warning::no control with the text ✕ إغلاق on screen
 tapping ✕ at 1009,196
-captured shot-template-filled.png on attempt 1 (104422 bytes)
+captured shot-template-filled.png on attempt 1 (92182 bytes)
 --- the stage with the filled card ---
 ✕
 ⋮
@@ -202,25 +217,25 @@ captured shot-template-filled.png on attempt 1 (104422 bytes)
 نص
 صوت
 تأثيرات
+الكارت
 3.0ث
-+
 tapping تصدير at 170,196
-the filled export appeared on attempt 3: /sdcard/Movies/World News/world-news-1798467233783.mp4
-published template-filled-frame.png (92533 bytes)
-published template-filled-frame-591.png (24076 bytes)
-published template-filled-export.mp4 (402087 bytes)
+the filled export appeared on attempt 4: /sdcard/Movies/World News/world-news-1798469167166.mp4
+published template-filled-frame.png (136778 bytes)
+published template-filled-frame-591.png (33429 bytes)
+published template-filled-export.mp4 (923307 bytes)
 --- what the app is on ---
-    topResumedActivity=ActivityRecord{786a0ac u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t9}
-12-28 14:11:06.041  6844  6844 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-28 14:11:06.043  6844  6844 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 14:11:06.381  6844  6844 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 14:13:53.783  6844  6844 I WorldNewsEditor: export request card=false sticker=null scale=0.0 transition=400 credits=[] captions=[]
-12-28 14:13:53.783  6844  6844 I WorldNewsEditor: جارٍ التصدير… 0%
-12-28 14:13:54.028  6844  7400 I WorldNewsEditor: export inputs=1 uris=1 totalMs=3000 transitionMs=400
-12-28 14:13:54.028  6844  7400 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 (3000ms, image=false)
-12-28 14:13:54.028  6844  6844 I WorldNewsEditor: جارٍ التصدير… 12%
-12-28 14:14:01.542  6844  6844 I WorldNewsEditor: جارٍ التصدير… 72%
-12-28 14:14:01.560  6844  6844 I WorldNewsEditor: جارٍ التصدير… 100%
-12-28 14:14:01.643  6844  6844 I WorldNewsEditor: export engine fallback=false file=world-news-1798467233783.mp4
-12-28 14:14:01.643  6844  6844 I WorldNewsEditor: تم التصدير (0.4 ميجا) وحفظته في الاستوديو، في مجلد World News.
+    topResumedActivity=ActivityRecord{3fbd334 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t9}
+12-28 14:43:18.323  7261  7261 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 14:43:22.579  7261  7261 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
+12-28 14:43:22.579  7261  7261 I WorldNewsEditor: card filled from the post: headline="تنبيه: مفيش مصدر مرفق بالطلب." caption=180 chars
+12-28 14:46:07.167  7261  7261 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400 credits=[] captions=[]
+12-28 14:46:07.167  7261  7261 I WorldNewsEditor: جارٍ التصدير… 0%
+12-28 14:46:07.485  7261  7783 I WorldNewsEditor: export inputs=1 uris=1 totalMs=3000 transitionMs=400
+12-28 14:46:07.485  7261  7783 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 (3000ms, image=false)
+12-28 14:46:07.511  7261  7261 I WorldNewsEditor: جارٍ التصدير… 12%
+12-28 14:46:21.784  7261  7261 I WorldNewsEditor: جارٍ التصدير… 72%
+12-28 14:46:21.798  7261  7261 I WorldNewsEditor: جارٍ التصدير… 100%
+12-28 14:46:21.910  7261  7261 I WorldNewsEditor: export engine fallback=false file=world-news-1798469167166.mp4
+12-28 14:46:21.910  7261  7261 I WorldNewsEditor: تم التصدير (0.9 ميجا) وحفظته في الاستوديو، في مجلد World News.
 every template was photographed
