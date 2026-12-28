@@ -87,7 +87,7 @@ public final class CardTemplates {
         // The words.
         if (template.has(template.text)) {
             RectF area = rect(template.text, w, h);
-            int align = "right".equals(template.align) ? Layout.Alignment.ALIGN_OPPOSITE
+            Layout.Alignment align = "right".equals(template.align) ? Layout.Alignment.ALIGN_OPPOSITE
                     : "left".equals(template.align) ? Layout.Alignment.ALIGN_NORMAL
                     : Layout.Alignment.ALIGN_CENTER;
             float y = area.top;
