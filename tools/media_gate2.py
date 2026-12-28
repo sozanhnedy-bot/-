@@ -12,11 +12,16 @@
 
 الاستخدام:
     python3 tools/media_gate2.py IMAGE [IMAGE ...] [--out-dir DIR] [--json]
+                                       [--topic "عنوان الخبر"] [--desc "وصف الصورة"]
+
+لو مرّرت --topic، الصورة كمان لازم يكون فيها دليل إنها عن الموضوع: كلمات من
+العنوان موجودة في وصفها أو OCR أو اسم الملف أو الميتاداتا (حد التغطية في
+media_gate2.json تحت relevance_min، والمرادفات تحت synonyms).
 
 النتيجة: كود خروج 0 لو كل الصور عدّت، 1 لو فيه صورة ساقطة.
 كل فحص يتسجل في topics-log.md (سطر لكل صورة) وفي --json بالأرقام.
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 
@@ -27,6 +32,8 @@ CORNER = 140           # حجم الكورنر
 OCR_MAX_WORDS = 15     # أقصى كلمات نص داخل الصورة
 MIN_W, MIN_H = 1200, 675
 BLOCK_MAX = 1.75       # نسبة blockiness المسموحة
+RELEVANCE_MIN = 0.20   # أقل نسبة تغطية لكلمات الموضوع في نص الصورة
+SYNONYMS = {}          # مرادفات الموضوع ← كلمات بديلة في وصف الصورة
 LOG = '/downloads/topics-log.md'
 CFG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'media_gate2.json')
 if os.path.exists(CFG_PATH):
@@ -40,6 +47,8 @@ if os.path.exists(CFG_PATH):
         MIN_W = int(_cfg.get('min_width', MIN_W))
         MIN_H = int(_cfg.get('min_height', MIN_H))
         BLOCK_MAX = float(_cfg.get('blockiness_max', BLOCK_MAX))
+        RELEVANCE_MIN = float(_cfg.get('relevance_min', RELEVANCE_MIN))
+        SYNONYMS = _cfg.get('synonyms', SYNONYMS) or {}
     except Exception:
         pass
 
@@ -231,7 +240,83 @@ def _corner_words(im):
     return out
 
 
-def gate(path, out_dir=None):
+# ---------- تطابق الصورة مع الخبر ----------
+AR_DIAC = re.compile('[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
+AR_MAP = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه', 'گ': 'ك', 'ڤ': 'ف'}
+
+STOP_AR = set("""في من على عن إلى الي مع هذا هذه ذلك التي الذي الذين ما لا لم لن هل ثم قد كان كانت يكون
+هو هي هم أنا نحن كل بعض بين بعد قبل حيث كما لكن او أو أي اي أنه انه إنه وهو وهي ولا وما ومن وفي
+اليوم امس أمس غدا جديد جديده خلال منذ حول ضد دون غير ذات ذو عند لدي لدى به بها له لها منه منها
+عليه عليها اليها إليه إليها تصريح تصريحات خبر أخبار اعلن أعلن قال قالت اكد أكد اعلنت أعلنت""".split())
+
+
+def _norm_ar(text):
+    t = AR_DIAC.sub('', text or '')
+    t = ''.join(AR_MAP.get(ch, ch) for ch in t)
+    t = re.sub('[^\w\u0600-\u06FF]+', ' ', t)
+    return t.lower()
+
+
+def _tokens(text):
+    out = []
+    for w in _norm_ar(text).split():
+        w = w.strip('_')
+        if len(w) < 3 or w in STOP_AR:
+            continue
+        out.append(w)
+    return out
+
+
+def _image_evidence(path, desc=''):
+    """كل النص المتاح عن الصورة: الوصف + OCR + اسم الملف + ميتاداتا EXIF/PNG."""
+    parts = [desc or '']
+    try:
+        im = Image.open(path)
+        info = {str(k).lower(): str(v) for k, v in (im.info or {}).items()}
+        for key in ('description', 'title', 'comment', 'artist', 'copyright',
+                    'image_description', 'parameters', 'software'):
+            if key in info:
+                parts.append(info[key][:500])
+        exif = getattr(im, '_getexif', lambda: None)()
+        if exif:
+            for tag in (270, 40091, 40092, 40095):  # ImageDescription, XPTitle...
+                if exif.get(tag):
+                    parts.append(str(exif.get(tag))[:300])
+    except Exception:
+        pass
+    parts.append(os.path.splitext(os.path.basename(path))[0].replace('_', ' ').replace('-', ' '))
+    parts.append(' '.join(_words(Image.open(path), psm='11')))
+    return ' '.join(parts)
+
+
+def relevance(path, topic, desc='', synonyms=None, min_match=None):
+    """يقيس هل الصورة ليها دليل إنها عن موضوع الخبر.
+
+    النتيجة: نسبة تغطية كلمات الموضوع في نص الصورة (وصف/OCR/اسم الملف/ميتاداتا)،
+    مع مرادفات من الإعدادات. أقل من الحد = الصورة مش عن الخبر.
+    """
+    synonyms = synonyms or {}
+    min_match = RELEVANCE_MIN if min_match is None else min_match
+    topic_tokens = _tokens(topic)
+    if not topic_tokens:
+        return {'checked': False, 'why': 'no topic tokens', 'score': None, 'matched': []}
+    evidence = _norm_ar(_image_evidence(path, desc))
+    ev_tokens = set(_tokens(evidence))
+    matched = []
+    for tok in topic_tokens:
+        cands = {tok} | {_norm_ar(x).strip() for x in synonyms.get(tok, [])}
+        if any(c and (c in ev_tokens or c in evidence) for c in cands):
+            matched.append(tok)
+    # المقام بيتحدد بأربع كلمات كحد أقصى: عنوان طويل ميفضّيش التطابق أبدًا،
+    # والمقصود إن كلمة واحدة قوية (اسم مكان/شخص/شيء) تكون دليل كافي.
+    denom = min(len(topic_tokens), 4)
+    score = min(1.0, len(matched) / denom) if denom else 0.0
+    return {'checked': True, 'score': round(score, 3), 'matched': matched[:12],
+            'topic_tokens': len(topic_tokens), 'denom': denom, 'min_match': min_match,
+            'ok': score >= min_match}
+
+
+def gate(path, out_dir=None, topic=None, desc=''):
     res = {'file': path, 'ok': False, 'reasons': [], 'metrics': {}, 'output': None}
     try:
         im = Image.open(path)
@@ -298,6 +383,14 @@ def gate(path, out_dir=None):
         else:
             res['reasons'].append('watermark/text in corner; crop not viable')
 
+    if topic:
+        rel = relevance(path, topic, desc, SYNONYMS)
+        res['metrics']['relevance'] = rel
+        if rel.get('checked') and not rel.get('ok'):
+            res['reasons'].append(
+                f"no topic evidence: matched {len(rel['matched'])}/{rel['topic_tokens']} "
+                f"({rel['score']} < {rel['min_match']})")
+
     if not res['reasons']:
         res['ok'] = True
         if out_dir:
@@ -320,6 +413,7 @@ def log_line(r):
     line = (f"- {verdict} | {os.path.basename(r['file'])} | flat {m.get('flat_pct')}% | "
             f"colors {m.get('unique_colors')} | edges {m.get('edge_pct')}% | "
             f"block {m.get('blockiness')} | ocr {m.get('ocr_words')} ({m.get('ocr_lang')}) | "
+            f"rel {(m.get('relevance') or {}).get('score')} | "
             f"{'ok' if r['ok'] else '; '.join(r['reasons'])}\n")
     return line
 
@@ -330,10 +424,24 @@ def main(argv):
     if '--out-dir' in argv:
         out_dir = argv[argv.index('--out-dir') + 1]
         args = [a for a in args if a != out_dir]
+    topic = None
+    if '--topic' in argv:
+        topic = argv[argv.index('--topic') + 1]
+        args = [a for a in args if a != topic]
+    if '--topic-file' in argv:
+        topic = open(argv[argv.index('--topic-file') + 1], encoding='utf-8').read().strip()
+        args = [a for a in args if a != argv[argv.index('--topic-file') + 1]]
+    desc = ''
+    if '--desc' in argv:
+        desc = argv[argv.index('--desc') + 1]
+        args = [a for a in args if a != desc]
+    if '--desc-file' in argv:
+        desc = open(argv[argv.index('--desc-file') + 1], encoding='utf-8').read().strip()
+        args = [a for a in args if a != argv[argv.index('--desc-file') + 1]]
     if not args:
         print(__doc__)
         return 2
-    results = [gate(p, out_dir) for p in args]
+    results = [gate(p, out_dir, topic, desc) for p in args]
     with open(LOG, 'a', encoding='utf-8') as f:
         for r in results:
             f.write(log_line(r))

@@ -7,5 +7,76 @@
   "min_width": 1200,
   "min_height": 675,
   "blockiness_max": 1.75,
-  "_note": "حدود بوابة الصور media_gate2. عدّل هنا من غير ما تلمس الكود."
+  "_note": "حدود بوابة الصور media_gate2. عدّل هنا من غير ما تلمس الكود. relevance_min = أقل تغطية لكلمات الموضوع؛ synonyms = مرادفات بتتحسب تطابق.",
+  "relevance_min": 0.2,
+  "synonyms": {
+    "كوبا": [
+      "هافانا",
+      "havana",
+      "cuba"
+    ],
+    "ذهب": [
+      "سبائك",
+      "bullion",
+      "gold",
+      "ingots"
+    ],
+    "الذهب": [
+      "سبائك",
+      "bullion",
+      "gold"
+    ],
+    "ميناء": [
+      "الميناء",
+      "port",
+      "harbour",
+      "harbor",
+      "الاسكندريه"
+    ],
+    "الاسكندريه": [
+      "alexandria",
+      "الاسكندرية"
+    ],
+    "اثيوبيا": [
+      "ethiopia",
+      "اديس",
+      "addis"
+    ],
+    "السودان": [
+      "sudan",
+      "القضارف",
+      "gedaref",
+      "kassala"
+    ],
+    "القضارف": [
+      "gedaref",
+      "sudan"
+    ],
+    "المتحف": [
+      "museum",
+      "المصري",
+      "antiquities",
+      "الاثار"
+    ],
+    "السياحه": [
+      "tourism",
+      "الاثار",
+      "antiquities"
+    ],
+    "القنيطره": [
+      "quneitra",
+      "الجولان",
+      "golan"
+    ],
+    "العراق": [
+      "iraq",
+      "بغداد",
+      "baghdad"
+    ],
+    "مصر": [
+      "egypt",
+      "القاهره",
+      "cairo"
+    ]
+  }
 }
