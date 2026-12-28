@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:07:38Z",
+  "updated_at": "2026-12-28T11:10:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,12 +4725,14 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:07:38Z",
+      "updated_at": "2026-12-28T11:10:02Z",
       "state": "queued",
       "stage": "illustrator",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "illustrator": 1
+      },
+      "next_attempt_at": "2026-12-28T11:10:32Z",
+      "last_error_ar": "خدمة Pollinations ما رجّعتش صورة صالحة.",
       "topic": {
         "title": "الشيخة حسينة تقول إن السلطات منعتها من العودة إلى بنغلاديش بعد عامين في المنفى",
         "primary_url": "https://www.aljazeera.net/news/2026/12/28/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D8%A9-%D8%AD%D8%B3%D9%8A%D9%86%D8%A9-%D8%AA%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
@@ -4813,9 +4815,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «الشيخة حسينة تصل إلى الحدود الهندية تمهيداً للعودة إلى بنغلاديش وسط توترات أمنية وحظر مرتقب» (548 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T11:08:39Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T11:10:02Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "خدمة Pollinations ما رجّعتش صورة صالحة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T11:07:28Z"
+      "started_at": "2026-12-28T11:08:39Z"
     }
   ],
   "log": [
