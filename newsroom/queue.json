@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:03:45Z",
+  "updated_at": "2026-12-28T01:03:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5393,6 +5393,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261228-0003: الرادار طلب خبرًا من ترند «شاروخان» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T22:50:00Z) من 3 مصادر.",
       "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T01:03:48Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
