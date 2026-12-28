@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:10:17Z",
+  "updated_at": "2026-12-28T03:11:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3324,9 +3324,9 @@
     {
       "request_id": "NR-20261227-0012",
       "created_at": "2026-12-27T21:00:44Z",
-      "updated_at": "2026-12-28T03:10:17Z",
+      "updated_at": "2026-12-28T03:11:42Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {
         "writer": 3
       },
@@ -3397,17 +3397,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261227-0012.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261227-0012.jpg",
-        "prompt": "A sunlit football stadium pitch under bright daylight, featuring three distinct team jerseys, a golden soccer ball, and crossing paths of chalk lines.",
+        "prompt": "Bright daylight illuminates two opposing ornate gates under a blue sky, with a glowing golden soccer ball resting between them.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 120124,
+        "bytes": 172308,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
-        "alt": "تغيرات مستقبل فينيسيوس مع ريال مدريد تفتح باب التكهنات باهتمام أرسنال وباريس سان جيرمان",
+        "alt": "انقلاب موقف فينيسيوس جونيور يشعل صراع الانتقالات بين أرسنال وباريس سان جيرمان",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-27T21:04:52Z"
+        "generated_at": "2026-12-28T03:11:42Z"
       },
       "publication": null,
       "events": [
@@ -3536,9 +3536,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «انقلاب موقف فينيسيوس جونيور يشعل صراع الانتقالات بين أرسنال وباريس سان جيرمان» (454 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T03:11:34Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T03:11:42Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (168 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T03:10:01Z"
+      "started_at": "2026-12-28T03:11:34Z"
     },
     {
       "request_id": "NR-20261227-0013",
