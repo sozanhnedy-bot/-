@@ -4912,12 +4912,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T12:42:44Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-27T13:02:42Z",
       "robot": "radar",
       "status": "queued",
@@ -6232,6 +6226,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261228-0004 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0004"
+    },
+    {
+      "at": "2026-12-28T11:27:03Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
