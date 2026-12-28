@@ -6,15 +6,21 @@ API v3 publishes the same piece, with its image, its caption and its Arabic sect
 from inside the workflow.
 
 It reads what the writing step already produced (data/pending-post.json) and posts it with
-a refresh token kept in the repository's secrets. Nothing here writes to the repository
-except a small state file recording what was published.
+a refresh token kept in the repository's secrets.
+
+Whether a story is already on the blog is answered by the blog itself: the last posts are
+read from its public feed before anything is written. The state file is our own record of
+what this chain published (with the post id the blog returned); it is not the reference,
+because another pipeline writes to the same blog.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,8 +29,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PENDING_PATH = ROOT / "data" / "pending-post.json"
-STATE_PATH = ROOT / "data" / "blogger-api-state.json"
+# Our own record. The other pipeline owns data/blogger-api-state.json; this chain never
+# reads or writes it.
+STATE_PATH = ROOT / "data" / "blogger-chain-state.json"
 REFUSAL_PATH = ROOT / "data" / "publish-refused.json"
+LOCK_PATH = ROOT / "data" / ".blogger-publish.lock"
+FEED_URL = os.environ.get("BLOGGER_FEED_URL", "https://ain-alkhabar-news.blogspot.com/feeds/posts/default")
+LIVE_POSTS = 20
+LOCK_MAX_AGE = 1800
 SITE_URL = os.environ.get("BLOGGER_SITE_URL", "https://sozanhnedy-bot.github.io/-/").rstrip("/") + "/"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_ROOT = "https://www.googleapis.com/blogger/v3"
@@ -117,6 +129,68 @@ def build_content(post: dict) -> str:
     return image_markup(post) + body
 
 
+ARABIC_FOLD = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ة": "ه", "ى": "ي", "ؤ": "و", "ئ": "ي"})
+
+
+def normalize_title(value: str) -> str:
+    """Compare titles, not spellings: harakat, hamza forms and punctuation are noise."""
+    text = re.sub(r"[\u064B-\u065F\u0670\u06D6-\u06ED]", "", str(value or ""))
+    text = text.translate(ARABIC_FOLD)
+    text = re.sub(r"[^\w\s]", " ", text)
+    return " ".join(text.split()).casefold()
+
+
+def live_posts(limit: int = LIVE_POSTS) -> list[dict]:
+    """The blog's own latest posts: the reference for "has this story been written"."""
+    url = f"{FEED_URL}?alt=json&max-results={int(limit)}"
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    entries = ((payload.get("feed") or {}).get("entry") or [])
+    posts: list[dict] = []
+    for entry in entries:
+        title = str(((entry.get("title") or {}).get("$t")) or "").strip()
+        link = ""
+        for item in entry.get("link") or []:
+            if item.get("rel") == "alternate":
+                link = str(item.get("href") or "")
+                break
+        posts.append({"title": title, "url": link})
+    return posts
+
+
+def acquire_lock() -> bool:
+    """One publisher at a time: a second run in the same window must not post the same piece."""
+    for _ in range(2):
+        try:
+            handle = os.open(LOCK_PATH, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            try:
+                age = time.time() - LOCK_PATH.stat().st_mtime
+            except OSError:
+                age = LOCK_MAX_AGE + 1
+            if age <= LOCK_MAX_AGE:
+                return False
+            try:  # a killed run left the marker behind
+                LOCK_PATH.unlink()
+            except OSError:
+                return False
+            continue
+        try:
+            os.write(handle, str(os.getpid()).encode("utf-8"))
+        finally:
+            os.close(handle)
+        return True
+    return False
+
+
+def release_lock() -> None:
+    try:
+        LOCK_PATH.unlink()
+    except OSError:
+        pass
+
+
 def published_urls() -> set[str]:
     if not STATE_PATH.is_file():
         return set()
@@ -169,8 +243,24 @@ def main() -> int:
     post = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
     primary = str(post.get("primary_url") or "")
     state = load_state()
-    if primary and primary in published_urls() and not args.force:
-        note(f"this story was already published ({primary}); nothing to do")
+
+    # The blog itself is the reference. A title already up there, from either pipeline,
+    # means this story is written: stop before the request is even built.
+    try:
+        on_the_blog = live_posts()
+    except Exception as exc:  # noqa: BLE001 - no check, no publish
+        return refuse(post, f"مش بننشر من غير ما نتأكد إن الخبر مش منشور: قراءة المدونة فشلت ({type(exc).__name__}).")
+    wanted = normalize_title(str(post.get("title") or ""))
+    for entry in on_the_blog:
+        if wanted and normalize_title(entry["title"]) == wanted:
+            note(f"already on the blog: {entry['url']} — nothing to do")
+            print(json.dumps({"decision": "duplicate", "live_posts": len(on_the_blog),
+                              "matched": entry}, ensure_ascii=False, indent=2))
+            return 0
+    print(f"[blogger-api] live check: {len(on_the_blog)} posts read, title is new")
+
+    if not args.force and primary and primary in published_urls():
+        note(f"this chain already published {primary}; nothing to do")
         return 0
 
     payload = {
@@ -197,6 +287,16 @@ def main() -> int:
                           "content_length": len(payload["content"])}, ensure_ascii=False, indent=2))
         return 0
 
+    if not acquire_lock():
+        note("another publish is running right now (data/.blogger-publish.lock); nothing published")
+        return 0
+    try:
+        return publish(creds, post, payload, primary, state)
+    finally:
+        release_lock()
+
+
+def publish(creds: dict, post: dict, payload: dict, primary: str, state: dict) -> int:
     try:
         token = access_token(creds)
     except Exception as exc:
