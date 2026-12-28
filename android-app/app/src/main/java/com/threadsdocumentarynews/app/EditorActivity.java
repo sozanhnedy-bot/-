@@ -6709,17 +6709,12 @@ public final class EditorActivity extends Activity {
         export();
     }
 
-    /** Every scene is drawn as a moving picture; this is the path a video order takes. */
+    /** Every scene is drawn as a moving picture from the catalog preset; this is the video order path. */
     private void startAnimatedExport(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
             int count, int per, String narrationPath) {
-        final CardCatalog style = CardCatalog.get(getApplicationContext());
-        final CardTemplate template = CardCatalog.currentTemplate();
-        if (style == null || template == null) {
-            android.util.Log.i("WorldNewsEditor", "animated export: no template, using the timeline export");
-            export();
-            return;
-        }
-        final int renderWidth = 1280, renderHeight = 720, fps = 30;
+        final MotionPreset preset = MotionPreset.get(getApplicationContext());
+        // The collage is a vertical form, like the reference: 1080x1920 at 30 frames a second.
+        final int renderWidth = 1080, renderHeight = 1920, fps = Math.max(24, preset.fps);
         File directory = getExternalFilesDir(Environment.DIRECTORY_MOVIES);
         if (directory == null) directory = getFilesDir();
         File outputDir = new File(directory, "WorldNews");
@@ -6738,7 +6733,6 @@ public final class EditorActivity extends Activity {
             java.util.List<File> dirs = new java.util.ArrayList<>();
             java.util.List<Float> lengths = new java.util.ArrayList<>();
             try {
-                // The voice decides the length, and it is shared between the scenes by weight.
                 float total = Math.max(sceneCount * (float) baseSeconds, 2f);
                 if (voice != null) {
                     android.media.MediaPlayer probe = new android.media.MediaPlayer();
@@ -6756,30 +6750,28 @@ public final class EditorActivity extends Activity {
                     final int number = i + 1;
                     runOnUiThread(() -> chatProgress("الموشن", "مشهد " + number + " من " + sceneCount,
                             10 + (int) ((number - 1) * 70f / Math.max(1, sceneCount))));
-                    SceneRenderer.Scene scene = new SceneRenderer.Scene();
-                    scene.headline = scenes.get(i).headline == null ? "" : scenes.get(i).headline;
-                    scene.caption = scenes.get(i).caption == null ? "" : scenes.get(i).caption;
-                    scene.ticker = ticker == null ? "" : ticker;
+                    CollageRenderer.Scene scene = new CollageRenderer.Scene();
+                    scene.title = scenes.get(i).headline == null ? "" : scenes.get(i).headline;
+                    scene.line1 = scenes.get(i).caption == null ? "" : scenes.get(i).caption;
+                    scene.line2 = "";
                     scene.credit = i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "";
-                    scene.breaking = breakingNews && template.has(template.badge);
-                    scene.number = number;
-                    scene.total = sceneCount;
-                    // Two scenes in a row never share a layout: the picture is the scene, not a card.
-                    scene.layout = (number - 1) % 3;
+                    scene.year = yearIn(scene.title + " " + scene.line1);
+                    scene.seed = number;
                     scene.seconds = each;
                     scene.photo = decodeScenePhoto(images.get(i), renderWidth);
                     File dir = new File(work, "scene" + i);
-                    int frames = SceneRenderer.render(dir, renderWidth, renderHeight, fps, scene, template, style);
+                    int frames = CollageRenderer.render(dir, renderWidth, renderHeight, fps, scene);
                     if (scene.photo != null) scene.photo.recycle();
                     android.util.Log.i("WorldNewsEditor", "animated export: scene " + number
-                            + " frames=" + frames + " seconds=" + each);
+                            + " frames=" + frames + " seconds=" + each
+                            + " photo=" + (scene.photo != null));
                     if (frames <= 0) throw new IllegalStateException("scene " + number + " drew no frames");
                     dirs.add(dir);
                     lengths.add(each);
                 }
                 runOnUiThread(() -> chatProgress("الرندر", "تجميع الفيديو", 85));
                 FfmpegVideoExportEngine engine = new FfmpegVideoExportEngine(getApplicationContext());
-                engine.assembleAnimated(dirs, lengths, fps, outputW, outputH, voice, output,
+                engine.assembleAnimated(dirs, lengths, fps, renderWidth, renderHeight, voice, output,
                         new VideoExportEngine.Listener() {
                             @Override public void onProgress(int percent) {
                                 runOnUiThread(() -> status("جارٍ التصدير… " + percent + "%"));
@@ -6788,7 +6780,7 @@ public final class EditorActivity extends Activity {
                             @Override public void onError(Exception error) { }
                         });
                 android.util.Log.i("WorldNewsEditor", "animated export done: " + output.getName()
-                        + " " + output.length() + " bytes template=" + template.id);
+                        + " " + output.length() + " bytes preset=" + preset.presetName);
                 runOnUiThread(() -> {
                     exporting = false;
                     lastExportUri = publishToGallery(output);
@@ -6812,6 +6804,23 @@ public final class EditorActivity extends Activity {
                 deleteTree(work);
             }
         }).start();
+    }
+
+    /** A four-digit year in the scene becomes the big yellow number, the way the reference does it. */
+    private static String yearIn(String text) {
+        if (text == null) return "";
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("(1[89][0-9]{2}|20[0-9]{2})").matcher(text);
+        return matcher.find() ? matcher.group(1) : "";
+    }
+
+    private static String arabicIndex(int number) {
+        String[] digits = {"٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"};
+        StringBuilder out = new StringBuilder();
+        for (char c : String.valueOf(number).toCharArray()) {
+            out.append(c >= '0' && c <= '9' ? digits[c - '0'] : String.valueOf(c));
+        }
+        return out.toString();
     }
 
     private static void deleteTree(File file) {

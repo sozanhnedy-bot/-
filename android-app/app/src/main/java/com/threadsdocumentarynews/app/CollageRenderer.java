@@ -1,0 +1,373 @@
+package com.threadsdocumentarynews.app;
+
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
+
+/**
+ * The documentary collage scene: archival prints torn out by hand, taped to a black wall, with a
+ * yellow marker strip for the title and a red annotation that draws itself.
+ *
+ * Every piece moves on its own: the print settles into its tilt, the strip lands after it, the year
+ * scales in, the tape appears with the print, and the annotation is drawn stroke by stroke. The
+ * whole frame drifts in slightly, so nothing is ever perfectly still.
+ */
+public final class CollageRenderer {
+
+    public static final class Scene {
+        public String title = "";
+        public String year = "";
+        public String line1 = "";
+        public String line2 = "";
+        public String credit = "";
+        public Bitmap photo;
+        public float seconds = 4f;
+        public int seed = 1;
+    }
+
+    // The theme, in one place. Colours and sizes are the reference's own.
+    private static final int WALL = Color.parseColor("#0A0A0A");
+    private static final int YELLOW = Color.parseColor("#F2E317");
+    private static final int INK = Color.parseColor("#0C0C0C");
+    private static final int CREAM = Color.parseColor("#E8E4D8");
+    private static final int RED = Color.parseColor("#D62828");
+    private static final int TAPE = Color.parseColor("#E8E2C4");
+
+    private CollageRenderer() { }
+
+    public static int render(File dir, int width, int height, int fps, Scene scene) throws Exception {
+        if (dir == null || scene == null) return 0;
+        if (!dir.isDirectory() && !dir.mkdirs()) return 0;
+        int frames = Math.max(2, Math.round(scene.seconds * fps));
+        Canvas canvas = new Canvas();
+        Bitmap bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        canvas.setBitmap(bitmap);
+        for (int i = 0; i < frames; i++) {
+            float t = i / (float) fps;
+            bitmap.eraseColor(WALL);
+            drawFrame(canvas, width, height, t, scene);
+            File out = new File(dir, String.format(Locale.US, "frame-%05d.jpg", i));
+            try (FileOutputStream stream = new FileOutputStream(out)) {
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 92, stream);
+            }
+        }
+        canvas.setBitmap(null);
+        bitmap.recycle();
+        return frames;
+    }
+
+    private static void drawFrame(Canvas canvas, int width, int height, float t, Scene scene) {
+        float w = width, h = height;
+        Random rng = new Random(scene.seed * 7919L);
+        drawWall(canvas, w, h, rng);
+
+        // The whole wall drifts in: a slow push so the frame is never static.
+        float zoom = 1.0f + 0.03f * Math.min(1f, t / Math.max(0.5f, scene.seconds));
+        canvas.save();
+        canvas.scale(zoom, zoom, w / 2f, h / 2f);
+
+        float settle = Math.min(1f, t / 0.55f);
+        float enter = easeOut(settle);
+
+        // The print: torn paper, tilted, with its shadow.
+        RectF print = new RectF(w * 0.10f, h * 0.34f, w * 0.90f, h * 0.62f);
+        float printTilt = 3.0f - 2.0f * (1f - enter);
+        float printLift = (1f - enter) * h * 0.05f;
+        drawTornCard(canvas, print, printTilt, printLift, scene.photo, rng, t, true);
+        // Tape at two corners, arriving with the print.
+        if (enter > 0.4f) {
+            drawTape(canvas, print.left + w * 0.02f, print.top + h * 0.005f, w * 0.20f, h * 0.030f, -7f);
+            drawTape(canvas, print.right - w * 0.22f, print.top + h * 0.005f, w * 0.20f, h * 0.030f, 6f);
+        }
+
+        // The marker strip with the title, landing just after the print.
+        float stripIn = easeOut(clamp((t - 0.14f) / 0.5f));
+        if (stripIn > 0f) {
+            RectF strip = new RectF(w * 0.05f, h * 0.215f, w * 0.95f, h * 0.215f + h * 0.075f);
+            drawMarkerStrip(canvas, strip, -3.2f + 1.2f * (1f - stripIn), (1f - stripIn) * h * 0.03f,
+                    scene.title, w, rng);
+        }
+
+        // The year, scaling in above everything.
+        float yearIn = easeOut(clamp((t - 0.05f) / 0.45f));
+        if (yearIn > 0f && scene.year != null && !scene.year.isEmpty()) {
+            TextPaint yearPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            yearPaint.setColor(YELLOW);
+            yearPaint.setTextSize(h * 0.115f * (0.9f + 0.1f * yearIn));
+            yearPaint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+            yearPaint.setTextAlign(Paint.Align.CENTER);
+            yearPaint.setAlpha((int) (255 * yearIn));
+            canvas.drawText(scene.year, w * 0.62f, h * 0.135f + (1f - yearIn) * h * 0.02f, yearPaint);
+        }
+
+        // The note card with two lines, over the print's lower corner.
+        float cardIn = easeOut(clamp((t - 0.30f) / 0.5f));
+        if (cardIn > 0f && (!blank(scene.line1) || !blank(scene.line2))) {
+            RectF card = new RectF(w * 0.28f, h * 0.585f, w * 0.94f, h * 0.585f + h * 0.115f);
+            drawNoteCard(canvas, card, -2.4f, (1f - cardIn) * h * 0.04f, scene, w, h, rng, cardIn);
+        }
+
+        // The red annotation draws itself stroke by stroke.
+        float drawStart = 0.75f, drawEnd = 1.55f;
+        float drawn = clamp((t - drawStart) / (drawEnd - drawStart));
+        if (drawn > 0f) drawAnnotation(canvas, w, h, drawn, scene.seed);
+
+        canvas.restore();
+
+        drawWatermark(canvas, w, h);
+        drawTexture(canvas, w, h, scene.seed, t);
+    }
+
+    // ---------------------------------------------------------------- the wall
+
+    private static void drawWall(Canvas canvas, float w, float h, Random rng) {
+        Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        fill.setShader(new LinearGradient(0, 0, 0, h, Color.parseColor("#0E0E0E"), WALL,
+                Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, h, fill);
+        Paint seam = new Paint(Paint.ANTI_ALIAS_FLAG);
+        seam.setColor(Color.parseColor("#1A1A1A"));
+        seam.setStrokeWidth(Math.max(1f, w * 0.0018f));
+        for (float x = w * 0.2f; x < w; x += w * 0.2f) canvas.drawLine(x, 0, x, h, seam);
+        for (float y = h * 0.11f; y < h; y += h * 0.11f) canvas.drawLine(0, y, w, y, seam);
+    }
+
+    // ---------------------------------------------------------------- pieces
+
+    /** A torn piece of paper: a ragged outline, a cream border, the picture inside, a shadow under. */
+    private static void drawTornCard(Canvas canvas, RectF box, float tilt, float lift, Bitmap photo,
+            Random rng, float t, boolean shadow) {
+        canvas.save();
+        canvas.rotate(tilt, box.centerX(), box.centerY());
+        canvas.translate(0, lift);
+        if (shadow) {
+            Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            shadowPaint.setColor(Color.argb(140, 0, 0, 0));
+            shadowPaint.setMaskFilter(new android.graphics.BlurMaskFilter(box.width() * 0.02f,
+                    android.graphics.BlurMaskFilter.Blur.NORMAL));
+            Path shadow = tornPath(box.left + box.width() * 0.012f, box.top + box.height() * 0.03f,
+                    box.right + box.width() * 0.012f, box.bottom + box.height() * 0.03f, rng, box.width() * 0.008f);
+            canvas.drawPath(shadow, shadowPaint);
+        }
+        Path paper = tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.008f);
+        Paint paperPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paperPaint.setColor(CREAM);
+        canvas.drawPath(paper, paperPaint);
+        float border = box.width() * 0.022f;
+        if (photo != null && !photo.isRecycled()) {
+            canvas.save();
+            canvas.clipPath(tornPath(box.left + border, box.top + border, box.right - border,
+                    box.bottom - border, rng, box.width() * 0.006f));
+            drawCover(canvas, photo, new RectF(box.left + border, box.top + border,
+                    box.right - border, box.bottom - border), 1.02f);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    private static void drawMarkerStrip(Canvas canvas, RectF box, float tilt, float lift,
+            String title, float w, Random rng) {
+        canvas.save();
+        canvas.rotate(tilt, box.centerX(), box.centerY());
+        canvas.translate(0, lift);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(YELLOW);
+        canvas.drawPath(tornPath(box.left, box.top, box.right, box.bottom, rng, box.height() * 0.06f), paint);
+        if (!blank(title)) {
+            TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            text.setColor(INK);
+            text.setTextSize(box.height() * 0.62f);
+            text.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
+            text.setTextAlign(Paint.Align.CENTER);
+            StaticLayout layout = StaticLayout.Builder
+                    .obtain(title, 0, title.length(), text, (int) (box.width() * 0.9f))
+                    .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                    .setMaxLines(1)
+                    .setIncludePad(false)
+                    .build();
+            canvas.save();
+            canvas.translate(box.centerX() - box.width() * 0.45f,
+                    box.centerY() - layout.getHeight() / 2f);
+            layout.draw(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
+    }
+
+    private static void drawNoteCard(Canvas canvas, RectF box, float tilt, float lift, Scene scene,
+            float w, float h, Random rng, float alpha) {
+        canvas.save();
+        canvas.rotate(tilt, box.centerX(), box.centerY());
+        canvas.translate(0, lift);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(CREAM);
+        paint.setAlpha((int) (255 * alpha));
+        canvas.drawPath(tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.012f), paint);
+        TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        text.setColor(INK);
+        text.setTextSize(h * 0.030f);
+        text.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
+        text.setAlpha((int) (255 * alpha));
+        float y = box.top + box.height() * 0.30f;
+        for (String line : new String[]{scene.line1, scene.line2}) {
+            if (blank(line)) continue;
+            canvas.drawText(line, box.right - box.width() * 0.06f, y, text);
+            y += box.height() * 0.34f;
+        }
+        canvas.restore();
+    }
+
+    private static void drawTape(Canvas canvas, float x, float y, float tw, float th, float tilt) {
+        canvas.save();
+        canvas.rotate(tilt, x + tw / 2f, y + th / 2f);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setColor(TAPE);
+        paint.setAlpha(215);
+        canvas.drawRect(x, y, x + tw, y + th, paint);
+        Paint edge = new Paint(Paint.ANTI_ALIAS_FLAG);
+        edge.setColor(Color.argb(40, 0, 0, 0));
+        edge.setStyle(Paint.Style.STROKE);
+        edge.setStrokeWidth(1.5f);
+        canvas.drawRect(x, y, x + tw, y + th, edge);
+        canvas.restore();
+    }
+
+    /** A red circle drawn by hand, stroke by stroke: at half progress it is a half circle. */
+    private static void drawAnnotation(Canvas canvas, float w, float h, float progress, int seed) {
+        Random rng = new Random(seed * 104729L);
+        float cx = w * 0.60f, cy = h * 0.645f, rx = w * 0.30f, ry = h * 0.075f;
+        int total = 96;
+        int upto = Math.max(2, (int) (total * progress));
+        Path path = new Path();
+        for (int i = 0; i < upto; i++) {
+            double a = Math.toRadians(-30 + i * (380.0 / total));
+            float jitter = 1f + (rng.nextFloat() - 0.5f) * 0.05f;
+            float px = cx + (float) Math.cos(a) * rx * jitter;
+            float py = cy + (float) Math.sin(a) * ry * jitter;
+            if (i == 0) path.moveTo(px, py); else path.lineTo(px, py);
+        }
+        Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
+        red.setColor(RED);
+        red.setStyle(Paint.Style.STROKE);
+        red.setStrokeWidth(w * 0.010f);
+        red.setStrokeCap(Paint.Cap.ROUND);
+        red.setStrokeJoin(Paint.Join.ROUND);
+        canvas.drawPath(path, red);
+    }
+
+    private static void drawWatermark(Canvas canvas, float w, float h) {
+        TextPaint arabic = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        arabic.setColor(Color.parseColor("#EDEDED"));
+        arabic.setTextSize(h * 0.021f);
+        arabic.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
+        arabic.setTextAlign(Paint.Align.CENTER);
+        canvas.drawText("عين الخبر", w / 2f, h - h * 0.048f, arabic);
+        TextPaint latin = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+        latin.setColor(Color.parseColor("#9A9A9A"));
+        latin.setTextSize(h * 0.012f);
+        latin.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
+        latin.setTextAlign(Paint.Align.CENTER);
+        latin.setLetterSpacing(0.14f);
+        canvas.drawText("AIN AL KHABAR", w / 2f, h - h * 0.026f, latin);
+    }
+
+    /** Grain and vignette, drawn last so they sit over the whole collage. */
+    private static void drawTexture(Canvas canvas, float w, float h, int seed, float t) {
+        Paint vignette = new Paint(Paint.ANTI_ALIAS_FLAG);
+        vignette.setShader(new RadialGradient(w / 2f, h / 2f, Math.max(w, h) * 0.66f,
+                new int[]{Color.TRANSPARENT, Color.argb(112, 0, 0, 0)}, new float[]{0.5f, 1f},
+                Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, h, vignette);
+        Random random = new Random((long) (t * 1000) * 7919L + seed);
+        Paint dot = new Paint();
+        dot.setColor(Color.WHITE);
+        dot.setAlpha(34);
+        float[] points = new float[2 * 2200];
+        for (int i = 0; i < 2200; i++) {
+            points[i * 2] = random.nextFloat() * w;
+            points[i * 2 + 1] = random.nextFloat() * h;
+        }
+        canvas.drawPoints(points, dot);
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    /** A rectangle with all four edges ragged, the way torn paper is. */
+    private static Path tornPath(float x0, float y0, float x1, float y1, Random rng, float amplitude) {
+        Path path = new Path();
+        List<Float> xs = new ArrayList<>();
+        List<Float> ys = new ArrayList<>();
+        addEdge(xs, ys, x0, y0, x1, y0, 0f, 1f, rng, amplitude);
+        addEdge(xs, ys, x1, y0, x1, y1, -1f, 0f, rng, amplitude);
+        addEdge(xs, ys, x1, y1, x0, y1, 0f, -1f, rng, amplitude);
+        addEdge(xs, ys, x0, y1, x0, y0, 1f, 0f, rng, amplitude);
+        for (int i = 0; i < xs.size(); i++) {
+            if (i == 0) path.moveTo(xs.get(i), ys.get(i));
+            else path.lineTo(xs.get(i), ys.get(i));
+        }
+        path.close();
+        return path;
+    }
+
+    private static void addEdge(List<Float> xs, List<Float> ys, float ax, float ay, float bx, float by,
+            float nx, float ny, Random rng, float amplitude) {
+        float length = (float) Math.hypot(bx - ax, by - ay);
+        int steps = Math.max(2, (int) (length / Math.max(6f, amplitude * 3.2f)));
+        for (int i = 0; i < steps; i++) {
+            float f = i / (float) steps;
+            float jitter = (rng.nextFloat() - 0.5f) * 2f * amplitude;
+            xs.add(ax + (bx - ax) * f + nx * jitter);
+            ys.add(ay + (by - ay) * f + ny * jitter);
+        }
+    }
+
+    private static void drawCover(Canvas canvas, Bitmap photo, RectF window, float push) {
+        float cover = Math.max(window.width() / Math.max(1f, photo.getWidth()),
+                window.height() / Math.max(1f, photo.getHeight())) * push;
+        float drawW = photo.getWidth() * cover, drawH = photo.getHeight() * cover;
+        float left = window.centerX() - drawW / 2f;
+        float top = window.centerY() - drawH / 2f;
+        // Archive prints are black and white with a little more bite than the original.
+        Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+        android.graphics.ColorMatrix matrix = new android.graphics.ColorMatrix();
+        matrix.setSaturation(0f);
+        float contrast = 1.12f, shift = 12f;
+        matrix.postConcat(new android.graphics.ColorMatrix(new float[]{
+                contrast, 0, 0, 0, shift,
+                0, contrast, 0, 0, shift,
+                0, 0, contrast, 0, shift,
+                0, 0, 0, 1, 0}));
+        paint.setColorFilter(new android.graphics.ColorMatrixColorFilter(matrix));
+        canvas.drawBitmap(photo, null, new RectF(left, top, left + drawW, top + drawH), paint);
+    }
+
+    private static float clamp(float value) {
+        return Math.max(0f, Math.min(1f, value));
+    }
+
+    private static float easeOut(float value) {
+        float v = clamp(value);
+        return 1f - (1f - v) * (1f - v);
+    }
+
+    private static boolean blank(String value) {
+        return value == null || value.trim().isEmpty();
+    }
+}
