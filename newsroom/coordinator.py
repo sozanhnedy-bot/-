@@ -19,7 +19,10 @@ from . import common
 STALE_RUNNING_SECONDS = 900
 RADAR_COOLDOWN_SECONDS = 1200
 SOON_RETRY_SECONDS = 420
-MAX_IDLE_SLEEP_SECONDS = 1500
+# أقصى نوم داخل الخطوة: ١٠ دقايق. الخطوة نفسها سقفها ٢٠ دقيقة، فالنوم الطويل
+# جوه الخطوة بيحرق تشغيل كامل على لا شيء (حصل ٢٨ ديسمبر: جولة قعدت ٢١ دقيقة
+# مستنية نافذة الرادار وضربت سقف الخطوة).
+MAX_IDLE_SLEEP_SECONDS = 600
 # الجولة الطويلة: خمس ساعات في نفس التشغيل، ونبض كل ٢٥-٣٠ دقيقة، وفي الآخر
 # الجولة بتطلب اللي بعدها بـworkflow_dispatch. جداول GitHub بتضيع، فالحلقة
 # دي هي اللي بتخلّي الغرفة تلف لوحدها.
@@ -459,6 +462,21 @@ def main() -> int:
         nap = max(0, min(int(wait), MAX_IDLE_SLEEP_SECONDS))
         print(f"[coordinator] الطابور فاضي: نستنى {nap} ثانية وبعدها الرادار", flush=True)
         time.sleep(nap)
+        # بعد النومة: لو الرادار لسه مش مسموح له، ما نكملش نستنى جوه الخطوة.
+        # نخرج بنجاح (exit 0) ونطلب الجولة اللي بعدها بدل ما نضرب سقف الخطوة.
+        still = radar_wait_seconds(common.load_queue())
+        if still:
+            minutes = max(1, int(round(still / 60)))
+            reason = (f"مفيش شغل مستحق بعد {nap // 60} دقايق انتظار — "
+                      f"الجولة الجاية بعد {minutes} دقيقة.")
+            print(f"[coordinator] {reason}", flush=True)
+            idle = common.load_queue()
+            common.log_run(idle, "coordinator", "restart", reason)
+            common.save_queue(idle)
+            common.git_commit(["newsroom/queue.json"], "newsroom: مفيش شغل مستحق — طلب جولة جديدة")
+            pushed = common.dispatch_workflow("newsroom.yml")
+            print(f"[coordinator] طلب الجولة الجاية: {'تم' if pushed else 'مش ممكن'}", flush=True)
+            return 0
         common.run_robot("radar")
         final = run_pass(common.load_queue(), max(1, args.max_steps))
         print(summary(final), flush=True)
