@@ -5490,8 +5490,8 @@ public final class EditorActivity extends Activity {
             status("اكتب وصف الصورة الأول.");
             return;
         }
-        String english = englishForImage(text);
-        if (english.isEmpty()) {
+        String rewritten = englishForImage(text);
+        if (rewritten.isEmpty()) {
             final String refusal = imageRewriteRefusal;
             if (refusal != null && !refusal.isEmpty()) {
                 // A refusal is an answer, and it is said as it came. Nothing is put on the timeline
@@ -5503,9 +5503,11 @@ public final class EditorActivity extends Activity {
             }
             // The model said nothing usable. The order still runs: the sentence goes to the worker
             // as it is rather than turning a picture order into a question.
-            english = text;
+            rewritten = text;
             android.util.Log.i("WorldNewsEditor", "image prompt: model silent, sending the order as it is");
         }
+        // Final, because the worker call below runs on its own thread.
+        final String english = rewritten;
         chatAppend("الوصف اللي راح للموديل: " + english);
         status("بجيب الصورة…");
         new Thread(() -> {
