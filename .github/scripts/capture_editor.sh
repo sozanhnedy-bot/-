@@ -7,6 +7,11 @@
 # Everything printed here also lands in docs/screenshots/harness-report.txt, because the run log
 # in a browser is truncated to its last few dozen lines and the reason is usually earlier.
 set -uo pipefail
+
+# A wall clock of its own: if the emulator or a device call wedges, this kills the script while the
+# always() steps can still publish the shots that exist. 65 minutes, inside the step's 75.
+( sleep 3900; echo "::error::the capture script hit its own 65-minute limit"; kill -TERM $$ ) &
+WATCHDOG=$!
 exec > >(tee /tmp/harness-report.txt) 2>&1
 # A run that aborts mid-way used to commit nothing, so a 33-minute failure told us nothing at all:
 # the report only reached the repo on the last line of the script. Publish it on every exit path.
@@ -14,7 +19,7 @@ publish_report() {
   sleep 1
   cp /tmp/harness-report.txt docs/screenshots/harness-report.txt 2>/dev/null || true
 }
-trap publish_report EXIT
+trap 'kill "$WATCHDOG" 2>/dev/null || true; publish_report' EXIT
 
 cat > /tmp/find_text.py <<'FINDTEXT'
 import re, sys, xml.etree.ElementTree as ET
