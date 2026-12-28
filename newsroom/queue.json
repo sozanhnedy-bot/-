@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:54:48Z",
+  "updated_at": "2026-12-28T05:54:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4390,15 +4390,15 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:54:48Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-28T05:54:56Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1,
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-28T05:54:05Z",
-      "last_error_ar": "بوابة الميديا رفضت الصورة: لون مسطح بلا تفاصيل يغطي 80% من الكادر: كارت نص أو صورة فاضية.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "شاروخان",
         "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%B0%D9%81-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%86-%D9%81%D9%8A%D9%84%D9%85-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-King-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%89/7669385",
@@ -4464,31 +4464,17 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261228-0003.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0003.jpg",
-        "prompt": "A sunlit movie set with a golden crown, scattered legal documents, vintage film reels, and bright studio lights.",
+        "prompt": "A film set under bright daylight features a golden crown atop a wooden director chair near vintage cameras.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 98017,
+        "bytes": 143836,
         "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
         "credit": "الصورة: توليد آلي",
         "alt": "عودة قوية لشاروخان بفيلم «King» وتعديلات عاجلة بعد أزمة قانونية",
         "rights": "ai_generated",
         "has_burned_text": false,
-        "generated_at": "2026-12-28T05:51:22Z",
-        "gate": {
-          "ok": false,
-          "reason_ar": "لون مسطح بلا تفاصيل يغطي 80% من الكادر: كارت نص أو صورة فاضية.",
-          "checks": {
-            "source": true,
-            "fill": false,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2026-12-28T05:53:35Z",
-          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0003.jpg",
-          "script": "scripts/media_gate2.py",
-          "fallback_from": "tools/media_gate2.py"
-        }
+        "generated_at": "2026-12-28T05:54:56Z"
       },
       "publication": null,
       "events": [
@@ -4629,9 +4615,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T05:54:56Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (140 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T05:54:48Z"
+      "started_at": "2026-12-28T05:54:49Z"
     }
   ],
   "log": [
