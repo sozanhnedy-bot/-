@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:10:02Z",
+  "updated_at": "2026-12-28T11:15:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,14 +4725,14 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:10:02Z",
+      "updated_at": "2026-12-28T11:15:54Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-28T11:10:32Z",
-      "last_error_ar": "خدمة Pollinations ما رجّعتش صورة صالحة.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "الشيخة حسينة تقول إن السلطات منعتها من العودة إلى بنغلاديش بعد عامين في المنفى",
         "primary_url": "https://www.aljazeera.net/news/2026/12/28/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D8%A9-%D8%AD%D8%B3%D9%8A%D9%86%D8%A9-%D8%AA%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
@@ -4795,7 +4795,21 @@
         "word_count": 548,
         "prepared_at": "2026-12-28T11:07:38Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261228-0004.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0004.jpg",
+        "prompt": "A winding border highway under harsh daylight, with stopped vehicles, heavy storm clouds, and distant barricades.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 119970,
+        "caption": "صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، واستُخدمت لتغطية الخبر فقط.",
+        "credit": "الصورة: توليد آلي",
+        "alt": "الشيخة حسينة تصل إلى الحدود الهندية تمهيداً للعودة إلى بنغلاديش وسط توترات أمنية وحظر مرتقب",
+        "rights": "ai_generated",
+        "has_burned_text": false,
+        "generated_at": "2026-12-28T11:15:54Z"
+      },
       "publication": null,
       "events": [
         {
@@ -4827,9 +4841,21 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "خدمة Pollinations ما رجّعتش صورة صالحة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-28T11:15:47Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T11:15:54Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (117 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T11:08:39Z"
+      "started_at": "2026-12-28T11:15:47Z"
     }
   ],
   "log": [
