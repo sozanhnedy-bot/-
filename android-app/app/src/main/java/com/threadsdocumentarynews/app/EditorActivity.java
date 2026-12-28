@@ -2229,6 +2229,26 @@ public final class EditorActivity extends Activity {
      * The chat is a router, not an assistant: the verb decides the action, and anything it cannot
      * place gets one short question back instead of a guess.
      */
+    /**
+     * A template named in the order selects it from the catalog. The names are the catalog's own,
+     * so a new template in catalog-style.json is picked up here by its name without a code change
+     * for the five that exist now.
+     */
+    private void applyTemplateFromOrder(String text) {
+        if (text == null) return;
+        CardCatalog catalog = CardCatalog.get(getApplicationContext());
+        if (catalog == null || catalog.templates.isEmpty()) return;
+        for (CardTemplate template : catalog.templates) {
+            if (template.name != null && !template.name.trim().isEmpty()
+                    && text.contains(template.name.trim())) {
+                CardCatalog.select(template.id);
+                android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
+                        + " name=\"" + template.name + "\"");
+                return;
+            }
+        }
+    }
+
     /** The badge only when the order itself is a breaking-news order. */
     private static boolean asksForBreaking(String text) {
         if (text == null) return false;
@@ -2287,6 +2307,9 @@ public final class EditorActivity extends Activity {
     }
 
     private void runOrder(ChatOrder order) {
+        // The chat is the one door: a template named in his sentence picks that template from the
+        // catalog, so every template he has is reachable from the same order path.
+        applyTemplateFromOrder(order.text);
         switch (order.kind) {
             case ChatOrder.IMAGE:
                 breakingNews = asksForBreaking(order.text);
