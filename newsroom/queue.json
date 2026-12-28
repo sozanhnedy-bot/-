@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T00:10:27Z",
+  "updated_at": "2026-12-28T00:10:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -3863,13 +3863,13 @@
     {
       "request_id": "NR-20261228-0001",
       "created_at": "2026-12-28T00:09:49Z",
-      "updated_at": "2026-12-28T00:10:27Z",
-      "state": "running",
+      "updated_at": "2026-12-28T00:10:29Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2026-12-28T00:10:26Z",
+      "next_attempt_at": "2026-12-28T00:12:29Z",
       "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"'",
       "topic": {
         "title": "premier league",
@@ -3936,9 +3936,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-28T00:10:29Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T00:10:27Z"
+      "started_at": "2026-12-28T00:10:28Z"
     }
   ],
   "log": [
@@ -5098,6 +5104,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261228-0001 (المرحلة writer).",
+      "request_id": "NR-20261228-0001"
+    },
+    {
+      "at": "2026-12-28T00:10:29Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261228-0001 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0001"
     }
   ]
