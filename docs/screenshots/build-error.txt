@@ -1,51 +1,41 @@
-Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:5382: error: local variables referenced from a lambda expression must be final or effectively final
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:90: error: incompatible types: bad type in conditional expression
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 FAILURE: Build failed with an exception.
 Execution failed for task ':app:compileDebugJavaWithJavac'.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:90: error: incompatible types: bad type in conditional expression
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:5382: error: local variables referenced from a lambda expression must be final or effectively final
   Note: Some input files use or override a deprecated API.
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:mergeReleaseNativeLibs
-> Task :app:buildKotlinToolingMetadata
-> Task :app:generateReleaseBuildConfig
-> Task :app:checkReleaseAarMetadata
-> Task :app:generateReleaseResValues FROM-CACHE
-
-> Task :app:stripReleaseDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:extractReleaseNativeSymbolTables
-> Task :app:generateReleaseResources
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:packageReleaseResources
-> Task :app:parseReleaseLocalResources FROM-CACHE
-> Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest
-> Task :app:processReleaseManifest
-> Task :app:javaPreCompileRelease FROM-CACHE
-> Task :app:desugarReleaseFileDependencies
-> Task :app:mergeReleaseStartupProfile
-> Task :app:compileDebugKotlin
-> Task :app:mergeReleaseResources
-> Task :app:processReleaseManifestForPackage
-> Task :app:mergeExtDexRelease
-
-> Task :app:compileDebugJavaWithJavac
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:5382: error: local variables referenced from a lambda expression must be final or effectively final
-                String body = "{\"prompt\":\"" + english.replace("\\", "\\\\").replace("\"", "\\\"")
-                                                 ^
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
+                    : "left".equals(template.align) ? Layout.Alignment.ALIGN_NORMAL
+                                                                      ^
+    bad type in conditional expression
+      Alignment cannot be converted to int
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
+                    : Layout.Alignment.ALIGN_CENTER;
+                                      ^
+    bad type in conditional expression
+      Alignment cannot be converted to int
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
+                    template.headlineLines, style.text, align);
+                                                        ^
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
+                        template.captionLines, style.ink, align);
+                                                          ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 error
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+5 errors
 
 > Task :app:compileDebugJavaWithJavac FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
@@ -55,16 +45,34 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Compilation failed; see the compiler output below.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:90: error: incompatible types: bad type in conditional expression
+              int align = "right".equals(template.align) ? Layout.Alignment.ALIGN_OPPOSITE
+                                                                           ^
+      Alignment cannot be converted to int
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:91: error: incompatible types: bad type in conditional expression
+                      : "left".equals(template.align) ? Layout.Alignment.ALIGN_NORMAL
+                                                                        ^
+      bad type in conditional expression
+        Alignment cannot be converted to int
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:92: error: incompatible types: bad type in conditional expression
+                      : Layout.Alignment.ALIGN_CENTER;
+                                        ^
+      bad type in conditional expression
+        Alignment cannot be converted to int
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:96: error: incompatible types: int cannot be converted to Alignment
+                      template.headlineLines, style.text, align);
+                                                          ^
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CardTemplates.java:105: error: incompatible types: int cannot be converted to Alignment
+                          template.captionLines, style.ink, align);
+                                                            ^
   Note: Recompile with -Xlint:deprecation for details.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:5382: error: local variables referenced from a lambda expression must be final or effectively final
-                  String body = "{\"prompt\":\"" + english.replace("\\", "\\\\").replace("\"", "\\\"")
-                                                   ^
   Note: Some input files use or override a deprecated API.
-  1 error
+  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  5 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 1m 46s
-53 actionable tasks: 49 executed, 4 from cache
+BUILD FAILED in 1m 47s
+25 actionable tasks: 25 executed
