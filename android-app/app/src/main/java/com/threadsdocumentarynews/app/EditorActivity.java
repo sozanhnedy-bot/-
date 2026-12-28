@@ -2407,7 +2407,20 @@ public final class EditorActivity extends Activity {
                 java.util.List<ChatAgent.Call> calls = result.getCalls();
                 android.util.Log.i("WorldNewsEditor", "agent turn: calls=" + calls.size()
                         + " text=" + (line.isEmpty() ? "-" : line));
-                if (calls.isEmpty()) return;
+                if (calls.isEmpty()) {
+                    // The desk answered in words. When the sentence asked for work, the work still
+                    // happens: the writer takes the order and the chain runs, and the chat says so.
+                    // A chat that talks about the video instead of making it is the failure he
+                    // keeps reporting.
+                    if (namesAction(order)) {
+                        android.util.Log.i("WorldNewsEditor",
+                                "agent turn: no calls for an action order, falling back to the writer");
+                        chatAppend("الكاتب: بدأت على طول — الطلب فيه فعل، فمش هرد بكلام.");
+                        runTool(new ChatAgent.Call("writer",
+                                java.util.Collections.singletonMap("task", order)));
+                    }
+                    return;
+                }
                 videoTurn = false;
                 for (ChatAgent.Call call : calls) {
                     if ("render".equals(call.getName()) || "artist".equals(call.getName())) videoTurn = true;
@@ -2500,6 +2513,18 @@ public final class EditorActivity extends Activity {
             default:
                 android.util.Log.i("WorldNewsEditor", "agent call unknown: " + name);
         }
+    }
+
+    /** True when the sentence asks for work rather than for an answer. */
+    private static boolean namesAction(String text) {
+        String lower = text == null ? "" : text.toLowerCase(Locale.ROOT);
+        String[] verbs = {"اعمل", "أعمل", "اكتب", "اكتبي", "سوي", "سوّي", "جهّز", "جهز", "صمم", "صمّم",
+                "رندر", "اطلع", "طلع", "حضّر", "حضر", "نفّذ", "نفذ",
+                "create", "make", "write", "render", "design", "produce"};
+        for (String verb : verbs) {
+            if (lower.contains(verb)) return true;
+        }
+        return false;
     }
 
     /** True when the sentence itself says video, so a writer-only turn still renders one. */
@@ -5636,6 +5661,17 @@ public final class EditorActivity extends Activity {
                     android.util.Log.i("WorldNewsEditor", "video order: tts failed: "
                             + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
                 }
+            }
+            // A silent voice track used to abort the whole render: the engine refuses a narration
+            // with no sound, so the order ended with no file at all. The order is the point; the
+            // voice is the extra. A dead track is dropped, said out loud, and the video still lands.
+            if (narrationPath != null
+                    && !FfmpegVideoExportEngine.narrationHasSound(narrationPath)) {
+                android.util.Log.i("WorldNewsEditor",
+                        "video order: narration silent, rendering without it");
+                runOnUiThread(() -> chatAppend(
+                        "الصوت: التعليق رجع ساكت، فالفيديو هيكمّل من غيره. جرّب التعليق تاني بعد شوية."));
+                narrationPath = null;
             }
             final String narration = narrationPath;
             runOnUiThread(() -> buildVideoFromScenes(scenes, images, seconds, tone, narration));
