@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:48:46Z",
+  "updated_at": "2026-12-28T05:48:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4277,12 +4277,14 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T05:48:46Z",
-      "state": "running",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "updated_at": "2026-12-28T05:48:47Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-28T05:49:17Z",
+      "last_error_ar": "جملة قريبة أوي من نص «www.hiamag.com» (تشابه 25%): «وشارك في بطولة العمل إلى جانب شاروخان ابنته سوهانا خان في أول تجربة سينمائية لها على الشاش». لازم تتكتب من جديد بأسلوبنا.",
       "topic": {
         "title": "شاروخان",
         "primary_url": "https://www.youm7.com/story/2026/12/27/%D8%AD%D8%B0%D9%81-%D9%85%D8%B4%D9%87%D8%AF-%D9%85%D9%86-%D9%81%D9%8A%D9%84%D9%85-%D8%B4%D8%A7%D8%B1%D9%88%D8%AE%D8%A7%D9%86-King-%D8%A8%D8%B9%D8%AF-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%89/7669385",
@@ -4439,19 +4441,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-28T05:48:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "جملة قريبة أوي من نص «www.hiamag.com» (تشابه 25%): «وشارك في بطولة العمل إلى جانب شاروخان ابنته سوهانا خان في أول تجربة سينمائية لها على الشاش». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T05:48:46Z"
+      "started_at": "2026-12-28T05:48:47Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T00:46:37Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261226-0004 على البلوجر.",
-      "request_id": "NR-20261226-0004"
-    },
     {
       "at": "2026-12-27T00:46:41Z",
       "robot": "coordinator",
@@ -5740,6 +5741,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0003 (المرحلة editor).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T05:48:47Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261228-0003 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0003"
     }
   ]
