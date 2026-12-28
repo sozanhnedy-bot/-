@@ -4666,12 +4666,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T08:24:54Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "آخر نشر قبل 0.4 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
-    },
-    {
       "at": "2026-12-27T08:24:56Z",
       "robot": "coordinator",
       "status": "success",
@@ -5976,6 +5970,12 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20261228-0003 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T05:55:11Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
