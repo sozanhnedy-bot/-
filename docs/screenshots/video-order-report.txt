@@ -7,25 +7,24 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2390
-WaitTime: 2461
+TotalTime: 3295
+WaitTime: 3320
 Complete
 in front: EditorActivity
-captured shot-video-order-1-plan.png on attempt 1 (191515 bytes)
+captured shot-video-order-1-plan.png on attempt 1 (185607 bytes)
 --- what the chat answered ---
 ✕
 ⋮
 تصدير
-00:00 / 00:25
+00:00 / 00:03
 ▶
 ⛶
-جارٍ التصدير… 12%
 فيديو
 نص
 صوت
 تأثيرات
 الكارت
-5.0ث
+3.0ث
 +
 ‹
 الكارت
@@ -41,12 +40,7 @@ captured shot-video-order-1-plan.png on attempt 1 (191515 bytes)
 نصوص
 ‹
 اختيار صور وفيديوهات
-5 مقطع
-1. صورة · jpg
-2. صورة · jpg
-3. صورة · jpg
-4. صورة · jpg
-5. صورة · jpg
+اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.
 اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
 
 بكتب السكريبت (30 ثانية)…
@@ -55,114 +49,246 @@ captured shot-video-order-1-plan.png on attempt 1 (191515 bytes)
 
 تمام. بجيب صور المشاهد وأرندر…
 
-المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
 اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
 ابعت
-12-28 16:48:50.716  3854  3854 I WorldNewsEditor: video script ready: scenes=5 seconds=30
-12-28 16:48:51.353  3854  4702 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:51.475  3854  4702 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:51.886  3854  4702 I WorldNewsEditor: video order: scene 1 drawn on the phone
-12-28 16:48:52.063  3854  4702 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:52.179  3854  4702 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:52.484  3854  4702 I WorldNewsEditor: video order: scene 2 drawn on the phone
-12-28 16:48:52.645  3854  4702 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:52.812  3854  4702 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:53.107  3854  4702 I WorldNewsEditor: video order: scene 3 drawn on the phone
-12-28 16:48:53.412  3854  4702 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:53.516  3854  4702 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:53.915  3854  4702 I WorldNewsEditor: video order: scene 4 drawn on the phone
-12-28 16:48:54.083  3854  4702 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:54.218  3854  4702 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 16:48:54.539  3854  4702 I WorldNewsEditor: video order: scene 5 drawn on the phone
-12-28 16:48:54.795  3854  4702 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
-12-28 16:48:54.963  3854  3854 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
-12-28 16:48:55.005  3854  3854 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400 credits=[, , , , ] captions=[تبدأ أيام عيد الفطر المبارك بفرحة تجمع العائلات والأحباء معا., يتوجه المصلون في الصباح الباكر إلى المساجد والساحات لأداء صلاة العيد., تنتشر أجواء البهجة وتعم زيارات الأقارب والأصدقاء لتبادل التهاني والتبركات., تزين الموائد أشكال مختلف من الحلويات التقليدية المرتبطة بهذه المناسبة الكريمة., يفرح الصغار بأخذ العيدية وارتداء الملابس الجديدة طوال أيام الاحتفال.]
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798476531837.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798476532471.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798476533047.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798476533870.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798476534493.jpg (6000ms, image=true)
+12-28 17:29:15.071  4092  4092 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+12-28 17:29:20.117  4092  4092 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 17:29:20.627  4092  4654 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:20.717  4092  4654 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:21.367  4092  4654 I WorldNewsEditor: video order: scene 1 from the stock library, credit="Photo by dayamay on Pixabay"
+12-28 17:29:21.451  4092  4654 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:21.528  4092  4654 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.118  4092  4654 I WorldNewsEditor: video order: scene 2 from the stock library, credit="Photo by beingboring on Pixabay"
+12-28 17:29:22.188  4092  4654 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.264  4092  4654 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.795  4092  4654 I WorldNewsEditor: video order: scene 3 from the stock library, credit="Photo by TerriC on Pixabay"
+12-28 17:29:22.869  4092  4654 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
 still waiting after 60s
 
+الكاتب: خلّص السكريبت (5 مشاهد).
+
 تمام. بجيب صور المشاهد وأرندر…
 
-المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
 اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
 ابعت
-🎤 اتكلم
-بصمة البناء: a23d74a · 2026-12-28T16:46:29Z · اتحطت: 28/12 16:48
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798476531837.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798476532471.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798476533047.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798476533870.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798476534493.jpg (6000ms, image=true)
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
 still waiting after 120s
 
+الكاتب: خلّص السكريبت (5 مشاهد).
+
 تمام. بجيب صور المشاهد وأرندر…
 
-المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
 اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
 ابعت
-🎤 اتكلم
-بصمة البناء: a23d74a · 2026-12-28T16:46:29Z · اتحطت: 28/12 16:48
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798476531837.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798476532471.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798476533047.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798476533870.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798476534493.jpg (6000ms, image=true)
-the export appeared on attempt 17 (about 170s): /sdcard/Movies/World News/world-news-1798476535005.mp4
---- what the file is ---
-codec_name=h264
-width=1920
-height=1080
-nb_frames=852
-codec_name=aac
-nb_frames=1332
-duration=28.400000
-size=7398628
---- black stretches (0.5s or longer) ---
-duration: 28.400000
-published video-order-frame-1.png at 2.3666666666666667s (164274 bytes)
-published video-order-frame-2.png at 7.099999999999999s (161244 bytes)
-published video-order-frame-3.png at 11.833333333333334s (160157 bytes)
-published video-order-frame-4.png at 16.566666666666666s (159391 bytes)
-published video-order-frame-5.png at 21.3s (156369 bytes)
-published video-order-frame-6.png at 26.03333333333333s (146628 bytes)
-frames pulled: 6, distinct: 6
---- what the file is on the device ---
-/sdcard/Movies/World News/world-news-1798476535005.mp4
---- the app's own last words ---
-12-28 16:48:55.005  3854  3854 I WorldNewsEditor: export request card=true sticker=null scale=0.0 transition=400 credits=[, , , , ] captions=[تبدأ أيام عيد الفطر المبارك بفرحة تجمع العائلات والأحباء معا., يتوجه المصلون في الصباح الباكر إلى المساجد والساحات لأداء صلاة العيد., تنتشر أجواء البهجة وتعم زيارات الأقارب والأصدقاء لتبادل التهاني والتبركات., تزين الموائد أشكال مختلف من الحلويات التقليدية المرتبطة بهذه المناسبة الكريمة., يفرح الصغار بأخذ العيدية وارتداء الملابس الجديدة طوال أيام الاحتفال.]
-12-28 16:48:55.005  3854  3854 I WorldNewsEditor: جارٍ التصدير… 0%
-12-28 16:48:55.018  3854  3854 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 16:48:55.021  3854  3854 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=7039 totalMs=25000 stepMs=1000 contentPx=6806 halfPanelPx=453
-12-28 16:48:55.047  3854  3854 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-28 16:48:55.053  3854  3854 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export inputs=5 uris=5 totalMs=30000 transitionMs=400
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 0 -> /data/user/0/com.worldnews.newsapp/cache/scene-1-1798476531837.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 1 -> /data/user/0/com.worldnews.newsapp/cache/scene-2-1798476532471.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 2 -> /data/user/0/com.worldnews.newsapp/cache/scene-3-1798476533047.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 3 -> /data/user/0/com.worldnews.newsapp/cache/scene-4-1798476533870.jpg (6000ms, image=true)
-12-28 16:48:56.276  3854  4799 I WorldNewsEditor: export input 4 -> /data/user/0/com.worldnews.newsapp/cache/scene-5-1798476534493.jpg (6000ms, image=true)
-12-28 16:48:57.051  3854  3854 I WorldNewsEditor: جارٍ التصدير… 12%
-12-28 16:49:08.105  3854  3854 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
-12-28 16:49:08.105  3854  3854 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
-12-28 16:49:08.105  3854  3854 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
-12-28 16:49:08.105  3854  3854 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
-12-28 16:49:08.105  3854  3854 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
-12-28 16:49:08.370  3854  3854 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=7514
-12-28 16:49:08.445  3854  3854 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-28 16:49:08.566  3854  3854 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 16:49:08.568  3854  3854 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=7757 totalMs=28000 stepMs=1000 contentPx=7514 halfPanelPx=453
-12-28 16:49:08.636  3854  3854 I WorldNewsEditor: pinch zoom: 1.0 window=525x410 picture=525x295 aspect=1.7777778 stage=1048x590
-12-28 16:49:08.636  3854  3854 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-28 16:49:08.637  3854  3854 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 16:49:08.948  3854  3854 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 16:51:42.884  3854  3854 I WorldNewsEditor: جارٍ التصدير… 72%
-12-28 16:51:42.900  3854  3854 I WorldNewsEditor: جارٍ التصدير… 100%
-12-28 16:51:43.012  3854  3854 I WorldNewsEditor: export engine fallback=false file=world-news-1798476535005.mp4
-12-28 16:51:43.013  3854  3854 I WorldNewsEditor: تم التصدير (7.1 ميجا) وحفظته في الاستوديو، في مجلد World News.
-the order produced a file and its frames are published
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 180s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 240s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 300s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 360s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 420s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 480s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 540s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+still waiting after 600s
+
+الكاتب: خلّص السكريبت (5 مشاهد).
+
+تمام. بجيب صور المشاهد وأرندر…
+
+الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+::error::the video order wrote no file at all
+captured shot-video-order-2-nofile.png on attempt 1 (240607 bytes)
+✕
+⋮
+تصدير
+00:00 / 00:03
+▶
+⛶
+فيديو
+نص
+صوت
+تأثيرات
+الكارت
+3.0ث
++
+‹
+الكارت
+قص
+نصوص
+صوتيات
+قوالب
+فلاتر
+✕  إغلاق
+وسائط
+صور جاهزة
+قوالب
+نصوص
+‹
+اختيار صور وفيديوهات
+اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح.
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+
+12-28 17:29:15.369  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:20.117  4092  4092 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 17:29:20.627  4092  4654 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:20.717  4092  4654 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:21.367  4092  4654 I WorldNewsEditor: video order: scene 1 from the stock library, credit="Photo by dayamay on Pixabay"
+12-28 17:29:21.451  4092  4654 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:21.528  4092  4654 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.118  4092  4654 I WorldNewsEditor: video order: scene 2 from the stock library, credit="Photo by beingboring on Pixabay"
+12-28 17:29:22.188  4092  4654 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.264  4092  4654 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.795  4092  4654 I WorldNewsEditor: video order: scene 3 from the stock library, credit="Photo by TerriC on Pixabay"
+12-28 17:29:22.869  4092  4654 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:22.934  4092  4654 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.592  4092  4654 I WorldNewsEditor: video order: scene 4 from the stock library, credit="Photo by knuckles_echidna on Pixabay"
+12-28 17:29:23.644  4092  4654 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:23.696  4092  4654 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order: scene 5 from the stock library, credit="Photo by DAVM2598 on Pixabay"
+12-28 17:29:24.429  4092  4654 I WorldNewsEditor: video order failed: image: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.431  4092  4092 I WorldNewsEditor: الفيديو وقف عند صورة مشهد: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 17:29:24.439  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:28.961  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:38.353  4092  4092 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
+12-28 17:29:38.356  4092  4092 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-28 17:29:38.384  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:38.386  4092  4092 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1807 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
+12-28 17:29:38.389  4092  4092 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-28 17:29:38.404  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:38.892  4092  4092 I WorldNewsEditor: pinch zoom: 1.0 window=525x410 picture=525x295 aspect=1.7777778 stage=1048x590
+12-28 17:29:38.892  4092  4092 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-28 17:29:38.896  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:39.404  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:45.672  4092  4092 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 17:29:45.674  4092  4092 I WorldNewsEditor: stage sized to project: 501x282 from 1920x1080
+12-28 17:29:45.764  4092  4092 I WorldNewsEditor: preview surface laid out 501x282
+12-28 17:29:45.782  4092  4092 I WorldNewsEditor: pinch zoom: 1.0 window=525x410 picture=525x295 aspect=1.7777778 stage=501x282
+12-28 17:29:45.792  4092  4092 I WorldNewsEditor: preview surface laid out 501x282
+12-28 17:29:45.837  4092  4092 I WorldNewsEditor: pinch zoom: 1.0 window=501x282 picture=501x282 aspect=1.7777778 stage=501x282
+12-28 17:29:45.840  4092  4092 I WorldNewsEditor: preview surface laid out 501x282
+12-28 17:29:45.912  4092  4092 I WorldNewsEditor: pinch zoom: 1.0 window=251x196 picture=251x141 aspect=1.7777778 stage=501x282
+12-28 17:29:45.913  4092  4092 I WorldNewsEditor: preview surface laid out 501x282
