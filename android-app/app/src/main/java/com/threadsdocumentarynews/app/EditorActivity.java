@@ -4999,6 +4999,26 @@ public final class EditorActivity extends Activity {
     }
 
 
+    /** The failed order, with one button that runs the same picture again. */
+    private void chatAppendRetry(final String prompt) {
+        if (chatThread == null) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.RIGHT);
+        TextView retry = new TextView(this);
+        retry.setText("إعادة المحاولة");
+        retry.setTextColor(DARK);
+        retry.setTextSize(14);
+        retry.setGravity(Gravity.CENTER);
+        retry.setBackground(round(GOLD, 10));
+        retry.setPadding(dp(16), dp(8), dp(16), dp(8));
+        retry.setOnClickListener(v -> {
+            chatAppend("بعيد المحاولة على نفس الوصف…");
+            generateImage(prompt);
+        });
+        row.addView(retry, new LinearLayout.LayoutParams(-2, -2));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+
     /**
      * The buttons under an output: save it on the phone, and share it.
      *
@@ -5499,7 +5519,24 @@ public final class EditorActivity extends Activity {
      * back 1024x576 with a corner watermark; the crop below is the documented recipe: up to
      * 1280x720 and cut 1200x675 from x=40, which removes the watermark and keeps 16:9 exact.
      */
+    /** The free route allows one picture every 45 seconds, so the app keeps that spacing itself. */
+    private static final long POLLINATIONS_GAP_MS = 45000L;
+    private static long lastPictureAt;
+
     private File pictureFromPollinations(String prompt, int seed) {
+        // His own orders come faster than the provider allows. Waiting here is what makes three
+        // pictures in a row work instead of the second one coming back 402.
+        long since = System.currentTimeMillis() - lastPictureAt;
+        if (lastPictureAt > 0 && since < POLLINATIONS_GAP_MS) {
+            final long wait = POLLINATIONS_GAP_MS - since;
+            runOnUiThread(() -> status("بستنى " + (wait / 1000) + " ثانية بين الصور…"));
+            try {
+                Thread.sleep(wait);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        lastPictureAt = System.currentTimeMillis();
         for (int attempt = 1; attempt <= 3; attempt++) {
             java.net.HttpURLConnection connection = null;
             try {
@@ -5664,6 +5701,9 @@ public final class EditorActivity extends Activity {
                     }
                     status(problem);
                     chatAppend(problem);
+                    // Said plainly, with a way to try again - never a line of text standing in for
+                    // the picture.
+                    chatAppendRetry(english);
                     return;
                 }
                 if (result == null || result.length() == 0) {
