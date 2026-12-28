@@ -30,6 +30,7 @@ import json
 import os
 import re
 import smtplib
+import subprocess
 import sys
 import time
 import urllib.error
@@ -250,6 +251,45 @@ def existing_cleared_image(item: dict) -> dict | None:
         "caption": str(item.get("image_caption") or ""),
         "alt": str(item.get("image_alt") or item.get("title") or ""),
     }
+
+
+GATE_SCRIPT = ROOT / "scripts" / "media_gate2.py"
+
+
+def pixel_gate(image: dict, title: str) -> tuple[bool, str]:
+    """بوابة الصور المشتركة قبل النشر: نفس فحص غرفة الأخبار على الصورة نفسها.
+
+    الفحص بالبكسل لا بالورق: كارت نصي، علامة مائية، نص محروق (OCR)، مقاس، وتطابق مع
+    عنوان الخبر. صورة مش مرخّصة أو مش عن الموضوع ترفض البوست قبل النشر مش بعده.
+    """
+    if not GATE_SCRIPT.is_file():
+        return False, "بوابة الصور مش موجودة في الريبو (scripts/media_gate2.py)"
+    path = image.get("path")
+    if not path or not Path(path).is_file():
+        return False, f"ملف الصورة مش موجود على القرص: {image.get('path')}"
+    try:
+        done = subprocess.run(
+            [sys.executable, str(GATE_SCRIPT), str(path), "--topic", str(title or ""), "--json"],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=240)
+    except Exception as exc:  # noqa: BLE001 - أي فشل في البوابة معناه ما ننشرش
+        return False, f"بوابة الصور ما اشتغلتش ({type(exc).__name__})"
+    payload = None
+    for line in reversed((done.stdout or "").strip().splitlines()):
+        line = line.strip()
+        if line.startswith("[") or line.startswith("{"):
+            try:
+                payload = json.loads(line)
+                break
+            except ValueError:
+                continue
+    if payload is None:
+        return False, "بوابة الصور ما رجّعتش نتيجة مفهومة"
+    entries = payload if isinstance(payload, list) else [payload]
+    bad = [e for e in entries if isinstance(e, dict) and not e.get("ok")]
+    if bad:
+        reasons = "؛ ".join(str(r) for r in (bad[0].get("reasons") or [])) or "مرفوضة بدون سبب مكتوب"
+        return False, reasons[:300]
+    return True, ""
 
 
 TERMS_PROMPT = """أنت محرر صور في غرفة أخبار عربية.
@@ -826,6 +866,12 @@ def main() -> int:
             # with no picture is not the product. Try the next story in the same run.
             skipped_for_image += 1
             print(f"[blogger] no cleared image for {candidate.get('url')}; skipping it")
+            continue
+        passed, why = pixel_gate(candidate_image, str(candidate.get("title") or ""))
+        entry["pixel_gate"] = {"ok": passed, "reason": why}
+        if not passed:
+            skipped_for_image += 1
+            print(f"[blogger] pixel gate rejected the image for {candidate.get('url')}: {why}")
             continue
         sources, primary, image = candidate_sources, candidate, candidate_image
         break
