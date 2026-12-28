@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:14:25Z",
+  "updated_at": "2026-12-28T05:36:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4140,12 +4140,14 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T04:30:05Z",
+      "updated_at": "2026-12-28T05:36:25Z",
       "state": "queued",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "stage": "writer",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-28T05:36:55Z",
+      "last_error_ar": "مفيش مقال مكتمل في الطلب، فرجع للكاتب.",
       "topic": {
         "title": "كرياتين",
         "primary_url": "https://www.alarabiya.net/science/2026/12/27/%D8%AE%D8%A7%D8%B1%D8%AC-%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%81%D9%88%D8%A7%D8%A6%D8%AF-%D8%BA%D9%8A%D8%B1-%D9%85%D8%AA%D9%88%D9%82%D8%B9%D8%A9-%D9%84%D9%84%D9%83%D8%B1%D9%8A%D8%A7%D8%AA%D9%8A%D9%86",
@@ -4244,9 +4246,21 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "تحرير بشري: الفقرة اللي كانت منقولة بـ10 كلمات من «عكاظ» أُعيدت صياغتها (الأرقام زي المصدر: 2025 · ست دراسات · 1542 · 2024 · 16 تجربة · 492)، وفحوص المحرر الأربعة عدّت محليًا."
+        },
+        {
+          "at": "2026-12-28T05:36:25Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-28T05:36:25Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "مفيش مقال مكتمل في الطلب، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T04:08:55Z"
+      "started_at": "2026-12-28T05:36:25Z"
     },
     {
       "request_id": "NR-20261228-0003",
