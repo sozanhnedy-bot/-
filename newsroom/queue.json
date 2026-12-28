@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:30:41Z",
+  "updated_at": "2026-12-28T01:30:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4157,13 +4157,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-26T21:34:41Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261226-0003: الرادار طلب خبرًا من ترند «مسلسل هاري بوتر الجديد» (ترتيب 5 في google_trends_sa، ظهر 2026-12-26T21:00:00Z) من 3 مصادر.",
-      "request_id": "NR-20261226-0003"
-    },
-    {
       "at": "2026-12-26T21:41:16Z",
       "robot": "coordinator",
       "status": "success",
@@ -5447,6 +5440,12 @@
       "robot": "coordinator",
       "status": "beat_start",
       "reason_ar": "النبضة 11 بدأت في الجولة الطويلة."
+    },
+    {
+      "at": "2026-12-28T01:30:42Z",
+      "robot": "coordinator",
+      "status": "heartbeat",
+      "reason_ar": "نبض 11 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 0.5 ساعة."
     }
   ]
 }
