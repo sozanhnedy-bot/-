@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:16:54Z",
+  "updated_at": "2026-12-28T14:16:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5227,12 +5227,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T21:00:41Z",
-      "robot": "coordinator",
-      "status": "beat_start",
-      "reason_ar": "النبضة 1 بدأت في الجولة الطويلة."
-    },
-    {
       "at": "2026-12-27T21:00:42Z",
       "robot": "radar",
       "status": "step_start",
@@ -6560,6 +6554,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261228-0006: الرادار طلب خبرًا من ترند «تايوان» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T13:50:00Z) من 3 مصادر.",
       "request_id": "NR-20261228-0006"
+    },
+    {
+      "at": "2026-12-28T14:16:57Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
