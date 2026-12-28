@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:26:58Z",
+  "updated_at": "2026-12-28T11:27:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,15 +4725,15 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:26:58Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-28T11:27:00Z",
+      "state": "queued",
+      "stage": "illustrator",
       "attempts": {
-        "illustrator": 1,
+        "illustrator": 2,
         "writer": 1
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-28T11:29:00Z",
+      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: generated_local، المسار: assets/news-images/gen-nr-20261228-0004.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
       "topic": {
         "title": "الشيخة حسينة تقول إن السلطات منعتها من العودة إلى بنغلاديش بعد عامين في المنفى",
         "primary_url": "https://www.aljazeera.net/news/2026/12/28/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D8%A9-%D8%AD%D8%B3%D9%8A%D9%86%D8%A9-%D8%AA%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
@@ -4899,18 +4899,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-28T11:27:00Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الصورة مش من إنتاجنا (حقوق: generated_local، المسار: assets/news-images/gen-nr-20261228-0004.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-28T11:26:58Z"
+      "started_at": "2026-12-28T11:27:00Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T12:42:41Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "آخر نشر قبل 0.9 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
-    },
     {
       "at": "2026-12-27T12:42:44Z",
       "robot": "coordinator",
@@ -6224,6 +6224,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0004 (المرحلة editor).",
+      "request_id": "NR-20261228-0004"
+    },
+    {
+      "at": "2026-12-28T11:27:00Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261228-0004 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0004"
     }
   ]
