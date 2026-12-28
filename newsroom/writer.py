@@ -17,6 +17,8 @@ LABELS = ["مصر", "العالم العربي", "العالم", "سياسة", "
 MIN_WORDS = 300
 MAX_WORDS = 1000
 ORIGINAL_HEADING = "قراءة غرفة الأخبار"
+# الهيكل الإلزامي: أي مقال من غير الأقسام دي مايخرجش للنشر.
+REQUIRED_HEADINGS = ("الحقائق", "الخلفية", "ليه يهمك", "اللي بعده", ORIGINAL_HEADING)
 DISCLOSURE = (
     "هذا تقرير أعدّته غرفة الأخبار الآلية اعتمادًا على ما نشرته المصادر المذكورة أعلاه، "
     "ولم تُضف إليه معلومة من خارجها. الصياغة عربية، وكل مصدر مذكور بالاسم مع رابطه."
@@ -127,6 +129,12 @@ def validate(payload: dict, topic: dict) -> dict:
     if words > MAX_WORDS:
         raise common.RobotError(f"المقال {words} كلمة وأطول من الحد {MAX_WORDS}، فرجع للكاتب.",
                                 target_stage=common.STAGE_WRITER)
+    missing_headings = [heading for heading in REQUIRED_HEADINGS if heading not in html]
+    if missing_headings:
+        raise common.RobotError(
+            "المقال مافيهوش الأقسام الإلزامية: " + "، ".join(f"«{h}»" for h in missing_headings)
+            + " — الهيكل لازم يكون: " + " · ".join(REQUIRED_HEADINGS) + ".",
+            target_stage=common.STAGE_WRITER)
     if ORIGINAL_HEADING not in html:
         raise common.RobotError(f"المقال مافيهوش فقرة «{ORIGINAL_HEADING}»، فرجع للكاتب.",
                                 target_stage=common.STAGE_WRITER)
