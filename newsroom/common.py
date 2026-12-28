@@ -30,7 +30,10 @@ STATE_RUNNING = "running"
 STATE_BLOCKED = "blocked"
 STATE_DONE = "done"
 STATE_FAILED = "failed"
-STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED)
+# شغلانة اترمت لأن نصوص مصادرها ناقصة: مش فشل تقني ومش محتاجة مراجعة بشرية،
+# ومش هنكتب من ملخص قصير. الرادار بيجيب الموضوع اللي بعده.
+STATE_DROPPED = "dropped_insufficient_sources"
+STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED, STATE_DROPPED)
 
 STAGE_WRITER = "writer"
 STAGE_ILLUSTRATOR = "illustrator"
@@ -293,6 +296,57 @@ def block_item(queue: dict, item: dict, robot: str, reason_ar: str, *, target_st
     if target_stage:
         item["stage"] = target_stage
     record_event(item, robot, STATE_BLOCKED, f"{reason_ar} (متوقّف: إعادة بعد {wait // 60} دقيقة)")
+
+
+THIN_SOURCE_CHARS = 400     # أقل من كده = الصفحة رجعت فاضية أو محجوبة
+THIN_HOST_LIMIT = 3         # بعد ٣ مرات فاضية، الموقع بيتشال من المصادر
+
+
+def note_thin_source(queue: dict, host: str) -> int:
+    """يسجّل مرة إن الموقع رجّع نص فاضي، ويرجّع العدد التراكمي."""
+    policy = queue.setdefault("policy", {})
+    thin = policy.setdefault("thin_hosts", {})
+    thin[host] = int(thin.get(host, 0)) + 1
+    return int(thin[host])
+
+
+def thin_hosts(queue: dict) -> set:
+    """المواقع اللي رجّعت نص فاضي مرات كفاية إننا نبطل نحاول فيها."""
+    thin = (queue.get("policy") or {}).get("thin_hosts") or {}
+    return {host for host, count in thin.items() if int(count) >= THIN_HOST_LIMIT}
+
+
+def drop_item(queue: dict, item: dict, robot: str, reason_ar: str) -> None:
+    """يرمي الشغلانة بسبب مسجّل بدل ما يحرق محاولات أو يكتب من ملخص قصير."""
+    item["state"] = STATE_DROPPED
+    item["stage"] = STATE_DONE
+    item["last_error_ar"] = reason_ar
+    item["next_attempt_at"] = None
+    record_event(item, robot, STATE_DROPPED, reason_ar)
+
+
+def fetch_rendered(url: str, timeout: int = 30) -> str:
+    """محاولة تانية من متصفح حقيقي: مواقع كتير بترجّع صفحة فاضية للطلبات العادية.
+
+    لو Playwright/Chromium مش متاحين (زي بيئة نضيفة)، بترجع نص فاضي وبنكمّل عادي.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        print(f"[fetch] مفيش متصفح متاح لـ{url}", flush=True)
+        return ""
+    html = ""
+    try:
+        with sync_playwright() as play:
+            browser = play.chromium.launch(args=["--no-sandbox"])
+            page = browser.new_page(user_agent=USER_AGENT, locale="ar-EG")
+            page.goto(url, timeout=timeout * 1000, wait_until="domcontentloaded")
+            html = page.content()
+            browser.close()
+    except Exception as exc:  # noqa: BLE001 - المتصفح مساعد، مش شرط للنجاح
+        print(f"[fetch] المتصفح فشل على {url}: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+        return ""
+    return page_text(html, 5000)
 
 
 # ----------------------------------------------------------------------------

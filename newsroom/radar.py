@@ -281,6 +281,14 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
                   f"{trend['title']}", flush=True)
             continue
         sources = trend_sources(trend, entries)
+        # المواقع اللي بترجّع صفحة فاضية دايمًا بتتشال من المصادر بدل ما نحاول فيها كل مرة.
+        skip_hosts = common.thin_hosts(queue)
+        if skip_hosts:
+            kept = [source for source in sources if host_of(source["url"]) not in skip_hosts]
+            if len(kept) != len(sources):
+                print(f"[radar] شيلنا {len(sources) - len(kept)} مصدر من مواقع بترجّع فاضي: "
+                      f"{trend['title']}", flush=True)
+            sources = kept
         urls = [source["url"] for source in sources]
         if len({host_of(url) for url in urls}) < MIN_SOURCES:
             print(f"[radar] ترند بدون مصدرين: {trend['title']}", flush=True)

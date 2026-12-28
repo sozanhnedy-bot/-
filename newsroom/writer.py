@@ -105,20 +105,29 @@ def host_of(url: str) -> str:
 
 
 def fetch_source_text(source: dict) -> str:
+    url = str(source.get("url") or "")
     try:
-        payload = common.http_get(source["url"], timeout=25)
+        payload = common.http_get(url, timeout=25)
         markup = payload.decode("utf-8", "replace")
         text = common.page_text(markup, 5000)
     except Exception as exc:  # noqa: BLE001 - الفشل هنا ليس فشلًا: نكمل بملخص الخلاصة
-        print(f"[writer] تعذّر جلب {source['url']}: {type(exc).__name__}", flush=True)
+        print(f"[writer] تعذّر جلب {url}: {type(exc).__name__}", flush=True)
         text = ""
+    if len(text) < common.THIN_SOURCE_CHARS:
+        # أغلب الحجب بوت أو جافاسكريبت: محاولة تانية من متصفح حقيقي قبل ما نحكم.
+        print(f"[writer] نص {url} رجع {len(text)} حرف — محاولة تانية من متصفح", flush=True)
+        rendered = common.fetch_rendered(url)
+        print(f"[writer] المتصفح رجّع {len(rendered)} حرف من {url}", flush=True)
+        if len(rendered) > len(text):
+            text = rendered
     summary = str(source.get("summary") or "").strip()
-    if len(text) < 400 and summary:
+    if len(text) < common.THIN_SOURCE_CHARS and summary:
+        # الملخص بيكمّل السياق بس؛ مش بديل عن قراءة المصدر وبيتسجل في سجل المصادر.
         text = (summary + "\n" + text).strip()
     return text[:5000]
 
 
-def build_sources_block(sources: list[dict], request_id: str = "") -> str:
+def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str, list[str]]:
     blocks = []
     record = []
     for index, source in enumerate(sources, start=1):
@@ -135,7 +144,8 @@ def build_sources_block(sources: list[dict], request_id: str = "") -> str:
         path.write_text(json.dumps({"request_id": request_id, "fetched_at": common.iso(),
                                     "sources": record}, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8")
-    return "\n\n".join(blocks)
+    thin = [host_of(s["url"]) for s in record if len(s.get("text") or "") < common.THIN_SOURCE_CHARS]
+    return "\n\n".join(blocks), thin
 
 
 def clean_html(markup: str) -> str:
@@ -254,9 +264,23 @@ def handler(queue: dict, item: dict | None) -> None:
     common.begin(item, "writer")
     common.save_queue(queue)
 
-    block = build_sources_block(sources, item["request_id"])
+    block, thin = build_sources_block(sources, item["request_id"])
+    for host in thin:
+        count = common.note_thin_source(queue, host)
+        print(f"[writer] {host} رجّع نص فاضي ({count}/{common.THIN_HOST_LIMIT})", flush=True)
+    if thin:
+        common.save_queue(queue)
     if len(block) < 500:
-        raise common.RobotError("نصوص المصادر فاضية أو قصيرة جدًا، فمفيش مقال يتكتب منها.")
+        reason = (f"مصادر ناقصة: مجموع نصوص المصادر {len(block)} حرف بعد محاولة المتصفح — "
+                  "الخبر اترمى، ومفيش كتابة من ملخص.")
+        common.drop_item(queue, item, "writer", reason)
+        common.save_queue(queue)
+        common.log_run(queue, "writer", "dropped", reason, item["request_id"])
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {item['request_id']} لنقص المصادر")
+        print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                          "reason": reason}, ensure_ascii=False), flush=True)
+        return
 
     client, model = common.ai_client()
     # ملاحظة المحرر على المحاولة السابقة بتتكتب للكاتب صريحة، عشان مايكررهاش
@@ -271,9 +295,16 @@ def handler(queue: dict, item: dict | None) -> None:
     raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.45, max_tokens=6000)
     payload = common.json_from_model(raw)
     if isinstance(payload, dict) and payload.get("insufficient"):
-        raise common.RobotError(
-            f"مصادر غير كافية للكتابة: {str(payload.get('reason') or '')[:200]}",
-            target_stage=common.STAGE_WRITER)
+        reason = (f"مصادر غير كافية للكتابة: {str(payload.get('reason') or '')[:200]} — "
+                  "الخبر اترمى، ومفيش كتابة من ملخص.")
+        common.drop_item(queue, item, "writer", reason)
+        common.save_queue(queue)
+        common.log_run(queue, "writer", "dropped", reason, item["request_id"])
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {item['request_id']} لنقص المصادر")
+        print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                          "reason": reason}, ensure_ascii=False), flush=True)
+        return
     article = validate(payload, topic)
 
     src_line = ""
