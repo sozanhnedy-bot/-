@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:50:21Z",
+  "updated_at": "2026-12-28T05:50:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4140,8 +4140,8 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T05:50:18Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T05:50:23Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -4302,9 +4302,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «دراسات حديثة تكشف فوائد محتملة للكرياتين في دعم الذاكرة وطاقة الدماغ» (373 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T05:50:23Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T05:50:10Z"
+      "started_at": "2026-12-28T05:50:23Z"
     },
     {
       "request_id": "NR-20261228-0003",
@@ -4497,12 +4503,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T01:28:19Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "آخر نشر قبل 0.3 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
-    },
     {
       "at": "2026-12-27T03:22:44Z",
       "robot": "radar",
@@ -5795,6 +5795,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0002 في 11 ثانية (كود 0).",
+      "request_id": "NR-20261228-0002"
+    },
+    {
+      "at": "2026-12-28T05:50:23Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0002 (المرحلة illustrator).",
       "request_id": "NR-20261228-0002"
     }
   ]
