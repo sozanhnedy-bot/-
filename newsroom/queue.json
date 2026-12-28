@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:08:31Z",
+  "updated_at": "2026-12-28T13:08:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4976,8 +4976,8 @@
     {
       "request_id": "NR-20261228-0005",
       "created_at": "2026-12-28T13:08:12Z",
-      "updated_at": "2026-12-28T13:08:28Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T13:08:33Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -5064,18 +5064,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «المطارات المصرية تعمم إلغاء كارت الجوازات الورقي لجميع المسافرين المحليين» (337 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T13:08:33Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T13:08:21Z"
+      "started_at": "2026-12-28T13:08:33Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T15:42:00Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T15:54:01Z",
       "robot": "coordinator",
@@ -6395,6 +6395,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0005 في 10 ثانية (كود 0).",
+      "request_id": "NR-20261228-0005"
+    },
+    {
+      "at": "2026-12-28T13:08:33Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0005 (المرحلة illustrator).",
       "request_id": "NR-20261228-0005"
     }
   ]
