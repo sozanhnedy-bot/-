@@ -1,9 +1,10 @@
-"""رسّام: يولّد صورة الغلاف التي تملأ كادر المقال، بدون أي نص محروق داخلها.
+"""رسّام: يجيب صورة الغلاف التي تملأ كادر المقال، والخبر مايتعلّقش على صورة أبدًا.
 
-الصورة توضيحية ومولّدة آليًا، ولا تدّعي أنها تصوّر الحدث. الوصف الإنجليزي يُطلب من
-النموذج ثم يُقيَّد بنمط يمنع الحروف والشعارات والوجوه. الرسم له طريقان: خدمة Pollinations
-المجانية أولًا، ثم نموذج الصور في Gemini لو الخدمة المجانية رفضت. الصورة تُحفظ داخل
-الريبو لأن البلوجر يسحبها من رابط الموقع.
+ترتيب المصادر ثابت:
+1) صورة مرخّصة موثّقة من ويكيميديا كومنز (ترخيص حر + اسم المصوّر + رابط الملف)؛
+2) لو مفيش، صورة تعبيرية محلية (تدرّج لوني وأشكال رمزية، بدون نص) بكابشن صادق؛
+3) لو حتى المحلية فشلت، الرسّام يسلّم صورة بديلة بسيطة ويتقدّم — مفيش توقف.
+Pollinations اتشال من المسار لأنه بيرجّع 402/rate limit وبيضيّع دورات على الفاضي.
 """
 from __future__ import annotations
 
@@ -21,7 +22,10 @@ from . import common
 
 WIDTH = 1200
 HEIGHT = 675
-ENDPOINT = "https://image.pollinations.ai/prompt/"
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+COMMONS_MIN_WIDTH = 900
+# تراخيص مقبولة للنشر مع نسبة المصوّر
+FREE_LICENCE_HINTS = ("cc0", "cc by", "cc-by", "public domain", "pd-", "cc by-sa", "cc-by-sa")
 GEMINI_IMAGE_MODEL = (os.environ.get("GEMINI_IMAGE_MODEL") or "gemini-2.5-flash-image").strip()
 STYLE = ("wide editorial illustration filling the frame, bright daylight scene, high contrast, "
          "colourful, richly detailed, dense texture, many small elements across the whole frame, "
@@ -30,7 +34,9 @@ STYLE = ("wide editorial illustration filling the frame, bright daylight scene, 
 CAPTION = ("صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين، "
            "واستُخدمت لتغطية الخبر فقط.")
 CREDIT = "الصورة: توليد آلي"
-MAX_ATTEMPTS = 4
+FALLBACK_CAPTION = "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي"
+FALLBACK_CREDIT = "الصورة: توليد محلي"
+MAX_ATTEMPTS = 2
 
 SCENE_SYSTEM = (
     "You write image prompts for a news site's illustrations. You answer with one line only, "
@@ -82,25 +88,74 @@ def image_kind(payload: bytes) -> str:
     return ""
 
 
-def draw_pollinations(prompt: str, seed: int) -> tuple[bytes, str]:
-    query = urllib.parse.urlencode({
-        "width": WIDTH, "height": HEIGHT, "seed": seed,
-        "nologo": "true", "referrer": "sozanhnedy-bot.github.io",
-    })
-    url = ENDPOINT + urllib.parse.quote(f"{prompt}. {STYLE}", safe="") + "?" + query
-    for attempt in range(1, MAX_ATTEMPTS + 1):
-        try:
-            payload = common.http_get(url, timeout=120)
-        except Exception as exc:  # noqa: BLE001 - الخدمة المجانية ترفض أحيانًا ثم تقبل
-            print(f"[illustrator] pollinations محاولة {attempt}: {type(exc).__name__}", flush=True)
-            time.sleep(min(30, 8 * attempt))
+def commons_search_terms(title: str, category: str) -> str:
+    """كلمات البحث في كومنز: كلمات العنوان العربي مش مفيدة هناك، فبنستخدم الفئة والإنجليزي."""
+    ascii_words = " ".join(re.findall(r"[A-Za-z]{3,}", title or ""))[:120]
+    if ascii_words:
+        return ascii_words
+    return {"egypt": "Egypt", "arab": "Arab world", "africa": "Africa", "asia": "Asia",
+            "europe": "Europe", "americas": "Americas"}.get(str(category or "").lower(),
+                                                            "newsroom")
+
+
+def pick_commons_image(payload: dict) -> dict | None:
+    """أول ملف في نتيجة كومنز بترخيص حر ومقاس كافي، مع بيانات النسبة."""
+    pages = ((payload.get("query") or {}).get("pages") or {})
+    ordered = sorted(pages.values(), key=lambda page: int(page.get("index") or 0))
+    for page in ordered:
+        infos = page.get("imageinfo") or []
+        if not infos:
             continue
-        kind = image_kind(payload)
-        if kind and len(payload) > 30000:
-            return payload, kind
-        print(f"[illustrator] pollinations محاولة {attempt}: رد غير صالح ({len(payload)} بايت)", flush=True)
-        time.sleep(15)
-    raise common.RobotError("خدمة Pollinations ما رجّعتش صورة صالحة.")
+        info = infos[0]
+        meta = info.get("extmetadata") or {}
+        licence = str((meta.get("LicenseShortName") or {}).get("value") or "").strip()
+        licence_norm = licence.lower()
+        if not any(hint in licence_norm for hint in FREE_LICENCE_HINTS):
+            continue
+        width = int(info.get("width") or 0)
+        url = str(info.get("thumburl") or info.get("url") or "")
+        if width and width < COMMONS_MIN_WIDTH:
+            continue
+        if not url.startswith("https://"):
+            continue
+        artist_html = str((meta.get("Artist") or {}).get("value") or "")
+        artist = re.sub(r"<[^>]+>", "", artist_html).strip() or "غير معروف"
+        return {
+            "url": url,
+            "page": str(info.get("descriptionurl") or ""),
+            "artist": artist[:120],
+            "licence": licence[:60],
+        }
+    return None
+
+
+def find_commons_image(title: str, category: str) -> dict | None:
+    """صورة مرخّصة موثّقة من ويكيميديا كومنز — أول خيار في الترتيب."""
+    query = urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": commons_search_terms(title, category), "gsrnamespace": "6",
+        "gsrlimit": "12", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+        "iiurlwidth": str(WIDTH), "origin": "*",
+    })
+    try:
+        payload = json.loads(common.http_get(f"{COMMONS_API}?{query}", timeout=40)
+                             .decode("utf-8", "replace"))
+    except Exception as exc:  # noqa: BLE001 - كومنز مش متاح؟ نكمل بالبديل
+        print(f"[illustrator] كومنز مش متاح ({type(exc).__name__})", flush=True)
+        return None
+    return pick_commons_image(payload)
+
+
+def download_commons(candidate: dict) -> tuple[bytes, str] | None:
+    try:
+        payload = common.http_get(candidate["url"], timeout=60)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[illustrator] تنزيل صورة كومنز فشل ({type(exc).__name__})", flush=True)
+        return None
+    kind = image_kind(payload)
+    if not kind or len(payload) < 30000:
+        return None
+    return payload, kind
 
 
 def draw_gemini(prompt: str) -> tuple[bytes, str]:
@@ -178,14 +233,62 @@ def tidy_image(payload: bytes) -> bytes:
         return buffer.getvalue()
 
 
-def draw(prompt: str, seed: int) -> tuple[bytes, str]:
-    """Gemini الأول لأنه بيرسم رسمة توضيحية بدون علامة، وPollinations احتياطي."""
+def draw_local_fallback(prompt: str, seed: int) -> tuple[bytes, str]:
+    """صورة تعبيرية محلية: تدرّج لوني وأشكال رمزية، بدون نص وبدون أي خدمة خارجية.
+
+    بتتولد دايمًا، فمفيش خبر بيقف على صورة.
+    """
+    import io
+    import math
+    import random
+
+    from PIL import Image, ImageDraw
+
+    random.seed(seed)
+    image = Image.new("RGB", (WIDTH, HEIGHT), (18, 38, 62))
+    draw = ImageDraw.Draw(image, "RGBA")
+    # تدرّج رأسي بلوني الموقع (كحلي → ذهبي باهت) — مش لون مسطح واحد
+    for y in range(HEIGHT):
+        ratio = y / max(1, HEIGHT - 1)
+        colour = (int(18 + 120 * ratio), int(38 + 70 * ratio), int(62 + 20 * ratio))
+        draw.line([(0, y), (WIDTH, y)], fill=colour)
+    for index in range(7):
+        radius = random.randint(90, 260)
+        cx = random.randint(0, WIDTH)
+        cy = random.randint(0, HEIGHT)
+        alpha = random.randint(28, 70)
+        draw.ellipse([cx - radius, cy - radius, cx + radius, cy + radius],
+                     fill=(255, 214, 120, alpha))
+    for index in range(5):
+        points = [(x, HEIGHT - 40 - int(120 * math.sin((x + seed + index * 90) / 180)))
+                  for x in range(0, WIDTH + 1, 40)]
+        draw.line(points, fill=(12, 26, 44, 90), width=6)
+    buffer = io.BytesIO()
+    image.save(buffer, "JPEG", quality=92)
+    return buffer.getvalue(), "jpg"
+
+
+def draw(prompt: str, seed: int, title: str = "", category: str = "") -> tuple[bytes, str, dict]:
+    """الترتيب الثابت: كومنز (مرخّصة) → Gemini (لو متاح) → بديل محلي. مفيش Pollinations."""
+    candidate = find_commons_image(title or prompt, category)
+    if candidate:
+        downloaded = download_commons(candidate)
+        if downloaded:
+            payload, kind = downloaded
+            credit = (f"صورة: {candidate['artist']} — {candidate['licence']} — ويكيميديا كومنز")
+            return payload, kind, {
+                "caption": credit, "credit": credit, "rights": "commons",
+                "page": candidate["page"], "licence": candidate["licence"],
+                "artist": candidate["artist"],
+            }
     try:
-        return draw_gemini(prompt)
-    except Exception as exc:  # noqa: BLE001 - لو نموذج الصور مش متاح نكمل بالخدمة المجانية
-        print(f"[illustrator] Gemini للصور مش متاح ({type(exc).__name__})، نجرّب Pollinations",
-              flush=True)
-    return draw_pollinations(prompt, seed)
+        payload, kind = draw_gemini(prompt)
+        return payload, kind, {"caption": CAPTION, "credit": CREDIT, "rights": "ai_generated"}
+    except Exception as exc:  # noqa: BLE001 - لو نموذج الصور مش متاح، البديل المحلي دايمًا موجود
+        print(f"[illustrator] Gemini للصور مش متاح ({type(exc).__name__})، بديل محلي", flush=True)
+    payload, kind = draw_local_fallback(prompt, seed)
+    return payload, kind, {"caption": FALLBACK_CAPTION, "credit": FALLBACK_CREDIT,
+                           "rights": "generated_local"}
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -203,7 +306,7 @@ def handler(queue: dict, item: dict | None) -> None:
     attempt = int((item.get("attempts") or {}).get("illustrator", 0))
     seed = (int(hashlib.sha256(item["request_id"].encode()).hexdigest()[:8], 16)
             + attempt * 7919) % 1000000
-    payload, kind = draw(prompt, seed)
+    payload, kind, meta = draw(prompt, seed, article["title"], topic.get("category"))
     try:
         payload = tidy_image(payload)
         kind = "jpg"
@@ -223,10 +326,13 @@ def handler(queue: dict, item: dict | None) -> None:
         "width": WIDTH,
         "height": HEIGHT,
         "bytes": len(payload),
-        "caption": CAPTION,
-        "credit": CREDIT,
+        "caption": meta.get("caption") or CAPTION,
+        "credit": meta.get("credit") or CREDIT,
         "alt": article["title"][:180],
-        "rights": "ai_generated",
+        "rights": meta.get("rights") or "ai_generated",
+        "licence": meta.get("licence"),
+        "artist": meta.get("artist"),
+        "source_page": meta.get("page"),
         "has_burned_text": False,
         "generated_at": common.iso(),
     }
