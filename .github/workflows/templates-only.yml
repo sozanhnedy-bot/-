@@ -7,6 +7,13 @@ name: Card templates, one shot each
 
 on:
   workflow_dispatch:
+  # A push that touches this file is the only way to start a workflow that does not exist on the
+  # default branch yet: the Actions page only lists workflows that are on main, so "Run workflow"
+  # is not there to press. Scoped to this branch so the merge to main does not start another run.
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/templates-only.yml'
 
 permissions:
   contents: write
@@ -234,4 +241,3 @@ jobs:
             /tmp/templates-report.txt
           if-no-files-found: warn
           retention-days: 30
-
