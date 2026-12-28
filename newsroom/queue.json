@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:38:18Z",
+  "updated_at": "2026-12-28T16:38:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5269,8 +5269,8 @@
     {
       "request_id": "NR-20261228-0007",
       "created_at": "2026-12-28T15:47:50Z",
-      "updated_at": "2026-12-28T16:38:14Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T16:38:19Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -5444,19 +5444,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «عبدالله السدحان يخوض تجربة عالمية جديدة بفيلم «المدينة والغريب» في مهرجان روتردام» (359 كلمة، 2 مصادر)."
+        },
+        {
+          "at": "2026-12-28T16:38:19Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T16:37:55Z"
+      "started_at": "2026-12-28T16:38:19Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T21:27:44Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261227-0013: الرادار طلب خبرًا من ترند «جورجينا رودريغيز» (ترتيب 2 في google_trends_sa، ظهر 2026-12-27T20:30:00Z) من 3 مصادر.",
-      "request_id": "NR-20261227-0013"
-    },
     {
       "at": "2026-12-27T21:27:46Z",
       "robot": "radar",
@@ -6782,6 +6781,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0007 في 22 ثانية (كود 0).",
+      "request_id": "NR-20261228-0007"
+    },
+    {
+      "at": "2026-12-28T16:38:19Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0007 (المرحلة illustrator).",
       "request_id": "NR-20261228-0007"
     }
   ]
