@@ -2913,6 +2913,23 @@ public final class EditorActivity extends Activity {
                 + "\" caption=" + body.length() + " chars");
     }
 
+    /** The library's answer as a list, whether it sends results or a single photo. */
+    private static org.json.JSONArray stockResults(String json) {
+        try {
+            org.json.JSONObject root = new org.json.JSONObject(json);
+            org.json.JSONArray list = root.optJSONArray("results");
+            if (list != null) return list;
+            org.json.JSONObject single = root.optJSONObject("photo");
+            if (single != null) {
+                org.json.JSONArray one = new org.json.JSONArray();
+                one.put(single);
+                return one;
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
     /** Five candidates from the Worker's stock endpoint, each one tap from the timeline. */
     private void searchStock(final String rawQuery) {
         final String query = rawQuery == null ? "" : rawQuery.trim();
@@ -2926,22 +2943,17 @@ public final class EditorActivity extends Activity {
             org.json.JSONArray results = null;
             java.net.HttpURLConnection connection = null;
             try {
-                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+                // The library answers a GET with the query in the URL. A POST with a JSON body is
+                // refused upstream every time - that is why «صور جاهزة» came back empty for days.
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock?q="
+                        + java.net.URLEncoder.encode(query, "UTF-8") + "&count=5");
                 connection = (java.net.HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("POST");
-                connection.setConnectTimeout(60000);
-                connection.setReadTimeout(60000);
-                connection.setDoOutput(true);
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
-                        + "\",\"count\":5,\"orientation\":\"landscape\"}";
-                try (java.io.OutputStream out = connection.getOutputStream()) {
-                    out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                }
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(30000);
                 int code = connection.getResponseCode();
                 if (code == 200) {
-                    String json = readAll(connection.getInputStream());
-                    results = new org.json.JSONObject(json).optJSONArray("results");
+                    results = stockResults(readAll(connection.getInputStream()));
                 } else {
                     problem = readWorkerMessage(connection.getErrorStream());
                 }
@@ -3014,21 +3026,14 @@ public final class EditorActivity extends Activity {
             org.json.JSONArray results = null;
             java.net.HttpURLConnection connection = null;
             try {
-                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock?q="
+                        + java.net.URLEncoder.encode(query, "UTF-8") + "&count=3");
                 connection = (java.net.HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("POST");
-                connection.setConnectTimeout(60000);
-                connection.setReadTimeout(60000);
-                connection.setDoOutput(true);
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
-                        + "\",\"count\":3,\"orientation\":\"landscape\"}";
-                try (java.io.OutputStream out = connection.getOutputStream()) {
-                    out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                }
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(30000);
                 if (connection.getResponseCode() == 200) {
-                    String json = readAll(connection.getInputStream());
-                    results = new org.json.JSONObject(json).optJSONArray("results");
+                    results = stockResults(readAll(connection.getInputStream()));
                 }
             } catch (Exception error) {
                 results = null;
@@ -6431,21 +6436,18 @@ public final class EditorActivity extends Activity {
         if (query.isEmpty()) return null;
         java.net.HttpURLConnection connection = null;
         try {
-            java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+            java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock?q="
+                    + java.net.URLEncoder.encode(query, "UTF-8") + "&count=1");
             connection = (java.net.HttpURLConnection) url.openConnection();
-            connection.setRequestMethod("POST");
+            connection.setRequestMethod("GET");
             connection.setConnectTimeout(20000);
             connection.setReadTimeout(30000);
-            connection.setDoOutput(true);
-            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-            String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
-                    + "\",\"count\":1,\"orientation\":\"landscape\"}";
-            try (java.io.OutputStream out = connection.getOutputStream()) {
-                out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            if (connection.getResponseCode() != 200) {
+                android.util.Log.i("WorldNewsEditor", "video order: stock answered "
+                        + connection.getResponseCode() + " for \"" + query + "\"");
+                return null;
             }
-            if (connection.getResponseCode() != 200) return null;
-            org.json.JSONArray results =
-                    new org.json.JSONObject(readAll(connection.getInputStream())).optJSONArray("results");
+            org.json.JSONArray results = stockResults(readAll(connection.getInputStream()));
             if (results == null || results.length() == 0) return null;
             org.json.JSONObject item = results.optJSONObject(0);
             if (item == null) return null;
