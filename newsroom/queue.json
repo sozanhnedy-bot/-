@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T13:08:12Z",
+  "updated_at": "2026-12-28T13:08:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5035,12 +5035,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T15:21:26Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "آخر نشر قبل 0.9 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
-    },
-    {
       "at": "2026-12-27T15:21:29Z",
       "robot": "coordinator",
       "status": "success",
@@ -6359,6 +6353,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261228-0005: الرادار طلب خبرًا من ترند «مطار» (ترتيب 1 في google_trends_eg، ظهر 2026-12-28T12:50:00Z) من 3 مصادر.",
       "request_id": "NR-20261228-0005"
+    },
+    {
+      "at": "2026-12-28T13:08:16Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
