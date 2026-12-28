@@ -6444,30 +6444,21 @@ public final class EditorActivity extends Activity {
     private static String sceneStockQuery(VideoScene scene, boolean cultural) {
         String head = scene == null || scene.headline == null ? "" : scene.headline;
         String mapped = null;
-        if (head.contains("عائلة") || head.contains("لمة") || head.contains("لمّة") || head.contains("أسرة")) {
-            mapped = "egyptian family gathering home";
-        } else if (head.contains("زكاة") || head.contains("صدقة") || head.contains("تبرع")) {
-            mapped = "charity food donation boxes";
-        } else if (head.contains("عيدية") || head.contains("أطفال")) {
-            mapped = "egyptian children celebration";
-        } else if (head.contains("حلويات") || head.contains("كحك") || head.contains("بسكويت")) {
-            mapped = "arabic sweets kahk plate";
-        } else if (head.contains("تكبير") || head.contains("أذان") || head.contains("منارة")) {
+        // Only the concepts a stock library reliably has in an Egyptian form keep a photograph.
+        // Family, charity and celebration pictures came back as a stranger's party, a hand holding
+        // an object and a pile of bananas: a wrong picture is worse than the designed field, so
+        // those scenes are drawn instead of guessed at.
+        if (head.contains("تكبير") || head.contains("أذان") || head.contains("منارة")) {
             mapped = "mosque minaret egypt";
         } else if (head.contains("صلاة") || head.contains("مسجد") || head.contains("جامع")) {
             mapped = "mosque egypt courtyard";
-        } else if (head.contains("فانوس") || head.contains("زينة") || head.contains("استقبال")) {
-            mapped = "eid lanterns egypt";
         } else if (head.contains("هلال") || head.contains("رؤية")) {
             mapped = "crescent moon night sky";
         } else if (head.contains("صائم") || head.contains("صيام") || head.contains("إفطار") || head.contains("سحور")) {
             mapped = "iftar table ramadan food";
-        } else if (head.contains("رحم") || head.contains("أقارب") || head.contains("زيارة")) {
-            mapped = "egyptian family visiting home";
-        } else if (head.contains("فرحة") || head.contains("بهجة") || head.contains("احتفال")) {
-            mapped = "eid celebration egypt street";
-        } else if (head.contains("ختام") || head.contains("نهاية")) {
-            mapped = "eid lanterns night cairo";
+        } else if (head.contains("فانوس") || head.contains("زينة") || head.contains("استقبال")
+                || head.contains("عيد")) {
+            mapped = "eid lanterns cairo";
         }
         if (mapped != null) return mapped;
         // A cultural scene with no matching words gets no picture at all: the designed field is
