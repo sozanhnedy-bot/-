@@ -307,7 +307,7 @@ public final class EditorActivity extends Activity {
 
     /** Empty until he types: a fresh project must not arrive with someone else's headline on it. */
     private String headline = "";
-    private final String caption = "";
+    private String caption = "";
     // One phrase. The brand is already in the card's header, and the ticker's own bullet is the
     // separator between repetitions, so «|» here only made each loop look like a copy-paste.
     private String ticker = "";
@@ -2848,6 +2848,12 @@ public final class EditorActivity extends Activity {
                 }
                 String written = result == null ? "" : result.trim();
                 chatAppend(written.isEmpty() ? "مفيش رد. جرّب تاني." : written);
+                if (!written.isEmpty() && (kind == 2 || kind == 3)) {
+                    // The post goes onto the card as well as into the chat: a written post that
+                    // cannot be seen on the card is a post he has to retype. First line is the
+                    // headline, the rest is the caption, and the card comes back if it was off.
+                    fillCardFromPost(written);
+                }
                 if (!written.isEmpty()) {
                     // A post or a script he can save and share, not a paragraph stuck in the chat.
                     chatOutputActions(null, "text/plain", written,
@@ -2855,6 +2861,40 @@ public final class EditorActivity extends Activity {
                 }
             });
         }).start();
+    }
+
+    /**
+     * A written post lands on the card: first line as the headline, the rest as the caption, and the
+     * card is switched on. Without this the post existed only in the chat and the card stayed blank.
+     */
+    private void fillCardFromPost(String written) {
+        String[] lines = written.split("\n");
+        String head = "";
+        StringBuilder rest = new StringBuilder();
+        for (String line : lines) {
+            String clean = line.trim();
+            if (clean.isEmpty()) continue;
+            if (head.isEmpty()) {
+                head = clean;
+                continue;
+            }
+            if (rest.length() > 0) rest.append(' ');
+            rest.append(clean);
+        }
+        if (head.isEmpty()) return;
+        if (head.length() > 60) head = head.substring(0, 60).trim();
+        String body = rest.toString();
+        if (body.length() > 180) body = body.substring(0, 180).trim();
+        headline = head;
+        caption = body;
+        if (!cardVisible) {
+            cardVisible = true;
+            cardSelected = true;
+        }
+        renderClips();
+        updateTimeReadout();
+        android.util.Log.i("WorldNewsEditor", "card filled from the post: headline=\"" + head
+                + "\" caption=" + body.length() + " chars");
     }
 
     /** Five candidates from the Worker's stock endpoint, each one tap from the timeline. */
