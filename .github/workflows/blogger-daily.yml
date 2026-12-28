@@ -102,7 +102,7 @@ jobs:
               except Exception:
                   return {}
 
-          state = load("data/blogger-api-state.json")
+          state = load("data/blogger-chain-state.json")
           published = [item for item in state.get("published", [])
                        if isinstance(item, dict) and str(item.get("published_at") or "")[:10] == today]
           pending = load("data/pending-post.json")
