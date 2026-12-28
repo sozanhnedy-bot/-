@@ -2881,6 +2881,22 @@ public final class EditorActivity extends Activity {
             if (rest.length() > 0) rest.append(' ');
             rest.append(clean);
         }
+        // The «no source attached» banner is a notice, not a headline: the card used to go out with
+        // «تنبيه: مفيش مصدر مرفق بالطلب» as its title instead of the news itself.
+        if (head.startsWith("تنبيه") || head.contains("مفيش مصدر")) {
+            head = "";
+            rest.setLength(0);
+            for (String line : lines) {
+                String clean = line.trim();
+                if (clean.isEmpty() || clean.startsWith("تنبيه") || clean.contains("مفيش مصدر")) continue;
+                if (head.isEmpty()) {
+                    head = clean;
+                    continue;
+                }
+                if (rest.length() > 0) rest.append(' ');
+                rest.append(clean);
+            }
+        }
         if (head.isEmpty()) return;
         if (head.length() > 60) head = head.substring(0, 60).trim();
         String body = rest.toString();
@@ -6136,6 +6152,7 @@ public final class EditorActivity extends Activity {
                 runOnUiThread(() -> chatProgress("الرسّام", "صورة " + number + " من " + total,
                         (int) ((number - 1) * 70f / Math.max(1, total))));
                 boolean got = false;
+                pendingSceneCredits.add("");
                 // A scene from the local plan has no English prompt, so the worker is not asked at
                 // all: it is drawn here straight away.
                 boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");
@@ -6149,6 +6166,21 @@ public final class EditorActivity extends Activity {
                                 ? error.getClass().getSimpleName() : error.getMessage();
                         android.util.Log.i("WorldNewsEditor", "video order: image " + number
                                 + " attempt " + attempt + " failed: " + imageFailure);
+                    }
+                }
+                if (!got) {
+                    // Generation refused (the free allowance is per day and a video is six
+                    // pictures), so the stock library answers next, with the scene's own words as
+                    // the query and its credit line kept on the clip.
+                    String query = scenes.get(i).image.matches(".*[A-Za-z].*")
+                            ? scenes.get(i).image : scenes.get(i).headline;
+                    String[] stock = fetchSceneStock(query);
+                    if (stock != null) {
+                        images.add(Uri.fromFile(new File(stock[0])));
+                        pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
+                        got = true;
+                        android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                + " from the stock library, credit=\"" + stock[1] + "\"");
                     }
                 }
                 if (!got) {
@@ -6264,6 +6296,70 @@ public final class EditorActivity extends Activity {
         return scenes;
     }
 
+    /**
+     * One picture from the stock library, saved in the cache. Returns {path, credit line}, or null
+     * when the library has nothing - and then the scene is drawn, never left empty.
+     */
+    private String[] fetchSceneStock(String rawQuery) {
+        String query = rawQuery == null ? "" : rawQuery.trim();
+        int cut = query.indexOf(", photorealistic");
+        if (cut > 0) query = query.substring(0, cut);
+        String[] words = query.split("\\s+");
+        if (words.length > 5) {
+            StringBuilder kept = new StringBuilder();
+            for (int i = 0; i < 5; i++) {
+                if (i > 0) kept.append(' ');
+                kept.append(words[i]);
+            }
+            query = kept.toString();
+        }
+        query = query.trim();
+        if (query.isEmpty()) return null;
+        java.net.HttpURLConnection connection = null;
+        try {
+            java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+            connection = (java.net.HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(30000);
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
+                    + "\",\"count\":1,\"orientation\":\"landscape\"}";
+            try (java.io.OutputStream out = connection.getOutputStream()) {
+                out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            }
+            if (connection.getResponseCode() != 200) return null;
+            org.json.JSONArray results =
+                    new org.json.JSONObject(readAll(connection.getInputStream())).optJSONArray("results");
+            if (results == null || results.length() == 0) return null;
+            org.json.JSONObject item = results.optJSONObject(0);
+            if (item == null) return null;
+            String imageUrl = item.optString("image_url", "");
+            if (imageUrl.isEmpty()) return null;
+            java.net.HttpURLConnection image =
+                    (java.net.HttpURLConnection) new java.net.URL(imageUrl).openConnection();
+            image.setConnectTimeout(20000);
+            image.setReadTimeout(40000);
+            File saved = new File(getCacheDir(), "scene-stock-" + System.currentTimeMillis() + ".jpg");
+            try (java.io.InputStream in = image.getInputStream();
+                 java.io.FileOutputStream out = new java.io.FileOutputStream(saved)) {
+                byte[] buffer = new byte[1 << 16];
+                int read;
+                while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+            } finally {
+                image.disconnect();
+            }
+            if (saved.length() == 0) return null;
+            return new String[]{saved.getAbsolutePath(), item.optString("credit_line", "")};
+        } catch (Exception error) {
+            android.util.Log.i("WorldNewsEditor", "video order: stock failed: " + error);
+            return null;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
     /** One picture from the Worker, saved in the app's cache. The caller deletes nothing: it is cache. */
     private File fetchSceneImage(String english) throws Exception {
         java.net.HttpURLConnection connection = null;
@@ -6304,6 +6400,9 @@ public final class EditorActivity extends Activity {
      * The scenes become the timeline, so the video he asked for is the video he gets - not the clips
      * that happened to be open. The chat says so before it happens.
      */
+    /** One credit line per scene, so a stock picture in a scene keeps its rights line. */
+    private java.util.List<String> pendingSceneCredits = new java.util.ArrayList<>();
+
     private void buildVideoFromScenes(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
             int seconds, String tone, String narrationPath) {
         clips.clear();
@@ -6348,7 +6447,7 @@ public final class EditorActivity extends Activity {
         for (int i = 0; i < count && i < clipCaptions.size(); i++) {
             clipCaptions.set(i, scenes.get(i).caption);
             clipHeadlines.set(i, scenes.get(i).headline);
-            clipCredits.set(i, "");
+            clipCredits.set(i, i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "");
         }
         cardVisible = true;
         transitionMs = "fast".equals(tone) ? 250L : "calm".equals(tone) ? 900L : 400L;
@@ -6387,26 +6486,47 @@ public final class EditorActivity extends Activity {
                 width, height, android.graphics.Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        // The navy field with a red band at the top, the palette the cards already use.
-        canvas.drawColor(0xFF0E1524);
-        paint.setColor(0xFFD32F2F);
-        canvas.drawRect(0, 0, width, 14, paint);
-        paint.setColor(0xFF16203A);
-        canvas.drawRect(60, 300, width - 60, height - 460, paint);
+        // A designed field, not a blank box: the brand gradient, big shapes, a rule pattern and the
+        // scene number. An empty panel is what he saw as «فيديو فاضي», so there is no empty panel.
+        int paper = 0xFF0E1524, ink = 0xFFE8C36A, accent = 0xFFDC1C28;
+        paint.setShader(new android.graphics.LinearGradient(0, 0, width, height,
+                0xFF16233F, paper, android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, width, height, paint);
+        paint.setShader(null);
 
-        // No words here. The export draws the headline and the caption on the card itself, so text
-        // painted on this panel printed every line twice. This is the picture's stand-in: a quiet
-        // field in the card's own colours and nothing else.
-        android.graphics.Paint fade = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        fade.setShader(new android.graphics.LinearGradient(0, 300, 0, height - 460,
-                0xFF1B2742, 0xFF0E1524, android.graphics.Shader.TileMode.CLAMP));
-        canvas.drawRect(60, 300, width - 60, height - 460, fade);
-        paint.setColor(0x22FFFFFF);
-        for (int line = 360; line < height - 500; line += 46) {
-            canvas.drawRect(90, line, width - 90, line + 1, paint);
+        // A large soft disc and a ring: geometry reads as designed even when nothing else is there.
+        android.graphics.Paint shape = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        shape.setColor(0x1AE8C36A);
+        canvas.drawCircle(width * 0.78f, height * 0.30f, width * 0.46f, shape);
+        shape.setStyle(android.graphics.Paint.Style.STROKE);
+        shape.setStrokeWidth(3f);
+        shape.setColor(0x33E8C36A);
+        canvas.drawCircle(width * 0.22f, height * 0.72f, width * 0.34f, shape);
+        shape.setStyle(android.graphics.Paint.Style.FILL);
+
+        // Fine rules across the field, at the weight of a printed grid.
+        shape.setColor(0x14FFFFFF);
+        for (int line = 0; line < height; line += 64) {
+            canvas.drawRect(0, line, width, line + 2, shape);
         }
 
-        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
+        // The brand band at the top and the scene number, the two things that make it read as a
+        // title card rather than a missing picture.
+        shape.setColor(accent);
+        canvas.drawRect(0, 0, width, 18, shape);
+        android.graphics.Paint text = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        text.setColor(ink);
+        text.setTextSize(64f);
+        text.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        text.setTextAlign(android.graphics.Paint.Align.RIGHT);
+        canvas.drawText(arabicNumber(number) + " / " + arabicNumber(total), width - 70, 150, text);
+        text.setTextSize(34f);
+        text.setColor(0xFFB9C4D4);
+        text.setTextAlign(android.graphics.Paint.Align.LEFT);
+        canvas.drawText("عين الخبر  •  AIN AL KHABAR", 70, 150, text);
+
+        // The headline is drawn by the card in the export, so it is not printed here again.
+        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
         try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
             bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
         } catch (Exception error) {
@@ -7062,15 +7182,14 @@ public final class EditorActivity extends Activity {
                     && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
             // The background is painted, so the picture only shows inside the card's window: his
             // reference frames the video in the card, it does not run edge to edge behind it.
-            CardPainter.paint(canvas, outputW, outputH, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, true, shownCredit());
+            drawCardOn(canvas, outputW, outputH, shownHeadline, shownCaption, 0L, true);
             drawSticker(canvas);
             canvas.restore();
             // The player is moved into the card's own photo window instead of filling the frame:
             // the picture then sits inside the card, as in his reference, and nothing shows around
             // it. Done after drawing so the geometry is the one the card was just painted with.
             final android.graphics.RectF painted =
-                    CardPainter.photoWindow(outputW, outputH, shownHeadline, shownCaption);
+                    cardPhotoRect(outputW, outputH, shownHeadline, shownCaption);
             final int left = Math.round(offsetX + painted.left * scale);
             final int top = Math.round(offsetY + painted.top * scale);
             final int width = Math.round(painted.width() * scale);
@@ -7156,12 +7275,39 @@ public final class EditorActivity extends Activity {
                     && !clipCaptions.get(selectedClip).isEmpty() ? clipCaptions.get(selectedClip) : caption;
             String shownHeadline = selectedClip >= 0 && selectedClip < clipHeadlines.size()
                     && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
-            CardPainter.paint(canvas, width, height, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, false, shownCredit());
+            drawCardOn(canvas, width, height, shownHeadline, shownCaption, 0L, false);
             return bitmap;
         } catch (Exception error) {
             return null;
         }
+    }
+
+    /**
+     * The card, through the template engine when the catalog is loaded. The preview, the still card
+     * and the exporter all come through here, so the picture on the phone and the picture in the
+     * file are drawn by the same code and cannot drift apart.
+     */
+    private void drawCardOn(Canvas canvas, int width, int height, String head, String cap,
+            long timeUs, boolean withBackground) {
+        CardTemplate template = CardCatalog.currentTemplate();
+        CardCatalog catalog = CardCatalog.current();
+        if (template != null && catalog != null) {
+            CardTemplates.paint(canvas, width, height, template, catalog, head, cap, ticker,
+                    breakingNews, timeUs, withBackground, shownCredit());
+            return;
+        }
+        CardPainter.paint(canvas, width, height, head, cap, ticker, true,
+                CardPainter.NAVY_WHITE_RED, timeUs, withBackground, shownCredit());
+    }
+
+    /** Where the template puts the picture, so the player sits inside the card's own window. */
+    private android.graphics.RectF cardPhotoRect(int width, int height, String head, String cap) {
+        CardTemplate template = CardCatalog.currentTemplate();
+        if (template != null && template.has(template.photo)) {
+            return new android.graphics.RectF(template.photo[0] * width, template.photo[1] * height,
+                    template.photo[2] * width, template.photo[3] * height);
+        }
+        return CardPainter.photoWindow(width, height, head, cap);
     }
 
     /** Undo and redo, drawn: an arc with a head, at the weight of the tool icons. */

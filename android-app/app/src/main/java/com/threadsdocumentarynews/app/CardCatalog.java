@@ -32,8 +32,13 @@ public final class CardCatalog {
     /** The template the next export and preview draw. Chosen from the قوالب sheet. */
     public static String selectedId = "video";
 
+    /** The application context, kept so current() can load the catalog itself when it is asked for
+     *  from a path that never called get() - the exporter used to fall back to the old card there. */
+    private static android.content.Context appContext;
+
     /** The loaded catalog, for callers that only have a static context. */
     public static CardCatalog current() {
+        if (cached == null && appContext != null) get(appContext);
         return cached;
     }
 
@@ -48,6 +53,7 @@ public final class CardCatalog {
     }
 
     public static synchronized CardCatalog get(Context context) {
+        if (context != null) appContext = context.getApplicationContext();
         if (cached != null) return cached;
         cached = load(context);
         return cached;
