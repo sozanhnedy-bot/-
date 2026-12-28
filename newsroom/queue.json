@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:26:47Z",
+  "updated_at": "2026-12-28T11:26:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,8 +4725,8 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:26:45Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T11:26:49Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "illustrator": 1,
@@ -4878,18 +4878,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «الشيخة حسينة تواجه منعاً من دخول بنغلاديش وسط توترات أمنية واشتباكات حدودية» (500 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-28T11:26:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T11:26:30Z"
+      "started_at": "2026-12-28T11:26:49Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T11:50:36Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T12:16:41Z",
       "robot": "radar",
@@ -6200,6 +6200,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0004 في 17 ثانية (كود 0).",
+      "request_id": "NR-20261228-0004"
+    },
+    {
+      "at": "2026-12-28T11:26:49Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0004 (المرحلة illustrator).",
       "request_id": "NR-20261228-0004"
     }
   ]
