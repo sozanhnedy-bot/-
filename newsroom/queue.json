@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:36:25Z",
+  "updated_at": "2026-12-28T05:48:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4140,8 +4140,8 @@
     {
       "request_id": "NR-20261228-0002",
       "created_at": "2026-12-28T00:36:45Z",
-      "updated_at": "2026-12-28T05:36:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T05:48:02Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -4258,9 +4258,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "مفيش مقال مكتمل في الطلب، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-28T05:48:02Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T05:36:25Z"
+      "started_at": "2026-12-28T05:48:02Z"
     },
     {
       "request_id": "NR-20261228-0003",
@@ -4366,42 +4372,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-26T23:52:12Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-26T23:53:23Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-26T23:55:59Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-26T23:56:52Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-27T00:17:25Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-27T00:18:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T00:22:19Z",
       "robot": "coordinator",
@@ -5686,6 +5656,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "تسجيل NR-20261227-0009 done بعد ما البوست اتنشر واتعدّل هيكله."
+    },
+    {
+      "at": "2026-12-28T05:48:02Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261228-0002 (المرحلة writer).",
+      "request_id": "NR-20261228-0002"
     }
   ]
 }
