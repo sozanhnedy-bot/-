@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 19: per-scene encode then a stream-copy join.
+# Run 20: pull a real collage frame out of the app cache.
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -92,6 +92,28 @@ cp shot-video-order-1-plan.png docs/screenshots/video-order-1-plan.png 2>/dev/nu
 echo "--- what the chat answered ---"
 texts 2>/dev/null | head -45 || true
 adb logcat -d -s WorldNewsEditor | grep -E "chat order|video order|scene|animated|render|export" | tail -30 || true
+
+# ---- a real frame out of the app's own cache, before any ffmpeg join ----
+for i in $(seq 1 24); do
+  FRAME=$(adb shell "su 0 sh -c 'ls /data/user/0/com.worldnews.newsapp/cache/anim-*/scene0/frame-*.jpg 2>/dev/null | sed -n 30p'" 2>/dev/null | tr -d '\r')
+  if [ -z "${FRAME:-}" ]; then
+    FRAME=$(adb shell "run-as com.worldnews.newsapp sh -c 'ls cache/anim-*/scene0/frame-*.jpg 2>/dev/null | sed -n 30p'" 2>/dev/null | tr -d '\r')
+  fi
+  if [ -n "${FRAME:-}" ]; then
+    echo "scene frame found: $FRAME"
+    adb shell "su 0 sh -c 'cat $FRAME'" > /tmp/scene-frame.jpg 2>/dev/null || true
+    if [ ! -s /tmp/scene-frame.jpg ]; then
+      adb shell "run-as com.worldnews.newsapp cat $FRAME" > /tmp/scene-frame.jpg 2>/dev/null || true
+    fi
+    if [ -s /tmp/scene-frame.jpg ]; then
+      mkdir -p docs/screenshots
+      cp /tmp/scene-frame.jpg docs/screenshots/collage-scene-frame.jpg
+      echo "published collage-scene-frame.jpg ($(wc -c < /tmp/scene-frame.jpg) bytes)"
+      break
+    fi
+  fi
+  sleep 5
+done
 
 # ---- wait for the file the app writes, and watch it happen ----
 EXPORT=""
