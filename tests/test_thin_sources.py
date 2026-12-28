@@ -22,17 +22,20 @@ class BrowserRetryTests(unittest.TestCase):
              mock.patch.object(common, "page_text", return_value="نص قصير"), \
              mock.patch.object(common, "fetch_rendered",
                                return_value="نص طويل " * 100) as rendered:
-            text = writer.fetch_source_text(source)
+            text, info = writer.fetch_source_text(source)
         self.assertEqual(rendered.call_count, 1)
         self.assertGreaterEqual(len(text), common.THIN_SOURCE_CHARS)
+        self.assertEqual(info["plain"], 7)
+        self.assertGreaterEqual(info["browser"], common.THIN_SOURCE_CHARS)
 
     def test_browser_failure_keeps_the_short_text(self):
         source = {"name": "الوطن", "url": "https://example.com/b", "summary": ""}
         with mock.patch.object(common, "http_get", return_value=b"<html></html>"), \
              mock.patch.object(common, "page_text", return_value="قليل"), \
              mock.patch.object(common, "fetch_rendered", return_value=""):
-            text = writer.fetch_source_text(source)
+            text, info = writer.fetch_source_text(source)
         self.assertEqual(text, "قليل")
+        self.assertEqual(info["browser"], 0)
 
 
 class DropTests(unittest.TestCase):
@@ -55,7 +58,7 @@ class DropTests(unittest.TestCase):
     def test_handler_drops_instead_of_retrying_when_sources_are_empty(self):
         queue = {"items": [], "policy": {}}
         item = self.make_item()
-        with mock.patch.object(writer, "build_sources_block", return_value=("", [])), \
+        with mock.patch.object(writer, "build_sources_block", return_value=("", [], [])), \
              mock.patch.object(common, "save_queue", lambda q: None), \
              mock.patch.object(common, "git_commit", lambda p, m: True), \
              mock.patch.object(common, "log_run", lambda *a, **k: None):
