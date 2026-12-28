@@ -985,6 +985,58 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         return "'" + value.replace("'", "'\\''") + "'";
     }
 
+    /**
+     * Joins the rendered scene folders into one 1080p file, each scene going into the next through a
+     * different move. Every frame already carries its own motion, so this step only has to scale the
+     * layers up, cross them, and lay the voice on top.
+     */
+    public File assembleAnimated(java.util.List<File> frameDirs, java.util.List<Float> seconds,
+            int fps, int targetWidth, int targetHeight, String narrationPath, File output,
+            Listener callback) throws Exception {
+        if (frameDirs == null || frameDirs.isEmpty()) throw new IllegalArgumentException("no frames");
+        if (output == null) throw new IllegalArgumentException("no output");
+        float transition = 0.45f;
+        StringBuilder command = new StringBuilder("ffmpeg -y ");
+        for (File dir : frameDirs) {
+            command.append("-framerate ").append(fps).append(" -i ")
+                    .append(q(new File(dir, "frame-%05d.jpg").getAbsolutePath())).append(' ');
+        }
+        boolean audio = narrationPath != null && new File(narrationPath).isFile();
+        if (audio) command.append("-i ").append(q(narrationPath)).append(' ');
+        StringBuilder filter = new StringBuilder();
+        int count = frameDirs.size();
+        for (int i = 0; i < count; i++) {
+            filter.append('[').append(i).append(":v]scale=").append(targetWidth).append(':').append(targetHeight)
+                    .append(":flags=lanczos,setsar=1,format=yuv420p[v").append(i).append("];");
+        }
+        String[] moves = {"fade", "wipeleft", "slideup", "wiperight", "circleopen", "slideleft", "fade"};
+        float offset = 0f;
+        String last = "v0";
+        for (int i = 1; i < count; i++) {
+            float length = seconds != null && i - 1 < seconds.size() ? seconds.get(i - 1) : 6f;
+            offset += Math.max(transition * 2f, length) - transition;
+            String label = "x" + i;
+            filter.append('[').append(last).append("][v").append(i).append("]xfade=transition=")
+                    .append(moves[i % moves.length]).append(":duration=").append(transition)
+                    .append(":offset=").append(String.format(Locale.US, "%.3f", offset))
+                    .append('[').append(label).append("];");
+            last = label;
+        }
+        String graph = filter.substring(0, filter.length() - 1);
+        command.append("-filter_complex ").append(q(graph));
+        command.append(" -map ").append(q("[" + last + "]"));
+        if (audio) command.append(" -map ").append(count).append(":a -af apad -c:a aac -b:a 128k");
+        command.append(" -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p -r ").append(fps)
+                .append(" -shortest -movflags +faststart ").append(q(output.getAbsolutePath()));
+        progress(callback, 5);
+        execute(command.toString(), "animated assemble");
+        progress(callback, 100);
+        if (!output.isFile() || output.length() == 0) {
+            throw new IllegalStateException("ffmpeg reported success but wrote no file");
+        }
+        return output;
+    }
+
     private static void delete(File file) {
         if (file != null && file.exists()) file.delete();
     }

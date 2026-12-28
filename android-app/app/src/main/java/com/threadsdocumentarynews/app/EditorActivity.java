@@ -43,6 +43,9 @@ import java.util.Locale;
  */
 public final class EditorActivity extends Activity {
 
+    /** A video order is drawn as moving pictures, scene by scene, at 30 frames a second. */
+    private static final boolean ANIMATED_EXPORT = true;
+
     private static final int PICK_MEDIA = 7301;
     private static final int BG = 0xFF0D0F14;
     private static final int CHROME = 0xFF171B23;
@@ -2238,12 +2241,26 @@ public final class EditorActivity extends Activity {
         if (text == null) return;
         CardCatalog catalog = CardCatalog.get(getApplicationContext());
         if (catalog == null || catalog.templates.isEmpty()) return;
+        // Only the words after «قالب» name a template. A bare name match picked «فيديو» out of
+        // «فيديو عاجل» every time, so all five orders exported the video template.
         for (CardTemplate template : catalog.templates) {
-            if (template.name != null && !template.name.trim().isEmpty()
-                    && text.contains(template.name.trim())) {
+            String name = template.name == null ? "" : template.name.trim();
+            if (name.isEmpty()) continue;
+            if (text.contains("قالب " + name) || text.contains("قالب" + name)) {
                 CardCatalog.select(template.id);
                 android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
-                        + " name=\"" + template.name + "\"");
+                        + " name=\"" + name + "\"");
+                return;
+            }
+        }
+        // No «قالب» in the sentence: a name that is not the generic word for a video still counts.
+        for (CardTemplate template : catalog.templates) {
+            String name = template.name == null ? "" : template.name.trim();
+            if (name.isEmpty() || "فيديو".equals(name)) continue;
+            if (text.contains(name)) {
+                CardCatalog.select(template.id);
+                android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
+                        + " name=\"" + name + "\"");
                 return;
             }
         }
@@ -6685,7 +6702,145 @@ public final class EditorActivity extends Activity {
                 + (narrationPath == null ? " (من غير تعليق صوتي)" : " مع تعليق صوتي") + ". ببدأ الرندر…");
         videoOrderInChat = true;
         videoChatPercent = -1;
+        if (ANIMATED_EXPORT) {
+            startAnimatedExport(scenes, images, count, per, narrationPath);
+            return;
+        }
         export();
+    }
+
+    /** Every scene is drawn as a moving picture; this is the path a video order takes. */
+    private void startAnimatedExport(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
+            int count, int per, String narrationPath) {
+        final CardCatalog style = CardCatalog.get(getApplicationContext());
+        final CardTemplate template = CardCatalog.currentTemplate();
+        if (style == null || template == null) {
+            android.util.Log.i("WorldNewsEditor", "animated export: no template, using the timeline export");
+            export();
+            return;
+        }
+        final int renderWidth = 1280, renderHeight = 720, fps = 30;
+        File directory = getExternalFilesDir(Environment.DIRECTORY_MOVIES);
+        if (directory == null) directory = getFilesDir();
+        File outputDir = new File(directory, "WorldNews");
+        if (!outputDir.exists() && !outputDir.mkdirs()) {
+            status("تعذر تجهيز مجلد الفيديو على الهاتف.");
+            return;
+        }
+        final File output = new File(outputDir, "world-news-" + System.currentTimeMillis() + ".mp4");
+        final String voice = narrationPath;
+        final int sceneCount = count;
+        final int baseSeconds = per;
+        exporting = true;
+        status("جارٍ التصدير… 0%");
+        new Thread(() -> {
+            File work = new File(getCacheDir(), "anim-" + System.currentTimeMillis());
+            java.util.List<File> dirs = new java.util.ArrayList<>();
+            java.util.List<Float> lengths = new java.util.ArrayList<>();
+            try {
+                // The voice decides the length, and it is shared between the scenes by weight.
+                float total = Math.max(sceneCount * (float) baseSeconds, 2f);
+                if (voice != null) {
+                    android.media.MediaPlayer probe = new android.media.MediaPlayer();
+                    try {
+                        probe.setDataSource(voice);
+                        probe.prepare();
+                        total = Math.max(total, probe.getDuration() / 1000f);
+                    } catch (Exception ignored) {
+                    } finally {
+                        probe.release();
+                    }
+                }
+                float each = total / Math.max(1, sceneCount);
+                for (int i = 0; i < sceneCount && i < images.size(); i++) {
+                    final int number = i + 1;
+                    runOnUiThread(() -> chatProgress("الموشن", "مشهد " + number + " من " + sceneCount,
+                            10 + (int) ((number - 1) * 70f / Math.max(1, sceneCount))));
+                    SceneRenderer.Scene scene = new SceneRenderer.Scene();
+                    scene.headline = scenes.get(i).headline == null ? "" : scenes.get(i).headline;
+                    scene.caption = scenes.get(i).caption == null ? "" : scenes.get(i).caption;
+                    scene.ticker = ticker == null ? "" : ticker;
+                    scene.credit = i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "";
+                    scene.breaking = breakingNews && template.has(template.badge);
+                    scene.number = number;
+                    scene.total = sceneCount;
+                    scene.seconds = each;
+                    scene.photo = decodeScenePhoto(images.get(i), renderWidth);
+                    File dir = new File(work, "scene" + i);
+                    int frames = SceneRenderer.render(dir, renderWidth, renderHeight, fps, scene, template, style);
+                    if (scene.photo != null) scene.photo.recycle();
+                    android.util.Log.i("WorldNewsEditor", "animated export: scene " + number
+                            + " frames=" + frames + " seconds=" + each);
+                    if (frames <= 0) throw new IllegalStateException("scene " + number + " drew no frames");
+                    dirs.add(dir);
+                    lengths.add(each);
+                }
+                runOnUiThread(() -> chatProgress("الرندر", "تجميع الفيديو", 85));
+                FfmpegVideoExportEngine engine = new FfmpegVideoExportEngine(getApplicationContext());
+                engine.assembleAnimated(dirs, lengths, fps, outputW, outputH, voice, output,
+                        new VideoExportEngine.Listener() {
+                            @Override public void onProgress(int percent) {
+                                runOnUiThread(() -> status("جارٍ التصدير… " + percent + "%"));
+                            }
+                            @Override public void onCompleted(File file) { }
+                            @Override public void onError(Exception error) { }
+                        });
+                android.util.Log.i("WorldNewsEditor", "animated export done: " + output.getName()
+                        + " " + output.length() + " bytes template=" + template.id);
+                runOnUiThread(() -> {
+                    exporting = false;
+                    lastExportUri = publishToGallery(output);
+                    videoOrderInChat = false;
+                    videoOrderRunning = false;
+                    status("تم التصدير وحفظته في الاستوديو، في مجلد World News.");
+                    chatVideoReady(output);
+                });
+            } catch (Throwable error) {
+                String detail = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+                android.util.Log.i("WorldNewsEditor", "animated export failed: " + detail);
+                runOnUiThread(() -> {
+                    exporting = false;
+                    videoOrderInChat = false;
+                    videoOrderRunning = false;
+                    String line = "الفيديو وقف في المحرك: " + detail;
+                    chatAppend(line);
+                    status(line);
+                });
+            } finally {
+                deleteTree(work);
+            }
+        }).start();
+    }
+
+    private static void deleteTree(File file) {
+        if (file == null || !file.exists()) return;
+        File[] children = file.listFiles();
+        if (children != null) for (File child : children) deleteTree(child);
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
+    }
+
+    /** A photo for one scene, sampled down: the frames are 720p, so a full-size bitmap is waste. */
+    private android.graphics.Bitmap decodeScenePhoto(Uri uri, int targetWidth) {
+        try {
+            android.graphics.BitmapFactory.Options bounds = new android.graphics.BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            java.io.InputStream probe = getContentResolver().openInputStream(uri);
+            android.graphics.BitmapFactory.decodeStream(probe, null, bounds);
+            if (probe != null) probe.close();
+            int sample = 1;
+            while (bounds.outWidth / (sample * 2) >= targetWidth) sample *= 2;
+            android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+            options.inSampleSize = sample;
+            java.io.InputStream stream = getContentResolver().openInputStream(uri);
+            android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(stream, null, options);
+            if (stream != null) stream.close();
+            return bitmap;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "animated export: photo unreadable: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            return null;
+        }
     }
 
 
