@@ -207,11 +207,21 @@ def blog_labels(report: dict, limit: int = MAX_LABELS) -> list[str]:
     return [section][:limit] if section else [DEFAULT_SECTION]
 
 
+def is_generated(image: dict) -> bool:
+    """A drawn stand-in, not a photograph: it may never stand for the person or the team."""
+    return str(image.get("licence") or "").strip().casefold() == "ai_generated"
+
+
 def image_credit_line(image: dict) -> str:
     """The attribution the licence requires, in one Arabic sentence."""
     credit = str(image.get("credit") or "").strip()
     licence = str(image.get("licence") or "").strip()
     source = str(image.get("source_url") or "").strip()
+    if is_generated(image):
+        # The prompt behind a drawn picture is not an attribution, and the picture is not
+        # the subject: the caption says what it is and stops there.
+        return str(image.get("caption") or "").strip() or (
+            "الصورة: صورة توضيحية مولّدة بالذكاء الاصطناعي؛ لا تصوّر الحدث ولا أشخاصًا حقيقيين.")
     parts = [f"الصورة: {credit}" if credit else "الصورة"]
     if licence:
         parts.append(licence)
@@ -424,15 +434,16 @@ def search_commons_for_terms(terms: list[str], item: dict) -> dict | None:
 
 
 def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | None:
-    """A Commons image with an explicit licence and creator credit, or nothing.
+    """A real licensed picture if one exists, and only then a labelled drawn stand-in.
 
     Reuses the repository's own route rather than inventing one: the same subject match,
     the same licence check and the same credit fields that the site's images already use.
-    Most items already carry one from the news pipeline, so that is used first and the
-    Commons search only runs for items that do not.
+    An item that already carries a licensed photo is used as it is; anything generated is
+    held back until the Commons route has come up empty.
     """
     existing = existing_cleared_image(item)
-    if existing:
+    drawn = existing if existing and is_generated(existing) else None
+    if existing and not drawn:
         subject_names = set(commons.person_names(str(item.get("title") or "")))
         for term in terms or []:
             subject_names |= commons.person_names(term)
@@ -442,9 +453,14 @@ def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | Non
             print("[blogger] dropping an image that credits a different person than the story subject")
         else:
             return existing
-    # A drawn illustration is this repo's own picture: it carries a caption that says it
-    # is generated, and it never depends on a Commons match that usually is not there.
-    # Commons stays as the fallback for the day the drawing service is unreachable.
+
+    # A real licensed photograph first. Commons is the route the site's own images already
+    # use, and a picture of the actual subject beats any illustration of it.
+    found = search_commons_for_terms(terms, item) if terms else commons_image_for_item(item)
+    if found:
+        return found
+
+    # Nothing licensed today: a drawn stand-in, labelled as one, is better than no picture.
     try:
         if illustrations.generate_for_item(item):
             generated = existing_cleared_image(item)
@@ -452,13 +468,12 @@ def find_cleared_image(item: dict, terms: list[str] | None = None) -> dict | Non
                 print(f"[blogger] drew an illustration for {item.get('id') or item.get('url')}")
                 return generated
     except Exception as exc:  # network, service limit
-        print(f"[blogger] illustration failed: {type(exc).__name__}; trying Commons")
+        print(f"[blogger] illustration failed: {type(exc).__name__}")
+    return drawn
 
-    if terms:
-        # Same route, same checks, only the query language changes: each English term the
-        # supplied text supports is searched on its own, and the two-distinctive-term
-        # match is measured against those terms.
-        return search_commons_for_terms(terms, item)
+
+def commons_image_for_item(item: dict) -> dict | None:
+    """The item's own Commons lookup: one call, the same checks as the search route."""
     candidate = dict(item)
     candidate.setdefault("id", str(item.get("url") or ""))
     try:
@@ -859,7 +874,8 @@ def main() -> int:
         if draft is None:
             # Say why, in the log, instead of only "not valid JSON": a cut-off answer and a
             # chatty one look identical from the outside and need different fixes.
-            print(f"[blogger] unparsable output (finish_reason={finish or 'unknown'}); first 200 chars: {raw[:200]!r}")
+            print(f"[blogger] unparsable output (finish_reason={finish or 'unknown'}); the whole reply follows:")
+            print(raw)
             repair_prompt = (
                 "الرد السابق لم يكن JSON صالحًا. أعد إرسال نفس المقال ككائن JSON واحد فقط، "
                 "بدون أي شرح أو نص قبله أو بعده، وبنفس المخطط المطلوب في التعليمات.\n\n"
@@ -872,7 +888,8 @@ def main() -> int:
                 text = ""
             draft = article.parse_model_json(text)
             if draft is None:
-                print(f"[blogger] still unparsable after one repair (finish_reason={finish or 'unknown'}); first 200 chars: {text[:200]!r}")
+                print(f"[blogger] still unparsable after one repair (finish_reason={finish or 'unknown'}); the whole reply follows:")
+                print(text)
         problems = article.validate_report(draft, sources)
         print(f"[blogger] attempt {attempt} | sources={len(sources)} | problems={len(problems)}")
         for problem in problems:
@@ -931,8 +948,10 @@ def main() -> int:
         print(json.dumps({"title": prepared["title"], "labels": prepared["labels"],
                           "image": prepared["image_source_url"], "caption": prepared["image_caption"]},
                          ensure_ascii=False, indent=2))
-        note("Publishing is switched off: the piece was written and validated and saved to "
-             "data/pending-post.json for the editor route. Nothing was sent to the blog.")
+        # Say only what this step knows. Whether the piece reaches the blog is decided by
+        # scripts/blogger_api_publish.py, and that step reports its own result.
+        note("The piece was written and validated and saved to data/pending-post.json; "
+             "whether it is published is the next step's call, and that step logs its outcome.")
         return 0
 
     known_ids = {str(item.get("id")) for item in state.get("published", []) if isinstance(item, dict)}
