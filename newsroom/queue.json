@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T01:04:26Z",
+  "updated_at": "2026-12-28T01:06:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4059,8 +4059,8 @@
     {
       "request_id": "NR-20261228-0003",
       "created_at": "2026-12-28T01:03:45Z",
-      "updated_at": "2026-12-28T01:04:26Z",
-      "state": "queued",
+      "updated_at": "2026-12-28T01:06:27Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -4138,19 +4138,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-28T01:06:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-28T01:04:25Z"
+      "started_at": "2026-12-28T01:06:27Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-26T16:55:38Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261226-0001 على البلوجر.",
-      "request_id": "NR-20261226-0001"
-    },
     {
       "at": "2026-12-26T16:55:40Z",
       "robot": "coordinator",
@@ -5434,6 +5433,13 @@
       "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261228-0003 في 1 ثانية (كود 1).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T01:06:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261228-0003 (المرحلة writer).",
       "request_id": "NR-20261228-0003"
     }
   ]
