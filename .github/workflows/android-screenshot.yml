@@ -177,6 +177,9 @@ jobs:
           ls -l /dev/kvm
 
       - name: Boot the emulator, launch the editor, photograph it
+        # A step-level limit, not only the job's: a hung emulator step used to sit for 46 minutes and
+        # then take the job down with it, and the screenshots were never published.
+        timeout-minutes: 75
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: 34
