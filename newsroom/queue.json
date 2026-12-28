@@ -4976,13 +4976,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T14:29:39Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261227-0008 على البلوجر.",
-      "request_id": "NR-20261227-0008"
-    },
-    {
       "at": "2026-12-27T14:29:43Z",
       "robot": "coordinator",
       "status": "success",
@@ -6300,6 +6293,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261228-0004 في 21 ثانية (كود 0).",
       "request_id": "NR-20261228-0004"
+    },
+    {
+      "at": "2026-12-28T11:56:45Z",
+      "robot": "coordinator",
+      "status": "cancelled",
+      "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
     }
   ]
 }
