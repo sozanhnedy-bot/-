@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T16:38:19Z",
+  "updated_at": "2026-12-28T16:38:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5269,9 +5269,9 @@
     {
       "request_id": "NR-20261228-0007",
       "created_at": "2026-12-28T15:47:50Z",
-      "updated_at": "2026-12-28T16:38:19Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-28T16:38:24Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 2
       },
@@ -5338,20 +5338,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261228-0007.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0007.jpg",
-        "prompt": "A sunlit cobblestone square in Rotterdam featuring an ancient film projector casting shadows on a brick wall.",
+        "prompt": "A vibrant cinema screen in a sunlit theater displaying abstract cityscapes beside a classical theater mask.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
         "bytes": 117994,
         "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
         "credit": "الصورة: توليد محلي",
-        "alt": "عبدالله السدحان يخوض تجربة عالمية جديدة ببطولة الفيلم القصير \"المدينة والغريب\" في روتردام",
+        "alt": "عبدالله السدحان يخوض تجربة عالمية جديدة بفيلم «المدينة والغريب» في مهرجان روتردام",
         "rights": "generated_local",
         "licence": null,
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-28T15:50:27Z"
+        "generated_at": "2026-12-28T16:38:24Z"
       },
       "publication": null,
       "events": [
@@ -5450,9 +5450,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-28T16:38:24Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (115 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-28T16:38:19Z"
+      "started_at": "2026-12-28T16:38:21Z"
     }
   ],
   "log": [
