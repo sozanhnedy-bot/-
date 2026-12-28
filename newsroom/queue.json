@@ -5126,13 +5126,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T18:05:31Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261227-0010 على البلوجر.",
-      "request_id": "NR-20261227-0010"
-    },
-    {
       "at": "2026-12-27T18:05:34Z",
       "robot": "coordinator",
       "status": "heartbeat",
@@ -6453,6 +6446,12 @@
     },
     {
       "at": "2026-12-28T13:10:04Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-28T13:11:04Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
