@@ -195,19 +195,34 @@ def build_prompt(item: dict, sources: list[dict], problems: list[str] | None = N
     )
 
 
+FENCED_BLOCK = re.compile(r"```[a-zA-Z]*\s*(.*?)```", re.S)
+
+
 def parse_model_json(text: str) -> dict | None:
+    """The JSON object in the reply, however the model wrapped it.
+
+    A model answers "here is the article" and then a fenced block, or a fenced block and
+    then a note, or the object with a trailing comma. Refusing all of those means a good
+    article is thrown away over punctuation, so the object is looked for wherever it sits.
+    """
     raw = str(text or "").strip()
-    if raw.startswith("```"):
-        raw = re.sub(r"^```[a-zA-Z]*\s*", "", raw)
-        raw = re.sub(r"\s*```$", "", raw).strip()
-    start, end = raw.find("{"), raw.rfind("}")
-    if start < 0 or end <= start:
+    if not raw:
         return None
-    try:
-        parsed = json.loads(raw[start:end + 1])
-    except (ValueError, TypeError):
-        return None
-    return parsed if isinstance(parsed, dict) else None
+    candidates = [block for block in FENCED_BLOCK.findall(raw)]
+    candidates.append(raw)
+    for chunk in candidates:
+        start, end = chunk.find("{"), chunk.rfind("}")
+        if start < 0 or end <= start:
+            continue
+        body = chunk[start:end + 1]
+        for attempt in (body, re.sub(r",\s*([}\]])", r"\1", body)):
+            try:
+                parsed = json.loads(attempt)
+            except (ValueError, TypeError):
+                continue
+            if isinstance(parsed, dict):
+                return parsed
+    return None
 
 
 def report_text(report: dict) -> str:
