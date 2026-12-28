@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 21: torn edge fix, tidy card.
+# Run 22: bounded adb frame pull.
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -94,23 +94,21 @@ texts 2>/dev/null | head -45 || true
 adb logcat -d -s WorldNewsEditor | grep -E "chat order|video order|scene|animated|render|export" | tail -30 || true
 
 # ---- a real frame out of the app's own cache, before any ffmpeg join ----
-for i in $(seq 1 24); do
-  FRAME=$(adb shell "su 0 sh -c 'ls /data/user/0/com.worldnews.newsapp/cache/anim-*/scene0/frame-*.jpg 2>/dev/null | sed -n 30p'" 2>/dev/null | tr -d '\r')
-  if [ -z "${FRAME:-}" ]; then
-    FRAME=$(adb shell "run-as com.worldnews.newsapp sh -c 'ls cache/anim-*/scene0/frame-*.jpg 2>/dev/null | sed -n 30p'" 2>/dev/null | tr -d '\r')
+# Every adb call here is bounded: a bare `adb shell su ...` can block forever on this image and
+# took a whole run with it.
+for i in $(seq 1 40); do
+  timeout 20 adb exec-out "run-as com.worldnews.newsapp sh -c 'cat cache/anim-*/scene0/frame-00030.jpg 2>/dev/null'" > /tmp/scene-frame.jpg 2>/dev/null
+  SIZE=$(wc -c < /tmp/scene-frame.jpg 2>/dev/null || echo 0)
+  MAGIC=$(head -c 2 /tmp/scene-frame.jpg 2>/dev/null | od -An -tx1 | tr -d ' \n')
+  if [ "${SIZE:-0}" -gt 5000 ] && [ "$MAGIC" = "ffd8" ]; then
+    mkdir -p docs/screenshots
+    cp /tmp/scene-frame.jpg docs/screenshots/collage-scene-frame.jpg
+    echo "published collage-scene-frame.jpg ($SIZE bytes) on attempt $i"
+    break
   fi
-  if [ -n "${FRAME:-}" ]; then
-    echo "scene frame found: $FRAME"
-    adb shell "su 0 sh -c 'cat $FRAME'" > /tmp/scene-frame.jpg 2>/dev/null || true
-    if [ ! -s /tmp/scene-frame.jpg ]; then
-      adb shell "run-as com.worldnews.newsapp cat $FRAME" > /tmp/scene-frame.jpg 2>/dev/null || true
-    fi
-    if [ -s /tmp/scene-frame.jpg ]; then
-      mkdir -p docs/screenshots
-      cp /tmp/scene-frame.jpg docs/screenshots/collage-scene-frame.jpg
-      echo "published collage-scene-frame.jpg ($(wc -c < /tmp/scene-frame.jpg) bytes)"
-      break
-    fi
+  if [ $((i % 6)) -eq 0 ]; then
+    echo "no scene frame yet (attempt $i, size ${SIZE:-0}, magic ${MAGIC:-none})"
+    timeout 20 adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E "animated export|scene" | tail -4 || true
   fi
   sleep 5
 done
