@@ -6477,9 +6477,20 @@ public final class EditorActivity extends Activity {
      *
      * A video order used to stop dead when the picture service answered «الرصيد خلص» - the free
      * allowance is 60 pictures a day and one video is six of them. The order is a video, so a
-     * scene with no picture from the worker is drawn here instead: background, headline, caption and
-     * the brand line, in the app's own colours. No substitution of his subject, no empty render.
+     * scene with no picture from the worker is drawn here instead: a designed field in the brand's
+     * colours, shapes, rules, the brand line and the scene number. The headline and the caption are
+     * left to the card, which draws them - printing them here put every line on screen twice.
      */
+    /** Scene numbers in the digits he reads, so the title card is not half English. */
+    private static String arabicNumber(int value) {
+        String digits = "٠١٢٣٤٥٦٧٨٩";
+        StringBuilder out = new StringBuilder();
+        for (char c : String.valueOf(value).toCharArray()) {
+            out.append(c >= '0' && c <= '9' ? digits.charAt(c - '0') : c);
+        }
+        return out.toString();
+    }
+
     private File drawSceneCard(VideoScene scene, int number, int total) {
         int width = 1080, height = 1920;
         android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
@@ -6526,7 +6537,7 @@ public final class EditorActivity extends Activity {
         canvas.drawText("عين الخبر  •  AIN AL KHABAR", 70, 150, text);
 
         // The headline is drawn by the card in the export, so it is not printed here again.
-        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
+        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
         try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
             bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
         } catch (Exception error) {
