@@ -7,11 +7,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4323
-WaitTime: 4350
+TotalTime: 3422
+WaitTime: 3458
 Complete
 in front: EditorActivity
-captured shot-video-order-1-plan.png on attempt 1 (189862 bytes)
+captured shot-video-order-1-plan.png on attempt 1 (190025 bytes)
 --- what the chat answered ---
 ✕
 ⋮
@@ -58,246 +58,136 @@ captured shot-video-order-1-plan.png on attempt 1 (189862 bytes)
 اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
 ابعت
 🎤 اتكلم
-12-28 21:20:23.085  3473  3473 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-12-28 21:20:30.625  3473  3765 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
-12-28 21:20:30.628  3473  3765 I WorldNewsEditor: video order: template plan scenes=5 topic="عيد الفطر"
-12-28 21:20:30.631  3473  3473 I WorldNewsEditor: video script ready: scenes=5 seconds=30
-12-28 21:20:31.167  3473  4306 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:31.287  3473  4306 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:31.831  3473  4306 I WorldNewsEditor: video order: scene 1 from the stock library, credit="الصورة: derMolf — Pixabay"
-12-28 21:20:31.962  3473  4306 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:32.098  3473  4306 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:32.334  3473  4306 I WorldNewsEditor: video order: scene 2 from the stock library, credit="الصورة: shadyshaker — Pixabay"
-12-28 21:20:32.465  3473  4306 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:32.597  3473  4306 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:32.803  3473  4306 I WorldNewsEditor: video order: scene 3 from the stock library, credit="الصورة: KBHa — Pixabay"
-12-28 21:20:32.909  3473  4306 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:33.148  3473  4306 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:33.350  3473  4306 I WorldNewsEditor: video order: scene 4 drawn on the phone
-12-28 21:20:33.502  3473  4306 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:33.612  3473  4306 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-28 21:20:33.779  3473  4306 I WorldNewsEditor: video order: scene 5 drawn on the phone
-12-28 21:20:34.192  3473  4306 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
-12-28 21:20:34.382  3473  3473 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:41.616  3839  3839 I WorldNewsEditor: chat order: اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+12-28 21:38:44.464  3839  3993 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
+12-28 21:38:44.464  3839  3993 I WorldNewsEditor: video order: template plan scenes=5 topic="عيد الفطر"
+12-28 21:38:44.465  3839  3839 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+12-28 21:38:45.149  3839  4275 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:45.277  3839  4275 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:45.870  3839  4275 I WorldNewsEditor: video order: scene 1 from the stock library, credit="الصورة: derMolf — Pixabay"
+12-28 21:38:46.026  3839  4275 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:46.138  3839  4275 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:46.582  3839  4275 I WorldNewsEditor: video order: scene 2 from the stock library, credit="الصورة: shadyshaker — Pixabay"
+12-28 21:38:46.710  3839  4275 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:46.810  3839  4275 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:47.021  3839  4275 I WorldNewsEditor: video order: scene 3 from the stock library, credit="الصورة: KBHa — Pixabay"
+12-28 21:38:47.158  3839  4275 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:47.259  3839  4275 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:47.522  3839  4275 I WorldNewsEditor: video order: scene 4 drawn on the phone
+12-28 21:38:47.613  3839  4275 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:47.714  3839  4275 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-28 21:38:47.802  3839  4275 I WorldNewsEditor: video order: scene 5 drawn on the phone
+12-28 21:38:48.171  3839  4275 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
+12-28 21:38:48.477  3839  3839 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:58.311  3839  4548 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0
 still waiting after 60s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 120s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 180s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 240s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 300s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 360s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 420s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 480s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 540s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-still waiting after 600s
-[out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-Error opening output file ffmpeg.
-Error opening output files: Invalid argument
-(الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
-ابعت
-🎤 اتكلم
-بصمة البناء: ad5efac · 2026-12-28T21:18:02Z · اتحطت: 28/12 21:20
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-::error::the video order wrote no file at all
-captured shot-video-order-2-nofile.png on attempt 1 (350282 bytes)
-✕
-⋮
-تصدير
-00:00 / 00:28
-▶
-⛶
-فيديو
-نص
-صوت
-تأثيرات
-الكارت
-5.0ث
-+
-‹
-الكارت
-قص
-نصوص
-صوتيات
-قوالب
-فلاتر
-✕  إغلاق
-وسائط
-صور جاهزة
-قوالب
-نصوص
-‹
-اختيار صور وفيديوهات
-5 مقطع
-اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
 
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor:   Stream #3:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor:   Stream #4:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: Error opening output files: Invalid argument
-12-28 21:21:02.372  3473  4553 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: الفيديو وقف في المحرك: FFmpeg failed during animated assemble:
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: libavcodec     63.  1.102 / 63.  1.102
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   libavformat    63.  1.102 / 63.  1.102
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   libavdevice    63.  1.102 / 63.  1.102
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   libavfilter    12.  1.102 / 12.  1.102
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   libswscale     10.  1.102 / 10.  1.102
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   libswresample   7.  1.102 /  7.  1.102
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #0, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene0/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Stream #0:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #1, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene1/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Stream #1:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #2, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene2/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Stream #2:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #3, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene3/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Stream #3:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Input #4, image2, from '/data/user/0/com.worldnews.newsapp/cache/anim-1798492834498/scene4/frame-%05d.jpg':
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Duration: 00:00:06.00, start: 0.000000, bitrate: N/A
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor:   Stream #4:0: Video: mjpeg, yuvj420p(pc, bt470bg/unknown/unknown), 1280x720 [SAR 1:1 DAR 16:9], 30 fps, 30 tbr, 30 tbn
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [AVFormatContext @ 0x7698ad3235f0] Unable to choose an output format for 'ffmpeg'; use a standard extension for the filename or specify the format manually.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: [out#0 @ 0x7698dd3833f0] Error initializing the muxer for ffmpeg: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output file ffmpeg.
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: Error opening output files: Invalid argument
-12-28 21:21:02.384  3473  3473 I WorldNewsEditor: (الملف الكامل: /data/user/0/com.worldnews.newsapp/cache/ffmpeg-last-error.txt)
-12-28 21:21:02.388  3473  3473 I WorldNewsEditor: preview surface laid out 1048x590
-12-28 21:21:06.918  3473  3473 I WorldNewsEditor: preview surface laid out 1048x590
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+بصمة البناء: 5896637 · 2026-12-28T21:36:20Z · اتحطت: 28/12 21:38
+12-28 21:38:48.477  3839  3839 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:58.311  3839  4548 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0
+12-28 21:39:04.022  3839  4548 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0
+12-28 21:39:09.000  3839  4548 I WorldNewsEditor: animated export: scene 3 frames=180 seconds=6.0
+12-28 21:39:11.401  3839  4548 I WorldNewsEditor: animated export: scene 4 frames=180 seconds=6.0
+12-28 21:39:13.399  3839  4548 I WorldNewsEditor: animated export: scene 5 frames=180 seconds=6.0
+still waiting after 120s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+بصمة البناء: 5896637 · 2026-12-28T21:36:20Z · اتحطت: 28/12 21:38
+12-28 21:38:48.477  3839  3839 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:58.311  3839  4548 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0
+12-28 21:39:04.022  3839  4548 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0
+12-28 21:39:09.000  3839  4548 I WorldNewsEditor: animated export: scene 3 frames=180 seconds=6.0
+12-28 21:39:11.401  3839  4548 I WorldNewsEditor: animated export: scene 4 frames=180 seconds=6.0
+12-28 21:39:13.399  3839  4548 I WorldNewsEditor: animated export: scene 5 frames=180 seconds=6.0
+still waiting after 180s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+بصمة البناء: 5896637 · 2026-12-28T21:36:20Z · اتحطت: 28/12 21:38
+12-28 21:38:48.477  3839  3839 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:58.311  3839  4548 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0
+12-28 21:39:04.022  3839  4548 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0
+12-28 21:39:09.000  3839  4548 I WorldNewsEditor: animated export: scene 3 frames=180 seconds=6.0
+12-28 21:39:11.401  3839  4548 I WorldNewsEditor: animated export: scene 4 frames=180 seconds=6.0
+12-28 21:39:13.399  3839  4548 I WorldNewsEditor: animated export: scene 5 frames=180 seconds=6.0
+still waiting after 240s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 5 مشهد، حوالي 30 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك
+ابعت
+🎤 اتكلم
+بصمة البناء: 5896637 · 2026-12-28T21:36:20Z · اتحطت: 28/12 21:38
+12-28 21:38:48.477  3839  3839 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:58.311  3839  4548 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0
+12-28 21:39:04.022  3839  4548 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0
+12-28 21:39:09.000  3839  4548 I WorldNewsEditor: animated export: scene 3 frames=180 seconds=6.0
+12-28 21:39:11.401  3839  4548 I WorldNewsEditor: animated export: scene 4 frames=180 seconds=6.0
+12-28 21:39:13.399  3839  4548 I WorldNewsEditor: animated export: scene 5 frames=180 seconds=6.0
+the export appeared on attempt 27 (about 270s): /sdcard/Movies/World News/world-news-1798493928492.mp4
+--- what the file is ---
+codec_name=h264
+width=1920
+height=1080
+nb_frames=846
+duration=28.200000
+size=15806532
+--- black stretches (0.5s or longer) ---
+duration: 28.200000
+published video-order-frame-1.png at 2.35s (2210178 bytes)
+published video-order-frame-2.png at 7.05s (1800261 bytes)
+published video-order-frame-3.png at 11.75s (698331 bytes)
+published video-order-frame-4.png at 16.45s (1292878 bytes)
+published video-order-frame-5.png at 21.15s (373047 bytes)
+published video-order-frame-6.png at 25.849999999999998s (370279 bytes)
+frames pulled: 6, distinct: 6
+--- what the file is on the device ---
+/sdcard/Movies/World News/world-news-1798493928492.mp4
+--- the app's own last words ---
+12-28 21:38:48.365  3839  3839 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=6806
+12-28 21:38:48.398  3839  3839 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=6806
+12-28 21:38:48.449  3839  3839 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=6806
+12-28 21:38:48.459  3839  3839 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=6806
+12-28 21:38:48.477  3839  3839 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+12-28 21:38:48.492  3839  3839 I WorldNewsEditor: جارٍ التصدير… 0%
+12-28 21:38:48.496  3839  3839 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 21:38:48.497  3839  3839 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=7039 totalMs=25000 stepMs=1000 contentPx=6806 halfPanelPx=453
+12-28 21:38:48.518  3839  3839 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-28 21:38:48.518  3839  3839 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 21:38:58.311  3839  4548 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0
+12-28 21:39:04.022  3839  4548 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0
+12-28 21:39:07.134  3839  3839 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 21:39:07.134  3839  3839 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 21:39:07.134  3839  3839 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 21:39:07.134  3839  3839 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 21:39:07.134  3839  3839 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=7514
+12-28 21:39:07.451  3839  3839 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=7514
+12-28 21:39:07.503  3839  3839 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-28 21:39:07.571  3839  3839 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 21:39:07.572  3839  3839 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=7757 totalMs=28000 stepMs=1000 contentPx=7514 halfPanelPx=453
+12-28 21:39:07.640  3839  3839 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
+12-28 21:39:07.640  3839  3839 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-28 21:39:07.641  3839  3839 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 21:39:07.981  3839  3839 I WorldNewsEditor: preview surface laid out 1048x590
+12-28 21:39:09.000  3839  4548 I WorldNewsEditor: animated export: scene 3 frames=180 seconds=6.0
+12-28 21:39:11.401  3839  4548 I WorldNewsEditor: animated export: scene 4 frames=180 seconds=6.0
+12-28 21:39:13.399  3839  4548 I WorldNewsEditor: animated export: scene 5 frames=180 seconds=6.0
+12-28 21:43:26.511  3839  4548 I WorldNewsEditor: animated export done: world-news-1798493928492.mp4 15806532 bytes template=video
+12-28 21:43:26.587  3839  3839 I WorldNewsEditor: تم التصدير وحفظته في الاستوديو، في مجلد World News.
+the order produced a file and its frames are published
