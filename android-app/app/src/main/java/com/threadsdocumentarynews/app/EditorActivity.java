@@ -6235,7 +6235,10 @@ public final class EditorActivity extends Activity {
                     // pictures), so the stock library answers next, with the scene's own words as
                     // the query and its credit line kept on the clip.
                     String query = sceneStockQuery(scenes.get(i), culturalOrder);
-                    String[] stock = fetchSceneStock(query);
+                    // Wikimedia Commons first: a documentary needs a real archive picture with a
+                    // licence, and the stock library kept returning pictures that did not match.
+                    String[] stock = fetchCommonsImage(query);
+                    if (stock == null) stock = fetchSceneStock(query);
                     if (stock != null) {
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
@@ -6537,6 +6540,85 @@ public final class EditorActivity extends Activity {
      * One picture from the stock library, saved in the cache. Returns {path, credit line}, or null
      * when the library has nothing - and then the scene is drawn, never left empty.
      */
+    /**
+     * A real archive picture from Wikimedia Commons, with its licence. Commons answers without a
+     * key and its files are free to reuse, which the stock library's results were not reliable at.
+     * Returns {path, credit} or null.
+     */
+    private String[] fetchCommonsImage(String rawQuery) {
+        if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
+        try {
+            String search = java.net.URLEncoder.encode(rawQuery.trim() + " filetype:bitmap", "UTF-8");
+            String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json"
+                    + "&generator=search&gsrsearch=" + search
+                    + "&gsrnamespace=6&gsrlimit=8&prop=imageinfo"
+                    + "&iiprop=url|extmetadata&iiurlwidth=1400";
+            java.net.HttpURLConnection connection =
+                    (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(20000);
+            connection.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+            java.io.InputStream stream = connection.getInputStream();
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = stream.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            stream.close();
+            org.json.JSONObject root = new org.json.JSONObject(buffer.toString("UTF-8"));
+            org.json.JSONObject pages = root.optJSONObject("query") == null ? null
+                    : root.getJSONObject("query").optJSONObject("pages");
+            if (pages == null) return null;
+            java.util.Iterator<String> keys = pages.keys();
+            while (keys.hasNext()) {
+                org.json.JSONObject page = pages.optJSONObject(keys.next());
+                if (page == null) continue;
+                org.json.JSONArray info = page.optJSONArray("imageinfo");
+                if (info == null || info.length() == 0) continue;
+                org.json.JSONObject first = info.optJSONObject(0);
+                if (first == null) continue;
+                String picture = first.optString("thumburl", first.optString("url", ""));
+                if (picture.isEmpty()) continue;
+                org.json.JSONObject meta = first.optJSONObject("extmetadata");
+                String artist = meta == null ? "" : stripHtml(meta.optJSONObject("Artist") == null
+                        ? "" : meta.getJSONObject("Artist").optString("value", ""));
+                String licence = meta == null ? "" : stripHtml(meta.optJSONObject("LicenseShortName") == null
+                        ? "" : meta.getJSONObject("LicenseShortName").optString("value", ""));
+                java.net.HttpURLConnection download =
+                        (java.net.HttpURLConnection) new java.net.URL(picture).openConnection();
+                download.setConnectTimeout(15000);
+                download.setReadTimeout(30000);
+                download.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+                java.io.InputStream image = download.getInputStream();
+                File out = new File(getCacheDir(), "commons-" + System.currentTimeMillis() + ".jpg");
+                java.io.FileOutputStream writer = new java.io.FileOutputStream(out);
+                byte[] block = new byte[16384];
+                int count;
+                while ((count = image.read(block)) > 0) writer.write(block, 0, count);
+                writer.close();
+                image.close();
+                if (out.length() < 4000) {
+                    //noinspection ResultOfMethodCallIgnored
+                    out.delete();
+                    continue;
+                }
+                String credit = "الصورة: " + (artist.isEmpty() ? "Wikimedia Commons" : artist)
+                        + (licence.isEmpty() ? " — Wikimedia Commons" : " — " + licence);
+                android.util.Log.i("WorldNewsEditor", "commons picture for \"" + rawQuery + "\": "
+                        + out.getName() + " credit=\"" + credit + "\"");
+                return new String[]{out.getAbsolutePath(), credit};
+            }
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "commons picture failed: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+        }
+        return null;
+    }
+
+    private static String stripHtml(String value) {
+        if (value == null) return "";
+        return value.replaceAll("<[^>]*>", "").replace("&amp;", "&").trim();
+    }
+
     private String[] fetchSceneStock(String rawQuery) {
         String query = rawQuery == null ? "" : rawQuery.trim();
         int cut = query.indexOf(", photorealistic");
