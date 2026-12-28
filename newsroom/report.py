@@ -63,7 +63,7 @@ def build(queue: dict, now: datetime | None = None) -> dict:
             latest = (moment, item)
 
     ours = [i for i in published
-            if str((i.get("image") or {}).get("rights") or "") == "ai_generated"]
+            if str((i.get("image") or {}).get("rights") or "") in common.RIGHTS_OURS]
     stuck = [i for i in items if i.get("state") in ("blocked", "failed")]
     stopped_for_image = [i for i in stuck if "صورة" in str(i.get("last_error_ar") or "")]
 
@@ -144,7 +144,7 @@ def build(queue: dict, now: datetime | None = None) -> dict:
                    "title": (i.get("article") or {}).get("title") or (i.get("topic") or {}).get("title"),
                    "trend": (i.get("topic") or {}).get("trend"),
                    "url": (i.get("publication") or {}).get("url"),
-                   "image_ours": str((i.get("image") or {}).get("rights") or "") == "ai_generated",
+                   "image_ours": str((i.get("image") or {}).get("rights") or "") in common.RIGHTS_OURS,
                    "image_gate_ok": ((i.get("image") or {}).get("gate") or {}).get("ok"),
                    "last_error_ar": i.get("last_error_ar")} for i in items[-100:]],
     }

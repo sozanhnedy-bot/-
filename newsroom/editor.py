@@ -416,7 +416,7 @@ def check_image_ownership(item: dict) -> None:
     image = item.get("image") or {}
     relative = str(image.get("path") or "")
     rights = str(image.get("rights") or "").strip().lower()
-    if rights != "ai_generated" or not relative.startswith("assets/news-images/"):
+    if rights not in common.RIGHTS_OURS or not relative.startswith("assets/news-images/"):
         raise common.Rejection(
             f"الصورة مش من إنتاجنا (حقوق: {rights or 'غير معروفة'}، المسار: {relative or 'فاضي'})، "
             "والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",

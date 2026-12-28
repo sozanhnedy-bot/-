@@ -109,7 +109,7 @@ def _last_json(stdout: str) -> object | None:
 def gate_extra_args(image: dict | None) -> list[str]:
     """البديل المحلي المتولّد بياخد علم صريح للبوابة بدل ما يتقبل بالصدفة."""
     rights = str((image or {}).get("rights") or "")
-    return ["--local-fallback"] if rights == "generated_local" else []
+    return ["--local-fallback"] if rights == common.RIGHTS_LOCAL_FALLBACK else []
 
 
 def run_shared_gate(local_file, image: dict | None = None) -> dict | None:

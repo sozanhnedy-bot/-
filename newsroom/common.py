@@ -39,6 +39,12 @@ STAGE_PUBLISHER = "publisher"
 STAGE_DONE = "done"
 STAGES = (STAGE_WRITER, STAGE_ILLUSTRATOR, STAGE_EDITOR, STAGE_PUBLISHER, STAGE_DONE)
 
+# حقوق الصورة: الاسم واحد في مكان واحد، والرسّام بيكتبه والمحرر والناشر بيقروا منه.
+# ai_generated = مولّدة بموديل، generated_local = بديلنا المحلي لما الموديل ما يردش.
+RIGHTS_AI = "ai_generated"
+RIGHTS_LOCAL_FALLBACK = "generated_local"
+RIGHTS_OURS = (RIGHTS_AI, RIGHTS_LOCAL_FALLBACK)
+
 DEFAULT_POLICY = {"retry_delays_seconds": [30, 120], "max_attempts": 3, "blocked_retry_seconds": 1800, "exhausted_retry_seconds": 21600}
 MAX_EVENTS = 40
 MAX_LOG = 200

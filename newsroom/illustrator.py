@@ -283,12 +283,12 @@ def draw(prompt: str, seed: int, title: str = "", category: str = "") -> tuple[b
             }
     try:
         payload, kind = draw_gemini(prompt)
-        return payload, kind, {"caption": CAPTION, "credit": CREDIT, "rights": "ai_generated"}
+        return payload, kind, {"caption": CAPTION, "credit": CREDIT, "rights": common.RIGHTS_AI}
     except Exception as exc:  # noqa: BLE001 - لو نموذج الصور مش متاح، البديل المحلي دايمًا موجود
         print(f"[illustrator] Gemini للصور مش متاح ({type(exc).__name__})، بديل محلي", flush=True)
     payload, kind = draw_local_fallback(prompt, seed)
     return payload, kind, {"caption": FALLBACK_CAPTION, "credit": FALLBACK_CREDIT,
-                           "rights": "generated_local"}
+                           "rights": common.RIGHTS_LOCAL_FALLBACK}
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -329,7 +329,7 @@ def handler(queue: dict, item: dict | None) -> None:
         "caption": meta.get("caption") or CAPTION,
         "credit": meta.get("credit") or CREDIT,
         "alt": article["title"][:180],
-        "rights": meta.get("rights") or "ai_generated",
+        "rights": meta.get("rights") or common.RIGHTS_AI,
         "licence": meta.get("licence"),
         "artist": meta.get("artist"),
         "source_page": meta.get("page"),
