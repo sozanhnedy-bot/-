@@ -104,7 +104,7 @@ def host_of(url: str) -> str:
     return urllib.parse.urlparse(str(url or "")).netloc.lower()
 
 
-def fetch_source_text(source: dict) -> str:
+def fetch_source_text(source: dict) -> tuple[str, dict]:
     url = str(source.get("url") or "")
     try:
         payload = common.http_get(url, timeout=25)
@@ -113,25 +113,31 @@ def fetch_source_text(source: dict) -> str:
     except Exception as exc:  # noqa: BLE001 - الفشل هنا ليس فشلًا: نكمل بملخص الخلاصة
         print(f"[writer] تعذّر جلب {url}: {type(exc).__name__}", flush=True)
         text = ""
+    plain_len = len(text)
+    browser_len = None
     if len(text) < common.THIN_SOURCE_CHARS:
         # أغلب الحجب بوت أو جافاسكريبت: محاولة تانية من متصفح حقيقي قبل ما نحكم.
         print(f"[writer] نص {url} رجع {len(text)} حرف — محاولة تانية من متصفح", flush=True)
         rendered = common.fetch_rendered(url)
-        print(f"[writer] المتصفح رجّع {len(rendered)} حرف من {url}", flush=True)
+        browser_len = len(rendered)
+        print(f"[writer] المتصفح رجّع {browser_len} حرف من {url}", flush=True)
         if len(rendered) > len(text):
             text = rendered
     summary = str(source.get("summary") or "").strip()
     if len(text) < common.THIN_SOURCE_CHARS and summary:
         # الملخص بيكمّل السياق بس؛ مش بديل عن قراءة المصدر وبيتسجل في سجل المصادر.
         text = (summary + "\n" + text).strip()
-    return text[:5000]
+    return text[:5000], {"url": url, "plain": plain_len, "browser": browser_len,
+                         "final": min(len(text), 5000)}
 
 
 def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str, list[str]]:
     blocks = []
     record = []
+    infos: list[dict] = []
     for index, source in enumerate(sources, start=1):
-        body = fetch_source_text(source)
+        body, info = fetch_source_text(source)
+        infos.append(info)
         if not body:
             continue
         blocks.append(f"[المصدر {index}] الاسم: {source['name']}\nالرابط: {source['url']}\nالنص:\n{body}")
@@ -145,7 +151,7 @@ def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str,
                                     "sources": record}, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8")
     thin = [host_of(s["url"]) for s in record if len(s.get("text") or "") < common.THIN_SOURCE_CHARS]
-    return "\n\n".join(blocks), thin
+    return "\n\n".join(blocks), thin, infos
 
 
 def clean_html(markup: str) -> str:
@@ -264,11 +270,18 @@ def handler(queue: dict, item: dict | None) -> None:
     common.begin(item, "writer")
     common.save_queue(queue)
 
-    block, thin = build_sources_block(sources, item["request_id"])
+    block, thin, infos = build_sources_block(sources, item["request_id"])
     for host in thin:
         count = common.note_thin_source(queue, host)
         print(f"[writer] {host} رجّع نص فاضي ({count}/{common.THIN_HOST_LIMIT})", flush=True)
-    if thin:
+    tried = [i for i in infos if i.get("browser") is not None]
+    if tried:
+        detail = "، ".join(f"{host_of(i['url'])}: جلب {i['plain']} حرف ← متصفح {i['browser']} حرف"
+                          f" (النهاية {i['final']})" for i in tried)
+        common.log_run(queue, "writer", "thin_sources",
+                       f"مصادر رجعت نص فاضي فجرّبنا المتصفح — {detail}", item["request_id"])
+        print(f"[writer] محاولة المتصفح: {detail}", flush=True)
+    if thin or tried:
         common.save_queue(queue)
     if len(block) < 500:
         reason = (f"مصادر ناقصة: مجموع نصوص المصادر {len(block)} حرف بعد محاولة المتصفح — "
@@ -287,6 +300,14 @@ def handler(queue: dict, item: dict | None) -> None:
     note = str(item.get("last_error_ar") or "").strip()
     editor_note = (f"ملاحظة المحرر على المحاولة السابقة (لازم تتجنبها في الكتابة الجديدة): {note[:400]}"
                    if note else "")
+    if note and ("تشابه" in note or "جملة قريبة" in note):
+        # إعادة الصياغة على نفس المحتوى بتفشل تاني. المطلوب زاوية مختلفة + ممنوع نسخ القوائم.
+        editor_note += (
+            "\nقواعد إضافية لهذه المحاولة (رفض سابق بسبب التشابه):\n"
+            "- غيّر الزاوية: اكتب الخبر من زاوية تهم القارئ المصري (خدمية أو سياقية أو ما تعنيه التفاصيل له)،\n"
+            "  مش نفس المحتوى بصياغة تانية.\n"
+            "- ممنوع نسخ قائمة أسماء أو فريق عمل أو أماكن زي ما هي: اذكر اسمين أو تلاتة بالحد الأقصى\n"
+            "  جوه جملة من تأليفك، وسيب الباقي.")
     prompt = PROMPT.format(original_heading=ORIGINAL_HEADING,
                            first_source=sources[0]["name"],
                            labels="، ".join(LABELS),
