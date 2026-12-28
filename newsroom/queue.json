@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T05:58:26Z",
+  "updated_at": "2026-12-28T05:58:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4676,12 +4676,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T09:11:13Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-27T10:27:29Z",
       "robot": "coordinator",
       "status": "success",
@@ -5987,6 +5981,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0003 (المرحلة editor).",
+      "request_id": "NR-20261228-0003"
+    },
+    {
+      "at": "2026-12-28T05:58:29Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261228-0003 في 2 ثانية (كود 0).",
       "request_id": "NR-20261228-0003"
     }
   ]
