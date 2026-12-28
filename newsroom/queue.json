@@ -4976,12 +4976,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T14:29:43Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-27T14:55:33Z",
       "robot": "radar",
       "status": "empty",
@@ -6299,6 +6293,12 @@
       "robot": "coordinator",
       "status": "cancelled",
       "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
+    },
+    {
+      "at": "2026-12-28T12:18:06Z",
+      "robot": "coordinator",
+      "status": "failure",
+      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
     }
   ]
 }
