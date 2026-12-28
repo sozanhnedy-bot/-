@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T06:00:45Z",
+  "updated_at": "2026-12-28T09:47:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4721,15 +4721,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261228-0004",
+      "created_at": "2026-12-28T09:47:22Z",
+      "updated_at": "2026-12-28T09:47:22Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "الشيخة حسينة تقول إن السلطات منعتها من العودة إلى بنغلاديش بعد عامين في المنفى",
+        "primary_url": "https://www.aljazeera.net/news/2026/12/28/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D8%A9-%D8%AD%D8%B3%D9%8A%D9%86%D8%A9-%D8%AA%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
+        "primary_source": "الجزيرة نت",
+        "category": "arab",
+        "published_at": "2026-12-28T09:40:00Z",
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "url": "https://www.aljazeera.net/news/2026/12/28/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE%D8%A9-%D8%AD%D8%B3%D9%8A%D9%86%D8%A9-%D8%AA%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-%D8%AD%D8%AF%D9%88%D8%AF-%D8%A8%D9%86%D8%BA%D9%84%D8%A7%D8%AF%D9%8A%D8%B4",
+            "summary": "وصول الشيخة حسينة إلى الحدود الهندية استعدادا لدخول بنغلاديش",
+            "published_at": "2026-12-28T09:40:00Z"
+          },
+          {
+            "name": "سبق",
+            "url": "https://sabq.org/article/shcdunj",
+            "summary": "مقتل ضابط وإصابة آخرين في هجومين لأنصار حسينة على الشرطة ببنغلاديش",
+            "published_at": "2026-12-28T09:40:00Z"
+          },
+          {
+            "name": "Euronews.com",
+            "url": "https://arabic.euronews.com/2026/12/27/despite-death-sentence-hasina-prepares-return-bangladesh-authorities-arrest-border",
+            "summary": "المدعي العام في بنغلادش يتوعّد بتوقيف الشيخة حسينة فور عودتها إلى البلاد",
+            "published_at": "2026-12-28T09:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "شيخة حسينة",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-28T09:40:00Z"
+        },
+        "picked_at": "2026-12-28T09:47:22Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-28T09:47:22Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «شيخة حسينة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T09:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T11:24:57Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T11:44:56Z",
       "robot": "radar",
@@ -6040,6 +6093,13 @@
       "robot": "coordinator",
       "status": "failure",
       "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+    },
+    {
+      "at": "2026-12-28T09:47:22Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261228-0004: الرادار طلب خبرًا من ترند «شيخة حسينة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T09:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261228-0004"
     }
   ]
 }
