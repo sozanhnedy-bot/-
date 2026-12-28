@@ -341,6 +341,71 @@ def verify_published_image(post_url: str, image_url: str) -> None:
         "محتاج مراجعة قبل ما يتحسب منشور.")
 
 
+def recent_posts(creds: dict, token: str, limit: int = 100) -> list[dict]:
+    """آخر بوستات المدونة الحيّة من البلوجر نفسه (مش من الطابور)."""
+    url = (f"{API_ROOT}/blogs/{urllib.parse.quote(creds['blog_id'])}/posts"
+           f"?maxResults={limit}&fetchBodies=false&status=live"
+           "&fields=items(id,url,title,published,labels)")
+    request = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "User-Agent": common.USER_AGENT,
+    })
+    with urllib.request.urlopen(request, timeout=60) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    items = payload.get("items") or []
+    return [post for post in items if isinstance(post, dict)]
+
+
+def find_existing_post(creds: dict, token: str, title: str) -> dict | None:
+    """البوست ممكن يكون اتنشر فعلًا قبل ما دفعة الطابور تفشل، فالطابور يفضل فاكره معلّق.
+
+    بنقرأ المدونة نفسها: لو نفس العنوان موجود، الناشر يسجّله منشور بدل ما ينشره تاني.
+    """
+    wanted = common.normalize_ar(title)
+    if not wanted:
+        return None
+    try:
+        posts = recent_posts(creds, token)
+    except Exception as exc:  # noqa: BLE001 - فشل القراءة ما يمنعش النشر
+        print(f"[publisher] قراءة بوستات المدونة فشلت ({type(exc).__name__}) — هنشر عادي",
+              flush=True)
+        return None
+    for post in posts:
+        if common.normalize_ar(post.get("title") or "") == wanted:
+            return post
+    return None
+
+
+def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
+                           post: dict) -> str:
+    """تسجيل بوست موجود بالفعل كـdone من غير نشر تاني."""
+    post_url = str(post.get("url") or "")
+    item["publication"] = {
+        "id": post.get("id"),
+        "url": post_url,
+        "labels": [label for label in (post.get("labels") or article.get("labels") or [])],
+        "published_at": post.get("published") or common.iso(),
+        "image_url": str(image.get("url") or ""),
+        "image_verified": False,
+        "found_on_blog": True,
+    }
+    item["state"] = common.STATE_DONE
+    item["stage"] = common.STAGE_DONE
+    item["next_attempt_at"] = None
+    item["last_error_ar"] = None
+    common.record_event(item, "publisher", common.STATE_DONE,
+                        f"البوست كان منشور على المدونة بالفعل: {post_url} — اتسجّل done بدون نشر تاني.")
+    common.log_run(queue, "publisher", "done",
+                   f"{item['request_id']} كان منشور بالفعل على المدونة، اتسجّل done.",
+                   item["request_id"])
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"],
+                      f"newsroom: {item['request_id']} كان منشور بالفعل — تسجيل done")
+    print(json.dumps({"request_id": item["request_id"], "url": post_url,
+                      "already_published": True}, ensure_ascii=False), flush=True)
+    return post_url
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
@@ -368,6 +433,12 @@ def handler(queue: dict, item: dict | None) -> None:
     media_gate(queue, item)
     common.save_queue(queue)
     token = access_token(creds)
+    # قبل النشر: المدونة نفسها هي الحكم. دفعة الطابور ممكن تفشل بعد نشر ناجح،
+    # فالطابور يفضل فاكس الشغلانة معلّقة — هنا بنسجّلها done بدل ما ننشر نسخة تانية.
+    existing = find_existing_post(creds, token, str(article.get("title") or ""))
+    if existing:
+        mark_already_published(queue, item, article, image, existing)
+        return
     payload = {
         "title": article["title"],
         "content": build_content(article, image),
