@@ -220,6 +220,8 @@ public final class EditorActivity extends Activity {
     private TextView chatEmptyHint;
     /** The one live progress card: agent, step, percent. One order, one bar. */
     private LinearLayout chatProgressCard;
+    /** The empty-chat hint and the version line, hidden as soon as the chat has a message. */
+    private LinearLayout chatHintColumn;
     private TextView chatProgressLabel;
     private android.widget.ProgressBar chatProgressBar;
     private ScrollView sheetScroll;
@@ -473,6 +475,9 @@ public final class EditorActivity extends Activity {
         hintParams.gravity = Gravity.CENTER;
         hintParams.setMargins(dp(28), 0, dp(28), 0);
         threadArea.addView(hintColumn, hintParams);
+        // Held so the whole column goes when the first message arrives: the version line is for the
+        // empty screen, and left on screen it printed itself across the middle of a written post.
+        chatHintColumn = hintColumn;
         column.addView(threadArea, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         LinearLayout inputRow = new LinearLayout(this);
@@ -2128,6 +2133,7 @@ public final class EditorActivity extends Activity {
     private void addBubble(String line, boolean mine) {
         if (line == null || line.trim().isEmpty()) return;
         if (chatEmptyHint != null) chatEmptyHint.setVisibility(View.GONE);
+        if (chatHintColumn != null) chatHintColumn.setVisibility(View.GONE);
         TextView bubble = new TextView(this);
         bubble.setText(line.trim());
         bubble.setTextColor(mine ? DARK : WHITE);
@@ -2247,6 +2253,32 @@ public final class EditorActivity extends Activity {
         }
     }
 
+    /**
+     * One local read of the order, then the tool runs on the original sentence.
+     *
+     * Nothing here asks the model which tool to use. A picture order becomes a picture, a post
+     * order becomes a written post, a video order becomes a rendered file, and a sentence that
+     * asks for nothing to be made is answered in words by the desk.
+     */
+    private void dispatchOrder(final String text) {
+        final String kind = OrderClassifier.kind(text);
+        android.util.Log.i("WorldNewsEditor", "order kind: " + kind + " text=" + text);
+        if (OrderClassifier.CHAT.equals(kind)) {
+            // A verb with no kind is the one case the app cannot settle alone, so it asks once
+            // instead of guessing at his expense.
+            if (namesAction(text)) {
+                chatAppend("أعملها إزاي: بوست، صورة، سكريبت، ولا فيديو؟");
+                status("قولي النوع وأنا أنفّذ.");
+                return;
+            }
+            runAgent(text);
+            return;
+        }
+        final int[] ratio = ratioIn(text);
+        final int seconds = secondsIn(text);
+        runOrder(new ChatOrder(kind, text, ratio[0], ratio[1], seconds, null, null));
+    }
+
     private void routeChat(String raw) {
         String text = raw == null ? "" : raw.trim();
         if (text.isEmpty()) {
@@ -2261,9 +2293,10 @@ public final class EditorActivity extends Activity {
             handlePlanReply(text);
             return;
         }
-        // Everything else goes to the desk. There is no verb list here any more: the sentence goes
-        // as it is, and the agents it names are the action.
-        runAgent(text);
+        // The app decides what the sentence is asking for; the model only writes the words that go
+        // inside it. A model asked to choose the tool is a model that answers «تمام، إحنا جاهزين»
+        // to a video order.
+        dispatchOrder(text);
     }
 
     /**
@@ -2407,7 +2440,20 @@ public final class EditorActivity extends Activity {
                 java.util.List<ChatAgent.Call> calls = result.getCalls();
                 android.util.Log.i("WorldNewsEditor", "agent turn: calls=" + calls.size()
                         + " text=" + (line.isEmpty() ? "-" : line));
-                if (calls.isEmpty()) return;
+                if (calls.isEmpty()) {
+                    // The desk answered in words. When the sentence asked for work, the work still
+                    // happens: the writer takes the order and the chain runs, and the chat says so.
+                    // A chat that talks about the video instead of making it is the failure he
+                    // keeps reporting.
+                    if (namesAction(order)) {
+                        android.util.Log.i("WorldNewsEditor",
+                                "agent turn: no calls for an action order, falling back to the writer");
+                        chatAppend("الكاتب: بدأت على طول — الطلب فيه فعل، فمش هرد بكلام.");
+                        runTool(new ChatAgent.Call("writer",
+                                java.util.Collections.singletonMap("task", order)));
+                    }
+                    return;
+                }
                 videoTurn = false;
                 for (ChatAgent.Call call : calls) {
                     if ("render".equals(call.getName()) || "artist".equals(call.getName())) videoTurn = true;
@@ -2500,6 +2546,18 @@ public final class EditorActivity extends Activity {
             default:
                 android.util.Log.i("WorldNewsEditor", "agent call unknown: " + name);
         }
+    }
+
+    /** True when the sentence asks for work rather than for an answer. */
+    private static boolean namesAction(String text) {
+        String lower = text == null ? "" : text.toLowerCase(Locale.ROOT);
+        String[] verbs = {"اعمل", "أعمل", "اكتب", "اكتبي", "سوي", "سوّي", "جهّز", "جهز", "صمم", "صمّم",
+                "رندر", "اطلع", "طلع", "حضّر", "حضر", "نفّذ", "نفذ",
+                "create", "make", "write", "render", "design", "produce"};
+        for (String verb : verbs) {
+            if (lower.contains(verb)) return true;
+        }
+        return false;
     }
 
     /** True when the sentence itself says video, so a writer-only turn still renders one. */
@@ -2719,7 +2777,13 @@ public final class EditorActivity extends Activity {
                     chatAppend(failure);
                     return;
                 }
-                chatAppend(result == null || result.trim().isEmpty() ? "مفيش رد. جرّب تاني." : result.trim());
+                String written = result == null ? "" : result.trim();
+                chatAppend(written.isEmpty() ? "مفيش رد. جرّب تاني." : written);
+                if (!written.isEmpty()) {
+                    // A post or a script he can save and share, not a paragraph stuck in the chat.
+                    chatOutputActions(null, "text/plain", written,
+                            (kind == 1 ? "سكريبت-" : "بوست-") + System.currentTimeMillis() + ".txt");
+                }
             });
         }).start();
     }
@@ -4934,6 +4998,142 @@ public final class EditorActivity extends Activity {
         return target;
     }
 
+
+    /**
+     * The buttons under an output: save it on the phone, and share it.
+     *
+     * A result that only exists inside the chat is not a result - he asked for a picture, an mp4, a
+     * script or a post he can take out of the app. So every output carries its own two buttons: one
+     * that writes the file to the phone's own storage (gallery for pictures, Downloads for text) and
+     * one that hands it to any other app through the share sheet.
+     */
+    private void chatOutputActions(final File file, final String mime, final String text, final String name) {
+        if (chatThread == null) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.RIGHT);
+        row.setPadding(0, 0, 0, dp(6));
+        TextView save = new TextView(this);
+        save.setText("تنزيل");
+        save.setTextColor(WHITE);
+        save.setTextSize(13);
+        save.setGravity(Gravity.CENTER);
+        save.setBackground(round(GOLD, 10));
+        save.setPadding(dp(14), dp(7), dp(14), dp(7));
+        save.setOnClickListener(v -> saveOutput(file, mime, text, name));
+        TextView share = new TextView(this);
+        share.setText("مشاركة");
+        share.setTextColor(WHITE);
+        share.setTextSize(13);
+        share.setGravity(Gravity.CENTER);
+        share.setBackground(round(INERT, 10));
+        share.setPadding(dp(14), dp(7), dp(14), dp(7));
+        LinearLayout.LayoutParams shareParams = new LinearLayout.LayoutParams(-2, -2);
+        shareParams.setMargins(dp(6), 0, 0, 0);
+        row.addView(share, shareParams);
+        row.addView(save, new LinearLayout.LayoutParams(-2, -2));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        share.setOnClickListener(v -> shareOutput(file, mime, text, name));
+    }
+
+    /** Writes the output where the phone keeps it: gallery for a picture, Downloads for text. */
+    private void saveOutput(File file, String mime, String text, String name) {
+        Uri saved = null;
+        if (file != null && file.isFile()) {
+            saved = mime != null && mime.startsWith("image/")
+                    ? publishImageToGallery(file, name)
+                    : publishToGallery(file);
+        } else if (text != null && !text.trim().isEmpty()) {
+            saved = publishTextToDownloads(name == null || name.isEmpty() ? "ناتج.txt" : name, text);
+        }
+        if (saved == null) {
+            status("مقدرتش أحفظ الملف على الجهاز. جرّب تاني.");
+            chatAppend("مقدرتش أحفظ الملف على الجهاز. جرّب تاني.");
+            return;
+        }
+        String where = mime != null && mime.startsWith("image/")
+                ? "الاستوديو، في مجلد Pictures/World News"
+                : (file == null ? "التنزيلات، في مجلد Download/World News" : "الاستوديو، في مجلد World News");
+        status("اتحفظ في " + where + ".");
+        chatAppend("اتحفظ على الجهاز: " + where + ".");
+    }
+
+    /** The share sheet, with the saved content uri so the other app can actually read the file. */
+    private void shareOutput(File file, String mime, String text, String name) {
+        Intent share = new Intent(Intent.ACTION_SEND);
+        if (file != null && file.isFile()) {
+            Uri uri = mime != null && mime.startsWith("image/")
+                    ? publishImageToGallery(file, name) : publishToGallery(file);
+            if (uri == null) {
+                status("مقدرتش أجهّز الملف للمشاركة. جرّب «تنزيل» الأول.");
+                return;
+            }
+            share.setType(mime == null ? "application/octet-stream" : mime);
+            share.putExtra(Intent.EXTRA_STREAM, uri);
+            share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        } else if (text != null && !text.trim().isEmpty()) {
+            share.setType("text/plain");
+            share.putExtra(Intent.EXTRA_TEXT, text.trim());
+        } else {
+            return;
+        }
+        startActivity(Intent.createChooser(share, "مشاركة الناتج"));
+    }
+
+    /** The picture into the phone's gallery, so it downloads to the device and not only to the chat. */
+    private Uri publishImageToGallery(File file, String name) {
+        if (file == null || !file.isFile()) return null;
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.Images.Media.DISPLAY_NAME,
+                name == null || name.isEmpty() ? file.getName() : name);
+        values.put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+        values.put(android.provider.MediaStore.Images.Media.RELATIVE_PATH,
+                Environment.DIRECTORY_PICTURES + "/World News");
+        values.put(android.provider.MediaStore.Images.Media.IS_PENDING, 1);
+        Uri target = getContentResolver().insert(
+                android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (target == null) return null;
+        try (java.io.InputStream in = new java.io.FileInputStream(file);
+             java.io.OutputStream out = getContentResolver().openOutputStream(target)) {
+            if (out == null) throw new java.io.IOException("no output stream");
+            byte[] buffer = new byte[1 << 16];
+            int read;
+            while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+        } catch (Exception error) {
+            getContentResolver().delete(target, null, null);
+            return null;
+        }
+        values.clear();
+        values.put(android.provider.MediaStore.Images.Media.IS_PENDING, 0);
+        getContentResolver().update(target, values, null, null);
+        return target;
+    }
+
+    /** A written post or script as a real file in Downloads, where he can pick it up. */
+    private Uri publishTextToDownloads(String name, String text) {
+        if (text == null || text.trim().isEmpty()) return null;
+        android.content.ContentValues values = new android.content.ContentValues();
+        values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, name);
+        values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "text/plain");
+        values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
+                Environment.DIRECTORY_DOWNLOADS + "/World News");
+        values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri target = getContentResolver().insert(
+                android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+        if (target == null) return null;
+        try (java.io.OutputStream out = getContentResolver().openOutputStream(target)) {
+            if (out == null) throw new java.io.IOException("no output stream");
+            out.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (Exception error) {
+            getContentResolver().delete(target, null, null);
+            return null;
+        }
+        values.clear();
+        values.put(android.provider.MediaStore.MediaColumns.IS_PENDING, 0);
+        getContentResolver().update(target, values, null, null);
+        return target;
+    }
+
     private void shareLastExport() {
         if (lastExportUri == null) {
             status("مفيش فيديو متصدّر لسه.");
@@ -5290,33 +5490,127 @@ public final class EditorActivity extends Activity {
         generateImage(text);
     }
 
+
+    /**
+     * A picture from Pollinations: one GET, JPEG bytes back, no key and no account.
+     *
+     * The free route allows one picture every 45 seconds per network, and it says how long to wait
+     * in the error body - so the wait is read from its own words, never guessed. The picture comes
+     * back 1024x576 with a corner watermark; the crop below is the documented recipe: up to
+     * 1280x720 and cut 1200x675 from x=40, which removes the watermark and keeps 16:9 exact.
+     */
+    private File pictureFromPollinations(String prompt, int seed) {
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            java.net.HttpURLConnection connection = null;
+            try {
+                String encoded = java.net.URLEncoder.encode(prompt, "UTF-8").replace("+", "%20");
+                java.net.URL url = new java.net.URL("https://image.pollinations.ai/prompt/" + encoded
+                        + "?width=1280&height=720&nologo=true&seed=" + seed + "&model=flux");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(120000);
+                int code = connection.getResponseCode();
+                if (code == 200) {
+                    File raw = new File(getCacheDir(), "poll-" + System.currentTimeMillis() + ".jpg");
+                    try (java.io.InputStream in = connection.getInputStream();
+                         java.io.FileOutputStream out = new java.io.FileOutputStream(raw)) {
+                        byte[] buffer = new byte[1 << 16];
+                        int read;
+                        while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+                    }
+                    android.util.Log.i("WorldNewsEditor", "pollinations image: bytes=" + raw.length()
+                            + " attempt=" + attempt);
+                    return cropPollinationsWatermark(raw);
+                }
+                String body = readAll(connection.getErrorStream());
+                int wait = retryAfterSeconds(body);
+                android.util.Log.i("WorldNewsEditor", "pollinations " + code + " wait=" + wait
+                        + " body=" + (body == null ? "" : body.trim()));
+                if ((code == 402 || code == 429) && wait > 0 && attempt < 3) {
+                    // Its own number, not a backoff of mine.
+                    Thread.sleep((wait + 1) * 1000L);
+                    continue;
+                }
+                return null;
+            } catch (Exception error) {
+                android.util.Log.i("WorldNewsEditor", "pollinations failed: " + error);
+                return null;
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        }
+        return null;
+    }
+
+    /** «Retry after 16s» read as 16, so the wait is the site's and not a guess. */
+    private static int retryAfterSeconds(String body) {
+        if (body == null) return 0;
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("Retry after (\\d+)s").matcher(body);
+        if (matcher.find()) {
+            try {
+                return Math.min(120, Integer.parseInt(matcher.group(1)));
+            } catch (NumberFormatException ignored) { }
+        }
+        return 0;
+    }
+
+    /** The documented crop: 1280x720, then 1200x675 from x=40 - the corner watermark goes with it. */
+    private File cropPollinationsWatermark(File raw) {
+        android.graphics.Bitmap src = android.graphics.BitmapFactory.decodeFile(raw.getAbsolutePath());
+        if (src == null) return raw;
+        android.graphics.Bitmap scaled = android.graphics.Bitmap.createScaledBitmap(src, 1280, 720, true);
+        android.graphics.Bitmap cropped = android.graphics.Bitmap.createBitmap(scaled, 40, 0, 1200, 675);
+        File out = new File(getCacheDir(), "image-" + System.currentTimeMillis() + ".jpg");
+        try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
+            cropped.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
+        } catch (Exception error) {
+            return raw;
+        } finally {
+            if (cropped != src) cropped.recycle();
+            if (scaled != src) scaled.recycle();
+            src.recycle();
+        }
+        android.util.Log.i("WorldNewsEditor", "pollinations crop: " + out.length() + " bytes 1200x675");
+        return out.length() > 0 ? out : raw;
+    }
+
     private void generateImage(String prompt) {
         final String text = prompt == null ? "" : prompt.trim();
         if (text.isEmpty()) {
             status("اكتب وصف الصورة الأول.");
             return;
         }
-        final String english = englishForImage(text);
-        if (english.isEmpty()) {
+        String rewritten = englishForImage(text);
+        if (rewritten.isEmpty()) {
             final String refusal = imageRewriteRefusal;
             if (refusal != null && !refusal.isEmpty()) {
+                // A refusal is an answer, and it is said as it came. Nothing is put on the timeline
+                // in the picture's place.
                 String line = "الموديل رفض الوصف، وقال: " + refusal;
                 status(line);
                 chatAppend(line);
-            } else {
-                status("مش قادر أحوّل الوصف للإنجليزي، والصور محتاجة وصف إنجليزي.");
-                chatAppend("مش قادر أحوّل الوصف للإنجليزي دلوقتي. جرّب تاني، أو اكتب الوصف بالإنجليزي.");
+                return;
             }
-            return;
+            // The model said nothing usable. The order still runs: the sentence goes to the worker
+            // as it is rather than turning a picture order into a question.
+            rewritten = text;
+            android.util.Log.i("WorldNewsEditor", "image prompt: model silent, sending the order as it is");
         }
+        // Final, because the worker call below runs on its own thread.
+        final String english = rewritten;
         chatAppend("الوصف اللي راح للموديل: " + english);
         status("بجيب الصورة…");
         new Thread(() -> {
             String failure = null;
-            File saved = null;
+            File saved = pictureFromPollinations(english, (int) (System.currentTimeMillis() % 100000));
             boolean quotaGone = false;
             java.net.HttpURLConnection connection = null;
-            try {
+            if (saved != null && saved.length() > 0) {
+                // The first provider answered with a picture; the second one is not called.
+                android.util.Log.i("WorldNewsEditor", "image provider: pollinations");
+            } else try {
                 java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev");
                 connection = (java.net.HttpURLConnection) url.openConnection();
                 connection.setRequestMethod("POST");
@@ -5405,6 +5699,9 @@ public final class EditorActivity extends Activity {
                     thumbParams.setMargins(0, dp(4), 0, dp(6));
                     row.addView(thumb, thumbParams);
                     chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+                    // The picture he can take out of the app, not one that only lives in the chat.
+                    chatOutputActions(result, "image/jpeg", null,
+                            "صورة-" + System.currentTimeMillis() + ".jpg");
                 } else if (chatImages != null) {
                     ImageView thumb = new ImageView(this);
                     thumb.setImageURI(Uri.fromFile(result));
@@ -5434,6 +5731,8 @@ public final class EditorActivity extends Activity {
     private String pendingVideoTopic;
     private int pendingVideoSeconds = 30;
     private String pendingVideoTone = "normal";
+    /** A video order renders as soon as its script is written; an edit still waits for «تمام». */
+    private boolean videoAutoRender;
 
     /** One scene of a video order: what the card says, and what the picture shows. */
     private static final class VideoScene {
@@ -5461,6 +5760,7 @@ public final class EditorActivity extends Activity {
         final String tone = (lower.contains("سريع") || lower.contains("fast")) ? "fast"
                 : (lower.contains("هادي") || lower.contains("هادئ") || lower.contains("calm")) ? "calm" : "normal";
         videoOrderRunning = true;
+        videoAutoRender = true;
         pendingVideoScenes = null;
         pendingVideoPlanJson = null;
         pendingVideoSeconds = seconds;
@@ -5518,8 +5818,15 @@ public final class EditorActivity extends Activity {
         text.append("\n\nتمام أرندر، أو عدّل بكلامك: «خلّيها ٣٠ ثانية»، «شيل المشهد التاني»، «ابدأ بسطر كود».");
         chatAppend("الكاتب: خلّص السكريبت (" + scenes.size() + " مشاهد).");
         addScriptCard(scenes);
-        status("السكريبت جاهز. قولي «تمام» وأرندر.");
         android.util.Log.i("WorldNewsEditor", "video script ready: scenes=" + scenes.size() + " seconds=" + seconds);
+        // The order is the approval. He asked for a video, so the video is rendered - waiting for
+        // «تمام» was the step that turned an order into a conversation.
+        if (videoAutoRender) {
+            videoAutoRender = false;
+            renderPendingPlan();
+        } else {
+            status("السكريبت جاهز. قولي «تمام» وأرندر.");
+        }
     }
 
     /** His next line after the script: approval, or an edit the model applies to the same plan. */
@@ -5543,6 +5850,7 @@ public final class EditorActivity extends Activity {
         final String instruction = text;
         final String currentPlan = pendingVideoPlanJson;
         videoOrderRunning = true;
+        videoAutoRender = false;
         pendingVideoSeconds = seconds;
         pendingVideoTone = tone;
         chatAppend("بعدّل السكريبت…");
@@ -5606,6 +5914,18 @@ public final class EditorActivity extends Activity {
                                 + " attempt " + attempt + " failed: " + imageFailure);
                     }
                 }
+                if (!got) {
+                    // The order is a video, not a picture order: a scene the worker could not draw
+                    // is drawn here so the file still exists at the end.
+                    File drawn = drawSceneCard(scenes.get(i), number, total);
+                    if (drawn != null) {
+                        images.add(Uri.fromFile(drawn));
+                        got = true;
+                        imageFailure = null;
+                        android.util.Log.i("WorldNewsEditor",
+                                "video order: scene " + number + " drawn on the phone");
+                    }
+                }
                 if (!got) break;
             }
             final String sceneFailure = imageFailure;
@@ -5636,6 +5956,17 @@ public final class EditorActivity extends Activity {
                     android.util.Log.i("WorldNewsEditor", "video order: tts failed: "
                             + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
                 }
+            }
+            // A silent voice track used to abort the whole render: the engine refuses a narration
+            // with no sound, so the order ended with no file at all. The order is the point; the
+            // voice is the extra. A dead track is dropped, said out loud, and the video still lands.
+            if (narrationPath != null
+                    && !FfmpegVideoExportEngine.narrationHasSound(narrationPath)) {
+                android.util.Log.i("WorldNewsEditor",
+                        "video order: narration silent, rendering without it");
+                runOnUiThread(() -> chatAppend(
+                        "الصوت: التعليق رجع ساكت، فالفيديو هيكمّل من غيره. جرّب التعليق تاني بعد شوية."));
+                narrationPath = null;
             }
             final String narration = narrationPath;
             runOnUiThread(() -> buildVideoFromScenes(scenes, images, seconds, tone, narration));
@@ -5774,6 +6105,75 @@ public final class EditorActivity extends Activity {
         videoOrderInChat = true;
         videoChatPercent = -1;
         export();
+    }
+
+
+    /**
+     * One scene drawn on the phone: the same card the export draws, as a still.
+     *
+     * A video order used to stop dead when the picture service answered «الرصيد خلص» - the free
+     * allowance is 60 pictures a day and one video is six of them. The order is a video, so a
+     * scene with no picture from the worker is drawn here instead: background, headline, caption and
+     * the brand line, in the app's own colours. No substitution of his subject, no empty render.
+     */
+    private File drawSceneCard(VideoScene scene, int number, int total) {
+        int width = 1080, height = 1920;
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
+                width, height, android.graphics.Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        // The navy field with a red band at the top, the palette the cards already use.
+        canvas.drawColor(0xFF0E1524);
+        paint.setColor(0xFFD32F2F);
+        canvas.drawRect(0, 0, width, 14, paint);
+        paint.setColor(0xFF16203A);
+        canvas.drawRect(60, 300, width - 60, height - 460, paint);
+
+        // No words here. The export draws the headline and the caption on the card itself, so text
+        // painted on this panel printed every line twice. This is the picture's stand-in: a quiet
+        // field in the card's own colours and nothing else.
+        android.graphics.Paint fade = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        fade.setShader(new android.graphics.LinearGradient(0, 300, 0, height - 460,
+                0xFF1B2742, 0xFF0E1524, android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawRect(60, 300, width - 60, height - 460, fade);
+        paint.setColor(0x22FFFFFF);
+        for (int line = 360; line < height - 500; line += 46) {
+            canvas.drawRect(90, line, width - 90, line + 1, paint);
+        }
+
+        File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
+        try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
+            bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
+        } catch (Exception error) {
+            android.util.Log.i("WorldNewsEditor", "scene card draw failed: " + error);
+            return null;
+        } finally {
+            bitmap.recycle();
+        }
+        return out.length() > 0 ? out : null;
+    }
+
+    /** Right-aligned wrapped text, one line at a time, so an Arabic headline is never cut mid-word. */
+    private void drawWrapped(Canvas canvas, android.graphics.Paint paint, String text,
+                             int right, int top, int lineHeight, int maxLines) {
+        if (text == null || text.trim().isEmpty()) return;
+        String[] words = text.trim().split("\\s+");
+        StringBuilder line = new StringBuilder();
+        int y = top;
+        int used = 0;
+        for (String word : words) {
+            String attempt = line.length() == 0 ? word : line + " " + word;
+            if (paint.measureText(attempt) > right - 120 && line.length() > 0) {
+                canvas.drawText(line.toString(), right, y, paint);
+                y += lineHeight;
+                used++;
+                if (used >= maxLines) return;
+                line = new StringBuilder(word);
+            } else {
+                line = new StringBuilder(attempt);
+            }
+        }
+        if (line.length() > 0) canvas.drawText(line.toString(), right, y, paint);
     }
 
     /** The finished file, said in the chat with a way to share it, not only a status line. */

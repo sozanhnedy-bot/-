@@ -133,14 +133,14 @@ public class HomeActivity extends Activity {
         row.setOrientation(LinearLayout.VERTICAL);
 
         TextView title = new TextView(this);
-        title.setText("ورلد نيوز");
+        title.setText("عين الخبر");
         title.setTextSize(26);
         title.setTextColor(INK);
         title.setTypeface(title.getTypeface(), android.graphics.Typeface.BOLD);
         row.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("حوّل فكرتك لفيديو");
+        sub.setText("Ain Al Khabar · حوّل فكرتك لفيديو");
         sub.setTextSize(14);
         sub.setTextColor(MUTED);
         LinearLayout.LayoutParams subParams = new LinearLayout.LayoutParams(-2, -2);
