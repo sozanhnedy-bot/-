@@ -16,6 +16,38 @@ from . import common
 # أي صيغة تانية («العالم»، «العالم العربي»، …) بتعمل ليبل جديد مقطوع عن قسمه.
 LABELS = ["سياسة", "عالم", "اقتصاد", "رياضة", "عرب"]
 DEFAULT_LABEL = "عالم"
+# الليبل بيتحدد من محتوى الخبر، مش من كلمة عابرة في العنوان.
+# الحادثة (٢٨ ديسمبر): «مطار دمشق بديل محتمل لرفيق الحريري» اتسجل «اقتصاد» لأن العنوان فيه «مطار»،
+# والتصنيف الغلط بيضر تنقّل الموقع وجودة المحتوى.
+CATEGORY_LABELS = {
+    "politics": "سياسة", "political": "سياسة", "سياسة": "سياسة",
+    "arab": "عرب", "arabic": "عرب", "middleeast": "عرب", "عرب": "عرب",
+    "world": "عالم", "international": "عالم", "عالم": "عالم",
+    "economy": "اقتصاد", "business": "اقتصاد", "اقتصاد": "اقتصاد",
+    "sport": "رياضة", "sports": "رياضة", "رياضة": "رياضة",
+}
+# كلمات سياسية/عسكرية: وجودها في العنوان بيمنع ليبل اقتصاد أو رياضة.
+POLITICAL_WORDS = ("مطار", "مطارات", "حدود", "معبر", "قوات", "جيش", "حكومة", "وزير",
+                   "سفير", "سفارة", "اشتباك", "اشتباكات", "تصعيد", "قصف", "غارة",
+                   "احتجاج", "احتجاجات", "مظاهرة", "مظاهرات", "انتخابات", "الخارجية",
+                   "انقلاب", "معارضة", "اعتقال", "سجون", "برلمان")
+NON_POLITICAL_LABELS = ("اقتصاد", "رياضة")
+
+
+def category_label(topic: dict | None) -> str | None:
+    """الليبل اللي قسم الطلب بيحدده (arab → عرب …)."""
+    key = str((topic or {}).get("category") or "").strip().lower()
+    return CATEGORY_LABELS.get(key)
+
+
+def title_is_political(title: str) -> bool:
+    norm = common.normalize_ar(title)
+    return any(common.normalize_ar(word) in norm for word in POLITICAL_WORDS)
+
+
+def label_conflict(title: str, label: str) -> bool:
+    """ليبل اقتصادي/رياضي على عنوان سياسي أو عسكري = تصنيف غلط."""
+    return str(label) in NON_POLITICAL_LABELS and title_is_political(title)
 MIN_WORDS = 300
 MAX_WORDS = 1000
 ORIGINAL_HEADING = "قراءة غرفة الأخبار"
@@ -54,7 +86,10 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص ال
    للطول ده، متحاولش تحشي كلام: أعد JSON فيه {{"insufficient": true, "reason": "سبب
    مختصر"}} وبس، وساعتها المشرف هيوقف الشغلانة بدل ما ينشر مقال ضعيف.
 5. لا تذكر أنك ذكاء اصطناعي، ولا تكتب ملاحظات للقارئ.
-6. اختر label واحدًا فقط من هذه القائمة: {labels}.
+6. اختر label واحدًا فقط من هذه القائمة: {labels}. اختاره من محتوى الخبر مش من
+   كلمة عابرة: خبر سياسي أو عسكري (مطار، حدود، قوات، حكومة، اشتباك، تصعيد،
+   سفير، وزير خارجية…) مينفعش ياخد «اقتصاد» أو «رياضة» حتى لو فيه كلمة زي
+   «مطار» أو رقم مالي. السياسي/العسكري = سياسة أو عرب أو عالم.
 7. لو الطول كافي، أعد JSON بالمفاتيح التالية حصرًا:
    title (نص)، labels (قائمة بعنصر واحد من القائمة أعلاه)، html (فقرات HTML بصيغة
    <p dir="rtl"> و<h2 dir="rtl">)، text (نفس النص بدون وسوم)، sources (قائمة كائنات
@@ -182,8 +217,20 @@ def validate(payload: dict, topic: dict) -> dict:
         print(f"[writer] مصادر مش مذكورة في المتن: {'، '.join(missing)}", flush=True)
 
     labels = [label for label in (payload.get("labels") or []) if label in LABELS]
+    from_category = category_label(topic)
     if not labels:
-        labels = [DEFAULT_LABEL]
+        labels = [from_category or DEFAULT_LABEL]
+    if label_conflict(title, labels[0]):
+        # الليبل جه من كلمة في العنوان. نصلّحه من قسم الطلب قبل ما نرفض المقال كله.
+        if from_category and not label_conflict(title, from_category):
+            print(f"[writer] الليبل «{labels[0]}» مش مناسب لعنوان سياسي/عسكري، "
+                  f"اتصحّح لـ«{from_category}» من قسم الطلب.", flush=True)
+            labels = [from_category]
+        else:
+            raise common.RobotError(
+                f"الليبل «{labels[0]}» على عنوان سياسي/عسكري مش صح: «{title[:60]}». "
+                "اختار الليبل من محتوى الخبر (سياسة أو عرب أو عالم).",
+                target_stage=common.STAGE_WRITER)
 
     return {
         "title": title,

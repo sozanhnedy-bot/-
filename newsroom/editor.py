@@ -10,7 +10,7 @@ import re
 import sys
 import urllib.parse
 
-from . import common
+from . import common, writer
 
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 # المرجع الحقيقي لكشف التكرار: آخر بوستات المدونة نفسها، مش ملف حالة مشترك.
@@ -452,6 +452,15 @@ def check(queue: dict, item: dict) -> None:
     if not article.get("html") or not article.get("title"):
         raise common.Rejection("مفيش مقال مكتمل في الطلب، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
+    # التصنيف قبل النشر: ليبل اقتصادي/رياضي على عنوان سياسي أو عسكري يترفض ويرجع للكاتب.
+    title_text = str(article.get("title") or "")
+    for label in (article.get("labels") or []):
+        if writer.label_conflict(title_text, label):
+            raise common.Rejection(
+                f"الليبل «{label}» على عنوان سياسي/عسكري مش صح: «{title_text[:60]}»، "
+                "فرجع للكاتب يختار الليبل من محتوى الخبر.",
+                target_stage=common.STAGE_WRITER)
+
     words = int(article.get("word_count") or common.word_count(article.get("text") or ""))
     if words < MIN_WORDS:
         raise common.Rejection(f"طول المقال {words} كلمة وأقل من {MIN_WORDS}، فرجع للكاتب.",
