@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 10: a big drawn element inside every scene window, at a different spot each scene.
+# Run 11: the scene renderer - frames drawn in the app, text word by word, picture uncovered.
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -91,7 +91,7 @@ shoot shot-video-order-1-plan.png || FAILED=1
 cp shot-video-order-1-plan.png docs/screenshots/video-order-1-plan.png 2>/dev/null || true
 echo "--- what the chat answered ---"
 texts 2>/dev/null | head -45 || true
-adb logcat -d -s WorldNewsEditor | grep -E "chat order|video order|scene|render|export" | tail -25 || true
+adb logcat -d -s WorldNewsEditor | grep -E "chat order|video order|scene|animated|render|export" | tail -30 || true
 
 # ---- wait for the file the app writes, and watch it happen ----
 EXPORT=""
