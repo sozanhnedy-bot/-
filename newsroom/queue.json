@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-28T11:36:50Z",
+  "updated_at": "2026-12-28T11:37:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -4725,9 +4725,9 @@
     {
       "request_id": "NR-20261228-0004",
       "created_at": "2026-12-28T09:47:22Z",
-      "updated_at": "2026-12-28T11:36:50Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-28T11:37:09Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "illustrator": 2,
         "writer": 1
@@ -4812,9 +4812,29 @@
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-28T11:36:38Z"
+        "generated_at": "2026-12-28T11:36:38Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "checks": {
+            "local_fallback": true
+          },
+          "checked_at": "2026-12-28T11:36:52Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0004.jpg",
+          "script": "scripts/media_gate2.py",
+          "fallback_from": "tools/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "638294131653908843",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_195.html",
+        "labels": [
+          "العالم"
+        ],
+        "published_at": "2026-12-28T13:36:53+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0004.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-28T09:47:22Z",
@@ -4935,18 +4955,26 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-28T11:37:09Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_195.html"
         }
       ],
-      "started_at": "2026-12-28T11:36:50Z"
+      "started_at": "2026-12-28T11:36:52Z",
+      "blog_check": {
+        "checked_at": "2026-12-28T11:36:53Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.31,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T14:02:11Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-27T14:22:10Z",
       "robot": "radar",
@@ -6264,6 +6292,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261228-0004 (المرحلة publisher).",
+      "request_id": "NR-20261228-0004"
+    },
+    {
+      "at": "2026-12-28T11:37:09Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261228-0004 على البلوجر.",
       "request_id": "NR-20261228-0004"
     }
   ]
