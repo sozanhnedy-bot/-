@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-27T05:42:50Z",
-  "needs_attention": false,
-  "attention_reason_ar": "",
+  "generated_at": "2026-12-28T01:57:44Z",
+  "needs_attention": true,
+  "attention_reason_ar": "NR-20261227-0009 blocked: جملة قريبة أوي من نص «اليوم السابع» (تشابه 38%): «وبحسب البيانات المعلنة، سجل سعر اليورو في البنك المركزي المصري 57.56 ج · NR-20261227-0012 blocked: اقتباس بدون اسم مصدره: «سكاي سبورت»، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحا · NR-20261228-0001 blocked: عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما ت · NR-20261228-0002 blocked: عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما ت · NR-20261228-0003 blocked: عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما ت",
   "last_publication": {
-    "published_at": "2026-12-27T05:30:04+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_493.html",
-    "request_id": "NR-20261227-0001",
-    "title": "تفاصيل حادث تصادم قطارين في محافظة الدقهلية"
+    "published_at": "2026-12-28T00:53:54+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_28.html",
+    "request_id": "NR-20261227-0014",
+    "title": "تعادل مثير بين أرسنال وكريستال بالاس في الدوري الإنجليزي"
   },
-  "images_ours": 5,
-  "published_total": 5,
+  "images_ours": 15,
+  "published_total": 15,
   "stopped_for_image": [],
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 0,
-    "done": 5,
-    "failed": 0
+    "blocked": 5,
+    "done": 15,
+    "failed": 1
   },
   "items": [
     {
@@ -97,9 +97,9 @@
     },
     {
       "request_id": "NR-20261227-0002",
-      "state": "queued",
+      "state": "failed",
       "stage": "writer",
-      "title": "نائب أمير منطقة الرياض",
+      "title": "متابعة رسمية لتداعيات الاعتداءات الحوثية في الرياض وتعزيزات إقليمية",
       "trend": {
         "title": "نائب أمير منطقة الرياض",
         "rank": 7,
@@ -109,9 +109,279 @@
         "appeared_at": "2026-12-27T00:00:00Z"
       },
       "url": null,
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
+    },
+    {
+      "request_id": "NR-20261227-0003",
+      "state": "done",
+      "stage": "done",
+      "title": "مصر تستعد لموجة شديدة البرودة وانخفاض تدريجي في الحرارة يصل إلى 6 درجات",
+      "trend": {
+        "title": "درجة حرارة",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "2000+",
+        "appeared_at": "2026-12-27T06:10:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/6.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0004",
+      "state": "done",
+      "stage": "done",
+      "title": "تصعيد عسكري على حدود السودان وإثيوبيا ومطالبات دولية بوقف فوري لإطلاق النار",
+      "trend": {
+        "title": "القلابات",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "200+",
+        "appeared_at": "2026-12-27T07:20:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_611.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0005",
+      "state": "done",
+      "stage": "done",
+      "title": "مواجهة حاسمة في اختبار الكريكيت بين جنوب إفريقيا وإنجلترا بمعقل سنتوريون",
+      "trend": {
+        "title": "dane paterson",
+        "rank": 3,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "500+",
+        "appeared_at": "2026-12-27T08:50:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_790.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0006",
+      "state": "done",
+      "stage": "done",
+      "title": "سائق مصري يخطف قلوب السائحين.. «بوكيه اليوسفي» يتصدر السوشيال ميديا",
+      "trend": {
+        "title": "يوسفي",
+        "rank": 2,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "500+",
+        "appeared_at": "2026-12-27T10:50:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_972.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0007",
+      "state": "done",
+      "stage": "done",
+      "title": "النصر يستعد لمواجهة الوصل الآسيوية بقائمة بديلة وسط انتقادات حادة لموعد اللقاء",
+      "trend": {
+        "title": "النصر ضد الوصل",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "1000+",
+        "appeared_at": "2026-12-27T12:40:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_597.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0008",
+      "state": "done",
+      "stage": "done",
+      "title": "تشيلسي يواجه كوفنتري سيتي في الدوري الإنجليزي وسط طموحات لتحسين المراكز",
+      "trend": {
+        "title": "تشيلسي",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-27T14:10:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_851.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0009",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "تراجع سعر اليورو أمام الجنيه بمنتصف تعاملات الأحد في البنوك المصرية",
+      "trend": {
+        "title": "يورو",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "100+",
+        "appeared_at": "2026-12-27T15:30:00Z"
+      },
+      "url": null,
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": "جملة قريبة أوي من نص «اليوم السابع» (تشابه 38%): «وبحسب البيانات المعلنة، سجل سعر اليورو في البنك المركزي المصري 57.56 جنيه للشراء و57.72 جن». لازم تتكتب من جديد بأسلوبنا. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    },
+    {
+      "request_id": "NR-20261227-0010",
+      "state": "done",
+      "stage": "done",
+      "title": "الزمالك يتحدى بيراميدز في قمة الدوري المصري وعيون الأهلي على مواجهة الاتحاد",
+      "trend": {
+        "title": "الأهرام ضد الزمالك",
+        "rank": 2,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "2000+",
+        "appeared_at": "2026-12-27T17:20:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_508.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0011",
+      "state": "done",
+      "stage": "done",
+      "title": "أزمة مشادة وزير النقل ونائب قنا تتفاعل.. وساويرس يدخل على الخط",
+      "trend": {
+        "title": "كامل الوزير",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "100+",
+        "appeared_at": "2026-12-27T19:00:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_585.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0012",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "تغيرات مستقبل فينيسيوس مع ريال مدريد تفتح باب التكهنات باهتمام أرسنال وباريس سان جيرمان",
+      "trend": {
+        "title": "نادي أرسنال",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "100+",
+        "appeared_at": "2026-12-27T20:40:00Z"
+      },
+      "url": null,
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": "اقتباس بدون اسم مصدره: «سكاي سبورت»، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    },
+    {
+      "request_id": "NR-20261227-0013",
+      "state": "done",
+      "stage": "done",
+      "title": "رونالدو وجورجينا في الواجهة.. بين لقطات عيد الميلاد وإنجازات السوبر السعودي",
+      "trend": {
+        "title": "جورجينا رودريغيز",
+        "rank": 2,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "100+",
+        "appeared_at": "2026-12-27T20:30:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_634.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261227-0014",
+      "state": "done",
+      "stage": "done",
+      "title": "تعادل مثير بين أرسنال وكريستال بالاس في الدوري الإنجليزي",
+      "trend": {
+        "title": "crystal palace f.c. vs arsenal f.c. standings",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "2000+",
+        "appeared_at": "2026-12-27T21:10:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_28.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261228-0001",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "premier league",
+      "trend": {
+        "title": "premier league",
+        "rank": 4,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "500+",
+        "appeared_at": "2026-12-27T21:20:00Z"
+      },
+      "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "اسم المصدر «العربية» مش مذكور في نص المقال، فرجع للكاتب."
+      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    },
+    {
+      "request_id": "NR-20261228-0002",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "كرياتين",
+      "trend": {
+        "title": "كرياتين",
+        "rank": 6,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "100+",
+        "appeared_at": "2026-12-27T20:50:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    },
+    {
+      "request_id": "NR-20261228-0003",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "شاروخان",
+      "trend": {
+        "title": "شاروخان",
+        "rank": 2,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "100+",
+        "appeared_at": "2026-12-27T22:50:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "عطل غير متوقع في writer: KeyError: '\"insufficient\"' — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     }
   ]
 }
