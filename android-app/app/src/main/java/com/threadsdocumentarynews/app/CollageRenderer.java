@@ -90,7 +90,7 @@ public final class CollageRenderer {
         float enterBlur = (1f - enter) * 34f;
 
         // The print: torn paper, tilted, with its shadow.
-        RectF print = new RectF(w * 0.06f, h * 0.26f, w * 0.94f, h * 0.71f);
+        RectF print = new RectF(w * 0.045f, h * 0.215f, w * 0.955f, h * 0.825f);
         float printTilt = 2.0f + 1.6f * (1f - enter) + 0.9f * (float) Math.sin(t * 2.1f) * 0.25f;
         float printLift = (1f - enter) * h * 0.05f;
         drawTornCard(canvas, print, printTilt, printLift, scene.photo, rng, t, true, enterBlur);
@@ -103,7 +103,7 @@ public final class CollageRenderer {
         // The marker strip with the title, landing just after the print.
         float stripIn = powerOut(clamp((t - 0.20f) / 0.4f), 3f);
         if (stripIn > 0f) {
-            RectF strip = new RectF(w * 0.04f, h * 0.145f, w * 0.96f, h * 0.145f + h * 0.088f);
+            RectF strip = new RectF(w * 0.035f, h * 0.100f, w * 0.965f, h * 0.100f + h * 0.096f);
             drawMarkerStrip(canvas, strip, -3.2f + 1.2f * (1f - stripIn), (1f - stripIn) * h * 0.03f,
                     scene.title, w, rng);
         }
@@ -151,7 +151,7 @@ public final class CollageRenderer {
             float pad = lineSize * 1.05f;
             float cardH = textHeight + pad * 2f;
             float cardW = textWidth + pad * 2.4f;
-            float cardTop = print.bottom - cardH * 0.25f;
+            float cardTop = print.bottom - cardH * 0.34f;
             RectF card = new RectF(w * 0.94f - cardW, cardTop, w * 0.94f, cardTop + cardH);
             drawNoteCard(canvas, card, -1.4f, (1f - cardIn) * h * 0.04f, lines, cardPaint,
                     rng, cardIn);
@@ -160,7 +160,10 @@ public final class CollageRenderer {
         // The red annotation draws itself stroke by stroke.
         float drawStart = 0.80f, drawEnd = 1.55f;
         float drawn = clamp((t - drawStart) / (drawEnd - drawStart));
-        if (drawn > 0f) drawAnnotation(canvas, print, drawn, scene.seed);
+        if (drawn > 0f) {
+            float drift = (float) Math.sin(t * (2 * Math.PI / 1.5f)) * print.height() * 0.012f;
+            drawAnnotation(canvas, print, printTilt, drift, drawn, scene.seed);
+        }
 
         canvas.restore();
 
@@ -330,12 +333,23 @@ public final class CollageRenderer {
     }
 
     /** A red circle drawn by hand, stroke by stroke: at half progress it is a half circle. */
-    private static void drawAnnotation(Canvas canvas, RectF print, float progress, int seed) {
+    private static void drawAnnotation(Canvas canvas, RectF print, float tilt, float drift,
+            float progress, int seed) {
         Random rng = new Random(seed * 104729L);
-        // Drawn on the print itself: a mark floating on the wall beside the picture reads as a bug.
-        float cx = print.centerX() + print.width() * 0.04f;
-        float cy = print.centerY() + print.height() * 0.16f;
-        float rx = print.width() * 0.30f, ry = print.height() * 0.13f;
+        // Drawn on the picture itself, in the paper's own tilted space: a mark floating on the
+        // wall beside the print reads as a bug, and an untilted circle spilled off a tilted edge.
+        float border = print.width() * 0.022f;
+        float stroke = Math.max(3f, print.width() * 0.0055f);
+        float margin = stroke * 2.2f;
+        float left = print.left + border, top = print.top + border;
+        float right = print.right - border, bottom = print.bottom - border;
+        float halfW = (right - left) / 2f, halfH = (bottom - top) / 2f;
+        float rx = Math.min((right - left) * 0.32f, halfW - margin);
+        float ry = Math.min((bottom - top) * 0.15f, halfH - margin);
+        float cx = (left + right) / 2f + (right - left) * 0.03f;
+        float cy = (top + bottom) / 2f + (bottom - top) * 0.14f;
+        cx = clamp(cx, left + rx + margin, right - rx - margin);
+        cy = clamp(cy, top + ry + margin, bottom - ry - margin);
         int total = 96;
         int upto = Math.max(2, (int) (total * progress));
         Path path = new Path();
@@ -349,10 +363,14 @@ public final class CollageRenderer {
         Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
         red.setColor(RED);
         red.setStyle(Paint.Style.STROKE);
-        red.setStrokeWidth(Math.max(3f, print.width() * 0.0055f));
+        red.setStrokeWidth(stroke);
         red.setStrokeCap(Paint.Cap.ROUND);
         red.setStrokeJoin(Paint.Join.ROUND);
+        canvas.save();
+        canvas.rotate(tilt, print.centerX(), print.centerY());
+        canvas.translate(0, drift);
         canvas.drawPath(path, red);
+        canvas.restore();
     }
 
     private static void drawWatermark(Canvas canvas, float w, float h) {
