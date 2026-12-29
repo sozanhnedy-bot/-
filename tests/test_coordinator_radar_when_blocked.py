@@ -48,7 +48,7 @@ class RadarWhenBlockedTests(unittest.TestCase):
                                lambda q, r, s, reason, request_id=None:
                                logged.append((r, s, reason))), \
              mock.patch.object(coordinator.common, "dispatch_workflow",
-                               lambda wf: dispatched.append(wf) or True), \
+                               lambda wf, inputs=None: dispatched.append(wf) or True), \
              mock.patch.object(sys, "argv", ["coordinator", "--once"]):
             code = coordinator.main()
         return code, radar_calls, dispatched, logged
@@ -64,15 +64,17 @@ class RadarWhenBlockedTests(unittest.TestCase):
             blocked_queue(360, radar_minutes_ago=10))
         self.assertEqual(code, 0)
         self.assertEqual(radar, [], "الرادار مرة كل ساعة بالكتير")
-        self.assertEqual(dispatched, [])
+        self.assertEqual(dispatched, ["newsroom.yml"],
+                         "وحتى لو الرادار في فترته، الجولة لازم تخلّف نفسها")
 
-    def test_chain_stops_at_the_limit(self):
+    def test_chain_keeps_going_past_the_limit(self):
         queue = blocked_queue(360)
         queue["policy"]["idle_chain"] = coordinator.IDLE_CHAIN_MAX
         code, radar, dispatched, logged = self.run_round(queue)
         self.assertEqual(code, 0)
         self.assertTrue(radar)
-        self.assertEqual(dispatched, [], "بعد ٦ جولات فاضية نسيبها للـcron")
+        self.assertEqual(dispatched, ["newsroom.yml"],
+                         "حد السلسلة بيبطّأ الإيقاع مش بيوقف الغرفة")
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ class IdleRoundTests(unittest.TestCase):
              mock.patch.object(coordinator.common, "git_commit", lambda paths, msg: True), \
              mock.patch.object(coordinator.common, "log_run", fake_log), \
              mock.patch.object(coordinator.common, "dispatch_workflow",
-                               lambda wf: dispatched.append(wf) or True), \
+                               lambda wf, inputs=None: dispatched.append(wf) or True), \
              mock.patch.object(sys, "argv", ["coordinator", "--once"]):
             code = coordinator.main()
 

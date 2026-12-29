@@ -45,7 +45,7 @@ class OpenWaitTests(unittest.TestCase):
                                lambda q, r, s, reason, request_id=None:
                                logged.append((r, s, reason))), \
              mock.patch.object(coordinator.common, "dispatch_workflow",
-                               lambda wf: dispatched.append(wf) or True), \
+                               lambda wf, inputs=None: dispatched.append(wf) or True), \
              mock.patch.object(sys, "argv", ["coordinator", "--once"]):
             code = coordinator.main()
         return code, slept, dispatched, logged
