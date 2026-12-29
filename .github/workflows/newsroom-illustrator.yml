@@ -78,3 +78,25 @@ jobs:
           git commit -m "newsroom: رسّام حدّث الطابور"
           for a in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; sleep $((a*5)); done
           exit 1
+
+      - name: اطلب جولة منسّق لو فيه شغل مستحق
+        # جداول GitHub بتضيع كتير (حصل ٢٩ ديسمبر: الرادار أضاف طلب الساعة ١٤:٥٥ وفضل
+        # واقف ساعة كاملة لأن مفيش جولة منسّق اشتغلت). كل روبوت بيخلص شغله بيطلب جولة
+        # لو فيه شغل مستحق، فالسلسلة ترجع تشتغل من أي روبوت اشتغل — مش من المنسّق بس.
+        if: always()
+        run: |
+          python - <<'PYCODE'
+          try:
+              from newsroom import common
+
+              queue = common.load_queue()
+              due = common.due_items(queue)
+              if due:
+                  pushed = common.dispatch_workflow("newsroom.yml")
+                  print(f"فيه {len(due)} شغلانة مستحقة — طلب جولة منسّق: "
+                        f"{'تم' if pushed else 'مش ممكن'}", flush=True)
+              else:
+                  print("مفيش شغل مستحق — مش محتاج جولة منسّق", flush=True)
+          except Exception as exc:  # الحارس نفسه ما يفشّلش التشغيل
+              print(f"تعذّر طلب جولة المنسّق: {type(exc).__name__}: {exc}", flush=True)
+          PYCODE
