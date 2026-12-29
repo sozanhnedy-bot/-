@@ -470,15 +470,31 @@ def check_quotes(item: dict) -> None:
 
 
 def check_image_ownership(item: dict) -> None:
-    """الصورة صورتنا: من مولّدنا أو من ملفاتنا، مش من موقع تاني."""
+    """الصورة إما من إنتاجنا، وإما صورة حقيقية مرخّصة موثّقة (كومنز).
+
+    الصورة المولّدة: الحقوق من حقوقنا والملف في مجلد الصور.
+    صورة كومنز: لازم ترخيص ومؤلف ورابط صفحة، والملف باسم commons- حتى تفضل مميزة.
+    من غير التفرقة دي، كل صورة كومنز كان الرسّام يحطها والمحرر يرفضها، فالشغلانة
+    تلف بين الرسّام والمحرر للأبد (حصل مع NR-20261228-0008).
+    """
     image = item.get("image") or {}
     relative = str(image.get("path") or "")
     rights = str(image.get("rights") or "").strip().lower()
-    if rights not in common.RIGHTS_OURS or not relative.startswith("assets/news-images/"):
+    if rights in common.RIGHTS_OURS and relative.startswith("assets/news-images/"):
+        return
+    if rights == "commons":
+        missing = [name for name in ("licence", "artist", "source_page") if not image.get(name)]
+        if not relative.startswith("assets/news-images/commons-"):
+            missing.append("path")
+        if not missing:
+            return
         raise common.Rejection(
-            f"الصورة مش من إنتاجنا (حقوق: {rights or 'غير معروفة'}، المسار: {relative or 'فاضي'})، "
-            "والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+            "صورة كومنز ناقصة التوثيق (" + "، ".join(missing) + ")، فرجع للرسّام.",
             target_stage=common.STAGE_ILLUSTRATOR)
+    raise common.Rejection(
+        f"الصورة مش من إنتاجنا (حقوق: {rights or 'غير معروفة'}، المسار: {relative or 'فاضي'})، "
+        "والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+        target_stage=common.STAGE_ILLUSTRATOR)
 
 
 def check(queue: dict, item: dict) -> None:

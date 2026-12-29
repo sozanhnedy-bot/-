@@ -13,6 +13,7 @@ import os
 import time
 import sys
 from collections import Counter
+from datetime import timedelta
 
 from . import common
 
@@ -37,6 +38,14 @@ LONG_RUN_HOURS = 5.0
 HEARTBEAT_MINUTES = 27
 HEARTBEAT_STALE_MINUTES = 40
 MIN_TAIL_SECONDS = 300
+# سلسلة الجولات ما تقفش أبدًا وفيها شغل مفتوح: كل جولة بتطلب اللي بعدها بتأجيل محسوب.
+# أقصى تأجيل بيتحط في input الجولة الجاية، والنوم بيحصل جوه التشغيل الجديد (سقف الخطوة ٢٠ دقيقة).
+NEXT_ROUND_MAX_DELAY_SECONDS = 600
+# شغلانة واقفة بعد فشل روبوت كانت بتستنى exhausted_retry_seconds (٦ ساعات) قبل ما حد
+# يلمسها، والغرفة كانت تقف لأن مفيش شغل مستحق. بقت ترجع للجولة اللي بعدها بدل كده،
+# بحد أقصى محاولات تلقائية عشان ما نلفّش على شغلانة مكسورة للأبد.
+RESUME_AFTER_FAILURE_SECONDS = 600
+MAX_AUTO_RESUME_ATTEMPTS = 6
 MAX_BLOCKED_BEFORE_PAUSE = 5
 # حارس النبضة: لو النبضة الواحدة عدّت السقف ده، العملية تتقفل بحالة مسجّلة بدل ما
 # الجولة الطويلة كلها تعلّق من غير نبضات (حصل فعلًا ٢٧ ديسمبر: ٤٥ دقيقة بدون نبضة).
@@ -185,6 +194,52 @@ def radar_recent(queue: dict) -> bool:
     return False
 
 
+def resume_stalled(queue: dict) -> int:
+    """شغلانة واقفة بعد فشل روبوت: قرّب موعدها للجولة اللي بعدها بدل ما تستنى ساعات.
+
+    السبب اللي وقفت الجولة الليلة الماضية: محرر فشل، والشغلانة اتحولت blocked بموعد
+    بعد ٦ ساعات، فما بقاش فيه شغل مستحق، والجولة خرجت من غير ما تطلب اللي بعدها.
+    """
+    now = common.now_utc()
+    moved = 0
+    for item in queue.get("items", []):
+        if str(item.get("state")) != common.STATE_BLOCKED:
+            continue
+        when = common.parse_ts(item.get("next_attempt_at"))
+        if when is None:
+            continue
+        left = (when - now).total_seconds()
+        if left <= RESUME_AFTER_FAILURE_SECONDS:
+            continue
+        attempts = item.get("attempts") or {}
+        tries = sum(int(value or 0) for value in attempts.values())
+        if tries > MAX_AUTO_RESUME_ATTEMPTS:
+            continue
+        item["next_attempt_at"] = common.iso(
+            now + timedelta(seconds=RESUME_AFTER_FAILURE_SECONDS))
+        common.record_event(item, "coordinator", common.STATE_BLOCKED,
+                            f"الشغلانة الواقفة اتقرّبت للجولة الجاية (كانت مستنية {int(left // 60)} دقيقة).")
+        moved += 1
+    return moved
+
+
+def request_next_round(queue: dict, reason: str, delay_seconds: int | None = None) -> bool:
+    """تخلّف الجولة نفسها: تسجّل السبب، تدفع الطابور، وتطلب التشغيل اللي بعده بتأجيل.
+
+    كل مسار خروج وفيه شغل مفتوح لازم يعدّي من هنا. الجولة اللي بتخرج من غير ما تطلب
+    اللي بعدها هي اللي وقفت الغرفة بين ٤ و٧ الصبح.
+    """
+    delay = 0 if not delay_seconds else max(0, min(int(delay_seconds), NEXT_ROUND_MAX_DELAY_SECONDS))
+    common.log_run(queue, "coordinator", "restart", reason)
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"], "newsroom: طلب جولة جديدة")
+    inputs = {"delay_seconds": str(delay)} if delay else None
+    pushed = common.dispatch_workflow("newsroom.yml", inputs)
+    print(f"[coordinator] طلب الجولة الجاية بعد {delay} ثانية: {'تم' if pushed else 'مش ممكن'}",
+          flush=True)
+    return pushed
+
+
 def run_pass(queue: dict, max_steps: int) -> dict:
     steps = 0
     while steps < max_steps:
@@ -193,6 +248,9 @@ def run_pass(queue: dict, max_steps: int) -> dict:
         if recovered:
             common.save_queue(queue)
             common.git_commit(["newsroom/queue.json"], "newsroom: استرجاع شغلانة متوقفة")
+        if resume_stalled(queue):
+            common.save_queue(queue)
+            common.git_commit(["newsroom/queue.json"], "newsroom: تقريب موعد شغلانة واقفة")
 
         item = pick(queue)
         if item is None:
@@ -478,6 +536,17 @@ def main() -> int:
         print(summary(common.load_queue()))
         return 0
 
+    # الجولة اللي قبلها بتحدد الفاصل (input) عشان السلسلة تخلّف نفسها بإيقاع معروف.
+    # النوم هنا مقصود: بدل ما الجولة الجديدة تبدأ فورًا وتلاقي كل الشغل لسه مش مستحق.
+    try:
+        wake_delay = int(os.environ.get("NEWSROOM_WAKE_DELAY_SECONDS") or 0)
+    except ValueError:
+        wake_delay = 0
+    if wake_delay > 0 and not args.loop:
+        nap = min(wake_delay, NEXT_ROUND_MAX_DELAY_SECONDS)
+        print(f"[coordinator] الجولة دي اتحجزت بعد {nap} ثانية (طلب من الجولة اللي قبلها)", flush=True)
+        time.sleep(nap)
+
     if args.loop:
         queue = common.load_queue()
         # cron بيفضل يولّع تشغيلات على نفس مجموعة الانتظار؛ لو فيه جولة طويلة حيّة
@@ -514,9 +583,7 @@ def main() -> int:
         if (final.get("policy") or {}).get("idle_chain"):
             final.setdefault("policy", {})["idle_chain"] = 0
             common.save_queue(final)
-        pushed = common.dispatch_workflow("newsroom.yml")
-        print(f"[coordinator] فيه شغل جاي بعد الجولة: جولة جديدة: {'تم' if pushed else 'مش ممكن'}",
-              flush=True)
+        request_next_round(final, "فيه شغل جاي بعد الجولة: طلب جولة جديدة.")
         return 0
 
     # فيه شغل مفتوح بس مش مستحق دلوقتي (شغلانة راجعة للكاتب بعد دقيقة أو اتنين مثلًا).
@@ -534,8 +601,10 @@ def main() -> int:
                 if not radar_allowed(final):
                     left = max(0, RADAR_MIN_GAP_SECONDS - int(
                         (common.now_utc() - (last_radar or common.now_utc())).total_seconds()))
-                    print(f"[coordinator] كله بعيد والرادار لسه في فترته: فاضل {left // 60} دقيقة.",
-                          flush=True)
+                    reason = (f"كله بعيد والرادار لسه في فترته: فاضل {left // 60} دقيقة — "
+                              "جولة جديدة بدل ما السلسلة تقف.")
+                    print(f"[coordinator] {reason}", flush=True)
+                    request_next_round(final, reason, min(int(wait), left))
                     return 0
                 final = run_radar_round(final, args.max_steps)
                 print(summary(final), flush=True)
@@ -546,17 +615,15 @@ def main() -> int:
                 chain = int((queue_now.get("policy") or {}).get("idle_chain") or 0) + 1
                 if chain <= IDLE_CHAIN_MAX:
                     queue_now.setdefault("policy", {})["idle_chain"] = chain
-                    common.log_run(queue_now, "coordinator", "restart", reason)
-                    common.save_queue(queue_now)
-                    common.git_commit(["newsroom/queue.json"],
-                                      "newsroom: رادار فاضي — طلب جولة جديدة")
-                    pushed = common.dispatch_workflow("newsroom.yml")
-                    print(f"[coordinator] طلب الجولة الجاية ({chain}/{IDLE_CHAIN_MAX}): "
-                          f"{'تم' if pushed else 'مش ممكن'}", flush=True)
+                    print(f"[coordinator] رادار فاضي — جولة جديدة ({chain}/{IDLE_CHAIN_MAX})", flush=True)
+                    request_next_round(queue_now, reason)
                 else:
+                    # السلسلة الطويلة مش سبب للتوقف: بنبطّئ الإيقاع بدل ما نسيب الجولة للـcron،
+                    # لأن الـcron مش مضمون وساعتها الغرفة تقف لحد ما حد يشغّلها.
                     queue_now.setdefault("policy", {})["idle_chain"] = 0
-                    common.save_queue(queue_now)
-                    print("[coordinator] السلسلة وصلت حدها: نسيب الجولة للـcron", flush=True)
+                    print("[coordinator] السلسلة وصلت حدها: جولة أبطأ بدل التوقف", flush=True)
+                    request_next_round(queue_now, "السلسلة وصلت حدها — جولة أبطأ.",
+                                       NEXT_ROUND_MAX_DELAY_SECONDS)
             else:
                 common.save_queue(final)
             return 0
@@ -572,12 +639,8 @@ def main() -> int:
             reason = (f"الشغل المفتوح لسه مش مستحق بعد {nap // 60} دقايق انتظار — "
                       f"الجولة الجاية بعد {minutes} دقيقة.")
             print(f"[coordinator] {reason}", flush=True)
-            queue_now = common.load_queue()
-            common.log_run(queue_now, "coordinator", "restart", reason)
-            common.save_queue(queue_now)
-            common.git_commit(["newsroom/queue.json"], "newsroom: انتظار شغل مفتوح — طلب جولة جديدة")
-            pushed = common.dispatch_workflow("newsroom.yml")
-            print(f"[coordinator] طلب الجولة الجاية: {'تم' if pushed else 'مش ممكن'}", flush=True)
+            request_next_round(common.load_queue(), reason, min(int(open_wait_seconds(final) or 0),
+                                                               NEXT_ROUND_MAX_DELAY_SECONDS))
         return 0
 
     # الطابور فاضي: نستنى لحد ما الرادار يبقى مسموح له (حد الساعة بين النشرات)،
@@ -598,20 +661,13 @@ def main() -> int:
             reason = (f"مفيش شغل مستحق بعد {nap // 60} دقايق انتظار — "
                       f"الجولة الجاية بعد {minutes} دقيقة.")
             print(f"[coordinator] {reason}", flush=True)
-            idle = common.load_queue()
-            common.log_run(idle, "coordinator", "restart", reason)
-            common.save_queue(idle)
-            common.git_commit(["newsroom/queue.json"], "newsroom: مفيش شغل مستحق — طلب جولة جديدة")
-            pushed = common.dispatch_workflow("newsroom.yml")
-            print(f"[coordinator] طلب الجولة الجاية: {'تم' if pushed else 'مش ممكن'}", flush=True)
+            request_next_round(common.load_queue(), reason, min(int(still), NEXT_ROUND_MAX_DELAY_SECONDS))
             return 0
         common.run_robot("radar")
         final = run_pass(common.load_queue(), max(1, args.max_steps))
         print(summary(final), flush=True)
         if not open_items(final):
-            pushed = common.dispatch_workflow("newsroom.yml")
-            print(f"[coordinator] لسه فاضي: جولة جديدة بعد شوية: {'تم' if pushed else 'مش ممكن'}",
-                  flush=True)
+            request_next_round(final, "لسه فاضي بعد الرادار: طلب جولة جديدة.")
     return 0
 
 

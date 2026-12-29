@@ -314,7 +314,10 @@ def handler(queue: dict, item: dict | None) -> None:
         print(f"[illustrator] تعذّر تنضيف الصورة ({type(exc).__name__})", flush=True)
 
     common.IMAGE_DIR.mkdir(parents=True, exist_ok=True)
-    relative = f"assets/news-images/gen-{item['request_id'].lower()}.{kind}"
+    # صورة كومنز مش إنتاجنا: بتتحفظ باسم commons- عشان تفضل مميزة عن المولّد،
+    # والمحرر بيقبلها بشرط وجود الترخيص والمؤلف ورابط الصفحة.
+    stem = "commons" if str(meta.get("rights") or "") == "commons" else "gen"
+    relative = f"assets/news-images/{stem}-{item['request_id'].lower()}.{kind}"
     destination = common.ROOT / relative
     destination.write_bytes(payload)
 

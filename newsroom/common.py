@@ -797,15 +797,22 @@ STAGE_WORKFLOWS = {
 CHAIN_RADAR_COOLDOWN_SECONDS = 1200
 
 
-def dispatch_workflow(workflow_file: str) -> bool:
-    """يطلب تشغيل workflow عبر GitHub API (مش محتاج cron)."""
+def dispatch_workflow(workflow_file: str, inputs: dict | None = None) -> bool:
+    """يطلب تشغيل workflow عبر GitHub API (مش محتاج cron).
+
+    inputs بتتبعت زي ما هي، وبتستخدم لتأجيل الجولة الجاية (delay_seconds) بدل ما
+    الجولة الجديدة تبدأ فورًا وتلاقي كل الشغل لسه مش مستحق.
+    """
     token = (os.environ.get("GITHUB_TOKEN") or "").strip()
     repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
     if not token or not repo:
         return False
     url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_file}/dispatches"
+    payload = {"ref": "main"}
+    if inputs:
+        payload["inputs"] = {str(key): str(value) for key, value in inputs.items()}
     request = urllib.request.Request(
-        url, data=json.dumps({"ref": "main"}).encode(), method="POST",
+        url, data=json.dumps(payload).encode(), method="POST",
         headers={
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
