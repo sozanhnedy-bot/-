@@ -7705,13 +7705,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T09:35:54Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0003 (المرحلة writer).",
-      "request_id": "NR-20261229-0003"
-    },
-    {
       "at": "2026-12-29T09:36:05Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -9038,6 +9031,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "لسه فاضي بعد الرادار: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-29T22:35:00Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
