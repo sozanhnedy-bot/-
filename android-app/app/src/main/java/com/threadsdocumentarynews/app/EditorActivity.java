@@ -769,6 +769,20 @@ public final class EditorActivity extends Activity {
                 renderClips();
             });
         }
+        // The emulator has no microphone, so the harness hands over the sentence the recogniser
+        // would have returned, through the same door it uses. What this cannot prove is that his
+        // phone's microphone hears him; that is his to test.
+        String spokenOrder = getIntent() == null ? null : getIntent().getStringExtra("voiceOrder");
+        if (spokenOrder != null && !spokenOrder.trim().isEmpty()) {
+            final String spoken = spokenOrder;
+            screen.post(() -> {
+                openSheet("الشات");
+                handleRecognisedSpeech(spoken);
+            });
+        }
+        if (getIntent() != null && getIntent().getBooleanExtra("voiceListen", false)) {
+            screen.post(this::startVoiceOrder);
+        }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
         boolean hasOrder = wantedOrder != null && !wantedOrder.trim().isEmpty();
@@ -1889,10 +1903,12 @@ public final class EditorActivity extends Activity {
                 != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 71);
             status("لما توافق على المايك، اضغط «اتكلم» تاني.");
+            android.util.Log.i("WorldNewsEditor", "voice refused: no microphone permission");
             return;
         }
         if (!android.speech.SpeechRecognizer.isRecognitionAvailable(this)) {
             status("التعرف على الكلام مش متاح على الجهاز ده. اكتب طلبك في الخانة.");
+            android.util.Log.i("WorldNewsEditor", "voice refused: no recogniser on this device");
             return;
         }
         if (voice == null) {
@@ -1916,12 +1932,7 @@ public final class EditorActivity extends Activity {
                     java.util.ArrayList<String> heard = results == null ? null
                             : results.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
                     String text = heard == null || heard.isEmpty() ? "" : heard.get(0).trim();
-                    if (text.isEmpty()) {
-                        status("مسمعتش حاجة. جرّب تاني أو اكتب طلبك.");
-                        return;
-                    }
-                    if (chatFieldRef != null) chatFieldRef.setText(text);
-                    routeChat(text);
+                    handleRecognisedSpeech(text);
                 }
 
                 @Override public void onPartialResults(Bundle partial) { }
@@ -1934,7 +1945,24 @@ public final class EditorActivity extends Activity {
         recogniser.putExtra(android.speech.RecognizerIntent.EXTRA_PARTIAL_RESULTS, false);
         voiceBusy = true;
         status("بسمعك… اتكلم.");
+        android.util.Log.i("WorldNewsEditor", "voice listening: ar-EG");
         voice.startListening(recogniser);
+    }
+
+    /**
+     * The one door a spoken sentence comes through: the recogniser's result, and the harness that
+     * stands in for it on an emulator with no microphone. A spoken order and a typed one take the
+     * same path from here, which is what the emulator can prove and the phone's microphone cannot.
+     */
+    private void handleRecognisedSpeech(String spoken) {
+        String text = spoken == null ? "" : spoken.trim();
+        android.util.Log.i("WorldNewsEditor", "voice order: chars=" + text.length() + " text=" + text);
+        if (text.isEmpty()) {
+            status("مسمعتش حاجة. جرّب تاني أو اكتب طلبك.");
+            return;
+        }
+        if (chatFieldRef != null) chatFieldRef.setText(text);
+        routeChat(text);
     }
 
     /** Every recogniser error says what happened, in Arabic, and points at the field. */
