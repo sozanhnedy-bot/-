@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:14:48Z",
+  "updated_at": "2026-12-29T22:14:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7661,13 +7661,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T08:32:42Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261228-0008 في 16 ثانية (كود 1).",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T08:32:45Z",
       "robot": "coordinator",
       "status": "restart",
@@ -8991,6 +8984,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261229-0010: الرادار طلب خبرًا من ترند «اعراض متحور كورونا الجديد» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T22:00:00Z) من 3 مصادر.",
       "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:14:51Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
