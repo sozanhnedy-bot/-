@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:06:26Z",
+  "updated_at": "2026-12-29T12:06:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6603,13 +6603,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T15:48:25Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261228-0007 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261228-0007"
-    },
-    {
       "at": "2026-12-28T15:48:29Z",
       "robot": "coordinator",
       "status": "success",
@@ -7953,6 +7946,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "13 كلمة مش في القاموس ولا في المصادر (مسموحة): ترأسه، إعلامي، قطاعات، محورية، للاتفاقيات، معبرا",
+      "request_id": "NR-20261229-0004"
+    },
+    {
+      "at": "2026-12-29T12:06:29Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261229-0004 في 3 ثانية (كود 0).",
       "request_id": "NR-20261229-0004"
     }
   ]
