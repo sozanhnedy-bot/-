@@ -773,7 +773,7 @@ public final class EditorActivity extends Activity {
         // would have returned, through the same door it uses. What this cannot prove is that his
         // phone's microphone hears him; that is his to test.
         String spokenOrder = getIntent() == null ? null : getIntent().getStringExtra("voiceOrder");
-        if (spokenOrder != null && !spokenOrder.trim().isEmpty()) {
+        if (spokenOrder != null && !spokenOrder.trim().isEmpty() && claimHarnessOrder(spokenOrder)) {
             final String spoken = spokenOrder;
             screen.post(() -> {
                 openSheet("الشات");
@@ -1947,6 +1947,24 @@ public final class EditorActivity extends Activity {
         status("بسمعك… اتكلم.");
         android.util.Log.i("WorldNewsEditor", "voice listening: ar-EG");
         voice.startListening(recogniser);
+    }
+
+    /**
+     * One spoken order per sentence. The activity is recreated on a configuration change, and the
+     * harness extra came with the intent, so the same sentence ran twice and the second run killed
+     * the first one's picture mid-fetch. A sentence that ran in the last minute does not run again.
+     */
+    private boolean claimHarnessOrder(String spoken) {
+        android.content.SharedPreferences prefs = getSharedPreferences("world_news", MODE_PRIVATE);
+        long last = prefs.getLong("voice_order_last_at", 0L);
+        String previous = prefs.getString("voice_order_last_text", "");
+        long now = System.currentTimeMillis();
+        if (spoken.equals(previous) && now - last < 60000L) {
+            android.util.Log.i("WorldNewsEditor", "voice order: already ran this sentence, not again");
+            return false;
+        }
+        prefs.edit().putString("voice_order_last_text", spoken).putLong("voice_order_last_at", now).apply();
+        return true;
     }
 
     /**
