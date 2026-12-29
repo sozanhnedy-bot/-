@@ -3101,12 +3101,10 @@ public final class EditorActivity extends Activity {
                 int words = wordCount(sentence);
                 if (words <= budget && (best.isEmpty() || words < wordCount(best))) best = sentence;
             }
-            if (best.isEmpty()) {
-                for (String sentence : sentences) {
-                    if (best.isEmpty() || wordCount(sentence) < wordCount(best)) best = sentence;
-                }
-            }
-            return best;
+            if (!best.isEmpty()) return best;
+            // No sentence short enough: the hook is the opening of the first one, cut at a comma
+            // and closed, so it is still seven words and still a sentence.
+            return openClause(sentences.get(0), budget);
         }
         StringBuilder chosen = new StringBuilder();
         for (String sentence : sentences) {
@@ -3121,6 +3119,30 @@ public final class EditorActivity extends Activity {
             }
         }
         return chosen.toString();
+    }
+
+    /**
+     * The opening of a long sentence, cut at a comma so it still reads as a sentence, and closed.
+     * This is only used for the hook, which has seven words to work in.
+     */
+    private static String openClause(String sentence, int budget) {
+        if (sentence == null) return "";
+        String[] clauses = sentence.trim().split("\\s*،\\s*");
+        StringBuilder out = new StringBuilder();
+        for (String clause : clauses) {
+            int words = wordCount(clause);
+            if (out.length() == 0) {
+                if (words > budget) return trimWords(clause, budget) + ".";
+                out.append(clause);
+            } else if (wordCount(out.toString()) + words <= budget) {
+                out.append("، ").append(clause);
+            } else {
+                break;
+            }
+        }
+        String text = out.toString().trim();
+        if (text.isEmpty()) return "";
+        return text.replaceAll("[.،]+$", "") + ".";
     }
 
     /**
@@ -3182,9 +3204,16 @@ public final class EditorActivity extends Activity {
         StringBuilder out = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            if (c >= '0' && c <= '9') out.append((char) ('\u0660' + (c - '0')));
-            else if (c == '.') out.append('\u066B');
-            else out.append(c);
+            if (c >= '0' && c <= '9') {
+                out.append((char) ('\u0660' + (c - '0')));
+            } else if (c == '.' && i > 0 && i + 1 < text.length()
+                    && Character.isDigit(text.charAt(i - 1)) && Character.isDigit(text.charAt(i + 1))) {
+                // A decimal point inside a number: 5.0 becomes ٥٫٠. A full stop that ends a
+                // sentence stays a full stop.
+                out.append('\u066B');
+            } else {
+                out.append(c);
+            }
         }
         return out.toString();
     }
