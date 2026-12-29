@@ -216,6 +216,10 @@ if [ -z "$PROJECT" ]; then
   echo "::error::the order did not write a scene project for the editor"
   FAILED=1
 else
+  # The editor may already be open on the demo plan: a plain am start delivers the intent to that
+  # instance and the project never loads, so the app is stopped first.
+  adb shell am force-stop com.worldnews.newsapp || true
+  sleep 2
   adb shell "am start -W -n $EDITOR --es project '$PROJECT'" || true
   wait_activity SceneEditorActivity || FAILED=1
   sleep 8
