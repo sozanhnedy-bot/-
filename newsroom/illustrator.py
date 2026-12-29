@@ -2,9 +2,13 @@
 
 ترتيب المصادر ثابت:
 1) صورة مرخّصة موثّقة من ويكيميديا كومنز (ترخيص حر + اسم المصوّر + رابط الملف)؛
-2) لو مفيش، صورة تعبيرية محلية (تدرّج لوني وأشكال رمزية، بدون نص) بكابشن صادق؛
-3) لو حتى المحلية فشلت، الرسّام يسلّم صورة بديلة بسيطة ويتقدّم — مفيش توقف.
-Pollinations اتشال من المسار لأنه بيرجّع 402/rate limit وبيضيّع دورات على الفاضي.
+2) لو مفيش، **كارت عنوان** من تصميمنا: ١٢٠٠×٦٧٥، عنوان الخبر بخط عربي واضح على لون القسم،
+   واسم الموقع صغير في الركن — كل مقال بكارت مختلف لأن عنوانه مختلف؛
+3) لو الكارت فشل، الخبر ما ينشرش ويتسجل السبب. مفيش صورة عامة ومفيش خلفية متكررة.
+
+الخلفيات العامة (تدرّجات ودواير وصور AI مش مربوطة بالحدث) اتشالت: علاء شافها على الموقع
+وقال إن كل مقال بيطلع بخلفية ملهاش علاقة بالخبر ونفس الشكل بيتكرر على مقالات مختلفة.
+Pollinations اتشال قبل كده لأنه بيرجّع 402/rate limit.
 """
 from __future__ import annotations
 
@@ -233,6 +237,110 @@ def tidy_image(payload: bytes) -> bytes:
         return buffer.getvalue()
 
 
+# ألوان الأقسام: لون لكل قسم عشان الكارت يبان مختلف حسب نوع الخبر.
+CARD_FONT_PATH = common.ROOT / "assets" / "fonts" / "NotoSansArabic-Bold.ttf"
+CARD_COLORS = {
+    "politics": (18, 38, 78), "سياسة": (18, 38, 78),
+    "economy": (12, 62, 48), "اقتصاد": (12, 62, 48),
+    "sports": (82, 26, 26), "رياضة": (82, 26, 26),
+    "world": (26, 34, 62), "عالم": (26, 34, 62),
+    "arab": (52, 30, 70), "عرب": (52, 30, 70),
+}
+CARD_DEFAULT_COLOR = (22, 34, 58)
+CARD_ACCENT = (232, 179, 60)
+CARD_MAX_LINES = 4
+CARD_SITE_NAME = "عين الخبر"
+
+
+def _card_colour(category: str) -> tuple[int, int, int]:
+    text = str(category or "").strip()
+    return CARD_COLORS.get(text) or CARD_COLORS.get(text.lower()) or CARD_DEFAULT_COLOR
+
+
+def _wrap_rtl(draw, text: str, font, max_width: float) -> list[str]:
+    """تقسيم العنوان لسطور عند حدود الكلمات (مش في نص كلمة)."""
+    words = str(text or "").split()
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        if draw.textlength(candidate, font=font, direction="rtl") <= max_width or not current:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    return lines
+
+
+def draw_title_card(title: str, category: str = "") -> bytes:
+    """كارت عنوان ١٢٠٠×٦٧٥: عنوان الخبر بخط عربي واضح على لون القسم + اسم الموقع.
+
+    كل كارت مختلف لأن العنوان مختلف — وده اللي بيمنع تكرار الشكل بين المقالات.
+    """
+    import io
+
+    from PIL import Image, ImageDraw, ImageFont
+
+    if not CARD_FONT_PATH.exists():
+        raise RuntimeError(f"خط الكارت مش موجود: {CARD_FONT_PATH}")
+
+    base = _card_colour(category)
+    image = Image.new("RGB", (WIDTH, HEIGHT), base)
+    draw = ImageDraw.Draw(image, "RGBA")
+
+    # تدرّج هادي من لون القسم لغامق أكتر — خلفية مش مسطحة
+    for y in range(HEIGHT):
+        ratio = y / max(1, HEIGHT - 1)
+        shade = (int(base[0] * (1.15 - 0.45 * ratio)),
+                 int(base[1] * (1.15 - 0.45 * ratio)),
+                 int(base[2] * (1.15 - 0.45 * ratio)))
+        draw.line([(0, y), (WIDTH, y)], fill=shade)
+
+    # شريط لوني رفيع فوق وتحت
+    draw.rectangle([0, 0, WIDTH, 10], fill=CARD_ACCENT)
+    draw.rectangle([0, HEIGHT - 10, WIDTH, HEIGHT], fill=CARD_ACCENT)
+
+    margin = 72
+    text_width = WIDTH - 2 * margin
+
+    # اسم الموقع في الركن (صغير وهادي)
+    site_font = ImageFont.truetype(str(CARD_FONT_PATH), 26)
+    draw.text((WIDTH - margin, 42), CARD_SITE_NAME, font=site_font,
+              fill=(255, 255, 255, 150), direction="rtl", language="ar", anchor="ra")
+
+    # العنوان: أكبر حجم بيخلي العنوان في ٤ سطور بالكتير
+    chosen_size, chosen_lines = 0, []
+    for size in range(64, 35, -2):
+        font = ImageFont.truetype(str(CARD_FONT_PATH), size)
+        lines = _wrap_rtl(draw, title, font, text_width)
+        if len(lines) <= CARD_MAX_LINES:
+            chosen_size, chosen_lines = size, lines
+            break
+    if not chosen_lines:
+        chosen_size = 36
+        font = ImageFont.truetype(str(CARD_FONT_PATH), chosen_size)
+        lines = _wrap_rtl(draw, title, font, text_width)[:CARD_MAX_LINES]
+        # قص عند حد كلمة: نطوّل آخر سطر بثلاث نقط بدل ما نقطع نص كلمة
+        if lines:
+            lines[-1] = lines[-1].rstrip() + " …"
+        chosen_lines = lines
+
+    font = ImageFont.truetype(str(CARD_FONT_PATH), chosen_size)
+    line_height = int(chosen_size * 1.35)
+    total_height = line_height * len(chosen_lines)
+    y = (HEIGHT - total_height) // 2 + 6
+    for line in chosen_lines:
+        draw.text((WIDTH - margin, y), line, font=font, fill=(255, 255, 255),
+                  direction="rtl", language="ar", anchor="ra")
+        y += line_height
+
+    buffer = io.BytesIO()
+    image.save(buffer, "JPEG", quality=90)
+    return buffer.getvalue()
+
+
 def draw_local_fallback(prompt: str, seed: int) -> tuple[bytes, str]:
     """صورة تعبيرية محلية: تدرّج لوني وأشكال رمزية، بدون نص وبدون أي خدمة خارجية.
 
@@ -269,7 +377,11 @@ def draw_local_fallback(prompt: str, seed: int) -> tuple[bytes, str]:
 
 
 def draw(prompt: str, seed: int, title: str = "", category: str = "") -> tuple[bytes, str, dict]:
-    """الترتيب الثابت: كومنز (مرخّصة) → Gemini (لو متاح) → بديل محلي. مفيش Pollinations."""
+    """الترتيب الثابت: كومنز (مرخّصة) → كارت عنوان من تصميمنا. مفيش خلفيات عامة.
+
+    الكارت بيشتغل من غير أي خدمة خارجية، فمفيش خبر بيقف على صورة — ولو هو نفسه فشل،
+    بنرفع RobotError عشان الخبر ما ينشرش من غير صورة (بلوك في القالب ممنوع).
+    """
     candidate = find_commons_image(title or prompt, category)
     if candidate:
         downloaded = download_commons(candidate)
@@ -282,13 +394,14 @@ def draw(prompt: str, seed: int, title: str = "", category: str = "") -> tuple[b
                 "artist": candidate["artist"],
             }
     try:
-        payload, kind = draw_gemini(prompt)
-        return payload, kind, {"caption": CAPTION, "credit": CREDIT, "rights": common.RIGHTS_AI}
-    except Exception as exc:  # noqa: BLE001 - لو نموذج الصور مش متاح، البديل المحلي دايمًا موجود
-        print(f"[illustrator] Gemini للصور مش متاح ({type(exc).__name__})، بديل محلي", flush=True)
-    payload, kind = draw_local_fallback(prompt, seed)
-    return payload, kind, {"caption": FALLBACK_CAPTION, "credit": FALLBACK_CREDIT,
-                           "rights": common.RIGHTS_LOCAL_FALLBACK}
+        payload = draw_title_card(title, category)
+    except Exception as exc:  # noqa: BLE001 - مفيش صورة = مفيش نشر
+        raise common.RobotError(
+            f"تعذّر توليد كارت العنوان ({type(exc).__name__}: {str(exc)[:160]})، "
+            "والخبر ما ينشرش من غير صورة.", target_stage=common.STAGE_ILLUSTRATOR) from exc
+    caption = "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر."
+    return payload, "jpg", {"caption": caption, "credit": "الصورة: تصميم الموقع",
+                            "rights": common.RIGHTS_OURS}
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -316,7 +429,8 @@ def handler(queue: dict, item: dict | None) -> None:
     common.IMAGE_DIR.mkdir(parents=True, exist_ok=True)
     # صورة كومنز مش إنتاجنا: بتتحفظ باسم commons- عشان تفضل مميزة عن المولّد،
     # والمحرر بيقبلها بشرط وجود الترخيص والمؤلف ورابط الصفحة.
-    stem = "commons" if str(meta.get("rights") or "") == "commons" else "gen"
+    rights = str(meta.get("rights") or "")
+    stem = "commons" if rights == "commons" else ("card" if rights == common.RIGHTS_OURS else "gen")
     relative = f"assets/news-images/{stem}-{item['request_id'].lower()}.{kind}"
     destination = common.ROOT / relative
     destination.write_bytes(payload)
@@ -340,7 +454,9 @@ def handler(queue: dict, item: dict | None) -> None:
         "generated_at": common.iso(),
     }
     common.advance(item, "illustrator", common.STAGE_EDITOR,
-                   f"الرسّام ولّد صورة الغلاف ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT}) بدون نص داخلها.")
+                   (f"غلاف المقال: كارت عنوان ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT}) "
+                    "بعنوان الخبر نفسه." if rights == common.RIGHTS_OURS else
+                    f"الرسّام جهّز صورة الغلاف ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT})."))
     common.save_queue(queue)
     common.git_commit(["newsroom/queue.json", relative], f"newsroom: رسم صورة {item['request_id']}")
     print(json.dumps({"request_id": item["request_id"], "image": relative, "bytes": len(payload)},
