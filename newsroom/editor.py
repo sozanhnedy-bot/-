@@ -332,6 +332,47 @@ def _ar_value(word: str) -> int | None:
     return None
 
 
+# الأعداد الترتيبية: «السادسة عشرة» في «المرتبة السادسة عشرة» ترتيب مش ١٦ حاجة،
+# و«الثالثة عصرًا» وقت مش عدد. العربي بيكتب الترتيب بالحروف، وتحويله لأرقام بيبقى غلط
+# وبيوقف مقالات سليمة. القاعدة: الترتيبي ما يتحاسبش، والعددي يتحاسب.
+MONTH_WORDS = {"يناير", "فبراير", "مارس", "ابريل", "أبريل", "مايو", "يونيو", "يوليو",
+               "اغسطس", "أغسطس", "سبتمبر", "اكتوبر", "أكتوبر", "نوفمبر", "ديسمبر"}
+CARDINAL_CUES = {"سن", "سنين", "عمر", "أكثر", "اكتر", "أقل", "اقل", "نحو", "حوالي",
+                 "فوق", "تحت", "بلغ", "بلغت", "سجل", "سجلت", "قرابة"}
+
+
+def _ordinal_word(token: str) -> bool:
+    """كلمة عدد ترتيبي (السادسة، الحادية، العاشرة) مش عددي (ستة، خمسة، عشرة)."""
+    base = _ar_clean(token)
+    candidates = [base]
+    if base.startswith("و") and len(base) > 2:
+        candidates.append(base[1:])
+    for candidate in list(candidates):
+        if candidate.startswith("ال") and len(candidate) > 3:
+            candidates.append(candidate[2:])
+    for candidate in candidates:
+        if candidate in AR_ORDINALS and candidate not in AR_UNITS \
+                and candidate not in AR_TENS and candidate not in AR_HUNDREDS:
+            return True
+    return False
+
+
+def _cardinal_context(tokens: list[str], index: int) -> bool:
+    """«فوق سن الخامسة والستين» عددي رغم إن الصيغة صيغة ترتيب."""
+    window = [_ar_clean(token) for token in tokens[max(0, index - 3):index]]
+    return any(word in CARDINAL_CUES for word in window)
+
+
+def _date_context(tokens: list[str], cursor: int) -> int:
+    """لو العدد جزء من تاريخ («العشرين من الشهر»، «خمسة يناير») نرجّع عدد الكلمات اللي تتخطى."""
+    after = [_ar_clean(token) for token in tokens[cursor:cursor + 2]]
+    if len(after) >= 2 and after[0] == "من" and after[1] in {"الشهر", "الشهرالجاري"}:
+        return 2
+    if after and after[0] in MONTH_WORDS:
+        return 1
+    return 0
+
+
 def written_numbers(text: str) -> dict[int, str]:
     """الأعداد المكتوبة بالحروف في نص: {القيمة: أول صيغة ظهرت بها}.
 
@@ -364,6 +405,22 @@ def written_numbers(text: str) -> dict[int, str]:
             total += nxt
             phrase += " " + tokens[cursor]
             cursor += 1
+        if _ordinal_word(tokens[index]) and not _cardinal_context(tokens, index):
+            # ترتيب: «السادسة عشرة» / «الحادية والعشرين» — ما يتحوّلش لرقم، و«عشر»
+            # اللي بعدها جزء من التركيب مش عدد لوحده.
+            if cursor < len(tokens) and _ar_clean(tokens[cursor]) in {"عشر", "عشرة"}:
+                cursor += 1
+            index = cursor
+            continue
+        skipped = _date_context(tokens, cursor)
+        if skipped:
+            # تاريخ بالحروف: «العشرين من الشهر» / «خمسة يناير» — مش عدد يتطابق مع المصدر.
+            index = cursor + skipped
+            continue
+        if _ar_clean(phrase) in {"عشر", "عشرة"}:
+            # «عشر» لوحدها قطعة من تركيب («الثاني عشر»)، مش عدد قائم بذاته.
+            index = cursor
+            continue
         if not (phrase.startswith("و") and cursor == index + 1):
             found.setdefault(total, phrase)
         index = cursor

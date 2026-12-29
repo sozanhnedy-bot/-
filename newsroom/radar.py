@@ -261,6 +261,24 @@ def trend_sources(trend: dict, entries: list[dict]) -> list[dict]:
     return picked
 
 
+# معاينات المباريات مش مقالات: كل المواقع بتكتب نفس الموعد والملعب والقناة، والسايت
+# لسه قدام أدسنس، وده بالظبط المحتوى المنسوخ اللي بيوقّف القبول. لو رجعت بعدين ترجع
+# فورمة «بطاقة مباراة» قصيرة، مش مقال.
+PREVIEW_MARKERS = ("موعد مباراة", "موعد لقاء", "القنوات الناقلة", "بث مباشر",
+                   "كيف تشاهد", "طريقة مشاهدة", "التشكيل المتوقع", "التشكيل الرسمي",
+                   "موعد المواجهة", "توقيت مباراة")
+
+
+def match_preview(*titles: object) -> str | None:
+    """يرجّع العلامة اللي خلّت الخبر معاينة مباراة، أو None."""
+    for title in titles:
+        text = str(title or "")
+        for marker in PREVIEW_MARKERS:
+            if marker in text:
+                return marker
+    return None
+
+
 def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
     trends = all_trends()
     print(f"[radar] ترندات: {len(trends)}", flush=True)
@@ -304,6 +322,14 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
             continue
         if sensitive(trend["title"]) and len(major) < 2:
             print(f"[radar] ترند حسّاس بدون مصدرين كبار: {trend['title']}", flush=True)
+            continue
+        preview = match_preview(trend["title"], *[source.get("summary") for source in sources])
+        if preview:
+            print(f"[radar] معاينة مباراة («{preview}») — مش بتتحوّل لمقال: {trend['title']}",
+                  flush=True)
+            common.log_run(queue, "radar", "skipped_preview",
+                           f"معاينة مباراة («{preview}») اتخطّت: {trend['title']}")
+            common.save_queue(queue)
             continue
         matched = next((item for item in entries if trend["title"] in item["title"]), None)
         return {
