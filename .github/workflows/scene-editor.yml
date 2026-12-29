@@ -1,4 +1,4 @@
-# Run 4: TextPaint for the strip titles (the build rejected Paint), card shape, drag slop.
+# Run 5: strip titles right aligned inside their card, and the editor opened on a real order.
 # Run 30 bump: layout fill and the red mark clamped inside the picture.
 name: Scene editor, driven by real touches
 
@@ -202,7 +202,7 @@ jobs:
         if: always()
         run: |
           mkdir -p docs/screenshots
-          for f in shot-scene-editor-*.png scene-editor-first-scene.png scene-editor-report.txt; do
+          for f in shot-scene-editor-*.png scene-editor-first-scene.png scene-editor-real-frame.png scene-editor-report.txt; do
             [ -s "$f" ] && cp "$f" "docs/screenshots/${f#shot-}" || true
           done
           git config user.name screenshot-bot
@@ -239,6 +239,7 @@ jobs:
           path: |
             shot-*.png
             scene-editor-first-scene.png
+            scene-editor-real-frame.png
             /tmp/scene-editor-report.txt
           if-no-files-found: warn
           retention-days: 30
