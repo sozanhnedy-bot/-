@@ -3109,6 +3109,50 @@ public final class EditorActivity extends Activity {
     }
 
     /**
+     * A sentence over the skill's twenty words is split at the comma nearest its middle, and the
+     * second half gets its own full stop. The model ran to twenty-two words twice; a comma is where
+     * an Arabic sentence is meant to break, so the meaning survives and the rule holds.
+     */
+    private static String splitLongSentences(String body, int limit) {
+        if (body == null || body.isEmpty()) return "";
+        StringBuilder out = new StringBuilder();
+        String[] sentences = body.split("(?<=[.؟!])");
+        for (String sentence : sentences) {
+            String piece = sentence.trim();
+            if (piece.isEmpty()) continue;
+            while (wordCount(piece) > limit) {
+                String[] words = piece.split("\\s+");
+                int best = -1;
+                int middle = words.length / 2;
+                for (int i = 3; i < words.length - 3; i++) {
+                    if (!words[i].endsWith("،")) continue;
+                    if (best < 0 || Math.abs(i - middle) < Math.abs(best - middle)) best = i;
+                }
+                if (best < 0) break;
+                StringBuilder first = new StringBuilder();
+                StringBuilder second = new StringBuilder();
+                for (int i = 0; i < words.length; i++) {
+                    if (i <= best) {
+                        if (first.length() > 0) first.append(' ');
+                        first.append(i == best ? words[i].replaceAll("،$", ".") : words[i]);
+                    } else {
+                        if (second.length() > 0) second.append(' ');
+                        second.append(words[i]);
+                    }
+                }
+                if (out.length() > 0) out.append(' ');
+                out.append(first);
+                piece = second.toString().trim();
+                if (wordCount(piece) <= limit) break;
+            }
+            if (piece.isEmpty()) continue;
+            if (out.length() > 0) out.append(' ');
+            out.append(piece);
+        }
+        return out.toString();
+    }
+
+    /**
      * The four parts of the model's answer, split wherever the labels appear: the model often puts
      * «العنوان:» and «النص:» on one line, and reading line by line then swallowed the label into
      * the headline and repeated the caption and the hashtags inside the body.
@@ -3151,6 +3195,7 @@ public final class EditorActivity extends Activity {
         if (body == null) return "";
         String text = body.replace("—", "،").replace(" - ", "، ");
         text = cleanPostLine(text);
+        text = splitLongSentences(text, 20);
         StringBuilder out = new StringBuilder();
         for (String paragraph : text.split("\n")) {
             String clean = paragraph.trim();
