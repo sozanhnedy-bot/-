@@ -7,11 +7,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4180
-WaitTime: 4190
+TotalTime: 4876
+WaitTime: 4883
 Complete
 in front: EditorActivity
-captured shot-video-order-1-plan.png on attempt 1 (207264 bytes)
+captured shot-video-order-1-plan.png on attempt 1 (206996 bytes)
 --- what the chat answered ---
 ✕
 ⋮
@@ -23,6 +23,8 @@ captured shot-video-order-1-plan.png on attempt 1 (207264 bytes)
 نص
 صوت
 تأثيرات
+الكارت
+5.0ث
 +
 ‹
 الكارت
@@ -56,107 +58,90 @@ captured shot-video-order-1-plan.png on attempt 1 (207264 bytes)
 
 المحرر: ظبط التايم لاين — 7 مشهد، حوالي 28 ثانية (من غير تعليق صوتي). ببدأ الرندر…
 اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-ابعت
-🎤 اتكلم
-12-29 01:04:50.172  3731  3731 I WorldNewsEditor: chat order: اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-12-29 01:04:53.166  3731  3981 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
-12-29 01:04:53.167  3731  3981 I WorldNewsEditor: video order: station plan scenes=7 topic="وثائقي بكولاج بداية التكنولوجيا: أدوات ح"
-12-29 01:04:53.171  3731  3731 I WorldNewsEditor: video script ready: scenes=7 seconds=30
-12-29 01:05:12.570  3731  4204 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
-12-29 01:05:12.680  3731  3731 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
+12-29 01:47:15.808  3555  3555 I WorldNewsEditor: chat order: اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
+12-29 01:47:18.830  3555  3731 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
+12-29 01:47:18.831  3555  3731 I WorldNewsEditor: video order: station plan scenes=7 topic="وثائقي بكولاج بداية التكنولوجيا: أدوات ح"
+12-29 01:47:18.837  3555  3555 I WorldNewsEditor: video script ready: scenes=7 seconds=30
+12-29 01:47:32.339  3555  3952 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
+12-29 01:47:32.857  3555  3555 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
 no scene frame yet (attempt 6, size 54, magic 7275)
-12-29 01:04:53.171  3731  3731 I WorldNewsEditor: video script ready: scenes=7 seconds=30
-12-29 01:05:12.680  3731  3731 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
-12-29 01:05:38.666  3731  4710 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
-12-29 01:05:55.880  3731  4710 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 01:47:18.837  3555  3555 I WorldNewsEditor: video script ready: scenes=7 seconds=30
+12-29 01:47:32.857  3555  3555 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
+12-29 01:48:05.110  3555  4668 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
+12-29 01:48:22.931  3555  4668 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
 no scene frame yet (attempt 12, size 54, magic 7275)
-12-29 01:05:55.880  3731  4710 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-12-29 01:06:10.304  3731  4710 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 01:48:22.931  3555  4668 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 01:48:33.808  3555  4668 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
+12-29 01:48:44.066  3555  4668 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 01:48:56.679  3555  4668 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
 no scene frame yet (attempt 18, size 54, magic 7275)
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 01:06:44.816  3731  4710 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 01:06:52.630  3731  4710 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+12-29 01:48:44.066  3555  4668 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 01:48:56.679  3555  4668 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 01:49:06.047  3555  4668 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 01:49:16.542  3555  4668 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
 no scene frame yet (attempt 24, size 54, magic 7275)
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 01:06:44.816  3731  4710 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 01:06:52.630  3731  4710 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+12-29 01:48:44.066  3555  4668 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 01:48:56.679  3555  4668 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 01:49:06.047  3555  4668 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 01:49:16.542  3555  4668 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
 no scene frame yet (attempt 30, size 54, magic 7275)
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 01:06:44.816  3731  4710 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 01:06:52.630  3731  4710 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+12-29 01:48:44.066  3555  4668 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 01:48:56.679  3555  4668 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 01:49:06.047  3555  4668 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 01:49:16.542  3555  4668 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
 no scene frame yet (attempt 36, size 54, magic 7275)
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 01:06:44.816  3731  4710 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 01:06:52.630  3731  4710 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-still waiting after 60s
-
-تمام. بجيب صور المشاهد وأرندر…
-
-المحرر: ظبط التايم لاين — 7 مشهد، حوالي 28 ثانية (من غير تعليق صوتي). ببدأ الرندر…
-اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-ابعت
-🎤 اتكلم
-بصمة البناء: 079abf0 · 2026-12-29T01:02:04Z · اتحطت: 29/12 01:04
-12-29 01:05:55.880  3731  4710 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-12-29 01:06:10.304  3731  4710 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 01:06:44.816  3731  4710 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 01:06:52.630  3731  4710 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-the export appeared on attempt 7 (about 70s): /sdcard/Movies/World News/world-news-1798506312693.mp4
+12-29 01:48:44.066  3555  4668 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 01:48:56.679  3555  4668 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 01:49:06.047  3555  4668 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 01:49:16.542  3555  4668 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+the export appeared on attempt 6 (about 60s): /sdcard/Movies/World News/world-news-1798508852913.mp4
 --- what the file is ---
 codec_name=h264
 width=1080
 height=1920
 nb_frames=840
 duration=28.000000
-size=15090920
+size=13137748
 --- black stretches (0.5s or longer) ---
 duration: 28.000000
-published video-order-frame-1.png at 2.3333333333333335s (971510 bytes)
-published video-order-frame-2.png at 7.0s (1075669 bytes)
-published video-order-frame-3.png at 11.666666666666666s (1114334 bytes)
-published video-order-frame-4.png at 16.333333333333332s (1109401 bytes)
-published video-order-frame-5.png at 21.0s (756473 bytes)
-published video-order-frame-6.png at 25.666666666666668s (1207801 bytes)
+published video-order-frame-1.png at 2.3333333333333335s (910975 bytes)
+published video-order-frame-2.png at 7.0s (1149864 bytes)
+published video-order-frame-3.png at 11.666666666666666s (1946792 bytes)
+published video-order-frame-4.png at 16.333333333333332s (1202240 bytes)
+published video-order-frame-5.png at 21.0s (880585 bytes)
+published video-order-frame-6.png at 25.666666666666668s (1360106 bytes)
 frames pulled: 6, distinct: 6
 --- what the file is on the device ---
-/sdcard/Movies/World News/world-news-1798506312693.mp4
+/sdcard/Movies/World News/world-news-1798508852913.mp4
 --- the app's own last words ---
-12-29 01:05:12.685  3731  3731 I WorldNewsEditor: motion preset unavailable, using the built-in numbers: catalog-motion.json
-12-29 01:05:12.693  3731  3731 I WorldNewsEditor: جارٍ التصدير… 0%
-12-29 01:05:12.706  3731  3731 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 01:05:12.708  3731  3731 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=9419 totalMs=35000 stepMs=1000 contentPx=9166 halfPanelPx=453
-12-29 01:05:13.449  3731  3731 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 01:05:13.462  3731  3731 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:29.986  3731  3731 I WorldNewsEditor: timeline clip 7: startPx=7599 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:30.788  3731  3731 I WorldNewsEditor: timeline clip 8: startPx=8790 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=9874
-12-29 01:05:30.883  3731  3731 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-29 01:05:31.165  3731  3731 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 01:05:31.166  3731  3731 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=10137 totalMs=38000 stepMs=1000 contentPx=9874 halfPanelPx=453
-12-29 01:05:31.469  3731  3731 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
-12-29 01:05:31.475  3731  3731 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-29 01:05:31.484  3731  3731 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 01:05:32.671  3731  3731 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 01:05:38.666  3731  4710 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
-12-29 01:05:55.880  3731  4710 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-12-29 01:06:10.304  3731  4710 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
-12-29 01:06:20.939  3731  4710 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 01:06:31.097  3731  4710 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 01:06:44.816  3731  4710 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 01:06:52.630  3731  4710 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-12-29 01:09:56.793  3731  4710 I WorldNewsEditor: animated export done: world-news-1798506312693.mp4 15090920 bytes preset=catalog-restrained
-12-29 01:09:56.915  3731  3731 I WorldNewsEditor: تم التصدير وحفظته في الاستوديو، في مجلد World News.
+12-29 01:47:32.858  3555  3555 I WorldNewsEditor: motion preset unavailable, using the built-in numbers: catalog-motion.json
+12-29 01:47:32.913  3555  3555 I WorldNewsEditor: جارٍ التصدير… 0%
+12-29 01:47:32.917  3555  3555 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 01:47:32.918  3555  3555 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=9419 totalMs=35000 stepMs=1000 contentPx=9166 halfPanelPx=453
+12-29 01:47:33.642  3555  3555 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 01:47:33.647  3555  3555 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 01:48:00.370  3555  3555 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:00.370  3555  3555 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:00.370  3555  3555 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:00.371  3555  3555 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:00.372  3555  3555 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:00.372  3555  3555 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:00.372  3555  3555 I WorldNewsEditor: timeline clip 7: startPx=7599 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:01.158  3555  3555 I WorldNewsEditor: timeline clip 8: startPx=8790 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=9874
+12-29 01:48:01.225  3555  3555 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-29 01:48:01.491  3555  3555 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 01:48:01.492  3555  3555 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=10137 totalMs=38000 stepMs=1000 contentPx=9874 halfPanelPx=453
+12-29 01:48:01.625  3555  3555 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
+12-29 01:48:01.625  3555  3555 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-29 01:48:01.626  3555  3555 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 01:48:01.994  3555  3555 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 01:48:05.110  3555  4668 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
+12-29 01:48:22.931  3555  4668 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 01:48:33.808  3555  4668 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
+12-29 01:48:44.066  3555  4668 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 01:48:56.679  3555  4668 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 01:49:06.047  3555  4668 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 01:49:16.542  3555  4668 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+12-29 01:52:11.917  3555  4668 I WorldNewsEditor: animated export done: world-news-1798508852913.mp4 13137748 bytes preset=catalog-restrained
+12-29 01:52:12.048  3555  3555 I WorldNewsEditor: تم التصدير وحفظته في الاستوديو، في مجلد World News.
 the order produced a file and its frames are published
