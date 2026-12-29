@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:20:56Z",
+  "updated_at": "2026-12-29T08:20:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6167,8 +6167,8 @@
     {
       "request_id": "NR-20261229-0002",
       "created_at": "2026-12-29T08:20:53Z",
-      "updated_at": "2026-12-29T08:20:53Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T08:20:57Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -6220,18 +6220,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «تكافل الراجحي» (ترتيب 1 في google_trends_sa، ظهر 2026-12-29T07:40:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-29T08:20:57Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-29T08:20:57Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T05:51:26Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261228-0003 (المرحلة editor).",
-      "request_id": "NR-20261228-0003"
-    },
     {
       "at": "2026-12-28T05:51:30Z",
       "robot": "editor",
@@ -7579,6 +7579,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-29T08:20:57Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261229-0002 (المرحلة writer).",
+      "request_id": "NR-20261229-0002"
     }
   ]
 }
