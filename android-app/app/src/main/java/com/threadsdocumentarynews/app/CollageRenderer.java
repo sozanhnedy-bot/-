@@ -128,16 +128,33 @@ public final class CollageRenderer {
         float cardIn = powerOut(clamp((t - 0.40f) / 0.5f), 3f);
         if (blank(scene.line1) && !blank(scene.credit)) scene.line1 = scene.credit;
         if (cardIn > 0f && (!blank(scene.line1) || !blank(scene.line2))) {
-            // The card hangs off the print's bottom edge by a quarter of its own height: it reads as
-            // pinned on top of the print, not dropped across the middle of the picture.
-            float lineSize = h * 0.026f;
-            int lines = blank(scene.line2) ? 1 : 2;
-            float pad = lineSize * 0.9f;
-            float cardH = lines * lineSize * 1.75f + pad * 2f;
-            float cardW = w * 0.66f;
+            // The card is measured from its own text: a fixed height cut the second line in half.
+            float lineSize = h * 0.025f;
+            TextPaint cardPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+            cardPaint.setColor(INK);
+            cardPaint.setTextSize(lineSize);
+            cardPaint.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
+            float textWidth = w * 0.56f;
+            java.util.List<StaticLayout> lines = new java.util.ArrayList<>();
+            for (String line : new String[]{scene.line1, scene.line2}) {
+                if (blank(line)) continue;
+                lines.add(StaticLayout.Builder
+                        .obtain(line, 0, line.length(), cardPaint, (int) textWidth)
+                        .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                        .setMaxLines(2)
+                        .setLineSpacing(lineSize * 0.30f, 1f)
+                        .setIncludePad(false)
+                        .build());
+            }
+            float textHeight = 0f;
+            for (StaticLayout layout : lines) textHeight += layout.getHeight();
+            float pad = lineSize * 1.05f;
+            float cardH = textHeight + pad * 2f;
+            float cardW = textWidth + pad * 2.4f;
             float cardTop = print.bottom - cardH * 0.25f;
             RectF card = new RectF(w * 0.94f - cardW, cardTop, w * 0.94f, cardTop + cardH);
-            drawNoteCard(canvas, card, -1.4f, (1f - cardIn) * h * 0.04f, scene, w, h, rng, cardIn);
+            drawNoteCard(canvas, card, -1.4f, (1f - cardIn) * h * 0.04f, lines, cardPaint,
+                    rng, cardIn);
         }
 
         // The red annotation draws itself stroke by stroke.
@@ -269,8 +286,8 @@ public final class CollageRenderer {
         canvas.restore();
     }
 
-    private static void drawNoteCard(Canvas canvas, RectF box, float tilt, float lift, Scene scene,
-            float w, float h, Random rng, float alpha) {
+    private static void drawNoteCard(Canvas canvas, RectF box, float tilt, float lift,
+            java.util.List<StaticLayout> lines, TextPaint text, Random rng, float alpha) {
         canvas.save();
         canvas.rotate(tilt, box.centerX(), box.centerY());
         canvas.translate(0, lift);
@@ -278,28 +295,23 @@ public final class CollageRenderer {
         paint.setColor(PAPER);
         paint.setAlpha((int) (255 * alpha));
         canvas.drawPath(tornPath(box.left, box.top, box.right, box.bottom, rng, box.width() * 0.012f), paint);
-        TextPaint text = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-        text.setColor(INK);
-        text.setTextSize(h * 0.026f);
-        text.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.BOLD));
         text.setAlpha((int) (255 * alpha));
         float pad = box.width() * 0.06f;
-        float y = box.top + box.height() * 0.22f;
-        for (String line : new String[]{scene.line1, scene.line2}) {
-            if (blank(line)) continue;
-            StaticLayout layout = StaticLayout.Builder
-                    .obtain(line, 0, line.length(), text, (int) (box.width() - pad * 2f))
-                    .setAlignment(Layout.Alignment.ALIGN_CENTER)
-                    .setMaxLines(1)
-                    .setIncludePad(false)
-                    .build();
+        float y = box.top + (box.height() - totalHeight(lines)) / 2f;
+        for (StaticLayout layout : lines) {
             canvas.save();
             canvas.translate(box.left + pad, y);
             layout.draw(canvas);
             canvas.restore();
-            y += box.height() * 0.40f;
+            y += layout.getHeight();
         }
         canvas.restore();
+    }
+
+    private static float totalHeight(java.util.List<StaticLayout> lines) {
+        float height = 0f;
+        for (StaticLayout layout : lines) height += layout.getHeight();
+        return height;
     }
 
     private static void drawTape(Canvas canvas, float x, float y, float tw, float th, float tilt) {
