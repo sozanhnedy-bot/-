@@ -3,6 +3,7 @@
 الحادثة (٢٨ ديسمبر): جولة نادت ٢٥ دقيقة مستنية نافذة الرادار، الخطوة سقفها ٢٠
 دقيقة، فضربت السقف واتحسبت فشل — تشغيل كامل اتحرق على لا شيء.
 """
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -12,6 +13,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from newsroom import coordinator  # noqa: E402
+
+def setUpModule():
+    """CI بيشغّل الاختبارات جوه run مبدوء بـpush، فالمنسّق بيفتكر إن كوميت الطابور
+    ولّع الجولة الجاية وبيسيب الـdispatch. الاختبارات دي بتتحقق من طلب الجولة نفسه،
+    فبنشيل المتغير عشان النتيجة تبقى واحدة على أي جهاز."""
+    os.environ.pop("GITHUB_EVENT_NAME", None)
 
 
 class IdleRoundTests(unittest.TestCase):

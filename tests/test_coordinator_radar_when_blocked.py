@@ -3,6 +3,7 @@
 الحادثة (٢٨ ديسمبر): بعد ما اترمت NR-20261228-0006 وبقيت 0005 blocked لساعات،
 الجولة كانت بترجع 0 من غير ما تشغّل الرادار، فالموقع ما نزّلش خبر لحد الـcron (٣ ساعات).
 """
+import os
 import sys
 import unittest
 from datetime import timedelta
@@ -13,6 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from newsroom import common, coordinator  # noqa: E402
+
+def setUpModule():
+    """CI بيشغّل الاختبارات جوه run مبدوء بـpush، فالمنسّق بيفتكر إن كوميت الطابور
+    ولّع الجولة الجاية وبيسيب الـdispatch. الاختبارات دي بتتحقق من طلب الجولة نفسه،
+    فبنشيل المتغير عشان النتيجة تبقى واحدة على أي جهاز."""
+    os.environ.pop("GITHUB_EVENT_NAME", None)
 
 
 def blocked_queue(minutes_ahead, radar_minutes_ago=None):

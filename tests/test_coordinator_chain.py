@@ -5,6 +5,7 @@
 blocked بموعد بعد ٦ ساعات، فما بقاش فيه شغل مستحق، والجولة خرجت من غير ما تطلب اللي
 بعدها. الاختبارات دي بتمنع رجوع الحالتين.
 """
+import os
 import sys
 import unittest
 from datetime import timedelta
@@ -16,6 +17,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from newsroom import common, coordinator  # noqa: E402
+
+def setUpModule():
+    """CI بيشغّل الاختبارات جوه run مبدوء بـpush، فالمنسّق بيفتكر إن كوميت الطابور
+    ولّع الجولة الجاية وبيسيب الـdispatch. الاختبارات دي بتتحقق من طلب الجولة نفسه،
+    فبنشيل المتغير عشان النتيجة تبقى واحدة على أي جهاز."""
+    os.environ.pop("GITHUB_EVENT_NAME", None)
 
 
 def blocked_item(hours_ahead: float, attempts: dict | None = None) -> dict:

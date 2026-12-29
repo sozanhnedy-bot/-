@@ -3,6 +3,7 @@
 الحادثة (٢٨ ديسمبر): NR-20261228-0005 رجع للكاتب بـnext_attempt_at بعد دقيقتين،
 الجولة خلصت وما طلبتش جولة جديدة، والشغلانة قعدت مستحقة ومحدش لقطها لحد الـcron (٣ ساعات).
 """
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -12,6 +13,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from newsroom import coordinator, common  # noqa: E402
+
+def setUpModule():
+    """CI بيشغّل الاختبارات جوه run مبدوء بـpush، فالمنسّق بيفتكر إن كوميت الطابور
+    ولّع الجولة الجاية وبيسيب الـdispatch. الاختبارات دي بتتحقق من طلب الجولة نفسه،
+    فبنشيل المتغير عشان النتيجة تبقى واحدة على أي جهاز."""
+    os.environ.pop("GITHUB_EVENT_NAME", None)
 
 
 def queue_with(next_in_seconds, state=common.STATE_QUEUED):
