@@ -7796,13 +7796,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T10:58:17Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261229-0003"
-    },
-    {
       "at": "2026-12-29T10:58:20Z",
       "robot": "writer",
       "status": "step_end",
@@ -9126,6 +9119,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-29T22:58:57Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
