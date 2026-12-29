@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:00:11Z",
+  "updated_at": "2026-12-29T18:21:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7060,13 +7060,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:25:58Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261229-0001 (المرحلة editor).",
-      "request_id": "NR-20261229-0001"
-    },
-    {
       "at": "2026-12-29T06:25:59Z",
       "robot": "editor",
       "status": "step_failed",
@@ -8407,6 +8400,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: * branch            main       -> FETCH_HEAD · Current branch main is up to date. · To https://github.com/sozanhnedy-bot/- · 8d8d43e..43306b2  HEAD -> main · [git] pushed: newsroom: طلب جولة جديدة · [coordinator] طلب الجولة الجاية بعد 600 ثانية: تم"
+    },
+    {
+      "at": "2026-12-29T18:21:35Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
     }
   ]
 }
