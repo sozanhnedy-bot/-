@@ -2121,7 +2121,10 @@ public final class EditorActivity extends Activity {
     /** Waits for the order's own answer, then speaks it and listens again. */
     private void awaitCallAnswer() {
         if (!callActive) return;
-        boolean arrived = !lastAnswerText.equals(callAnswerBefore);
+        // «بكتب البوست…» is the order saying it started, not the answer: every working line ends
+        // with an ellipsis, and the result does not.
+        String candidate = lastAnswerText == null ? "" : lastAnswerText;
+        boolean arrived = !candidate.equals(callAnswerBefore) && !candidate.endsWith("…");
         boolean timedOut = System.currentTimeMillis() > callAnswerDeadline;
         if (!arrived && !timedOut) {
             later(this::awaitCallAnswer, 900);
