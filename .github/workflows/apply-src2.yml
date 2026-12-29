@@ -1,0 +1,67 @@
+name: Apply the chat source files (v2)
+
+# Writes the source files and the two capture scripts from data/chatv4. The two workflow files are
+# uploaded from the browser: a push made with the workflow token may not create files under
+# .github/workflows.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src2.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write, commit and push until it lands
+        run: |
+          set -uo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          TEST=android-app/app/src/test/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          P=data/chatv4
+          write_all() {
+            base64 -d $P/ChatState.java.b64 > "$MAIN/ChatState.java"
+            base64 -d $P/ChatAgent.kt.b64 > "$MAIN/ChatAgent.kt"
+            base64 -d $P/ChatRouter.kt.b64 > "$MAIN/ChatRouter.kt"
+            base64 -d $P/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+            base64 -d $P/TemplateSceneRenderer.java.b64 > "$MAIN/TemplateSceneRenderer.java"
+            base64 -d $P/HarnessDoor.java.b64 > "$DEBUG/HarnessDoor.java"
+            base64 -d $P/ChatStateTest.java.b64 > "$TEST/ChatStateTest.java"
+            base64 -d $P/capture_chat_thread.sh.b64 > .github/scripts/capture_chat_thread.sh
+            base64 -d $P/capture_template_order.sh.b64 > .github/scripts/capture_template_order.sh
+            chmod +x .github/scripts/capture_chat_thread.sh .github/scripts/capture_template_order.sh
+          }
+          git config user.name "chat-rewrite"
+          git config user.email "actions@github.com"
+          for attempt in $(seq 1 8); do
+            echo "--- attempt $attempt ---"
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            write_all || { echo "::error::payload missing"; exit 1; }
+            grep -q 'nothing runs (hint=' "$MAIN/EditorActivity.java" || { echo "::error::conversation default not in place"; exit 1; }
+            grep -q 'realPhotos' "$MAIN/EditorActivity.java" || { echo "::error::the image accounting is not in place"; exit 1; }
+            grep -q 'fun stockQueries' "$MAIN/ChatRouter.kt" || { echo "::error::the archive queries are not in place"; exit 1; }
+            git add -A
+            git commit -m "Chat: conversation is the default, and a video without photos says so" >/dev/null || true
+            if git push origin HEAD:skills-auto; then
+              echo "pushed on attempt $attempt"
+              git log --oneline -1
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::could not push after eight attempts"
+          exit 1
