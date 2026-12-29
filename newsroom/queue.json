@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:07:51Z",
+  "updated_at": "2026-12-29T21:07:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,8 +7417,8 @@
     {
       "request_id": "NR-20261229-0009",
       "created_at": "2026-12-29T21:05:49Z",
-      "updated_at": "2026-12-29T21:07:48Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T21:07:53Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -7509,20 +7509,19 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027» (346 كلمة، 2 مصادر)."
+        },
+        {
+          "at": "2026-12-29T21:07:53Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T21:07:33Z",
+      "started_at": "2026-12-29T21:07:53Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T08:20:44Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261228-0008 في 6 ثانية (كود 0).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T08:20:45Z",
       "robot": "editor",
@@ -8850,6 +8849,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261229-0009 في 18 ثانية (كود 0).",
+      "request_id": "NR-20261229-0009"
+    },
+    {
+      "at": "2026-12-29T21:07:53Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261229-0009 (المرحلة illustrator).",
       "request_id": "NR-20261229-0009"
     }
   ]
