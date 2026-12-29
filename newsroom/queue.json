@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:56:12Z",
+  "updated_at": "2026-12-29T01:56:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5528,9 +5528,9 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T01:56:12Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T01:56:16Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -5601,7 +5601,7 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261228-0008.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0008.jpg",
-        "prompt": "A vintage wooden courtroom gavel rests beside scattered legal documents under harsh daylight through vertical blinds.",
+        "prompt": "A weathered courtroom bench beneath harsh daylight, flanked by towering gavels, legal scales, and shifting courtroom shadows.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
@@ -5614,7 +5614,7 @@
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-29T01:54:38Z"
+        "generated_at": "2026-12-29T01:56:16Z"
       },
       "publication": null,
       "events": [
@@ -5677,9 +5677,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T01:56:16Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (109 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T01:56:12Z"
+      "started_at": "2026-12-29T01:56:14Z"
     }
   ],
   "log": [
