@@ -1,5 +1,7 @@
 Performing Streamed Install
 Success
+the narration handed to the app: 12.000000s, 576078 bytes
+pushed the ready narration
 --- exports before the order ---
 none
 --- the order, in his words ---
@@ -7,11 +9,11 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5746
-WaitTime: 5769
+TotalTime: 6464
+WaitTime: 6573
 Complete
 in front: EditorActivity
-captured shot-video-order-1-plan.png on attempt 1 (208916 bytes)
+captured shot-video-order-1-plan.png on attempt 1 (208473 bytes)
 --- what the chat answered ---
 ✕
 ⋮
@@ -58,64 +60,35 @@ captured shot-video-order-1-plan.png on attempt 1 (208916 bytes)
 
 المحرر: ظبط التايم لاين — 7 مشهد، حوالي 28 ثانية (من غير تعليق صوتي). ببدأ الرندر…
 اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-12-29 21:44:27.788  3506  3506 I WorldNewsEditor: chat order: اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-12-29 21:44:31.347  3506  3748 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
-12-29 21:44:31.348  3506  3748 I WorldNewsEditor: video order: station plan scenes=7 topic="وثائقي بكولاج بداية التكنولوجيا: أدوات ح"
-12-29 21:44:31.356  3506  3506 I WorldNewsEditor: video script ready: scenes=7 seconds=30
-12-29 21:44:32.407  3506  3965 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:32.536  3506  3965 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:32.581  3506  3965 I WorldNewsEditor: video order: scene 1 drawn on the phone
-12-29 21:44:32.712  3506  3965 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:32.828  3506  3965 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:33.138  3506  3965 I WorldNewsEditor: video order: scene 2 drawn on the phone
-12-29 21:44:33.323  3506  3965 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:33.457  3506  3965 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:33.602  3506  3965 I WorldNewsEditor: video order: scene 3 drawn on the phone
-12-29 21:44:33.722  3506  3965 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:33.845  3506  3965 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:33.979  3506  3965 I WorldNewsEditor: video order: scene 4 drawn on the phone
-12-29 21:44:34.109  3506  3965 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:34.260  3506  3965 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:34.308  3506  3965 I WorldNewsEditor: video order: scene 5 drawn on the phone
-12-29 21:44:34.418  3506  3965 I WorldNewsEditor: video order: image 6 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:34.538  3506  3965 I WorldNewsEditor: video order: image 6 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:34.589  3506  3965 I WorldNewsEditor: video order: scene 6 drawn on the phone
-12-29 21:44:34.768  3506  3965 I WorldNewsEditor: video order: image 7 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:34.904  3506  3965 I WorldNewsEditor: video order: image 7 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
-12-29 21:44:35.262  3506  3965 I WorldNewsEditor: video order: scene 7 drawn on the phone
-12-29 21:44:35.587  3506  3965 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
-12-29 21:44:35.588  3506  3506 I WorldNewsEditor: scene editor project: /data/user/0/com.worldnews.newsapp/cache/scene-editor/project-1798580675588.json scenes=7
-12-29 21:44:36.025  3506  3506 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
-no scene frame yet (attempt 6, size 54, magic 7275)
-12-29 21:44:34.589  3506  3965 I WorldNewsEditor: video order: scene 6 drawn on the phone
-12-29 21:44:35.262  3506  3965 I WorldNewsEditor: video order: scene 7 drawn on the phone
-12-29 21:44:35.588  3506  3506 I WorldNewsEditor: scene editor project: /data/user/0/com.worldnews.newsapp/cache/scene-editor/project-1798580675588.json scenes=7
-12-29 21:44:36.025  3506  3506 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
-no scene frame yet (attempt 12, size 54, magic 7275)
-12-29 21:44:35.588  3506  3506 I WorldNewsEditor: scene editor project: /data/user/0/com.worldnews.newsapp/cache/scene-editor/project-1798580675588.json scenes=7
-12-29 21:44:36.025  3506  3506 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
-12-29 21:45:21.780  3506  4241 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
-12-29 21:45:34.823  3506  4241 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-no scene frame yet (attempt 18, size 54, magic 7275)
-12-29 21:45:21.780  3506  4241 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
-12-29 21:45:34.823  3506  4241 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-12-29 21:45:55.850  3506  4241 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
-12-29 21:46:09.577  3506  4241 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-no scene frame yet (attempt 24, size 54, magic 7275)
-12-29 21:46:09.577  3506  4241 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 21:46:19.997  3506  4241 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 21:46:30.430  3506  4241 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 21:46:38.423  3506  4241 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-no scene frame yet (attempt 30, size 54, magic 7275)
-12-29 21:46:09.577  3506  4241 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 21:46:19.997  3506  4241 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 21:46:30.430  3506  4241 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 21:46:38.423  3506  4241 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-no scene frame yet (attempt 36, size 54, magic 7275)
-12-29 21:46:09.577  3506  4241 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 21:46:19.997  3506  4241 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 21:46:30.430  3506  4241 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 21:46:38.423  3506  4241 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+12-29 22:05:31.102  3740  3740 I WorldNewsEditor: chat order: اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
+12-29 22:05:39.347  3740  4028 I WorldNewsEditor: video order: model plan unusable (no scenes), using the local plan
+12-29 22:05:39.350  3740  4028 I WorldNewsEditor: video order: station plan scenes=7 topic="وثائقي بكولاج بداية التكنولوجيا: أدوات ح"
+12-29 22:05:39.361  3740  3740 I WorldNewsEditor: video script ready: scenes=7 seconds=30
+12-29 22:05:40.419  3740  4521 I WorldNewsEditor: video order: image 1 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:40.505  3740  4521 I WorldNewsEditor: video order: image 1 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:40.680  3740  4521 I WorldNewsEditor: video order: scene 1 drawn on the phone
+12-29 22:05:40.815  3740  4521 I WorldNewsEditor: video order: image 2 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:40.920  3740  4521 I WorldNewsEditor: video order: image 2 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:41.135  3740  4521 I WorldNewsEditor: video order: scene 2 drawn on the phone
+12-29 22:05:41.231  3740  4521 I WorldNewsEditor: video order: image 3 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:41.317  3740  4521 I WorldNewsEditor: video order: image 3 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:41.491  3740  4521 I WorldNewsEditor: video order: scene 3 drawn on the phone
+12-29 22:05:41.635  3740  4521 I WorldNewsEditor: video order: image 4 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:41.758  3740  4521 I WorldNewsEditor: video order: image 4 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:41.971  3740  4521 I WorldNewsEditor: video order: scene 4 drawn on the phone
+12-29 22:05:42.114  3740  4521 I WorldNewsEditor: video order: image 5 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:42.207  3740  4521 I WorldNewsEditor: video order: image 5 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:42.332  3740  4521 I WorldNewsEditor: video order: scene 5 drawn on the phone
+12-29 22:05:42.460  3740  4521 I WorldNewsEditor: video order: image 6 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:42.516  3740  4521 I WorldNewsEditor: video order: image 6 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:42.764  3740  4521 I WorldNewsEditor: video order: scene 6 drawn on the phone
+12-29 22:05:42.839  3740  4521 I WorldNewsEditor: video order: image 7 attempt 1 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:42.912  3740  4521 I WorldNewsEditor: video order: image 7 attempt 2 failed: خلص رصيد الصور المجاني بتاع النهاردة. بيتجدد بعد نص الليل بتوقيت جرينتش، وجرب تاني بعدها.
+12-29 22:05:43.162  3740  4521 I WorldNewsEditor: video order: scene 7 drawn on the phone
+12-29 22:05:44.122  3740  4521 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
+12-29 22:05:44.139  3740  3740 I WorldNewsEditor: scene editor project: /data/user/0/com.worldnews.newsapp/cache/scene-editor/project-1798581944123.json scenes=7
+12-29 22:05:44.635  3740  3740 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
+published collage-scene-frame.jpg (178305 bytes) on attempt 3
 still waiting after 60s
 
 تمام. بجيب صور المشاهد وأرندر…
@@ -124,14 +97,59 @@ still waiting after 60s
 اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
 ابعت
 🎤 اتكلم
-بصمة البناء: 37aa50a · 2026-12-29T21:41:33Z · اتحطت: 29/12 21:44
-12-29 21:45:34.823  3506  4241 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-12-29 21:45:55.850  3506  4241 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
-12-29 21:46:09.577  3506  4241 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 21:46:19.997  3506  4241 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 21:46:30.430  3506  4241 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 21:46:38.423  3506  4241 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-the export appeared on attempt 12 (about 120s): /sdcard/Movies/World News/world-news-1798580676121.mp4
+بصمة البناء: c501afb · 2026-12-29T22:02:37Z · اتحطت: 29/12 22:05
+12-29 22:05:43.162  3740  4521 I WorldNewsEditor: video order: scene 7 drawn on the phone
+12-29 22:05:44.122  3740  4521 I WorldNewsEditor: video order: tts failed: To access this model, you must enforce Firebase App Check. Learn more: https://firebase.google.com/docs/ai-logic/app-check
+12-29 22:05:44.139  3740  3740 I WorldNewsEditor: scene editor project: /data/user/0/com.worldnews.newsapp/cache/scene-editor/project-1798581944123.json scenes=7
+12-29 22:05:44.635  3740  3740 I WorldNewsEditor: video order built: scenes=7 per=4 total=28 tone=normal
+12-29 22:06:21.923  3740  4753 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
+12-29 22:06:40.390  3740  4753 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+still waiting after 120s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 7 مشهد، حوالي 28 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
+ابعت
+🎤 اتكلم
+بصمة البناء: c501afb · 2026-12-29T22:02:37Z · اتحطت: 29/12 22:05
+12-29 22:06:40.390  3740  4753 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 22:06:59.528  3740  4753 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
+12-29 22:07:10.827  3740  4753 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 22:07:20.917  3740  4753 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 22:07:29.273  3740  4753 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 22:07:38.380  3740  4753 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+still waiting after 180s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 7 مشهد، حوالي 28 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
+ابعت
+🎤 اتكلم
+بصمة البناء: c501afb · 2026-12-29T22:02:37Z · اتحطت: 29/12 22:05
+12-29 22:06:40.390  3740  4753 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 22:06:59.528  3740  4753 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
+12-29 22:07:10.827  3740  4753 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 22:07:20.917  3740  4753 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 22:07:29.273  3740  4753 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 22:07:38.380  3740  4753 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+still waiting after 240s
+
+تمام. بجيب صور المشاهد وأرندر…
+
+المحرر: ظبط التايم لاين — 7 مشهد، حوالي 28 ثانية (من غير تعليق صوتي). ببدأ الرندر…
+اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
+ابعت
+🎤 اتكلم
+بصمة البناء: c501afb · 2026-12-29T22:02:37Z · اتحطت: 29/12 22:05
+12-29 22:06:40.390  3740  4753 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 22:06:59.528  3740  4753 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
+12-29 22:07:10.827  3740  4753 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 22:07:20.917  3740  4753 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 22:07:29.273  3740  4753 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 22:07:38.380  3740  4753 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+the export appeared on attempt 30 (about 300s): /sdcard/Movies/World News/world-news-1798581944783.mp4
 --- the narration the app recorded ---
 none
 ::error::the video narration was not Charon at 1.08 - the log says: nothing
@@ -139,6 +157,7 @@ none
 the read came out at nonex its recorded length (1/1.08 is 0.926)
 ::warning::no before/after lengths in the log, the ratio could not be checked
 ::warning::the log did not name the sped narration file
+::warning::the sped narration could not be measured
 --- the audio stream in the file ---
 duration=28.000000
 ::error::the exported file has no audio track at all
@@ -159,36 +178,36 @@ published video-order-frame-5.png at 21.0s (590069 bytes)
 published video-order-frame-6.png at 25.666666666666668s (655989 bytes)
 frames pulled: 6, distinct: 6
 --- what the file is on the device ---
-/sdcard/Movies/World News/world-news-1798580676121.mp4
+/sdcard/Movies/World News/world-news-1798581944783.mp4
 --- the app's own last words ---
-12-29 21:44:36.029  3506  3506 I WorldNewsEditor: motion preset unavailable, using the built-in numbers: catalog-motion.json
-12-29 21:44:36.121  3506  3506 I WorldNewsEditor: جارٍ التصدير… 0%
-12-29 21:44:36.134  3506  3506 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 21:44:36.145  3506  3506 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=9419 totalMs=35000 stepMs=1000 contentPx=9166 halfPanelPx=453
-12-29 21:44:37.062  3506  3506 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 21:44:37.087  3506  3506 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 21:45:21.780  3506  4241 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
-12-29 21:45:23.262  3506  3506 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:23.263  3506  3506 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:23.264  3506  3506 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:23.264  3506  3506 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:23.264  3506  3506 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:23.264  3506  3506 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:23.265  3506  3506 I WorldNewsEditor: timeline clip 7: startPx=7599 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:24.009  3506  3506 I WorldNewsEditor: timeline clip 8: startPx=8790 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=9874
-12-29 21:45:24.071  3506  3506 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-29 21:45:24.196  3506  3506 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 21:45:24.199  3506  3506 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=10137 totalMs=38000 stepMs=1000 contentPx=9874 halfPanelPx=453
-12-29 21:45:24.356  3506  3506 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
-12-29 21:45:24.356  3506  3506 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-29 21:45:24.357  3506  3506 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 21:45:24.848  3506  3506 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 21:45:34.823  3506  4241 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
-12-29 21:45:55.850  3506  4241 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
-12-29 21:46:09.577  3506  4241 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
-12-29 21:46:19.997  3506  4241 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
-12-29 21:46:30.430  3506  4241 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
-12-29 21:46:38.423  3506  4241 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
-12-29 21:50:05.047  3506  4241 I WorldNewsEditor: animated export done: world-news-1798580676121.mp4 10967527 bytes preset=catalog-restrained
-12-29 21:50:05.152  3506  3506 I WorldNewsEditor: تم التصدير وحفظته في الاستوديو، في مجلد World News.
+12-29 22:05:44.648  3740  3740 I WorldNewsEditor: motion preset unavailable, using the built-in numbers: catalog-motion.json
+12-29 22:05:44.783  3740  3740 I WorldNewsEditor: جارٍ التصدير… 0%
+12-29 22:05:44.836  3740  3740 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 22:05:44.866  3740  3740 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=9419 totalMs=35000 stepMs=1000 contentPx=9166 halfPanelPx=453
+12-29 22:05:45.775  3740  3740 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 22:05:45.794  3740  3740 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 22:06:17.395  3740  3740 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:17.396  3740  3740 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:17.399  3740  3740 I WorldNewsEditor: timeline clip 3: startPx=2835 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:17.402  3740  3740 I WorldNewsEditor: timeline clip 4: startPx=4026 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:17.404  3740  3740 I WorldNewsEditor: timeline clip 5: startPx=5217 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:17.405  3740  3740 I WorldNewsEditor: timeline clip 6: startPx=6408 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:17.407  3740  3740 I WorldNewsEditor: timeline clip 7: startPx=7599 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:18.134  3740  3740 I WorldNewsEditor: timeline clip 8: startPx=8790 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=9874
+12-29 22:06:18.181  3740  3740 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-29 22:06:18.411  3740  3740 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 22:06:18.425  3740  3740 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=10137 totalMs=38000 stepMs=1000 contentPx=9874 halfPanelPx=453
+12-29 22:06:18.509  3740  3740 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
+12-29 22:06:18.509  3740  3740 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-29 22:06:18.511  3740  3740 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 22:06:18.922  3740  3740 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 22:06:21.923  3740  4753 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
+12-29 22:06:40.390  3740  4753 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 22:06:59.528  3740  4753 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
+12-29 22:07:10.827  3740  4753 I WorldNewsEditor: animated export: scene 4 frames=120 seconds=4.0 photo=true
+12-29 22:07:20.917  3740  4753 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 22:07:29.273  3740  4753 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 22:07:38.380  3740  4753 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+12-29 22:10:58.070  3740  4753 I WorldNewsEditor: animated export done: world-news-1798581944783.mp4 10967527 bytes preset=catalog-restrained
+12-29 22:10:58.197  3740  3740 I WorldNewsEditor: تم التصدير وحفظته في الاستوديو، في مجلد World News.
 ::error::the order did not reach the editor; the shots above are the evidence
