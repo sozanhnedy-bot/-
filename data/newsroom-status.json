@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-29T17:20:42Z",
+  "generated_at": "2026-12-29T17:28:41Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر. · 1 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-29T14:12:56+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html",
-    "request_id": "NR-20261229-0004",
-    "title": "زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جديدة"
+    "published_at": "2026-12-29T19:28:35+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html",
+    "request_id": "NR-20261229-0006",
+    "title": "اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية"
   },
-  "images_ours": 25,
-  "published_total": 26,
+  "images_ours": 26,
+  "published_total": 27,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 3,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 0,
-    "done": 26,
+    "done": 27,
     "failed": 1,
     "dropped_insufficient_sources": 3,
     "needs_review": 1
@@ -568,9 +568,9 @@
     },
     {
       "request_id": "NR-20261229-0006",
-      "state": "queued",
-      "stage": "writer",
-      "title": "اتحاد الكرة يخفض عقوبة إيقاف معتمد جمال لـ 1 مباراة وتغريمه 10000 جنيه",
+      "state": "done",
+      "stage": "done",
+      "title": "اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية",
       "trend": {
         "title": "معتمد جمال",
         "rank": 1,
@@ -579,10 +579,10 @@
         "traffic": "200+",
         "appeared_at": "2026-12-29T17:00:00Z"
       },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «طرد معتمد جمال امام الطلائع قرار متسرع»، فرجع للكاتب."
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
     }
   ]
 }

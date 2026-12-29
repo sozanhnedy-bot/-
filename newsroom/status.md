@@ -1,15 +1,15 @@
-آخر نشر: 2026-12-29T14:12+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html
-تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
-صور من إنتاجنا: 25 من 26 خبر منشور
+آخر نشر: 2026-12-29T19:28+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html
+تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 26 من 27 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-29T17:20:42Z
+آخر تحديث: 2026-12-29T17:28:41Z
 
-queued: 1 · running: 0 · blocked: 0 · done: 26 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
+queued: 0 · running: 0 · blocked: 0 · done: 27 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
 اترمى لنقص مصادر: 3
 محتاج مراجعة بشرية (رفض متكرر): 1
-إجمالي الشغلانات: 32 · منشورة: 26
+إجمالي الشغلانات: 32 · منشورة: 27
 
 ## الشغلانات
 
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 0 · done: 26 · failed: 1 · dropped_insuff
 | NR-20261229-0003 | done | done | 31 ديسمبر (#1) | إجازة رسمية لثلاثة أيام للموظفين والطلاب في مطلع العام الجديد 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_0210847081.html | مقبولة | — |
 | NR-20261229-0004 | done | done | نشأت الديهي (#2) | زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html | مقبولة | — |
 | NR-20261229-0005 | needs_review | writer | طلائع الجيش ضد سيراميكا كليوباترا (#1) | مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري | — | — | معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير،  |
-| NR-20261229-0006 | queued | writer | معتمد جمال (#1) | اتحاد الكرة يخفض عقوبة إيقاف معتمد جمال لـ 1 مباراة وتغريمه 10000 جنيه | — | — | اقتباس بدون اسم مصدره: «طرد معتمد جمال امام الطلائع قرار متسرع»، فرجع  |
+| NR-20261229-0006 | done | done | معتمد جمال (#1) | اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html | مقبولة | — |
 
 ## محتاج مراجعة
 
