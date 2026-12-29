@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:38:11Z",
+  "updated_at": "2026-12-29T19:38:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7334,12 +7334,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T07:03:54Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-29T07:12:16Z",
       "robot": "writer",
       "status": "step_start",
@@ -8673,6 +8667,13 @@
       "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 9 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261229-0008"
+    },
+    {
+      "at": "2026-12-29T19:38:14Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261229-0008 في 17 ثانية (كود 0).",
       "request_id": "NR-20261229-0008"
     }
   ]
