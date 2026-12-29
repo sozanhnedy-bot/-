@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:34:39Z",
+  "updated_at": "2026-12-29T08:34:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5530,9 +5530,9 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T08:34:39Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-29T08:34:43Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 1
       },
@@ -5616,16 +5616,29 @@
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-29T08:34:29Z"
+        "generated_at": "2026-12-29T08:34:29Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "checks": {
+            "local_fallback": true
+          },
+          "checked_at": "2026-12-29T08:34:42Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0008.jpg",
+          "script": "scripts/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "6984892556871841656",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/18.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2026-12-29T10:34:42+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0008.jpg",
+        "image_verified": true
+      },
       "events": [
-        {
-          "at": "2026-12-29T04:48:52Z",
-          "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
-        },
         {
           "at": "2026-12-29T04:48:58Z",
           "robot": "illustrator",
@@ -5859,9 +5872,23 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-29T08:34:43Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/18.html"
         }
       ],
-      "started_at": "2026-12-29T08:34:39Z"
+      "started_at": "2026-12-29T08:34:42Z",
+      "blog_check": {
+        "checked_at": "2026-12-29T08:34:42Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.21,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "request_id": "NR-20261229-0001",
@@ -6238,13 +6265,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T09:47:22Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261228-0004: الرادار طلب خبرًا من ترند «شيخة حسينة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-28T09:40:00Z) من 3 مصادر.",
-      "request_id": "NR-20261228-0004"
-    },
     {
       "at": "2026-12-28T11:26:28Z",
       "robot": "writer",
@@ -7593,6 +7613,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261228-0008 (المرحلة publisher).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T08:34:43Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261228-0008 على البلوجر.",
       "request_id": "NR-20261228-0008"
     }
   ]
