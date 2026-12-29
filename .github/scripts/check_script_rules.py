@@ -9,7 +9,7 @@ FORBIDDEN = ["أوربت", "roll", "dolly", "هاندهيلد", "زوم سريع
 
 def main(path):
     text = open(path, encoding="utf-8").read()
-    beats = re.findall(r"^بيت (\d+) \(([\d.]+) ث\)", text, re.M)
+    beats = re.findall(r"^بيت (\d+) \(([\d\u066B.]+) ث\)", text, re.M)
     problems = []
     if len(beats) < 3:
         problems.append(f"only {len(beats)} beats")
@@ -24,6 +24,17 @@ def main(path):
     # Only the camera lines are checked: the script's own closing note used to name the moves it
     # avoids, and the check read that note as the script using them.
     cameras = " ".join(re.findall(r"^الكاميرا: (.+)$", text, re.M))
+    # Every narration line has to be a whole sentence: a line that stops on a dangling word is a
+    # sentence the model (or a word cut) left open.
+    DANGLING = {"عن", "في", "من", "إلى", "على", "اللي", "أن", "مع", "حتى", "كل", "زي", "ده"}
+    for narration in re.findall(r"^السرد: «(.+?)» \(\d+ كلمات\)", text, re.M):
+        stripped = narration.rstrip("» ").strip()
+        if not stripped.endswith((".", "؟", "!", "…", "۔")):
+            problems.append(f"narration does not end a sentence: «{stripped[-30:]}»")
+        words = stripped.rstrip(".؟!…۔").split()
+        if words and words[-1] in DANGLING:
+            problems.append(f"narration stops on «{words[-1]}»")
+
     for word in FORBIDDEN:
         if word in cameras:
             problems.append(f"forbidden camera move: {word}")

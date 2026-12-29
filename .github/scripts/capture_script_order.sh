@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Run 4: every narration line is a whole sentence, closed at its own full stop.
+# Run 3: Arabic-Indic digits, so the numbers stop reordering the line.
 # Run 2: one beat per line the model wrote, the hook cut to seven words, the topic stripped.
 # «اعمل لي سكريبت …» in the chat: the order must come back as a real script document in the Arabic
 # skill's shape (hook of seven words or less, beats at 2.4 Arabic words a second, on-screen text of
