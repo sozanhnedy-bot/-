@@ -7681,13 +7681,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T08:34:32Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261228-0008 في 5 ثانية (كود 0).",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T08:34:34Z",
       "robot": "editor",
       "status": "step_start",
@@ -9011,6 +9004,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-29T22:15:25Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
