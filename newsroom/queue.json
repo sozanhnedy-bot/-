@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:07:53Z",
+  "updated_at": "2026-12-29T21:08:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,9 +7417,9 @@
     {
       "request_id": "NR-20261229-0009",
       "created_at": "2026-12-29T21:05:49Z",
-      "updated_at": "2026-12-29T21:07:53Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T21:08:12Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -7477,7 +7477,26 @@
         "word_count": 346,
         "prepared_at": "2026-12-29T21:07:48Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/source-nr-20261229-0009.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/source-nr-20261229-0009.jpg",
+        "prompt": "Bright daylight illuminates a towering departure gate sign, a stack of passports, stacked paper currency, and a silver airplane.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 188203,
+        "caption": "الصورة: عكاظ",
+        "credit": "الصورة: عكاظ",
+        "alt": "تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027",
+        "rights": "source_credit",
+        "licence": null,
+        "artist": null,
+        "source_page": "https://www.okaz.com.sa/economy/na/2282104",
+        "source_image_url": "https://www.okaz.com.sa/okaz/uploads/images/2026/12/22/2813941.webp",
+        "source_name": "عكاظ",
+        "has_burned_text": false,
+        "generated_at": "2026-12-29T21:08:12Z"
+      },
       "publication": null,
       "events": [
         {
@@ -7515,9 +7534,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T21:08:12Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: صورة من عكاظ (183 كيلوبايت)."
         }
       ],
-      "started_at": "2026-12-29T21:07:53Z",
+      "started_at": "2026-12-29T21:07:55Z",
       "rejection": null
     }
   ],
