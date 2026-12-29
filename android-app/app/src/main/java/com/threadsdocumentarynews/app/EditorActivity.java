@@ -5789,17 +5789,40 @@ public final class EditorActivity extends Activity {
         return out.replaceAll("\\s+", " ").trim();
     }
 
-    /** The strip's title: the subject's first few words, never the whole order. */
-    private static String stillTitleFor(String order) {
+    /** The strip's title: the subject's first few words, with the style words taken out. */
+    private String stillTitleFor(String order) {
         String subject = stripImageVerb(order);
         if (subject.isEmpty()) return "";
-        String[] words = subject.split("\\s+");
+        StringBuilder cleaned = new StringBuilder();
+        for (String word : subject.split("\\s+")) {
+            if (word.isEmpty() || "بأسلوب".equals(word) || "أسلوب".equals(word)) continue;
+            if (isStyleWord(word)) continue;
+            if (cleaned.length() > 0) cleaned.append(' ');
+            cleaned.append(word);
+        }
+        String[] words = cleaned.toString().split("\\s+");
         StringBuilder out = new StringBuilder();
         for (int i = 0; i < words.length && i < 4; i++) {
-            if (i > 0) out.append(' ');
+            if (words[i].isEmpty()) continue;
+            if (out.length() > 0) out.append(' ');
             out.append(words[i]);
         }
         return out.toString();
+    }
+
+    /** True when the word names a medium rather than the subject. */
+    private boolean isStyleWord(String word) {
+        org.json.JSONArray styles = imageStyles();
+        for (int i = 0; i < styles.length(); i++) {
+            org.json.JSONObject style = styles.optJSONObject(i);
+            if (style == null) continue;
+            org.json.JSONArray words = style.optJSONArray("ar");
+            if (words == null) continue;
+            for (int j = 0; j < words.length(); j++) {
+                if (word.equals(words.optString(j, ""))) return true;
+            }
+        }
+        return false;
     }
 
     /** The verb and the word picture come off, so only the subject reaches the model. */
