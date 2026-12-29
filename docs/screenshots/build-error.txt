@@ -1,70 +1,68 @@
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 FAILURE: Build failed with an exception.
-Execution failed for task ':app:compileDebugJavaWithJavac'.
-  Note: Recompile with -Xlint:deprecation for details.
-  Note: Some input files use or override a deprecated API.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
-> Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest
-> Task :app:processReleaseManifest
-> Task :app:javaPreCompileRelease FROM-CACHE
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:processReleaseManifestForPackage
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
-> Task :app:validateSigningRelease
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
-> Task :app:preDebugUnitTestBuild UP-TO-DATE
-> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
-> Task :app:processReleaseResources
-> Task :app:optimizeReleaseResources
-> Task :app:compileDebugKotlin
-> Task :app:compileReleaseKotlin
+Execution failed for task ':app:testDebugUnitTest'.
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
 
-> Task :app:compileDebugJavaWithJavac
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
-            if (!phrase.isEmpty() && isPhraseBreak(word)) break;
-                                     ^
-  symbol:   method isPhraseBreak(String)
-  location: class EditorActivity
+> Task :app:compileReleaseJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 error
 
-> Task :app:compileDebugJavaWithJavac FAILED
+> Task :app:dexBuilderRelease
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
+> Task :app:processReleaseJavaRes
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:mergeReleaseJavaResource
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:mergeDexRelease
+
+> Task :app:testDebugUnitTest
+
+StripTitleTest > aVerbEndsThePhrase FAILED
+    java.lang.ExceptionInInitializerError at StripTitleTest.java:26
+        Caused by: java.lang.RuntimeException at StripTitleTest.java:26
+
+StripTitleTest > aLoneWordIsNoTitle FAILED
+    java.lang.NoClassDefFoundError at StripTitleTest.java:31
+        Caused by: java.lang.ExceptionInInitializerError at StripTitleTest.java:26
+
+StripTitleTest > theOrderBecomesANominalPhrase FAILED
+    java.lang.NoClassDefFoundError at StripTitleTest.java:21
+        Caused by: java.lang.ExceptionInInitializerError at StripTitleTest.java:26
+
+StripTitleTest > nothingButAStyleIsNoTitle FAILED
+    java.lang.NoClassDefFoundError at StripTitleTest.java:35
+        Caused by: java.lang.ExceptionInInitializerError at StripTitleTest.java:26
+
+StripTitleTest > aPlainSubjectKeepsItsWords FAILED
+    java.lang.NoClassDefFoundError at StripTitleTest.java:39
+        Caused by: java.lang.ExceptionInInitializerError at StripTitleTest.java:26
+
+30 tests completed, 5 failed
+
+> Task :app:testDebugUnitTest FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileDebugJavaWithJavac'.
-> Compilation failed; see the compiler output below.
-  Note: Recompile with -Xlint:deprecation for details.
-  Note: Some input files use or override a deprecated API.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
-              if (!phrase.isEmpty() && isPhraseBreak(word)) break;
-                                       ^
-    symbol:   method isPhraseBreak(String)
-    location: class EditorActivity
-  1 error
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/-/-/android-app/app/build/reports/tests/testDebugUnitTest/index.html
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 29s
-67 actionable tasks: 44 executed, 23 from cache
+BUILD FAILED in 1m 11s
+85 actionable tasks: 61 executed, 24 from cache
