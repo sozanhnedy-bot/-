@@ -6467,12 +6467,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T14:16:57Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
-    },
-    {
       "at": "2026-12-28T14:16:59Z",
       "robot": "writer",
       "status": "step_start",
@@ -7817,6 +7811,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 6 دقيقة."
+    },
+    {
+      "at": "2026-12-29T11:58:26Z",
+      "robot": "coordinator",
+      "status": "failure",
+      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
     }
   ]
 }
