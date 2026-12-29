@@ -3029,8 +3029,8 @@ public final class EditorActivity extends Activity {
     /**
      * The script itself, in the shape ar-doc-script asks for, with every number counted. The model
      * writes the lines; this decides how many beats there are, how long each one runs, which words
-     * sit on the screen, and which camera move carries it. A beat the model did not write says so
-     * instead of inventing a line.
+     * sit on the screen, and which camera move carries it. A narration line is always a whole
+     * sentence: a line the model left open is closed at its last full stop, or left out.
      */
     private String buildScriptDocument(String topic, int seconds, int beats,
                                        java.util.List<String> lines) {
@@ -3041,23 +3041,24 @@ public final class EditorActivity extends Activity {
         out.append("سكريبت وثائقي — ").append(topic).append("\n\n");
         out.append("المدة: ").append(seconds).append(" ثانية · ").append(beats).append(" بيتات");
         out.append(" · القوس: خطاف ← تكلفة ← نتيجة · معدل السرد: ٢٫٤ كلمة/ثانية\n");
-        out.append("النص على الشاشة ٤ كلمات أو أقل، والخطاف ٧ كلمات أو أقل.\n\n");
+        out.append("النص على الشاشة ٤ كلمات أو أقل، والخطاف ٧ كلمات أو أقل، وكل سطر جملة كاملة.\n\n");
         int used = 0;
+        int open = 0;
         for (int i = 0; i < beats; i++) {
             String line = lines != null && i < lines.size() ? lines.get(i) : "";
-            if (line.isEmpty() && lines != null && !lines.isEmpty()) {
-                line = lines.get(Math.min(i, lines.size() - 1));
+            boolean hook = i == 0;
+            String narration = wholeSentence(line, hook ? 7 : perBeat, hook);
+            boolean missing = narration.isEmpty();
+            if (missing) {
+                // A line with no full stop in it is not printed as if it were a sentence.
+                open++;
+                narration = "«اكتب السرد هنا»";
             }
-            boolean missing = line == null || line.trim().isEmpty();
-            // The skill's hook rule is seven words or fewer, so the first line is cut to seven
-            // rather than left at the beat's own budget.
-            String narration = missing ? "«اكتب السرد هنا»"
-                    : trimWords(line, i == 0 ? Math.min(7, perBeat) : perBeat);
             String onScreen = missing ? "«اكتب»" : trimWords(narration, 4);
             String camera = i == beats - 1 ? "ثابت" : cameras[i % cameras.length];
             float beatSeconds = Math.round((wordCount(narration) / 2.4f) * 10f) / 10f;
             out.append("بيت ").append(i + 1).append(" (").append(beatSeconds).append(" ث)");
-            if (i == 0) out.append(" — خطاف");
+            if (hook) out.append(" — خطاف");
             else if (i == beats - 1) out.append(" — النتيجة");
             out.append("\n");
             out.append("السرد: «").append(narration).append("» (")
@@ -3067,25 +3068,109 @@ public final class EditorActivity extends Activity {
             out.append("الكاميرا: ").append(camera).append("\n\n");
             used += wordCount(narration);
         }
-        out.append("مجموع الكلام: ").append(used).append(" كلمة في ").append(seconds)
-                .append(" ثانية (").append(Math.round((used / (float) seconds) * 10f) / 10f)
+        float realSeconds = Math.round((used / 2.4f) * 10f) / 10f;
+        out.append("مجموع الكلام: ").append(used).append(" كلمة، والمدة الفعلية ")
+                .append(realSeconds).append(" ثانية (").append(Math.round((used / (float) seconds) * 10f) / 10f)
                 .append(" كلمة/ثانية).\n");
+        if (open > 0) {
+            out.append("فيه ").append(open).append(" بيت من غير سرد كامل — السطر اللي بين قوسين تكتبه بنفسك.\n");
+        }
         out.append("كل الحركات فوق من اللي الكولاج يعرف يعملها.\n");
-        // Arabic-Indic digits: a Latin number inside an Arabic line reorders the whole line under
-        // RTL, which put «(5.0 ث)» in front of «بيت 4» on the screen.
         return arabicDigits(out.toString());
     }
 
-    private static String arabicDigits(String text) {
-        if (text == null) return "";
-        StringBuilder out = new StringBuilder(text.length());
-        for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-            if (c >= '0' && c <= '9') out.append((char) ('\u0660' + (c - '0')));
-            else if (c == '.') out.append('\u066B');
-            else out.append(c);
+    /**
+     * One whole sentence out of a line. A cut at a word count leaves a sentence hanging («… اللي
+     * يعبر عن»), so the line is cut at its own full stops instead: the sentences that fit the
+     * budget are kept, and the fragment after the last full stop is dropped. The hook takes the
+     * shortest complete sentence it can find, because it has seven words to do its work in.
+     */
+    private static String wholeSentence(String line, int budget, boolean hook) {
+        java.util.List<String> sentences = sentencesIn(line);
+        if (sentences.isEmpty()) {
+            // A line the model left without a full stop: it is either a sentence missing its stop
+            // or one the model cut off. The dangling word at the end says which.
+            String closed = closeSentence(line);
+            if (closed.isEmpty()) return "";
+            sentences = new java.util.ArrayList<>();
+            sentences.add(closed);
         }
-        return out.toString();
+        if (hook) {
+            String best = "";
+            for (String sentence : sentences) {
+                int words = wordCount(sentence);
+                if (words <= budget && (best.isEmpty() || words < wordCount(best))) best = sentence;
+            }
+            if (best.isEmpty()) {
+                for (String sentence : sentences) {
+                    if (best.isEmpty() || wordCount(sentence) < wordCount(best)) best = sentence;
+                }
+            }
+            return best;
+        }
+        StringBuilder chosen = new StringBuilder();
+        for (String sentence : sentences) {
+            int words = wordCount(sentence);
+            if (chosen.length() == 0) {
+                chosen.append(sentence);
+                if (words > budget) break;
+            } else if (wordCount(chosen.toString()) + words <= budget + 2) {
+                chosen.append(' ').append(sentence);
+            } else {
+                break;
+            }
+        }
+        return chosen.toString();
+    }
+
+    /**
+     * A line with no full stop in it, closed. A line that stops on a preposition or a connector was
+     * cut off mid-sentence, so its trailing clauses come off until the line ends on something that
+     * can end a sentence; then it gets its full stop.
+     */
+    private static String closeSentence(String line) {
+        if (line == null) return "";
+        String text = line.trim().replaceAll("[،,\\s]+$", "");
+        if (text.isEmpty()) return "";
+        String[] dangling = {"عن", "في", "من", "إلى", "الى", "على", "اللي", "التي", "الذي",
+                "أن", "إن", "مع", "بين", "حتى", "كل", "زي", "ده", "دي", "أو", "و", "بس"};
+        String[] clauses = text.split("\\s*،\\s*");
+        int keep = clauses.length;
+        for (int round = 0; round < 3 && keep > 1; round++) {
+            String[] words = clauses[keep - 1].trim().split("\\s+");
+            String last = words.length == 0 ? "" : words[words.length - 1];
+            boolean cut = false;
+            for (String word : dangling) {
+                if (last.equals(word)) { cut = true; break; }
+            }
+            if (!cut) break;
+            keep--;
+        }
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < keep; i++) {
+            if (out.length() > 0) out.append("، ");
+            out.append(clauses[i].trim());
+        }
+        String closed = out.toString().trim();
+        if (wordCount(closed) < 4) return "";
+        return closed + ".";
+    }
+
+    /** The complete sentences in a line; the tail after the last full stop is not one. */
+    private static java.util.List<String> sentencesIn(String line) {
+        java.util.List<String> sentences = new java.util.ArrayList<>();
+        if (line == null) return sentences;
+        StringBuilder current = new StringBuilder();
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            current.append(c);
+            if (c == '.' || c == '؟' || c == '!' || c == '…' || c == '۔') {
+                String sentence = current.toString().trim();
+                if (wordCount(sentence) >= 2) sentences.add(sentence);
+                current.setLength(0);
+            }
+        }
+        return sentences;
     }
 
     /** The same beats as card rows: the on-screen words as the headline, the narration under it. */
