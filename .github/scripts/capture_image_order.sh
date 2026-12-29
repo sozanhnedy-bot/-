@@ -80,7 +80,7 @@ echo "--- what the app said ---"
 adb logcat -d -s WorldNewsEditor | grep -E "image|picture|provider|worker|timeline clip 1|chat order" | tail -25 || true
 
 echo "--- the picture the app saved ---"
-LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp ls -t cache/generated-*.jpg cache/commons-*.jpg cache/openverse-*.jpg cache/picture-*.jpg 2>/dev/null" | head -1 | tr -d '\r')
+LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp ls -t cache/image-*.jpg cache/generated-*.jpg cache/archive-*.jpg cache/openverse-*.jpg cache/poll-*.jpg 2>/dev/null" | head -1 | tr -d '\r')
 echo "newest picture in the app cache: ${LATEST:-none}"
 if [ -z "${LATEST:-}" ]; then
   echo "::error::the app saved no picture for the image order"
