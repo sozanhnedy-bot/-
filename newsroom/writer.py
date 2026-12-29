@@ -604,6 +604,23 @@ def handler(queue: dict, item: dict | None) -> None:
             payload["sources"] = [{"name": source["name"], "url": source["url"]} for source in sources]
         if not payload.get("labels"):
             payload["labels"] = []
+    if isinstance(payload, dict) and payload.get("insufficient") and fact_sheet:
+        # ورقة الحقائق ممكن تكون هي القصيرة، مش المصادر. الحادثة (٢٩ ديسمبر): NR-20261228-0008
+        # اترمت «مصادر غير كافية» لأن ورقة الحقائق مكنتش كافية للطول، والمصادر نفسها كانت
+        # كافية (المقال القديم ٤٠٣ كلمة). قبل أي رمي بنعيد الكتابة من نص المصادر الكامل.
+        print("[writer] ورقة الحقائق مش كافية — إعادة الكتابة من نص المصادر الكامل", flush=True)
+        common.log_run(queue, "writer", "fact_sheet_thin",
+                       "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل "
+                       "قبل ما نرمي الخبر.", item["request_id"])
+        common.save_queue(queue)
+        payload = call_model_json(client, model,
+                                  PROMPT.format(original_heading=ORIGINAL_HEADING,
+                                                first_source=sources[0]["name"],
+                                                labels="، ".join(LABELS),
+                                                editor_note=editor_note,
+                                                sources=block),
+                                  temperature=0.45, max_tokens=6000,
+                                  queue=queue, item=item, label="المقال من المصادر")
     if isinstance(payload, dict) and payload.get("insufficient"):
         reason = (f"مصادر غير كافية للكتابة: {str(payload.get('reason') or '')[:200]} — "
                   "الخبر اترمى، ومفيش كتابة من ملخص.")
