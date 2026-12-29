@@ -1,0 +1,84 @@
+name: Apply the chat rewrite and the template wiring
+
+# Writes the chat rewrite (the desk decides, real state, his voice), the harness chat line, the
+# template wiring and both capture scripts, then starts the two emulator runs that prove them.
+# Files land by payload because the web upload page renames a file that already exists.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-chat-v3.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write the files in place
+        run: |
+          set -euo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          TEST=android-app/app/src/test/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          P=data/chatv3
+          for f in ChatState.java ChatAgent.kt EditorActivity.java HarnessDoor.java TemplateSceneRenderer.java ChatStateTest.java capture_chat_thread.sh chat-thread.yml capture_template_order.sh template-order-run.yml; do
+            test -s "$P/$f.b64" || { echo "::error::$P/$f.b64 is missing"; exit 1; }
+          done
+          base64 -d $P/ChatState.java.b64 > "$MAIN/ChatState.java"
+          base64 -d $P/ChatAgent.kt.b64 > "$MAIN/ChatAgent.kt"
+          base64 -d $P/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+          base64 -d $P/TemplateSceneRenderer.java.b64 > "$MAIN/TemplateSceneRenderer.java"
+          base64 -d $P/HarnessDoor.java.b64 > "$DEBUG/HarnessDoor.java"
+          base64 -d $P/ChatStateTest.java.b64 > "$TEST/ChatStateTest.java"
+          base64 -d $P/capture_chat_thread.sh.b64 > .github/scripts/capture_chat_thread.sh
+          base64 -d $P/capture_template_order.sh.b64 > .github/scripts/capture_template_order.sh
+          base64 -d $P/chat-thread.yml.b64 > .github/workflows/chat-thread.yml
+          base64 -d $P/template-order-run.yml.b64 > .github/workflows/template-order-run.yml
+          chmod +x .github/scripts/capture_chat_thread.sh .github/scripts/capture_template_order.sh
+          echo "--- the chat rewrite is in place ---"
+          grep -n 'runAgent(text, hint)\|chatState.block()\|harnessChat' "$MAIN/EditorActivity.java" | head -6
+          grep -n 'state: String' "$MAIN/ChatAgent.kt" | head -3
+          echo "state: $(wc -l < "$MAIN/ChatState.java") lines"
+          echo "--- the template wiring is in place ---"
+          grep -c 'TemplateSceneRenderer.render' "$MAIN/EditorActivity.java"
+          echo "--- the old menu question is gone ---"
+          if grep -q 'أعملها إزاي' "$MAIN/EditorActivity.java"; then
+            echo "::error::the menu question is still in the code"; exit 1
+          fi
+          echo "gone"
+
+      - name: Commit and push, rebasing onto whatever landed meanwhile
+        run: |
+          set -euo pipefail
+          git config user.name "chat-rewrite"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Chat: the desk decides, the thread is remembered, the template is drawn" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git rebase origin/skills-auto || { git rebase --abort || true; }
+            if git push origin HEAD:skills-auto; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push after three attempts"; exit 1
+
+      - name: Start the two emulator runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run chat-thread.yml --ref skills-auto
+          gh workflow run template-order-run.yml --ref skills-auto
+          sleep 5
+          gh run list --limit 4
