@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:07:39Z",
+  "updated_at": "2026-12-29T22:14:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7598,23 +7598,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261229-0010",
+      "created_at": "2026-12-29T22:14:48Z",
+      "updated_at": "2026-12-29T22:14:48Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "اعراض متحور كورونا الجديد",
+        "primary_url": "https://www.okaz.com.sa/variety/na/2283394",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-29T22:00:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/variety/na/2283394",
+            "summary": "متحور كورونا الجديد في مصر.. أعراض وفئات تواجه الخطر",
+            "published_at": "2026-12-29T22:00:00Z"
+          },
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/28/%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B9%D9%88%D8%AF%D8%A9-%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9-%D8%AA%D9%83%D8%B4%D9%81-%D8%A7%D9%84%D9%81%D9%8A%D8%B1%D9%88%D8%B3-%D8%A7%D9%84%D8%A7%D9%83%D8%AB%D8%B1-%D8%A7%D9%86%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7-",
+            "summary": "حقيقة عودة كورونا في مصر.. وكشف الفيروس الأكثر انتشاراً",
+            "published_at": "2026-12-29T22:00:00Z"
+          },
+          {
+            "name": "الكونسلتو",
+            "url": "https://www.elconsolto.com/multimedia/videos-galleries/details/2026/12/27/3100194/%D9%85%D8%AA%D8%AD%D9%88%D8%B1-%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D8%A5%D9%84%D9%8A%D9%83-%D9%85%D8%A7-%D9%86%D8%B9%D8%B1%D9%81%D9%87-%D8%AD%D8%AA%D9%89-%D8%A7%D9%84%D8%A2%D9%86-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83-",
+            "summary": "متحور كورونا الجديد- إليك ما نعرفه حتى الآن \"فيديوجرافيك\"",
+            "published_at": "2026-12-29T22:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "اعراض متحور كورونا الجديد",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "1000+",
+          "appeared_at": "2026-12-29T22:00:00Z"
+        },
+        "picked_at": "2026-12-29T22:14:48Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T22:14:48Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «اعراض متحور كورونا الجديد» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T22:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T08:32:37Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261228-0008"
-    },
-    {
-      "at": "2026-12-29T08:32:37Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — المصري اليوم 31%، صدى البلد 18%",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T08:32:42Z",
       "robot": "writer",
@@ -8933,6 +8978,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد · [main cf0c749] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-29T22:14:45Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T22:14:48Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0010: الرادار طلب خبرًا من ترند «اعراض متحور كورونا الجديد» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T22:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0010"
     }
   ]
 }
