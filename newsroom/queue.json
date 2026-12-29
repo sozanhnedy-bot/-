@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T10:58:20Z",
+  "updated_at": "2026-12-29T10:58:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6266,8 +6266,8 @@
     {
       "request_id": "NR-20261229-0003",
       "created_at": "2026-12-29T09:35:50Z",
-      "updated_at": "2026-12-29T10:58:17Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T10:58:22Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -6380,18 +6380,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «إجازة رسمية لثلاثة أيام للموظفين والطلاب في مطلع العام الجديد 2027» (338 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T10:58:22Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T10:58:05Z"
+      "started_at": "2026-12-29T10:58:22Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T13:10:04Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-28T13:11:04Z",
       "robot": "coordinator",
@@ -7735,6 +7735,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261229-0003 في 15 ثانية (كود 0).",
+      "request_id": "NR-20261229-0003"
+    },
+    {
+      "at": "2026-12-29T10:58:22Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261229-0003 (المرحلة illustrator).",
       "request_id": "NR-20261229-0003"
     }
   ]
