@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:37:50Z",
+  "updated_at": "2026-12-29T19:37:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7295,13 +7295,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:54:38Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261229-0001 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261229-0001"
-    },
-    {
       "at": "2026-12-29T06:54:40Z",
       "robot": "publisher",
       "status": "step_start",
@@ -8636,6 +8629,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261229-0008: الرادار طلب خبرًا من ترند «everton vs man city» (ترتيب 2 في google_trends_eg، ظهر 2026-12-29T19:20:00Z) من 3 مصادر.",
       "request_id": "NR-20261229-0008"
+    },
+    {
+      "at": "2026-12-29T19:37:54Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
