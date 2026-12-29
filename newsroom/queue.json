@@ -5702,13 +5702,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T22:48:55Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261227-0014 (المرحلة writer).",
-      "request_id": "NR-20261227-0014"
-    },
-    {
       "at": "2026-12-27T22:49:11Z",
       "robot": "writer",
       "status": "step_end",
@@ -7037,6 +7030,12 @@
     },
     {
       "at": "2026-12-29T01:56:29Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T01:58:24Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
