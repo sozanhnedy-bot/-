@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 4: the picture is the image command's proof; this run proves the spoken order starts it.
 # Run 3: wait up to five minutes for the picture the spoken order starts.
 # Run 2: HomeActivity hands the voice extras on to the editor.
 # Voice orders, on an emulator with no microphone. Two things are proven here and one is not:
@@ -77,7 +78,7 @@ sleep 4
 shoot shot-voice-order-2-chat.png || FAILED=1
 
 echo "--- what the app said ---"
-adb logcat -d -s WorldNewsEditor | grep -E "voice order|chat order|order kind|picture still|image style" | tail -12 || true
+adb logcat -d -s WorldNewsEditor | grep -E "voice order|chat order|order kind|picture still|image style|image order|order failed" | tail -15 || true
 
 echo "--- the picture the spoken order produced ---"
 LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/collage-*.jpg 2>/dev/null | head -1'" | tr -d '\r')
