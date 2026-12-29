@@ -1,0 +1,132 @@
+"""ردّ الموديل مش JSON ما يوقفش الشغلانة: إعادة بصيغة أضيق، وبعدها استخراج من النص.
+
+الحادثة (٢٩ ديسمبر): NR-20261228-0008 وقفت blocked بـ«ردّ الكاتب مش JSON صالح (JSONDecodeError)»
+أربع مرات، والإعادة مكنتش هتنجح لأنها كانت بتطلب نفس الطلب بنفس الشكل.
+"""
+import json
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from newsroom import common, editor, writer  # noqa: E402
+
+SOURCES = [{"name": "أ", "url": "https://a.example/1"},
+           {"name": "ب", "url": "https://b.example/2"}]
+FACTS = {"facts": ["النيابة أحالت المتهمين إلى المحاكمة الجنائية",
+                   "القضية تحمل رقمًا قضائيًا محددًا",
+                   "بعض المتهمين محبوسون وآخرون هاربون",
+                   "الجلسة القادمة في فبراير",
+                   "الاتهامات تشمل نشر أخبار كاذبة",
+                   "المتهمون شخصيات فنية وصحفية",
+                   "المحكمة تنظر أكثر من قضية مرتبطة",
+                   "التحقيقات بدأت في وقت سابق"]}
+GARBAGE = "عذراً، لا أستطيع كتابة هذا المقال الآن."
+
+
+def article_json():
+    body = "".join(f'<h2 dir="rtl">{heading}</h2>' for heading in writer.REQUIRED_HEADINGS)
+    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(10))
+    return json.dumps({"title": "عنوان تجريبي طويل بما يكفي للفحص", "labels": ["عالم"],
+                       "html": body, "text": "نص", "sources": SOURCES}, ensure_ascii=False)
+
+
+def markdown_article():
+    lines = ["# عنوان تجريبي طويل بما يكفي للفحص"]
+    for heading in writer.REQUIRED_HEADINGS:
+        lines += ["", f"## {heading}", ""]
+        lines += ["كلمة " * 40, "", "كلمة " * 40, ""]
+    return "\n".join(lines)
+
+
+class Script:
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.prompts = []
+
+    def __call__(self, client, model, system, prompt, **kwargs):
+        self.prompts.append(prompt)
+        return self.replies.pop(0) if self.replies else GARBAGE
+
+
+class JsonSalvageTests(unittest.TestCase):
+    def run_handler(self, replies):
+        item = {"request_id": "NR-TEST-0008", "state": "queued", "stage": "writer",
+                "attempts": {}, "events": [], "last_error_ar": None,
+                "topic": {"sources": SOURCES, "category": "arab"}}
+        queue = {"items": [item], "policy": {}}
+        script = Script(replies)
+        with mock.patch.object(writer, "build_sources_block",
+                               lambda src, rid="": ("[المصدر 1] النص:\n" + ("حشو " * 300), [], [])), \
+             mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
+             mock.patch.object(common, "ai_text", script), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "git_commit", lambda p, m: True), \
+             mock.patch.object(common, "log_run", lambda *a, **k: None), \
+             mock.patch.object(editor, "load_source_texts",
+                               lambda rid: [{"name": "أ", "url": SOURCES[0]["url"],
+                                             "text": "حشو " * 300}]):
+            writer.handler(queue, item)
+        return item, script
+
+    def test_second_attempt_asks_for_strict_json(self):
+        item, script = self.run_handler([
+            json.dumps(FACTS, ensure_ascii=False),
+            "إليك المقال المطلوب: " + markdown_article(),
+            article_json(),
+        ])
+        self.assertEqual(len(script.prompts), 3, "المفروض إعادة واحدة بعد رد مش JSON")
+        self.assertIn("أعد الإرسال الآن", script.prompts[2])
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
+
+    def test_markdown_reply_is_salvaged_instead_of_dropped(self):
+        item, script = self.run_handler([
+            json.dumps(FACTS, ensure_ascii=False),
+            GARBAGE,
+            markdown_article(),
+        ])
+        self.assertEqual(len(script.prompts), 3)
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الشغلانة ما وقفتش")
+        for heading in writer.REQUIRED_HEADINGS:
+            self.assertIn(heading, item["article"]["html"])
+        self.assertGreaterEqual(item["article"]["word_count"], writer.MIN_WORDS)
+        self.assertEqual(len(item["article"]["sources"]), 2)
+
+    def test_fact_sheet_survives_a_markdown_reply(self):
+        bullets = "\n".join(f"- {fact}" for fact in FACTS["facts"])
+        item, script = self.run_handler([
+            bullets,
+            bullets,
+            article_json(),
+        ])
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
+        self.assertIn("ورقة الحقائق", script.prompts[2])
+
+    def test_unusable_replies_raise_a_clear_error(self):
+        with self.assertRaises(common.RobotError) as caught:
+            self.run_handler([json.dumps(FACTS, ensure_ascii=False), GARBAGE, GARBAGE])
+        self.assertIn("JSON", str(caught.exception))
+
+
+class PayloadFromTextTests(unittest.TestCase):
+    def test_headings_and_paragraphs_become_html(self):
+        payload = writer.payload_from_text(markdown_article())
+        self.assertTrue(payload["html"].count("<h2") >= 5)
+        self.assertTrue(payload["html"].startswith('<h2 dir="rtl">الحقائق</h2>')
+                        or '<p dir="rtl">' in payload["html"])
+        self.assertEqual(payload["title"], "عنوان تجريبي طويل بما يكفي للفحص")
+
+    def test_plain_html_reply_is_kept(self):
+        payload = writer.payload_from_text('<p dir="rtl">فقرة أولى طويلة بما يكفي للفحص.</p>\n'
+                                           '<p dir="rtl">فقرة تانية طويلة بما يكفي للفحص.</p>')
+        self.assertEqual(payload["html"].count("<p"), 2)
+
+    def test_unstructured_reply_returns_none(self):
+        self.assertIsNone(writer.payload_from_text(GARBAGE))
+
+
+if __name__ == "__main__":
+    unittest.main()
