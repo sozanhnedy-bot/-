@@ -152,6 +152,122 @@ def host_of(url: str) -> str:
     return urllib.parse.urlparse(str(url or "")).netloc.lower()
 
 
+# الموديل بيرجّع أحيانًا المقال كنص/markdown بدل JSON، والشغلانة كانت بتقف بسبب كده.
+# المسار: JSON صالح، وإلا إعادة الطلب بصيغة أضيق، وإلا استخراج الحقول من النص.
+JSON_ONLY_NOTE = (
+    "\n\nأعد الإرسال الآن: كائن JSON واحد صالح فقط، يبدأ بـ { وينتهي بـ }، وبس. "
+    "ممنوع أي كلمة قبله أو بعده، وممنوع علامات ```، وممنوع فاصلة زايدة قبل } أو ]، "
+    "واستخدم «» بدل علامات التنصيص المزدوجة جوّا النصوص."
+)
+HEADING_RE = re.compile(r"^\s{0,3}(#{1,6})\s+(.+?)\s*$")
+BULLET_RE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+(.+)$")
+URL_IN_TEXT_RE = re.compile(r"https?://[^\s<>\"'»]+", re.I)
+TAG_LINE_RE = re.compile(r"^<(p|h2|h3|h4|div|ul|ol|li|figure|figcaption|blockquote)\b", re.I)
+
+
+def facts_from_text(text: str) -> dict | None:
+    """ورقة حقائق من رد نصي: كل سطر نقطة = حقيقة."""
+    facts = []
+    for line in str(text or "").splitlines():
+        match = BULLET_RE.match(line.strip())
+        if match:
+            fact = " ".join(match.group(1).split())
+            if len(fact) >= 8:
+                facts.append(fact)
+    if len(facts) < MIN_FACTS:
+        return None
+    return {"facts": facts, "salvaged": True}
+
+
+def payload_from_text(text: str) -> dict | None:
+    """يستخرج حقول المقال من رد نصي/markdown بدل ما الشغلانة ترمى بسبب فاصلة."""
+    raw = str(text or "").strip()
+    if not raw:
+        return None
+    raw = re.sub(r"^```[a-zA-Z]*\s*", "", raw)
+    raw = re.sub(r"\s*```$", "", raw).strip()
+    title = ""
+    blocks: list[str] = []
+    paragraph: list[str] = []
+
+    def flush() -> None:
+        nonlocal paragraph
+        joined = " ".join(part.strip() for part in paragraph if part.strip())
+        if joined:
+            blocks.append(f'<p dir="rtl">{joined}</p>')
+        paragraph = []
+
+    for line in raw.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            flush()
+            continue
+        if TAG_LINE_RE.match(stripped):
+            flush()
+            blocks.append(stripped)
+            continue
+        heading = HEADING_RE.match(stripped)
+        if heading:
+            flush()
+            label = " ".join(heading.group(2).strip().strip("*_#").split())
+            if not title and len(heading.group(1)) == 1:
+                title = label
+            else:
+                blocks.append(f'<h2 dir="rtl">{label}</h2>')
+            continue
+        if stripped.startswith("|") or re.match(r"^-{3,}$", stripped):
+            continue
+        paragraph.append(stripped)
+    flush()
+
+    if len([block for block in blocks if block.startswith("<p")]) < 2:
+        return None
+    if not title:
+        # عنوان مش موجود: أول جملة من أول فقرة بتصلح كعنوان خبري.
+        first = common.strip_tags(blocks[0])
+        title = re.split(r"[.؟!]", first)[0].strip()[:150]
+    urls = []
+    for url in URL_IN_TEXT_RE.findall(raw):
+        if url not in urls:
+            urls.append(url)
+    return {"title": title, "html": "\n".join(blocks), "text": common.strip_tags("\n".join(blocks)),
+            "labels": [], "sources": [{"name": "", "url": url} for url in urls],
+            "salvaged": True}
+
+
+def call_model_json(client, model: str, prompt: str, *, temperature: float, max_tokens: int,
+                    queue: dict | None = None, item: dict | None = None, label: str = "",
+                    facts: bool = False) -> dict:
+    """نداء الموديل مع مسار إنقاذ: JSON صالح، وإلا إعادة بصيغة أضيق، وإلا استخراج من النص."""
+    request_id = str((item or {}).get("request_id") or "") or None
+
+    def note(status: str, message: str) -> None:
+        if queue is not None:
+            common.log_run(queue, "writer", status, message, request_id)
+
+    raw = common.ai_text(client, model, SYSTEM, prompt, temperature=temperature, max_tokens=max_tokens)
+    try:
+        return common.json_from_model(raw)
+    except common.RobotError as exc:
+        error = exc
+        print(f"[writer] {label or 'ردّ'} مش JSON صالح ({exc}) — إعادة بصيغة أضيق", flush=True)
+        note("json_retry", f"{label or 'ردّ الموديل'} مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.")
+    raw2 = common.ai_text(client, model, SYSTEM, prompt + JSON_ONLY_NOTE,
+                          temperature=temperature, max_tokens=max_tokens)
+    try:
+        return common.json_from_model(raw2)
+    except common.RobotError:
+        pass
+    for candidate in (raw2, raw):
+        salvaged = facts_from_text(candidate) if facts else payload_from_text(candidate)
+        if salvaged:
+            print(f"[writer] {label or 'الرد'} مش JSON — استخرجت الحقول من النص العادي", flush=True)
+            note("json_salvaged", f"{label or 'ردّ الموديل'} مش JSON بعد محاولتين، فاستخرجنا الحقول "
+                                   "من النص العادي بدل رمي الشغلانة.")
+            return salvaged
+    raise error
+
+
 def fetch_source_text(source: dict) -> tuple[str, dict]:
     url = str(source.get("url") or "")
     try:
@@ -307,12 +423,13 @@ def validate(payload: dict, topic: dict) -> dict:
     }
 
 
-def build_fact_sheet(client, model: str, sources_block: str) -> dict:
+def build_fact_sheet(client, model: str, sources_block: str, queue: dict | None = None,
+                     item: dict | None = None) -> dict:
     """يفكّك المصادر لحقائق جافة. لو فشل أو الحقائق قليلة نرجع {} ونكتب من المصادر مباشرة."""
     prompt = FACTS_PROMPT.format(sources=sources_block)
     try:
-        raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.2, max_tokens=3000)
-        payload = common.json_from_model(raw)
+        payload = call_model_json(client, model, prompt, temperature=0.2, max_tokens=3000,
+                                  queue=queue, item=item, label="ورقة الحقائق", facts=True)
     except Exception as exc:  # noqa: BLE001 - فشل التفكيك مش سبب لإيقاف الشغلانة
         print(f"[writer] تعذّر استخراج ورقة الحقائق: {type(exc).__name__}", flush=True)
         return {}
@@ -376,14 +493,17 @@ def enforce_originality(article: dict, item: dict, queue: dict | None, client, m
             for v in violations)
         prompt = REPAIR_PROMPT.replace("{flagged}", flagged).replace("{html}", article["html"])
         try:
-            raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.5, max_tokens=6000)
-            payload = common.json_from_model(raw)
+            payload = call_model_json(client, model, prompt, temperature=0.5, max_tokens=6000,
+                                      queue=queue, item=item, label="إعادة الكتابة")
         except Exception as exc:  # noqa: BLE001 - لو التصحيح فشل، بنكمّل باللي معانا
             print(f"[writer] تعذّر تصحيح التشابه: {type(exc).__name__}", flush=True)
             break
-        payload.setdefault("title", article["title"])
-        payload.setdefault("labels", article["labels"])
-        payload.setdefault("sources", article["sources"])
+        if not payload.get("title"):
+            payload["title"] = article["title"]
+        if not payload.get("labels"):
+            payload["labels"] = article["labels"]
+        if not payload.get("sources"):
+            payload["sources"] = article["sources"]
         try:
             candidate = validate(payload, topic)
         except common.RobotError as exc:
@@ -460,7 +580,7 @@ def handler(queue: dict, item: dict | None) -> None:
             "  مش نفس المحتوى بصياغة تانية.\n"
             "- ممنوع نسخ قائمة أسماء أو فريق عمل أو أماكن زي ما هي: اذكر اسمين أو تلاتة بالحد الأقصى\n"
             "  جوه جملة من تأليفك، وسيب الباقي.")
-    fact_sheet = build_fact_sheet(client, model, block)
+    fact_sheet = build_fact_sheet(client, model, block, queue, item)
     if fact_sheet:
         # الكتابة من الحقائق بس: نص المصدر مابيعديش للكاتب في مرحلة الكتابة، فمفيش
         # جملة يتنقلها. لو التفكيك فشل نرجع للنص الخام زي الأول.
@@ -476,8 +596,14 @@ def handler(queue: dict, item: dict | None) -> None:
                            labels="، ".join(LABELS),
                            editor_note=editor_note,
                            sources=writing_block)
-    raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.45, max_tokens=6000)
-    payload = common.json_from_model(raw)
+    payload = call_model_json(client, model, prompt, temperature=0.45, max_tokens=6000,
+                              queue=queue, item=item, label="المقال")
+    if isinstance(payload, dict) and payload.get("salvaged"):
+        # الرد النصي غالبًا مش فيه روابط: المقال اتبنى من ورقة حقائق المصادر دي، فإسنادها صحيح.
+        if not payload.get("sources"):
+            payload["sources"] = [{"name": source["name"], "url": source["url"]} for source in sources]
+        if not payload.get("labels"):
+            payload["labels"] = []
     if isinstance(payload, dict) and payload.get("insufficient"):
         reason = (f"مصادر غير كافية للكتابة: {str(payload.get('reason') or '')[:200]} — "
                   "الخبر اترمى، ومفيش كتابة من ملخص.")
