@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:01:40Z",
+  "updated_at": "2026-12-29T06:01:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5528,15 +5528,15 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T06:01:40Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T06:01:45Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 2,
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-29T04:50:20Z",
-      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: commons، المسار: assets/news-images/gen-nr-20261228-0008.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "عمرو واكد",
         "primary_url": "https://www.almasryalyoum.com/news/details/4451169",
@@ -5602,20 +5602,20 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261228-0008.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0008.jpg",
-        "prompt": "A sunlit courtroom with heavy wooden benches, towering gavels, balanced brass scales, and a sharp architectural shadow.",
+        "prompt": "A brightly lit courtroom with a heavy wooden podium, steel bars, and sharp shadows cast across marble floor.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 90250,
-        "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
-        "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "bytes": 123182,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
         "alt": "إحالة عمرو واكد وخالد أبو النجا و17 متهمًا للمحاكمة الجنائية أمام الدوائر الإرهابية",
-        "rights": "commons",
-        "licence": "CC BY-SA 3.0",
-        "artist": "Nacaru",
-        "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-29T04:48:58Z"
+        "generated_at": "2026-12-29T06:01:45Z"
       },
       "publication": null,
       "events": [
@@ -5738,9 +5738,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:01:45Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (120 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T06:01:40Z"
+      "started_at": "2026-12-29T06:01:42Z"
     },
     {
       "request_id": "NR-20261229-0001",
