@@ -52,6 +52,9 @@ STAGES = (STAGE_WRITER, STAGE_ILLUSTRATOR, STAGE_EDITOR, STAGE_PUBLISHER, STAGE_
 RIGHTS_AI = "ai_generated"
 RIGHTS_LOCAL_FALLBACK = "generated_local"
 RIGHTS_OURS = (RIGHTS_AI, RIGHTS_LOCAL_FALLBACK)
+# صورة الخبر من المصدر اللي نشره: مش ملكنا، وبتنشر بنسبة صريحة للمصدر تحت الصورة.
+# مسارها في الموقع بيبدأ بـsource- عشان تفضل مميزة عن كومنز وعن إنتاجنا.
+RIGHTS_SOURCE = "source_credit"
 
 # اتجاه النص: قيم dir الصالحة هي rtl/ltr/auto بس. الموديل بيكتب أحيانًا "رتل"/"رمل"
 # (rtl/ltr على كيبورد عربي)، والقيمة دي مش صالحة فالمتصفح بيتجاهلها وياخد اتجاه الصفحة.

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import io
 import json
 import os
 import re
@@ -252,6 +253,77 @@ CARD_MAX_LINES = 4
 CARD_SITE_NAME = "عين الخبر"
 
 
+# ---- صورة الخبر من المصدر ----
+# علاء طلب صورة الخبر نفسه: «زيارة وفد مصري — حط صورهم». فبنجيب og:image من صفحة
+# المصدر اللي نشر الخبر، وبننشرها بنسبة صريحة للمصدر تحت الصورة.
+SOURCE_IMAGE_BAD = re.compile(
+    r"logo|icon|sprite|avatar|placeholder|default|banner|spacer|pixel|1x1|favicon|"
+    r"share|social|brand|watermark|loading", re.IGNORECASE)
+SOURCE_IMAGE_MIN_WIDTH = 600
+SOURCE_IMAGE_MIN_BYTES = 20 * 1024
+SOURCE_IMAGE_MAX_BYTES = 6 * 1024 * 1024
+SOURCE_IMAGE_MIN_RATIO = 0.5
+SOURCE_IMAGE_MAX_RATIO = 3.0
+META_IMAGE_PATTERNS = (
+    r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
+    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+    r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+)
+
+
+def source_image_url(page_url: str) -> str:
+    """أول رابط صورة معلن في صفحة المصدر (og:image ثم twitter:image)."""
+    payload = common.http_get(page_url, timeout=20)
+    markup = payload.decode("utf-8", "replace")
+    for pattern in META_IMAGE_PATTERNS:
+        match = re.search(pattern, markup, re.IGNORECASE)
+        if match:
+            return urllib.parse.urljoin(page_url, match.group(1).strip())
+    return ""
+
+
+def fetch_source_image(source: dict) -> tuple[bytes, dict] | None:
+    """صورة المصدر لو عدّت الفلاتر: عرض ٦٠٠+، ٢٠ كيلو+، مش شعار ولا بانر رفيع."""
+    page_url = str(source.get("url") or "")
+    name = str(source.get("name") or "").strip() or "المصدر"
+    if not page_url:
+        return None
+    try:
+        image_url = source_image_url(page_url)
+    except Exception as exc:  # noqa: BLE001 - مصدر مش متاح مش مشكلة، بنكمل على اللي بعده
+        print(f"[illustrator] تعذّر قراءة صفحة المصدر {page_url[:60]}: {type(exc).__name__}",
+              flush=True)
+        return None
+    if not image_url or SOURCE_IMAGE_BAD.search(image_url):
+        return None
+    try:
+        payload = common.http_get(image_url, timeout=25)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[illustrator] تعذّر تنزيل صورة المصدر ({type(exc).__name__})", flush=True)
+        return None
+    if not payload or len(payload) < SOURCE_IMAGE_MIN_BYTES or len(payload) > SOURCE_IMAGE_MAX_BYTES:
+        return None
+    try:
+        from PIL import Image
+
+        with Image.open(io.BytesIO(payload)) as probe:
+            width, height = probe.size
+    except Exception as exc:  # noqa: BLE001 - مش صورة صالحة
+        print(f"[illustrator] صورة المصدر مش مقروءة ({type(exc).__name__})", flush=True)
+        return None
+    if width < SOURCE_IMAGE_MIN_WIDTH or not height:
+        return None
+    ratio = width / height
+    if ratio < SOURCE_IMAGE_MIN_RATIO or ratio > SOURCE_IMAGE_MAX_RATIO:
+        return None
+    credit = f"الصورة: {name}"
+    return payload, {
+        "caption": credit, "credit": credit, "rights": common.RIGHTS_SOURCE,
+        "source_image_url": image_url, "source_page": page_url, "source_name": name,
+        "width": width, "height": height,
+    }
+
+
 def _card_colour(category: str) -> tuple[int, int, int]:
     text = str(category or "").strip()
     return CARD_COLORS.get(text) or CARD_COLORS.get(text.lower()) or CARD_DEFAULT_COLOR
@@ -376,12 +448,21 @@ def draw_local_fallback(prompt: str, seed: int) -> tuple[bytes, str]:
     return buffer.getvalue(), "jpg"
 
 
-def draw(prompt: str, seed: int, title: str = "", category: str = "") -> tuple[bytes, str, dict]:
-    """الترتيب الثابت: كومنز (مرخّصة) → كارت عنوان من تصميمنا. مفيش خلفيات عامة.
+def draw(prompt: str, seed: int, title: str = "", category: str = "",
+         sources: list[dict] | None = None) -> tuple[bytes, str, dict]:
+    """الترتيب: صورة الخبر من المصدر → كومنز (مرخّصة) → كارت عنوان من تصميمنا.
 
+    صورة المصدر بتتقدم لأن دي اللي علاء طلبها: صورة الخبر نفسه مش شكل عام.
     الكارت بيشتغل من غير أي خدمة خارجية، فمفيش خبر بيقف على صورة — ولو هو نفسه فشل،
     بنرفع RobotError عشان الخبر ما ينشرش من غير صورة (بلوك في القالب ممنوع).
     """
+    for source in sources or []:
+        found = fetch_source_image(source)
+        if found:
+            payload, meta = found
+            print(f"[illustrator] صورة الخبر من {meta.get('source_name')} "
+                  f"({meta.get('width') or '؟'}px)", flush=True)
+            return payload, "jpg", meta
     candidate = find_commons_image(title or prompt, category)
     if candidate:
         downloaded = download_commons(candidate)
@@ -419,7 +500,8 @@ def handler(queue: dict, item: dict | None) -> None:
     attempt = int((item.get("attempts") or {}).get("illustrator", 0))
     seed = (int(hashlib.sha256(item["request_id"].encode()).hexdigest()[:8], 16)
             + attempt * 7919) % 1000000
-    payload, kind, meta = draw(prompt, seed, article["title"], topic.get("category"))
+    payload, kind, meta = draw(prompt, seed, article["title"], topic.get("category"),
+                               sources=topic.get("sources") or [])
     try:
         payload = tidy_image(payload)
         kind = "jpg"
@@ -430,7 +512,14 @@ def handler(queue: dict, item: dict | None) -> None:
     # صورة كومنز مش إنتاجنا: بتتحفظ باسم commons- عشان تفضل مميزة عن المولّد،
     # والمحرر بيقبلها بشرط وجود الترخيص والمؤلف ورابط الصفحة.
     rights = str(meta.get("rights") or "")
-    stem = "commons" if rights == "commons" else ("card" if rights == common.RIGHTS_OURS else "gen")
+    if rights == "commons":
+        stem = "commons"
+    elif rights == common.RIGHTS_SOURCE:
+        stem = "source"
+    elif rights == common.RIGHTS_OURS:
+        stem = "card"
+    else:
+        stem = "gen"
     relative = f"assets/news-images/{stem}-{item['request_id'].lower()}.{kind}"
     destination = common.ROOT / relative
     destination.write_bytes(payload)
@@ -449,13 +538,18 @@ def handler(queue: dict, item: dict | None) -> None:
         "rights": meta.get("rights") or common.RIGHTS_AI,
         "licence": meta.get("licence"),
         "artist": meta.get("artist"),
-        "source_page": meta.get("page"),
+        "source_page": meta.get("page") or meta.get("source_page"),
+        # مصدر الصورة متسجل عشان نقدر نراجعها بعدين: رابط الصورة + رابط المقال.
+        "source_image_url": meta.get("source_image_url"),
+        "source_name": meta.get("source_name"),
         "has_burned_text": False,
         "generated_at": common.iso(),
     }
     common.advance(item, "illustrator", common.STAGE_EDITOR,
                    (f"غلاف المقال: كارت عنوان ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT}) "
                     "بعنوان الخبر نفسه." if rights == common.RIGHTS_OURS else
+                    f"غلاف المقال: صورة من {meta.get('source_name')} ({len(payload) // 1024} كيلوبايت)."
+                    if rights == common.RIGHTS_SOURCE else
                     f"الرسّام جهّز صورة الغلاف ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT})."))
     common.save_queue(queue)
     common.git_commit(["newsroom/queue.json", relative], f"newsroom: رسم صورة {item['request_id']}")

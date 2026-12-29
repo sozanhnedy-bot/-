@@ -564,6 +564,15 @@ def check_image_ownership(item: dict) -> None:
     rights = str(image.get("rights") or "").strip().lower()
     if rights in common.RIGHTS_OURS and relative.startswith("assets/news-images/"):
         return
+    if rights == common.RIGHTS_SOURCE:
+        missing = [name for name in ("credit", "source_image_url", "source_page") if not image.get(name)]
+        if not relative.startswith("assets/news-images/source-"):
+            missing.append("path")
+        if not missing:
+            return
+        raise common.Rejection(
+            "صورة المصدر ناقصة التوثيق (" + "، ".join(missing) + ")، فرجع للرسّام.",
+            target_stage=common.STAGE_ILLUSTRATOR)
     if rights == "commons":
         missing = [name for name in ("licence", "artist", "source_page") if not image.get(name)]
         if not relative.startswith("assets/news-images/commons-"):
