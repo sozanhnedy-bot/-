@@ -2345,7 +2345,7 @@ public final class EditorActivity extends Activity {
             case ChatOrder.POST:
                 // Never refused for want of a source: the post is written, and the missing source is
                 // put at the top of it where he can see it and decide. The app does not invent one.
-                runChatAction(hasSource(order.text) ? 2 : 3, order.text);
+                startPostOrder(order.text, hasSource(order.text));
                 return;
             case ChatOrder.UNDO:
                 undoEdits();
@@ -3001,6 +3001,133 @@ public final class EditorActivity extends Activity {
         return out.toString();
     }
 
+    /**
+     * «اكتب بوست»: the words come from the model (ChatRouter.post), the shape and the numbers from
+     * the Arabic news skill (ar-news-write): a headline of four to seven words with no full stop, a
+     * first sentence of twelve to twenty words that carries the event, paragraphs of two to four
+     * sentences, and none of the phrases that decorate an idea instead of saying it. Saved as a
+     * file, and the missing source sits at the top where he can see it.
+     */
+    private void startPostOrder(final String order, final boolean hasSource) {
+        chatAppend("بكتب البوست…");
+        new Thread(() -> {
+            String topic = scriptTopic(order);
+            String draft = null;
+            String failure = null;
+            for (int attempt = 1; attempt <= 2 && draft == null; attempt++) {
+                try {
+                    draft = ChatRouter.post(getApplicationContext(), topic);
+                } catch (Throwable error) {
+                    failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+                    android.util.Log.i("WorldNewsEditor", "post order: attempt " + attempt + " failed: " + failure);
+                }
+            }
+            final String why = failure == null ? "" : failure;
+            final String document = draft == null ? null : buildPostDocument(topic, draft, hasSource);
+            final File saved = document == null ? null : saveScriptDocument(document, "post-");
+            final java.util.List<VideoScene> card = document == null ? null : scriptCardBeats(document);
+            android.util.Log.i("WorldNewsEditor", "post order: model=" + (draft != null)
+                    + " chars=" + (document == null ? 0 : document.length())
+                    + " saved=" + (saved == null ? "none" : saved.getName()));
+            runOnUiThread(() -> {
+                if (document == null) {
+                    chatAppend("الموديل مش راد دلوقتي (" + why + "). جرّب تاني بعد شوية.");
+                    return;
+                }
+                chatAppend(document);
+                if (saved != null) {
+                    chatAppend("البوست محفوظ: " + saved.getName() + " — في مجلد World News.");
+                    chatOutputActions(saved, "text/markdown", document, saved.getName());
+                }
+                if (card != null && !card.isEmpty()) addScriptCard(card);
+            });
+        }).start();
+    }
+
+    /** The post, reshaped to the Arabic news rules, with its counts printed under it. */
+    private String buildPostDocument(String topic, String draft, boolean hasSource) {
+        String headline = sectionOf(draft, "العنوان");
+        String body = sectionOf(draft, "النص");
+        String caption = sectionOf(draft, "الكابشن");
+        String tags = sectionOf(draft, "الهاشتاجات");
+        if (body.isEmpty()) body = draft.trim();
+        headline = cleanPostLine(headline);
+        body = cleanPostBody(body);
+        caption = cleanPostLine(caption);
+        // The headline is four to seven words and carries no full stop.
+        headline = trimWords(headline.replaceAll("[.]+$", ""), 7);
+        if (headline.isEmpty()) headline = trimWords(topic, 7);
+        StringBuilder out = new StringBuilder();
+        if (!hasSource) {
+            out.append("مصدر الخبر: مكتوب هنا — مفيش مصدر في الأمر، والتطبيق مش بيألّف واحد.\n\n");
+        }
+        out.append(headline).append("\n\n");
+        out.append(body).append("\n\n");
+        if (!caption.isEmpty()) out.append("كابشن: ").append(caption).append("\n\n");
+        if (!tags.isEmpty()) out.append(tags).append("\n\n");
+        int sentences = 0;
+        int longest = 0;
+        for (String sentence : body.split("[.؟!]")) {
+            int words = wordCount(sentence);
+            if (words < 2) continue;
+            sentences++;
+            if (words > longest) longest = words;
+        }
+        out.append("عنوان: ").append(wordCount(headline)).append(" كلمات · نص: ")
+                .append(wordCount(body)).append(" كلمة في ").append(sentences)
+                .append(" جملة · أطول جملة ").append(longest).append(" كلمة\n");
+        out.append("القاعدة: العنوان ٤–٧ كلمات، الجملة ١٢–٢٠ كلمة، ومن غير جمل الزينة (ar-news-write).\n");
+        return arabicDigits(out.toString());
+    }
+
+    /** One field out of the model's labelled answer. */
+    private static String sectionOf(String draft, String label) {
+        if (draft == null) return "";
+        String[] lines = draft.split("\n");
+        StringBuilder out = new StringBuilder();
+        boolean inside = false;
+        for (String raw : lines) {
+            String line = raw.trim();
+            if (line.startsWith(label + ":")) {
+                inside = true;
+                String rest = line.substring(label.length() + 1).trim();
+                if (!rest.isEmpty()) out.append(rest);
+                continue;
+            }
+            if (inside) {
+                if (line.isEmpty()) break;
+                if (line.endsWith(":")) break;
+                if (out.length() > 0) out.append(' ');
+                out.append(line);
+            }
+        }
+        return out.toString().trim();
+    }
+
+    /** The phrases the skill names as decoration: they go, the sentence stays standing. */
+    private static String cleanPostLine(String line) {
+        String text = line == null ? "" : line;
+        String[] decoration = {"في الحقيقة", "في جوهره", "والأهم من كده", "المفارقة إن",
+                "يلعب دور محوري", "يشكل علامة فارقة", "في ظل التطورات المتسارعة"};
+        for (String phrase : decoration) text = text.replace(phrase, "");
+        return text.replaceAll("\\s{2,}", " ").replaceAll("^[،\\s]+", "").trim();
+    }
+
+    /** Paragraphs of one idea, sentences of a readable length, and no long dash. */
+    private static String cleanPostBody(String body) {
+        if (body == null) return "";
+        String text = body.replace("—", "،").replace(" - ", "، ");
+        text = cleanPostLine(text);
+        StringBuilder out = new StringBuilder();
+        for (String paragraph : text.split("\n")) {
+            String clean = paragraph.trim();
+            if (clean.isEmpty()) continue;
+            if (out.length() > 0) out.append("\n\n");
+            out.append(clean);
+        }
+        return out.toString();
+    }
+
     /** The subject alone: the order's words about the script itself come off. */
     private static String scriptTopic(String order) {
         String topic = extractTopic(order);
@@ -3321,10 +3448,14 @@ public final class EditorActivity extends Activity {
 
     /** The script as a file in World News, so it can be opened and shared like the video. */
     private File saveScriptDocument(String document) {
+        return saveScriptDocument(document, "script-");
+    }
+
+    private File saveScriptDocument(String document, String prefix) {
         try {
             File folder = getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
             if (folder == null) folder = getFilesDir();
-            File out = new File(folder, "script-" + System.currentTimeMillis() + ".md");
+            File out = new File(folder, prefix + System.currentTimeMillis() + ".md");
             try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
                 stream.write(document.getBytes("UTF-8"));
             }
@@ -3909,6 +4040,9 @@ public final class EditorActivity extends Activity {
         root.put("stickerY", (double) stickerY);
         root.put("stickerScale", (double) stickerScale);
         if (narrationUri != null) root.put("narration", narrationUri.toString());
+        // A muted narration has no active track, only the file kept aside. Saving just the active
+        // one dropped it, so after a restore the second tap had nothing to bring back.
+        if (savedNarration != null) root.put("narrationSaved", savedNarration.toString());
         if (musicUri != null) root.put("music", musicUri.toString());
         if (stickerUri != null) root.put("sticker", stickerUri.toString());
         org.json.JSONArray list = new org.json.JSONArray();
@@ -4086,6 +4220,8 @@ public final class EditorActivity extends Activity {
         stickerScale = (float) root.optDouble("stickerScale", stickerScale);
         String narration = root.optString("narration", "");
         narrationUri = narration.isEmpty() ? null : Uri.parse(narration);
+        String narrationSaved = root.optString("narrationSaved", "");
+        savedNarration = narrationSaved.isEmpty() ? null : Uri.parse(narrationSaved);
         String music = root.optString("music", "");
         musicUri = music.isEmpty() ? null : Uri.parse(music);
         String sticker = root.optString("sticker", "");
@@ -7542,6 +7678,9 @@ public final class EditorActivity extends Activity {
         }
         defaultClipSeconds = per;
         narrationUri = narrationPath == null ? null : Uri.fromFile(new File(narrationPath));
+        // The project's narration replaces whatever was muted before it: a stale savedNarration
+        // would come back on the next tap instead of this project's own audio.
+        savedNarration = null;
         for (int i = 0; i < count && i < clipCaptions.size(); i++) {
             clipCaptions.set(i, scenes.get(i).caption);
             clipHeadlines.set(i, scenes.get(i).headline);
