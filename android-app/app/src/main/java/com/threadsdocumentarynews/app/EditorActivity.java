@@ -221,8 +221,6 @@ public final class EditorActivity extends Activity {
     /** The last skill the desk loaded, so the agent that runs next works from it. */
     private String loadedSkillName = "";
     private String loadedSkillBody = "";
-    /** A library selection is pinned for the next chat send only. */
-    private String pendingSkillId;
     /** True on the turn where the desk asked for a video, so the chain runs once and not twice. */
     private boolean videoTurn;
     /** The sentence the desk is answering, so a tool call with an empty task still has a subject. */
@@ -334,17 +332,11 @@ public final class EditorActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setTitle("مشروعي - تريند وثائقي");
         chatOnly = getIntent() != null && getIntent().getBooleanExtra("chatOnly", false);
-        pendingSkillId = getIntent() == null ? null : getIntent().getStringExtra("skillsInitialSkillId");
         android.util.Log.i("WorldNewsEditor", "editor extras: chatOnly=" + chatOnly
                 + " section=" + (getIntent() == null ? null : getIntent().getStringExtra("section"))
                 + " order=" + (getIntent() == null ? null : getIntent().getStringExtra("order")));
         adoptPendingTemplate();
         buildUi();
-        String skillsInitialOrder = getIntent() == null ? null : getIntent().getStringExtra("skillsInitialOrder");
-        if (skillsInitialOrder != null && !skillsInitialOrder.trim().isEmpty() && chatFieldRef != null) {
-            chatFieldRef.setText(skillsInitialOrder.trim());
-            chatFieldRef.requestFocus();
-        }
         if (!chatOnly) adoptPendingChatImages();
         android.util.Log.i("WorldNewsEditor", "build info: " + buildInfoLine());
     }
@@ -2000,12 +1992,17 @@ public final class EditorActivity extends Activity {
         return true;
     }
 
+    /** Runs something on the main thread a moment later: the call's own clock. */
+    private void later(Runnable work, long delayMs) {
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(work, delayMs);
+    }
+
     /** The harness's call: start the call, then hand it its sentences one at a time. */
     private void runCallScript() {
         openSheet("الشات");
         startVoiceCall();
         android.util.Log.i("WorldNewsEditor", "voice call: scripted turns=" + callScript.size());
-        screen.postDelayed(this::nextCallTurn, 1500);
+        later(this::nextCallTurn, 1500);
     }
 
     private void nextCallTurn() {
@@ -2016,7 +2013,7 @@ public final class EditorActivity extends Activity {
             return;
         }
         handleRecognisedSpeech(next);
-        screen.postDelayed(this::nextCallTurn, 6000);
+        later(this::nextCallTurn, 6000);
     }
 
     /**
@@ -2074,7 +2071,7 @@ public final class EditorActivity extends Activity {
             callVoice.speak(spoken, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "call");
         }
         android.util.Log.i("WorldNewsEditor", "voice call: answer spoken chars=" + spoken.length());
-        screen.postDelayed(this::startVoiceOrder, 1200);
+        later(this::startVoiceOrder, 1200);
     }
 
     /** True when the sentence ends the call instead of being an order. */
@@ -2109,7 +2106,7 @@ public final class EditorActivity extends Activity {
         }
         if (chatFieldRef != null) chatFieldRef.setText(text);
         routeChat(text);
-        if (callActive) screen.postDelayed(this::continueVoiceCall, 2500);
+        if (callActive) later(this::continueVoiceCall, 2500);
     }
 
     /** Every recogniser error says what happened, in Arabic, and points at the field. */
@@ -2559,12 +2556,6 @@ public final class EditorActivity extends Activity {
      * asks for nothing to be made is answered in words by the desk.
      */
     private void dispatchOrder(final String text) {
-        // A library selection belongs to this assistant turn; don't let keywords in its helper
-        // prompt divert it into the video/image/script shortcut before the selected ID is consumed.
-        if (pendingSkillId != null) {
-            runAgent(text);
-            return;
-        }
         final String kind = OrderClassifier.kind(text);
         android.util.Log.i("WorldNewsEditor", "order kind: " + kind + " text=" + text);
         if (OrderClassifier.CHAT.equals(kind)) {
@@ -2716,15 +2707,13 @@ public final class EditorActivity extends Activity {
     private void runAgent(final String order) {
         lastOrderText = order;
         chatProgressCard = null;
-        final String preferredSkillId = pendingSkillId;
-        pendingSkillId = null;
         new Thread(() -> {
             ChatAgent.Turn turn = null;
             String failure = null;
             // One retry, as the desk is meant to: a single failed turn is not a failed order.
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
-                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot(), preferredSkillId);
+                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot());
                     failure = null;
                     break;
                 } catch (Throwable error) {
@@ -9142,3 +9131,5 @@ public final class EditorActivity extends Activity {
         }
     }
                                                                   }
+
+
