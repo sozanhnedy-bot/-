@@ -3049,10 +3049,11 @@ public final class EditorActivity extends Activity {
 
     /** The post, reshaped to the Arabic news rules, with its counts printed under it. */
     private String buildPostDocument(String topic, String draft, boolean hasSource) {
-        String headline = sectionOf(draft, "العنوان");
-        String body = sectionOf(draft, "النص");
-        String caption = sectionOf(draft, "الكابشن");
-        String tags = sectionOf(draft, "الهاشتاجات");
+        String[] fields = postFields(draft);
+        String headline = fields[0];
+        String body = fields[1];
+        String caption = fields[2];
+        String tags = fields[3];
         if (body.isEmpty()) body = draft.trim();
         headline = cleanPostLine(headline);
         body = cleanPostBody(body);
@@ -3105,6 +3106,35 @@ public final class EditorActivity extends Activity {
             }
         }
         return out.toString().trim();
+    }
+
+    /**
+     * The four parts of the model's answer, split wherever the labels appear: the model often puts
+     * «العنوان:» and «النص:» on one line, and reading line by line then swallowed the label into
+     * the headline and repeated the caption and the hashtags inside the body.
+     */
+    private static String[] postFields(String draft) {
+        String[] out = {"", "", "", ""};
+        if (draft == null) return out;
+        String text = draft.trim();
+        String[] labels = {"العنوان", "النص", "الكابشن", "الهاشتاجات"};
+        int[] start = new int[labels.length];
+        int[] end = new int[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            int at = text.indexOf(labels[i] + ":");
+            if (at < 0) at = text.indexOf(labels[i] + " :");
+            start[i] = at;
+            end[i] = at < 0 ? -1 : at + labels[i].length() + 1;
+        }
+        for (int i = 0; i < labels.length; i++) {
+            if (start[i] < 0) continue;
+            int stop = text.length();
+            for (int j = 0; j < labels.length; j++) {
+                if (j != i && start[j] > end[i] && start[j] < stop) stop = start[j];
+            }
+            out[i] = text.substring(end[i], stop).trim();
+        }
+        return out;
     }
 
     /** The phrases the skill names as decoration: they go, the sentence stays standing. */
