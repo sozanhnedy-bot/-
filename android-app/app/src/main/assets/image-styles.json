@@ -1,0 +1,17 @@
+{
+  "note": "Each style is the medium's own cues, taken from the skills library (claude-drawing-skill STYLES.md, punk-posters, gathered-scenes-zine-skill, gbro-collage-info). The app appends one line to the picture prompt so an order that names a style gets that medium instead of a generic illustration.",
+  "styles": [
+    {"id": "documentary", "ar": ["وثائقي", "أرشيف", "تاريخي", "قديم", "حقيقي"], "en": "archival documentary photograph, available light, fine film grain, honest texture"},
+    {"id": "collage", "ar": ["كولاج", "قصاصة", "ورق", "ممزق"], "en": "torn paper collage, kraft board and newsprint, fibrous torn edges, soft drop shadow"},
+    {"id": "ink", "ar": ["حبر", "صيني", "سومي", "فرشاة"], "en": "ink wash on rice paper, wet rims, flying-white brush strokes, generous empty space"},
+    {"id": "watercolour", "ar": ["مائي", "ألوان مائية"], "en": "watercolour on cold-press paper, transparent glazes, wet edges, paper tooth"},
+    {"id": "pencil", "ar": ["رصاص", "قلم رصاص", "كولور"], "en": "coloured pencil, short directional hatching, wax catching the paper tooth"},
+    {"id": "riso", "ar": ["ريزو", "ريزوجراف"], "en": "risograph print, three spot inks, mis-registration, halftone grain"},
+    {"id": "punk", "ar": ["بانك", "بوستر", "ملصق"], "en": "punk poster, cut-out letters, photocopy grain, hard two-colour contrast"},
+    {"id": "pixel", "ar": ["بيكسل", "8-بت", "ريترو"], "en": "pixel art, limited palette, ordered dithering, crisp blocks"},
+    {"id": "clay", "ar": ["طين", "صلصال", "ستوب"], "en": "stop-motion clay, thumbprints, waxy sheen, soft studio key light"},
+    {"id": "lineart", "ar": ["خطي", "لاين", "خط واحد"], "en": "continuous line drawing, one path, hand pressure taper, one accent colour"},
+    {"id": "photograph", "ar": ["فوتوغرافي", "كاميرا", "صورة فوتو"], "en": "photograph, 35mm lens, natural light, shallow depth of field"},
+    {"id": "painting", "ar": ["لوحة", "زيت", "رسم"], "en": "oil painting, visible brush ridges, warm studio light, canvas weave"}
+  ]
+}
