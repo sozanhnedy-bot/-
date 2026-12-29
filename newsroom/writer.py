@@ -87,6 +87,8 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من ورقة ال
    أعد كتابتها بتركيب مختلف قبل التسليم.
 2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.
 2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.
+2هـ. كل عدد تكتبه بالأرقام اللاتينية زي ما هو في ورقة الحقائق (18، مش «ثمانية عشر»)،
+   وممنوع كتابة أي عدد بالحروف مهما كان موقعه في الجملة.
 3. الهيكل إلزامي بهذا الترتيب:
    - مقدمة: ٣ إلى ٤ جمل من غير عنوان، تقول إيه اللي حصل ومين ومتى.
    - <h2 dir="rtl">الحقائق</h2> ثم ٢ إلى ٣ فقرات فيها الأرقام والأسماء والتفاصيل.
@@ -423,6 +425,61 @@ def validate(payload: dict, topic: dict) -> dict:
     }
 
 
+def allowed_number_values(fact_sheet: dict, request_id: str) -> set[int]:
+    """الأرقام المسموحة في المقال: اللي في ورقة الحقائق واللي في نصوص المصادر."""
+    from . import editor  # استيراد متأخر: المحرر بيستورد الكاتب
+
+    blob = " ".join(str(number) for number in (fact_sheet or {}).get("numbers") or [])
+    blob += " " + " ".join(str(record.get("text") or "")
+                           for record in editor.load_source_texts(str(request_id)))
+    values: set[int] = set()
+    for raw in editor.numbers_of(blob):
+        try:
+            values.add(int(float(raw)))
+        except ValueError:
+            continue
+    values |= set(editor.written_numbers(blob))
+    return values
+
+
+def use_digits(html: str, allowed: set[int]) -> str:
+    """يستبدل الأعداد المكتوبة بالحروف بأرقام لاتينية.
+
+    الحادثة (٢٩ ديسمبر): الكاتب كتب «ثمانية عشر» في NR-20261228-0008، والمصادر فيها 18،
+    فالمحرر رفض المقال. القاعدة: أرقام إنجليزي مش حروف، والأرقام تتنقل من ورقة الحقائق.
+    """
+    from . import editor  # استيراد متأخر: المحرر بيستورد الكاتب
+
+    text = str(html or "")
+    if not text:
+        return text
+    replacements: list[tuple[str, str]] = []
+    for sentence in editor.all_sentences(text):
+        for value, phrase in editor.written_numbers(sentence).items():
+            if value < editor.AR_MIN_CHECKED:
+                continue
+            if allowed and value not in allowed:
+                continue
+            phrase = phrase.strip(".,،؛:!?»«\u06d4")
+            if phrase:
+                replacements.append((phrase, str(value)))
+        # الأعداد المسبوقة بواو العطف («وستة أشخاص») مش بتتلقّط في written_numbers،
+        # فبنتعامل معاها هنا مع الحفاظ على الواو.
+        for token in sentence.split():
+            if not token.startswith("و") or len(token) < 3:
+                continue
+            for value in editor.written_numbers(token[1:]):
+                if value < editor.AR_MIN_CHECKED:
+                    continue
+                if allowed and value not in allowed:
+                    continue
+                replacements.append((token, "و" + str(value)))
+    for phrase, digits in sorted(replacements, key=lambda pair: len(pair[0]), reverse=True):
+        pattern = r"(?<![\w\u0600-\u06FF])" + re.escape(phrase) + r"(?![\w\u0600-\u06FF])"
+        text = re.sub(pattern, digits, text, count=1)
+    return text
+
+
 def build_fact_sheet(client, model: str, sources_block: str, queue: dict | None = None,
                      item: dict | None = None) -> dict:
     """يفكّك المصادر لحقائق جافة. لو فشل أو الحقائق قليلة نرجع {} ونكتب من المصادر مباشرة."""
@@ -466,7 +523,7 @@ def writing_sources(fact_sheet: dict, sources: list[dict]) -> str:
 
 
 def enforce_originality(article: dict, item: dict, queue: dict | None, client, model: str,
-                        topic: dict) -> dict:
+                        topic: dict, allowed: set[int] | None = None) -> dict:
     """يقلّل التشابه مع المصادر جوه محاولة الكاتب نفسها، قبل ما المحرر يشوف المقال.
 
     الرفض بعد ٣ محاولات كان بيعمل حلقة مقفولة: المحرر بيرفض، الكاتب بيعيد الصياغة على
@@ -504,6 +561,9 @@ def enforce_originality(article: dict, item: dict, queue: dict | None, client, m
             payload["labels"] = article["labels"]
         if not payload.get("sources"):
             payload["sources"] = article["sources"]
+        if isinstance(payload.get("html"), str):
+            payload["html"] = use_digits(str(payload["html"]), allowed or set())
+            payload["text"] = common.strip_tags(payload["html"])
         try:
             candidate = validate(payload, topic)
         except common.RobotError as exc:
@@ -632,8 +692,17 @@ def handler(queue: dict, item: dict | None) -> None:
         print(json.dumps({"request_id": item["request_id"], "dropped": True,
                           "reason": reason}, ensure_ascii=False), flush=True)
         return
+    allowed = allowed_number_values(fact_sheet, item["request_id"])
+    if isinstance(payload, dict) and isinstance(payload.get("html"), str):
+        fixed = use_digits(str(payload["html"]), allowed)
+        if fixed != payload["html"]:
+            payload["html"] = fixed
+            payload["text"] = common.strip_tags(fixed)
+            common.log_run(queue, "writer", "digits",
+                           "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.", item["request_id"])
+            common.save_queue(queue)
     article = validate(payload, topic)
-    article = enforce_originality(article, item, queue, client, model, topic)
+    article = enforce_originality(article, item, queue, client, model, topic, allowed)
 
     src_line = ""
     if article["sources"]:

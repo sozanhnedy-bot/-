@@ -223,6 +223,7 @@ def check_numbers(item: dict) -> None:
 
 AR_UNITS = {
     "واحد": 1, "واحدة": 1, "اثنان": 2, "اثنين": 2, "اثنتان": 2, "اثنتين": 2,
+    "اثنا": 2, "اثني": 2, "أحد": 1, "احد": 1, "إحدى": 1,
     "ثلاثة": 3, "ثلاث": 3, "أربعة": 4, "أربع": 4, "خمسة": 5, "خمس": 5,
     "ستة": 6, "ست": 6, "سبعة": 7, "سبع": 7, "ثمانية": 8, "ثماني": 8,
     "تسعة": 9, "تسع": 9, "عشرة": 10, "عشر": 10,
@@ -349,6 +350,12 @@ def written_numbers(text: str) -> dict[int, str]:
         phrase = tokens[index]
         total = value
         cursor = index + 1
+        # التركيب: وحدة + «عشر/عشرة» من غير واو («ثمانية عشر» = 18، «تسعة عشر» = 19).
+        # من غير الحالة دي «ثمانية عشر» كانت بتتحسب 8، فالمقال كان بيترفض لأن المصدر فيه 18.
+        if 1 <= value <= 9 and cursor < len(tokens) and _ar_clean(tokens[cursor]) in {"عشر", "عشرة"}:
+            total = 10 + value
+            phrase += " " + tokens[cursor]
+            cursor += 1
         # التركيب: وحدة + عشرات/مئات/آلاف  («خمسة وعشرين» / «الخامسة والستين»)
         while cursor < len(tokens) and tokens[cursor].startswith("و"):
             nxt = _ar_value(tokens[cursor])
