@@ -2861,15 +2861,12 @@ public final class EditorActivity extends Activity {
                     // happens: the writer takes the order and the chain runs, and the chat says so.
                     // A chat that talks about the video instead of making it is the failure he
                     // keeps reporting.
-                    // The desk answered in words. A sentence that plainly orders work - a kind
-                    // and a verb - still runs that kind, so a chat turn never costs him the file.
-                    if (namesAction(order) && !OrderClassifier.CHAT.equals(hint)) {
-                        android.util.Log.i("WorldNewsEditor",
-                                "agent turn: words for an order, running " + hint + " from the hint");
-                        chatState.noteTool(OrderClassifier.VIDEO.equals(hint) ? "render"
-                                : OrderClassifier.IMAGE.equals(hint) ? "artist" : "writer", order);
-                        runOrder(new ChatOrder(hint, order, 0, 0, 0, null, null));
-                    }
+                    // The desk answered in words, so nothing runs. Conversation is the default:
+                    // a message produces text unless he asks for something, and the app never
+                    // infers an order from a sentence that is just him talking. A verb in the
+                    // sentence is not an order; the desk decides, and the desk already answered.
+                    android.util.Log.i("WorldNewsEditor",
+                            "agent turn: words only, nothing runs (hint=" + hint + ")");
                     return;
                 }
                 videoTurn = false;
@@ -7297,6 +7294,22 @@ public final class EditorActivity extends Activity {
         new Thread(() -> {
             final java.util.List<Uri> images = new java.util.ArrayList<>();
             String imageFailure = null;
+            // The archive is searched in English: its captions are English, and an Arabic query
+            // finds almost nothing there. One small model call for the whole video, and a scene
+            // with no English words of its own still falls back to its own text.
+            final java.util.List<String> archiveQueries = new java.util.ArrayList<>();
+            try {
+                java.util.List<String> topics = new java.util.ArrayList<>();
+                for (VideoScene scene : scenes) {
+                    topics.add(scene.headline.isEmpty() ? scene.caption : scene.headline);
+                }
+                archiveQueries.addAll(ChatRouter.stockQueries(getApplicationContext(), topics));
+                android.util.Log.i("WorldNewsEditor", "video order: archive queries=" + archiveQueries.size());
+            } catch (Throwable error) {
+                android.util.Log.i("WorldNewsEditor", "video order: archive queries unavailable: "
+                        + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            }
+            int realPhotos = 0;
             for (int i = 0; i < scenes.size(); i++) {
                 final int number = i + 1;
                 final int total = scenes.size();
@@ -7311,6 +7324,7 @@ public final class EditorActivity extends Activity {
                     try {
                         images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
                         got = true;
+                        realPhotos++;
                         imageFailure = null;
                     } catch (Throwable error) {
                         imageFailure = error.getMessage() == null
@@ -7323,7 +7337,8 @@ public final class EditorActivity extends Activity {
                     // Generation refused (the free allowance is per day and a video is six
                     // pictures), so the stock library answers next, with the scene's own words as
                     // the query and its credit line kept on the clip.
-                    String query = sceneStockQuery(scenes.get(i), culturalOrder);
+                    String query = i < archiveQueries.size() && !archiveQueries.get(i).isEmpty()
+                            ? archiveQueries.get(i) : sceneStockQuery(scenes.get(i), culturalOrder);
                     // Wikimedia Commons first: a documentary needs a real archive picture with a
                     // licence, and the stock library kept returning pictures that did not match.
                     // Only a licensed archive picture is used. The stock library kept returning
@@ -7334,6 +7349,7 @@ public final class EditorActivity extends Activity {
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
                         got = true;
+                        realPhotos++;
                         // The generation error is spent: the scene has a picture now. Leaving it set
                         // aborted the whole order after every scene had already been filled.
                         imageFailure = null;
@@ -7354,6 +7370,18 @@ public final class EditorActivity extends Activity {
                     }
                 }
                 if (!got) break;
+            }
+            // Never render and stay quiet: a video of drawn cards instead of photographs is a
+            // fact he has to hear before the file lands, not something to discover afterwards.
+            if (realPhotos == 0) {
+                final String noPhotos = "مفيش ولا صورة حقيقية في الفيديو ده: رصيد الصور المجاني خلص "
+                        + "النهاردة والبحث في الأرشيف مالقاش حاجة. المشاهد هتطلع كروت مرسومة، مش صور.";
+                android.util.Log.i("WorldNewsEditor", "video order: no real photo in any scene");
+                runOnUiThread(() -> chatAppend(noPhotos));
+            } else {
+                final int photoCount = realPhotos;
+                runOnUiThread(() -> chatAppend("الصور: " + photoCount + " من " + scenes.size()
+                        + " مشهد بصور حقيقية."));
             }
             final String sceneFailure = imageFailure;
             if (sceneFailure != null) {

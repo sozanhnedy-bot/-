@@ -72,6 +72,25 @@ object ChatRouter {
 
 
     /**
+     * English search words for each scene, so the archive is searched in the language its captions
+     * are written in. The free picture service runs out every day; when it does, a real licensed
+     * photograph from Commons is the difference between a video with pictures and a video of cards.
+     */
+    @JvmStatic
+    fun stockQueries(context: Context, topics: List<String>): List<String> = runBlocking {
+        withContext(Dispatchers.IO) {
+            if (topics.isEmpty()) return@withContext emptyList<String>()
+            requireReady(context)
+            val prompt = """For each line below give two to four English words that would find a real photograph of it on Wikimedia Commons. Answer with one line per input, in the same order, words only, no numbering, no explanation.
+${topics.joinToString("\n") { "- " + it }}"""
+            val text = model().generateContent(prompt).text?.trim().orEmpty()
+            text.lines()
+                .map { it.replace(Regex("^[-*0-9.\\s]+"), "").trim() }
+                .filter { it.isNotEmpty() }
+        }
+    }
+
+    /**
      * A post written from words he handed over himself, with no link and no «مصدر» in them.
      *
      * The old path refused to write until he produced a source, which is a refusal of his request:
