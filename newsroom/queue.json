@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:25:53Z",
+  "updated_at": "2026-12-29T06:25:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5944,13 +5944,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T00:09:49Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261228-0001: الرادار طلب خبرًا من ترند «premier league» (ترتيب 4 في google_trends_sa، ظهر 2026-12-27T21:20:00Z) من 3 مصادر.",
-      "request_id": "NR-20261228-0001"
-    },
-    {
       "at": "2026-12-28T00:09:52Z",
       "robot": "radar",
       "status": "step_end",
@@ -7286,6 +7279,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261229-0001 (المرحلة illustrator).",
+      "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T06:25:56Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261229-0001 في 9 ثانية (كود 0).",
       "request_id": "NR-20261229-0001"
     }
   ]
