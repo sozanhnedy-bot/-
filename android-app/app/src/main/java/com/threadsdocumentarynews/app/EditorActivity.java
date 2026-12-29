@@ -2929,11 +2929,18 @@ public final class EditorActivity extends Activity {
         new Thread(() -> {
             String topic = scriptTopic(order);
             final int beatsWanted = beatsFor(seconds);
-            java.util.List<String> lines = null;
+            java.util.List<String> lines = new java.util.ArrayList<>();
             String failure = null;
-            for (int attempt = 1; attempt <= 2 && lines == null; attempt++) {
+            // Ask again until there are more lines than beats: the model answers in five lines
+            // sometimes, and five beats leave a requested half minute short. The length he asked
+            // for is met before the file is written, not explained away in the totals afterwards.
+            for (int attempt = 1; attempt <= 3 && lines.size() <= beatsWanted; attempt++) {
+                String ask = attempt == 1 ? topic
+                        : topic + " — زاوية تانية عن الموضوع، من غير تكرار للسطور اللي قبله";
                 try {
-                    lines = scriptLines(ChatRouter.script(getApplicationContext(), topic));
+                    for (String line : scriptLines(ChatRouter.script(getApplicationContext(), ask))) {
+                        if (!lines.contains(line)) lines.add(line);
+                    }
                     failure = null;
                 } catch (Throwable error) {
                     failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
@@ -2941,16 +2948,15 @@ public final class EditorActivity extends Activity {
                             + " failed: " + failure);
                 }
             }
-            final boolean fromModel = lines != null && lines.size() >= 3;
-            final java.util.List<String> finalLines = lines;
+            final boolean fromModel = lines.size() >= 3;
+            final java.util.List<String> finalLines = fromModel ? lines : null;
             final String why = failure == null ? "" : failure;
-            // One beat per line the model wrote: a fixed beat count repeated the last line three
-            // times when the model answered in five lines, which reads as a stutter, not a script.
-            final int beats = fromModel ? Math.max(4, Math.min(12, lines.size())) : beatsWanted;
-            final String document = buildScriptDocument(topic, seconds, beats, finalLines);
+            final int[] usedBeats = new int[1];
+            final String document = buildScriptDocument(topic, seconds, beatsWanted, finalLines, usedBeats);
             final File saved = saveScriptDocument(document);
             final java.util.List<VideoScene> card = scriptCardBeats(document);
-            android.util.Log.i("WorldNewsEditor", "script order: beats=" + beats
+            android.util.Log.i("WorldNewsEditor", "script order: beats=" + usedBeats[0]
+                    + " wanted=" + beatsWanted + " lines=" + lines.size()
                     + " seconds=" + seconds + " model=" + fromModel
                     + " saved=" + (saved == null ? "none" : saved.getName()));
             runOnUiThread(() -> {
@@ -3032,11 +3038,34 @@ public final class EditorActivity extends Activity {
      * sit on the screen, and which camera move carries it. A narration line is always a whole
      * sentence: a line the model left open is closed at its last full stop, or left out.
      */
-    private String buildScriptDocument(String topic, int seconds, int beats,
-                                       java.util.List<String> lines) {
+    private String buildScriptDocument(String topic, int seconds, int beatsWanted,
+                                       java.util.List<String> lines, int[] usedOut) {
         String[] cameras = {"دفع داخل", "بان", "بارالاكس", "سحب خارج", "تلت"};
         int budget = Math.round(seconds * 2.4f);
-        int perBeat = Math.max(8, Math.round(budget / (float) beats));
+        int perBeat = Math.max(8, Math.round(budget / (float) beatsWanted));
+        // The beats are the lines that fill the length he asked for: whole sentences are never cut,
+        // so the count comes from how many of them fit the word budget (2.4 words a second).
+        java.util.List<String> narrations = new java.util.ArrayList<>();
+        if (lines != null) {
+            for (int i = 0; i < lines.size(); i++) {
+                String sentence = wholeSentence(lines.get(i), i == 0 ? 7 : perBeat, i == 0);
+                if (!sentence.isEmpty()) narrations.add(sentence);
+            }
+        }
+        int beats = beatsWanted;
+        if (!narrations.isEmpty()) {
+            int words = 0;
+            int take = 0;
+            for (String narration : narrations) {
+                int count = wordCount(narration);
+                if (take >= 3 && words + count > budget * 1.15f) break;
+                words += count;
+                take++;
+                if (words >= budget * 0.9f) break;
+            }
+            beats = Math.max(3, take);
+        }
+        if (usedOut != null && usedOut.length > 0) usedOut[0] = beats;
         StringBuilder out = new StringBuilder();
         out.append("سكريبت وثائقي — ").append(topic).append("\n\n");
         out.append("المدة: ").append(seconds).append(" ثانية · ").append(beats).append(" بيتات");
@@ -3045,9 +3074,8 @@ public final class EditorActivity extends Activity {
         int used = 0;
         int open = 0;
         for (int i = 0; i < beats; i++) {
-            String line = lines != null && i < lines.size() ? lines.get(i) : "";
             boolean hook = i == 0;
-            String narration = wholeSentence(line, hook ? 7 : perBeat, hook);
+            String narration = i < narrations.size() ? narrations.get(i) : "";
             boolean missing = narration.isEmpty();
             if (missing) {
                 // A line with no full stop in it is not printed as if it were a sentence.
@@ -3069,9 +3097,10 @@ public final class EditorActivity extends Activity {
             used += wordCount(narration);
         }
         float realSeconds = Math.round((used / 2.4f) * 10f) / 10f;
-        out.append("مجموع الكلام: ").append(used).append(" كلمة، والمدة الفعلية ")
-                .append(realSeconds).append(" ثانية (").append(Math.round((used / (float) seconds) * 10f) / 10f)
-                .append(" كلمة/ثانية).\n");
+        float rate = realSeconds > 0 ? Math.round((used / realSeconds) * 10f) / 10f : 2.4f;
+        out.append("مجموع الكلام: ").append(used).append(" كلمة · المطلوب ").append(seconds)
+                .append(" ثانية · الفعلي ").append(realSeconds).append(" ثانية (")
+                .append(rate).append(" كلمة/ثانية).\n");
         if (open > 0) {
             out.append("فيه ").append(open).append(" بيت من غير سرد كامل — السطر اللي بين قوسين تكتبه بنفسك.\n");
         }
