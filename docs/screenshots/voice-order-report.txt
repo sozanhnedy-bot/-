@@ -5,30 +5,29 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5060
-WaitTime: 5193
+TotalTime: 7451
+WaitTime: 7453
 Complete
-captured shot-voice-order-1-mic.png on attempt 1 (82177 bytes)
-::warning::the refused-microphone path did not report itself
+captured shot-voice-order-1-mic.png on attempt 1 (99969 bytes)
+12-29 13:05:38.916  3300  3300 I WorldNewsEditor: voice refused: no microphone permission
 --- pass B: a recognised sentence runs like a typed order ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
-LaunchState: COLD
+LaunchState: WARM
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3057
-WaitTime: 3064
+TotalTime: 2911
+WaitTime: 2916
 Complete
-captured shot-voice-order-2-chat.png on attempt 1 (90881 bytes)
+captured shot-voice-order-2-chat.png on attempt 1 (224303 bytes)
 --- what the app said ---
+12-29 13:05:54.895  4122  4122 I WorldNewsEditor: voice order: chars=59 text=اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 13:05:54.896  4122  4122 I WorldNewsEditor: chat order: اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 13:05:54.905  4122  4122 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 13:06:11.150  4122  4122 I WorldNewsEditor: image style: collage from "كولاج"
 --- the picture the spoken order produced ---
 newest picture: none
 ::error::the spoken order produced no picture
 --- the checks ---
-::error::the refused-microphone path did not say why in the log
-::error::the recognised sentence never reached the voice door
-::error::the spoken sentence never reached the chat router
-::error::the order was not classified
 ::error::the spoken order produced no collage still
-::error::no Arabic line anywhere in the run
-problems: 6
+problems: 1
 ::error::the voice order did not pass its checks
