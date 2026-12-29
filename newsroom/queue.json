@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T20:56:06Z",
+  "updated_at": "2026-12-29T21:05:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7413,23 +7413,62 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261229-0009",
+      "created_at": "2026-12-29T21:05:49Z",
+      "updated_at": "2026-12-29T21:05:49Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "مطار القاهرة الدولي",
+        "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%B3%D9%88%D9%85-%D9%85%D8%BA%D8%A7%D8%AF%D8%B1%D8%A9-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-2027-%D9%82%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%AA%D8%AD%D8%B5%D9%8A%D9%84%D9%87%D8%A7/7673602",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-29T20:10:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%B3%D9%88%D9%85-%D9%85%D8%BA%D8%A7%D8%AF%D8%B1%D8%A9-%D9%85%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-2027-%D9%82%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%AA%D8%AD%D8%B5%D9%8A%D9%84%D9%87%D8%A7/7673602",
+            "summary": "رسوم مغادرة مطار القاهرة الدولي 2027.. قيمة الزيادة وطريقة تحصيلها",
+            "published_at": "2026-12-29T20:10:00Z"
+          },
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/economy/na/2282104",
+            "summary": "فرض 112.5 ريال رسوم على المغادرين من مطار القاهرة",
+            "published_at": "2026-12-29T20:10:00Z"
+          }
+        ],
+        "cluster_size": 2,
+        "source_mode": "trend",
+        "trend": {
+          "title": "مطار القاهرة الدولي",
+          "rank": 2,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-29T20:10:00Z"
+        },
+        "picked_at": "2026-12-29T21:05:49Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T21:05:49Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «مطار القاهرة الدولي» (ترتيب 2 في google_trends_eg، ظهر 2026-12-29T20:10:00Z) من 2 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T08:01:20Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261228-0008 في 13 ثانية (كود 0).",
-      "request_id": "NR-20261228-0008"
-    },
-    {
-      "at": "2026-12-29T08:01:22Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261228-0008 (المرحلة illustrator).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T08:01:31Z",
       "robot": "illustrator",
@@ -8752,6 +8791,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T21:05:47Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T21:05:49Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0009: الرادار طلب خبرًا من ترند «مطار القاهرة الدولي» (ترتيب 2 في google_trends_eg، ظهر 2026-12-29T20:10:00Z) من 2 مصادر.",
+      "request_id": "NR-20261229-0009"
     }
   ]
 }
