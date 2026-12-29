@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:54:18Z",
+  "updated_at": "2026-12-29T06:54:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6024,13 +6024,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T01:03:45Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261228-0003: الرادار طلب خبرًا من ترند «شاروخان» (ترتيب 2 في google_trends_eg، ظهر 2026-12-27T22:50:00Z) من 3 مصادر.",
-      "request_id": "NR-20261228-0003"
-    },
-    {
       "at": "2026-12-28T01:03:48Z",
       "robot": "radar",
       "status": "step_end",
@@ -7369,6 +7362,13 @@
       "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 10 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T06:54:21Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261229-0001 في 21 ثانية (كود 0).",
       "request_id": "NR-20261229-0001"
     }
   ]
