@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:31:28Z",
+  "updated_at": "2026-12-29T18:31:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7060,8 +7060,8 @@
     {
       "request_id": "NR-20261229-0007",
       "created_at": "2026-12-29T18:30:11Z",
-      "updated_at": "2026-12-29T18:31:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T18:31:29Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
@@ -7189,20 +7189,19 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-29T18:31:29Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T18:31:24Z",
+      "started_at": "2026-12-29T18:31:29Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T06:53:30Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261228-0008 (المرحلة writer).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T06:53:34Z",
       "robot": "writer",
@@ -8544,6 +8543,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261229-0007 في 3 ثانية (كود 0).",
+      "request_id": "NR-20261229-0007"
+    },
+    {
+      "at": "2026-12-29T18:31:29Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261229-0007 (المرحلة publisher).",
       "request_id": "NR-20261229-0007"
     }
   ]
