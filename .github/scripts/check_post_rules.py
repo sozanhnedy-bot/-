@@ -57,7 +57,7 @@ def main(path):
         count = words(sentence)
         if count >= 2:
             longest = max(longest, count)
-    if longest > 22:
+    if longest > 20:
         problems.append(f"a sentence runs {longest} words, over twenty")
     for problem in problems:
         print(f"::error::{problem}")
