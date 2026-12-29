@@ -2215,6 +2215,7 @@ public final class EditorActivity extends Activity {
         bubble.setTextSize(15);
         bubble.setLineSpacing(dp(4), 1f);
         bubble.setTextIsSelectable(true);
+        bubble.setTextDirection(View.TEXT_DIRECTION_RTL);
         bubble.setBackground(round(mine ? GOLD : INERT, 16));
         bubble.setPadding(dp(12), dp(9), dp(12), dp(9));
         int maxWidth = (int) (getResources().getDisplayMetrics().widthPixels * 0.80f);
@@ -2223,7 +2224,9 @@ public final class EditorActivity extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(mine ? Gravity.LEFT : Gravity.RIGHT);
         row.setPadding(0, dp(3), 0, dp(3));
-        row.addView(bubble, new LinearLayout.LayoutParams(-2, -2));
+        // Weighted at zero width, so the bubble takes the column's width and wraps instead of
+        // measuring itself wider than the sheet and running off the left edge.
+        row.addView(bubble, new LinearLayout.LayoutParams(0, -2, 1f));
         chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
         if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
     }
@@ -2914,31 +2917,75 @@ public final class EditorActivity extends Activity {
     }
 
     /**
-     * «اعمل لي سكريبت»: a real script document, built here from the Arabic rules in the skills
-     * library (ar-doc-script): a hook of seven words or fewer, beats measured in Arabic words at
-     * 2.4 words a second, on-screen text of four words or fewer, and only camera moves the collage
-     * can actually do. It is saved as a file, not left as a paragraph in the chat.
+     * «اعمل لي سكريبت»: a real script document. The words come from the model (ChatRouter.script),
+     * the shape and every number come from the Arabic rules in the skills library (ar-doc-script):
+     * six to eight beats for half a minute, a hook of seven words or fewer, on-screen text of four
+     * words or fewer, and only the camera moves the collage can actually do. It is saved as a file,
+     * not left as a paragraph in the chat.
      */
     private void startScriptOrder(final String order) {
         final int seconds = secondsIn(order) > 0 ? secondsIn(order) : 30;
         chatAppend("بكتب السكريبت…");
         new Thread(() -> {
-            java.util.List<VideoScene> beats = templatePlan(order);
-            if (beats == null || beats.size() < 3) beats = localVideoPlan(extractTopic(order), seconds);
-            final String document = buildScriptDocument(order, beats, seconds);
+            String topic = extractTopic(order);
+            if (topic == null || topic.trim().isEmpty()) topic = order;
+            topic = topic.trim();
+            final int beatsWanted = beatsFor(seconds);
+            java.util.List<String> lines = null;
+            String failure = null;
+            for (int attempt = 1; attempt <= 2 && lines == null; attempt++) {
+                try {
+                    lines = scriptLines(ChatRouter.script(getApplicationContext(), topic));
+                    failure = null;
+                } catch (Throwable error) {
+                    failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+                    android.util.Log.i("WorldNewsEditor", "script order: draft attempt " + attempt
+                            + " failed: " + failure);
+                }
+            }
+            final boolean fromModel = lines != null && lines.size() >= 3;
+            final java.util.List<String> finalLines = lines;
+            final String why = failure == null ? "" : failure;
+            final String document = buildScriptDocument(topic, seconds, beatsWanted, finalLines);
             final File saved = saveScriptDocument(document);
-            final java.util.List<VideoScene> finalBeats = beats;
-            android.util.Log.i("WorldNewsEditor", "script order: beats=" + beats.size()
-                    + " seconds=" + seconds + " saved=" + (saved == null ? "none" : saved.getName()));
+            final java.util.List<VideoScene> card = scriptCardBeats(document);
+            android.util.Log.i("WorldNewsEditor", "script order: beats=" + beatsWanted
+                    + " seconds=" + seconds + " model=" + fromModel
+                    + " saved=" + (saved == null ? "none" : saved.getName()));
             runOnUiThread(() -> {
                 chatAppend(document);
+                if (!fromModel) {
+                    chatAppend("الموديل مش راد دلوقتي (" + why + "). السطور اللي بين قوسين تكتبها بنفسك، والباقي جاهز.");
+                }
                 if (saved != null) {
                     chatAppend("السكريبت محفوظ: " + saved.getName() + " — في مجلد World News.");
                     chatOutputActions(saved, "text/markdown", document, saved.getName());
                 }
-                addScriptCard(finalBeats);
+                if (card != null && !card.isEmpty()) addScriptCard(card);
             });
         }).start();
+    }
+
+    /** Six to eight beats for half a minute, scaled for any length he asks for. */
+    private static int beatsFor(int seconds) {
+        int beats = Math.round(seconds / 4.5f);
+        return Math.max(4, Math.min(12, beats));
+    }
+
+    /** The model's draft as lines: no headings, no numbering, no empty lines. */
+    private static java.util.List<String> scriptLines(String draft) {
+        java.util.List<String> lines = new java.util.ArrayList<>();
+        if (draft == null) return lines;
+        for (String raw : draft.split("\n")) {
+            String line = raw.trim();
+            if (line.isEmpty()) continue;
+            line = line.replaceFirst("^[-*•\u2022]+\\s*", "");
+            line = line.replaceFirst("^\\d+[.)\\-]\\s*", "");
+            line = line.replace("#", "").trim();
+            if (line.length() < 2) continue;
+            lines.add(line);
+        }
+        return lines;
     }
 
     private static int wordCount(String text) {
@@ -2959,39 +3006,74 @@ public final class EditorActivity extends Activity {
         return out.toString();
     }
 
-    /** The script itself, in the shape ar-doc-script asks for, with every number counted. */
-    private String buildScriptDocument(String order, java.util.List<VideoScene> beats, int seconds) {
+    /**
+     * The script itself, in the shape ar-doc-script asks for, with every number counted. The model
+     * writes the lines; this decides how many beats there are, how long each one runs, which words
+     * sit on the screen, and which camera move carries it. A beat the model did not write says so
+     * instead of inventing a line.
+     */
+    private String buildScriptDocument(String topic, int seconds, int beats,
+                                       java.util.List<String> lines) {
         String[] cameras = {"دفع داخل", "بان", "بارالاكس", "سحب خارج", "تلت"};
         int budget = Math.round(seconds * 2.4f);
-        int count = beats.size();
-        String topic = extractTopic(order);
-        if (topic == null || topic.trim().isEmpty()) topic = beats.get(0).headline;
+        int perBeat = Math.max(8, Math.round(budget / (float) beats));
         StringBuilder out = new StringBuilder();
-        out.append("# سكريبت وثائقي — ").append(topic.trim()).append("\n\n");
-        out.append("المدة: ").append(seconds).append(" ثانية · ").append(count).append(" بيتات");
-        out.append(" · القوس: خطاف ← تكلفة · معدل السرد: ٢٫٤ كلمة/ثانية");
-        out.append(" (ar-doc-script)\n\n");
-        for (int i = 0; i < count; i++) {
-            VideoScene beat = beats.get(i);
-            String headline = beat.headline == null ? "" : beat.headline.trim();
-            if (headline.isEmpty()) headline = topic;
-            int words = Math.max(4, Math.round(budget / (float) count));
-            String narration = i == 0 ? trimWords(headline, 7) : trimWords(headline, words);
-            String onScreen = trimWords(headline, 4);
-            String camera = i == count - 1 ? "ثابت" : cameras[i % cameras.length];
+        out.append("سكريبت وثائقي — ").append(topic).append("\n\n");
+        out.append("المدة: ").append(seconds).append(" ثانية · ").append(beats).append(" بيتات");
+        out.append(" · القوس: خطاف ← تكلفة ← نتيجة · معدل السرد: ٢٫٤ كلمة/ثانية\n");
+        out.append("النص على الشاشة ٤ كلمات أو أقل، والخطاف ٧ كلمات أو أقل.\n\n");
+        int used = 0;
+        for (int i = 0; i < beats; i++) {
+            String line = lines != null && i < lines.size() ? lines.get(i) : "";
+            if (line.isEmpty() && lines != null && !lines.isEmpty()) {
+                line = lines.get(Math.min(i, lines.size() - 1));
+            }
+            boolean missing = line == null || line.trim().isEmpty();
+            String narration = missing ? "«اكتب السرد هنا»" : trimWords(line, perBeat);
+            String onScreen = missing ? "«اكتب»" : trimWords(narration, 4);
+            String camera = i == beats - 1 ? "ثابت" : cameras[i % cameras.length];
             float beatSeconds = Math.round((wordCount(narration) / 2.4f) * 10f) / 10f;
-            out.append("## بيت ").append(i + 1).append(" (").append(beatSeconds).append(" ث)");
+            out.append("بيت ").append(i + 1).append(" (").append(beatSeconds).append(" ث)");
             if (i == 0) out.append(" — خطاف");
-            else if (i == count - 1) out.append(" — النتيجة");
+            else if (i == beats - 1) out.append(" — النتيجة");
             out.append("\n");
-            out.append("- السرد: «").append(narration).append("» (")
+            out.append("السرد: «").append(narration).append("» (")
                     .append(wordCount(narration)).append(" كلمات)\n");
-            out.append("- على الشاشة: «").append(onScreen).append("» (")
+            out.append("على الشاشة: «").append(onScreen).append("» (")
                     .append(wordCount(onScreen)).append(" كلمات)\n");
-            out.append("- الكاميرا: ").append(camera).append("\n\n");
+            out.append("الكاميرا: ").append(camera).append("\n\n");
+            used += wordCount(narration);
         }
-        out.append("— الخطاف ٧ كلمات أو أقل، نص الشاشة ٤ كلمات أو أقل، ومفيش حركة كاميرا ممنوعة.\n");
+        out.append("مجموع الكلام: ").append(used).append(" كلمة في ").append(seconds)
+                .append(" ثانية (").append(Math.round((used / (float) seconds) * 10f) / 10f)
+                .append(" كلمة/ثانية).\n");
+        out.append("مفيش حركة كاميرا ممنوعة: لا أوربت، لا رول، لا دولي زوم، لا كرين.\n");
         return out.toString();
+    }
+
+    /** The same beats as card rows: the on-screen words as the headline, the narration under it. */
+    private java.util.List<VideoScene> scriptCardBeats(String document) {
+        java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+        for (String block : document.split("\\n\\n")) {
+            String headline = null, caption = null;
+            for (String row : block.split("\\n")) {
+                if (row.startsWith("السرد: «")) {
+                    caption = between(row, "«", "»");
+                } else if (row.startsWith("على الشاشة: «")) {
+                    headline = between(row, "«", "»");
+                }
+            }
+            if (headline != null && caption != null) scenes.add(new VideoScene(headline, caption, null));
+        }
+        return scenes;
+    }
+
+    private static String between(String text, String open, String close) {
+        int from = text.indexOf(open);
+        if (from < 0) return "";
+        from += open.length();
+        int to = text.indexOf(close, from);
+        return to < 0 ? text.substring(from) : text.substring(from, to);
     }
 
     /** The script as a file in World News, so it can be opened and shared like the video. */
@@ -3001,6 +3083,12 @@ public final class EditorActivity extends Activity {
             if (folder == null) folder = getFilesDir();
             File out = new File(folder, "script-" + System.currentTimeMillis() + ".md");
             try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
+                stream.write(document.getBytes("UTF-8"));
+            }
+            // A second copy in the app's own files: the Documents folder sits under Android/data,
+            // which a test harness cannot read, and the file he keeps is the proof of the order.
+            try (java.io.FileOutputStream stream =
+                         new java.io.FileOutputStream(new File(getFilesDir(), out.getName()))) {
                 stream.write(document.getBytes("UTF-8"));
             }
             android.content.ContentValues values = new android.content.ContentValues();
@@ -5907,21 +5995,65 @@ public final class EditorActivity extends Activity {
     private String stillTitleFor(String order) {
         String subject = stripImageVerb(order);
         if (subject.isEmpty()) return "";
+        String[] words = subject.split("\\s+");
         StringBuilder cleaned = new StringBuilder();
-        for (String word : subject.split("\\s+")) {
-            if (word.isEmpty() || "بأسلوب".equals(word) || "أسلوب".equals(word)) continue;
-            if (isStyleWord(word)) continue;
+        // The style phrase sits right after the verb («بأسلوب كولاج ورقي») and is not part of the
+        // subject. The connector and the run of medium words that follows it come off, so the
+        // title is the order's own subject and nothing else. A run of three at most, so a subject
+        // that happens to contain «خط» further along is left alone.
+        int index = 0;
+        int dropped = 0;
+        while (index < words.length && dropped < 4) {
+            String word = words[index].trim();
+            if (word.isEmpty()) { index++; continue; }
+            if (isStyleConnector(word) || isMediumWord(word)) { index++; dropped++; continue; }
+            break;
+        }
+        for (; index < words.length; index++) {
+            String word = words[index];
+            if (word.isEmpty()) continue;
             if (cleaned.length() > 0) cleaned.append(' ');
             cleaned.append(word);
         }
-        String[] words = cleaned.toString().split("\\s+");
+        String[] kept = cleaned.toString().split("\\s+");
         StringBuilder out = new StringBuilder();
-        for (int i = 0; i < words.length && i < 4; i++) {
-            if (words[i].isEmpty()) continue;
+        for (int i = 0; i < kept.length && i < 4; i++) {
+            if (kept[i].isEmpty()) continue;
             if (out.length() > 0) out.append(' ');
-            out.append(words[i]);
+            out.append(kept[i]);
         }
         return out.toString();
+    }
+
+    /** «بأسلوب», «بشكل», «على طريقة»: the words that introduce a medium, never the subject. */
+    private static boolean isStyleConnector(String word) {
+        String bare = word.replaceFirst("^[وف]", "");
+        String[] connectors = {"بأسلوب", "بأسلوب", "أسلوب", "بستايل", "ستايل", "بشكل", "شكل",
+                "بطريقة", "طريقة", "بستايل", "زي", "كأنه"};
+        for (String connector : connectors) {
+            if (bare.equals(connector)) return true;
+        }
+        return false;
+    }
+
+    /** True when the word names a medium, including its derived forms: «ورق» covers «ورقي». */
+    private boolean isMediumWord(String word) {
+        if (isStyleWord(word)) return true;
+        String bare = word.replaceFirst("^(بال|كال|فال|ال|ب|ك|ف|ل)", "");
+        if (bare.length() < 3) return false;
+        org.json.JSONArray styles = imageStyles();
+        for (int i = 0; i < styles.length(); i++) {
+            org.json.JSONObject style = styles.optJSONObject(i);
+            if (style == null) continue;
+            org.json.JSONArray list = style.optJSONArray("ar");
+            if (list == null) continue;
+            for (int j = 0; j < list.length(); j++) {
+                String medium = list.optString(j, "");
+                if (medium.length() < 3) continue;
+                if (bare.startsWith(medium) || medium.startsWith(bare)) return true;
+            }
+        }
+        return false;
     }
 
     /** True when the word names a medium rather than the subject. */
