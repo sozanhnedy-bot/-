@@ -1,0 +1,34 @@
+Performing Streamed Install
+Success
+--- pass A: the microphone is refused, and the app says so ---
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 5060
+WaitTime: 5193
+Complete
+captured shot-voice-order-1-mic.png on attempt 1 (82177 bytes)
+::warning::the refused-microphone path did not report itself
+--- pass B: a recognised sentence runs like a typed order ---
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 3057
+WaitTime: 3064
+Complete
+captured shot-voice-order-2-chat.png on attempt 1 (90881 bytes)
+--- what the app said ---
+--- the picture the spoken order produced ---
+newest picture: none
+::error::the spoken order produced no picture
+--- the checks ---
+::error::the refused-microphone path did not say why in the log
+::error::the recognised sentence never reached the voice door
+::error::the spoken sentence never reached the chat router
+::error::the order was not classified
+::error::the spoken order produced no collage still
+::error::no Arabic line anywhere in the run
+problems: 6
+::error::the voice order did not pass its checks
