@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:46:19Z",
+  "updated_at": "2026-12-29T22:56:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7701,23 +7701,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 2
       }
+    },
+    {
+      "request_id": "NR-20261229-0011",
+      "created_at": "2026-12-29T22:56:09Z",
+      "updated_at": "2026-12-29T22:56:09Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "مريم الخشت",
+        "primary_url": "https://www.sayidaty.net/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8/1844126-%D9%87%D9%84-%D8%A7%D9%86%D9%81%D8%B5%D9%84%D8%AA-%D9%85%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B4%D8%AA-%D8%B9%D9%86-%D8%B2%D9%88%D8%AC%D9%87%D8%A7",
+        "primary_source": "مجلة سيدتي",
+        "category": "arab",
+        "published_at": "2026-12-29T21:40:00Z",
+        "sources": [
+          {
+            "name": "مجلة سيدتي",
+            "url": "https://www.sayidaty.net/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8/1844126-%D9%87%D9%84-%D8%A7%D9%86%D9%81%D8%B5%D9%84%D8%AA-%D9%85%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B4%D8%AA-%D8%B9%D9%86-%D8%B2%D9%88%D8%AC%D9%87%D8%A7",
+            "summary": "هل انفصلت مريم الخشت عن زوجها أحمد أباظة؟.. رسالة غامضة وحذف للصور",
+            "published_at": "2026-12-29T21:40:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4451996",
+            "summary": "«الحب عمره ما جرح».. مريم الخشت تعلق على أنباء انفصالها",
+            "published_at": "2026-12-29T21:40:00Z"
+          },
+          {
+            "name": "قناة ومنصة المشهد - أخبار العالم اليوم",
+            "url": "https://www.almashhad.com/article/459217420284850-entertainment/235628467038496-%D9%85%D8%A7-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B4%D8%AA-%D9%88%D8%A3%D8%AD%D9%85%D8%AF-%D8%A3%D8%A8%D8%A7%D8%B8%D8%A9-%D9%85%D9%86%D8%B4%D9%88%D8%B1-%D8%B5%D8%A7%D8%AF%D9%85/",
+            "summary": "ما حقيقة طلاق مريم الخشت وأحمد أباظة؟ منشور صادم",
+            "published_at": "2026-12-29T21:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "مريم الخشت",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-29T21:40:00Z"
+        },
+        "picked_at": "2026-12-29T22:56:09Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T22:56:09Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «مريم الخشت» (ترتيب 1 في google_trends_sa، ظهر 2026-12-29T21:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T09:36:14Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — صدى البلد 15%",
-      "request_id": "NR-20261229-0003"
-    },
-    {
-      "at": "2026-12-29T09:36:20Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261229-0003 في 23 ثانية (كود 1).",
-      "request_id": "NR-20261229-0003"
-    },
     {
       "at": "2026-12-29T09:36:23Z",
       "robot": "coordinator",
@@ -9035,6 +9080,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T22:56:07Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T22:56:09Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0011: الرادار طلب خبرًا من ترند «مريم الخشت» (ترتيب 1 في google_trends_sa، ظهر 2026-12-29T21:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0011"
     }
   ]
 }
