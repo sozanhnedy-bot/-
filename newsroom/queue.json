@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:22:45Z",
+  "updated_at": "2026-12-29T17:22:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7021,13 +7021,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:02:15Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261229-0001 في 18 ثانية (كود 0).",
-      "request_id": "NR-20261229-0001"
-    },
-    {
       "at": "2026-12-29T06:02:17Z",
       "robot": "illustrator",
       "status": "step_start",
@@ -8370,6 +8363,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "26 كلمة مش في القاموس ولا في المصادر (مسموحة): ليعدل، محولا، رافقت، الاستحقاقات، أثبتت، انسحاب",
+      "request_id": "NR-20261229-0006"
+    },
+    {
+      "at": "2026-12-29T17:22:48Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261229-0006 في 3 ثانية (كود 0).",
       "request_id": "NR-20261229-0006"
     }
   ]
