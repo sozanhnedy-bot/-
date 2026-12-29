@@ -80,7 +80,14 @@ echo "--- what the app said ---"
 adb logcat -d -s WorldNewsEditor | grep -E "image|picture|provider|worker|timeline clip 1|chat order" | tail -25 || true
 
 echo "--- the picture the app saved ---"
-LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp ls -t cache/image-*.jpg cache/generated-*.jpg cache/archive-*.jpg cache/openverse-*.jpg cache/poll-*.jpg 2>/dev/null" | head -1 | tr -d '\r')
+# The glob has to expand inside the app's own directory: the device shell expands it first and
+# finds nothing, which is why this looked like "the app saved no picture".
+LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/image-*.jpg cache/generated-*.jpg cache/archive-*.jpg cache/openverse-*.jpg cache/poll-*.jpg 2>/dev/null | head -1'" | tr -d '\r')
+if [ -z "${LATEST:-}" ]; then
+  echo "no known name matched; listing the cache for any jpeg"
+  timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/*.jpg 2>/dev/null | head -5'" | tr -d '\r'
+  LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/*.jpg 2>/dev/null | head -1'" | tr -d '\r')
+fi
 echo "newest picture in the app cache: ${LATEST:-none}"
 if [ -z "${LATEST:-}" ]; then
   echo "::error::the app saved no picture for the image order"
