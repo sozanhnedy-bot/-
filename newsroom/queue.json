@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:02:25Z",
+  "updated_at": "2026-12-29T06:02:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5764,12 +5764,14 @@
     {
       "request_id": "NR-20261229-0001",
       "created_at": "2026-12-29T04:12:44Z",
-      "updated_at": "2026-12-29T06:02:25Z",
-      "state": "running",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "updated_at": "2026-12-29T06:02:27Z",
+      "state": "queued",
+      "stage": "illustrator",
+      "attempts": {
+        "illustrator": 1
+      },
+      "next_attempt_at": "2026-12-29T06:02:57Z",
+      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: commons، المسار: assets/news-images/gen-nr-20261229-0001.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
       "topic": {
         "title": "الذهب اليوم",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%AA%D8%B1%D9%82%D8%A8-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A/7671976",
@@ -5887,18 +5889,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:02:27Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الصورة مش من إنتاجنا (حقوق: commons، المسار: assets/news-images/gen-nr-20261229-0001.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-29T06:02:25Z"
+      "started_at": "2026-12-29T06:02:27Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T23:42:44Z",
-      "robot": "coordinator",
-      "status": "heartbeat",
-      "reason_ar": "نبض 7 في الجولة الطويلة (blocked: 2 · done: 15 · failed: 1) · باقي 2.3 ساعة."
-    },
     {
       "at": "2026-12-28T00:09:41Z",
       "robot": "coordinator",
@@ -7234,6 +7236,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261229-0001 (المرحلة editor).",
+      "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T06:02:28Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261229-0001 في 0 ثانية (كود 1).",
       "request_id": "NR-20261229-0001"
     }
   ]
