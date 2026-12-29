@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:16:20Z",
+  "updated_at": "2026-12-29T17:17:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,8 +6810,8 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:16:16Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T17:17:52Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -6941,9 +6941,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «المصورة» (الصح في المصادر: «المنصورة»). المقال رجع للكاتب للتصحيح. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-29T17:17:52Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T17:16:16Z",
+      "started_at": "2026-12-29T17:17:52Z",
       "rejection": {
         "robot": "writer",
         "signature": "غلطه املاييه محتمله كلمات مش متطابقه مع اي كلمه في المصادر وفيها حرف ساقط او زايد المصوره ",
@@ -6952,13 +6958,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T01:54:44Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261228-0008 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T01:54:48Z",
       "robot": "coordinator",
@@ -8303,6 +8302,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T17:17:52Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261229-0006 (المرحلة writer).",
+      "request_id": "NR-20261229-0006"
     }
   ]
 }
