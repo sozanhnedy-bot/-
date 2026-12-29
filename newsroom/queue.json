@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T14:55:22Z",
+  "updated_at": "2026-12-29T16:33:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6642,12 +6642,14 @@
     {
       "request_id": "NR-20261229-0005",
       "created_at": "2026-12-29T14:55:22Z",
-      "updated_at": "2026-12-29T14:55:22Z",
+      "updated_at": "2026-12-29T16:33:43Z",
       "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-29T16:34:13Z",
+      "last_error_ar": "المقال 283 كلمة وأقل من الحد 300، فرجع للكاتب.",
       "topic": {
         "title": "طلائع الجيش ضد سيراميكا كليوباترا",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B7%D9%84%D8%A7%D8%A6%D8%B9-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D9%8A%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%B1-%D8%A3%D9%85%D8%A7%D9%85-%D8%B3%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D9%83%D8%A7-%D9%81%D9%89-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A/7671000",
@@ -6695,31 +6697,24 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «طلائع الجيش ضد سيراميكا كليوباترا» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T14:40:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-29T16:33:12Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-29T16:33:43Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 283 كلمة وأقل من الحد 300، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
-      ]
+      ],
+      "started_at": "2026-12-29T16:33:12Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T15:50:31Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261228-0007 (المرحلة editor).",
-      "request_id": "NR-20261228-0007"
-    },
-    {
-      "at": "2026-12-28T15:50:33Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261228-0007 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261228-0007"
-    },
-    {
-      "at": "2026-12-28T15:50:38Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-28T15:52:34Z",
       "robot": "coordinator",
@@ -8051,6 +8046,27 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261229-0005: الرادار طلب خبرًا من ترند «طلائع الجيش ضد سيراميكا كليوباترا» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T14:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0005"
+    },
+    {
+      "at": "2026-12-29T16:33:22Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 10 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261229-0005"
+    },
+    {
+      "at": "2026-12-29T16:33:27Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261229-0005"
+    },
+    {
+      "at": "2026-12-29T16:33:43Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
       "request_id": "NR-20261229-0005"
     }
   ]
