@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:06:12Z",
+  "updated_at": "2026-12-29T21:06:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7490,12 +7490,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T08:03:40Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-29T08:20:20Z",
       "robot": "writer",
       "status": "step_start",
@@ -8825,6 +8819,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261229-0009 في 16 ثانية (كود 1).",
       "request_id": "NR-20261229-0009"
+    },
+    {
+      "at": "2026-12-29T21:06:15Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
