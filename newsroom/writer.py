@@ -50,6 +50,11 @@ def label_conflict(title: str, label: str) -> bool:
     return str(label) in NON_POLITICAL_LABELS and title_is_political(title)
 MIN_WORDS = 300
 MAX_WORDS = 1000
+# سقف جولات التصحيح الذاتي للتشابه جوه محاولة الكاتب الواحدة. الهدف إن الشغلانة
+# تنزل من أول محاولة، مش بعد ما المحرر يرفضها تلات مرات ويرجّعها.
+MAX_SIMILARITY_REPAIRS = 3
+# أقل عدد حقائق تسمح بالكتابة من ورقة الحقائق؛ أقل من كده نرجع لنصوص المصادر.
+MIN_FACTS = 8
 ORIGINAL_HEADING = "قراءة غرفة الأخبار"
 # الهيكل الإلزامي: أي مقال من غير الأقسام دي مايخرجش للنشر.
 REQUIRED_HEADINGS = ("الحقائق", "الخلفية", "ليه يهمك", "اللي بعده", ORIGINAL_HEADING)
@@ -65,13 +70,21 @@ SYSTEM = (
     "تجيب بـ JSON فقط دون أي شرح قبله أو بعده."
 )
 
-PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص المصادر التالية.
+PROMPT = """اكتب تقريرًا خبريًا عربيًا من ورقة الحقائق المرفقة (حقائق الخبر).
 
 قواعد ملزمة:
-1. لا تكتب أي رقم أو اسم أو اقتباس أو تاريخ غير موجود في النصوص.
+1. لا تكتب أي رقم أو اسم أو اقتباس أو تاريخ غير موجود في ورقة الحقائق أو نصوص المصادر.
 2. المصدر مصدر للحقائق فقط، مش للنص. اكتب كل جملة بصياغتك أنت من الأول.
 2أ. ممنوع نسخ جملة من المصدر، وممنوع إعادة صياغة قريبة (نفس الكلمات بنفس الترتيب).
-2ب. ممنوع تاخد ٨ كلمات متتالية زي ما هي من نص المصدر.
+2ب. ممنوع تاخد ٦ كلمات متتالية زي ما هي من نص المصدر. لو لقيت في جملتك ٦ كلمات ورا
+   بعض موجودة في المصدر، اكتب الجملة من الأول بتركيب تاني.
+2ب-1. ابنِ كل فقرة بترتيب مختلف عن ترتيب المصدر: ابدأ بالنتيجة أو بأهم رقم، مش بنفس
+   تسلسل المصدر. وممنوع تنقل تركيب الجملة (نفس البداية ونفس ترتيب الأجزاء) بكلمات مترادفة:
+   ده مش إعادة صياغة، ده نفس الجملة بلبس تاني.
+2ب-2. لو المصدر فيه قائمة أسماء أو أرقام أو محطات، حوّلها لجمل من تأليفك أو سطر واحد
+   مختصر بأسلوبك، مش نسخة من القائمة.
+2ب-3. قبل ما تسلّم، راجع كل جملة لوحدها: لو حسّيت إنها ممكن تكون في المصدر بنفس الترتيب،
+   أعد كتابتها بتركيب مختلف قبل التسليم.
 2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.
 2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.
 3. الهيكل إلزامي بهذا الترتيب:
@@ -96,8 +109,43 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من نصوص ال
    فيها name و url لكل مصدر استخدمته).
 
 {editor_note}
+{sources}
+"""
+
+# المرحلة الأولى: تفكيك المصادر لحقائق جافة. المرحلة التانية بتكتب من الحقائق دي بس،
+# فمفيش نص مصدر قدام الكاتب وقت الكتابة ينقله (وده اللي كان بيرجّع تشابه ٢٣٪ و٤١٪).
+FACTS_PROMPT = """استخرج من نصوص المصادر دي «ورقة حقائق» جافة عن الخبر.
+
+قواعد:
+1. كل حقيقة في سطر قصير قائم بذاته (٥ إلى ٢٠ كلمة)، من غير مقدمة ولا تعليق ولا صياغة
+   صحفية، ومن غير نقل تركيب جملة المصدر.
+2. الأرقام تُكتب بصيغتها في المصدر بالظبط (زي 47.85 جنيه)، ومن غير تقريب.
+3. كل اسم شخص أو جهة أو مكان ورد في المصادر يتسجل كحقيقة لوحده.
+4. الاقتباسات الحرفية (لو لزمت) في قائمة منفصلة ومعها صاحبها واسم المصدر، وبحد أقصى
+   سطر واحد قصير لكل اقتباس.
+5. ممنوع تضيف حقيقة مش موجودة في النصوص، وممنوع تخمّن رقمًا ناقص.
+6. غطّي كل المصادر. لو النصوص مفيهاش حقائق كافية لخبر كامل، أعد
+   {{"insufficient": true, "reason": "سبب مختصر"}} وبس.
+7. أعد JSON بالمفاتيح دي حصرًا: facts (قائمة نصوص)، quotes (قائمة كائنات فيها text
+   و source)، names (قائمة نصوص)، numbers (قائمة نصوص).
+
 المصادر:
 {sources}
+"""
+
+REPAIR_PROMPT = """الجمل دي من مقالنا قريبة أوي من صياغة المصدر، ولازم تتكتب من جديد.
+
+{flagged}
+
+أعد كتابة المقال كله بنفس العنوان ونفس الأقسام الخمسة بالترتيب، وبس غيّر الجمل دي
+بتركيب مختلف تمامًا: ابدأ من كلمة مختلفة، غيّر ترتيب أجزاء الجملة، استخدم فعل وبناء
+مختلفين. ممنوع تحافظ على ٥ كلمات متتالية من الجملة القديمة أو من صياغة المصدر.
+حافظ على نفس الحقائق والأرقام والأسماء زي ما هي بالظبط، وممنوع تضيف رقم أو اسم جديد.
+
+أعد JSON بالمفاتيح: title، labels، html، text، sources — زي المرة الأولى بالظبط.
+
+المقال الحالي:
+{html}
 """
 
 def host_of(url: str) -> str:
@@ -259,6 +307,110 @@ def validate(payload: dict, topic: dict) -> dict:
     }
 
 
+def build_fact_sheet(client, model: str, sources_block: str) -> dict:
+    """يفكّك المصادر لحقائق جافة. لو فشل أو الحقائق قليلة نرجع {} ونكتب من المصادر مباشرة."""
+    prompt = FACTS_PROMPT.format(sources=sources_block)
+    try:
+        raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.2, max_tokens=3000)
+        payload = common.json_from_model(raw)
+    except Exception as exc:  # noqa: BLE001 - فشل التفكيك مش سبب لإيقاف الشغلانة
+        print(f"[writer] تعذّر استخراج ورقة الحقائق: {type(exc).__name__}", flush=True)
+        return {}
+    if not isinstance(payload, dict) or payload.get("insufficient"):
+        return {}
+    facts = [str(fact).strip() for fact in (payload.get("facts") or []) if str(fact).strip()]
+    if len(facts) < MIN_FACTS:
+        print(f"[writer] ورقة الحقائق فيها {len(facts)} حقيقة بس، هنكتب من المصادر مباشرة", flush=True)
+        return {}
+    payload["facts"] = facts
+    return payload
+
+
+def writing_sources(fact_sheet: dict, sources: list[dict]) -> str:
+    """اللي بيتحط قدام الكاتب وقت الكتابة: حقائق جافة + أسماء المصادر وروابطها بس."""
+    lines = ["ورقة الحقائق (كل اللي تعرفه عن الخبر — منها بس تكتب، ومفيش نص مصدر قدامك):"]
+    lines += [f"- {fact}" for fact in fact_sheet.get("facts") or []]
+    quotes = [q for q in (fact_sheet.get("quotes") or []) if isinstance(q, dict) and q.get("text")]
+    if quotes:
+        lines.append("")
+        lines.append("اقتباسات مسموحة (حرفية، ومعاها صاحبها في نفس الجملة):")
+        for quote in quotes:
+            text = " ".join(str(quote.get("text") or "").split())[:140]
+            source = str(quote.get("source") or "").strip()
+            lines.append(f"- «{text}» — {source}" if source else f"- «{text}»")
+    numbers = [str(number).strip() for number in (fact_sheet.get("numbers") or []) if str(number).strip()]
+    if numbers:
+        lines.append("")
+        lines.append("أرقام وردت في المصادر: " + "، ".join(numbers))
+    lines.append("")
+    lines.append("المصادر (أسماء وروابط للإسناد في آخر المقال بس، مش للنقل):")
+    lines += [f"- {source['name']}: {source['url']}" for source in sources]
+    return "\n".join(lines)
+
+
+def enforce_originality(article: dict, item: dict, queue: dict | None, client, model: str,
+                        topic: dict) -> dict:
+    """يقلّل التشابه مع المصادر جوه محاولة الكاتب نفسها، قبل ما المحرر يشوف المقال.
+
+    الرفض بعد ٣ محاولات كان بيعمل حلقة مقفولة: المحرر بيرفض، الكاتب بيعيد الصياغة على
+    نفس المحتوى، والتشابه بيفضل فوق الحد. هنا بنقيس بنفس حارس المحرر وبنعيد كتابة الجمل
+    اللي فوق الحد فورًا.
+    """
+    from . import editor  # استيراد متأخر: المحرر بيستورد الكاتب
+
+    sources = editor.load_source_texts(str(item.get("request_id")))
+    if not sources:
+        return article
+    for round_no in range(1, MAX_SIMILARITY_REPAIRS + 1):
+        violations = editor.similarity_violations(article["html"], sources, limit=6)
+        if not violations:
+            return article
+        detail = "، ".join(f"{v['source']} {v['share']:.0%}" for v in violations[:3])
+        print(f"[writer] تشابه في {len(violations)} جملة (جولة تصحيح {round_no}) — {detail}", flush=True)
+        if queue is not None:
+            common.log_run(queue, "writer", "similarity_repair",
+                           f"جولة تصحيح {round_no}: {len(violations)} جملة قريبة من المصدر — {detail}",
+                           str(item.get("request_id")))
+        flagged = "\n".join(
+            f"- «{v['sentence'][:140]}» (قريبة من {v['source']}، تشابه {v['share']:.0%})"
+            for v in violations)
+        prompt = REPAIR_PROMPT.replace("{flagged}", flagged).replace("{html}", article["html"])
+        try:
+            raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.5, max_tokens=6000)
+            payload = common.json_from_model(raw)
+        except Exception as exc:  # noqa: BLE001 - لو التصحيح فشل، بنكمّل باللي معانا
+            print(f"[writer] تعذّر تصحيح التشابه: {type(exc).__name__}", flush=True)
+            break
+        payload.setdefault("title", article["title"])
+        payload.setdefault("labels", article["labels"])
+        payload.setdefault("sources", article["sources"])
+        try:
+            candidate = validate(payload, topic)
+        except common.RobotError as exc:
+            print(f"[writer] إعادة الكتابة كسرت الهيكل: {exc}", flush=True)
+            break
+        candidate["similarity_repairs"] = round_no
+        probe = {"request_id": item.get("request_id"), "article": candidate, "topic": topic}
+        try:
+            # إعادة الكتابة ممكن تجيب رقم مش في المصدر أو اقتباس من غير صاحبه،
+            # فبنتحقق منهم هنا بدل ما المحرر يرفض بعد كده ونخسر محاولة.
+            editor.check_numbers(probe)
+            editor.check_quotes(probe)
+        except common.Rejection as exc:
+            print(f"[writer] إعادة الكتابة خرقت شرط تاني: {exc}", flush=True)
+            break
+        article = candidate
+    remaining = editor.similarity_violations(article["html"], sources, limit=1)
+    if remaining:
+        worst = remaining[0]
+        raise common.RobotError(
+            f"الكاتب لسه قريب من صياغة «{worst['source']}» (تشابه {worst['share']:.0%}) بعد "
+            f"{MAX_SIMILARITY_REPAIRS} جولات تصحيح: «{worst['sentence'][:80]}». "
+            "المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+            target_stage=common.STAGE_WRITER)
+    return article
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
@@ -308,11 +460,22 @@ def handler(queue: dict, item: dict | None) -> None:
             "  مش نفس المحتوى بصياغة تانية.\n"
             "- ممنوع نسخ قائمة أسماء أو فريق عمل أو أماكن زي ما هي: اذكر اسمين أو تلاتة بالحد الأقصى\n"
             "  جوه جملة من تأليفك، وسيب الباقي.")
+    fact_sheet = build_fact_sheet(client, model, block)
+    if fact_sheet:
+        # الكتابة من الحقائق بس: نص المصدر مابيعديش للكاتب في مرحلة الكتابة، فمفيش
+        # جملة يتنقلها. لو التفكيك فشل نرجع للنص الخام زي الأول.
+        writing_block = writing_sources(fact_sheet, sources)
+        common.log_run(queue, "writer", "fact_sheet",
+                       f"ورقة حقائق فيها {len(fact_sheet['facts'])} حقيقة — الكتابة من الحقائق "
+                       "مش من نص المصدر", item["request_id"])
+        common.save_queue(queue)
+    else:
+        writing_block = block
     prompt = PROMPT.format(original_heading=ORIGINAL_HEADING,
                            first_source=sources[0]["name"],
                            labels="، ".join(LABELS),
                            editor_note=editor_note,
-                           sources=block)
+                           sources=writing_block)
     raw = common.ai_text(client, model, SYSTEM, prompt, temperature=0.45, max_tokens=6000)
     payload = common.json_from_model(raw)
     if isinstance(payload, dict) and payload.get("insufficient"):
@@ -327,6 +490,7 @@ def handler(queue: dict, item: dict | None) -> None:
                           "reason": reason}, ensure_ascii=False), flush=True)
         return
     article = validate(payload, topic)
+    article = enforce_originality(article, item, queue, client, model, topic)
 
     src_line = ""
     if article["sources"]:

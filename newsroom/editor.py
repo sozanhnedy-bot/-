@@ -152,18 +152,18 @@ def load_source_texts(request_id: str) -> list[dict]:
     return [item for item in payload.get("sources", []) if isinstance(item, dict) and item.get("text")]
 
 
-def check_similarity(item: dict) -> None:
-    """الكتابة لازم تكون كتابتنا: أي جملة قريبة أوي من نص مصدر ترجع للكاتب."""
-    article = item.get("article") or {}
-    sources = load_source_texts(str(item.get("request_id")))
-    if not sources:
-        raise common.Rejection("مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
-                               target_stage=common.STAGE_WRITER)
+def similarity_violations(markup: str, sources: list[dict], limit: int = 0) -> list[dict]:
+    """الجمل اللي قريبة أوي من نص مصدر، مرتبة زي ما هي في المقال.
+
+    نفس الحارس اللي المحرر بيستخدمه، لكن بيرجع قائمة بدل ما يرفع استثناء — عشان
+    الكاتب يقدر يقيس تشابهه ويصححه قبل ما يسلم.
+    """
     source_grams = []
     for source in sources:
         words = similarity_words(source["text"])
         source_grams.append((source, grams(words, SIMILARITY_GRAM), grams(words, LONG_GRAM)))
-    for sentence in sentences_of(article.get("html")):
+    found: list[dict] = []
+    for sentence in sentences_of(markup):
         words = similarity_words(sentence)
         own = grams(words, SIMILARITY_GRAM)
         if not own:
@@ -172,10 +172,28 @@ def check_similarity(item: dict) -> None:
         for source, source_six, source_ten in source_grams:
             shared = len(own & source_six) / len(own)
             if shared >= SIMILARITY_MAX_SHARE or (own_long & source_ten):
-                raise common.Rejection(
-                    f"جملة قريبة أوي من نص «{source.get('name')}» (تشابه {shared:.0%}): "
-                    f"«{sentence[:90]}». لازم تتكتب من جديد بأسلوبنا.",
-                    target_stage=common.STAGE_WRITER)
+                found.append({"sentence": sentence, "source": source.get("name"),
+                              "share": shared})
+                break
+        if limit and len(found) >= limit:
+            break
+    return found
+
+
+def check_similarity(item: dict) -> None:
+    """الكتابة لازم تكون كتابتنا: أي جملة قريبة أوي من نص مصدر ترجع للكاتب."""
+    article = item.get("article") or {}
+    sources = load_source_texts(str(item.get("request_id")))
+    if not sources:
+        raise common.Rejection("مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
+                               target_stage=common.STAGE_WRITER)
+    violations = similarity_violations(article.get("html") or "", sources, limit=1)
+    if violations:
+        worst = violations[0]
+        raise common.Rejection(
+            f"جملة قريبة أوي من نص «{worst['source']}» (تشابه {worst['share']:.0%}): "
+            f"«{worst['sentence'][:90]}». لازم تتكتب من جديد بأسلوبنا.",
+            target_stage=common.STAGE_WRITER)
 
 
 def check_numbers(item: dict) -> None:
