@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T13:19:19Z",
+  "generated_at": "2026-12-29T17:16:18Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 1 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر. · 1 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-29T14:12:56+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html",
@@ -13,11 +13,13 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 3,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 26,
-    "failed": 1
+    "failed": 1,
+    "dropped_insufficient_sources": 3,
+    "needs_review": 1
   },
   "items": [
     {
@@ -545,6 +547,42 @@
       "image_ours": true,
       "image_gate_ok": true,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261229-0005",
+      "state": "needs_review",
+      "stage": "writer",
+      "title": "مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري",
+      "trend": {
+        "title": "طلائع الجيش ضد سيراميكا كليوباترا",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "500+",
+        "appeared_at": "2026-12-29T14:40:00Z"
+      },
+      "url": null,
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": "معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر."
+    },
+    {
+      "request_id": "NR-20261229-0006",
+      "state": "queued",
+      "stage": "writer",
+      "title": "اتحاد الكرة يقلص عقوبة إيقاف معتمد جمال ويغرمه 10 آلاف جنيه",
+      "trend": {
+        "title": "معتمد جمال",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-29T17:00:00Z"
+      },
+      "url": null,
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «المصورة» (الصح في المصادر: «المنصورة»). المقال رجع للكاتب للتصحيح."
     }
   ]
 }
