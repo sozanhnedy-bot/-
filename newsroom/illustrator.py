@@ -449,14 +449,17 @@ def draw_local_fallback(prompt: str, seed: int) -> tuple[bytes, str]:
 
 
 def draw(prompt: str, seed: int, title: str = "", category: str = "",
-         sources: list[dict] | None = None) -> tuple[bytes, str, dict]:
-    """الترتيب: صورة الخبر من المصدر → كومنز (مرخّصة) → كارت عنوان من تصميمنا.
+         sources: list[dict] | None = None,
+         allow_source: bool = False) -> tuple[bytes, str, dict]:
+    """الترتيب: كومنز (مرخّصة) → كارت عنوان من تصميمنا → صورة المصدر باستثناء موافَق عليه.
 
-    صورة المصدر بتتقدم لأن دي اللي علاء طلبها: صورة الخبر نفسه مش شكل عام.
+    صورة الناشر مش ترخيص: الكريديت مش بيحوّل صورة وكالة لصورة مسموحة، ومراجع
+    أدسنس بيرفض الموقع على حقوق الصور. عشان كده صورة المصدر بقت استثناء
+    بيتطلب لكل خبر لوحده (allow_source=True) مش السلوك الافتراضي.
     الكارت بيشتغل من غير أي خدمة خارجية، فمفيش خبر بيقف على صورة — ولو هو نفسه فشل،
     بنرفع RobotError عشان الخبر ما ينشرش من غير صورة (بلوك في القالب ممنوع).
     """
-    for source in sources or []:
+    for source in (sources or []) if allow_source else []:
         found = fetch_source_image(source)
         if found:
             payload, meta = found
@@ -501,7 +504,8 @@ def handler(queue: dict, item: dict | None) -> None:
     seed = (int(hashlib.sha256(item["request_id"].encode()).hexdigest()[:8], 16)
             + attempt * 7919) % 1000000
     payload, kind, meta = draw(prompt, seed, article["title"], topic.get("category"),
-                               sources=topic.get("sources") or [])
+                               sources=topic.get("sources") or [],
+                               allow_source=bool(item.get("approved_source_image")))
     try:
         payload = tidy_image(payload)
         kind = "jpg"
