@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 8: a split word is joined back, and a cut hook does not end on a particle.
 # Run 7: the beats fill the requested length, and the rate is words over the real seconds.
 # Run 6: only a decimal point inside a number becomes ٫, and the hook is a seven-word clause.
 # Run 5: the Arabic digit helper is back (the whole-sentence rewrite had dropped it).
