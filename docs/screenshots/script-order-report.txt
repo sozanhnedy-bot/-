@@ -6,36 +6,79 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4714
-WaitTime: 4731
+TotalTime: 5953
+WaitTime: 6076
 Complete
 in front: EditorActivity
-captured shot-script-order-1-chat.png on attempt 1 (255070 bytes)
+captured shot-script-order-1-chat.png on attempt 1 (278702 bytes)
 --- what the app said ---
-12-29 10:55:52.130  3439  3439 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
-12-29 10:55:52.749  3439  3865 I WorldNewsEditor: script order: beats=5 seconds=30 saved=script-1798541752181.md
+12-29 11:01:48.517  2705  2705 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:01:54.346  2705  3247 I WorldNewsEditor: script order: beats=7 seconds=30 model=true saved=script-1798542114058.md
 --- the script file the app saved ---
-newest script in the app: none
-::error::the app saved no script file for the script order
+newest script in the app: files/script-1798542114058.md
+pulled 2409 bytes
+--- the script ---
+سكريبت وثائقي — سكريبت وثائقي الخط العربي في ٣٠
+
+المدة: 30 ثانية · 7 بيتات · القوس: خطاف ← تكلفة ← نتيجة · معدل السرد: ٢٫٤ كلمة/ثانية
+النص على الشاشة ٤ كلمات أو أقل، والخطاف ٧ كلمات أو أقل.
+
+بيت 1 (4.2 ث) — خطاف
+السرد: «رحلة قصيرة تاخدنا في ثلاثين ثانية جوه عالم الجمال والأصالة..» (10 كلمات)
+على الشاشة: «رحلة قصيرة تاخدنا في» (4 كلمات)
+الكاميرا: دفع داخل
+
+بيت 2 (4.2 ث)
+السرد: «الخط العربي مش بس وسيلة كتابة، ده فن بيمثل هوية» (10 كلمات)
+على الشاشة: «الخط العربي مش بس» (4 كلمات)
+الكاميرا: بان
+
+بيت 3 (4.2 ث)
+السرد: «من الكوفي البسيط للثلث والنسخ، كل خط ليه قواعده وأسراره» (10 كلمات)
+على الشاشة: «من الكوفي البسيط للثلث» (4 كلمات)
+الكاميرا: بارالاكس
+
+بيت 4 (4.2 ث)
+السرد: «التحقق من تفاصيل التطور التاريخي بدقة محتاج رجوع للمصادر التاريخية» (10 كلمات)
+على الشاشة: «التحقق من تفاصيل التطور» (4 كلمات)
+الكاميرا: سحب خارج
+
+بيت 5 (4.2 ث)
+السرد: «الجمال ده لسه عايش لحد النهارده، بيلهم فنانين ومصممين في» (10 كلمات)
+على الشاشة: «الجمال ده لسه عايش» (4 كلمات)
+الكاميرا: تلت
+
+بيت 6 (4.2 ث)
+السرد: «الجمال ده لسه عايش لحد النهارده، بيلهم فنانين ومصممين في» (10 كلمات)
+على الشاشة: «الجمال ده لسه عايش» (4 كلمات)
+الكاميرا: دفع داخل
+
+بيت 7 (4.2 ث) — النتيجة
+السرد: «الجمال ده لسه عايش لحد النهارده، بيلهم فنانين ومصممين في» (10 كلمات)
+على الشاشة: «الجمال ده لسه عايش» (4 كلمات)
+الكاميرا: ثابت
+
+مجموع الكلام: 70 كلمة في 30 ثانية (2.3 كلمة/ثانية).
+مفيش حركة كاميرا ممنوعة: لا أوربت، لا رول، لا دولي زوم، لا كرين.
+::error::the hook is 10 words, over seven
+::error::forbidden camera move: أوربت
+::error::forbidden camera move: كرين
+beats: 7; problems: 3
 --- the app's own last words ---
-12-29 10:55:50.788  3439  3439 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-12-29 10:55:50.825  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 10:55:50.881  3439  3439 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-29 10:55:51.871  3439  3439 I WorldNewsEditor: بجهّز مقطع العيّنة…
-12-29 10:55:51.974  3439  3439 I WorldNewsEditor: sheet opened: الشات at 43188
-12-29 10:55:52.130  3439  3439 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
-12-29 10:55:52.134  3439  3439 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
-12-29 10:55:52.148  3439  3865 I WorldNewsEditor: video order: template plan scenes=5 topic="سكريبت وثائقي الخط العربي في ٣٠"
-12-29 10:55:52.383  3439  3439 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 10:55:52.425  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 10:55:52.749  3439  3865 I WorldNewsEditor: script order: beats=5 seconds=30 saved=script-1798541752181.md
-12-29 10:56:12.131  3439  3439 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
-12-29 10:56:12.140  3439  3439 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-29 10:56:12.175  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 10:56:12.183  3439  3439 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1807 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
-12-29 10:56:12.209  3439  3439 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 10:56:12.210  3439  3439 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-29 10:56:12.210  3439  3439 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 10:56:12.211  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 10:56:12.870  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
+--------- beginning of main
+12-29 11:01:46.154  2705  2705 I WorldNewsEditor: editor extras: chatOnly=false section=الشات order=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:01:46.165  2705  2705 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-29 11:01:46.400  2705  2705 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-29 11:01:46.472  2705  2705 I WorldNewsEditor: build info: بصمة البناء: 4a43842 · 2026-12-29T10:59:26Z · اتحطت: 29/12 11:01
+12-29 11:01:46.837  2705  2705 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 11:01:46.837  2705  2705 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+12-29 11:01:46.879  2705  2705 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 11:01:47.013  2705  2705 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-29 11:01:48.391  2705  2705 I WorldNewsEditor: بجهّز مقطع العيّنة…
+12-29 11:01:48.424  2705  2705 I WorldNewsEditor: sheet opened: الشات at 42513
+12-29 11:01:48.517  2705  2705 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:01:48.526  2705  2705 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:01:48.767  2705  2705 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 11:01:48.957  2705  2705 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 11:01:54.346  2705  3247 I WorldNewsEditor: script order: beats=7 seconds=30 model=true saved=script-1798542114058.md
 ::error::the script order did not produce a script that follows the Arabic rules
