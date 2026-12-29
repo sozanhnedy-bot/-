@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:36:20Z",
+  "updated_at": "2026-12-29T09:36:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6340,12 +6340,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T11:56:45Z",
-      "robot": "coordinator",
-      "status": "cancelled",
-      "reason_ar": "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
-    },
-    {
       "at": "2026-12-28T12:18:06Z",
       "robot": "coordinator",
       "status": "failure",
@@ -7689,6 +7683,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261229-0003 في 23 ثانية (كود 1).",
       "request_id": "NR-20261229-0003"
+    },
+    {
+      "at": "2026-12-29T09:36:23Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
