@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:02:12Z",
+  "updated_at": "2026-12-29T06:02:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5859,12 +5859,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T22:53:58Z",
-      "robot": "coordinator",
-      "status": "heartbeat",
-      "reason_ar": "نبض 5 في الجولة الطويلة (blocked: 2 · done: 15 · failed: 1) · باقي 3.1 ساعة."
-    },
-    {
       "at": "2026-12-27T23:15:41Z",
       "robot": "coordinator",
       "status": "beat_start",
@@ -7195,6 +7189,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — gate.ahram.org.eg: جلب 0 حرف ← متصفح 16 حرف (النهاية 71)",
+      "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T06:02:15Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261229-0001 في 18 ثانية (كود 0).",
       "request_id": "NR-20261229-0001"
     }
   ]
