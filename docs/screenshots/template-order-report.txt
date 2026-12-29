@@ -7,49 +7,37 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5088
-WaitTime: 5103
+TotalTime: 4563
+WaitTime: 4597
 Complete
-captured shot-template-order-1-chat.png on attempt 1 (147454 bytes)
-12-29 23:25:41.977  3405  3405 I WorldNewsEditor: chat order: اعمل لي فيديو قالب عاجل عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
+captured shot-template-order-1-chat.png on attempt 1 (204877 bytes)
+12-29 23:44:11.142  3494  3494 I WorldNewsEditor: chat order: اعمل لي فيديو قالب عاجل عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
 still waiting after 60s
+12-29 23:44:59.036  3494  5113 I WorldNewsEditor: animated export: scene 1 frames=120 seconds=4.0 photo=true
+12-29 23:45:11.913  3494  5113 I WorldNewsEditor: animated export: scene 2 frames=120 seconds=4.0 photo=true
+12-29 23:45:19.568  3494  5113 I WorldNewsEditor: animated export: scene 3 frames=120 seconds=4.0 photo=true
 still waiting after 120s
+12-29 23:45:40.503  3494  5113 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 23:45:47.669  3494  5113 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 23:45:55.553  3494  5113 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
 still waiting after 180s
-still waiting after 240s
-still waiting after 300s
-still waiting after 360s
-still waiting after 420s
-still waiting after 480s
-still waiting after 540s
-still waiting after 600s
-::error::the template order wrote no file
---------- beginning of main
-12-29 23:25:39.446  3405  3405 I WorldNewsEditor: editor extras: chatOnly=false section=الشات order=اعمل لي فيديو قالب عاجل عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-12-29 23:25:39.447  3405  3405 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-12-29 23:25:39.698  3405  3405 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-29 23:25:39.701  3405  3405 I WorldNewsEditor: build info: بصمة البناء: 2480802 · 2026-12-29T23:22:56Z · اتحطت: 29/12 23:25
-12-29 23:25:39.903  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 23:25:39.903  3405  3405 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-12-29 23:25:39.904  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 23:25:40.137  3405  3405 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-29 23:25:41.846  3405  3405 I WorldNewsEditor: بجهّز مقطع العيّنة…
-12-29 23:25:41.851  3405  3405 I WorldNewsEditor: sheet opened: الشات at 56876
-12-29 23:25:41.977  3405  3405 I WorldNewsEditor: chat order: اعمل لي فيديو قالب عاجل عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-12-29 23:25:41.977  3405  3405 I WorldNewsEditor: order hint: video text=اعمل لي فيديو قالب عاجل عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور
-12-29 23:25:41.994  3405  3405 I WorldNewsEditor: skill matched: arabic-rules
-12-29 23:25:41.997  3405  3405 I WorldNewsEditor: skill loaded: arabic-rules chars=460
-12-29 23:25:42.028  3405  3405 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 23:25:42.097  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 23:25:42.115  3405  3701 I WorldNewsEditor: agent turn attempt 1 failed: Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.
-12-29 23:25:42.115  3405  3701 I WorldNewsEditor: agent turn attempt 2 failed: Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.
-12-29 23:25:42.233  3405  3405 I WorldNewsEditor: agent turn failed: Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.
-12-29 23:26:16.665  3405  3405 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
-12-29 23:26:16.667  3405  3405 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-29 23:26:16.705  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 23:26:16.710  3405  3405 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1807 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
-12-29 23:26:16.717  3405  3405 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 23:26:16.743  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 23:26:17.227  3405  3405 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
-12-29 23:26:17.227  3405  3405 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-29 23:26:17.239  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 23:26:17.687  3405  3405 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 23:45:40.503  3494  5113 I WorldNewsEditor: animated export: scene 5 frames=120 seconds=4.0 photo=true
+12-29 23:45:47.669  3494  5113 I WorldNewsEditor: animated export: scene 6 frames=120 seconds=4.0 photo=true
+12-29 23:45:55.553  3494  5113 I WorldNewsEditor: animated export: scene 7 frames=120 seconds=4.0 photo=true
+the export appeared on attempt 23 (about 230s): /sdcard/Movies/World News/world-news-1798587887099.mp4
+--- the template the app drew with ---
+none
+::error::the order did not select a template; the log says: nothing
+::error::the scenes were not drawn with the breaking template
+--- what the file is ---
+codec_name=h264
+width=1080
+height=1920
+nb_frames=840
+duration=28.000000
+size=30699017
+published template-order-frame-1.png at 4.666666666666667s (1511145 bytes)
+published template-order-frame-2.png at 14.0s (1439560 bytes)
+published template-order-frame-3.png at 23.333333333333332s (1446895 bytes)
+frames pulled: 3, distinct: 3
+::error::the template order did not pass; the shots above are the evidence
