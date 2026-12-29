@@ -5,29 +5,30 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3795
-WaitTime: 3961
+TotalTime: 6670
+WaitTime: 6692
 Complete
-captured shot-skill-order-1-topic.png on attempt 1 (295810 bytes)
+captured shot-skill-order-1-topic.png on attempt 1 (288600 bytes)
 --- what the app said in pass A ---
-12-29 19:55:34.302  3794  3794 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 19:55:34.687  3794  3794 I WorldNewsEditor: skill matched: news-post
-12-29 19:55:34.693  3794  3794 I WorldNewsEditor: skill loaded: news-post chars=346
-12-29 19:55:34.854  3794  4143 I WorldNewsEditor: skill applied: news-post chars=346
-12-29 19:55:44.271  3794  4143 I WorldNewsEditor: post order: model=true chars=683 saved=post-1798574144138.md
+12-29 15:28:44.448  3719  3719 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
+12-29 15:28:44.558  3719  3719 I WorldNewsEditor: skill matched: news-post
+12-29 15:28:44.569  3719  3719 I WorldNewsEditor: skill loaded: news-post chars=346
+12-29 15:28:44.587  3719  4039 I WorldNewsEditor: skill applied: news-post chars=346
+12-29 15:28:59.621  3719  4039 I WorldNewsEditor: post order: model=true chars=658 saved=post-1798558139520.md
 --- pass B: a skill loaded by name ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3006
-WaitTime: 3013
+TotalTime: 4334
+WaitTime: 4357
 Complete
-captured shot-skill-order-2-named.png on attempt 1 (129182 bytes)
+captured shot-skill-order-2-named.png on attempt 1 (287255 bytes)
 --- what the app said in pass B ---
-12-29 19:56:04.659  5141  5141 I WorldNewsEditor: skill loaded: arabic-rules chars=460
-12-29 19:56:04.835  5141  5141 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 19:56:04.880  5141  5271 I WorldNewsEditor: skill applied: arabic-rules chars=460
+12-29 15:29:18.250  4745  4745 I WorldNewsEditor: skill loaded: arabic-rules chars=460
+12-29 15:29:18.378  4745  4745 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
+12-29 15:29:18.407  4745  4988 I WorldNewsEditor: skill applied: arabic-rules chars=460
+12-29 15:29:24.195  4745  4988 I WorldNewsEditor: post order: model=true chars=754 saved=post-1798558164089.md
 --- the checks ---
 loaded: [('news-post', '346'), ('arabic-rules', '460')]; applied: [('news-post', '346'), ('arabic-rules', '460')]; problems: 0
 an order loaded a skill by its words and by its name, and both were applied
