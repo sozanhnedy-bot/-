@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 3: wait up to five minutes for the picture the spoken order starts.
 # Run 2: HomeActivity hands the voice extras on to the editor.
 # Voice orders, on an emulator with no microphone. Two things are proven here and one is not:
 #   a) with the microphone permission refused, the app says so in one Arabic sentence instead of
@@ -66,7 +67,9 @@ for i in $(seq 1 24); do
   if adb logcat -d -s WorldNewsEditor | grep -qE "voice order: chars="; then break; fi
   sleep 5
 done
-for i in $(seq 1 24); do
+# The picture takes a minute and a half on a cold archive: the first attempt gave up at two and
+# read as "the spoken order produced nothing" when the app was still fetching.
+for i in $(seq 1 60); do
   if adb logcat -d -s WorldNewsEditor | grep -qE "picture still: collage-"; then break; fi
   sleep 5
 done
