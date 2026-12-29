@@ -140,8 +140,33 @@ def build(output: Path) -> int:
         check=True,
     )
     render_youtube_pages(output)
+    render_blog_news_sitemap(output)
     print(f"Built read-only news site in {output}")
     return 0
+
+
+def render_blog_news_sitemap(output: Path) -> None:
+    """Blogger refuses a custom /news-sitemap.xml, so the blog's one is built here.
+
+    The live feed is read at build time; if it is unreachable the last committed
+    copy is published instead so the URL never disappears.
+    """
+    target = output / "blog-news-sitemap.xml"
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "blog_news_sitemap.py"), "--output", str(target)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0 and target.is_file():
+        print(result.stdout.strip() or "Wrote blog-news-sitemap.xml")
+        return
+    fallback = ROOT / "data" / "blog-news-sitemap.xml"
+    if fallback.is_file():
+        shutil.copy2(fallback, target)
+        print("Blog feed unreachable; published the last committed blog news sitemap.")
+        return
+    print("Blog feed unreachable and no fallback sitemap; skipped blog-news-sitemap.xml.", file=sys.stderr)
 
 
 
