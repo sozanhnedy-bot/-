@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:14:53Z",
+  "updated_at": "2026-12-29T22:15:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7602,12 +7602,14 @@
     {
       "request_id": "NR-20261229-0010",
       "created_at": "2026-12-29T22:14:48Z",
-      "updated_at": "2026-12-29T22:14:53Z",
-      "state": "running",
+      "updated_at": "2026-12-29T22:15:19Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-29T22:15:49Z",
+      "last_error_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 17%) بعد 3 جولات تصحيح: «أشار وزير الصحة إلى أن أعراض الإصابة تضم ارتفاع الحرارة، والتهاب الحلق، والسعال،». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "topic": {
         "title": "اعراض متحور كورونا الجديد",
         "primary_url": "https://www.okaz.com.sa/variety/na/2283394",
@@ -7661,46 +7663,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-29T22:15:19Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 17%) بعد 3 جولات تصحيح: «أشار وزير الصحة إلى أن أعراض الإصابة تضم ارتفاع الحرارة، والتهاب الحلق، والسعال،». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-29T22:14:53Z"
+      "started_at": "2026-12-29T22:14:54Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "الكاتب لسه قريب من صياغه عكاظ تشابه # بعد # جولات تصحيح اشار وزير الصحه الي ان اعراض الاصا",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T08:32:48Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-29T08:34:02Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261228-0008 (المرحلة writer).",
-      "request_id": "NR-20261228-0008"
-    },
-    {
-      "at": "2026-12-29T08:34:05Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
-      "request_id": "NR-20261228-0008"
-    },
-    {
-      "at": "2026-12-29T08:34:13Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 12 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261228-0008"
-    },
-    {
-      "at": "2026-12-29T08:34:24Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261228-0008 في 19 ثانية (كود 0).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T08:34:25Z",
       "robot": "illustrator",
@@ -8997,6 +8976,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261229-0010 (المرحلة writer).",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:14:56Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 403)",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:14:58Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 8 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:15:00Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:15:11Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — عكاظ 17%",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:15:19Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261229-0010 في 24 ثانية (كود 1).",
       "request_id": "NR-20261229-0010"
     }
   ]
