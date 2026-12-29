@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:56:21Z",
+  "updated_at": "2026-12-29T01:56:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5528,14 +5528,14 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T01:56:21Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-29T01:56:24Z",
+      "state": "queued",
+      "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-29T01:58:24Z",
+      "last_error_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 35%): «أحالت نيابة أمن الدولة العليا ثمانية عشر متهمًا، ضمّت أسماء مثل عمرو واكد وخالد أبو النجا ». لازم تتكتب من جديد بأسلوبنا.",
       "topic": {
         "title": "عمرو واكد",
         "primary_url": "https://www.almasryalyoum.com/news/details/4451169",
@@ -5689,19 +5689,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T01:56:24Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 35%): «أحالت نيابة أمن الدولة العليا ثمانية عشر متهمًا، ضمّت أسماء مثل عمرو واكد وخالد أبو النجا ». لازم تتكتب من جديد بأسلوبنا. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-29T01:56:21Z"
+      "started_at": "2026-12-29T01:56:23Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T22:48:51Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261227-0014: الرادار طلب خبرًا من ترند «crystal palace f.c. vs arsenal f.c. standings» (ترتيب 1 في google_trends_eg، ظهر 2026-12-27T21:10:00Z) من 3 مصادر.",
-      "request_id": "NR-20261227-0014"
-    },
     {
       "at": "2026-12-27T22:48:53Z",
       "robot": "radar",
@@ -7033,6 +7032,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0008 (المرحلة editor).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T01:56:24Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261228-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0008"
     }
   ]
