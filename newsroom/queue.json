@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:16:14Z",
+  "updated_at": "2026-12-29T17:16:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,12 +6810,14 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:16:14Z",
-      "state": "running",
-      "stage": "editor",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "updated_at": "2026-12-29T17:16:16Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-29T17:16:46Z",
+      "last_error_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «المصورة» (الصح في المصادر: «المنصورة»). المقال رجع للكاتب للتصحيح.",
       "topic": {
         "title": "معتمد جمال",
         "primary_url": "https://www.yallakora.com/egyptian-league/3031/news/580107/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%A9-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6-%D8%B9%D9%82%D9%88%D8%A8%D8%A9-%D9%85%D8%B9%D8%AA%D9%85%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9",
@@ -6933,20 +6935,23 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T17:16:16Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «المصورة» (الصح في المصادر: «المنصورة»). المقال رجع للكاتب للتصحيح. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-29T17:16:14Z",
-      "rejection": null
+      "started_at": "2026-12-29T17:16:16Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "غلطه املاييه محتمله كلمات مش متطابقه مع اي كلمه في المصادر وفيها حرف ساقط او زايد المصوره ",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T01:54:34Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261228-0008 (المرحلة illustrator).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T01:54:41Z",
       "robot": "illustrator",
@@ -8292,6 +8297,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261229-0006 (المرحلة editor).",
+      "request_id": "NR-20261229-0006"
+    },
+    {
+      "at": "2026-12-29T17:16:16Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261229-0006 في 0 ثانية (كود 1).",
       "request_id": "NR-20261229-0006"
     }
   ]
