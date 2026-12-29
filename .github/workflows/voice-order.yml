@@ -207,7 +207,7 @@ jobs:
           done
           git config user.name screenshot-bot
           git config user.email screenshot-bot@users.noreply.github.com
-          git add docs/screenshots
+          git add docs/screenshots/voice-order-* 2>/dev/null || true
           git commit -m "Update editor screenshots" || exit 0
           # main moves while the emulator runs (scheduled workflows and his own commits), and a
           # rebase here conflicts on the binary pictures. Keep our files, reset onto origin, put
@@ -223,7 +223,7 @@ jobs:
             git reset --hard "origin/$BRANCH" || true
             mkdir -p docs/screenshots
             cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
-            git add docs/screenshots
+            git add docs/screenshots/voice-order-* 2>/dev/null || true
             git commit -m "Update editor screenshots" || exit 0
             if git push origin "HEAD:$BRANCH"; then exit 0; fi
             sleep 5
