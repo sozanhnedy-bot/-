@@ -7214,7 +7214,7 @@ public final class EditorActivity extends Activity {
             if (sceneProjectPath != null) {
                 TextView edit = new TextView(this);
                 edit.setText("عدّل المشاهد");
-                edit.setTextColor(INK);
+                edit.setTextColor(DARK);
                 edit.setTextSize(15);
                 edit.setGravity(Gravity.CENTER);
                 edit.setBackground(round(Color.parseColor("#EDEDED"), 10));
