@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 31: the narration must be Charon at 1.08, proved from the log, the WAV and the file.
+# Run 32: the debug build is handed a ready WAV, so the narration path is proved without Gemini App Check.
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -26,7 +26,7 @@ for node in root.iter('node'):
         print(text)
 TEXTS
 
-APK="android-app/app/build/outputs/apk/release/app-release.apk"
+APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
 LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
 FINDER_ALL='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null'
 FAILED=0
@@ -78,13 +78,25 @@ adb shell settings put system font_scale 1.0 || true
 adb shell am force-stop com.worldnews.newsapp || true
 sleep 2
 
+# ---- the narration file this run hands the app ----
+# Gemini TTS refuses on the emulator ("you must enforce Firebase App Check"), so no voice can be
+# recorded here. A ready WAV goes in through the app's own narration path instead: the speed change,
+# the mix and the finished file are the app's real code, and only the spoken voice is missing.
+ffmpeg -y -f lavfi -i "sine=frequency=220:duration=12:sample_rate=24000" -af volume=0.6 -ac 1 \
+  /tmp/ready-narration.wav >/dev/null 2>&1 || true
+ORIG=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 /tmp/ready-narration.wav 2>/dev/null | head -1)
+echo "the narration handed to the app: ${ORIG:-unknown}s, $(wc -c < /tmp/ready-narration.wav 2>/dev/null || echo 0) bytes"
+adb shell mkdir -p /sdcard/Android/data/com.worldnews.newsapp/files >/dev/null 2>&1 || true
+adb push /tmp/ready-narration.wav /sdcard/Android/data/com.worldnews.newsapp/files/ready-narration.wav >/dev/null 2>&1 \
+  && echo "pushed the ready narration" || echo "::warning::could not push the ready narration"
+
 BEFORE=$(adb shell "$FINDER_ALL" 2>/dev/null | tr -d '\r')
 echo "--- exports before the order ---"
 echo "${BEFORE:-none}"
 
 # ---- his own words, one quoted word group, exactly as he said them ----
 echo "--- the order, in his words ---"
-adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور'" || echo "am start reported a non-zero status"
+adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور' --es ready_narration '/sdcard/Android/data/com.worldnews.newsapp/files/ready-narration.wav'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 15
 shoot shot-video-order-1-plan.png || FAILED=1
@@ -192,6 +204,24 @@ if [ -n "$NARRFILE" ]; then
   fi
 else
   echo "::warning::the log did not name the sped narration file"
+fi
+# The same measurement against the file that was handed in, not the app's own log line.
+if [ -n "${ORIG:-}" ] && [ "$ORIG" != "unknown" ]; then
+  MEASURED=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 /tmp/narration.wav 2>/dev/null | head -1)
+  if [ -n "$MEASURED" ]; then
+    python3 - "$ORIG" "$MEASURED" <<'PYRATIO'
+import sys
+orig, got = float(sys.argv[1]), float(sys.argv[2])
+ratio = got / orig
+print("the sped narration is %.2fs from %.2fs = %.3f of the original" % (got, orig, ratio))
+if not (0.916 <= ratio <= 0.936):
+    print("::error::the sped narration is %.3f of the original, not 0.926 (1/1.08)" % ratio)
+    sys.exit(1)
+PYRATIO
+    [ $? -ne 0 ] && FAILED=1
+  else
+    echo "::warning::the sped narration could not be measured"
+  fi
 fi
 echo "--- the audio stream in the file ---"
 ffprobe -v error -select_streams a -show_entries stream=codec_name,channels,sample_rate:format=duration \

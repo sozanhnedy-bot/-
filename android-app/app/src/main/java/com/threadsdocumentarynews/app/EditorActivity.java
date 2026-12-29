@@ -7358,8 +7358,10 @@ public final class EditorActivity extends Activity {
                 runOnUiThread(() -> chatProgress("الصوت", "بيسجّل التعليق", 78));
                 try {
                     // The voice he chose, at the speed he approved, for every video the app makes.
-                    narrationPath = GeminiSpeech.generateNarrationBlocking(getApplicationContext(),
-                            script.toString().trim());
+                    String readyNarration = readyNarrationFile();
+                    narrationPath = readyNarration != null ? readyNarration
+                            : GeminiSpeech.generateNarrationBlocking(getApplicationContext(),
+                                    script.toString().trim());
                     narrationPath = FfmpegVideoExportEngine.speedNarration(narrationPath,
                             NarrationVoice.TEMPO);
                     android.util.Log.i("WorldNewsEditor", "narration: voice="
@@ -7384,6 +7386,23 @@ public final class EditorActivity extends Activity {
             final String narration = narrationPath;
             runOnUiThread(() -> buildVideoFromScenes(scenes, images, seconds, tone, narration));
         }).start();
+    }
+
+    /**
+     * A narration file handed to the screen instead of a spoken one. Debug builds only: the emulator
+     * has no Gemini App Check, so no voice can be recorded there, and the rest of the narration path
+     * - the speed change, the mix and the file itself - has to be provable without one.
+     */
+    private String readyNarrationFile() {
+        if (!BuildConfig.DEBUG) return null;
+        try {
+            String path = getIntent() == null ? null : getIntent().getStringExtra("ready_narration");
+            if (path == null || path.trim().isEmpty()) return null;
+            File file = new File(path.trim());
+            return file.isFile() ? file.getAbsolutePath() : null;
+        } catch (Throwable ignored) {
+            return null;
+        }
     }
 
     /**
