@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:15:22Z",
+  "updated_at": "2026-12-29T22:16:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7602,8 +7602,8 @@
     {
       "request_id": "NR-20261229-0010",
       "created_at": "2026-12-29T22:14:48Z",
-      "updated_at": "2026-12-29T22:15:19Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T22:16:46Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -7669,9 +7669,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 17%) بعد 3 جولات تصحيح: «أشار وزير الصحة إلى أن أعراض الإصابة تضم ارتفاع الحرارة، والتهاب الحلق، والسعال،». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-29T22:16:46Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T22:14:54Z",
+      "started_at": "2026-12-29T22:16:46Z",
       "rejection": {
         "robot": "writer",
         "signature": "الكاتب لسه قريب من صياغه عكاظ تشابه # بعد # جولات تصحيح اشار وزير الصحه الي ان اعراض الاصا",
@@ -7680,13 +7686,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T08:34:34Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261228-0008 (المرحلة editor).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T08:34:38Z",
       "robot": "editor",
@@ -9010,6 +9009,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T22:16:46Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261229-0010 (المرحلة writer).",
+      "request_id": "NR-20261229-0010"
     }
   ]
 }
