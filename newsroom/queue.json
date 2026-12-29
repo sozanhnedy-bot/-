@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:28:49Z",
+  "updated_at": "2026-12-29T06:53:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5529,8 +5529,8 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T06:25:43Z",
-      "state": "blocked",
+      "updated_at": "2026-12-29T06:53:30Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3,
@@ -5763,9 +5763,15 @@
           "robot": "coordinator",
           "state": "blocked",
           "reason_ar": "الشغلانة الواقفة اتقرّبت للجولة الجاية (كانت مستنية 336 دقيقة)."
+        },
+        {
+          "at": "2026-12-29T06:53:30Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T06:01:53Z"
+      "started_at": "2026-12-29T06:53:30Z"
     },
     {
       "request_id": "NR-20261229-0001",
@@ -5992,13 +5998,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T00:37:23Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261228-0002 (المرحلة writer).",
-      "request_id": "NR-20261228-0002"
-    },
     {
       "at": "2026-12-28T00:37:25Z",
       "robot": "writer",
@@ -7336,6 +7335,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T06:53:30Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261228-0008 (المرحلة writer).",
+      "request_id": "NR-20261228-0008"
     }
   ]
 }
