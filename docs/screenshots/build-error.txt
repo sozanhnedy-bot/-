@@ -4,13 +4,13 @@ Unable to strip the following libraries, packaging them as they are: libavcodec.
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 FAILURE: Build failed with an exception.
-Execution failed for task ':app:compileReleaseJavaWithJavac'.
+Execution failed for task ':app:compileDebugJavaWithJavac'.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
   /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6688: error: variable read is already defined in method fetchCommonsOnce(String,String,File,File)
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:generateReleaseResources FROM-CACHE
 > Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:packageReleaseResources FROM-CACHE
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
@@ -19,12 +19,12 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Task :app:processReleaseManifest
 > Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:processReleaseResources
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
+> Task :app:processReleaseResources
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
@@ -36,10 +36,10 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:compileReleaseKotlin
 > Task :app:compileDebugKotlin
+> Task :app:compileReleaseKotlin
 
-> Task :app:compileReleaseJavaWithJavac
+> Task :app:compileDebugJavaWithJavac
 /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6688: error: variable read is already defined in method fetchCommonsOnce(String,String,File,File)
                     java.io.FileInputStream read = new java.io.FileInputStream(out);
                                             ^
@@ -47,13 +47,13 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 1 error
 
-> Task :app:compileReleaseJavaWithJavac FAILED
+> Task :app:compileDebugJavaWithJavac FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileReleaseJavaWithJavac'.
+Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Compilation failed; see the compiler output below.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
