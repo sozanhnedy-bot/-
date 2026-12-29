@@ -414,7 +414,7 @@ public final class SceneEditorActivity extends Activity {
      */
     private final class Strip extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.text.TextPaint text = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final Path clip = new Path();
         private final Rect src = new Rect();
         private final RectF dst = new RectF();
