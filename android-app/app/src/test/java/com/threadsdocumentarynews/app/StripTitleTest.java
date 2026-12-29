@@ -18,25 +18,25 @@ public class StripTitleTest {
             "رصاص", "بانك", "بوستر", "بيكسل", "طين", "خطي", "فوتوغرافي", "لوحة");
 
     @Test public void theOrderBecomesANominalPhrase() {
-        assertEquals("رجل عجوز", EditorActivity.titleFromSubject(
+        assertEquals("رجل عجوز", StripTitle.from(
                 "بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم", MEDIUMS));
     }
 
     @Test public void aVerbEndsThePhrase() {
-        assertEquals("رجل عجوز", EditorActivity.titleFromSubject(
+        assertEquals("رجل عجوز", StripTitle.from(
                 "بأسلوب كولاج لرجل عجوز بيقرأ كتاب", MEDIUMS));
     }
 
     @Test public void aLoneWordIsNoTitle() {
-        assertEquals("", EditorActivity.titleFromSubject("بأسلوب كولاج لرجل", MEDIUMS));
+        assertEquals("", StripTitle.from("بأسلوب كولاج لرجل", MEDIUMS));
     }
 
     @Test public void nothingButAStyleIsNoTitle() {
-        assertEquals("", EditorActivity.titleFromSubject("بأسلوب كولاج ورقي", MEDIUMS));
+        assertEquals("", StripTitle.from("بأسلوب كولاج ورقي", MEDIUMS));
     }
 
     @Test public void aPlainSubjectKeepsItsWords() {
-        assertEquals("ممرضة في مستشفى", EditorActivity.titleFromSubject(
+        assertEquals("ممرضة في مستشفى", StripTitle.from(
                 "ممرضة في مستشفى", MEDIUMS));
     }
 }
