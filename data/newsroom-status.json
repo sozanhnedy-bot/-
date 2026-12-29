@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-29T21:06:13Z",
+  "generated_at": "2026-12-29T21:13:33Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر. · 2 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر. · 3 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-29T21:44:23+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html",
-    "request_id": "NR-20261229-0008",
-    "title": "مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص الفارق بالدوري الإنجليزي"
+    "published_at": "2026-12-29T23:13:28+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html",
+    "request_id": "NR-20261229-0009",
+    "title": "تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027"
   },
   "images_ours": 27,
-  "published_total": 29,
+  "published_total": 30,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 3,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 0,
-    "done": 29,
+    "done": 30,
     "failed": 1,
     "dropped_insufficient_sources": 3,
     "needs_review": 1
@@ -622,9 +622,9 @@
     },
     {
       "request_id": "NR-20261229-0009",
-      "state": "queued",
-      "stage": "writer",
-      "title": "مطار القاهرة الدولي",
+      "state": "done",
+      "stage": "done",
+      "title": "تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027",
       "trend": {
         "title": "مطار القاهرة الدولي",
         "rank": 2,
@@ -633,10 +633,10 @@
         "traffic": "100+",
         "appeared_at": "2026-12-29T20:10:00Z"
       },
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html",
       "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 71%) بعد 3 جولات تصحيح: «وأكدت صحيفة عكاظ في هذا السياق أن «إن مقابل الخدمة الذي يتم تحصيله حالياً عن كل ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "image_gate_ok": true,
+      "last_error_ar": null
     }
   ]
 }

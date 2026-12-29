@@ -1,15 +1,15 @@
-آخر نشر: 2026-12-29T21:44+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html
-تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
-صور من إنتاجنا: 27 من 29 خبر منشور
+آخر نشر: 2026-12-29T23:13+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html
+تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 27 من 30 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-29T21:06:13Z
+آخر تحديث: 2026-12-29T21:13:33Z
 
-queued: 1 · running: 0 · blocked: 0 · done: 29 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
+queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
 اترمى لنقص مصادر: 3
 محتاج مراجعة بشرية (رفض متكرر): 1
-إجمالي الشغلانات: 35 · منشورة: 29
+إجمالي الشغلانات: 35 · منشورة: 30
 
 ## الشغلانات
 
@@ -44,10 +44,10 @@ queued: 1 · running: 0 · blocked: 0 · done: 29 · failed: 1 · dropped_insuff
 | NR-20261229-0006 | done | done | معتمد جمال (#1) | اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html | مقبولة | — |
 | NR-20261229-0007 | done | done | modern sport vs al masry (#1) | تشكيلات الفرق ومواجهات الدوري المصري الممتاز | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html | مقبولة | — |
 | NR-20261229-0008 | done | done | everton vs man city (#2) | مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html | مقبولة | — |
-| NR-20261229-0009 | queued | writer | مطار القاهرة الدولي (#2) | مطار القاهرة الدولي | — | — | الكاتب لسه قريب من صياغة «عكاظ» (تشابه 71%) بعد 3 جولات تصحيح: «وأكدت  |
+| NR-20261229-0009 | done | done | مطار القاهرة الدولي (#2) | تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html | مقبولة | — |
 
 ## محتاج مراجعة
 
 - NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر.
-- 2 خبر منشور بغير صورة من إنتاجنا.
+- 3 خبر منشور بغير صورة من إنتاجنا.
