@@ -1,0 +1,54 @@
+name: Apply the narration test seam
+
+# Writes the two files that let the emulator prove the narration path without Gemini's voice:
+# EditorActivity gains a debug-only "ready narration" seam, and the video capture hands it a WAV.
+# The push that lands them also starts the video-order run, because that run watches the script.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/narration2-apply.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+
+      - name: Write the files in place
+        run: |
+          set -euo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          base64 -d data/narration2/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+          base64 -d data/narration2/capture_video_order.sh.b64 > .github/scripts/capture_video_order.sh
+          chmod +x .github/scripts/capture_video_order.sh
+          echo "--- the seam, and the order still on Charon ---"
+          grep -n 'readyNarrationFile\|ready_narration' "$MAIN/EditorActivity.java" | head -5
+          grep -n 'generateNarrationBlocking' "$MAIN/EditorActivity.java" | head -3
+          grep -n 'debug/app-debug.apk\|ready_narration' .github/scripts/capture_video_order.sh | head -5
+          if grep -q '"Kore"' "$MAIN/EditorActivity.java"; then
+            echo "::error::EditorActivity still records Kore"; exit 1
+          fi
+          git config user.name "narration-test"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Narration test: a debug-only ready-WAV seam and the capture that uses it" || echo "nothing to commit"
+          git push origin HEAD:skills-auto
+
+      - name: Start the emulator run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run video-order.yml --ref skills-auto
+          sleep 5
+          gh run list --workflow=video-order.yml --limit 2
