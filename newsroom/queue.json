@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:06:14Z",
+  "updated_at": "2026-12-29T12:06:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6467,9 +6467,9 @@
     {
       "request_id": "NR-20261229-0004",
       "created_at": "2026-12-29T12:05:34Z",
-      "updated_at": "2026-12-29T12:06:14Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T12:06:19Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -6535,7 +6535,24 @@
         "word_count": 349,
         "prepared_at": "2026-12-29T12:06:09Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261229-0004.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0004.jpg",
+        "prompt": "Bright sunny daylight over ancient Damascus rooftops, old stone architecture, an Egyptian flag fluttering beside a Syrian flag on a stone balcony, and complex shadows in a bustling historic courtyard.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 108863,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
+        "alt": "زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جديدة",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-29T12:06:19Z"
+      },
       "publication": null,
       "events": [
         {
@@ -6561,9 +6578,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T12:06:19Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (106 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T12:06:14Z"
+      "started_at": "2026-12-29T12:06:16Z"
     }
   ],
   "log": [
