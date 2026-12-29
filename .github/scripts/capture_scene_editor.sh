@@ -35,6 +35,7 @@ print("CARD_COUNT=%d" % len(cards))
 GEOM
 
 APK="android-app/app/build/outputs/apk/release/app-release.apk"
+LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
 EDITOR="com.worldnews.newsapp/com.threadsdocumentarynews.app.SceneEditorActivity"
 FAILED=0
 
@@ -79,7 +80,12 @@ echo "--- opening the scene editor ---"
 adb logcat -c || true
 adb shell "am start -W -n $EDITOR" || echo "am start reported a non-zero status"
 wait_activity SceneEditorActivity || FAILED=1
-sleep 6
+# A cold start can take longer than a fixed sleep: wait for the editor's own geometry line.
+for i in $(seq 1 15); do
+  if adb logcat -d -s WorldNewsEditor | grep -q "editor geometry"; then break; fi
+  sleep 3
+done
+sleep 2
 shoot shot-scene-editor-1-open.png || FAILED=1
 cp shot-scene-editor-1-open.png docs/screenshots/scene-editor-1-open.png 2>/dev/null || true
 
@@ -92,7 +98,11 @@ source /tmp/geom.env 2>/dev/null || true
 
 if [ -z "${CARD_COUNT:-}" ] || [ "${CARD_COUNT:-0}" -lt 3 ]; then
   echo "::error::the strip did not report its cards; the editor never laid out"
-  exit 1
+  echo "--- what was in front ---"
+  adb shell dumpsys activity activities 2>/dev/null | grep -E "mResumedActivity|topResumedActivity" | head -3 || true
+  echo "--- the editor's log ---"
+  adb logcat -d -s WorldNewsEditor AndroidRuntime | tail -30 || true
+  FAILED=1
 fi
 geom() {
   adb logcat -d -s WorldNewsEditor | grep -E "editor geometry|editor card" | python3 /tmp/geom.py > /tmp/geom.env || true
@@ -100,6 +110,10 @@ geom() {
   source /tmp/geom.env 2>/dev/null || true
 }
 
+if [ "${FAILED:-0}" -ne 0 ]; then
+  echo "::error::stopping before the touches: the editor did not lay out"
+  exit 1
+fi
 MID_Y=$(( (CARD0_TOP + CARD0_BOT) / 2 ))
 echo "strip mid line y=$MID_Y, cards=$CARD_COUNT"
 
