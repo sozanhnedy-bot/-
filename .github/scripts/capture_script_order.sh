@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 7: the beats fill the requested length, and the rate is words over the real seconds.
 # Run 6: only a decimal point inside a number becomes ٫, and the hook is a seven-word clause.
 # Run 5: the Arabic digit helper is back (the whole-sentence rewrite had dropped it).
 # Run 4: every narration line is a whole sentence, closed at its own full stop.

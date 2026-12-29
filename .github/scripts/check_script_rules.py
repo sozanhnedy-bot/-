@@ -38,6 +38,16 @@ def main(path):
     for word in FORBIDDEN:
         if word in cameras:
             problems.append(f"forbidden camera move: {word}")
+    # The length he asked for is met before the file is written: a 30-second request that lands at
+    # 24 seconds is short, whatever the words-per-second line says.
+    length = re.search(r"المطلوب ([\d\u0660-\u0669]+) ثانية · الفعلي ([\d\u066B\u0660-\u0669.]+)", text)
+    if not length:
+        problems.append("the document does not state the requested and the actual length")
+    else:
+        asked = int(length.group(1))
+        actual = float(length.group(2).replace("\u066B", ".").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")))
+        if actual < asked * 0.85:
+            problems.append(f"the script runs {actual}s of the {asked}s asked for")
     if "٢٫٤" not in text:
         problems.append("the narration rate from the skill is not stated")
     for problem in problems:
