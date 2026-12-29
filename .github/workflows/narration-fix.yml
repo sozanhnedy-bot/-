@@ -1,0 +1,62 @@
+name: Apply the narration fix
+
+# The web upload page renames a file that already exists instead of replacing it, so the previous
+# attempt landed "EditorActivity (2).java" and "EditorActivity (3).java" next to the real file and
+# the branch could not compile. This writes the five files at their real paths, removes the stray
+# copies, and then starts the emulator run that proves the narration voice.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/narration-fix.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+
+      - name: Write the files in place and drop the stray copies
+        run: |
+          set -euo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          TEST=android-app/app/src/test/java/com/threadsdocumentarynews/app
+          base64 -d data/narration-fix/NarrationVoice.java.b64 > "$MAIN/NarrationVoice.java"
+          base64 -d data/narration-fix/GeminiSpeech.kt.b64 > "$MAIN/GeminiSpeech.kt"
+          base64 -d data/narration-fix/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+          base64 -d data/narration-fix/FfmpegVideoExportEngine.java.b64 > "$MAIN/FfmpegVideoExportEngine.java"
+          base64 -d data/narration-fix/TaskAssistantActivity.java.b64 > "$MAIN/TaskAssistantActivity.java"
+          base64 -d data/narration-fix/NarrationVoiceTest.java.b64 > "$TEST/NarrationVoiceTest.java"
+          echo "--- stray upload copies before cleanup ---"
+          find "$MAIN" "$TEST" -name '* ([0-9]).java' -o -name '* ([0-9]).kt' | sort
+          find "$MAIN" "$TEST" -name '* ([0-9]).java' -delete
+          find "$MAIN" "$TEST" -name '* ([0-9]).kt' -delete
+          echo "--- the voice the files now carry ---"
+          grep -n 'VOICE = \|TEMPO = ' "$MAIN/NarrationVoice.java"
+          grep -c 'generateNarrationBlocking' "$MAIN/EditorActivity.java"
+          if grep -q '"Kore"' "$MAIN/EditorActivity.java"; then
+            echo "::error::EditorActivity still records Kore"; exit 1
+          fi
+          git config user.name "narration-fix"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Narration: Charon at 1.08 everywhere; stray upload copies removed" || echo "nothing to commit"
+          git push origin HEAD:skills-auto
+
+      - name: Start the emulator run that proves the voice
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run video-order.yml --ref skills-auto
+          sleep 5
+          gh run list --workflow=video-order.yml --limit 1
