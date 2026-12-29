@@ -106,7 +106,9 @@ jobs:
           # The gradle output is kept when the build fails and published with the shots: a failed
           # build used to say only "exit code 1", which cost a run to diagnose every time.
           set +e
-          ./gradlew --no-daemon assembleDebug assembleRelease 2>&1 | tee /tmp/gradle-build.log
+          # testDebugUnitTest runs the rules that do not need an emulator: the strip title among
+          # them, since the free image quota can be gone while the title still has to be right.
+          ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest 2>&1 | tee /tmp/gradle-build.log
           BUILD_STATUS=${PIPESTATUS[0]}
           set -e
           if [ "$BUILD_STATUS" -ne 0 ]; then
