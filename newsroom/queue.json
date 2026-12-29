@@ -7417,13 +7417,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T07:59:16Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T07:59:21Z",
       "robot": "writer",
       "status": "similarity_repair",
@@ -8758,6 +8751,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 40 دقيقة."
+    },
+    {
+      "at": "2026-12-29T20:04:21Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
