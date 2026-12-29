@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:01:51Z",
+  "updated_at": "2026-12-29T06:01:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5528,15 +5528,15 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T06:01:51Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-29T06:01:53Z",
+      "state": "blocked",
+      "stage": "writer",
       "attempts": {
-        "writer": 2,
+        "writer": 3,
         "illustrator": 1
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-29T12:01:53Z",
+      "last_error_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 23%): «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً إلى المحاكمة الجنائية أمام إحدى دوائر الإر». لازم تتكتب من جديد بأسلوبنا. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "عمرو واكد",
         "primary_url": "https://www.almasryalyoum.com/news/details/4451169",
@@ -5750,9 +5750,15 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:01:53Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 23%): «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً إلى المحاكمة الجنائية أمام إحدى دوائر الإر». لازم تتكتب من جديد بأسلوبنا. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-29T06:01:51Z"
+      "started_at": "2026-12-29T06:01:53Z"
     },
     {
       "request_id": "NR-20261229-0001",
@@ -5815,13 +5821,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T22:49:30Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261227-0014 (المرحلة publisher).",
-      "request_id": "NR-20261227-0014"
-    },
     {
       "at": "2026-12-27T22:53:54Z",
       "robot": "publisher",
@@ -7152,6 +7151,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0008 (المرحلة editor).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T06:01:53Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261228-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0008"
     }
   ]
