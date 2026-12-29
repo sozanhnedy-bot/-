@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 3: the call speaks the order's answer, not the line it prints while working.
 # Run 2: the call's delays run on the main looper, not on a view that does not exist here.
 # The full voice call, driven on an emulator with no microphone: three spoken turns and a closing
 # word. What is under test is the loop itself - a sentence runs, the answer is spoken back, the call
