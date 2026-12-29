@@ -97,3 +97,37 @@ jobs:
           except Exception as exc:  # الحارس نفسه ما يفشّلش التشغيل
               print(f"تعذّر طلب جولة المنسّق: {type(exc).__name__}: {exc}", flush=True)
           PYCODE
+
+      - name: حدّث الأخبار لو news.json بايت
+        # نفس علة الجداول: update-news المفروض يشتغل كل ساعة، وبيضيع أغلب الوقت
+        # (٢٩ ديسمبر: news.json قعد ٩ ساعات من غير تحديث). أي روبوت شغال بيطلب
+        # التحديث لو الملف أقدم من ٩٠ دقيقة — dispatch عادي، من غير push trigger.
+        if: always()
+        run: |
+          python - <<'PYCODE'
+          try:
+              import json
+              from datetime import timedelta
+
+              from newsroom import common
+
+              path = common.ROOT / "data" / "news.json"
+              updated = None
+              try:
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  updated = common.parse_ts(data.get("updated_at"))
+              except Exception as exc:  # noqa: BLE001 - ملف مش مقروء = قديم
+                  print(f"news.json مش مقروء: {type(exc).__name__}", flush=True)
+              age = None if updated is None else (common.now_utc() - updated)
+              stale = age is None or age > timedelta(minutes=90)
+              if not stale:
+                  print(f"news.json حديث ({int(age.total_seconds() // 60)} دقيقة) — مش محتاج تحديث",
+                        flush=True)
+              else:
+                  pushed = common.dispatch_workflow("update-news.yml")
+                  mins = "؟" if age is None else int(age.total_seconds() // 60)
+                  print(f"news.json بايت ({mins} دقيقة) — طلب تحديث: "
+                        f"{'تم' if pushed else 'مش ممكن'}", flush=True)
+          except Exception as exc:  # noqa: BLE001 - الحارس نفسه ما يفشّلش التشغيل
+              print(f"تعذّر فحص news.json: {type(exc).__name__}: {exc}", flush=True)
+          PYCODE
