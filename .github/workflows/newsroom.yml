@@ -32,6 +32,11 @@ on:
         required: false
         default: ""
         type: string
+      delay_seconds:
+        description: "تأجيل بداية الجولة بالثواني — الجولة اللي قبلها هي اللي بتحسبه عشان السلسلة ما تقفش."
+        required: false
+        default: "0"
+        type: string
 
 permissions:
   contents: write
@@ -66,6 +71,8 @@ jobs:
       BLOGGER_SITE_URL: https://sozanhnedy-bot.github.io/-/
       ROBOT: ${{ inputs.robot }}
       REQUEST_ID: ${{ inputs.request_id }}
+      # الجولة اللي قبلها بتحدد الفاصل، والمنسّق بينام قبل ما يبدأ بدل ما يحرق تشغيل على شغل لسه بعيد.
+      NEWSROOM_WAKE_DELAY_SECONDS: ${{ inputs.delay_seconds }}
 
     steps:
       - name: Check out the repository
