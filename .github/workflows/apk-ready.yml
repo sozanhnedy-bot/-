@@ -1,5 +1,6 @@
 name: 1.8.8 ready to publish
 
+# Run 2: built from the head the five commands are run on.
 # A complete signed release build, kept as an artifact and published nowhere. The release itself is
 # Main's call: this workflow only proves the build is green, signed with the real key, and named
 # 1.8.8, so that the publish step is one click when he says go.
