@@ -114,8 +114,15 @@ public class HomeActivity extends Activity {
         // tested. The text lands in the same chat field and goes through the same send path.
         String harnessOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
         String harnessSection = getIntent() == null ? null : getIntent().getStringExtra("section");
+        // The voice harness extras have to be handed on like the order, and they have to be part of
+        // the test that decides whether to build the editor intent at all: HomeActivity builds a
+        // fresh intent, so an extra it does not copy never reaches the editor.
+        String harnessVoiceOrder = getIntent() == null ? null : getIntent().getStringExtra("voiceOrder");
+        boolean harnessVoiceListen = getIntent() != null
+                && getIntent().getBooleanExtra("voiceListen", false);
         if ((harnessClips != null && harnessClips.length > 0) || harnessStarter
-                || harnessCard || harnessLogo
+                || harnessCard || harnessLogo || harnessVoiceListen
+                || (harnessVoiceOrder != null && !harnessVoiceOrder.trim().isEmpty())
                 || (harnessOrder != null && !harnessOrder.trim().isEmpty())) {
             Intent harnessEditor = new Intent(this, EditorActivity.class);
             if (harnessClips != null) harnessEditor.putExtra("clips", harnessClips);
@@ -127,6 +134,8 @@ public class HomeActivity extends Activity {
             // The chat screen is the front door an order comes through, so the caller that asks for
             // it has to be able to say so: without this the order landed in the editor's palette
             // sheet and the chat screen was never built.
+            if (harnessVoiceOrder != null) harnessEditor.putExtra("voiceOrder", harnessVoiceOrder);
+            if (harnessVoiceListen) harnessEditor.putExtra("voiceListen", true);
             if (getIntent() != null && getIntent().getBooleanExtra("chatOnly", false)) {
                 harnessEditor.putExtra("chatOnly", true);
             }
