@@ -1,13 +1,14 @@
 {
-  "run_at": "2026-12-29T17:16:22Z",
-  "attempted_at": "2026-12-29T17:16:22Z",
-  "run_id": "52572629507",
-  "run_number": "195",
+  "run_at": "2026-12-29T17:45:44Z",
+  "attempted_at": "2026-12-29T17:45:44Z",
+  "run_id": "52578013878",
+  "run_number": "197",
   "event": "workflow_run",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
   "trend_note": "الرادار لم ينتج ملفًا حديثًا",
   "rejected": {
+    "مستبعد: موضوع سياسة — الكلمة المطابقة: «عسكر»": 1,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «رئيس»": 2,
     "نُشر أو كُتب عنه من قبل": 7,
     "لا يرقى إلى الحد الوثائقي (1 من 2 كلمات وثائقية)": 1,
@@ -36,19 +37,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-27T23:52:05Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-28T02:11:13Z",
       "topic_id": null,
@@ -181,6 +169,19 @@
     },
     {
       "at": "2026-12-29T17:16:22Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-29T17:45:44Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
