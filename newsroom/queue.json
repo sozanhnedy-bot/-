@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:36:58Z",
+  "updated_at": "2026-12-29T19:04:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7236,13 +7236,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:53:57Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0001 (المرحلة writer).",
-      "request_id": "NR-20261229-0001"
-    },
-    {
       "at": "2026-12-29T06:54:02Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -8583,6 +8576,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [radar] خلاصات: 8 · مرشّح: 478 · [radar] ترندات: 18 · [main 238ed98] newsroom: رادار أضاف الطلب NR-20261229-0007 · 1 file changed, 73 insertions(+), 13 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-29T19:04:41Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 32 دقيقة."
     }
   ]
 }
