@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:44:27Z",
+  "updated_at": "2026-12-29T20:04:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,13 +7417,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T07:59:15Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 10 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T07:59:16Z",
       "robot": "writer",
       "status": "fact_sheet_thin",
@@ -8759,6 +8752,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [radar] ترندات: 14 · [radar] معاينة مباراة («التشكيل الرسمي») — مش بتتحوّل لمقال: إيفرتون ضد مان سيتي · [main edb3f57] newsroom: رادار أضاف الطلب NR-20261229-0008 · 1 file changed, 79 insertions(+), 22 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-29T20:04:17Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 40 دقيقة."
     }
   ]
 }
