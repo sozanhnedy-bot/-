@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 6: the five commands, run again on the build that ships.
 # Run 5: one spoken sentence runs once, and a missing picture is a warning, not a failure.
 # Run 4: the picture is the image command's proof; this run proves the spoken order starts it.
 # Run 3: wait up to five minutes for the picture the spoken order starts.

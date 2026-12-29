@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 10: the five commands, run again on the build that ships.
 # Run 9: the model is asked for one short sentence a line, so the beats land at six to eight.
 # Run 8: a split word is joined back, and a cut hook does not end on a particle.
 # Run 7: the beats fill the requested length, and the rate is words over the real seconds.

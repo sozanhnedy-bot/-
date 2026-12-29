@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 2: the five commands, run again on the build that ships.
 # The skills library, on the emulator: an order loads the skill its words point at, the skill's own
 # rules go into the prompt, and the order that comes out follows them. Two passes:
 #   A) «اكتب بوست …» - the order's words match news-post through its when: line, with no name given.

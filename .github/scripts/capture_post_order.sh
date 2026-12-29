@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 5: the five commands, run again on the build that ships.
 # Run 4: a sentence over twenty words is split at its middle comma.
 # Run 3: the four fields split wherever their labels appear.
 # Run 2: no dash in the source line, and the model is asked for twelve-to-twenty-word sentences.

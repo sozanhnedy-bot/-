@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 7: the five commands, run again on the build that ships.
 # Run 6: the harness gives each turn the time a real call gives it.
 # Run 5: one answer spoken per turn, and the keyboard stays down in a call.
 # Run 4: a working line («بكتب البوست…») is not the answer the call speaks.
