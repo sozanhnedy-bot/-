@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:35:50Z",
+  "updated_at": "2026-12-29T09:35:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6325,13 +6325,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T11:36:42Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261228-0004 في 6 ثانية (كود 0).",
-      "request_id": "NR-20261228-0004"
-    },
-    {
       "at": "2026-12-28T11:36:43Z",
       "robot": "editor",
       "status": "step_start",
@@ -7675,6 +7668,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261229-0003: الرادار طلب خبرًا من ترند «31 ديسمبر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T09:20:00Z) من 3 مصادر.",
       "request_id": "NR-20261229-0003"
+    },
+    {
+      "at": "2026-12-29T09:35:53Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
