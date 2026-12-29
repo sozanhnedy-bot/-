@@ -121,10 +121,18 @@ jobs:
           fi
 
       - name: Run one coordinator round
+        id: round
         if: inputs.robot == ''
         # مهلة الخطوة نفسها: لو المنسّق علّق جوه خطوة، التشغيل يتقفل بدل ما يقفل الطابور.
         timeout-minutes: 20
-        run: python -m newsroom.coordinator --once --max-steps 8
+        # الجولة لو وقعت، الفشل يبان في آخر التشغيل بس ما يوقفش الخطوات اللي بعدها
+        # (سجل الجولة + إبقاء السلسلة شغالة). السجل بيتكتب في ملف عشان يتعمل commit.
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          mkdir -p newsroom/logs
+          python -u -m newsroom.coordinator --once --max-steps 8 2>&1 \
+            | tee newsroom/logs/coordinator-last.log
 
       - name: Print the queue
         if: always()
@@ -134,6 +142,7 @@ jobs:
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          ROUND_OUTCOME: ${{ steps.round.outcome }}
         run: |
           python - <<'PYCODE'
           import json, os
@@ -150,6 +159,16 @@ jobs:
               reason = "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
           else:
               reason = "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+          # آخر سطور سجل الجولة تتحفظ في الطابور نفسه، فالسبب يبان في المستودع مش في Actions بس.
+          if (os.environ.get("ROUND_OUTCOME") or "").strip() == "failure":
+              log_path = Path("newsroom/logs/coordinator-last.log")
+              if log_path.exists():
+                  lines = [line.strip() for line in
+                           log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+                           if line.strip()]
+                  tail = " · ".join(lines[-6:])[:600]
+                  if tail:
+                      reason = f"{reason} آخر السجل: {tail}"
           queue.setdefault("log", []).append({
               "at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
               "robot": robot,
@@ -163,6 +182,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add newsroom/queue.json
+          # ملف السجل يتعمل commit وقت الفشل بس، وبآخر ٢٠٠ سطر عشان المستودع ما يتضخمش.
+          if [ -f newsroom/logs/coordinator-last.log ] && [ "${ROUND_OUTCOME}" = "failure" ]; then
+            tail -n 200 newsroom/logs/coordinator-last.log > newsroom/logs/coordinator-last.log.tmp
+            mv newsroom/logs/coordinator-last.log.tmp newsroom/logs/coordinator-last.log
+            git add newsroom/logs/coordinator-last.log
+          fi
           if git diff --cached --quiet; then
             echo "nothing to record"
             exit 0
@@ -176,4 +201,39 @@ jobs:
             sleep $((attempt * 5))
           done
           echo "::error::ما قدرناش ندفع سجل الجولة بعد ثلاث محاولات"
+          exit 1
+
+      - name: Keep the chain alive after a failed round
+        # الجولة اللي بتقع قبل ما تطلب اللي بعدها كانت بتوقف السلسلة. لو لقت نفسها
+        # واقعة وما فيش طلب جولة حديث، تطلب جولة بعد ٥ دقايق.
+        if: always() && inputs.robot == '' && steps.round.outcome == 'failure'
+        run: |
+          python - <<'PYCODE'
+          try:
+              from datetime import timedelta
+
+              from newsroom import common
+
+              queue = common.load_queue()
+              last_restart = None
+              for entry in reversed(queue.get("log") or []):
+                  if str(entry.get("robot")) == "coordinator" and str(entry.get("status")) == "restart":
+                      last_restart = common.parse_ts(entry.get("at"))
+                      break
+              now = common.now_utc()
+              recent = last_restart is not None and (now - last_restart) <= timedelta(seconds=600)
+              if recent:
+                  print("الجولة طلبت اللي بعدها قبل ما تقع — مش محتاج طلب جديد", flush=True)
+              else:
+                  pushed = common.dispatch_workflow("newsroom.yml", {"delay_seconds": "300"})
+                  print(f"طلب جولة بعد ٥ دقايق: {'تم' if pushed else 'مش ممكن'}", flush=True)
+          except Exception as exc:  # الحارس نفسه ما يفشّلش التشغيل تاني
+              print(f"تعذّر تأمين السلسلة: {type(exc).__name__}: {exc}", flush=True)
+          PYCODE
+
+      - name: Fail the run if the round fell
+        # الفشل يفضل ظاهر في Actions، بس بعد ما السجل اتحفظ والسلسلة اتأمّنت.
+        if: always() && inputs.robot == '' && steps.round.outcome == 'failure'
+        run: |
+          echo "::error::جولة المنسّق وقعت — السجل في newsroom/logs/coordinator-last.log والسبب في newsroom/queue.json"
           exit 1
