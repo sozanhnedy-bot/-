@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:06:10Z",
+  "updated_at": "2026-12-29T09:27:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6266,13 +6266,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T11:27:00Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261228-0004 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261228-0004"
-    },
-    {
       "at": "2026-12-28T11:27:03Z",
       "robot": "coordinator",
       "status": "success",
@@ -7617,6 +7610,12 @@
       "robot": "coordinator",
       "status": "failure",
       "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+    },
+    {
+      "at": "2026-12-29T09:27:32Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
     }
   ]
 }
