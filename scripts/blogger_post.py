@@ -256,6 +256,9 @@ def existing_cleared_image(item: dict) -> dict | None:
 GATE_SCRIPT = ROOT / "scripts" / "media_gate2.py"
 
 
+GATE_SITE = os.environ.get("BLOGGER_SITE_URL", "https://sozanhnedy-bot.github.io/-/").rstrip("/") + "/"
+
+
 def pixel_gate(image: dict, title: str) -> tuple[bool, str]:
     """بوابة الصور المشتركة قبل النشر: نفس فحص غرفة الأخبار على الصورة نفسها.
 
@@ -267,10 +270,19 @@ def pixel_gate(image: dict, title: str) -> tuple[bool, str]:
     path = image.get("path")
     if not path or not Path(path).is_file():
         return False, f"ملف الصورة مش موجود على القرص: {image.get('path')}"
+    # media_gate2 takes a public URL or the explicit local-fallback flag; it has no
+    # positional path argument, so the old call never ran the gate at all and every
+    # candidate was rejected. A drawn picture is the local-fallback case by design.
+    if is_generated(image):
+        command = [sys.executable, str(GATE_SCRIPT), "--local-fallback", "--json"]
+    else:
+        try:
+            relative = Path(path).resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            return False, f"الصورة خارج الريبو: {path}"
+        command = [sys.executable, str(GATE_SCRIPT), "--image-url", f"{GATE_SITE}{relative}", "--json"]
     try:
-        done = subprocess.run(
-            [sys.executable, str(GATE_SCRIPT), str(path), "--topic", str(title or ""), "--json"],
-            cwd=str(ROOT), capture_output=True, text=True, timeout=240)
+        done = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True, timeout=240)
     except Exception as exc:  # noqa: BLE001 - أي فشل في البوابة معناه ما ننشرش
         return False, f"بوابة الصور ما اشتغلتش ({type(exc).__name__})"
     payload = None
