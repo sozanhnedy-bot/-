@@ -277,12 +277,30 @@ def wait_for_image(url: str) -> None:
                          "والنشر بيستنى الصورة تطلع على الموقع.")
 
 
+def caption_footer(caption: str, credit: str) -> str:
+    """سطر الكابشن تحت الصورة.
+
+    الرسّام بيسجّل نفس النص في caption وcredit لصور المصدر وكومنس، فالسطر
+    كان بيتكتب مرتين («الصورة: عكاظ · الصورة: عكاظ») وده كان بيبان للقارئ
+    وكمان بيدخل في og:description. النص المتكرر يتكتب مرة واحدة.
+    """
+    caption = (caption or "").strip()
+    credit = (credit or "").strip()
+    if not caption:
+        return credit
+    if not credit or credit == caption:
+        return caption
+    if credit in caption or caption in credit:
+        return caption if len(caption) >= len(credit) else credit
+    return f"{caption} · {credit}"
+
+
 def build_content(article: dict, image: dict) -> str:
-    caption = html_lib.escape(str(image.get("caption") or "").strip())
-    credit = html_lib.escape(str(image.get("credit") or "").strip())
+    caption = str(image.get("caption") or "")
+    credit = str(image.get("credit") or "")
     alt = html_lib.escape(str(image.get("alt") or article.get("title") or "").strip())[:200]
     source = html_lib.escape(str(image.get("url") or ""))
-    footer = " · ".join(part for part in (caption, credit) if part)
+    footer = html_lib.escape(caption_footer(caption, credit))
     return (f'<figure dir="rtl" style="margin:0 0 1.2em">'
             f'<img src="{source}" alt="{alt}" style="width:100%;height:auto;border-radius:10px" />'
             f'<figcaption dir="rtl" style="font-size:.85em;color:#555">{footer}</figcaption>'
