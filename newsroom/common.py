@@ -33,7 +33,12 @@ STATE_FAILED = "failed"
 # شغلانة اترمت لأن نصوص مصادرها ناقصة: مش فشل تقني ومش محتاجة مراجعة بشرية،
 # ومش هنكتب من ملخص قصير. الرادار بيجيب الموضوع اللي بعده.
 STATE_DROPPED = "dropped_insufficient_sources"
-STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED, STATE_DROPPED)
+# رفض متكرر بنفس السبب: البند بيخرج من السكة لحد ما حد يبص عليه، بدل ما يلف
+# في الطابور ويحرق وقت السلسلة (حصل ٢٩ ديسمبر مع NR-20261229-0005: ٣ محاولات
+# على نفس سبب الرفض بالحرف).
+STATE_REVIEW = "needs_review"
+STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED,
+          STATE_DROPPED, STATE_REVIEW)
 
 STAGE_WRITER = "writer"
 STAGE_ILLUSTRATOR = "illustrator"
@@ -250,7 +255,17 @@ def advance(item: dict, robot: str, next_stage: str, reason_ar: str) -> None:
     item["state"] = STATE_QUEUED
     item["next_attempt_at"] = None
     item["last_error_ar"] = None
+    # الشغلانة عدّت مرحلة: عدّاد الرفض المتكرر يبدأ من الأول عند الروبوت الجديد.
+    item["rejection"] = None
     record_event(item, robot, STATE_QUEUED, reason_ar)
+
+
+def rejection_signature(reason_ar: object) -> str:
+    """بصمة سبب الرفض: من غير أرقام وعلامات، عشان «٣ محاولات» و«٤ محاولات» يبقوا نفس السبب."""
+    text = normalize_ar(str(reason_ar or ""))
+    text = re.sub(r"[0-9٠-٩]+", "#", text)
+    text = re.sub(r"[^\w\s#]+", " ", text)
+    return " ".join(text.split())[:90]
 
 
 def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
@@ -262,6 +277,23 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
     attempts[robot] = int(attempts.get(robot, 0)) + 1
     count = attempts[robot]
     item["last_error_ar"] = reason_ar
+    signature = rejection_signature(reason_ar)
+    previous = item.get("rejection") or {}
+    same_twice = (str(previous.get("robot") or "") == robot
+                  and str(previous.get("signature") or "") == signature)
+    item["rejection"] = {"robot": robot, "signature": signature,
+                         "count": int(previous.get("count") or 0) + 1 if same_twice else 1}
+    if same_twice and retryable:
+        # نفس الرفض مرتين ورا بعض: إعادة المحاولة مش هتغيّر حاجة، والبند يخرج من السكة.
+        final_reason = (f"{reason_ar} — اترفض مرتين ورا بعض بنفس السبب في {robot}، "
+                        "فخرج من السكة ومحتاج مراجعة بشرية.")
+        item["state"] = STATE_REVIEW
+        item["last_error_ar"] = final_reason
+        item["next_attempt_at"] = None
+        if target_stage:
+            item["stage"] = target_stage
+        record_event(item, robot, STATE_REVIEW, final_reason)
+        return
     if retryable and count <= len(delays):
         wait = int(delays[count - 1])
         item["state"] = STATE_QUEUED

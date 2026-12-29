@@ -16,7 +16,8 @@ from . import common
 
 STATUS_MD = common.ROOT / "newsroom" / "status.md"
 STATUS_JSON = common.ROOT / "data" / "newsroom-status.json"
-STATES = ["queued", "running", "blocked", "done", "failed"]
+STATES = ["queued", "running", "blocked", "done", "failed",
+          "dropped_insufficient_sources", "needs_review"]
 REPORT_HOUR_UTC = 5
 MAX_AGE_HOURS = 20
 
@@ -64,7 +65,8 @@ def build(queue: dict, now: datetime | None = None) -> dict:
 
     ours = [i for i in published
             if str((i.get("image") or {}).get("rights") or "") in common.RIGHTS_OURS]
-    stuck = [i for i in items if i.get("state") in ("blocked", "failed")]
+    stuck = [i for i in items
+             if i.get("state") in ("blocked", "failed", "needs_review")]
     stopped_for_image = [i for i in stuck if "صورة" in str(i.get("last_error_ar") or "")]
 
     reasons = []
@@ -87,7 +89,8 @@ def build(queue: dict, now: datetime | None = None) -> dict:
     last_line = ("آخر نشر: مفيش أي نشر بعد." if latest is None else
                  f"آخر نشر: {latest[0].isoformat(timespec='minutes')} · "
                  f"{(latest[1].get('publication') or {}).get('url')}")
-    stuck_line = (f"تحتاج مراجعة: {len(stuck)} شغلانة (blocked + failed) · "
+    stuck_line = (f"تحتاج مراجعة: {len(stuck)} شغلانة "
+                  f"(blocked + failed + needs_review) · "
                   f"queued: {counts.get('queued', 0)} · running: {counts.get('running', 0)}")
     image_line = (f"صور من إنتاجنا: {len(ours)} من {len(published)} خبر منشور"
                   + (f" · أخبار اتوقفت بسبب صورة: {len(stopped_for_image)}" if stopped_for_image else ""))
@@ -115,6 +118,7 @@ def build(queue: dict, now: datetime | None = None) -> dict:
         "",
         " · ".join(f"{s}: {counts.get(s, 0)}" for s in STATES),
         f"اترمى لنقص مصادر: {counts.get(common.STATE_DROPPED, 0)}",
+        f"محتاج مراجعة بشرية (رفض متكرر): {counts.get(common.STATE_REVIEW, 0)}",
         f"إجمالي الشغلانات: {len(items)} · منشورة: {len(published)}",
         "",
         "## الشغلانات",
