@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:34:35Z",
+  "updated_at": "2026-12-29T08:34:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6239,12 +6239,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T06:00:45Z",
-      "robot": "editor",
-      "status": "done",
-      "reason_ar": "NR-20261228-0002: تصحيح «الخميس» ← «الستين» في سجل المقال والبوست الحي."
-    },
-    {
       "at": "2026-12-28T06:40:01Z",
       "robot": "coordinator",
       "status": "failure",
@@ -7591,6 +7585,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261228-0008 (المرحلة editor).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T08:34:38Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261228-0008 في 2 ثانية (كود 0).",
       "request_id": "NR-20261228-0008"
     }
   ]
