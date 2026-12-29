@@ -1,0 +1,144 @@
+"""الكاتب يبني المقال من ورقة حقائق، ويصحّح التشابه بنفسه قبل ما المحرر يشوفه.
+
+الحادثة (٢٩ ديسمبر): 0001 رجعت مرتين بتشابه ٤١٪ مع «اليوم السابع»، و0008 اتحوّلت
+blocked بعد ٣ محاولات بتشابه ٢٣٪ مع «المصري اليوم». المحرر كان بيعمل الصح ويرفض،
+وإعادة الصياغة على نفس المحتوى كانت بترجع نفس التشابه. الحل: الكاتب مابيشوفش نص
+المصدر وقت الكتابة (ورقة حقائق بس)، وبيقيس تشابهه بنفس حارس المحرر ويصححه فورًا.
+"""
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from newsroom import common, editor, writer  # noqa: E402
+
+COPIED = ("وقال مسؤول حكومي إن المدينة استقبلت أمس عشرات الأسر النازحة من المناطق "
+          "الحدودية بعد توقف المعارك هناك")
+CLEAN = ("الحصيلة الرسمية تحدثت عن عشرات الأسر التي وصلت خلال الساعات الماضية، "
+         "فيما ذكرت مصادر محلية أن الحركة استمرت حتى فجر اليوم التالي")
+SOURCE_TEXT = (
+    "وأعلن البنك المركزي أن سعر الدولار سجل 47.85 جنيه للشراء و47.95 جنيه للبيع اليوم. "
+    + COPIED + ". وقالت مصادر إن الأوضاع بدأت تتحسن تدريجيًا في الأيام الأخيرة."
+)
+SOURCES = [{"name": "أ", "url": "https://a.example/1"},
+           {"name": "ب", "url": "https://b.example/2"}]
+FACTS = {
+    "facts": ["الدولار سجل 47.85 جنيه للشراء و47.95 جنيه للبيع",
+              "الحصيلة الرسمية تحدثت عن عشرات الأسر النازحة",
+              "الحركة استمرت حتى فجر اليوم التالي حسب مصادر محلية",
+              "المعارك توقفت في المناطق الحدودية",
+              "الأوضاع بدأت تتحسن تدريجيًا",
+              "المعارك توقفت بعد وساطة قبل يومين",
+              "المدينة استقبلت الأسر في مراكز إيواء مؤقتة",
+              "المسؤول الحكومي لم يحدد موعدًا لعودة الأسر",
+              "المصادر المحلية تحدثت عن استمرار الحركة حتى الفجر"],
+    "quotes": [], "names": [], "numbers": ["47.85", "47.95"],
+}
+
+
+def article_payload(extra_sentence=""):
+    body = "".join(f'<h2 dir="rtl">{heading}</h2>' for heading in writer.REQUIRED_HEADINGS)
+    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(10))
+    if extra_sentence:
+        body += f'<p dir="rtl">{extra_sentence}</p>'
+    return {"title": "عنوان تجريبي طويل بما يكفي للفحص", "labels": ["عالم"],
+            "html": body, "text": "نص", "sources": SOURCES}
+
+
+class Script:
+    """موديل مزيّف: بيرد بالردود بالترتيب وبيسجل كل prompt بيوصله."""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.prompts = []
+
+    def __call__(self, client, model, system, prompt, **kwargs):
+        self.prompts.append(prompt)
+        return self.replies.pop(0) if self.replies else "{}"
+
+
+class WriterOriginalityTests(unittest.TestCase):
+    def run_handler(self, replies):
+        item = {"request_id": "NR-TEST-0001", "state": "queued", "stage": "writer",
+                "attempts": {}, "events": [], "last_error_ar": None,
+                "topic": {"sources": SOURCES}}
+        queue = {"items": [item], "policy": {}}
+        script = Script(replies)
+        with mock.patch.object(writer, "build_sources_block",
+                               lambda src, rid="": ("[المصدر 1] النص:\n" + SOURCE_TEXT + "\n" + ("حشو " * 200), [], [])), \
+             mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
+             mock.patch.object(common, "ai_text", script), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "git_commit", lambda p, m: True), \
+             mock.patch.object(common, "log_run", lambda *a, **k: None), \
+             mock.patch.object(editor, "load_source_texts",
+                               lambda rid: [{"name": "أ", "url": SOURCES[0]["url"],
+                                             "text": SOURCE_TEXT}]):
+            writer.handler(queue, item)
+        return item, script
+
+    def test_writing_pass_never_sees_the_source_prose(self):
+        """المرحلة التانية بتاخد حقائق بس: جملة المصدر مابتوصلش للكاتب وقت الكتابة."""
+        item, script = self.run_handler([
+            __import__("json").dumps(FACTS, ensure_ascii=False),
+            __import__("json").dumps(article_payload(CLEAN), ensure_ascii=False),
+        ])
+        self.assertEqual(len(script.prompts), 2, "لازم مرحلتين: حقائق ثم كتابة")
+        facts_prompt, writing_prompt = script.prompts
+        self.assertIn(COPIED, facts_prompt, "مرحلة التفكيك بتقرأ المصدر")
+        self.assertNotIn(COPIED, writing_prompt, "نص المصدر مابيعديش لمرحلة الكتابة")
+        self.assertIn("الدولار سجل 47.85 جنيه", writing_prompt)
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
+
+    def test_copied_sentence_is_repaired_inside_the_same_attempt(self):
+        """جملة منقولة بتتصحح جوه محاولة الكاتب، فالمحرر بيشوف مقال نظيف."""
+        item, script = self.run_handler([
+            __import__("json").dumps(FACTS, ensure_ascii=False),
+            __import__("json").dumps(article_payload(COPIED), ensure_ascii=False),
+            __import__("json").dumps(article_payload(CLEAN), ensure_ascii=False),
+        ])
+        self.assertEqual(len(script.prompts), 3, "مطلوب جولة تصحيح واحدة")
+        self.assertIn("قريبة أوي من صياغة المصدر", script.prompts[2])
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
+        self.assertNotIn(COPIED, item["article"]["html"])
+        self.assertEqual(item["article"]["similarity_repairs"], 1)
+        # الحارس النهائي بتاع المحرر يعدّي على النص المسلَّم
+        self.assertEqual(editor.similarity_violations(
+            item["article"]["html"],
+            [{"name": "أ", "url": SOURCES[0]["url"], "text": SOURCE_TEXT}]), [])
+
+    def test_still_copying_after_all_repairs_is_rejected_with_a_reason(self):
+        copied = __import__("json").dumps(article_payload(COPIED), ensure_ascii=False)
+        replies = [__import__("json").dumps(FACTS, ensure_ascii=False)] + [copied] * 4
+        with self.assertRaises(common.RobotError) as caught:
+            self.run_handler(replies)
+        self.assertIn("تشابه", str(caught.exception))
+
+    def test_fact_sheet_failure_falls_back_to_raw_sources(self):
+        """لو التفكيك فشل، الكتابة ترجع للنص الخام بدل ما الشغلانة تقف."""
+        item, script = self.run_handler([
+            '{"insufficient": true, "reason": "مفيش حقائق"}',
+            __import__("json").dumps(article_payload(CLEAN), ensure_ascii=False),
+        ])
+        self.assertIn(COPIED, script.prompts[1])
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
+
+
+class SimilarityViolationsTests(unittest.TestCase):
+    def test_reports_sentences_with_their_source_and_share(self):
+        sources = [{"name": "اليوم السابع", "url": "https://example.com", "text": SOURCE_TEXT}]
+        found = editor.similarity_violations(article_payload(COPIED)["html"], sources)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["source"], "اليوم السابع")
+        self.assertIn("استقبلت", found[0]["sentence"])
+
+    def test_clean_text_has_no_violations(self):
+        sources = [{"name": "اليوم السابع", "url": "https://example.com", "text": SOURCE_TEXT}]
+        self.assertEqual(editor.similarity_violations(article_payload(CLEAN)["html"], sources), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
