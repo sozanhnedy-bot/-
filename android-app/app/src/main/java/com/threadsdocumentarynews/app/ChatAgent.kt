@@ -45,6 +45,10 @@ ${'$'}AGENTS
 - لو الطلب مجرد كلام أو سؤال أو رأي: رد عليه في سطرين، من غير أي نداء.
 - متطلبش من المستخدم يكتب بصيغة معينة، ومتقولش «اكتب صورة أو سكريبت». أي موضوع هو موضوع بنشتغل عليه زي ما هو.
 - ردك في الشات: سطر واحد أو سطرين بالكتير، بتقول بتعمل إيه. الناتج نفسه بيطلع من الوكلاء.
+- لو مش فاهم هو عايز إيه بالظبط: اسأل سؤال واحد قصير، وبعد كده نفّذ. ممنوع تسأل أكتر من سؤال.
+- لو حاجة مش ممكنة في التطبيق دلوقتي (نشر على منصة مثلًا): قولها في سطر واحد بنفس أسلوبك، من غير اعتذار ولا شرح.
+- «اللي اتفقنا عليه» اللي تحت هو ذاكرة المحادثة: ابنِ عليه، ولو هو صحّح حاجة فيه خد التصحيح وانسى القديم.
+- متقولش «تمام» ولا «أكيد» ولا «تحت أمرك»، ومتشرحش اللي هتعمله بالتفصيل.
 
 حدود ثابتة:
 - مفيش أرقام مخترعة، ومفيش مصادر مخترعة، ومفيش إسناد أو حديث من غير تحقق. لو المعلومة مش متأكد منها، سيبها للكاتب يقول إنها محتاجة مصدر.
@@ -69,7 +73,12 @@ ${'$'}SKILLS
         reply(context, order, history, null)
 
     @JvmStatic
-    fun reply(context: Context, order: String, history: List<String>, preferredSkillId: String?): Turn = runBlocking {
+    fun reply(context: Context, order: String, history: List<String>, preferredSkillId: String?): Turn =
+        reply(context, order, history, preferredSkillId, "")
+
+    @JvmStatic
+    fun reply(context: Context, order: String, history: List<String>, preferredSkillId: String?,
+              state: String): Turn = runBlocking {
         withContext(Dispatchers.IO) {
             if (!FirebaseAiSetup.initialize(context.applicationContext)) {
                 throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
@@ -104,7 +113,9 @@ ${'$'}SKILLS
             val base = buildString {
                 append(HOUSE_RULES.replace("${'$'}AGENTS", Agents.table()))
                 append(SKILL_RULES.replace("${'$'}SKILLS", skillLines.ifEmpty { "- مفيش مهارات متاحة\n" }))
-                if (history.isNotEmpty()) {
+                if (state.isNotBlank()) {
+                    append("\n").append(state.trim()).append('\n')
+                } else if (history.isNotEmpty()) {
                     append("\nآخر كلام في الشات:\n")
                     for (line in history.takeLast(8)) append("- ").append(line).append('\n')
                 }

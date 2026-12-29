@@ -32,6 +32,7 @@ public final class HarnessDoor extends ContentProvider {
 
     private static final String FLAG = "worldnews_harness";
     private static final String ORDER_FILE = "harness-order.txt";
+    private static final String CHAT_FILE = "harness-chat.txt";
 
     private Handler handler;
     private EditorActivity screen;
@@ -95,6 +96,24 @@ public final class HarnessDoor extends ContentProvider {
         } catch (Throwable ignored) {
             return;
         }
+        // A chat line first: the conversation is driven one line at a time, so a chat file is
+        // handed to the running screen and the order file is left alone.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File chat = new File(external, CHAT_FILE);
+                if (chat.isFile()) {
+                    String line = readText(chat);
+                    chat.delete();
+                    if (!line.isEmpty()) {
+                        android.util.Log.i("WorldNewsEditor", "harness chat line: " + line);
+                        target.harnessChat(line);
+                        return;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         File file = null;
         try {
             File external = context.getExternalFilesDir(null);
@@ -122,6 +141,18 @@ public final class HarnessDoor extends ContentProvider {
         if (text.isEmpty()) return;
         android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
         target.runImageOrder(text);
+    }
+
+    private static String readText(File file) {
+        try (FileInputStream in = new FileInputStream(file)) {
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int got;
+            while ((got = in.read(chunk)) > 0) buffer.write(chunk, 0, got);
+            return new String(buffer.toByteArray(), StandardCharsets.UTF_8).trim();
+        } catch (Throwable error) {
+            return "";
+        }
     }
 
     @Override public Cursor query(Uri uri, String[] projection, String selection,

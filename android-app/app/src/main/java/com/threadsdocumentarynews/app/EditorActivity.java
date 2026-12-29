@@ -218,6 +218,8 @@ public final class EditorActivity extends Activity {
     private TextView chatLog;
     /** The chat so far, as lines, so the desk reads the conversation and not just the last order. */
     private final java.util.ArrayList<String> chatHistory = new java.util.ArrayList<>();
+    /** What the conversation has settled, carried into every turn the desk reads. */
+    private final ChatState chatState = new ChatState();
     /** The last skill the desk loaded, so the agent that runs next works from it. */
     private String loadedSkillName = "";
     private String loadedSkillBody = "";
@@ -2516,7 +2518,14 @@ public final class EditorActivity extends Activity {
      * so a new template in catalog-style.json is picked up here by its name without a code change
      * for the five that exist now.
      */
+    /** True when the order itself named a card template, so the video is drawn with it. */
+    private boolean templateNamedInOrder = false;
+    /** True when the order asked for «عاجل»: the badge and the breaking card, not the collage. */
+    private boolean breakingFromOrder = false;
+
     private void applyTemplateFromOrder(String text) {
+        templateNamedInOrder = false;
+        breakingFromOrder = asksForBreaking(text);
         if (text == null) return;
         CardCatalog catalog = CardCatalog.get(getApplicationContext());
         if (catalog == null || catalog.templates.isEmpty()) return;
@@ -2527,6 +2536,7 @@ public final class EditorActivity extends Activity {
             if (name.isEmpty()) continue;
             if (text.contains("قالب " + name) || text.contains("قالب" + name)) {
                 CardCatalog.select(template.id);
+                templateNamedInOrder = true;
                 android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
                         + " name=\"" + name + "\"");
                 return;
@@ -2538,6 +2548,7 @@ public final class EditorActivity extends Activity {
             if (name.isEmpty() || "فيديو".equals(name)) continue;
             if (text.contains(name)) {
                 CardCatalog.select(template.id);
+                templateNamedInOrder = true;
                 android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
                         + " name=\"" + name + "\"");
                 return;
@@ -2659,23 +2670,13 @@ public final class EditorActivity extends Activity {
      * asks for nothing to be made is answered in words by the desk.
      */
     private void dispatchOrder(final String text) {
-        final String kind = OrderClassifier.kind(text);
-        android.util.Log.i("WorldNewsEditor", "order kind: " + kind + " text=" + text);
-        if (OrderClassifier.CHAT.equals(kind)) {
-            // A verb with no kind is the one case the app cannot settle alone, so it asks once
-            // instead of guessing at his expense.
-            if (namesAction(text)) {
-                chatAppend("أعملها إزاي: بوست، صورة، سكريبت، ولا فيديو؟");
-                status("قولي النوع وأنا أنفّذ.");
-                return;
-            }
-            runAgent(text);
-            return;
-        }
+        // The desk decides what the sentence wants. The keyword read below is only a hint in the
+        // prompt and a last resort, so a plain sentence no longer dies on a menu question.
+        final String hint = OrderClassifier.kind(text);
+        android.util.Log.i("WorldNewsEditor", "order hint: " + hint + " text=" + text);
         autoLoadSkillFor(text);
-        final int[] ratio = ratioIn(text);
-        final int seconds = secondsIn(text);
-        runOrder(new ChatOrder(kind, text, ratio[0], ratio[1], seconds, null, null));
+        chatState.addUser(text);
+        runAgent(text, hint);
     }
 
     private void routeChat(String raw) {
@@ -2791,6 +2792,16 @@ public final class EditorActivity extends Activity {
         }).start();
     }
 
+    /**
+     * The debug harness hands one line to the chat exactly as if he had typed it, so a whole
+     * conversation can be driven on the emulator - adb cannot type Arabic.
+     */
+    public void harnessChat(String line) {
+        if (line == null || line.trim().isEmpty()) return;
+        android.util.Log.i("WorldNewsEditor", "harness chat: " + line.trim());
+        runOnUiThread(() -> routeChat(line));
+    }
+
     /** The chat as the desk reads it: the last lines, with who said them. */
     private void rememberChat(String line) {
         if (line == null || line.trim().isEmpty()) return;
@@ -2808,16 +2819,18 @@ public final class EditorActivity extends Activity {
      * verb list and no whitelist any more - any subject, any phrasing - and a sentence that names
      * no action is answered in words with nothing running behind it.
      */
-    private void runAgent(final String order) {
+    private void runAgent(final String order, final String hint) {
         lastOrderText = order;
         chatProgressCard = null;
+        final String state = chatState.block();
         new Thread(() -> {
             ChatAgent.Turn turn = null;
             String failure = null;
             // One retry, as the desk is meant to: a single failed turn is not a failed order.
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
-                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot());
+                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot(),
+                            null, state);
                     failure = null;
                     break;
                 } catch (Throwable error) {
@@ -2831,11 +2844,15 @@ public final class EditorActivity extends Activity {
             runOnUiThread(() -> {
                 if (why != null) {
                     android.util.Log.i("WorldNewsEditor", "agent turn failed: " + why);
-                    chatAppend("مش قادر أوصل للموديل دلوقتي (" + why + "). جرّب تاني بعد شوية.");
+                    // One line, in his voice. No error text, no apology paragraph.
+                    chatAppend("مش قادر أوصل للموديل دلوقتي. جرّب تاني بعد شوية.");
                     return;
                 }
                 String line = result.getText() == null ? "" : result.getText().trim();
-                if (!line.isEmpty()) chatAppend(line);
+                if (!line.isEmpty()) {
+                    chatAppend(line);
+                    chatState.addDesk(line);
+                }
                 java.util.List<ChatAgent.Call> calls = result.getCalls();
                 android.util.Log.i("WorldNewsEditor", "agent turn: calls=" + calls.size()
                         + " text=" + (line.isEmpty() ? "-" : line));
@@ -2844,12 +2861,14 @@ public final class EditorActivity extends Activity {
                     // happens: the writer takes the order and the chain runs, and the chat says so.
                     // A chat that talks about the video instead of making it is the failure he
                     // keeps reporting.
-                    if (namesAction(order)) {
+                    // The desk answered in words. A sentence that plainly orders work - a kind
+                    // and a verb - still runs that kind, so a chat turn never costs him the file.
+                    if (namesAction(order) && !OrderClassifier.CHAT.equals(hint)) {
                         android.util.Log.i("WorldNewsEditor",
-                                "agent turn: no calls for an action order, falling back to the writer");
-                        chatAppend("الكاتب: بدأت على طول — الطلب فيه فعل، فمش هرد بكلام.");
-                        runTool(new ChatAgent.Call("writer",
-                                java.util.Collections.singletonMap("task", order)));
+                                "agent turn: words for an order, running " + hint + " from the hint");
+                        chatState.noteTool(OrderClassifier.VIDEO.equals(hint) ? "render"
+                                : OrderClassifier.IMAGE.equals(hint) ? "artist" : "writer", order);
+                        runOrder(new ChatOrder(hint, order, 0, 0, 0, null, null));
                     }
                     return;
                 }
@@ -2867,6 +2886,7 @@ public final class EditorActivity extends Activity {
         String name = call.getName() == null ? "" : call.getName();
         java.util.Map<String, String> args = call.getArgs();
         String task = argOf(args, "task");
+        chatState.noteTool(name, task);
         Agents.Spec spec = Agents.byId(name);
         if (spec != null && !task.isEmpty()) chatAppend(spec.getLabel() + ": " + shortTask(task));
         android.util.Log.i("WorldNewsEditor", "agent call: " + name + " task=" + task
@@ -8103,6 +8123,10 @@ public final class EditorActivity extends Activity {
                     }
                 }
                 float each = total / Math.max(1, sceneCount);
+                final CardCatalog sceneCatalog = CardCatalog.get(getApplicationContext());
+                final boolean sceneBreaking = breakingFromOrder;
+                final CardTemplate sceneTemplate = templateNamedInOrder && sceneCatalog != null
+                        ? sceneCatalog.byId(CardCatalog.selectedId) : null;
                 for (int i = 0; i < sceneCount && i < images.size(); i++) {
                     final int number = i + 1;
                     runOnUiThread(() -> chatProgress("الموشن", "مشهد " + number + " من " + sceneCount,
@@ -8120,7 +8144,19 @@ public final class EditorActivity extends Activity {
                     scene.seconds = each;
                     scene.photo = decodeScenePhoto(images.get(i), renderWidth);
                     File dir = new File(work, "scene" + i);
-                    int frames = CollageRenderer.render(dir, renderWidth, renderHeight, fps, scene);
+                    int frames;
+                    if (sceneTemplate != null) {
+                        // A template the order named draws the scene: the collage stays for the
+                        // documentary order that named none.
+                        frames = TemplateSceneRenderer.render(dir, renderWidth, renderHeight, fps,
+                                each, sceneCatalog, sceneTemplate, scene.photo, scene.title,
+                                scene.line1, "", sceneBreaking, scene.credit);
+                        android.util.Log.i("WorldNewsEditor", "animated export: scene " + number
+                                + " drawn with template " + sceneTemplate.id
+                                + (sceneBreaking ? " (عاجل)" : ""));
+                    } else {
+                        frames = CollageRenderer.render(dir, renderWidth, renderHeight, fps, scene);
+                    }
                     if (scene.photo != null) scene.photo.recycle();
                     android.util.Log.i("WorldNewsEditor", "animated export: scene " + number
                             + " frames=" + frames + " seconds=" + each
