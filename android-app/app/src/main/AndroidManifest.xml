@@ -52,5 +52,13 @@
         <activity
             android:name=".PortalActivity"
             android:exported="false" />
+        <!-- Exported so the screenshot harness can open the editor with `am start -n` and drive the
+             strip with real touches. It opens on a demo plan unless a project path comes with the
+             intent, and it holds no account and no data. -->
+        <activity
+            android:name=".SceneEditorActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 </manifest>
