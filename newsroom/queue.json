@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:16:04Z",
+  "updated_at": "2026-12-29T17:16:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,9 +6810,9 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:16:04Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T17:16:08Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -6878,7 +6878,24 @@
         "word_count": 372,
         "prepared_at": "2026-12-29T17:15:59Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261229-0006.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0006.jpg",
+        "prompt": "A soccer referee whistle on a glowing green grass pitch beside a stack of paper currency and yellow cards.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 111890,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
+        "alt": "اتحاد الكرة يقلص عقوبة إيقاف معتمد جمال ويغرمه 10 آلاف جنيه",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-29T17:16:08Z"
+      },
       "publication": null,
       "events": [
         {
@@ -6904,9 +6921,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T17:16:08Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (109 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T17:16:04Z",
+      "started_at": "2026-12-29T17:16:06Z",
       "rejection": null
     }
   ],
