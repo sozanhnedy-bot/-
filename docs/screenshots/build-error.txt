@@ -1,20 +1,18 @@
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:3079: error: cannot find symbol
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 FAILURE: Build failed with an exception.
 Execution failed for task ':app:compileDebugJavaWithJavac'.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:3079: error: cannot find symbol
-> Task :app:parseReleaseLocalResources FROM-CACHE
-> Task :app:createReleaseCompatibleScreenManifests
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
 > Task :app:extractDeepLinksRelease FROM-CACHE
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:processReleaseManifestForPackage
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
@@ -27,19 +25,21 @@ Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
 > Task :app:optimizeReleaseResources
+> Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
 > Task :app:compileDebugKotlin
 > Task :app:compileReleaseKotlin
 
 > Task :app:compileDebugJavaWithJavac
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:3079: error: cannot find symbol
-        return arabicDigits(out.toString());
-               ^
-  symbol:   method arabicDigits(String)
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
+            if (!phrase.isEmpty() && isPhraseBreak(word)) break;
+                                     ^
+  symbol:   method isPhraseBreak(String)
   location: class EditorActivity
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
@@ -55,10 +55,10 @@ Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Compilation failed; see the compiler output below.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:3079: error: cannot find symbol
-          return arabicDigits(out.toString());
-                 ^
-    symbol:   method arabicDigits(String)
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6555: error: cannot find symbol
+              if (!phrase.isEmpty() && isPhraseBreak(word)) break;
+                                       ^
+    symbol:   method isPhraseBreak(String)
     location: class EditorActivity
   1 error
 
@@ -66,5 +66,5 @@ Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 26s
-66 actionable tasks: 44 executed, 22 from cache
+BUILD FAILED in 27s
+67 actionable tasks: 44 executed, 23 from cache
