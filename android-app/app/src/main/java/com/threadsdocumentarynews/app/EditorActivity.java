@@ -3071,6 +3071,20 @@ public final class EditorActivity extends Activity {
                 .append(" ثانية (").append(Math.round((used / (float) seconds) * 10f) / 10f)
                 .append(" كلمة/ثانية).\n");
         out.append("كل الحركات فوق من اللي الكولاج يعرف يعملها.\n");
+        // Arabic-Indic digits: a Latin number inside an Arabic line reorders the whole line under
+        // RTL, which put «(5.0 ث)» in front of «بيت 4» on the screen.
+        return arabicDigits(out.toString());
+    }
+
+    private static String arabicDigits(String text) {
+        if (text == null) return "";
+        StringBuilder out = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= '0' && c <= '9') out.append((char) ('\u0660' + (c - '0')));
+            else if (c == '.') out.append('\u066B');
+            else out.append(c);
+        }
         return out.toString();
     }
 
