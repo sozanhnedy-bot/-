@@ -2939,7 +2939,8 @@ public final class EditorActivity extends Activity {
                         : topic + " — زاوية تانية عن الموضوع، من غير تكرار للسطور اللي قبله";
                 try {
                     for (String line : scriptLines(ChatRouter.script(getApplicationContext(), ask))) {
-                        if (!lines.contains(line)) lines.add(line);
+                        String repaired = repairSplitWords(line);
+                        if (!repaired.isEmpty() && !lines.contains(repaired)) lines.add(repaired);
                     }
                     failure = null;
                 } catch (Throwable error) {
@@ -2971,6 +2972,30 @@ public final class EditorActivity extends Activity {
                 if (card != null && !card.isEmpty()) addScriptCard(card);
             });
         }).start();
+    }
+
+    /**
+     * The model sometimes returns a prefix letter as its own word («ب صرية» instead of «بصرية»).
+     * A single letter that is only ever a prefix is joined back to the word after it, so the script
+     * does not carry a broken word onto the screen.
+     */
+    private static String repairSplitWords(String line) {
+        if (line == null) return "";
+        String[] words = line.trim().split("\\s+");
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            boolean prefix = word.length() == 1 && "بلكفو".indexOf(word.charAt(0)) >= 0;
+            if (prefix && i + 1 < words.length) {
+                if (out.length() > 0) out.append(' ');
+                out.append(word).append(words[i + 1]);
+                i++;
+                continue;
+            }
+            if (out.length() > 0) out.append(' ');
+            out.append(word);
+        }
+        return out.toString();
     }
 
     /** The subject alone: the order's words about the script itself come off. */
@@ -3161,7 +3186,26 @@ public final class EditorActivity extends Activity {
         for (String clause : clauses) {
             int words = wordCount(clause);
             if (out.length() == 0) {
-                if (words > budget) return trimWords(clause, budget) + ".";
+                if (words > budget) {
+                    String cut = trimWords(clause, budget);
+                    String[] pieces = cut.split("\\s+");
+                    String[] particles = {"من", "في", "إلى", "على", "عن", "لأكثر", "مع", "أن", "إن"};
+                    int keep = pieces.length;
+                    while (keep > 3) {
+                        boolean particle = false;
+                        for (String particleWord : particles) {
+                            if (pieces[keep - 1].equals(particleWord)) { particle = true; break; }
+                        }
+                        if (!particle) break;
+                        keep--;
+                    }
+                    StringBuilder trimmed = new StringBuilder();
+                    for (int k = 0; k < keep; k++) {
+                        if (trimmed.length() > 0) trimmed.append(' ');
+                        trimmed.append(pieces[k]);
+                    }
+                    return trimmed + ".";
+                }
                 out.append(clause);
             } else if (wordCount(out.toString()) + words <= budget) {
                 out.append("، ").append(clause);
