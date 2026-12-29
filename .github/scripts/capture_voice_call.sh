@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 5: one answer spoken per turn, and the keyboard stays down in a call.
 # Run 4: a working line («بكتب البوست…») is not the answer the call speaks.
 # Run 3: the call speaks the order's answer, not the line it prints while working.
 # Run 2: the call's delays run on the main looper, not on a view that does not exist here.
