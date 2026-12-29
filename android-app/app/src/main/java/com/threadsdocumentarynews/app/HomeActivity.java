@@ -365,6 +365,7 @@ public class HomeActivity extends Activity {
                 {"\u25D0", "تأثيرات ودمج", "تأثيرات"},
                 {"\u266A", "صوتيات", "صوتيات"},
                 {"\u2699", "إعدادات الفيديو", "ضبط"},
+                {"\u2726", "مكتبة Skills", "مهارات"},
         };
 
         LinearLayout grid = new LinearLayout(this);
@@ -381,6 +382,8 @@ public class HomeActivity extends Activity {
                         openRadar();
                     } else if ("بوابة".equals(section)) {
                         openPortal();
+                    } else if ("مهارات".equals(section)) {
+                        startActivity(new Intent(this, SkillLibraryActivity.class));
                     } else {
                         openEditor(section);
                     }

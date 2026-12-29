@@ -221,6 +221,8 @@ public final class EditorActivity extends Activity {
     /** The last skill the desk loaded, so the agent that runs next works from it. */
     private String loadedSkillName = "";
     private String loadedSkillBody = "";
+    /** A library selection is pinned for the next chat send only. */
+    private String pendingSkillId;
     /** True on the turn where the desk asked for a video, so the chain runs once and not twice. */
     private boolean videoTurn;
     /** The sentence the desk is answering, so a tool call with an empty task still has a subject. */
@@ -332,11 +334,17 @@ public final class EditorActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         setTitle("مشروعي - تريند وثائقي");
         chatOnly = getIntent() != null && getIntent().getBooleanExtra("chatOnly", false);
+        pendingSkillId = getIntent() == null ? null : getIntent().getStringExtra("skillsInitialSkillId");
         android.util.Log.i("WorldNewsEditor", "editor extras: chatOnly=" + chatOnly
                 + " section=" + (getIntent() == null ? null : getIntent().getStringExtra("section"))
                 + " order=" + (getIntent() == null ? null : getIntent().getStringExtra("order")));
         adoptPendingTemplate();
         buildUi();
+        String skillsInitialOrder = getIntent() == null ? null : getIntent().getStringExtra("skillsInitialOrder");
+        if (skillsInitialOrder != null && !skillsInitialOrder.trim().isEmpty() && chatFieldRef != null) {
+            chatFieldRef.setText(skillsInitialOrder.trim());
+            chatFieldRef.requestFocus();
+        }
         if (!chatOnly) adoptPendingChatImages();
         android.util.Log.i("WorldNewsEditor", "build info: " + buildInfoLine());
     }
@@ -2551,6 +2559,12 @@ public final class EditorActivity extends Activity {
      * asks for nothing to be made is answered in words by the desk.
      */
     private void dispatchOrder(final String text) {
+        // A library selection belongs to this assistant turn; don't let keywords in its helper
+        // prompt divert it into the video/image/script shortcut before the selected ID is consumed.
+        if (pendingSkillId != null) {
+            runAgent(text);
+            return;
+        }
         final String kind = OrderClassifier.kind(text);
         android.util.Log.i("WorldNewsEditor", "order kind: " + kind + " text=" + text);
         if (OrderClassifier.CHAT.equals(kind)) {
@@ -2702,13 +2716,15 @@ public final class EditorActivity extends Activity {
     private void runAgent(final String order) {
         lastOrderText = order;
         chatProgressCard = null;
+        final String preferredSkillId = pendingSkillId;
+        pendingSkillId = null;
         new Thread(() -> {
             ChatAgent.Turn turn = null;
             String failure = null;
             // One retry, as the desk is meant to: a single failed turn is not a failed order.
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
-                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot());
+                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot(), preferredSkillId);
                     failure = null;
                     break;
                 } catch (Throwable error) {
@@ -9126,5 +9142,3 @@ public final class EditorActivity extends Activity {
         }
     }
                                                                   }
-
-

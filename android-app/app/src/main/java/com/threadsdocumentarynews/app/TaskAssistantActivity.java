@@ -168,6 +168,7 @@ public final class TaskAssistantActivity extends Activity {
         nav.addView(navItem("◷\nالحالة", 2), new LinearLayout.LayoutParams(0, dp(58), 1));
         nav.addView(navItem("◎\nالنشر", 3), new LinearLayout.LayoutParams(0, dp(58), 1));
         nav.addView(navItem("▷\nالفيديو", 4), new LinearLayout.LayoutParams(0, dp(58), 1));
+        nav.addView(navItem("✦\nالمهارات", 5), new LinearLayout.LayoutParams(0, dp(58), 1));
         return nav;
     }
 
@@ -176,6 +177,7 @@ public final class TaskAssistantActivity extends Activity {
         item.setGravity(Gravity.CENTER);
         item.setOnClickListener(v -> {
             if (tab == 4) startActivity(new Intent(this, VideoStudioActivity.class));
+            else if (tab == 5) startActivity(new Intent(this, SkillLibraryActivity.class));
             else showTab(tab);
         });
         return item;
