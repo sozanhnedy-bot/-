@@ -1,0 +1,52 @@
+Performing Streamed Install
+Success
+--- the order, in his words ---
+اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 6603
+WaitTime: 6609
+Complete
+in front: EditorActivity
+captured shot-post-order-1-chat.png on attempt 1 (289773 bytes)
+--- what the app said ---
+12-29 12:08:20.541  3130  3130 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 12:08:30.178  3130  3651 I WorldNewsEditor: post order: model=true chars=700 saved=post-1798546109444.md
+--- the post file the app saved ---
+newest post in the app: files/post-1798546109444.md
+pulled 1254 bytes
+--- the post ---
+مصدر الخبر: مكتوب هنا — مفيش مصدر في الأمر، والتطبيق مش بيألّف واحد.
+
+اكتشاف مقبرة أثرية جديدة بمنطقة سقارة
+
+أعلنت الجهات المعنية عن اكتشاف مقبرة أثرية جديدة في منطقة سقارة التاريخية بمحافظة الجيزة. الضبط الدقيق لمحتويات المقبرة وتاريخها يجرى العمل عليه حالياً من قبل لجان متخصصة. التفاصيل الكاملة للاكتشاف ومحتوياته تنتظر بيانات رسمية لتأكيد الفترة الزمنية بدقة، وسط ترجيحات بأن تضاف هذه القطع لسلسلة الاكتشافات الأخيرة بالمنطقة.
+
+كابشن: تفاصيل جديدة تظهر تباعاً حول الاكتشافات الأثرية في سقارة.
+
+#سقارة #آثار_مصر #اكتشاف_أثري #التاريخ_المصري #سياحة_وآثار
+
+عنوان: ٦ كلمات · نص: ٤٨ كلمة في ٣ جملة · أطول جملة ٢١ كلمة
+القاعدة: العنوان ٤–٧ كلمات، الجملة ١٢–٢٠ كلمة، ومن غير جمل الزينة (ar-news-write).
+::error::the post carries a long dash
+headline words: 6; longest sentence: 21; problems: 1
+--- the app's own last words ---
+--------- beginning of main
+12-29 12:08:17.425  3130  3130 I WorldNewsEditor: editor extras: chatOnly=false section=الشات order=اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 12:08:17.506  3130  3130 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-29 12:08:17.849  3130  3130 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-29 12:08:17.859  3130  3130 I WorldNewsEditor: build info: بصمة البناء: 6db39c8 · 2026-12-29T12:05:32Z · اتحطت: 29/12 12:08
+12-29 12:08:18.281  3130  3130 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 12:08:18.283  3130  3130 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+12-29 12:08:18.301  3130  3130 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 12:08:18.448  3130  3130 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-29 12:08:20.287  3130  3130 I WorldNewsEditor: بجهّز مقطع العيّنة…
+12-29 12:08:20.348  3130  3130 I WorldNewsEditor: sheet opened: الشات at 57146
+12-29 12:08:20.541  3130  3130 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 12:08:20.552  3130  3130 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 12:08:20.834  3130  3130 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 12:08:21.172  3130  3130 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 12:08:30.178  3130  3651 I WorldNewsEditor: post order: model=true chars=700 saved=post-1798546109444.md
+::error::the post order did not produce a post that follows the Arabic rules
