@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:09:01Z",
+  "updated_at": "2026-12-29T17:15:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6806,23 +6806,68 @@
         }
       ],
       "started_at": "2026-12-29T17:01:53Z"
+    },
+    {
+      "request_id": "NR-20261229-0006",
+      "created_at": "2026-12-29T17:15:34Z",
+      "updated_at": "2026-12-29T17:15:34Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "معتمد جمال",
+        "primary_url": "https://www.yallakora.com/egyptian-league/3031/news/580107/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%A9-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6-%D8%B9%D9%82%D9%88%D8%A8%D8%A9-%D9%85%D8%B9%D8%AA%D9%85%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9",
+        "primary_source": "يلاكورة",
+        "category": "arab",
+        "published_at": "2026-12-29T17:00:00Z",
+        "sources": [
+          {
+            "name": "يلاكورة",
+            "url": "https://www.yallakora.com/egyptian-league/3031/news/580107/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%A9-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6-%D8%B9%D9%82%D9%88%D8%A8%D8%A9-%D9%85%D8%B9%D8%AA%D9%85%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9",
+            "summary": "رسميًا.. اتحاد الكرة يعلن تخفيض عقوبة معتمد جمال لمباراة واحدة",
+            "published_at": "2026-12-29T17:00:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D9%86%D9%88%D8%B1-%D8%A7%D9%84%D8%AF%D9%8A%D9%86-%D8%B7%D8%B1%D8%AF-%D9%85%D8%B9%D8%AA%D9%85%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D8%A7%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%B7%D9%84%D8%A7%D8%A6%D8%B9-%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%AA%D8%B3%D8%B1%D8%B9/7672432",
+            "summary": "إبراهيم نور الدين: طرد معتمد جمال امام الطلائع \"قرار متسرع\".",
+            "published_at": "2026-12-29T17:00:00Z"
+          },
+          {
+            "name": "صدى البلد",
+            "url": "https://www.elbalad.news/7236399",
+            "summary": "لجنة التظلمات تصدر قرارها بشأن التظلم المقدم من الكابتن معتمد جمال",
+            "published_at": "2026-12-29T17:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "معتمد جمال",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-29T17:00:00Z"
+        },
+        "picked_at": "2026-12-29T17:15:34Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T17:15:34Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «معتمد جمال» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T17:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T16:38:36Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261228-0007 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261228-0007"
-    },
-    {
-      "at": "2026-12-28T16:38:38Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261228-0007 (المرحلة publisher).",
-      "request_id": "NR-20261228-0007"
-    },
     {
       "at": "2026-12-28T16:38:43Z",
       "robot": "publisher",
@@ -8163,6 +8208,19 @@
       "status": "needs_review",
       "reason_ar": "NR-20261229-0005 خرج من السكة: معاينة مباراة — فئة مستبعدة.",
       "request_id": "NR-20261229-0005"
+    },
+    {
+      "at": "2026-12-29T17:15:30Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T17:15:34Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0006: الرادار طلب خبرًا من ترند «معتمد جمال» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T17:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0006"
     }
   ]
 }
