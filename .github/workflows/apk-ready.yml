@@ -1,0 +1,208 @@
+name: 1.8.8 ready to publish
+
+# A complete signed release build, kept as an artifact and published nowhere. The release itself is
+# Main's call: this workflow only proves the build is green, signed with the real key, and named
+# 1.8.8, so that the publish step is one click when he says go.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apk-ready.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  templates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      # ffmpeg is what turns the exported mp4 into a frame: the proof for the stock credit is a
+      # picture pulled out of the file, and the runner image does not ship ffmpeg.
+      - name: Install ffmpeg for pulling frames out of the exports
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
+
+      # The version and the App Check artifact are checked before anything is compiled: a stale
+      # staged copy of build.gradle once reverted both, which fails the release build outright and
+      # would publish a build labelled with an older version.
+      - name: Guard the version and the App Check artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/guard-version.sh android-app/app/build.gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK the emulator will run
+        working-directory: android-app
+        env:
+          # The signing key lives in the repository secrets and nowhere else. It used to sit in the
+          # tree with its passwords written as literals in build.gradle, which published the private
+          # key; that file is gone and this is the only way a build gets signed now.
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_FILE: ${{ github.workspace }}/release-signing.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "::error::KEYSTORE_BASE64 is not set; refusing to build an APK that cannot be shipped"
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          echo "signing key written: $(wc -c < "$KEYSTORE_FILE") bytes"
+          # The commit and the build time go into the APK itself. versionName does not move between
+          # builds, so without this neither he nor we can tell which build is on his phone.
+          mkdir -p app/src/main/assets
+          printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > app/src/main/assets/build-info.txt
+          echo "build stamp: $(cat app/src/main/assets/build-info.txt | tr '\n' ' ')"
+          # The gradle output is kept when the build fails and published with the shots: a failed
+          # build used to say only "exit code 1", which cost a run to diagnose every time.
+          set +e
+          # testDebugUnitTest runs the rules that do not need an emulator: the strip title among
+          # them, since the free image quota can be gone while the title still has to be right.
+          ./gradlew --no-daemon assembleDebug assembleRelease testDebugUnitTest 2>&1 | tee /tmp/gradle-build.log
+          BUILD_STATUS=${PIPESTATUS[0]}
+          set -e
+          if [ "$BUILD_STATUS" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/docs/screenshots"
+            grep -E "error:|e: |FAILURE|Execution failed|Could not" /tmp/gradle-build.log | tail -60 \
+              > "$GITHUB_WORKSPACE/docs/screenshots/build-error.txt" || true
+            tail -60 /tmp/gradle-build.log >> "$GITHUB_WORKSPACE/docs/screenshots/build-error.txt" || true
+            echo "::error::the gradle build failed; the last lines are in docs/screenshots/build-error.txt"
+            exit "$BUILD_STATUS"
+          fi
+          DEBUG_APK=app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$DEBUG_APK"
+          test -f "$RELEASE_APK"
+          # The certificate the key in the secret actually carries. The APK must match THIS
+          # fingerprint: "not CN=Android Debug" was satisfied by a debug build signed with a private
+          # key, which is what shipped for weeks - a private signature does not turn debug mode off.
+          EXPECTED=$("$JAVA_HOME/bin/keytool" -list -v -keystore "$KEYSTORE_FILE" \
+            -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
+            | grep -m1 'SHA256:' | sed 's/.*SHA256: //' | tr -d ':' | tr 'A-F' 'a-f')
+          echo "expected certificate sha256: $EXPECTED"
+          test -n "$EXPECTED" || { echo "::error::could not read the certificate from the keystore"; exit 1; }
+          for APK in "$DEBUG_APK" "$RELEASE_APK"; do
+            ACTUAL=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" \
+              | grep -m1 -i 'SHA-256 digest' | sed 's/.*: //' | tr -d ':' | tr 'A-F' 'a-f')
+            echo "$APK certificate sha256: $ACTUAL"
+            if [ "$ACTUAL" != "$EXPECTED" ]; then
+              echo "::error::$APK is not signed with the key in the secret"
+              exit 1
+            fi
+          done
+          echo "--- the published build must not be debuggable, and must not carry the harness door ---"
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$RELEASE_APK" | grep -q 'application-debuggable'; then
+            echo "::error::the release APK is marked debuggable"
+            exit 1
+          fi
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$DEBUG_APK" | grep -q 'application-debuggable'; then
+            echo "debug APK is debuggable, as expected (emulator only, never published)"
+          else
+            echo "::error::the debug APK is not debuggable; the harness door would not work"
+            exit 1
+          fi
+          for marker in worldnews_harness harness-order.txt "harness image order"; do
+            if unzip -p "$RELEASE_APK" 'classes*.dex' | grep -q "$marker"; then
+              echo "::error::the release APK still contains the harness hook: $marker"
+              exit 1
+            fi
+          done
+          echo "release APK carries no harness hook"
+
+      # Nothing is published from here any more. This workflow used to push the release APK to a
+      # fixed tag, `apk-latest`, under a fixed file name - and a fixed name is exactly what let an
+      # old download in his Downloads folder keep installing an old build. Every version is published
+      # by android-apk.yml with its version in the file name, and apk-latest carries only a pointer.
+
+      - name: Keep the debug APK as a build artifact, never published
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
+
+      - name: Check the version, the signature and that nothing debug-only is inside
+        working-directory: android-app
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          DEBUG_APK=app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_APK=app/build/outputs/apk/release/app-release.apk
+          test -f "$DEBUG_APK"; test -f "$RELEASE_APK"
+          EXPECTED=$("$JAVA_HOME/bin/keytool" -list -v -keystore "$GITHUB_WORKSPACE/release-signing.jks" \
+            -alias "$KEY_ALIAS" -storepass "$KEYSTORE_PASSWORD" 2>/dev/null \
+            | grep -m1 'SHA256:' | sed 's/.*SHA256: //' | tr -d ':' | tr 'A-F' 'a-f')
+          ACTUAL=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$RELEASE_APK" \
+            | grep -m1 -i 'SHA-256 digest' | sed 's/.*: //' | tr -d ':' | tr 'A-F' 'a-f')
+          echo "certificate: expected $EXPECTED actual $ACTUAL"
+          test "$EXPECTED" = "$ACTUAL" || { echo "::error::the release APK is not signed with the key in the secret"; exit 1; }
+          if "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$RELEASE_APK" | grep -q 'application-debuggable'; then
+            echo "::error::the release APK is marked debuggable"; exit 1
+          fi
+          for marker in worldnews_harness harness-order.txt "harness image order"; do
+            if unzip -p "$RELEASE_APK" 'classes*.dex' | grep -q "$marker"; then
+              echo "::error::the release APK still contains the harness hook: $marker"; exit 1
+            fi
+          done
+          NAME=$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$RELEASE_APK" \
+            | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)
+          CODE=$("$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$RELEASE_APK" \
+            | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" | head -1)
+          echo "release APK: $NAME ($CODE), $(wc -c < "$RELEASE_APK") bytes"
+          test "$NAME" = "1.8.8" || { echo "::error::the release APK is $NAME, not 1.8.8"; exit 1; }
+          cp "$RELEASE_APK" "$GITHUB_WORKSPACE/world-news-$NAME.apk"
+
+      - name: Keep the signed release APK, published nowhere
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-news-1.8.8-release-apk
+          path: world-news-1.8.8.apk
+          retention-days: 30
+          if-no-files-found: error
