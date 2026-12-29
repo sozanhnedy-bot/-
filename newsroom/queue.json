@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:46:14Z",
+  "updated_at": "2026-12-29T22:07:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7602,13 +7602,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T08:32:27Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T08:32:29Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -8935,6 +8928,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] آخر نشر قبل 0.4 ساعة والحد 1، فمفيش طلب جديد · [main 94c988a] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-29T22:07:39Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 6 دقيقة."
     }
   ]
 }
