@@ -1,0 +1,63 @@
+name: Apply the chat source files
+
+# Writes only source files. The two workflow files are uploaded from the browser instead: a push
+# made with the workflow token may not create or change files under .github/workflows, which is why
+# the earlier apply runs wrote the files and then failed at the push.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write, commit and push until it lands
+        run: |
+          set -uo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          TEST=android-app/app/src/test/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          P=data/chatv3
+          write_all() {
+            base64 -d $P/ChatState.java.b64 > "$MAIN/ChatState.java"
+            base64 -d $P/ChatAgent.kt.b64 > "$MAIN/ChatAgent.kt"
+            base64 -d $P/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+            base64 -d $P/TemplateSceneRenderer.java.b64 > "$MAIN/TemplateSceneRenderer.java"
+            base64 -d $P/HarnessDoor.java.b64 > "$DEBUG/HarnessDoor.java"
+            base64 -d $P/ChatStateTest.java.b64 > "$TEST/ChatStateTest.java"
+          }
+          git config user.name "chat-rewrite"
+          git config user.email "actions@github.com"
+          for attempt in $(seq 1 8); do
+            echo "--- attempt $attempt ---"
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            write_all || { echo "::error::payload missing"; exit 1; }
+            grep -q 'runAgent(text, hint)' "$MAIN/EditorActivity.java" || { echo "::error::the chat rewrite did not land"; exit 1; }
+            test -s "$MAIN/ChatState.java"
+            test -s "$MAIN/TemplateSceneRenderer.java"
+            git add -A
+            git commit -m "Chat: the desk decides, the thread is remembered, the template is drawn" >/dev/null || true
+            if git push origin HEAD:skills-auto; then
+              echo "pushed on attempt $attempt"
+              git log --oneline -1
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::could not push after eight attempts"
+          exit 1
