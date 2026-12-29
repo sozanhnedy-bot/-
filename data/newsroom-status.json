@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T09:17:31Z",
+  "generated_at": "2026-12-29T09:36:21Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 1 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 3,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 24,
@@ -509,6 +509,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مصادر غير كافية للكتابة: المحتوى المتاح قصير ولا يكفي لبناء تقرير بالحد الأدنى المطلوب 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
+    },
+    {
+      "request_id": "NR-20261229-0003",
+      "state": "queued",
+      "stage": "writer",
+      "title": "31 ديسمبر",
+      "trend": {
+        "title": "31 ديسمبر",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-29T09:20:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «صدى البلد» (تشابه 15%) بعد 3 جولات تصحيح: «ولا تقتصر المناسبات الرسمية لشهر يناير على عيد الميلاد، إذ يشهد الشهر أيضًا عطلة». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
