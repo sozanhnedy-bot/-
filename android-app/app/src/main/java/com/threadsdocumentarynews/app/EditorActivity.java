@@ -1914,6 +1914,8 @@ public final class EditorActivity extends Activity {
     private boolean callActive;
     private android.speech.tts.TextToSpeech callVoice;
     private String lastAnswerText = "";
+    private String callAnswerBefore = "";
+    private long callAnswerDeadline;
     private final java.util.ArrayDeque<String> callScript = new java.util.ArrayDeque<>();
 
     /**
@@ -2105,8 +2107,28 @@ public final class EditorActivity extends Activity {
             return;
         }
         if (chatFieldRef != null) chatFieldRef.setText(text);
+        if (callActive) {
+            // The call answers with the order's result, not with the «بجيب…» line it prints on the
+            // way: the answer is the first new line that lands after this turn, and the call keeps
+            // listening once it has said it. A slow order gets forty-five seconds.
+            callAnswerBefore = lastAnswerText;
+            callAnswerDeadline = System.currentTimeMillis() + 45000L;
+        }
         routeChat(text);
-        if (callActive) later(this::continueVoiceCall, 2500);
+        if (callActive) later(this::awaitCallAnswer, 900);
+    }
+
+    /** Waits for the order's own answer, then speaks it and listens again. */
+    private void awaitCallAnswer() {
+        if (!callActive) return;
+        boolean arrived = !lastAnswerText.equals(callAnswerBefore);
+        boolean timedOut = System.currentTimeMillis() > callAnswerDeadline;
+        if (!arrived && !timedOut) {
+            later(this::awaitCallAnswer, 900);
+            return;
+        }
+        android.util.Log.i("WorldNewsEditor", "voice call: answer ready arrived=" + arrived);
+        continueVoiceCall();
     }
 
     /** Every recogniser error says what happened, in Arabic, and points at the field. */
