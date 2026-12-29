@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:31:29Z",
+  "updated_at": "2026-12-29T18:36:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7060,9 +7060,9 @@
     {
       "request_id": "NR-20261229-0007",
       "created_at": "2026-12-29T18:30:11Z",
-      "updated_at": "2026-12-29T18:31:29Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-29T18:36:55Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -7144,9 +7144,28 @@
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-29T18:31:17Z"
+        "generated_at": "2026-12-29T18:31:17Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "checks": {
+            "local_fallback": true
+          },
+          "checked_at": "2026-12-29T18:36:53Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0007.jpg",
+          "script": "scripts/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "7306929294231824200",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-29T20:36:54+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0007.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-29T18:30:11Z",
@@ -7195,20 +7214,27 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-29T18:36:55Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html"
         }
       ],
-      "started_at": "2026-12-29T18:31:29Z",
-      "rejection": null
+      "started_at": "2026-12-29T18:31:31Z",
+      "rejection": null,
+      "blog_check": {
+        "checked_at": "2026-12-29T18:36:54Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.44,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T06:53:34Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T06:53:37Z",
       "robot": "writer",
@@ -8550,6 +8576,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261229-0007 (المرحلة publisher).",
+      "request_id": "NR-20261229-0007"
+    },
+    {
+      "at": "2026-12-29T18:36:55Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261229-0007 على البلوجر.",
       "request_id": "NR-20261229-0007"
     }
   ]
