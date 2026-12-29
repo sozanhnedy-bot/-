@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-29T23:13+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html
-تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 27 من 30 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-29T21:57:38Z
+آخر تحديث: 2026-12-29T22:15:21Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
+queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
 اترمى لنقص مصادر: 3
 محتاج مراجعة بشرية (رفض متكرر): 1
-إجمالي الشغلانات: 35 · منشورة: 30
+إجمالي الشغلانات: 36 · منشورة: 30
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261227-0002 | failed | writer | نائب أمير منطقة الرياض (#7) | متابعة رسمية لتداعيات الاعتداءات الحوثية في الرياض وتعزيزات إقليمية | — | — | أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم ال |
 | NR-20261227-0003 | done | done | درجة حرارة (#1) | مصر تستعد لموجة شديدة البرودة وانخفاض تدريجي في الحرارة يصل إلى 6 درجا | https://ain-alkhabar-news.blogspot.com/2026/12/6.html | مقبولة | — |
 | NR-20261227-0004 | done | done | القلابات (#1) | تصعيد عسكري على حدود السودان وإثيوبيا ومطالبات دولية بوقف فوري لإطلاق  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_611.html | مقبولة | — |
 | NR-20261227-0005 | done | done | dane paterson (#3) | مواجهة حاسمة في اختبار الكريكيت بين جنوب إفريقيا وإنجلترا بمعقل سنتوري | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_790.html | مقبولة | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insuff
 | NR-20261229-0007 | done | done | modern sport vs al masry (#1) | تشكيلات الفرق ومواجهات الدوري المصري الممتاز | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html | مقبولة | — |
 | NR-20261229-0008 | done | done | everton vs man city (#2) | مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html | مقبولة | — |
 | NR-20261229-0009 | done | done | مطار القاهرة الدولي (#2) | تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html | مقبولة | — |
+| NR-20261229-0010 | queued | writer | اعراض متحور كورونا الجديد (#1) | اعراض متحور كورونا الجديد | — | — | الكاتب لسه قريب من صياغة «عكاظ» (تشابه 17%) بعد 3 جولات تصحيح: «أشار و |
 
 ## محتاج مراجعة
 
