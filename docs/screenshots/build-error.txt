@@ -1,27 +1,15 @@
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:180: error: cannot find symbol
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:351: error: method clamp in class CollageRenderer cannot be applied to given types;
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:352: error: method clamp in class CollageRenderer cannot be applied to given types;
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 FAILURE: Build failed with an exception.
 Execution failed for task ':app:compileReleaseJavaWithJavac'.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:180: error: cannot find symbol
-> Task :app:parseReleaseLocalResources FROM-CACHE
-> Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest FROM-CACHE
-> Task :app:processReleaseManifest FROM-CACHE
-> Task :app:processReleaseManifestForPackage FROM-CACHE
-> Task :app:processReleaseResources FROM-CACHE
-> Task :app:javaPreCompileRelease FROM-CACHE
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:351: error: method clamp in class CollageRenderer cannot be applied to given types;
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:352: error: method clamp in class CollageRenderer cannot be applied to given types;
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
@@ -36,14 +24,21 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Task :app:compileDebugKotlin
 
 > Task :app:compileReleaseJavaWithJavac
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:180: error: cannot find symbol
-                    box.bottom - border, rng, tear * 0.8f));
-                                              ^
-  symbol:   variable tear
-  location: class CollageRenderer
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:351: error: method clamp in class CollageRenderer cannot be applied to given types;
+        cx = clamp(cx, left + rx + margin, right - rx - margin);
+             ^
+  required: float
+  found:    float,float,float
+  reason: actual and formal argument lists differ in length
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:352: error: method clamp in class CollageRenderer cannot be applied to given types;
+        cy = clamp(cy, top + ry + margin, bottom - ry - margin);
+             ^
+  required: float
+  found:    float,float,float
+  reason: actual and formal argument lists differ in length
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-1 error
+2 errors
 
 > Task :app:compileReleaseJavaWithJavac FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
@@ -55,16 +50,23 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Compilation failed; see the compiler output below.
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:180: error: cannot find symbol
-                      box.bottom - border, rng, tear * 0.8f));
-                                                ^
-    symbol:   variable tear
-    location: class CollageRenderer
-  1 error
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:351: error: method clamp in class CollageRenderer cannot be applied to given types;
+          cx = clamp(cx, left + rx + margin, right - rx - margin);
+               ^
+    required: float
+    found:    float,float,float
+    reason: actual and formal argument lists differ in length
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/CollageRenderer.java:352: error: method clamp in class CollageRenderer cannot be applied to given types;
+          cy = clamp(cy, top + ry + margin, bottom - ry - margin);
+               ^
+    required: float
+    found:    float,float,float
+    reason: actual and formal argument lists differ in length
+  2 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 27s
+BUILD FAILED in 23s
 66 actionable tasks: 35 executed, 31 from cache
