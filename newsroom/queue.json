@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:31:25Z",
+  "updated_at": "2026-12-29T18:31:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7197,12 +7197,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:30:46Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-29T06:53:30Z",
       "robot": "writer",
       "status": "step_start",
@@ -8543,6 +8537,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): أقيمت، تشكيله، فريقي، تنافسا، الطامحة، مراكزها",
+      "request_id": "NR-20261229-0007"
+    },
+    {
+      "at": "2026-12-29T18:31:28Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261229-0007 في 3 ثانية (كود 0).",
       "request_id": "NR-20261229-0007"
     }
   ]
