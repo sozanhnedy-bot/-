@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:54:30Z",
+  "updated_at": "2026-12-29T01:54:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5623,12 +5623,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T21:54:41Z",
-      "robot": "coordinator",
-      "status": "beat_start",
-      "reason_ar": "النبضة 3 بدأت في الجولة الطويلة."
-    },
-    {
       "at": "2026-12-27T21:54:42Z",
       "robot": "writer",
       "status": "step_start",
@@ -6955,6 +6949,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T01:54:32Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261228-0008 في 22 ثانية (كود 0).",
       "request_id": "NR-20261228-0008"
     }
   ]
