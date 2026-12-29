@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:54:22Z",
+  "updated_at": "2026-12-29T06:54:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5789,9 +5789,9 @@
     {
       "request_id": "NR-20261229-0001",
       "created_at": "2026-12-29T04:12:44Z",
-      "updated_at": "2026-12-29T06:54:22Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T06:54:28Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 2,
         "writer": 2
@@ -5863,20 +5863,20 @@
       "image": {
         "path": "assets/news-images/commons-nr-20261229-0001.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261229-0001.jpg",
-        "prompt": "Bright golden coins and metallic scales resting on a wooden desk bathed in sharp morning sunlight.",
+        "prompt": "Glowing gold coins resting beside a sharp metal scale under bright daylight in a bustling market",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
         "bytes": 90250,
         "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
         "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
-        "alt": "تراجع أسعار الذهب في مصر وسط ترقب الأسواق لتوجهات الاحتياطي الفيدرالي",
+        "alt": "استقرار أسعار الذهب في مصر مع ترقب الأسواق لقرارات الفيدرالي الأمريكي",
         "rights": "commons",
         "licence": "CC BY-SA 3.0",
         "artist": "Nacaru",
         "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
         "has_burned_text": false,
-        "generated_at": "2026-12-29T06:28:40Z"
+        "generated_at": "2026-12-29T06:54:28Z"
       },
       "publication": null,
       "events": [
@@ -6023,9 +6023,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:54:28Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (88 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T06:54:22Z"
+      "started_at": "2026-12-29T06:54:24Z"
     }
   ],
   "log": [
