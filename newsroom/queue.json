@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:32:16Z",
+  "updated_at": "2026-12-29T22:34:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7705,13 +7705,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T09:35:50Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261229-0003: الرادار طلب خبرًا من ترند «31 ديسمبر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T09:20:00Z) من 3 مصادر.",
-      "request_id": "NR-20261229-0003"
-    },
-    {
       "at": "2026-12-29T09:35:53Z",
       "robot": "radar",
       "status": "step_end",
@@ -9039,6 +9032,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261229-0010 في 14 ثانية (كود 1).",
       "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:34:53Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 2 — الموضوع «بيزيرا» اترمى."
     }
   ]
 }
