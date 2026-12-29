@@ -871,7 +871,9 @@ def build_update(
     if candidates and not limit:
         warnings.append("بلغ الحد اليومي لنشر الأخبار؛ ستُحفظ البيانات الحالية حتى اليوم التالي.")
     additions: list[dict] = []
+    attempted = 0
     for item in candidates[:limit]:
+        attempted += 1
         try:
             if not _has_substantive_source_text(item):
                 summary = RSS_NO_DETAILS
@@ -880,8 +882,10 @@ def build_update(
                 if not _is_substantive_copy(summary, item.get("title", ""), item.get("source_name", "")):
                     summary = RSS_NO_DETAILS
         except Exception as exc:
-            warnings.append(f"تعذر تلخيص خبر: {type(exc).__name__}")
-            continue
+            # العنصر ما يضيعش: يتحفظ بإشعار المصدر، والسبب يتكتب بنصه عشان يتشخص.
+            warnings.append(f"تعذر تلخيص خبر ({type(exc).__name__}): {str(exc)[:300]} — "
+                            "اتحفظ بإشعار المصدر بدل ما يترمي.")
+            summary = RSS_NO_DETAILS
         if not summary:
             continue
         item_summary_type = "source_notice" if summary == RSS_NO_DETAILS else summary_type
@@ -902,6 +906,9 @@ def build_update(
             "summary_date": today,
         })
 
+    if attempted and not additions:
+        warnings.append(f"جولة بلا إضافة: {attempted} محاولة و0 عنصر محفوظ "
+                        f"(حد التشغيل {limit}، مرشحون {len(candidates)}).")
     if not additions:
         updated_at = now_text if changed_metadata else (existing.get("updated_at") if isinstance(existing, dict) else None)
         return {"schema_version": 1, "updated_at": updated_at, "items": existing_items[:max_stored_items]}, changed_metadata, warnings
@@ -1052,7 +1059,8 @@ def main() -> int:
                 summary = summarize_news(client, item, model)
             except Exception as exc:  # quota, network, provider error
                 ai_failures += 1
-                print(f"[AI] summary failed: {type(exc).__name__}; falling back to a source notice", file=sys.stderr)
+                print(f"[AI] summary failed: {type(exc).__name__}: {str(exc)[:300]} "
+                      f"(model={model}); falling back to a source notice", file=sys.stderr)
                 return RSS_NO_DETAILS
             ai_failures = 0
             return summary
@@ -1121,12 +1129,17 @@ def main() -> int:
         print(f"Updated {repaired_images} image records (removed generic placeholders and backfilled publisher images).")
     for warning in warnings:
         print(warning, file=sys.stderr)
+    empty_round = any(str(w).startswith("جولة بلا إضافة") for w in warnings)
     if not changed:
         print("No new RSS items; the existing news data is unchanged.")
-        return 0
+        return 1 if empty_round else 0
 
     LOCAL_NEWS_PATH.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated local news data with {len(news['items'])} items ({summary_type}).")
+    if empty_round:
+        print("جولة بلا إضافة: المحاولة اتمت ومافيش عنصر جديد — التشغيل بيتحسب فاشل عشان يبان.",
+              file=sys.stderr)
+        return 1
     return 0
 
 
