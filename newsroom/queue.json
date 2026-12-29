@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:32:00Z",
+  "updated_at": "2026-12-29T22:32:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7602,14 +7602,14 @@
     {
       "request_id": "NR-20261229-0010",
       "created_at": "2026-12-29T22:14:48Z",
-      "updated_at": "2026-12-29T22:32:00Z",
-      "state": "running",
+      "updated_at": "2026-12-29T22:32:16Z",
+      "state": "needs_review",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-29T22:18:59Z",
-      "last_error_ar": "المقال 263 كلمة وأقل من الحد 300، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "المقال 280 كلمة وأقل من الحد 300، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
         "title": "اعراض متحور كورونا الجديد",
         "primary_url": "https://www.okaz.com.sa/variety/na/2283394",
@@ -7687,41 +7687,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-29T22:32:16Z",
+          "robot": "writer",
+          "state": "needs_review",
+          "reason_ar": "المقال 280 كلمة وأقل من الحد 300، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
         }
       ],
-      "started_at": "2026-12-29T22:32:00Z",
+      "started_at": "2026-12-29T22:32:02Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
+        "count": 2
       }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T09:06:14Z",
-      "robot": "coordinator",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
-    {
-      "at": "2026-12-29T09:27:32Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
-    },
-    {
-      "at": "2026-12-29T09:27:35Z",
-      "robot": "coordinator",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
-    {
-      "at": "2026-12-29T09:35:47Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
     {
       "at": "2026-12-29T09:35:50Z",
       "robot": "radar",
@@ -9028,6 +9010,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261229-0010 (المرحلة writer).",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:32:04Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 403)",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:32:11Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 10 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:32:11Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-29T22:32:16Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261229-0010 في 14 ثانية (كود 1).",
       "request_id": "NR-20261229-0010"
     }
   ]
