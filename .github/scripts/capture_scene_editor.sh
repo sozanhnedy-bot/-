@@ -94,6 +94,12 @@ if [ -z "${CARD_COUNT:-}" ] || [ "${CARD_COUNT:-0}" -lt 3 ]; then
   echo "::error::the strip did not report its cards; the editor never laid out"
   exit 1
 fi
+geom() {
+  adb logcat -d -s WorldNewsEditor | grep -E "editor geometry|editor card" | python3 /tmp/geom.py > /tmp/geom.env || true
+  # shellcheck disable=SC1091
+  source /tmp/geom.env 2>/dev/null || true
+}
+
 MID_Y=$(( (CARD0_TOP + CARD0_BOT) / 2 ))
 echo "strip mid line y=$MID_Y, cards=$CARD_COUNT"
 
@@ -126,8 +132,16 @@ echo "trim log: ${TRIMMED:-none}"
 if [ -z "$TRIMMED" ]; then echo "::error::the trim did not change a scene"; FAILED=1; fi
 
 # ---- 4) throw the selected scene away ----
+# The trim shrank the first card, so every card after it moved: the coordinates from before the
+# trim pointed at a different scene. Re-read them, and select the card again first.
+geom
+echo "after the trim: card0 left=$CARD0_L right=$CARD0_R seconds=$CARD0_SEC"
+adb shell input tap "$CARD0_CX" "$MID_Y"
+sleep 1
+geom
 CROSS_X=$(( CARD0_R - 38 ))
 CROSS_Y=$(( CARD0_TOP + 38 ))
+echo "cross at $CROSS_X,$CROSS_Y on card 0 (left=$CARD0_L right=$CARD0_R)"
 adb shell input tap "$CROSS_X" "$CROSS_Y"
 sleep 2
 shoot shot-scene-editor-5-delete.png || FAILED=1
