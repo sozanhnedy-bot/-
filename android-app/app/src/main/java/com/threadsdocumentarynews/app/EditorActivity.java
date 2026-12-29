@@ -557,6 +557,18 @@ public final class EditorActivity extends Activity {
                 {"سكريبت", "اكتب سكريبت عن "},
                 {"بوست", "اكتب بوست عن "}
         };
+        TextView callChip = new TextView(this);
+        callChip.setText("مكالمة");
+        callChip.setTextColor(WHITE);
+        callChip.setTextSize(13);
+        callChip.setGravity(Gravity.CENTER);
+        callChip.setBackground(round(INERT, 16));
+        callChip.setPadding(dp(12), dp(7), dp(12), dp(7));
+        callChip.setContentDescription("ابدأ مكالمة صوتية");
+        callChip.setOnClickListener(v -> startVoiceCall());
+        LinearLayout.LayoutParams callParams = new LinearLayout.LayoutParams(-2, -2);
+        callParams.setMargins(dp(6), 0, 0, 0);
+        quick.addView(callChip, callParams);
         for (String[] preset : presets) {
             TextView chip = new TextView(this);
             chip.setText(preset[0]);
@@ -782,6 +794,15 @@ public final class EditorActivity extends Activity {
         }
         if (getIntent() != null && getIntent().getBooleanExtra("voiceListen", false)) {
             screen.post(this::startVoiceOrder);
+        }
+        // A call driven from a device with no microphone: each sentence goes through the same door
+        // the recogniser uses, one after the other, so the loop itself is what is under test.
+        String callOrders = getIntent() == null ? null : getIntent().getStringExtra("callOrders");
+        if (callOrders != null && !callOrders.trim().isEmpty()) {
+            for (String part : callOrders.split("\\|")) {
+                if (!part.trim().isEmpty()) callScript.add(part.trim());
+            }
+            screen.post(this::runCallScript);
         }
         String wantedSection = getIntent() == null ? null : getIntent().getStringExtra("section");
         String wantedOrder = getIntent() == null ? null : getIntent().getStringExtra("order");
@@ -1890,6 +1911,10 @@ public final class EditorActivity extends Activity {
 
     private android.speech.SpeechRecognizer voice;
     private boolean voiceBusy;
+    private boolean callActive;
+    private android.speech.tts.TextToSpeech callVoice;
+    private String lastAnswerText = "";
+    private final java.util.ArrayDeque<String> callScript = new java.util.ArrayDeque<>();
 
     /**
      * Records one order by voice and runs it exactly like a typed one. Every failure path ends with
@@ -1967,6 +1992,95 @@ public final class EditorActivity extends Activity {
         return true;
     }
 
+    /** The harness's call: start the call, then hand it its sentences one at a time. */
+    private void runCallScript() {
+        openSheet("الشات");
+        startVoiceCall();
+        android.util.Log.i("WorldNewsEditor", "voice call: scripted turns=" + callScript.size());
+        screen.postDelayed(this::nextCallTurn, 1500);
+    }
+
+    private void nextCallTurn() {
+        if (!callActive) return;
+        String next = callScript.poll();
+        if (next == null) {
+            android.util.Log.i("WorldNewsEditor", "voice call: script finished");
+            return;
+        }
+        handleRecognisedSpeech(next);
+        screen.postDelayed(this::nextCallTurn, 6000);
+    }
+
+    /**
+     * «مكالمة»: a hands-free call. He talks, the order runs, the answer is spoken back, and it
+     * listens again until he says «اقفل» or presses the button. The microphone path is the same one
+     * a single order takes, so a call cannot behave differently from a spoken order.
+     */
+    private void startVoiceCall() {
+        if (callActive) {
+            endVoiceCall("قفلت المكالمة.");
+            return;
+        }
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, 71);
+            status("لما توافق على المايك، اضغط «مكالمة» تاني.");
+            android.util.Log.i("WorldNewsEditor", "voice call refused: no microphone permission");
+            return;
+        }
+        callActive = true;
+        chatAppend("مكالمة صوتية: اتكلم وأنا أنفّذ وأرد عليك. قول «اقفل» عشان تخلص.");
+        android.util.Log.i("WorldNewsEditor", "voice call: started");
+        if (callVoice == null) {
+            callVoice = new android.speech.tts.TextToSpeech(this, status -> {
+                if (status == android.speech.tts.TextToSpeech.SUCCESS && callVoice != null) {
+                    callVoice.setLanguage(new Locale("ar", "EG"));
+                    android.util.Log.i("WorldNewsEditor", "voice call: tts ready");
+                } else {
+                    android.util.Log.i("WorldNewsEditor", "voice call: tts unavailable");
+                }
+            });
+        }
+        startVoiceOrder();
+    }
+
+    private void endVoiceCall(String why) {
+        callActive = false;
+        callScript.clear();
+        if (voice != null) {
+            try { voice.cancel(); } catch (Throwable ignored) { }
+        }
+        if (callVoice != null) {
+            try { callVoice.stop(); } catch (Throwable ignored) { }
+        }
+        status(why);
+        android.util.Log.i("WorldNewsEditor", "voice call: ended — " + why);
+    }
+
+    /** After an answer, the call says it and listens again. */
+    private void continueVoiceCall() {
+        if (!callActive) return;
+        final String answer = lastAnswerText == null ? "" : lastAnswerText;
+        String spoken = answer.length() > 220 ? answer.substring(0, 220) : answer;
+        if (callVoice != null && !spoken.isEmpty()) {
+            callVoice.speak(spoken, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "call");
+        }
+        android.util.Log.i("WorldNewsEditor", "voice call: answer spoken chars=" + spoken.length());
+        screen.postDelayed(this::startVoiceOrder, 1200);
+    }
+
+    /** True when the sentence ends the call instead of being an order. */
+    private static boolean endsCall(String text) {
+        if (text == null) return false;
+        String bare = text.trim();
+        String[] endings = {"اقفل", "أقفل", "انهي المكالمة", "إنهاء المكالمة", "اقفل المكالمة",
+                "كفاية", "خلص", "سلام"};
+        for (String ending : endings) {
+            if (bare.equals(ending) || bare.endsWith(" " + ending)) return true;
+        }
+        return false;
+    }
+
     /**
      * The one door a spoken sentence comes through: the recogniser's result, and the harness that
      * stands in for it on an emulator with no microphone. A spoken order and a typed one take the
@@ -1974,13 +2088,20 @@ public final class EditorActivity extends Activity {
      */
     private void handleRecognisedSpeech(String spoken) {
         String text = spoken == null ? "" : spoken.trim();
-        android.util.Log.i("WorldNewsEditor", "voice order: chars=" + text.length() + " text=" + text);
+        android.util.Log.i("WorldNewsEditor", "voice order: chars=" + text.length()
+                + " call=" + callActive + " text=" + text);
         if (text.isEmpty()) {
             status("مسمعتش حاجة. جرّب تاني أو اكتب طلبك.");
+            if (callActive) continueVoiceCall();
+            return;
+        }
+        if (callActive && endsCall(text)) {
+            endVoiceCall("المكالمة اتقفلت.");
             return;
         }
         if (chatFieldRef != null) chatFieldRef.setText(text);
         routeChat(text);
+        if (callActive) screen.postDelayed(this::continueVoiceCall, 2500);
     }
 
     /** Every recogniser error says what happened, in Arabic, and points at the field. */
@@ -2221,6 +2342,7 @@ public final class EditorActivity extends Activity {
     }
 
     private void chatAppend(String line) {
+        if (line != null && !line.trim().isEmpty()) lastAnswerText = line.trim();
         rememberChat(line == null ? "" : "أنت: " + line);
         if (chatThread != null) {
             addBubble(line, false);
