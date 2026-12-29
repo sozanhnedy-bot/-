@@ -1,0 +1,67 @@
+name: Wire the templates into the chat video (v2)
+
+# Same write as v1, with the push made race-proof: another workflow commits screenshots to this
+# branch while this runs, and a plain push loses that race. Fetch, rebase, push, three tries.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/template-wire-apply2.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write the files in place
+        run: |
+          set -euo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          for f in EditorActivity.java.b64 TemplateSceneRenderer.java.b64 capture_template_order.sh.b64 template-order-run.yml.b64; do
+            test -s "data/template1/$f" || { echo "::error::data/template1/$f is missing"; exit 1; }
+          done
+          base64 -d data/template1/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+          base64 -d data/template1/TemplateSceneRenderer.java.b64 > "$MAIN/TemplateSceneRenderer.java"
+          base64 -d data/template1/capture_template_order.sh.b64 > .github/scripts/capture_template_order.sh
+          base64 -d data/template1/template-order-run.yml.b64 > .github/workflows/template-order-run.yml
+          chmod +x .github/scripts/capture_template_order.sh
+          echo "--- the wiring ---"
+          grep -n 'templateNamedInOrder\|breakingFromOrder\|TemplateSceneRenderer.render' "$MAIN/EditorActivity.java" | head -10
+          echo "renderer: $(wc -l < "$MAIN/TemplateSceneRenderer.java") lines"
+          echo "script: $(wc -l < .github/scripts/capture_template_order.sh) lines"
+          test -s .github/workflows/template-order-run.yml
+
+      - name: Commit and push, rebasing onto whatever landed meanwhile
+        run: |
+          set -euo pipefail
+          git config user.name "template-wire"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Chat video: the five catalog templates and the breaking badge are drawn, not skipped" || echo "nothing to commit"
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git rebase origin/skills-auto || { git rebase --abort || true; git reset --hard origin/skills-auto; git checkout "$GITHUB_SHA" -- . || true; }
+            if git push origin HEAD:skills-auto; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push after three attempts"; exit 1
+
+      - name: Start the emulator run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run template-order-run.yml --ref skills-auto
+          sleep 5
+          gh run list --workflow=template-order-run.yml --limit 2
