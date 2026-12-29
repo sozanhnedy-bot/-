@@ -2839,7 +2839,27 @@ public final class EditorActivity extends Activity {
                     android.util.Log.i("WorldNewsEditor", "agent turn attempt " + attempt + " failed: " + failure);
                 }
             }
-            final ChatAgent.Turn result = turn;
+            // Conversation is the default, and that is decided here and not only in the prompt: a
+            // line that names no kind of work and no order is talk, so the agent calls the model
+            // asked for are dropped and only words come back.
+            final boolean explicitOrder = !OrderClassifier.CHAT.equals(hint) && namesAction(order);
+            ChatAgent.Turn cleaned = turn;
+            if (cleaned != null && !explicitOrder && !cleaned.getCalls().isEmpty()) {
+                android.util.Log.i("WorldNewsEditor", "agent turn: " + cleaned.getCalls().size()
+                        + " calls ignored - this is conversation, not an order");
+                cleaned = new ChatAgent.Turn(cleaned.getText(), java.util.Collections.emptyList());
+            }
+            if (cleaned != null && (cleaned.getText() == null || cleaned.getText().trim().isEmpty())) {
+                // The desk owes him a line. It answered with calls only, or with nothing at all.
+                try {
+                    String spoken = ChatAgent.replyText(getApplicationContext(), order, state);
+                    cleaned = new ChatAgent.Turn(spoken, cleaned.getCalls());
+                } catch (Throwable error) {
+                    android.util.Log.i("WorldNewsEditor", "agent text reply failed: "
+                            + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+                }
+            }
+            final ChatAgent.Turn result = cleaned;
             final String why = failure;
             runOnUiThread(() -> {
                 if (why != null) {

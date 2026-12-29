@@ -159,6 +159,31 @@ ${'$'}SKILLS
         }
     }
 
+    /**
+     * A conversational line only: no tools, one short reply in his voice.
+     *
+     * The desk answered a talking sentence with agent calls and no words at all, so the chat showed
+     * nothing but work lines. When the app decides a line is conversation, this is what answers it.
+     */
+    @JvmStatic
+    fun replyText(context: Context, order: String, state: String): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            if (!FirebaseAiSetup.initialize(context.applicationContext)) {
+                throw IllegalStateException("Firebase مش مهيأ على البناء ده، فالشات مش هيشتغل.")
+            }
+            val prompt = buildString {
+                append(HOUSE_RULES.replace("${'$'}AGENTS", Agents.table()))
+                if (state.isNotBlank()) append("\n").append(state.trim()).append('\n')
+                append("\nده كلام عادي، مش طلب شغل. رد عليه بسطر واحد أو سطرين بالمصري زي ما بترد على صاحبك. ")
+                append("ممنوع تنادي أي أداة وممنوع تعمل أي حاجة. لو مش فاهم هو عايز إيه، اسأله سؤال واحد قصير.\n")
+                append("هو قال: ").append(order)
+            }
+            Firebase.ai(backend = GenerativeBackend.googleAI())
+                .generativeModel(MODEL_NAME)
+                .generateContent(prompt).text?.trim().orEmpty()
+        }
+    }
+
     /** One model call: the text it answered and the calls it asked for. */
     private suspend fun ask(prompt: String): Turn {
         val response = model().generateContent(prompt)
