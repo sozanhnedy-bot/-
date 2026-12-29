@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:02:17Z",
+  "updated_at": "2026-12-29T06:02:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5764,9 +5764,9 @@
     {
       "request_id": "NR-20261229-0001",
       "created_at": "2026-12-29T04:12:44Z",
-      "updated_at": "2026-12-29T06:02:17Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T06:02:21Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -5832,7 +5832,24 @@
         "word_count": 446,
         "prepared_at": "2026-12-29T06:02:12Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261229-0001.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0001.jpg",
+        "prompt": "Bright daylight illuminates a golden scale resting beside stacked coins and a clock face in a bustling market.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 90250,
+        "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "alt": "استقرار أسعار الذهب في مصر مع ترقب الأسواق لتوجهات الاحتياطي الفيدرالي",
+        "rights": "commons",
+        "licence": "CC BY-SA 3.0",
+        "artist": "Nacaru",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
+        "has_burned_text": false,
+        "generated_at": "2026-12-29T06:02:21Z"
+      },
       "publication": null,
       "events": [
         {
@@ -5858,9 +5875,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:02:21Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (88 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T06:02:17Z"
+      "started_at": "2026-12-29T06:02:18Z"
     }
   ],
   "log": [
