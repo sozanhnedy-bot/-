@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T09:27:32Z",
+  "updated_at": "2026-12-29T09:35:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6262,22 +6262,68 @@
         }
       ],
       "started_at": "2026-12-29T08:20:59Z"
+    },
+    {
+      "request_id": "NR-20261229-0003",
+      "created_at": "2026-12-29T09:35:50Z",
+      "updated_at": "2026-12-29T09:35:50Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "31 ديسمبر",
+        "primary_url": "https://www.almasryalyoum.com/news/details/4449575",
+        "primary_source": "المصري اليوم",
+        "category": "arab",
+        "published_at": "2026-12-29T09:20:00Z",
+        "sources": [
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4449575",
+            "summary": "تبدأ يوم خميس.. إجازة رسمية 3 أيام للموظفين بالقطاعين العام والخاص",
+            "published_at": "2026-12-29T09:20:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/26/%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A5%D8%AC%D8%A7%D8%B2%D8%A7%D8%AA-%D9%81%D9%8A-2027/7669481",
+            "summary": "موعد الأعياد الرسمية والمواسم الإسلامية والإجازات في 2027",
+            "published_at": "2026-12-29T09:20:00Z"
+          },
+          {
+            "name": "صدى البلد",
+            "url": "https://www.elbalad.news/7234798",
+            "summary": "أول عطلة قريبة.. 3 أيام إجازة رسمية للحكومي والخاص والطلاب",
+            "published_at": "2026-12-29T09:20:00Z"
+          }
+        ],
+        "cluster_size": 4,
+        "source_mode": "trend",
+        "trend": {
+          "title": "31 ديسمبر",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-29T09:20:00Z"
+        },
+        "picked_at": "2026-12-29T09:35:50Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T09:35:50Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «31 ديسمبر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T09:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T11:28:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-28T11:36:32Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261228-0004 (المرحلة illustrator).",
-      "request_id": "NR-20261228-0004"
-    },
     {
       "at": "2026-12-28T11:36:42Z",
       "robot": "illustrator",
@@ -7616,6 +7662,19 @@
       "robot": "coordinator",
       "status": "failure",
       "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+    },
+    {
+      "at": "2026-12-29T09:35:47Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T09:35:50Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0003: الرادار طلب خبرًا من ترند «31 ديسمبر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T09:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0003"
     }
   ]
 }
