@@ -2016,7 +2016,9 @@ public final class EditorActivity extends Activity {
             return;
         }
         handleRecognisedSpeech(next);
-        later(this::nextCallTurn, 6000);
+        // The harness gives each turn the time a real call would: the order has to finish and be
+        // spoken back before the next sentence arrives, or the next turn cancels its answer.
+        later(this::nextCallTurn, 14000);
     }
 
     /**
