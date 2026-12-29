@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:28:35Z",
+  "updated_at": "2026-12-29T06:28:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5770,9 +5770,9 @@
     {
       "request_id": "NR-20261229-0001",
       "created_at": "2026-12-29T04:12:44Z",
-      "updated_at": "2026-12-29T06:28:35Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T06:28:40Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "illustrator": 2,
         "writer": 1
@@ -5842,22 +5842,22 @@
         "prepared_at": "2026-12-29T06:28:30Z"
       },
       "image": {
-        "path": "assets/news-images/gen-nr-20261229-0001.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0001.jpg",
-        "prompt": "Bright sunlight illuminates stacked gold bullion bars and a sharp financial candlestick chart on a busy trading desk.",
+        "path": "assets/news-images/commons-nr-20261229-0001.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261229-0001.jpg",
+        "prompt": "Bright golden coins and metallic scales resting on a wooden desk bathed in sharp morning sunlight.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 116546,
-        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
-        "credit": "الصورة: توليد محلي",
-        "alt": "استقرار أسعار الذهب في مصر مع ترقب الأسواق لتوجهات الاحتياطي الفيدرالي",
-        "rights": "generated_local",
-        "licence": null,
-        "artist": null,
-        "source_page": null,
+        "bytes": 90250,
+        "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "alt": "تراجع أسعار الذهب في مصر وسط ترقب الأسواق لتوجهات الاحتياطي الفيدرالي",
+        "rights": "commons",
+        "licence": "CC BY-SA 3.0",
+        "artist": "Nacaru",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
         "has_burned_text": false,
-        "generated_at": "2026-12-29T06:25:53Z"
+        "generated_at": "2026-12-29T06:28:40Z"
       },
       "publication": null,
       "events": [
@@ -5968,9 +5968,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:28:40Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (88 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T06:28:35Z"
+      "started_at": "2026-12-29T06:28:36Z"
     }
   ],
   "log": [
