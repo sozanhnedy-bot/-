@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:15:38Z",
+  "updated_at": "2026-12-29T17:15:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,8 +6810,8 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:15:34Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T17:15:40Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -6863,18 +6863,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «معتمد جمال» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T17:00:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-29T17:15:40Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-29T17:15:40Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T16:38:47Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20261228-0007 في 6 ثانية (كود 0).",
-      "request_id": "NR-20261228-0007"
-    },
     {
       "at": "2026-12-28T16:38:51Z",
       "robot": "coordinator",
@@ -8220,6 +8220,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 7 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-29T17:15:40Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261229-0006 (المرحلة writer).",
+      "request_id": "NR-20261229-0006"
     }
   ]
 }
