@@ -797,6 +797,14 @@ public final class EditorActivity extends Activity {
         }
         // A call driven from a device with no microphone: each sentence goes through the same door
         // the recogniser uses, one after the other, so the loop itself is what is under test.
+        String skillName = getIntent() == null ? null : getIntent().getStringExtra("skillName");
+        if (skillName != null && !skillName.trim().isEmpty()) {
+            final String wanted = skillName;
+            screen.post(() -> {
+                openSheet("الشات");
+                loadSkillByName(wanted, true);
+            });
+        }
         String callOrders = getIntent() == null ? null : getIntent().getStringExtra("callOrders");
         if (callOrders != null && !callOrders.trim().isEmpty()) {
             for (String part : callOrders.split("\\|")) {
@@ -2092,6 +2100,55 @@ public final class EditorActivity extends Activity {
     }
 
     /**
+     * Loads one skill from the library by its name, the way the model's load_skill call does. The
+     * body is what the next order is written against, so a skill that is loaded and never read is
+     * the same as no skill at all.
+     */
+    private boolean loadSkillByName(String wanted, boolean say) {
+        if (wanted == null || wanted.trim().isEmpty()) return false;
+        String body = Skills.body(getApplicationContext(), wanted.trim());
+        if (body == null) {
+            android.util.Log.i("WorldNewsEditor", "skill missing: " + wanted);
+            if (say) chatAppend("مفيش مهارة بالاسم ده. اطلب «المهارات» وأنا أعرض المتاح.");
+            return false;
+        }
+        loadedSkillName = wanted.trim();
+        loadedSkillBody = body;
+        android.util.Log.i("WorldNewsEditor", "skill loaded: " + loadedSkillName
+                + " chars=" + body.length());
+        if (say) chatAppend("استخدمت: " + loadedSkillName);
+        return true;
+    }
+
+    /**
+     * An order loads the skill its own words point at, before anything is written: «اكتب بوست…»
+     * finds news-post through its «when» words, so the rules are in place without him naming it.
+     */
+    private void autoLoadSkillFor(String order) {
+        if (order == null || order.trim().isEmpty()) return;
+        if (loadedSkillBody != null && !loadedSkillBody.isEmpty()) return;
+        Skills.Skill skill = Skills.match(getApplicationContext(), order);
+        if (skill == null) {
+            android.util.Log.i("WorldNewsEditor", "skill matched: none");
+            return;
+        }
+        android.util.Log.i("WorldNewsEditor", "skill matched: " + skill.getName());
+        loadSkillByName(skill.getName(), false);
+    }
+
+    /**
+     * The loaded skill's rules in front of the topic the model is asked about. This is the line
+     * between a skill that was loaded and a skill that was applied.
+     */
+    private String withLoadedSkill(String topic) {
+        if (loadedSkillBody == null || loadedSkillBody.trim().isEmpty()) return topic;
+        String body = loadedSkillBody.length() > 2200 ? loadedSkillBody.substring(0, 2200) : loadedSkillBody;
+        android.util.Log.i("WorldNewsEditor", "skill applied: " + loadedSkillName
+                + " chars=" + body.length());
+        return topic + "\n\nاتبع قواعد المهارة «" + loadedSkillName + "»:\n" + body;
+    }
+
+    /**
      * The one door a spoken sentence comes through: the recogniser's result, and the harness that
      * stands in for it on an emulator with no microphone. A spoken order and a typed one take the
      * same path from here, which is what the emulator can prove and the phone's microphone cannot.
@@ -2615,6 +2672,7 @@ public final class EditorActivity extends Activity {
             runAgent(text);
             return;
         }
+        autoLoadSkillFor(text);
         final int[] ratio = ratioIn(text);
         final int seconds = secondsIn(text);
         runOrder(new ChatOrder(kind, text, ratio[0], ratio[1], seconds, null, null));
@@ -2857,17 +2915,7 @@ public final class EditorActivity extends Activity {
                 return;
             }
             case "load_skill": {
-                String wanted = argOf(args, "name");
-                String body = Skills.body(getApplicationContext(), wanted);
-                if (body == null) {
-                    chatAppend("مفيش مهارة بالاسم ده. اطلب «المهارات» وأنا أعرض المتاح.");
-                    return;
-                }
-                loadedSkillName = wanted;
-                loadedSkillBody = body;
-                android.util.Log.i("WorldNewsEditor", "skill loaded: " + wanted
-                        + " chars=" + body.length());
-                chatAppend("استخدمت: " + wanted);
+                loadSkillByName(argOf(args, "name"), true);
                 return;
             }
             case "set_template":
@@ -3237,8 +3285,8 @@ public final class EditorActivity extends Activity {
                 try {
                     // The sentence length the skill asks for is asked for in the same breath: the
                     // model's own sentences ran to twenty-one words, which is one over the rule.
-                    draft = ChatRouter.post(getApplicationContext(),
-                            topic + " — كل جملة من ١٢ لـ ٢٠ كلمة، والعنوان من ٤ لـ ٧ كلمات");
+                    draft = ChatRouter.post(getApplicationContext(), withLoadedSkill(
+                            topic + " — كل جملة من ١٢ لـ ٢٠ كلمة، والعنوان من ٤ لـ ٧ كلمات"));
                 } catch (Throwable error) {
                     failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
                     android.util.Log.i("WorldNewsEditor", "post order: attempt " + attempt + " failed: " + failure);

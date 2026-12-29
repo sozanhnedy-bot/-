@@ -119,12 +119,14 @@ public class HomeActivity extends Activity {
         // fresh intent, so an extra it does not copy never reaches the editor.
         String harnessVoiceOrder = getIntent() == null ? null : getIntent().getStringExtra("voiceOrder");
         String harnessCallOrders = getIntent() == null ? null : getIntent().getStringExtra("callOrders");
+        String harnessSkillName = getIntent() == null ? null : getIntent().getStringExtra("skillName");
         boolean harnessVoiceListen = getIntent() != null
                 && getIntent().getBooleanExtra("voiceListen", false);
         if ((harnessClips != null && harnessClips.length > 0) || harnessStarter
                 || harnessCard || harnessLogo || harnessVoiceListen
                 || (harnessVoiceOrder != null && !harnessVoiceOrder.trim().isEmpty())
                 || (harnessCallOrders != null && !harnessCallOrders.trim().isEmpty())
+                || (harnessSkillName != null && !harnessSkillName.trim().isEmpty())
                 || (harnessOrder != null && !harnessOrder.trim().isEmpty())) {
             Intent harnessEditor = new Intent(this, EditorActivity.class);
             if (harnessClips != null) harnessEditor.putExtra("clips", harnessClips);
@@ -139,6 +141,7 @@ public class HomeActivity extends Activity {
             if (harnessVoiceOrder != null) harnessEditor.putExtra("voiceOrder", harnessVoiceOrder);
             if (harnessVoiceListen) harnessEditor.putExtra("voiceListen", true);
             if (harnessCallOrders != null) harnessEditor.putExtra("callOrders", harnessCallOrders);
+            if (harnessSkillName != null) harnessEditor.putExtra("skillName", harnessSkillName);
             if (getIntent() != null && getIntent().getBooleanExtra("chatOnly", false)) {
                 harnessEditor.putExtra("chatOnly", true);
             }
@@ -365,7 +368,6 @@ public class HomeActivity extends Activity {
                 {"\u25D0", "تأثيرات ودمج", "تأثيرات"},
                 {"\u266A", "صوتيات", "صوتيات"},
                 {"\u2699", "إعدادات الفيديو", "ضبط"},
-                {"\u2726", "مكتبة Skills", "مهارات"},
         };
 
         LinearLayout grid = new LinearLayout(this);
@@ -382,8 +384,6 @@ public class HomeActivity extends Activity {
                         openRadar();
                     } else if ("بوابة".equals(section)) {
                         openPortal();
-                    } else if ("مهارات".equals(section)) {
-                        startActivity(new Intent(this, SkillLibraryActivity.class));
                     } else {
                         openEditor(section);
                     }
