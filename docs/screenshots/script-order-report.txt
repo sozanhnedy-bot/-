@@ -1,0 +1,41 @@
+Performing Streamed Install
+Success
+--- the order, in his words ---
+اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 4714
+WaitTime: 4731
+Complete
+in front: EditorActivity
+captured shot-script-order-1-chat.png on attempt 1 (255070 bytes)
+--- what the app said ---
+12-29 10:55:52.130  3439  3439 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 10:55:52.749  3439  3865 I WorldNewsEditor: script order: beats=5 seconds=30 saved=script-1798541752181.md
+--- the script file the app saved ---
+newest script in the app: none
+::error::the app saved no script file for the script order
+--- the app's own last words ---
+12-29 10:55:50.788  3439  3439 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+12-29 10:55:50.825  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 10:55:50.881  3439  3439 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-29 10:55:51.871  3439  3439 I WorldNewsEditor: بجهّز مقطع العيّنة…
+12-29 10:55:51.974  3439  3439 I WorldNewsEditor: sheet opened: الشات at 43188
+12-29 10:55:52.130  3439  3439 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 10:55:52.134  3439  3439 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 10:55:52.148  3439  3865 I WorldNewsEditor: video order: template plan scenes=5 topic="سكريبت وثائقي الخط العربي في ٣٠"
+12-29 10:55:52.383  3439  3439 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 10:55:52.425  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 10:55:52.749  3439  3865 I WorldNewsEditor: script order: beats=5 seconds=30 saved=script-1798541752181.md
+12-29 10:56:12.131  3439  3439 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
+12-29 10:56:12.140  3439  3439 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-29 10:56:12.175  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 10:56:12.183  3439  3439 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1807 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
+12-29 10:56:12.209  3439  3439 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 10:56:12.210  3439  3439 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-29 10:56:12.210  3439  3439 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 10:56:12.211  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 10:56:12.870  3439  3439 I WorldNewsEditor: preview surface laid out 1048x590
+::error::the script order did not produce a script that follows the Arabic rules
