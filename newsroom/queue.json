@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T04:11:40Z",
+  "updated_at": "2026-12-29T04:12:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5710,16 +5710,68 @@
         }
       ],
       "started_at": "2026-12-29T04:11:30Z"
+    },
+    {
+      "request_id": "NR-20261229-0001",
+      "created_at": "2026-12-29T04:12:44Z",
+      "updated_at": "2026-12-29T04:12:44Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "الذهب اليوم",
+        "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%AA%D8%B1%D9%82%D8%A8-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A/7671976",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-29T03:10:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%AA%D8%B1%D9%82%D8%A8-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A/7671976",
+            "summary": "جرام الذهب عيار 21 يترقب اتجاه السوق.. أسعار الذهب في مصر الثلاثاء 29 ديسمبر",
+            "published_at": "2026-12-29T03:10:00Z"
+          },
+          {
+            "name": "مباشر",
+            "url": "https://www.mubasher.info/news/21595417/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%AA%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-15-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D9%84%D9%84%D8%AC%D8%B1%D8%A7%D9%85-%D8%A8%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86",
+            "summary": "أسعار الذهب في مصر تتراجع 15 جنيهاً للجرام بختام تعاملات الاثنين",
+            "published_at": "2026-12-29T03:10:00Z"
+          },
+          {
+            "name": "بوابة الأهرام",
+            "url": "https://gate.ahram.org.eg/News/6041420.aspx",
+            "summary": "سعر الذهب اليوم الإثنين في مصر.. تحديث فوري بعد الهبوط",
+            "published_at": "2026-12-29T03:10:00Z"
+          }
+        ],
+        "cluster_size": 4,
+        "source_mode": "trend",
+        "trend": {
+          "title": "الذهب اليوم",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-29T03:10:00Z"
+        },
+        "picked_at": "2026-12-29T04:12:44Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T04:12:44Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «الذهب اليوم» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T03:10:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T22:49:13Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261227-0014 (المرحلة illustrator).",
-      "request_id": "NR-20261227-0014"
-    },
     {
       "at": "2026-12-27T22:49:23Z",
       "robot": "illustrator",
@@ -7051,6 +7103,13 @@
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
       "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T04:12:44Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0001: الرادار طلب خبرًا من ترند «الذهب اليوم» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T03:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0001"
     }
   ]
 }
