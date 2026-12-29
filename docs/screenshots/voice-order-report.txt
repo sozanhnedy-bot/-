@@ -5,29 +5,29 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4331
-WaitTime: 4375
+TotalTime: 5772
+WaitTime: 5875
 Complete
-captured shot-voice-order-1-mic.png on attempt 1 (99681 bytes)
-12-29 19:57:26.426  3769  3769 I WorldNewsEditor: voice refused: no microphone permission
+captured shot-voice-order-1-mic.png on attempt 1 (100027 bytes)
+12-29 20:08:12.455  3788  3788 I WorldNewsEditor: voice refused: no microphone permission
 --- pass B: a recognised sentence runs like a typed order ---
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4243
-WaitTime: 4253
+TotalTime: 5408
+WaitTime: 5450
 Complete
-captured shot-voice-order-2-chat.png on attempt 1 (693594 bytes)
+captured shot-voice-order-2-chat.png on attempt 1 (728509 bytes)
 --- what the app said ---
-12-29 19:57:42.886  4809  4809 I WorldNewsEditor: voice order: chars=59 call=false text=اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 19:57:42.887  4809  4809 I WorldNewsEditor: chat order: اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 19:57:42.891  4809  4809 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 19:57:54.814  4809  4809 I WorldNewsEditor: image style: collage from "كولاج"
-12-29 19:59:08.216  4809  4809 I WorldNewsEditor: picture still: collage-1798574348206.jpg 163936 bytes collage=true
+12-29 20:08:31.964  4726  4726 I WorldNewsEditor: voice order: chars=59 call=false text=اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 20:08:31.964  4726  4726 I WorldNewsEditor: chat order: اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 20:08:31.974  4726  4726 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 20:08:44.566  4726  4726 I WorldNewsEditor: image style: collage from "كولاج"
+12-29 20:08:51.286  4726  4726 I WorldNewsEditor: picture still: collage-1798574931260.jpg 167156 bytes collage=true
 --- the picture the spoken order produced ---
-newest picture: cache/collage-1798574348206.jpg
-pulled 163936 bytes
+newest picture: cache/collage-1798574931260.jpg
+pulled 167156 bytes
 --- the checks ---
 problems: 0
 the spoken order ran like a typed one, and the refused microphone was reported in Arabic
