@@ -5902,12 +5902,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T00:09:41Z",
-      "robot": "coordinator",
-      "status": "beat_start",
-      "reason_ar": "النبضة 8 بدأت في الجولة الطويلة."
-    },
-    {
       "at": "2026-12-28T00:09:45Z",
       "robot": "radar",
       "status": "step_start",
@@ -7244,6 +7238,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261229-0001 في 0 ثانية (كود 1).",
       "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T06:02:32Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
