@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:58:54Z",
+  "updated_at": "2026-12-29T23:01:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7705,8 +7705,8 @@
     {
       "request_id": "NR-20261229-0011",
       "created_at": "2026-12-29T22:56:09Z",
-      "updated_at": "2026-12-29T22:58:51Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T23:01:39Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -7784,9 +7784,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «مجلة سيدتي» (تشابه 41%) بعد 3 جولات تصحيح: «نشرت الممثلة رسالة عبر منصاتها تضمنت عبارات وجدانية للتعبير عن مشاعرها واستقبال ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-29T23:01:39Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T22:58:36Z",
+      "started_at": "2026-12-29T23:01:39Z",
       "rejection": {
         "robot": "writer",
         "signature": "الكاتب لسه قريب من صياغه مجله سيدتي تشابه # بعد # جولات تصحيح نشرت الممثله رساله عبر منصات",
@@ -7795,13 +7801,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T10:58:20Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261229-0003 في 15 ثانية (كود 0).",
-      "request_id": "NR-20261229-0003"
-    },
     {
       "at": "2026-12-29T10:58:22Z",
       "robot": "illustrator",
@@ -9125,6 +9124,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T23:01:39Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261229-0011 (المرحلة writer).",
+      "request_id": "NR-20261229-0011"
     }
   ]
 }
