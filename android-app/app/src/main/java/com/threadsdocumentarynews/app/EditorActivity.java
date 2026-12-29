@@ -5789,6 +5789,19 @@ public final class EditorActivity extends Activity {
         return out.replaceAll("\\s+", " ").trim();
     }
 
+    /** The strip's title: the subject's first few words, never the whole order. */
+    private static String stillTitleFor(String order) {
+        String subject = stripImageVerb(order);
+        if (subject.isEmpty()) return "";
+        String[] words = subject.split("\\s+");
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < words.length && i < 4; i++) {
+            if (i > 0) out.append(' ');
+            out.append(words[i]);
+        }
+        return out.toString();
+    }
+
     /** The verb and the word picture come off, so only the subject reaches the model. */
     private static String stripImageVerb(String text) {
         String out = text == null ? "" : text;
@@ -6055,13 +6068,20 @@ public final class EditorActivity extends Activity {
                     status("رجعت صورة فاضية، جرّب تاني.");
                     return;
                 }
-                lastChatImageUri = Uri.fromFile(result);
+                // The picture comes out in the app's own look: torn out of paper, taped to the wall,
+                // with the marker strip and grain the video uses. A bare photograph was the first
+                // version he saw, and it is not what a picture order should hand back.
+                File treated = CollageRenderer.renderStill(result, stillTitleFor(text), "", 1200, 675);
+                final File picture = treated != null && treated.length() > 0 ? treated : result;
+                android.util.Log.i("WorldNewsEditor", "picture still: " + picture.getName()
+                        + " " + picture.length() + " bytes collage=" + (treated != null));
+                lastChatImageUri = Uri.fromFile(picture);
                 if (chatOnly) {
                     // The chat screen has no timeline to put it on, so it waits there until he opens
                     // the editor, which picks it up and makes it the last clip.
-                    pendingChatImages.add(Uri.fromFile(result));
+                    pendingChatImages.add(Uri.fromFile(picture));
                 } else {
-                    addClipToTimeline(Uri.fromFile(result));
+                    addClipToTimeline(Uri.fromFile(picture));
                     selectedClip = clips.size() - 1;
                     renderClips();
                     updateLibrary();

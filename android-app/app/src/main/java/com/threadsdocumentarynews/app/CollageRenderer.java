@@ -74,6 +74,61 @@ public final class CollageRenderer {
         return frames;
     }
 
+    /**
+     * A still in the same documentary-collage look as the video: the picture torn out, taped to the
+     * black wall, with the marker strip, grain and vignette. A picture order that comes back as a
+     * bare photograph is not the app's own look; this is.
+     */
+    public static File renderStill(File photoFile, String title, String credit, int width, int height) {
+        if (photoFile == null || !photoFile.isFile()) return null;
+        Bitmap photo = null;
+        Bitmap canvasBitmap = null;
+        try {
+            android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+            options.inSampleSize = 1;
+            photo = android.graphics.BitmapFactory.decodeFile(photoFile.getAbsolutePath(), options);
+            if (photo == null) return null;
+            canvasBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(canvasBitmap);
+            canvasBitmap.eraseColor(WALL);
+            float w = width, h = height;
+            Random rng = new Random(photoFile.getName().hashCode());
+            drawWall(canvas, w, h, rng);
+
+            boolean hasTitle = title != null && !title.trim().isEmpty();
+            float printTop = hasTitle ? h * 0.19f : h * 0.06f;
+            RectF print = new RectF(w * 0.055f, printTop, w * 0.945f, h * 0.90f);
+            drawTornCard(canvas, print, -1.6f, 0f, photo, rng, 0f, true, 0f);
+            drawTape(canvas, print.left + w * 0.02f, print.top + h * 0.01f, w * 0.17f, h * 0.075f, -7f);
+            drawTape(canvas, print.right - w * 0.19f, print.top + h * 0.01f, w * 0.17f, h * 0.075f, 6f);
+            if (hasTitle) {
+                RectF strip = new RectF(w * 0.06f, h * 0.045f, w * 0.94f, h * 0.045f + h * 0.115f);
+                drawMarkerStrip(canvas, strip, -1.2f, 0f, title.trim(), w, rng);
+            }
+            drawTexture(canvas, w, h, photoFile.getName().hashCode(), 0.4f);
+            if (credit != null && !credit.trim().isEmpty()) {
+                TextPaint creditPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+                creditPaint.setColor(Color.parseColor("#8E8E8E"));
+                creditPaint.setTextSize(h * 0.022f);
+                creditPaint.setTypeface(Typeface.create("Noto Sans Arabic", Typeface.NORMAL));
+                creditPaint.setTextAlign(Paint.Align.CENTER);
+                canvas.drawText(credit.trim(), w / 2f, h * 0.965f, creditPaint);
+            }
+            canvas.setBitmap(null);
+            File out = new File(photoFile.getParentFile(), "collage-" + System.currentTimeMillis() + ".jpg");
+            try (FileOutputStream stream = new FileOutputStream(out)) {
+                canvasBitmap.compress(Bitmap.CompressFormat.JPEG, 94, stream);
+            }
+            return out.length() > 0 ? out : null;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "collage still failed: " + error);
+            return null;
+        } finally {
+            if (photo != null && !photo.isRecycled()) photo.recycle();
+            if (canvasBitmap != null && !canvasBitmap.isRecycled()) canvasBitmap.recycle();
+        }
+    }
+
     /** One frame as a bitmap: the editor's card shows the scene without rendering a whole file. */
     public static void renderInto(Bitmap bitmap, float t, Scene scene) {
         if (bitmap == null || scene == null) return;
