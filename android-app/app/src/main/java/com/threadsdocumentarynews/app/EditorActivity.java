@@ -5713,22 +5713,31 @@ public final class EditorActivity extends Activity {
         if (order == null || order.trim().isEmpty()) return "";
         String text = order.trim();
         org.json.JSONArray styles = imageStyles();
+        String best = "", bestId = "", bestWord = "";
+        int bestScore = 0;
         for (int i = 0; i < styles.length(); i++) {
             org.json.JSONObject style = styles.optJSONObject(i);
             if (style == null) continue;
             org.json.JSONArray words = style.optJSONArray("ar");
             if (words == null) continue;
+            // The longest word that matches wins: «كولاج» names a medium, «قديم» is an adjective
+            // that happens to sit in a sentence about a cafe.
+            String hit = "";
             for (int j = 0; j < words.length(); j++) {
                 String word = words.optString(j, "");
-                if (!word.isEmpty() && text.contains(word)) {
-                    String brief = style.optString("en", "");
-                    android.util.Log.i("WorldNewsEditor", "image style: " + style.optString("id")
-                            + " from \"" + word + "\"");
-                    return brief;
-                }
+                if (!word.isEmpty() && text.contains(word) && word.length() > hit.length()) hit = word;
+            }
+            if (!hit.isEmpty() && hit.length() > bestScore) {
+                bestScore = hit.length();
+                best = style.optString("en", "");
+                bestId = style.optString("id");
+                bestWord = hit;
             }
         }
-        return "";
+        if (!best.isEmpty()) {
+            android.util.Log.i("WorldNewsEditor", "image style: " + bestId + " from \"" + bestWord + "\"");
+        }
+        return best;
     }
 
     private String englishForImage(String order) {
