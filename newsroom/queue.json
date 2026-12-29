@@ -7236,13 +7236,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:54:02Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.mubasher.info: جلب 0 حرف ← متصفح 16 حرف (النهاية 81)، gate.ahram.org.eg: جلب 0 حرف ← متصفح 16 حرف (النهاية 71)",
-      "request_id": "NR-20261229-0001"
-    },
-    {
       "at": "2026-12-29T06:54:04Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -8582,6 +8575,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 32 دقيقة."
+    },
+    {
+      "at": "2026-12-29T19:04:45Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
