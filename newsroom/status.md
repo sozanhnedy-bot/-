@@ -4,7 +4,7 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-29T22:32:18Z
+آخر تحديث: 2026-12-29T22:34:55Z
 
 queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 2
 اترمى لنقص مصادر: 3
