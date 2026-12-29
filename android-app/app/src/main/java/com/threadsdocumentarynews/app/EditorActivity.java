@@ -1915,6 +1915,7 @@ public final class EditorActivity extends Activity {
     private android.speech.tts.TextToSpeech callVoice;
     private String lastAnswerText = "";
     private String callAnswerBefore = "";
+    private int callTurnId;
     private long callAnswerDeadline;
     private final java.util.ArrayDeque<String> callScript = new java.util.ArrayDeque<>();
 
@@ -2106,28 +2107,46 @@ public final class EditorActivity extends Activity {
             endVoiceCall("المكالمة اتقفلت.");
             return;
         }
-        if (chatFieldRef != null) chatFieldRef.setText(text);
+        if (chatFieldRef != null) {
+            chatFieldRef.setText(text);
+            // In a call the keyboard must stay down: the field took focus, the keyboard covered
+            // the sheet, and the call is hands-free by definition.
+            if (callActive) {
+                chatFieldRef.clearFocus();
+                android.view.inputmethod.InputMethodManager keyboard =
+                        (android.view.inputmethod.InputMethodManager)
+                                getSystemService(INPUT_METHOD_SERVICE);
+                if (keyboard != null) keyboard.hideSoftInputFromWindow(chatFieldRef.getWindowToken(), 0);
+            }
+        }
         if (callActive) {
             // The call answers with the order's result, not with the «بجيب…» line it prints on the
             // way: the answer is the first new line that lands after this turn, and the call keeps
             // listening once it has said it. A slow order gets forty-five seconds.
             callAnswerBefore = lastAnswerText;
             callAnswerDeadline = System.currentTimeMillis() + 45000L;
+            callTurnId++;
         }
         routeChat(text);
-        if (callActive) later(this::awaitCallAnswer, 900);
+        if (callActive) {
+            final int turn = callTurnId;
+            later(() -> awaitCallAnswer(turn), 900);
+        }
     }
 
     /** Waits for the order's own answer, then speaks it and listens again. */
-    private void awaitCallAnswer() {
-        if (!callActive) return;
+    private void awaitCallAnswer(int turn) {
+        // Two turns can leave two polls pending; only the newest one may speak, or the call says
+        // the same answer twice in a row.
+        if (!callActive || turn != callTurnId) return;
         // «بكتب البوست…» is the order saying it started, not the answer: every working line ends
         // with an ellipsis, and the result does not.
         String candidate = lastAnswerText == null ? "" : lastAnswerText;
         boolean arrived = !candidate.equals(callAnswerBefore) && !candidate.endsWith("…");
         boolean timedOut = System.currentTimeMillis() > callAnswerDeadline;
         if (!arrived && !timedOut) {
-            later(this::awaitCallAnswer, 900);
+            final int current = turn;
+            later(() -> awaitCallAnswer(current), 900);
             return;
         }
         android.util.Log.i("WorldNewsEditor", "voice call: answer ready arrived=" + arrived);
