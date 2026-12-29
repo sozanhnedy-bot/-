@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T18:21:35Z",
+  "updated_at": "2026-12-29T18:30:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7056,21 +7056,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261229-0007",
+      "created_at": "2026-12-29T18:30:11Z",
+      "updated_at": "2026-12-29T18:30:11Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "modern sport vs al masry",
+        "primary_url": "https://www.youm7.com/story/2026/12/29/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D9%85%D9%85%D8%AF%D9%88%D8%AD-%D9%88%D8%A2%D8%AF%D9%85-%D8%B1%D8%AC%D9%85-%D9%8A%D9%82%D9%88%D8%AF%D8%A7%D9%86-%D9%87%D8%AC%D9%88%D9%85-%D9%85%D9%88%D8%AF%D8%B1%D9%86-%D8%B3%D8%A8%D9%88%D8%B1%D8%AA-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A/7673576",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-29T17:50:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D9%85%D8%AD%D9%85%D9%88%D8%AF-%D9%85%D9%85%D8%AF%D9%88%D8%AD-%D9%88%D8%A2%D8%AF%D9%85-%D8%B1%D8%AC%D9%85-%D9%8A%D9%82%D9%88%D8%AF%D8%A7%D9%86-%D9%87%D8%AC%D9%88%D9%85-%D9%85%D9%88%D8%AF%D8%B1%D9%86-%D8%B3%D8%A8%D9%88%D8%B1%D8%AA-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A/7673576",
+            "summary": "محمود ممدوح وآدم رجم يقودان هجوم مودرن سبورت أمام المصري بالدوري",
+            "published_at": "2026-12-29T17:50:00Z"
+          },
+          {
+            "name": "يلاكورة",
+            "url": "https://www.yallakora.com/egyptian-league/3031/news/580140/%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D9%85%D8%AA%D8%A7%D8%B2-%D9%85%D9%88%D8%AF%D8%B1%D9%86-%D8%B3%D8%A8%D9%88%D8%B1%D8%AA-0-0-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D8%B2%D8%AF-0-0-%D8%B3%D9%85%D9%88%D8%AD%D8%A9-%D9%81%D8%B1%D8%B5-%D9%87%D8%AC%D9%88%D9%85%D9%8A%D8%A9-%D8%AE%D8%B7%D9%8A%D8%B1%D8%A9",
+            "summary": "الدوري الممتاز.. مودرن سبورت 0-0 المصري.. زد 0-0 سموحة.. فرص هجومية خطيرة",
+            "published_at": "2026-12-29T17:50:00Z"
+          },
+          {
+            "name": "بوابة الشروق",
+            "url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=29122026&id=a498d615-2d74-4f41-86ed-165ffc5e0ff7",
+            "summary": "محمود ممدوح يقود هجوم مودرن سبورت أمام المصري في الدوري",
+            "published_at": "2026-12-29T17:50:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "modern sport vs al masry",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "500+",
+          "appeared_at": "2026-12-29T17:50:00Z"
+        },
+        "picked_at": "2026-12-29T18:30:11Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T18:30:11Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «modern sport vs al masry» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T17:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T06:26:02Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-29T06:26:05Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-29T06:28:10Z",
       "robot": "writer",
@@ -8405,6 +8452,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد · [main 361db7e] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD · b5fd483..2472600  main       -> origin/main"
+    },
+    {
+      "at": "2026-12-29T18:30:08Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T18:30:11Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0007: الرادار طلب خبرًا من ترند «modern sport vs al masry» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T17:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0007"
     }
   ]
 }
