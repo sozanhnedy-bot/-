@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:59:06Z",
+  "updated_at": "2026-12-29T07:59:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13,7 +13,7 @@
     "thin_hosts": {
       "www.alarabiya.net": 1,
       "www.elwatannews.com": 1,
-      "www.albawabhnews.com": 5,
+      "www.albawabhnews.com": 6,
       "gate.ahram.org.eg": 3,
       "www.mubasher.info": 1
     }
@@ -5530,12 +5530,14 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T07:59:06Z",
-      "state": "running",
+      "updated_at": "2026-12-29T07:59:25Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-29T07:59:55Z",
+      "last_error_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 27%) بعد 3 جولات تصحيح: «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً إلى المحاكمة الجنائية أمام إحدى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "topic": {
         "title": "عمرو واكد",
         "primary_url": "https://www.almasryalyoum.com/news/details/4451169",
@@ -5803,9 +5805,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-29T07:59:25Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 27%) بعد 3 جولات تصحيح: «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً إلى المحاكمة الجنائية أمام إحدى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-29T07:59:06Z"
+      "started_at": "2026-12-29T07:59:08Z"
     },
     {
       "request_id": "NR-20261229-0001",
@@ -6110,37 +6118,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T02:24:08Z",
-      "robot": "writer",
-      "status": "queued",
-      "reason_ar": "إعادة فورية لثلاث شغلانات كانت متوقفة على عطل KeyError في قالب الكاتب بعد إصلاحه على main (e254d95)."
-    },
-    {
-      "at": "2026-12-28T03:08:58Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261228-0001 على البلوجر.",
-      "request_id": "NR-20261228-0001"
-    },
-    {
-      "at": "2026-12-28T03:44:12Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "تسجيل نشر NR-20261227-0012 يدويًا بعد فشل دفعة الطابور (البوست حي على blog-post_466)."
-    },
-    {
-      "at": "2026-12-28T03:57:06Z",
-      "robot": "editor",
-      "status": "queued",
-      "reason_ar": "NR-20261227-0009: إعادة صياغة بشرية لجملة سعر اليورو بعد رفض التشابه مرتين، والفحوص عدّت."
-    },
-    {
-      "at": "2026-12-28T04:00:00Z",
-      "robot": "editor",
-      "status": "queued",
-      "reason_ar": "NR-20261227-0009 عدّى فحص المحرر كامل بعد التحرير البشري، وراح للناشر."
-    },
     {
       "at": "2026-12-28T04:30:05Z",
       "robot": "editor",
@@ -7463,6 +7440,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261228-0008 (المرحلة writer).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T07:59:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T07:59:15Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 10 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T07:59:16Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T07:59:21Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — المصري اليوم 27%، صدى البلد 21%",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T07:59:25Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261228-0008 في 17 ثانية (كود 1).",
       "request_id": "NR-20261228-0008"
     }
   ]
