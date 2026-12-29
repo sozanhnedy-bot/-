@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T20:44:27Z",
+  "updated_at": "2026-12-29T20:56:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,13 +7417,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T08:01:08Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.albawabhnews.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 106)",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T08:01:10Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -8754,6 +8747,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T20:56:06Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 8 دقيقة."
     }
   ]
 }
