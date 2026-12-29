@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T20:04:17Z",
+  "updated_at": "2026-12-29T20:26:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,13 +7417,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T07:59:21Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — المصري اليوم 27%، صدى البلد 21%",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T07:59:25Z",
       "robot": "writer",
       "status": "step_failed",
@@ -8757,6 +8750,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T20:26:31Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 18 دقيقة."
     }
   ]
 }
