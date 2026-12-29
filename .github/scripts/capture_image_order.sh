@@ -3,6 +3,7 @@
 # This runs the order on a real emulator, waits for the app's own provider log line, photographs the
 # chat, and pulls the picture the app saved out of its cache - the file is the proof.
 set -uo pipefail
+# Run 8: the strip title rule runs as a unit test in the build step.
 # Run 7: wait up to five minutes for the archive, then check the strip title.
 # Run 6: the strip title is a whole nominal phrase, and empty when there is not one.
 # Run 5 of the image order: the strip's title drops the style words.
