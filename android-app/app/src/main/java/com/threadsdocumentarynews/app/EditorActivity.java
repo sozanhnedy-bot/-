@@ -6580,6 +6580,44 @@ public final class EditorActivity extends Activity {
      */
     private String[] fetchCommonsImage(String rawQuery) {
         if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
+        // A picture already fetched for this query is reused: a repeat run (or a second video on the
+        // same subject) must not depend on the archive answering again.
+        String key = Integer.toHexString(rawQuery.trim().toLowerCase(java.util.Locale.US).hashCode());
+        File cached = new File(getCacheDir(), "archive-" + key + ".jpg");
+        File cachedCredit = new File(getCacheDir(), "archive-" + key + ".txt");
+        if (cached.isFile() && cached.length() > 4000) {
+            String credit = "";
+            try (java.io.FileInputStream creditIn = new java.io.FileInputStream(cachedCredit)) {
+                java.io.ByteArrayOutputStream creditBuffer = new java.io.ByteArrayOutputStream();
+                byte[] creditChunk = new byte[1024];
+                int creditRead;
+                while ((creditRead = creditIn.read(creditChunk)) > 0) creditBuffer.write(creditChunk, 0, creditRead);
+                credit = creditBuffer.toString("UTF-8").trim();
+            } catch (Throwable ignored) {
+            }
+            android.util.Log.i("WorldNewsEditor", "archive picture for \"" + rawQuery + "\" from cache: "
+                    + cached.getName());
+            return new String[]{cached.getAbsolutePath(), credit.isEmpty()
+                    ? "الصورة: أرشيف" : credit};
+        }
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            String[] found = fetchCommonsOnce(rawQuery, key, cached, cachedCredit);
+            if (found != null) return found;
+            android.util.Log.i("WorldNewsEditor", "archive attempt " + attempt + " found nothing for \""
+                    + rawQuery + "\"");
+            try {
+                Thread.sleep(1200L * attempt);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        return fetchOpenverseImage(rawQuery, key, cached, cachedCredit);
+    }
+
+    /** One Wikimedia Commons search, saved under the query's cache name. */
+    private String[] fetchCommonsOnce(String rawQuery, String key, File cached, File cachedCredit) {
+        if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
         try {
             String search = java.net.URLEncoder.encode(rawQuery.trim() + " filetype:bitmap", "UTF-8");
             String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json"
@@ -6645,12 +6683,105 @@ public final class EditorActivity extends Activity {
                 }
                 String credit = "الصورة: " + (artist.isEmpty() ? "Wikimedia Commons" : artist)
                         + (licence.isEmpty() ? " — Wikimedia Commons" : " — " + licence);
+                try {
+                    java.io.FileOutputStream keep = new java.io.FileOutputStream(cached);
+                    java.io.FileInputStream read = new java.io.FileInputStream(out);
+                    byte[] move = new byte[16384];
+                    int moved;
+                    while ((moved = read.read(move)) > 0) keep.write(move, 0, moved);
+                    read.close();
+                    keep.close();
+                    java.io.FileOutputStream creditOut = new java.io.FileOutputStream(cachedCredit);
+                    creditOut.write(credit.getBytes("UTF-8"));
+                    creditOut.close();
+                } catch (Throwable ignored) {
+                }
                 android.util.Log.i("WorldNewsEditor", "commons picture for \"" + rawQuery + "\": "
                         + out.getName() + " credit=\"" + credit + "\"");
                 return new String[]{out.getAbsolutePath(), credit};
             }
         } catch (Throwable error) {
             android.util.Log.i("WorldNewsEditor", "commons picture failed: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+        }
+        return null;
+    }
+
+    /**
+     * Openverse answers with openly licensed pictures from many archives, and it is the second
+     * source when Wikimedia has nothing for a query. Same rules: a real picture, a real credit.
+     */
+    private String[] fetchOpenverseImage(String rawQuery, String key, File cached, File cachedCredit) {
+        if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
+        try {
+            String query = java.net.URLEncoder.encode(rawQuery.trim(), "UTF-8");
+            String url = "https://api.openverse.org/v1/images/?q=" + query
+                    + "&page_size=12&license_type=all&filter_dead=true";
+            java.net.HttpURLConnection connection =
+                    (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(20000);
+            connection.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+            java.io.InputStream stream = connection.getInputStream();
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = stream.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            stream.close();
+            org.json.JSONObject root = new org.json.JSONObject(buffer.toString("UTF-8"));
+            org.json.JSONArray results = root.optJSONArray("results");
+            if (results == null) return null;
+            for (int i = 0; i < results.length(); i++) {
+                org.json.JSONObject item = results.optJSONObject(i);
+                if (item == null) continue;
+                String picture = item.optString("url", "");
+                if (picture.isEmpty()) continue;
+                int width = item.optInt("width", 0), height = item.optInt("height", 0);
+                if (width > 0 && height > 0) {
+                    float ratio = width / (float) height;
+                    if (ratio > 2.2f || ratio < 0.65f || width < 700) continue;
+                }
+                java.net.HttpURLConnection download =
+                        (java.net.HttpURLConnection) new java.net.URL(picture).openConnection();
+                download.setConnectTimeout(15000);
+                download.setReadTimeout(30000);
+                download.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+                java.io.InputStream image = download.getInputStream();
+                File out = new File(getCacheDir(), "openverse-" + System.currentTimeMillis() + ".jpg");
+                java.io.FileOutputStream writer = new java.io.FileOutputStream(out);
+                byte[] block = new byte[16384];
+                int count;
+                while ((count = image.read(block)) > 0) writer.write(block, 0, count);
+                writer.close();
+                image.close();
+                if (out.length() < 4000) {
+                    //noinspection ResultOfMethodCallIgnored
+                    out.delete();
+                    continue;
+                }
+                String creator = item.optString("creator", "");
+                String licence = item.optString("license", "");
+                String credit = "الصورة: " + (creator.isEmpty() ? "Openverse" : creator)
+                        + (licence.isEmpty() ? " — Openverse" : " — " + licence.toUpperCase(java.util.Locale.US));
+                try {
+                    java.io.FileOutputStream keep = new java.io.FileOutputStream(cached);
+                    java.io.FileInputStream readBack = new java.io.FileInputStream(out);
+                    byte[] move = new byte[16384];
+                    int moved;
+                    while ((moved = readBack.read(move)) > 0) keep.write(move, 0, moved);
+                    readBack.close();
+                    keep.close();
+                    java.io.FileOutputStream creditOut = new java.io.FileOutputStream(cachedCredit);
+                    creditOut.write(credit.getBytes("UTF-8"));
+                    creditOut.close();
+                } catch (Throwable ignored) {
+                }
+                android.util.Log.i("WorldNewsEditor", "openverse picture for \"" + rawQuery + "\": "
+                        + out.getName() + " credit=\"" + credit + "\"");
+                return new String[]{out.getAbsolutePath(), credit};
+            }
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "openverse picture failed: "
                     + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
         }
         return null;
