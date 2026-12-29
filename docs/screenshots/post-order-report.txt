@@ -6,46 +6,50 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3483
-WaitTime: 3620
+TotalTime: 4273
+WaitTime: 4293
 Complete
 in front: EditorActivity
-captured shot-post-order-1-chat.png on attempt 1 (287071 bytes)
+captured shot-post-order-1-chat.png on attempt 1 (240470 bytes)
 --- what the app said ---
-12-29 12:36:47.091  3669  3669 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
-12-29 12:36:52.338  3669  3981 I WorldNewsEditor: post order: model=true chars=645 saved=post-1798547812086.md
+12-29 20:02:49.615  3942  3942 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 20:02:59.483  3942  4218 I WorldNewsEditor: post order: model=true chars=763 saved=post-1798574579416.md
 --- the post file the app saved ---
-newest post in the app: files/post-1798547812086.md
-pulled 1147 bytes
+newest post in the app: files/post-1798574579416.md
+pulled 1367 bytes
 --- the post ---
 مصدر الخبر: مكتوب هنا. مفيش مصدر في الأمر، والتطبيق مش بيألّف واحد.
 
-اكتشاف مقبرة أثرية جديدة في سقارة
+اكتشاف مقبرة أثرية جديدة بمنطقة سقارة
 
-أعلنت وزارة السياحة والآثار المصرية عن كشف أثري جديد بمنطقة سقارة الأثرية. يضم مجموعة من المقابر والقطع التي تعود لعصور مختلفة. وأكدت المعاينات الأولية أهمية الاكتشاف في فهم تاريخ المنطقة. بينما تنتظر الجهات الرسمية صدور تقارير علمية دقيقة وموثقة من لجان الفحص المختصة.
+أعلنت وزارة السياحة والآثار المصرية عن كشف أثري جديد في منطقة سقارة الأثرية يعود لعصور مختلفة. تشير المعطيات الأولية إلى أن المقبرة المكتشفة تحتوي على عدد من اللوحات والنقوش الجدارية. تجري البعثة الأثرية الحالية أعمال توثيق شاملة لكل القطع والأواني الفخارية الموجودة داخل الموقع. تم نقل بعض المكتشفات المتحفية إلى المعامل المتخصصة لبدء أعمال الترميم والصيانة اللازمة لها قريباً.
 
-كابشن: تفاصيل جديدة حول الاكتشاف الأثري في منطقة سقارة التاريخية.
+كابشن: تفاصيل جديدة تكشفها وزارة الآثار حول الاكتشاف الأخير بسقارة.
 
-#آثار_مصر #سقارة #اكتشاف_جديد #تاريخ_فرعوني #السياحة_المصرية
+#آثار_مصر #سقارة #تاريخ_فرعوني #اكتشافات_أثرية #السياحة_والآثار
 
-عنوان: ٦ كلمات · نص: ٤٣ كلمة في ٤ جمل · أطول جملة ١٣ كلمة
+عنوان: ٦ كلمات · نص: ٥٩ كلمة في ٤ جمل · أطول جملة ١٦ كلمة
 القاعدة: العنوان ٤–٧ كلمات، الجملة ١٢–٢٠ كلمة، ومن غير جمل الزينة (ar-news-write).
-headline words: 6; longest sentence: 13; problems: 0
+headline words: 6; longest sentence: 16; problems: 0
 --- the app's own last words ---
---------- beginning of main
-12-29 12:36:45.025  3669  3669 I WorldNewsEditor: editor extras: chatOnly=false section=الشات order=اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
-12-29 12:36:45.037  3669  3669 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-12-29 12:36:45.095  3669  3669 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-29 12:36:45.102  3669  3669 I WorldNewsEditor: build info: بصمة البناء: 3cbbfdc · 2026-12-29T12:34:03Z · اتحطت: 29/12 12:36
-12-29 12:36:45.274  3669  3669 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 12:36:45.274  3669  3669 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-12-29 12:36:45.297  3669  3669 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 12:36:45.390  3669  3669 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-29 12:36:46.844  3669  3669 I WorldNewsEditor: بجهّز مقطع العيّنة…
-12-29 12:36:46.935  3669  3669 I WorldNewsEditor: sheet opened: الشات at 53329
-12-29 12:36:47.091  3669  3669 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
-12-29 12:36:47.098  3669  3669 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
-12-29 12:36:47.174  3669  3669 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 12:36:47.388  3669  3669 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 12:36:52.338  3669  3981 I WorldNewsEditor: post order: model=true chars=645 saved=post-1798547812086.md
+12-29 20:02:48.016  3942  3942 I WorldNewsEditor: build info: بصمة البناء: 0e51a0c · 2026-12-29T20:00:28Z · اتحطت: 29/12 20:02
+12-29 20:02:48.286  3942  3942 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 20:02:48.286  3942  3942 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+12-29 20:02:48.311  3942  3942 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 20:02:48.384  3942  3942 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-29 20:02:49.371  3942  3942 I WorldNewsEditor: بجهّز مقطع العيّنة…
+12-29 20:02:49.501  3942  3942 I WorldNewsEditor: sheet opened: الشات at 48958
+12-29 20:02:49.615  3942  3942 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 20:02:49.627  3942  3942 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية جديدة في سقارة
+12-29 20:02:49.690  3942  3942 I WorldNewsEditor: skill matched: news-post
+12-29 20:02:49.695  3942  3942 I WorldNewsEditor: skill loaded: news-post chars=346
+12-29 20:02:49.748  3942  4218 I WorldNewsEditor: skill applied: news-post chars=346
+12-29 20:02:49.901  3942  3942 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 20:02:49.922  3942  3942 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 20:02:51.947  3942  3942 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 20:02:51.947  3942  3942 I WorldNewsEditor: stage sized to project: 501x282 from 1920x1080
+12-29 20:02:51.957  3942  3942 I WorldNewsEditor: preview surface laid out 501x282
+12-29 20:02:52.005  3942  3942 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=501x282
+12-29 20:02:52.006  3942  3942 I WorldNewsEditor: preview surface laid out 501x282
+12-29 20:02:59.483  3942  4218 I WorldNewsEditor: post order: model=true chars=763 saved=post-1798574579416.md
 the post order produced a real post that follows the Arabic rules
