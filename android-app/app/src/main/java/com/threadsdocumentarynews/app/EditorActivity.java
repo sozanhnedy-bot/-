@@ -7396,9 +7396,11 @@ public final class EditorActivity extends Activity {
     private String readyNarrationFile() {
         if (!BuildConfig.DEBUG) return null;
         try {
-            String path = getIntent() == null ? null : getIntent().getStringExtra("ready_narration");
-            if (path == null || path.trim().isEmpty()) return null;
-            File file = new File(path.trim());
+            // The launcher builds a fresh intent for this screen, so an extra handed to the launcher
+            // never arrives here. The file is read from the app's own external folder instead.
+            File external = getExternalFilesDir(null);
+            if (external == null) return null;
+            File file = new File(external, "ready-narration.wav");
             return file.isFile() ? file.getAbsolutePath() : null;
         } catch (Throwable ignored) {
             return null;

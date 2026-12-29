@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 32: the debug build is handed a ready WAV, so the narration path is proved without Gemini App Check.
+# Run 33: the ready WAV sits in the app folder and the narration path reads it, without Gemini App Check.
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -96,7 +96,7 @@ echo "${BEFORE:-none}"
 
 # ---- his own words, one quoted word group, exactly as he said them ----
 echo "--- the order, in his words ---"
-adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور' --es ready_narration '/sdcard/Android/data/com.worldnews.newsapp/files/ready-narration.wav'" || echo "am start reported a non-zero status"
+adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة، البخار، الكهرباء، الترانزستور'" || echo "am start reported a non-zero status"
 wait_activity EditorActivity || FAILED=1
 sleep 15
 shoot shot-video-order-1-plan.png || FAILED=1
