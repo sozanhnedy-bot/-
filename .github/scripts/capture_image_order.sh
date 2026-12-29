@@ -3,6 +3,7 @@
 # This runs the order on a real emulator, waits for the app's own provider log line, photographs the
 # chat, and pulls the picture the app saved out of its cache - the file is the proof.
 set -uo pipefail
+# Run 7: wait up to five minutes for the archive, then check the strip title.
 # Run 6: the strip title is a whole nominal phrase, and empty when there is not one.
 # Run 5 of the image order: the strip's title drops the style words.
 
@@ -69,8 +70,10 @@ adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es sectio
 wait_activity EditorActivity || FAILED=1
 
 # The provider answers in seconds or not at all; wait for its own log line before photographing.
-for i in $(seq 1 24); do
-  if adb logcat -d -s WorldNewsEditor | grep -qE "image provider|image order|generated-"; then break; fi
+# The archive answers in seconds or takes minutes: two runs read as "no picture" while the app was
+# still fetching. Five minutes, then the picture is pulled.
+for i in $(seq 1 60); do
+  if adb logcat -d -s WorldNewsEditor | grep -qE "picture still: collage-"; then break; fi
   sleep 5
 done
 sleep 6
