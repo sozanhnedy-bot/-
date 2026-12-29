@@ -503,7 +503,7 @@ public final class SceneEditorActivity extends Activity {
 
         private RectF deleteRect(int index) {
             RectF rect = cardRect(index);
-            return new RectF(rect.right - dp(24), rect.top + dp(4), rect.right - dp(4), rect.top + dp(24));
+            return new RectF(rect.right - dp(26), rect.top + dp(5), rect.right - dp(6), rect.top + dp(25));
         }
 
         private RectF trimRect(int index, int edge) {
@@ -538,15 +538,15 @@ public final class SceneEditorActivity extends Activity {
                 canvas.clipRect(rect.left + dp(2), rect.top, rect.right - dp(2), rect.bottom);
                 text.setColor(scene.photo != null ? Color.WHITE : INK);
                 text.setTextSize(dp(11));
-                text.setTextAlign(Paint.Align.RIGHT);
+                text.setTextAlign(Paint.Align.LEFT);
                 canvas.drawText(String.format(Locale.US, "%.0fث", scene.seconds),
-                        rect.right - dp(6), rect.bottom - dp(7), text);
+                        rect.left + dp(6), rect.bottom - dp(7), text);
                 text.setTextSize(dp(10));
                 String label = scene.title == null || scene.title.isEmpty()
                         ? "مشهد " + (i + 1) : firstWords(scene.title, 4);
                 // Arabic reads right to left, so the title starts at the card's right edge and is
                 // cut to fit: it used to run across the card beside it.
-                float labelRight = rect.right - dp(i == selected ? 24 : 6);
+                float labelRight = rect.right - dp(i == selected ? 36 : 6);
                 float labelRoom = Math.max(dp(8), labelRight - (rect.left + dp(24)));
                 CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
                         android.text.TextUtils.TruncateAt.END);
