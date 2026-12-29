@@ -2935,8 +2935,11 @@ public final class EditorActivity extends Activity {
             // sometimes, and five beats leave a requested half minute short. The length he asked
             // for is met before the file is written, not explained away in the totals afterwards.
             for (int attempt = 1; attempt <= 3 && lines.size() <= beatsWanted; attempt++) {
-                String ask = attempt == 1 ? topic
-                        : topic + " — زاوية تانية عن الموضوع، من غير تكرار للسطور اللي قبله";
+                // The shape the skill asks for is asked for in the same breath: one short sentence
+                // a line, so the beats land at ten to twelve words and the count lands at six to
+                // eight for half a minute, which is what the timing rules are built on.
+                String ask = topic + " — كل سطر جملة واحدة قصيرة من ١٠ لـ ١٢ كلمة وتنتهي بنقطة";
+                if (attempt > 1) ask += " — زاوية تانية عن الموضوع، من غير تكرار للسطور اللي قبله";
                 try {
                     for (String line : scriptLines(ChatRouter.script(getApplicationContext(), ask))) {
                         String repaired = repairSplitWords(line);
