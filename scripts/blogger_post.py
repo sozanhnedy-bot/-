@@ -295,7 +295,8 @@ def pixel_gate(image: dict, title: str) -> tuple[bool, str]:
             except ValueError:
                 continue
     if payload is None:
-        return False, "بوابة الصور ما رجّعتش نتيجة مفهومة"
+        detail = ((done.stderr or done.stdout or "").strip().splitlines() or [""])[-1][:200]
+        return False, f"بوابة الصور ما رجّعتش نتيجة مفهومة (كود {done.returncode}): {detail}".strip()
     entries = payload if isinstance(payload, list) else [payload]
     bad = [e for e in entries if isinstance(e, dict) and not e.get("ok")]
     if bad:
@@ -883,7 +884,9 @@ def main() -> int:
         entry["pixel_gate"] = {"ok": passed, "reason": why}
         if not passed:
             skipped_for_image += 1
-            print(f"[blogger] pixel gate rejected the image for {candidate.get('url')}: {why}")
+            # Never a silent rejection: the reason goes into the run summary and the gate
+            # report, so a gate that cannot run is visible instead of looking like a dry day.
+            note(f"صورة مرفوضة للخبر {candidate.get('url')}: {why}")
             continue
         sources, primary, image = candidate_sources, candidate, candidate_image
         break
