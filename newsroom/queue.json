@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:02:28Z",
+  "updated_at": "2026-12-29T06:03:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5764,14 +5764,14 @@
     {
       "request_id": "NR-20261229-0001",
       "created_at": "2026-12-29T04:12:44Z",
-      "updated_at": "2026-12-29T06:02:27Z",
+      "updated_at": "2026-12-29T06:03:12Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-29T06:02:57Z",
-      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: commons، المسار: assets/news-images/gen-nr-20261229-0001.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "الذهب اليوم",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%AA%D8%B1%D9%82%D8%A8-%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A/7671976",
@@ -5837,7 +5837,7 @@
       "image": {
         "path": "assets/news-images/gen-nr-20261229-0001.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0001.jpg",
-        "prompt": "Bright daylight illuminates a golden scale resting beside stacked coins and a clock face in a bustling market.",
+        "prompt": "Bright daylight illuminates a golden scale and metallic bullion on a marble desk, surrounded by ticking clocks.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
@@ -5850,7 +5850,7 @@
         "artist": "Nacaru",
         "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
         "has_burned_text": false,
-        "generated_at": "2026-12-29T06:02:21Z"
+        "generated_at": "2026-12-29T06:03:12Z"
       },
       "publication": null,
       "events": [
@@ -5895,9 +5895,21 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الصورة مش من إنتاجنا (حقوق: commons، المسار: assets/news-images/gen-nr-20261229-0001.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-29T06:03:09Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T06:03:12Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (88 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T06:02:27Z"
+      "started_at": "2026-12-29T06:03:09Z"
     }
   ],
   "log": [
