@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 3: the four fields split wherever their labels appear.
 # Run 2: no dash in the source line, and the model is asked for twelve-to-twenty-word sentences.
 # «اكتب بوست …» in the chat: the post comes back as a file shaped by the Arabic news rules.
 # Run 8: a split word is joined back, and a cut hook does not end on a particle.

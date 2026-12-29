@@ -36,7 +36,7 @@ def main(path):
     for phrase in DECORATION:
         if phrase in text:
             problems.append(f"decoration phrase left in: {phrase}")
-    counts = re.search(r"عنوان: ([\d\u0660-\u0669]+) كلمات · نص: ([\d\u0660-\u0669]+) كلمة في ([\d\u0660-\u0669]+) جملة", text)
+    counts = re.search(r"عنوان: ([\d\u0660-\u0669]+) كلمات · نص: ([\d\u0660-\u0669]+) كلمة في ([\d\u0660-\u0669]+) جمل", text)
     if not counts:
         problems.append("the counts line is missing")
     body = ""
