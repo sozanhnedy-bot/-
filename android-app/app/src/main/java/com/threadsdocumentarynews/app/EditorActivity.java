@@ -6498,18 +6498,47 @@ public final class EditorActivity extends Activity {
     private String stillTitleFor(String order) {
         String subject = stripImageVerb(order);
         if (subject.isEmpty()) return "";
-        String[] words = subject.split("\\s+");
+        return titleFromSubject(subject, mediumWords());
+    }
+
+    /** Every word that names a medium, from the style table the picture order reads. */
+    private java.util.List<String> mediumWords() {
+        java.util.List<String> words = new java.util.ArrayList<>();
+        org.json.JSONArray styles = imageStyles();
+        for (int i = 0; i < styles.length(); i++) {
+            org.json.JSONObject style = styles.optJSONObject(i);
+            if (style == null) continue;
+            org.json.JSONArray list = style.optJSONArray("ar");
+            if (list == null) continue;
+            for (int j = 0; j < list.length(); j++) {
+                String word = list.optString(j, "");
+                if (!word.isEmpty()) words.add(word);
+            }
+        }
+        return words;
+    }
+
+    /**
+     * The strip's title out of the order's subject: the style phrase comes off the front, and what
+     * is left has to be a whole nominal phrase. The title stops before the first verb or
+     * preposition, and a leading preposition letter comes off its first word («لرجل» → «رجل»). A
+     * cut phrase is worse than none, so anything shorter than two words is no title at all.
+     *
+     * Static and free of the screen so the rule can be checked without an emulator: the picture
+     * needs the free image quota, and the title must be right whether or not the quota is there.
+     */
+    static String titleFromSubject(String subject, java.util.List<String> mediums) {
+        if (subject == null) return "";
+        String[] words = subject.trim().split("\\s+");
         StringBuilder cleaned = new StringBuilder();
         // The style phrase sits right after the verb («بأسلوب كولاج ورقي») and is not part of the
-        // subject. The connector and the run of medium words that follows it come off, so the
-        // title is the order's own subject and nothing else. A run of three at most, so a subject
-        // that happens to contain «خط» further along is left alone.
+        // subject. The connector and the run of medium words that follows it come off.
         int index = 0;
         int dropped = 0;
         while (index < words.length && dropped < 4) {
             String word = words[index].trim();
             if (word.isEmpty()) { index++; continue; }
-            if (isStyleConnector(word) || isMediumWord(word)) { index++; dropped++; continue; }
+            if (isStyleConnector(word) || isMediumWord(word, mediums)) { index++; dropped++; continue; }
             break;
         }
         for (; index < words.length; index++) {
@@ -6518,9 +6547,6 @@ public final class EditorActivity extends Activity {
             if (cleaned.length() > 0) cleaned.append(' ');
             cleaned.append(word);
         }
-        // What is left has to be a whole nominal phrase: the title stops before the first verb or
-        // preposition, and a leading preposition letter comes off its first word («لرجل» → «رجل»).
-        // A cut phrase is worse than no phrase, so anything shorter than two words is no title.
         String[] kept = cleaned.toString().split("\\s+");
         java.util.List<String> phrase = new java.util.ArrayList<>();
         for (int i = 0; i < kept.length && phrase.size() < 4; i++) {
@@ -6544,24 +6570,6 @@ public final class EditorActivity extends Activity {
         return out.toString();
     }
 
-    /**
-     * True for the word that ends a nominal phrase: a preposition, a particle, or a present-tense
-     * verb. «لرجل عجوز بيقرأ كتاب» gives «رجل عجوز», which is a phrase; «رجل عجوز بيقرأ» is not.
-     */
-    private static boolean isPhraseBreak(String word) {
-        String bare = word.replaceFirst("^(و|ف)", "");
-        String[] particles = {"في", "من", "على", "عن", "إلى", "الى", "مع", "أن", "إن", "اللي",
-                "التي", "الذي", "ده", "دي", "كل", "بين", "حتى", "عشان", "لأن", "لكن"};
-        for (String particle : particles) {
-            if (bare.equals(particle)) return true;
-        }
-        String[] verbStarts = {"بي", "يت", "بت", "هيب", "راح"};
-        for (String start : verbStarts) {
-            if (bare.length() >= 4 && bare.startsWith(start)) return true;
-        }
-        return false;
-    }
-
     /** «بأسلوب», «بشكل», «على طريقة»: the words that introduce a medium, never the subject. */
     private static boolean isStyleConnector(String word) {
         String bare = word.replaceFirst("^[وف]", "");
@@ -6574,21 +6582,16 @@ public final class EditorActivity extends Activity {
     }
 
     /** True when the word names a medium, including its derived forms: «ورق» covers «ورقي». */
-    private boolean isMediumWord(String word) {
-        if (isStyleWord(word)) return true;
+    private static boolean isMediumWord(String word, java.util.List<String> mediums) {
+        if (word == null || mediums == null) return false;
+        for (String medium : mediums) {
+            if (word.equals(medium)) return true;
+        }
         String bare = word.replaceFirst("^(بال|كال|فال|ال|ب|ك|ف|ل)", "");
         if (bare.length() < 3) return false;
-        org.json.JSONArray styles = imageStyles();
-        for (int i = 0; i < styles.length(); i++) {
-            org.json.JSONObject style = styles.optJSONObject(i);
-            if (style == null) continue;
-            org.json.JSONArray list = style.optJSONArray("ar");
-            if (list == null) continue;
-            for (int j = 0; j < list.length(); j++) {
-                String medium = list.optString(j, "");
-                if (medium.length() < 3) continue;
-                if (bare.startsWith(medium) || medium.startsWith(bare)) return true;
-            }
+        for (String medium : mediums) {
+            if (medium.length() < 3) continue;
+            if (bare.startsWith(medium) || medium.startsWith(bare)) return true;
         }
         return false;
     }
