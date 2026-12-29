@@ -6,75 +6,66 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4146
-WaitTime: 4172
+TotalTime: 4539
+WaitTime: 4552
 Complete
 in front: EditorActivity
-captured shot-script-order-1-chat.png on attempt 1 (298201 bytes)
+captured shot-script-order-1-chat.png on attempt 1 (295884 bytes)
 --- what the app said ---
-12-29 11:44:43.821  3711  3711 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
-12-29 11:45:03.126  3711  4054 I WorldNewsEditor: script order: beats=6 wanted=7 lines=11 seconds=30 model=true saved=script-1798544703037.md
+12-29 11:52:03.837  3653  3653 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:52:15.399  3653  3854 I WorldNewsEditor: script order: beats=5 wanted=7 lines=13 seconds=30 model=true saved=script-1798545134616.md
 --- the script file the app saved ---
-newest script in the app: files/script-1798544703037.md
-pulled 2437 bytes
+newest script in the app: files/script-1798545134616.md
+pulled 2424 bytes
 --- the script ---
 سكريبت وثائقي — الخط العربي في ٣٠
 
-المدة: ٣٠ ثانية · ٦ بيتات · القوس: خطاف ← تكلفة ← نتيجة · معدل السرد: ٢٫٤ كلمة/ثانية
+المدة: ٣٠ ثانية · ٥ بيتات · القوس: خطاف ← تكلفة ← نتيجة · معدل السرد: ٢٫٤ كلمة/ثانية
 النص على الشاشة ٤ كلمات أو أقل، والخطاف ٧ كلمات أو أقل، وكل سطر جملة كاملة.
 
 بيت ١ (٢٫٩ ث) — خطاف
-السرد: «رحلة ب صرية تمتد لأكثر من ألف.» (٧ كلمات)
-على الشاشة: «رحلة ب صرية تمتد» (٤ كلمات)
+السرد: «الخط العربي بيتجاوز كونة مجرد وسيلة للكتابة.» (٧ كلمات)
+على الشاشة: «الخط العربي بيتجاوز كونة» (٤ كلمات)
 الكاميرا: دفع داخل
 
-بيت ٢ (٥٫٨ ث)
-السرد: «الخط العربي مش بس وسيلة للكتابة، ده فن قائم بذاته بيعكس روح الثقافة والتاريخ.» (١٤ كلمات)
-على الشاشة: «الخط العربي مش بس» (٤ كلمات)
+بيت ٢ (٨٫٣ ث)
+السرد: «اتطور الخط العربي من النمط الكوفي الجاف، وصولاً لمدارس متنوعة زي الثلث والنسخ والفارسي، وكل مدرسة ليها قواعدها ومقاييسها الدقيقة.» (٢٠ كلمات)
+على الشاشة: «اتطور الخط العربي من» (٤ كلمات)
 الكاميرا: بان
 
-بيت ٣ (٥٫٤ ث)
-السرد: «تنوعت أنواعه بين الكُوفي، الرقعة، الثلث، والنسخ، وكل نوع ليه قواعده وميزاته الخاصة.» (١٣ كلمات)
-على الشاشة: «تنوعت أنواعه بين الكُوفي،» (٤ كلمات)
+بيت ٣ (٦٫٧ ث)
+السرد: «الحروف العربية بتميزها مرونة عالية بتسمح للمخططين بتشكيل لوحات فنية بتدمج بين المعنى البصري والروحي للنصوص.» (١٦ كلمات)
+على الشاشة: «الحروف العربية بتميزها مرونة» (٤ كلمات)
 الكاميرا: بارالاكس
 
-بيت ٤ (٥٫٤ ث)
-السرد: «بيعتمد على مرونة الحروف واتزانها عشان يخلق لوحات فنية بتحكي قصص وتوثق تراث.» (١٣ كلمات)
-على الشاشة: «بيعتمد على مرونة الحروف» (٤ كلمات)
+بيت ٤ (٧٫٥ ث)
+السرد: «دخل الخط العربي في فنون المعمار، والزخرفة، والعملات، وبقى عنصر أساسي في الهوية البصرية للحضارة الإسلامية عبر التاريخ.» (١٨ كلمات)
+على الشاشة: «دخل الخط العربي في» (٤ كلمات)
 الكاميرا: سحب خارج
 
-بيت ٥ (٦٫٧ ث)
-السرد: «المهتمون بالفنون بيؤكدوا إن الحفاظ على هذا الإرث وتطويره بيحتاج لدعم مستمر ودراسة متعمقة للمصادر التاريخية.» (١٦ كلمات)
-على الشاشة: «المهتمون بالفنون بيؤكدوا إن» (٤ كلمات)
-الكاميرا: تلت
-
-بيت ٦ (٥٫٤ ث) — النتيجة
-السرد: «فن الخط العربي بيفضل دايمًا نافذة حية بتجمع بين أصالة الماضي وجماليات الحاضر.» (١٣ كلمات)
-على الشاشة: «فن الخط العربي بيفضل» (٤ كلمات)
+بيت ٥ (٨٫٣ ث) — النتيجة
+السرد: «بيواجه الخط العربي اليوم تحديات في ظل الرقمنة، لكنه لسه بيشهد اهتمام متزايد من فنانين ومصممين بيسعوا للحفاظ على استمراريته.» (٢٠ كلمات)
+على الشاشة: «بيواجه الخط العربي اليوم» (٤ كلمات)
 الكاميرا: ثابت
 
-مجموع الكلام: ٧٦ كلمة · المطلوب ٣٠ ثانية · الفعلي ٣١٫٧ ثانية (٢٫٤ كلمة/ثانية).
+مجموع الكلام: ٨١ كلمة · المطلوب ٣٠ ثانية · الفعلي ٣٣٫٨ ثانية (٢٫٤ كلمة/ثانية).
 كل الحركات فوق من اللي الكولاج يعرف يعملها.
-beats: 6; problems: 0
+beats: 5; problems: 0
 --- the app's own last words ---
-12-29 11:44:42.042  3711  3711 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 11:44:42.049  3711  3711 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-12-29 11:44:42.074  3711  3711 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 11:44:42.157  3711  3711 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-29 11:44:43.435  3711  3711 I WorldNewsEditor: بجهّز مقطع العيّنة…
-12-29 11:44:43.490  3711  3711 I WorldNewsEditor: sheet opened: الشات at 53305
-12-29 11:44:43.821  3711  3711 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
-12-29 11:44:43.830  3711  3711 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
-12-29 11:44:43.932  3711  3711 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 11:44:44.196  3711  3711 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 11:45:03.126  3711  4054 I WorldNewsEditor: script order: beats=6 wanted=7 lines=11 seconds=30 model=true saved=script-1798544703037.md
-12-29 11:45:09.338  3711  3711 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
-12-29 11:45:09.352  3711  3711 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-29 11:45:09.400  3711  3711 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 11:45:09.419  3711  3711 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1807 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
-12-29 11:45:09.524  3711  3711 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 11:45:09.605  3711  3711 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 11:45:09.610  3711  3711 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-29 11:45:09.621  3711  3711 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 11:45:10.170  3711  3711 I WorldNewsEditor: preview surface laid out 1048x590
+--------- beginning of main
+12-29 11:52:02.040  3653  3653 I WorldNewsEditor: editor extras: chatOnly=false section=الشات order=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:52:02.053  3653  3653 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-29 11:52:02.122  3653  3653 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-29 11:52:02.154  3653  3653 I WorldNewsEditor: build info: بصمة البناء: 597f392 · 2026-12-29T11:49:20Z · اتحطت: 29/12 11:51
+12-29 11:52:02.338  3653  3653 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 11:52:02.338  3653  3653 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+12-29 11:52:02.354  3653  3653 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 11:52:02.380  3653  3653 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-29 11:52:03.613  3653  3653 I WorldNewsEditor: بجهّز مقطع العيّنة…
+12-29 11:52:03.655  3653  3653 I WorldNewsEditor: sheet opened: الشات at 51832
+12-29 11:52:03.837  3653  3653 I WorldNewsEditor: chat order: اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:52:03.845  3653  3653 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت وثائقي عن الخط العربي في ٣٠ ثانية
+12-29 11:52:03.925  3653  3653 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 11:52:04.144  3653  3653 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 11:52:15.399  3653  3854 I WorldNewsEditor: script order: beats=5 wanted=7 lines=13 seconds=30 model=true saved=script-1798545134616.md
 the script order produced a real script document that follows the Arabic rules
