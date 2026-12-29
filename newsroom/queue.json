@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:22:33Z",
+  "updated_at": "2026-12-29T17:22:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,8 +6810,8 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:22:30Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T17:22:35Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -6989,20 +6989,19 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية» (338 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T17:22:35Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T17:22:08Z",
+      "started_at": "2026-12-29T17:22:35Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T06:01:51Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261228-0008 (المرحلة editor).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T06:01:53Z",
       "robot": "editor",
@@ -8346,6 +8345,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261229-0006 في 25 ثانية (كود 0).",
+      "request_id": "NR-20261229-0006"
+    },
+    {
+      "at": "2026-12-29T17:22:35Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261229-0006 (المرحلة illustrator).",
       "request_id": "NR-20261229-0006"
     }
   ]
