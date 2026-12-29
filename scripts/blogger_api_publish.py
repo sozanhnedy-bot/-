@@ -240,7 +240,15 @@ def main() -> int:
         note("data/pending-post.json is missing; the writing step produced nothing today")
         return 0
 
-    post = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
+    try:
+        post = json.loads(PENDING_PATH.read_text(encoding="utf-8"))
+    except ValueError:
+        post = {}
+    if not isinstance(post, dict) or not str(post.get("html") or "").strip():
+        # An emptied placeholder is not a prepared piece: say so and stop, instead of
+        # failing the whole run on a file that only looks like a draft.
+        note("data/pending-post.json is empty; the writing step produced nothing today")
+        return 0
     primary = str(post.get("primary_url") or "")
     state = load_state()
 
