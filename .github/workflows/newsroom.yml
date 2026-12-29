@@ -20,6 +20,14 @@ on:
     # شبكة أمان فقط: لو السلسلة انقطعت (إلغاء يدوي أو خطأ)، الجولة دي ترجّعها.
     - cron: "17 */3 * * *"
 
+  # الجداول بتضيع على المستودع ده (٢٩ ديسمبر: ٩٤٪ من نبضات الكاتب ضاعت في ٢٤ ساعة)،
+  # والحدث الوحيد اللي بيوصل بانتظام هو الـpush. أي تغيير في الطابور بيولّع جولة،
+  # والسلسلة بتمشي بالكوميتات اللي الروبوتات بتعملها وقت الشغل الحقيقي.
+  push:
+    branches: [main]
+    paths:
+      - newsroom/queue.json
+
   workflow_dispatch:
     inputs:
       robot:
@@ -139,7 +147,9 @@ jobs:
         run: python -m newsroom.coordinator --status
 
       - name: Record the run in the queue log
-        if: always()
+        # جولة الـpush ما تسجّلش كوميت: الكوميت بتاعها هو اللي ولّعها، فلو سجّلت
+        # كوميت جديد هتولّد جولة وراها من غير شغل حقيقي — لفّة فاضية.
+        if: always() && github.event_name != 'push'
         env:
           JOB_STATUS: ${{ job.status }}
           ROUND_OUTCOME: ${{ steps.round.outcome }}
