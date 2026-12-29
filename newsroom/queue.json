@@ -7060,13 +7060,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T06:25:59Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261229-0001 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261229-0001"
-    },
-    {
       "at": "2026-12-29T06:26:02Z",
       "robot": "coordinator",
       "status": "restart",
@@ -8406,6 +8399,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
+    },
+    {
+      "at": "2026-12-29T18:21:39Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد · [main 361db7e] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD · b5fd483..2472600  main       -> origin/main"
     }
   ]
 }
