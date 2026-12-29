@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T07:33:43Z",
+  "generated_at": "2026-12-29T07:59:27Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 1 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,9 +11,9 @@
   "images_ours": 22,
   "published_total": 23,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 3,
+  "dropped_insufficient_sources": 2,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 23,
@@ -458,8 +458,8 @@
     },
     {
       "request_id": "NR-20261228-0008",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "إحالة عمرو واكد وخالد أبو النجا و17 متهمًا للمحاكمة الجنائية أمام الدوائر الإرهابية",
       "trend": {
         "title": "عمرو واكد",
@@ -472,7 +472,7 @@
       "url": null,
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات الواردة في ورقة الحقائق لا تكفي لببلغ الحد الأدنى المطلوب للطول وهو 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
+      "last_error_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 27%) بعد 3 جولات تصحيح: «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً إلى المحاكمة الجنائية أمام إحدى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20261229-0001",
