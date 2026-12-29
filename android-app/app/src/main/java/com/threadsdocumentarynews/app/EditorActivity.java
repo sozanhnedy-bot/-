@@ -3016,7 +3016,10 @@ public final class EditorActivity extends Activity {
             String failure = null;
             for (int attempt = 1; attempt <= 2 && draft == null; attempt++) {
                 try {
-                    draft = ChatRouter.post(getApplicationContext(), topic);
+                    // The sentence length the skill asks for is asked for in the same breath: the
+                    // model's own sentences ran to twenty-one words, which is one over the rule.
+                    draft = ChatRouter.post(getApplicationContext(),
+                            topic + " — كل جملة من ١٢ لـ ٢٠ كلمة، والعنوان من ٤ لـ ٧ كلمات");
                 } catch (Throwable error) {
                     failure = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
                     android.util.Log.i("WorldNewsEditor", "post order: attempt " + attempt + " failed: " + failure);
@@ -3059,7 +3062,7 @@ public final class EditorActivity extends Activity {
         if (headline.isEmpty()) headline = trimWords(topic, 7);
         StringBuilder out = new StringBuilder();
         if (!hasSource) {
-            out.append("مصدر الخبر: مكتوب هنا — مفيش مصدر في الأمر، والتطبيق مش بيألّف واحد.\n\n");
+            out.append("مصدر الخبر: مكتوب هنا. مفيش مصدر في الأمر، والتطبيق مش بيألّف واحد.\n\n");
         }
         out.append(headline).append("\n\n");
         out.append(body).append("\n\n");
@@ -3075,7 +3078,7 @@ public final class EditorActivity extends Activity {
         }
         out.append("عنوان: ").append(wordCount(headline)).append(" كلمات · نص: ")
                 .append(wordCount(body)).append(" كلمة في ").append(sentences)
-                .append(" جملة · أطول جملة ").append(longest).append(" كلمة\n");
+                .append(sentences == 1 ? " جملة" : " جمل").append(" · أطول جملة ").append(longest).append(" كلمة\n");
         out.append("القاعدة: العنوان ٤–٧ كلمات، الجملة ١٢–٢٠ كلمة، ومن غير جمل الزينة (ar-news-write).\n");
         return arabicDigits(out.toString());
     }
