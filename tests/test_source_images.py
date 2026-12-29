@@ -58,8 +58,23 @@ class SourceImageTests(unittest.TestCase):
         self.assertEqual(meta["credit"], "الصورة: صدى البلد")
         self.assertEqual(meta["source_page"], "https://x.example/a")
 
-    def test_source_image_wins_over_card(self):
-        source = {"name": "المصدر", "url": "https://x.example/a"}
+    def _source(self):
+        return {"name": "المصدر", "url": "https://x.example/a"}
+
+    def test_source_image_is_not_used_by_default(self):
+        """صورة الناشر مش ترخيص: مش بتاخد مكان الكارت من غير موافقة صريحة."""
+        with mock.patch.object(illustrator, "fetch_source_image",
+                               return_value=(jpeg(1200, 675), {"rights": common.RIGHTS_SOURCE,
+                                                               "credit": "الصورة: المصدر",
+                                                               "source_page": "https://x.example/a",
+                                                               "source_image_url": "https://x.example/p.jpg",
+                                                               "source_name": "المصدر"})) as fetch, \
+             mock.patch.object(illustrator, "find_commons_image", return_value=None):
+            _, _, meta = illustrator.draw("p", 1, "عنوان", "world", sources=[self._source()])
+        fetch.assert_not_called()
+        self.assertEqual(meta["rights"], common.RIGHTS_OURS)
+
+    def test_source_image_is_used_only_when_approved(self):
         with mock.patch.object(illustrator, "fetch_source_image",
                                return_value=(jpeg(1200, 675), {"rights": common.RIGHTS_SOURCE,
                                                                "credit": "الصورة: المصدر",
@@ -67,8 +82,16 @@ class SourceImageTests(unittest.TestCase):
                                                                "source_image_url": "https://x.example/p.jpg",
                                                                "source_name": "المصدر"})), \
              mock.patch.object(illustrator, "find_commons_image", return_value=None):
-            _, _, meta = illustrator.draw("p", 1, "عنوان", "world", sources=[source])
+            _, _, meta = illustrator.draw("p", 1, "عنوان", "world",
+                                          sources=[self._source()], allow_source=True)
         self.assertEqual(meta["rights"], common.RIGHTS_SOURCE)
+
+    def test_commons_still_wins_over_card(self):
+        candidate = {"artist": "فلان", "licence": "CC BY-SA 4.0", "page": "https://c.example/p"}
+        with mock.patch.object(illustrator, "find_commons_image", return_value=candidate), \
+             mock.patch.object(illustrator, "download_commons", return_value=(jpeg(1200, 675), "jpg")):
+            _, _, meta = illustrator.draw("p", 1, "عنوان", "world", sources=[self._source()])
+        self.assertEqual(meta["rights"], "commons")
 
 
 class EditorAcceptsSourceImageTests(unittest.TestCase):
