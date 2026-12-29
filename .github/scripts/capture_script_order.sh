@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 2: one beat per line the model wrote, the hook cut to seven words, the topic stripped.
 # «اعمل لي سكريبت …» in the chat: the order must come back as a real script document in the Arabic
 # skill's shape (hook of seven words or less, beats at 2.4 Arabic words a second, on-screen text of
 # four words or less), saved as a file, not left as a paragraph in the chat. This runs the order on a

@@ -21,8 +21,11 @@ def main(path):
     for on_screen in re.findall(r"^على الشاشة: «(.+?)» \((\d+) كلمات\)", text, re.M):
         if int(on_screen[1]) > 4:
             problems.append(f"on-screen text «{on_screen[0]}» is {on_screen[1]} words, over four")
+    # Only the camera lines are checked: the script's own closing note used to name the moves it
+    # avoids, and the check read that note as the script using them.
+    cameras = " ".join(re.findall(r"^الكاميرا: (.+)$", text, re.M))
     for word in FORBIDDEN:
-        if word in text:
+        if word in cameras:
             problems.append(f"forbidden camera move: {word}")
     if "٢٫٤" not in text:
         problems.append("the narration rate from the skill is not stated")
