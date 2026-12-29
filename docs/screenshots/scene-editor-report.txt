@@ -5,22 +5,22 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Scen
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.SceneEditorActivity
-TotalTime: 2407
-WaitTime: 2441
+TotalTime: 2752
+WaitTime: 2839
 Complete
 in front: SceneEditorActivity
-captured shot-scene-editor-1-open.png on attempt 1 (822638 bytes)
+captured shot-scene-editor-1-open.png on attempt 1 (407185 bytes)
 --- what the editor says it laid out ---
-12-29 03:54:37.557  3288  3288 I WorldNewsEditor: editor geometry: export at 958,209 strip x=37 y=1934 size=1173x252
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 0: cx=184 left=48 right=320 top=1934 bottom=2186 seconds=4.0 title=أدوات حجرية
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 1: cx=472 left=336 right=608 top=1934 bottom=2186 seconds=4.0 title=النار
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 2: cx=760 left=624 right=896 top=1934 bottom=2186 seconds=4.0 title=الكتابة
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 3: cx=1048 left=912 right=1184 top=1934 bottom=2186 seconds=4.0 title=الطباعة
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor geometry: export at 958,209 strip x=37 y=1934 size=1173x252
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 0: cx=184 left=48 right=320 top=1934 bottom=2186 seconds=4.0 title=أدوات حجرية
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 1: cx=472 left=336 right=608 top=1934 bottom=2186 seconds=4.0 title=النار
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 2: cx=760 left=624 right=896 top=1934 bottom=2186 seconds=4.0 title=الكتابة
-12-29 03:54:37.571  3288  3288 I WorldNewsEditor: editor card 3: cx=1048 left=912 right=1184 top=1934 bottom=2186 seconds=4.0 title=الطباعة
+12-29 03:55:09.689  3976  3976 I WorldNewsEditor: editor geometry: export at 958,209 strip x=37 y=1934 size=1173x252
+12-29 03:55:09.689  3976  3976 I WorldNewsEditor: editor card 0: cx=184 left=48 right=320 top=1934 bottom=2186 seconds=4.0 title=أدوات حجرية
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 1: cx=472 left=336 right=608 top=1934 bottom=2186 seconds=4.0 title=النار
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 2: cx=760 left=624 right=896 top=1934 bottom=2186 seconds=4.0 title=الكتابة
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 3: cx=1048 left=912 right=1184 top=1934 bottom=2186 seconds=4.0 title=الطباعة
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor geometry: export at 958,209 strip x=37 y=1934 size=1173x252
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 0: cx=184 left=48 right=320 top=1934 bottom=2186 seconds=4.0 title=أدوات حجرية
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 1: cx=472 left=336 right=608 top=1934 bottom=2186 seconds=4.0 title=النار
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 2: cx=760 left=624 right=896 top=1934 bottom=2186 seconds=4.0 title=الكتابة
+12-29 03:55:09.690  3976  3976 I WorldNewsEditor: editor card 3: cx=1048 left=912 right=1184 top=1934 bottom=2186 seconds=4.0 title=الطباعة
 EXPORT_X=958; EXPORT_Y=209
 CARD0_CX=184; CARD0_L=48; CARD0_R=320; CARD0_TOP=1934; CARD0_BOT=2186; CARD0_SEC=4.0
 CARD1_CX=472; CARD1_L=336; CARD1_R=608; CARD1_TOP=1934; CARD1_BOT=2186; CARD1_SEC=4.0
@@ -28,30 +28,30 @@ CARD2_CX=760; CARD2_L=624; CARD2_R=896; CARD2_TOP=1934; CARD2_BOT=2186; CARD2_SE
 CARD3_CX=1048; CARD3_L=912; CARD3_R=1184; CARD3_TOP=1934; CARD3_BOT=2186; CARD3_SEC=4.0
 CARD_COUNT=4
 strip mid line y=2060, cards=4
-captured shot-scene-editor-2-select.png on attempt 1 (810638 bytes)
-12-29 03:54:36.638  3288  3288 I WorldNewsEditor: editor selected: 0 title=أدوات حجرية
-12-29 03:54:49.588  3288  3288 I WorldNewsEditor: editor selected: 1 title=النار
-captured shot-scene-editor-3-reorder.png on attempt 1 (818059 bytes)
+captured shot-scene-editor-2-select.png on attempt 1 (397234 bytes)
+12-29 03:55:08.343  3976  3976 I WorldNewsEditor: editor selected: 0 title=أدوات حجرية
+12-29 03:55:20.157  3976  3976 I WorldNewsEditor: editor selected: 1 title=النار
+captured shot-scene-editor-3-reorder.png on attempt 1 (405877 bytes)
 reorder log lines: 1
-captured shot-scene-editor-4-trim.png on attempt 1 (822333 bytes)
-trim log: 12-29 03:55:00.311  3288  3288 I WorldNewsEditor: editor trimmed scene 0 to 1.6214238s
-after the trim: card0 left=48 right=242 seconds=2.449994
+captured shot-scene-editor-4-trim.png on attempt 1 (428533 bytes)
+trim log: 12-29 03:55:31.500  3976  3976 I WorldNewsEditor: editor trimmed scene 0 to 1.7107077s
+after the trim: card0 left=48 right=242 seconds=2.375
 cross at 204,1972 on card 0 (left=48 right=242)
-captured shot-scene-editor-5-delete.png on attempt 1 (818883 bytes)
-delete log: 12-29 03:55:06.462  3288  3288 I WorldNewsEditor: editor deleted scene 0 remaining=3
+captured shot-scene-editor-5-delete.png on attempt 1 (405287 bytes)
+delete log: 12-29 03:55:38.298  3976  3976 I WorldNewsEditor: editor deleted scene 0 remaining=3
 --- export ---
-captured shot-scene-editor-6-export.png on attempt 1 (798903 bytes)
-12-29 03:55:20.219  3288  4833 I WorldNewsEditor: scene editor export: scene 1 frames=120 seconds=4.0
-12-29 03:55:28.705  3288  4833 I WorldNewsEditor: scene editor export: scene 2 frames=120 seconds=4.0
-12-29 03:55:38.661  3288  4833 I WorldNewsEditor: scene editor export: scene 3 frames=120 seconds=4.0
-12-29 03:56:49.543  3288  4833 I WorldNewsEditor: scene editor export done: world-news-1798516510509.mp4 6215272 bytes uri=content://media/external/video/media/1000000019
-exported file on the device: /sdcard/Movies/World News/world-news-1798516510509.mp4
-pulled 6215272 bytes
+captured shot-scene-editor-6-export.png on attempt 1 (407823 bytes)
+12-29 03:55:51.452  3976  5010 I WorldNewsEditor: scene editor export: scene 1 frames=120 seconds=4.0
+12-29 03:55:58.172  3976  5010 I WorldNewsEditor: scene editor export: scene 2 frames=120 seconds=4.0
+12-29 03:56:03.841  3976  5010 I WorldNewsEditor: scene editor export: scene 3 frames=120 seconds=4.0
+12-29 03:57:39.095  3976  5010 I WorldNewsEditor: scene editor export done: world-news-1798516543181.mp4 3500724 bytes uri=content://media/external/video/media/1000000019
+exported file on the device: /sdcard/Movies/World News/world-news-1798516543181.mp4
+pulled 3500724 bytes
 width=1080
 height=1920
 nb_frames=360
 duration=12.000000
-size=6215272
-published scene-editor-first-scene.png (1205396 bytes)
+size=3500724
+published scene-editor-first-scene.png (549593 bytes)
 --- opening the editor on a real order ---
 .github/scripts/capture_scene_editor.sh: line 193: LAUNCHER: unbound variable
