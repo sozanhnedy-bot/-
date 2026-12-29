@@ -6340,12 +6340,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T12:18:06Z",
-      "robot": "coordinator",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
-    {
       "at": "2026-12-28T13:08:09Z",
       "robot": "radar",
       "status": "step_start",
@@ -7689,6 +7683,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-29T09:36:26Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
