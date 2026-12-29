@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:28:04Z",
+  "updated_at": "2026-12-29T08:32:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5530,8 +5530,8 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T08:28:04Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T08:32:24Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -5618,12 +5618,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-29T01:54:44Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 62%): «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً، من بينهم الفنانان عمرو واكد وخالد أبو الن». لازم تتكتب من جديد بأسلوبنا. (محاولة 1: إعادة بعد 30 ثانية)"
-        },
         {
           "at": "2026-12-29T01:55:58Z",
           "robot": "writer",
@@ -5857,9 +5851,15 @@
           "robot": "requeue",
           "state": "queued",
           "reason_ar": "إعادة بعد باتش الأعداد (Main، ٢٩ ديسمبر)"
+        },
+        {
+          "at": "2026-12-29T08:32:24Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T08:20:47Z"
+      "started_at": "2026-12-29T08:32:24Z"
     },
     {
       "request_id": "NR-20261229-0001",
@@ -6236,13 +6236,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T05:54:48Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261228-0003 (المرحلة illustrator).",
-      "request_id": "NR-20261228-0003"
-    },
     {
       "at": "2026-12-28T05:54:59Z",
       "robot": "illustrator",
@@ -7590,6 +7583,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-29T08:32:24Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261228-0008 (المرحلة writer).",
+      "request_id": "NR-20261228-0008"
     }
   ]
 }
