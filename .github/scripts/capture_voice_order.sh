@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Run 2: HomeActivity hands the voice extras on to the editor.
 # Voice orders, on an emulator with no microphone. Two things are proven here and one is not:
 #   a) with the microphone permission refused, the app says so in one Arabic sentence instead of
 #      pretending to listen;
