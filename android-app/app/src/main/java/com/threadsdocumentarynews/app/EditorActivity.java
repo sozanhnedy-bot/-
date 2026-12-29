@@ -6518,14 +6518,48 @@ public final class EditorActivity extends Activity {
             if (cleaned.length() > 0) cleaned.append(' ');
             cleaned.append(word);
         }
+        // What is left has to be a whole nominal phrase: the title stops before the first verb or
+        // preposition, and a leading preposition letter comes off its first word («لرجل» → «رجل»).
+        // A cut phrase is worse than no phrase, so anything shorter than two words is no title.
         String[] kept = cleaned.toString().split("\\s+");
+        java.util.List<String> phrase = new java.util.ArrayList<>();
+        for (int i = 0; i < kept.length && phrase.size() < 4; i++) {
+            String word = kept[i] == null ? "" : kept[i].trim();
+            if (word.isEmpty()) continue;
+            if (!phrase.isEmpty() && isPhraseBreak(word)) break;
+            phrase.add(word);
+        }
+        if (phrase.isEmpty()) return "";
+        String first = phrase.get(0);
+        if (first.length() > 3 && "لبكف".indexOf(first.charAt(0)) >= 0) {
+            phrase.set(0, first.substring(1));
+        }
+        if (phrase.size() < 2) return "";
         StringBuilder out = new StringBuilder();
-        for (int i = 0; i < kept.length && i < 4; i++) {
-            if (kept[i].isEmpty()) continue;
+        for (String word : phrase) {
+            if (word.isEmpty()) continue;
             if (out.length() > 0) out.append(' ');
-            out.append(kept[i]);
+            out.append(word);
         }
         return out.toString();
+    }
+
+    /**
+     * True for the word that ends a nominal phrase: a preposition, a particle, or a present-tense
+     * verb. «لرجل عجوز بيقرأ كتاب» gives «رجل عجوز», which is a phrase; «رجل عجوز بيقرأ» is not.
+     */
+    private static boolean isPhraseBreak(String word) {
+        String bare = word.replaceFirst("^(و|ف)", "");
+        String[] particles = {"في", "من", "على", "عن", "إلى", "الى", "مع", "أن", "إن", "اللي",
+                "التي", "الذي", "ده", "دي", "كل", "بين", "حتى", "عشان", "لأن", "لكن"};
+        for (String particle : particles) {
+            if (bare.equals(particle)) return true;
+        }
+        String[] verbStarts = {"بي", "يت", "بت", "هيب", "راح"};
+        for (String start : verbStarts) {
+            if (bare.length() >= 4 && bare.startsWith(start)) return true;
+        }
+        return false;
     }
 
     /** «بأسلوب», «بشكل», «على طريقة»: the words that introduce a medium, never the subject. */
