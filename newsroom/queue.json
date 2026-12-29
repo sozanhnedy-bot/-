@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:44:24Z",
+  "updated_at": "2026-12-29T19:44:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,13 +7417,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T07:59:06Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261228-0008 (المرحلة writer).",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T07:59:09Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -8759,6 +8752,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261229-0008 على البلوجر.",
+      "request_id": "NR-20261229-0008"
+    },
+    {
+      "at": "2026-12-29T19:44:27Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261229-0008 في 347 ثانية (كود 0).",
       "request_id": "NR-20261229-0008"
     }
   ]
