@@ -233,7 +233,12 @@ def request_next_round(queue: dict, reason: str, delay_seconds: int | None = Non
     delay = 0 if not delay_seconds else max(0, min(int(delay_seconds), NEXT_ROUND_MAX_DELAY_SECONDS))
     common.log_run(queue, "coordinator", "restart", reason)
     common.save_queue(queue)
-    common.git_commit(["newsroom/queue.json"], "newsroom: طلب جولة جديدة")
+    committed = common.git_commit(["newsroom/queue.json"], "newsroom: طلب جولة جديدة")
+    # الجولة اللي جاية ممكن تتولّد من الكوميت نفسه (trigger على push لملف الطابور).
+    # في الحالة دي ما نطلبش تشغيل تاني بالـAPI عشان ما يبقاش عندنا جولتين لنفس الشغل.
+    if committed and (os.environ.get("GITHUB_EVENT_NAME") or "").strip() == "push":
+        print("[coordinator] الكوميت ولّع الجولة الجاية — مش محتاج dispatch", flush=True)
+        return True
     inputs = {"delay_seconds": str(delay)} if delay else None
     pushed = common.dispatch_workflow("newsroom.yml", inputs)
     print(f"[coordinator] طلب الجولة الجاية بعد {delay} ثانية: {'تم' if pushed else 'مش ممكن'}",
