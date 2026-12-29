@@ -107,6 +107,28 @@ public final class SceneEditorActivity extends Activity {
         startPreview();
     }
 
+    /** A second project arriving while the editor is open must load, not be ignored. */
+    @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        String path = intent == null ? null : intent.getStringExtra("project");
+        if (path == null || path.isEmpty() || path.equals(projectPath)) return;
+        android.util.Log.i("WorldNewsEditor", "scene editor: new project intent " + path);
+        playing = false;
+        handler.removeCallbacksAndMessages(null);
+        for (Scene scene : scenes) {
+            if (scene.photo != null && !scene.photo.isRecycled()) scene.photo.recycle();
+            scene.photo = null;
+        }
+        scenes.clear();
+        loadProject(path);
+        if (scenes.isEmpty()) demoProject();
+        setContentView(buildScreen());
+        select(0);
+        startPreview();
+    }
+
     @Override
     protected void onPause() {
         super.onPause();
