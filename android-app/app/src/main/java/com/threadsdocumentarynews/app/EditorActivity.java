@@ -5687,6 +5687,50 @@ public final class EditorActivity extends Activity {
      * is turned into one English line before it is sent - and the instruction words come off first,
      * because «اعمل لي صورة رجل» was being sent whole and the model drew the instruction.
      */
+    /** The style table, read once: each style carries the cues of its own medium. */
+    private static org.json.JSONArray imageStyles;
+
+    private org.json.JSONArray imageStyles() {
+        if (imageStyles != null) return imageStyles;
+        try (java.io.InputStream in = getAssets().open("image-styles.json")) {
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = in.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            imageStyles = new org.json.JSONObject(buffer.toString("UTF-8")).optJSONArray("styles");
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "image styles unavailable: " + error);
+        }
+        if (imageStyles == null) imageStyles = new org.json.JSONArray();
+        return imageStyles;
+    }
+
+    /**
+     * The medium the order asked for, in its own words. The words and the cues come from the skills
+     * library: an order that says «كولاج» gets torn paper and fibre, not a generic illustration.
+     */
+    private String styleBriefFor(String order) {
+        if (order == null || order.trim().isEmpty()) return "";
+        String text = order.trim();
+        org.json.JSONArray styles = imageStyles();
+        for (int i = 0; i < styles.length(); i++) {
+            org.json.JSONObject style = styles.optJSONObject(i);
+            if (style == null) continue;
+            org.json.JSONArray words = style.optJSONArray("ar");
+            if (words == null) continue;
+            for (int j = 0; j < words.length(); j++) {
+                String word = words.optString(j, "");
+                if (!word.isEmpty() && text.contains(word)) {
+                    String brief = style.optString("en", "");
+                    android.util.Log.i("WorldNewsEditor", "image style: " + style.optString("id")
+                            + " from \"" + word + "\"");
+                    return brief;
+                }
+            }
+        }
+        return "";
+    }
+
     private String englishForImage(String order) {
         String subject = stripImageVerb(order);
         imageRewriteRefusal = null;
@@ -5709,6 +5753,10 @@ public final class EditorActivity extends Activity {
         }
         if (!english.isEmpty() && !english.toLowerCase(Locale.ROOT).contains("no text")) {
             english = english + ", no text, no watermark";
+        }
+        String styleBrief = styleBriefFor(order);
+        if (!english.isEmpty() && !styleBrief.isEmpty()) {
+            english = english + ", " + styleBrief;
         }
         android.util.Log.i("WorldNewsEditor", "image prompt: order=" + order + " english=" + english);
         return english;
@@ -6685,11 +6733,11 @@ public final class EditorActivity extends Activity {
                         + (licence.isEmpty() ? " — Wikimedia Commons" : " — " + licence);
                 try {
                     java.io.FileOutputStream keep = new java.io.FileOutputStream(cached);
-                    java.io.FileInputStream read = new java.io.FileInputStream(out);
+                    java.io.FileInputStream savedIn = new java.io.FileInputStream(out);
                     byte[] move = new byte[16384];
                     int moved;
-                    while ((moved = read.read(move)) > 0) keep.write(move, 0, moved);
-                    read.close();
+                    while ((moved = savedIn.read(move)) > 0) keep.write(move, 0, moved);
+                    savedIn.close();
                     keep.close();
                     java.io.FileOutputStream creditOut = new java.io.FileOutputStream(cachedCredit);
                     creditOut.write(credit.getBytes("UTF-8"));
