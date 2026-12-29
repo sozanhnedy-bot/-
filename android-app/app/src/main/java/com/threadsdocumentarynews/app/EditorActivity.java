@@ -2337,7 +2337,7 @@ public final class EditorActivity extends Activity {
                 startVideoOrder(order);
                 return;
             case ChatOrder.SCRIPT:
-                runChatAction(1, order.text);
+                startScriptOrder(order.text);
                 return;
             case ChatOrder.POST:
                 // Never refused for want of a source: the post is written, and the missing source is
@@ -2911,6 +2911,120 @@ public final class EditorActivity extends Activity {
                 }
             });
         }).start();
+    }
+
+    /**
+     * «اعمل لي سكريبت»: a real script document, built here from the Arabic rules in the skills
+     * library (ar-doc-script): a hook of seven words or fewer, beats measured in Arabic words at
+     * 2.4 words a second, on-screen text of four words or fewer, and only camera moves the collage
+     * can actually do. It is saved as a file, not left as a paragraph in the chat.
+     */
+    private void startScriptOrder(final String order) {
+        final int seconds = secondsIn(order) > 0 ? secondsIn(order) : 30;
+        chatAppend("بكتب السكريبت…");
+        new Thread(() -> {
+            java.util.List<VideoScene> beats = templatePlan(order);
+            if (beats == null || beats.size() < 3) beats = localVideoPlan(extractTopic(order), seconds);
+            final String document = buildScriptDocument(order, beats, seconds);
+            final File saved = saveScriptDocument(document);
+            final java.util.List<VideoScene> finalBeats = beats;
+            android.util.Log.i("WorldNewsEditor", "script order: beats=" + beats.size()
+                    + " seconds=" + seconds + " saved=" + (saved == null ? "none" : saved.getName()));
+            runOnUiThread(() -> {
+                chatAppend(document);
+                if (saved != null) {
+                    chatAppend("السكريبت محفوظ: " + saved.getName() + " — في مجلد World News.");
+                    chatOutputActions(saved, "text/markdown", document, saved.getName());
+                }
+                addScriptCard(finalBeats);
+            });
+        }).start();
+    }
+
+    private static int wordCount(String text) {
+        if (text == null) return 0;
+        String trimmed = text.trim();
+        return trimmed.isEmpty() ? 0 : trimmed.split("\\s+").length;
+    }
+
+    private static String trimWords(String text, int limit) {
+        if (text == null) return "";
+        String[] words = text.trim().split("\\s+");
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < words.length && i < limit; i++) {
+            if (words[i].isEmpty()) continue;
+            if (out.length() > 0) out.append(' ');
+            out.append(words[i]);
+        }
+        return out.toString();
+    }
+
+    /** The script itself, in the shape ar-doc-script asks for, with every number counted. */
+    private String buildScriptDocument(String order, java.util.List<VideoScene> beats, int seconds) {
+        String[] cameras = {"دفع داخل", "بان", "بارالاكس", "سحب خارج", "تلت"};
+        int budget = Math.round(seconds * 2.4f);
+        int count = beats.size();
+        String topic = extractTopic(order);
+        if (topic == null || topic.trim().isEmpty()) topic = beats.get(0).headline;
+        StringBuilder out = new StringBuilder();
+        out.append("# سكريبت وثائقي — ").append(topic.trim()).append("\n\n");
+        out.append("المدة: ").append(seconds).append(" ثانية · ").append(count).append(" بيتات");
+        out.append(" · القوس: خطاف ← تكلفة · معدل السرد: ٢٫٤ كلمة/ثانية");
+        out.append(" (ar-doc-script)\n\n");
+        for (int i = 0; i < count; i++) {
+            VideoScene beat = beats.get(i);
+            String headline = beat.headline == null ? "" : beat.headline.trim();
+            if (headline.isEmpty()) headline = topic;
+            int words = Math.max(4, Math.round(budget / (float) count));
+            String narration = i == 0 ? trimWords(headline, 7) : trimWords(headline, words);
+            String onScreen = trimWords(headline, 4);
+            String camera = i == count - 1 ? "ثابت" : cameras[i % cameras.length];
+            float beatSeconds = Math.round((wordCount(narration) / 2.4f) * 10f) / 10f;
+            out.append("## بيت ").append(i + 1).append(" (").append(beatSeconds).append(" ث)");
+            if (i == 0) out.append(" — خطاف");
+            else if (i == count - 1) out.append(" — النتيجة");
+            out.append("\n");
+            out.append("- السرد: «").append(narration).append("» (")
+                    .append(wordCount(narration)).append(" كلمات)\n");
+            out.append("- على الشاشة: «").append(onScreen).append("» (")
+                    .append(wordCount(onScreen)).append(" كلمات)\n");
+            out.append("- الكاميرا: ").append(camera).append("\n\n");
+        }
+        out.append("— الخطاف ٧ كلمات أو أقل، نص الشاشة ٤ كلمات أو أقل، ومفيش حركة كاميرا ممنوعة.\n");
+        return out.toString();
+    }
+
+    /** The script as a file in World News, so it can be opened and shared like the video. */
+    private File saveScriptDocument(String document) {
+        try {
+            File folder = getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS);
+            if (folder == null) folder = getFilesDir();
+            File out = new File(folder, "script-" + System.currentTimeMillis() + ".md");
+            try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
+                stream.write(document.getBytes("UTF-8"));
+            }
+            android.content.ContentValues values = new android.content.ContentValues();
+            values.put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, out.getName());
+            values.put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "text/markdown");
+            values.put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
+                    Environment.DIRECTORY_DOWNLOADS + "/World News");
+            Uri target = getContentResolver()
+                    .insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            if (target != null) {
+                try (java.io.InputStream in = new java.io.FileInputStream(out);
+                     java.io.OutputStream sink = getContentResolver().openOutputStream(target)) {
+                    if (sink != null) {
+                        byte[] buffer = new byte[1 << 16];
+                        int read;
+                        while ((read = in.read(buffer)) > 0) sink.write(buffer, 0, read);
+                    }
+                }
+            }
+            return out;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "script save failed: " + error);
+            return null;
+        }
     }
 
     /**
