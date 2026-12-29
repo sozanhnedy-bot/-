@@ -73,13 +73,22 @@ echo "--- what the app said ---"
 adb logcat -d -s WorldNewsEditor | grep -E "script order:|chat order|order failed" | tail -20 || true
 
 echo "--- the script file the app saved ---"
+# Two places, because the file lands in the app's Documents folder under Android/data and run-as
+# cannot see that: the internal copy first, then the external one.
 LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t files/script-*.md 2>/dev/null | head -1'" | tr -d '\r')
+if [ -z "${LATEST:-}" ]; then
+  LATEST=$(timeout 30 adb shell "ls -t /sdcard/Android/data/com.worldnews.newsapp/files/Documents/script-*.md 2>/dev/null | head -1" | tr -d '\r')
+  echo "external Documents: ${LATEST:-none}"
+fi
 echo "newest script in the app: ${LATEST:-none}"
 if [ -z "${LATEST:-}" ]; then
   echo "::error::the app saved no script file for the script order"
   FAILED=1
 else
-  timeout 60 adb exec-out run-as com.worldnews.newsapp cat "$LATEST" > script-order-result.md 2>/dev/null || true
+  case "$LATEST" in
+    /sdcard/*) timeout 60 adb exec-out cat "$LATEST" > script-order-result.md 2>/dev/null || true ;;
+    *) timeout 60 adb exec-out run-as com.worldnews.newsapp cat "$LATEST" > script-order-result.md 2>/dev/null || true ;;
+  esac
   if [ -s script-order-result.md ]; then
     echo "pulled $(wc -c < script-order-result.md) bytes"
     echo "--- the script ---"

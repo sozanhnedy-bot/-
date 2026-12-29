@@ -9,16 +9,16 @@ FORBIDDEN = ["أوربت", "roll", "dolly", "هاندهيلد", "زوم سريع
 
 def main(path):
     text = open(path, encoding="utf-8").read()
-    beats = re.findall(r"^## بيت (\d+) \(([\d.]+) ث\)", text, re.M)
+    beats = re.findall(r"^بيت (\d+) \(([\d.]+) ث\)", text, re.M)
     problems = []
     if len(beats) < 3:
         problems.append(f"only {len(beats)} beats")
-    hook = re.search(r"^- السرد: «(.+?)» \((\d+) كلمات\)", text, re.M)
+    hook = re.search(r"^السرد: «(.+?)» \((\d+) كلمات\)", text, re.M)
     if not hook:
         problems.append("no hook narration line")
     elif int(hook.group(2)) > 7:
         problems.append(f"the hook is {hook.group(2)} words, over seven")
-    for on_screen in re.findall(r"^- على الشاشة: «(.+?)» \((\d+) كلمات\)", text, re.M):
+    for on_screen in re.findall(r"^على الشاشة: «(.+?)» \((\d+) كلمات\)", text, re.M):
         if int(on_screen[1]) > 4:
             problems.append(f"on-screen text «{on_screen[0]}» is {on_screen[1]} words, over four")
     for word in FORBIDDEN:
