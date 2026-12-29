@@ -225,9 +225,22 @@ public final class SceneEditorActivity extends Activity {
         previewCard = new ImageView(this);
         previewCard.setScaleType(ImageView.ScaleType.FIT_CENTER);
         card.addView(previewCard, new FrameLayout.LayoutParams(-1, -1));
-        FrameLayout.LayoutParams cardParams = new FrameLayout.LayoutParams(-2, -1);
+        FrameLayout.LayoutParams cardParams = new FrameLayout.LayoutParams(-2, -2);
         cardParams.gravity = Gravity.CENTER;
         cardArea.addView(card, cardParams);
+        // The card is the file's own shape: a taller box left black bands above and below the
+        // collage, which read as a mistake rather than a preview.
+        cardArea.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            int availableWidth = Math.max(1, r - l);
+            int availableHeight = Math.max(1, b - t);
+            int width = Math.min(availableWidth, (int) (availableHeight * 9f / 16f));
+            int height = (int) (width * 16f / 9f);
+            if (card.getLayoutParams().width != width || card.getLayoutParams().height != height) {
+                card.getLayoutParams().width = width;
+                card.getLayoutParams().height = height;
+                card.requestLayout();
+            }
+        });
         root.addView(cardArea, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         // The single strip.
@@ -252,18 +265,19 @@ public final class SceneEditorActivity extends Activity {
         statusLine.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         footer.addView(statusLine, new LinearLayout.LayoutParams(0, -2, 1f));
         root.addView(footer, new LinearLayout.LayoutParams(-1, -2));
-        root.post(() -> logGeometry(bar, strip, exportButton));
+        root.post(() -> logGeometry(strip));
         return root;
     }
 
     /** Where everything landed on screen: the harness drives the strip from these numbers. */
-    private void logGeometry(View bar, View stripView, View exportView) {
+    private void logGeometry(View stripView) {
+        if (stripView == null || exportButton == null || scenes.isEmpty()) return;
         int[] exportLoc = new int[2];
-        exportView.getLocationOnScreen(exportLoc);
+        exportButton.getLocationOnScreen(exportLoc);
         int[] stripLoc = new int[2];
         stripView.getLocationOnScreen(stripLoc);
-        int exportX = exportLoc[0] + exportView.getWidth() / 2;
-        int exportY = exportLoc[1] + exportView.getHeight() / 2;
+        int exportX = exportLoc[0] + exportButton.getWidth() / 2;
+        int exportY = exportLoc[1] + exportButton.getHeight() / 2;
         android.util.Log.i("WorldNewsEditor", "editor geometry: export at " + exportX + "," + exportY
                 + " strip x=" + stripLoc[0] + " y=" + stripLoc[1]
                 + " size=" + stripView.getWidth() + "x" + stripView.getHeight());
@@ -429,6 +443,17 @@ public final class SceneEditorActivity extends Activity {
         }
 
         @Override
+        protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+            super.onLayout(changed, left, top, right, bottom);
+            // The harness reads these numbers after every change: a trimmed card moves the ones
+            // after it, and stale coordinates tapped the wrong card.
+            if (changed) {
+                final View self = this;
+                post(() -> logGeometry(self));
+            }
+        }
+
+        @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
             int width = dp(8);
             for (Scene scene : scenes) width += (int) cardWidth(scene) + (int) gap();
@@ -495,8 +520,15 @@ public final class SceneEditorActivity extends Activity {
                 text.setColor(scene.photo != null ? Color.WHITE : INK);
                 text.setTextSize(dp(10));
                 String label = scene.title == null || scene.title.isEmpty()
-                        ? "مشهد " + (i + 1) : firstWords(scene.title, 3);
-                canvas.drawText(label, rect.left + dp(6), rect.top + dp(16), text);
+                        ? "مشهد " + (i + 1) : firstWords(scene.title, 4);
+                float labelLeft = rect.left + dp(24);
+                float labelRoom = Math.max(dp(10), rect.right - dp(6) - labelLeft);
+                CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
+                        android.text.TextUtils.TruncateAt.END);
+                canvas.save();
+                canvas.clipRect(rect.left + dp(2), rect.top, rect.right - dp(2), rect.bottom);
+                canvas.drawText(fitted.toString(), labelLeft, rect.top + dp(16), text);
+                canvas.restore();
                 // The number, so the order is readable even when the words are not.
                 paint.setColor(Color.argb(150, 0, 0, 0));
                 canvas.drawCircle(rect.left + dp(12), rect.top + dp(30), dp(8), paint);
@@ -586,13 +618,13 @@ public final class SceneEditorActivity extends Activity {
                     }
                     select(index);
                     invalidate();
-                    postDelayed(longPressRunnable, 380);
+                    postDelayed(longPressRunnable, 200);
                     return true;
                 }
                 case MotionEvent.ACTION_MOVE: {
                     float x = event.getX();
                     float dx = x - lastX;
-                    if (Math.abs(x - downX) > dp(6)) moved = true;
+                    if (Math.abs(x - downX) > dp(36)) moved = true;
                     if (trimming) {
                         Scene scene = selectedScene();
                         if (scene != null) {
