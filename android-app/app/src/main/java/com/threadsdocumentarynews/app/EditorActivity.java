@@ -6498,7 +6498,7 @@ public final class EditorActivity extends Activity {
     private String stillTitleFor(String order) {
         String subject = stripImageVerb(order);
         if (subject.isEmpty()) return "";
-        return titleFromSubject(subject, mediumWords());
+        return StripTitle.from(subject, mediumWords());
     }
 
     /** Every word that names a medium, from the style table the picture order reads. */
@@ -6527,67 +6527,6 @@ public final class EditorActivity extends Activity {
      * Static and free of the screen so the rule can be checked without an emulator: the picture
      * needs the free image quota, and the title must be right whether or not the quota is there.
      */
-    static String titleFromSubject(String subject, java.util.List<String> mediums) {
-        if (subject == null) return "";
-        String[] words = subject.trim().split("\\s+");
-        StringBuilder cleaned = new StringBuilder();
-        // The style phrase sits right after the verb («بأسلوب كولاج ورقي») and is not part of the
-        // subject. The connector and the run of medium words that follows it come off.
-        int index = 0;
-        int dropped = 0;
-        while (index < words.length && dropped < 4) {
-            String word = words[index].trim();
-            if (word.isEmpty()) { index++; continue; }
-            if (isStyleConnector(word) || isMediumWord(word, mediums)) { index++; dropped++; continue; }
-            break;
-        }
-        for (; index < words.length; index++) {
-            String word = words[index];
-            if (word.isEmpty()) continue;
-            if (cleaned.length() > 0) cleaned.append(' ');
-            cleaned.append(word);
-        }
-        String[] kept = cleaned.toString().split("\\s+");
-        java.util.List<String> phrase = new java.util.ArrayList<>();
-        for (int i = 0; i < kept.length && phrase.size() < 4; i++) {
-            String word = kept[i] == null ? "" : kept[i].trim();
-            if (word.isEmpty()) continue;
-            if (!phrase.isEmpty() && isPhraseBreak(word)) break;
-            phrase.add(word);
-        }
-        if (phrase.isEmpty()) return "";
-        String first = phrase.get(0);
-        if (first.length() > 3 && "لبكف".indexOf(first.charAt(0)) >= 0) {
-            phrase.set(0, first.substring(1));
-        }
-        if (phrase.size() < 2) return "";
-        StringBuilder out = new StringBuilder();
-        for (String word : phrase) {
-            if (word.isEmpty()) continue;
-            if (out.length() > 0) out.append(' ');
-            out.append(word);
-        }
-        return out.toString();
-    }
-
-    /**
-     * True for the word that ends a nominal phrase: a preposition, a particle, or a present-tense
-     * verb. «لرجل عجوز بيقرأ كتاب» gives «رجل عجوز», which is a phrase; «رجل عجوز بيقرأ» is not.
-     */
-    private static boolean isPhraseBreak(String word) {
-        String bare = word.replaceFirst("^(و|ف)", "");
-        String[] particles = {"في", "من", "على", "عن", "إلى", "الى", "مع", "أن", "إن", "اللي",
-                "التي", "الذي", "ده", "دي", "كل", "بين", "حتى", "عشان", "لأن", "لكن"};
-        for (String particle : particles) {
-            if (bare.equals(particle)) return true;
-        }
-        String[] verbStarts = {"بي", "يت", "بت", "هيب", "راح"};
-        for (String start : verbStarts) {
-            if (bare.length() >= 4 && bare.startsWith(start)) return true;
-        }
-        return false;
-    }
-
     /** «بأسلوب», «بشكل», «على طريقة»: the words that introduce a medium, never the subject. */
     private static boolean isStyleConnector(String word) {
         String bare = word.replaceFirst("^[وف]", "");
@@ -6600,19 +6539,6 @@ public final class EditorActivity extends Activity {
     }
 
     /** True when the word names a medium, including its derived forms: «ورق» covers «ورقي». */
-    private static boolean isMediumWord(String word, java.util.List<String> mediums) {
-        if (word == null || mediums == null) return false;
-        for (String medium : mediums) {
-            if (word.equals(medium)) return true;
-        }
-        String bare = word.replaceFirst("^(بال|كال|فال|ال|ب|ك|ف|ل)", "");
-        if (bare.length() < 3) return false;
-        for (String medium : mediums) {
-            if (medium.length() < 3) continue;
-            if (bare.startsWith(medium) || medium.startsWith(bare)) return true;
-        }
-        return false;
-    }
 
     /** True when the word names a medium rather than the subject. */
     private boolean isStyleWord(String word) {
