@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T21:08:16Z",
+  "updated_at": "2026-12-29T21:08:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7417,8 +7417,8 @@
     {
       "request_id": "NR-20261229-0009",
       "created_at": "2026-12-29T21:05:49Z",
-      "updated_at": "2026-12-29T21:08:12Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T21:08:17Z",
+      "state": "running",
       "stage": "editor",
       "attempts": {
         "writer": 1
@@ -7540,20 +7540,19 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: صورة من عكاظ (183 كيلوبايت)."
+        },
+        {
+          "at": "2026-12-29T21:08:17Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T21:07:55Z",
+      "started_at": "2026-12-29T21:08:17Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T08:20:47Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261228-0008 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T08:20:50Z",
       "robot": "radar",
@@ -8881,6 +8880,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261229-0009 في 20 ثانية (كود 0).",
+      "request_id": "NR-20261229-0009"
+    },
+    {
+      "at": "2026-12-29T21:08:17Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261229-0009 (المرحلة editor).",
       "request_id": "NR-20261229-0009"
     }
   ]
