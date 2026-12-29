@@ -19,7 +19,7 @@ def asBuildConfigString = { String value ->
 // number Android compares when it decides whether an update may install over what is already on the
 // phone, so a hand-edited code that fell behind the name publishes an APK that refuses to install.
 // Nobody edits the code now; bumping the name moves both.
-def APP_VERSION_NAME = '1.8.7'
+def APP_VERSION_NAME = '1.8.8'
 def appVersionCode = { name ->
     def parts = name.tokenize('.').collect { it as int }
     while (parts.size() < 3) parts.add(0)
