@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:20:57Z",
+  "updated_at": "2026-12-29T08:21:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6167,12 +6167,12 @@
     {
       "request_id": "NR-20261229-0002",
       "created_at": "2026-12-29T08:20:53Z",
-      "updated_at": "2026-12-29T08:20:57Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2026-12-29T08:21:06Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
-      "last_error_ar": null,
+      "last_error_ar": "مصادر غير كافية للكتابة: المحتوى المتاح قصير ولا يكفي لبناء تقرير بالحد الأدنى المطلوب 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص.",
       "topic": {
         "title": "تكافل الراجحي",
         "primary_url": "https://www.alarabiya.net/aswaq/companies/2026/12/28/%D9%84%D9%88%D9%85%D9%8A-%D8%AA%D8%B1%D8%B3%D9%8A-%D8%B9%D9%82%D8%AF-%D8%AA%D8%A7%D9%85%D9%8A%D9%86-%D8%A7%D8%B3%D8%B7%D9%88%D9%84-%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA%D9%87%D8%A7-%D8%AA%D9%83%D8%A7%D9%81%D9%84-%D8%A7%D9%84%D8%B1%D8%A7%D8%AC%D8%AD%D9%8A-%D8%A8%D9%80122-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1",
@@ -6226,19 +6226,18 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-29T08:21:06Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مصادر غير كافية للكتابة: المحتوى المتاح قصير ولا يكفي لبناء تقرير بالحد الأدنى المطلوب 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
         }
       ],
-      "started_at": "2026-12-29T08:20:57Z"
+      "started_at": "2026-12-29T08:20:59Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T05:51:30Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261228-0003 في 2 ثانية (كود 0).",
-      "request_id": "NR-20261228-0003"
-    },
     {
       "at": "2026-12-28T05:51:32Z",
       "robot": "publisher",
@@ -7585,6 +7584,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261229-0002 (المرحلة writer).",
+      "request_id": "NR-20261229-0002"
+    },
+    {
+      "at": "2026-12-29T08:21:02Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 379 حرف (النهاية 451)",
       "request_id": "NR-20261229-0002"
     }
   ]
