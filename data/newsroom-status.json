@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T16:38:49Z",
+  "generated_at": "2026-12-29T01:54:45Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261228-0005 blocked: مصادر غير كافية للكتابة: الحقائق التفصيلية غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب — توقفت بعد 3 محاولات فا",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده ",
   "last_publication": {
     "published_at": "2026-12-28T18:38:42+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_76.html",
@@ -11,11 +11,11 @@
   "images_ours": 22,
   "published_total": 22,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 1,
+  "dropped_insufficient_sources": 2,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 1,
+    "blocked": 0,
     "done": 22,
     "failed": 1
   },
@@ -404,8 +404,8 @@
     },
     {
       "request_id": "NR-20261228-0005",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "المطارات المصرية تعمم إلغاء كارت الجوازات الورقي لجميع المسافرين المحليين",
       "trend": {
         "title": "مطار",
@@ -418,7 +418,7 @@
       "url": null,
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: الحقائق التفصيلية غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "مصادر غير كافية للكتابة: الحقائق التفصيلية الواردة في النصوص غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (350 كلمة)، حيث تحتوي المصادر على اقتباسات قصيرة وإشعارات حجب أمني (CAPTCHA) بدلاً من تفاصيل كافية. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20261228-0006",
@@ -455,6 +455,24 @@
       "image_ours": true,
       "image_gate_ok": true,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261228-0008",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إحالة عمرو واكد وخالد أبو النجا وآخرين للمحاكمة الجنائية أمام دوائر الإرهاب",
+      "trend": {
+        "title": "عمرو واكد",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-28T20:20:00Z"
+      },
+      "url": null,
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": "جملة قريبة أوي من نص «المصري اليوم» (تشابه 62%): «أحالت نيابة أمن الدولة العليا ثمانية عشر متهماً، من بينهم الفنانان عمرو واكد وخالد أبو الن». لازم تتكتب من جديد بأسلوبنا."
     }
   ]
 }
