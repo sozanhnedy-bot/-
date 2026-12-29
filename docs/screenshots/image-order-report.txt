@@ -6,51 +6,51 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4761
-WaitTime: 4765
+TotalTime: 5831
+WaitTime: 5836
 Complete
 in front: EditorActivity
-captured shot-image-order-1-chat.png on attempt 1 (567481 bytes)
+captured shot-image-order-1-chat.png on attempt 1 (649590 bytes)
 --- what the app said ---
-12-29 07:48:16.417  3717  3717 I WorldNewsEditor: chat order: اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 07:48:16.428  3717  3717 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 07:48:32.137  3717  3717 I WorldNewsEditor: image style: documentary from "قديم"
-12-29 07:48:32.137  3717  3717 I WorldNewsEditor: image prompt: order=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم english=An elderly man reading a book in an old caf , paper collage style, photorealistic documentary photo, no text, no watermark, archival documentary photograph, available light, fine film grain, honest texture
-12-29 07:48:32.304  3717  3717 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 07:48:36.119  3717  3717 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
-12-29 07:48:36.207  3717  3717 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 07:48:36.211  3717  3717 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 07:48:36.590  3717  4915 I WorldNewsEditor: pollinations image: bytes=60196 attempt=1
-12-29 07:48:36.910  3717  4915 I WorldNewsEditor: image provider: pollinations
-12-29 07:48:37.201  3717  3717 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=2794
-12-29 07:48:37.462  3717  3717 I WorldNewsEditor: image got: 1200×675 bytes=93996
+12-29 08:18:14.220  3511  3511 I WorldNewsEditor: chat order: اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 08:18:14.236  3511  3511 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 08:18:27.937  3511  3511 I WorldNewsEditor: image style: collage from "كولاج"
+12-29 08:18:27.937  3511  3511 I WorldNewsEditor: image prompt: order=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم english=An elderly man reading a book in an old caf , paper collage style, photorealistic documentary photo, no text, no watermark, torn paper collage, kraft board and newsprint, fibrous torn edges, soft drop shadow
+12-29 08:18:28.338  3511  3511 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 08:18:33.466  3511  4903 I WorldNewsEditor: pollinations image: bytes=80909 attempt=1
+12-29 08:18:33.511  3511  4903 I WorldNewsEditor: image provider: pollinations
+12-29 08:18:33.688  3511  3511 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=2086
+12-29 08:18:33.736  3511  3511 I WorldNewsEditor: image got: 1200×675 bytes=126351
+12-29 08:18:33.994  3511  3511 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 08:18:53.226  3511  3511 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=2794
+12-29 08:18:53.761  3511  3511 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
 --- the picture the app saved ---
 newest picture in the app cache: none
 ::error::the app saved no picture for the image order
 --- the app's own last words ---
-12-29 07:48:16.092  3717  3717 I WorldNewsEditor: sheet opened: الشات at 46538
-12-29 07:48:16.417  3717  3717 I WorldNewsEditor: chat order: اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 07:48:16.428  3717  3717 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
-12-29 07:48:32.137  3717  3717 I WorldNewsEditor: image style: documentary from "قديم"
-12-29 07:48:32.137  3717  3717 I WorldNewsEditor: image prompt: order=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم english=An elderly man reading a book in an old caf , paper collage style, photorealistic documentary photo, no text, no watermark, archival documentary photograph, available light, fine film grain, honest texture
-12-29 07:48:32.139  3717  3717 I WorldNewsEditor: بجيب الصورة…
-12-29 07:48:32.304  3717  3717 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 07:48:32.460  3717  3717 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 07:48:36.119  3717  3717 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=1614
-12-29 07:48:36.133  3717  3717 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
-12-29 07:48:36.170  3717  3717 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 07:48:36.182  3717  3717 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1807 totalMs=3000 stepMs=1000 contentPx=1614 halfPanelPx=453
-12-29 07:48:36.207  3717  3717 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 07:48:36.211  3717  3717 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
-12-29 07:48:36.211  3717  3717 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-29 07:48:36.215  3717  3717 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 07:48:36.590  3717  4915 I WorldNewsEditor: pollinations image: bytes=60196 attempt=1
-12-29 07:48:36.910  3717  4915 I WorldNewsEditor: pollinations crop: 93996 bytes 1200x675
-12-29 07:48:36.910  3717  4915 I WorldNewsEditor: image provider: pollinations
-12-29 07:48:37.201  3717  3717 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=2794
-12-29 07:48:37.361  3717  3717 I WorldNewsEditor: timeline clip 2: startPx=1172 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=2794
-12-29 07:48:37.462  3717  3717 I WorldNewsEditor: image got: 1200×675 bytes=93996
-12-29 07:48:37.479  3717  3717 I WorldNewsEditor: الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.
-12-29 07:48:37.498  3717  3717 I WorldNewsEditor: preview surface laid out 1048x590
-12-29 07:48:37.508  3717  3717 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=2997 totalMs=8000 stepMs=1000 contentPx=2794 halfPanelPx=453
+12-29 08:18:14.236  3511  3511 I WorldNewsEditor: order kind: image text=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم
+12-29 08:18:27.937  3511  3511 I WorldNewsEditor: image style: collage from "كولاج"
+12-29 08:18:27.937  3511  3511 I WorldNewsEditor: image prompt: order=اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم english=An elderly man reading a book in an old caf , paper collage style, photorealistic documentary photo, no text, no watermark, torn paper collage, kraft board and newsprint, fibrous torn edges, soft drop shadow
+12-29 08:18:27.962  3511  3511 I WorldNewsEditor: بجيب الصورة…
+12-29 08:18:28.338  3511  3511 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 08:18:28.870  3511  3511 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 08:18:33.466  3511  4903 I WorldNewsEditor: pollinations image: bytes=80909 attempt=1
+12-29 08:18:33.511  3511  4903 I WorldNewsEditor: pollinations crop: 126351 bytes 1200x675
+12-29 08:18:33.511  3511  4903 I WorldNewsEditor: image provider: pollinations
+12-29 08:18:33.688  3511  3511 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=2086
+12-29 08:18:33.736  3511  3511 I WorldNewsEditor: image got: 1200×675 bytes=126351
+12-29 08:18:33.760  3511  3511 I WorldNewsEditor: الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.
+12-29 08:18:33.791  3511  3511 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 08:18:33.813  3511  3511 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=2279 totalMs=5000 stepMs=1000 contentPx=2086 halfPanelPx=453
+12-29 08:18:33.994  3511  3511 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-29 08:18:34.007  3511  3511 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 08:18:53.226  3511  3511 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=2794
+12-29 08:18:53.529  3511  3511 I WorldNewsEditor: timeline clip 2: startPx=1644 widthPx=708 ms=3000 pxPerSecond=236.0 contentPx=2794
+12-29 08:18:53.555  3511  3511 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+12-29 08:18:53.648  3511  3511 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 08:18:53.679  3511  3511 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=2997 totalMs=8000 stepMs=1000 contentPx=2794 halfPanelPx=453
+12-29 08:18:53.761  3511  3511 I WorldNewsEditor: pinch zoom: 1.0 window=859x262 picture=466x262 aspect=1.7777778 stage=1048x590
+12-29 08:18:53.762  3511  3511 I WorldNewsEditor: preview ready: 1920x1080 duration=3021ms surface=1048x590
+12-29 08:18:53.779  3511  3511 I WorldNewsEditor: preview surface laid out 1048x590
+12-29 08:18:54.797  3511  3511 I WorldNewsEditor: preview surface laid out 1048x590
 ::error::the image order did not produce a real picture
