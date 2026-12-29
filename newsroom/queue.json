@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T22:34:53Z",
+  "updated_at": "2026-12-29T22:34:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7705,12 +7705,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T09:35:53Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
-    },
-    {
       "at": "2026-12-29T09:35:54Z",
       "robot": "writer",
       "status": "step_start",
@@ -9038,6 +9032,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 2 — الموضوع «بيزيرا» اترمى."
+    },
+    {
+      "at": "2026-12-29T22:34:57Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "لسه فاضي بعد الرادار: طلب جولة جديدة."
     }
   ]
 }
