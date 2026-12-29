@@ -12,6 +12,7 @@ import json
 import os
 import time
 import sys
+import traceback
 from collections import Counter
 from datetime import timedelta
 
@@ -724,5 +725,34 @@ def radar_wait_seconds(queue: dict) -> int | None:
     return int(max(waits))
 
 
+def run_guarded() -> int:
+    """أي استثناء غير متوقع في الجولة يتسجّل بالعربي في الطابور، وتتطلب الجولة اللي بعدها.
+
+    السبب: الجولة اللي بتقع باستثناء كانت بتخرج بـtraceback من غير ما تطلب اللي بعدها،
+    فالسلسلة تقف لحد ما حد يشغّلها بإيده. كده الفشل يفضل ظاهر (exit 1) بس ما يوقفش اللي بعده.
+    """
+    try:
+        return main()
+    except SystemExit:
+        raise
+    except BaseException as exc:  # noqa: BLE001 - الحارس مقصود يمسك أي حاجة
+        traceback.print_exc()
+        reason = (f"جولة غرفة الأخبار وقعت باستثناء غير متوقع: "
+                  f"{type(exc).__name__}: {str(exc)[:180]}")
+        print(f"[coordinator] {reason}", flush=True)
+        try:
+            queue = common.load_queue()
+            common.log_run(queue, "coordinator", "failed", reason)
+            common.save_queue(queue)
+            common.git_commit(["newsroom/queue.json"], "newsroom: جولة واقعة باستثناء")
+            pushed = common.dispatch_workflow("newsroom.yml", {"delay_seconds": "300"})
+            print(f"[coordinator] طلب جولة بعد الوقوع: {'تم' if pushed else 'مش ممكن'}",
+                  flush=True)
+        except Exception as inner:  # noqa: BLE001 - الحارس نفسه ما يفشّلش الخطوة تاني
+            print(f"[coordinator] تعذّر تسجيل الوقوع: {type(inner).__name__}: {inner}",
+                  flush=True)
+        return 1
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_guarded())
