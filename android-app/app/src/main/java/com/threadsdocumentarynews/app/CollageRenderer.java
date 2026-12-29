@@ -344,12 +344,12 @@ public final class CollageRenderer {
         float left = print.left + border, top = print.top + border;
         float right = print.right - border, bottom = print.bottom - border;
         float halfW = (right - left) / 2f, halfH = (bottom - top) / 2f;
-        float rx = Math.min((right - left) * 0.32f, halfW - margin);
-        float ry = Math.min((bottom - top) * 0.15f, halfH - margin);
+        float rx = Math.max(1f, Math.min((right - left) * 0.32f, halfW - margin));
+        float ry = Math.max(1f, Math.min((bottom - top) * 0.15f, halfH - margin));
         float cx = (left + right) / 2f + (right - left) * 0.03f;
         float cy = (top + bottom) / 2f + (bottom - top) * 0.14f;
-        cx = clamp(cx, left + rx + margin, right - rx - margin);
-        cy = clamp(cy, top + ry + margin, bottom - ry - margin);
+        cx = Math.max(left + rx + margin, Math.min(right - rx - margin, cx));
+        cy = Math.max(top + ry + margin, Math.min(bottom - ry - margin, cy));
         int total = 96;
         int upto = Math.max(2, (int) (total * progress));
         Path path = new Path();
