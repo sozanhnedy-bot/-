@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:38:32Z",
+  "updated_at": "2026-12-29T19:38:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7238,9 +7238,9 @@
     {
       "request_id": "NR-20261229-0008",
       "created_at": "2026-12-29T19:37:50Z",
-      "updated_at": "2026-12-29T19:38:32Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-29T19:38:34Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -7361,20 +7361,19 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T19:38:34Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-29T19:38:32Z",
+      "started_at": "2026-12-29T19:38:34Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T07:12:30Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261228-0008 في 12 ثانية (كود 0).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T07:22:33Z",
       "robot": "coordinator",
@@ -8709,6 +8708,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261229-0008 (المرحلة editor).",
+      "request_id": "NR-20261229-0008"
+    },
+    {
+      "at": "2026-12-29T19:38:34Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): إيفرتون، ديكنسون، للمشاركين، ماريس، نيوكاسل، جعبته",
       "request_id": "NR-20261229-0008"
     }
   ]
