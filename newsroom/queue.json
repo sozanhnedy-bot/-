@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T07:12:30Z",
+  "updated_at": "2026-12-29T07:22:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6102,12 +6102,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T01:57:48Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الجولة الطويلة خلصت وطلبت الجولة اللي بعدها."
-    },
-    {
       "at": "2026-12-28T01:57:49Z",
       "robot": "coordinator",
       "status": "success",
@@ -7453,6 +7447,12 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0008 في 12 ثانية (كود 0).",
       "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T07:22:33Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 33 دقيقة."
     }
   ]
 }
