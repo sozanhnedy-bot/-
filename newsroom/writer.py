@@ -10,7 +10,7 @@ import re
 import sys
 import urllib.parse
 
-from . import common
+from . import common, spelling
 
 # أقسام الموقع الخمسة، بالمفرد زي ما هي على المدونة: سياسة · عالم · اقتصاد · رياضة · عرب.
 # أي صيغة تانية («العالم»، «العالم العربي»، …) بتعمل ليبل جديد مقطوع عن قسمه.
@@ -692,6 +692,16 @@ def handler(queue: dict, item: dict | None) -> None:
         print(json.dumps({"request_id": item["request_id"], "dropped": True,
                           "reason": reason}, ensure_ascii=False), flush=True)
         return
+    if isinstance(payload, dict) and isinstance(payload.get("html"), str):
+        fixed_html, fixes = spelling.fix_text(str(payload["html"]),
+                                              [{"text": block}])
+        if fixes:
+            payload["html"] = fixed_html
+            payload["text"] = common.strip_tags(fixed_html)
+            common.log_run(queue, "writer", "spelling_fix",
+                           "تصحيح إملائي تلقائي: " + "، ".join(f"«{a}» ← «{b}»" for a, b in fixes[:6]),
+                           item["request_id"])
+            common.save_queue(queue)
     allowed = allowed_number_values(fact_sheet, item["request_id"])
     if isinstance(payload, dict) and isinstance(payload.get("html"), str):
         fixed = use_digits(str(payload["html"]), allowed)

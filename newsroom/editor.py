@@ -10,7 +10,7 @@ import re
 import sys
 import urllib.parse
 
-from . import common, writer
+from . import common, spelling, writer
 
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 # المرجع الحقيقي لكشف التكرار: آخر بوستات المدونة نفسها، مش ملف حالة مشترك.
@@ -522,6 +522,24 @@ def check_image_ownership(item: dict) -> None:
         target_stage=common.STAGE_ILLUSTRATOR)
 
 
+def check_spelling(queue: dict, item: dict) -> None:
+    """حاجز إملائي قبل النشر: حرف ساقط في كلمة معروفة = البوست ما ينشرش.
+
+    الحادثة (٢٩ ديسمبر): بوست NR-20261228-0008 اتنشر فيه «الاتامات» بدل «الاتهامات».
+    """
+    article = item.get("article") or {}
+    report = spelling.inspect(str(article.get("html") or ""),
+                              load_source_texts(str(item.get("request_id"))))
+    reason = spelling.blocking_reason(report)
+    if reason:
+        raise common.Rejection(f"غلطة إملائية محتملة: {reason}. المقال رجع للكاتب للتصحيح.",
+                               target_stage=common.STAGE_WRITER)
+    if report["unknown"]:
+        common.log_run(queue, "editor", "spelling_unknown",
+                       f"{len(report['unknown'])} كلمة مش في القاموس ولا في المصادر (مسموحة): "
+                       + "، ".join(report["unknown"][:6]), str(item.get("request_id")))
+
+
 def check(queue: dict, item: dict) -> None:
     topic = item.get("topic") or {}
     article = item.get("article") or {}
@@ -551,6 +569,8 @@ def check(queue: dict, item: dict) -> None:
     if not article.get("html") or not article.get("title"):
         raise common.Rejection("مفيش مقال مكتمل في الطلب، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
+
+    check_spelling(queue, item)
     # التصنيف قبل النشر: ليبل اقتصادي/رياضي على عنوان سياسي أو عسكري يترفض ويرجع للكاتب.
     title_text = str(article.get("title") or "")
     for label in (article.get("labels") or []):
