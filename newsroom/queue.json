@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:06:12Z",
+  "updated_at": "2026-12-29T12:06:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6467,8 +6467,8 @@
     {
       "request_id": "NR-20261229-0004",
       "created_at": "2026-12-29T12:05:34Z",
-      "updated_at": "2026-12-29T12:06:09Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T12:06:14Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -6555,19 +6555,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جديدة» (349 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T12:06:14Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T12:05:41Z"
+      "started_at": "2026-12-29T12:06:14Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T15:48:12Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261228-0007 في 12 ثانية (كود 0).",
-      "request_id": "NR-20261228-0007"
-    },
     {
       "at": "2026-12-28T15:48:13Z",
       "robot": "illustrator",
@@ -7912,6 +7911,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261229-0004 في 30 ثانية (كود 0).",
+      "request_id": "NR-20261229-0004"
+    },
+    {
+      "at": "2026-12-29T12:06:14Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261229-0004 (المرحلة illustrator).",
       "request_id": "NR-20261229-0004"
     }
   ]
