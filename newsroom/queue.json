@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T19:38:38Z",
+  "updated_at": "2026-12-29T19:44:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7238,9 +7238,9 @@
     {
       "request_id": "NR-20261229-0008",
       "created_at": "2026-12-29T19:37:50Z",
-      "updated_at": "2026-12-29T19:38:38Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-29T19:44:24Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -7322,9 +7322,31 @@
         "artist": "Nacaru",
         "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
         "has_burned_text": false,
-        "generated_at": "2026-12-29T19:38:25Z"
+        "generated_at": "2026-12-29T19:38:25Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2026-12-29T19:44:23Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261229-0008.jpg",
+          "script": "scripts/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "2627362525065890992",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-29T21:44:23+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261229-0008.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-29T19:37:50Z",
@@ -7373,20 +7395,27 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-29T19:44:24Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html"
         }
       ],
-      "started_at": "2026-12-29T19:38:38Z",
-      "rejection": null
+      "started_at": "2026-12-29T19:38:40Z",
+      "rejection": null,
+      "blog_check": {
+        "checked_at": "2026-12-29T19:44:23Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.32,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T07:38:46Z",
-      "robot": "requeue",
-      "status": "requeued",
-      "reason_ar": "NR-20261228-0008 رجعت للطابور في مرحلة writer (كانت dropped_insufficient_sources في done).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T07:59:06Z",
       "robot": "writer",
@@ -8723,6 +8752,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261229-0008 (المرحلة publisher).",
+      "request_id": "NR-20261229-0008"
+    },
+    {
+      "at": "2026-12-29T19:44:24Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261229-0008 على البلوجر.",
       "request_id": "NR-20261229-0008"
     }
   ]
