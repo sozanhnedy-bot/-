@@ -6,28 +6,28 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5607
-WaitTime: 5626
+TotalTime: 4483
+WaitTime: 4525
 Complete
-captured shot-voice-call-1.png on attempt 1 (297690 bytes)
+captured shot-voice-call-1.png on attempt 1 (303686 bytes)
 --- what the app said ---
-12-29 15:21:11.894  3533  3533 I WorldNewsEditor: voice call: started
-12-29 15:21:12.036  3533  3533 I WorldNewsEditor: voice call: scripted turns=3
-12-29 15:21:13.232  3533  3533 I WorldNewsEditor: voice call: tts ready
-12-29 15:21:13.674  3533  3533 I WorldNewsEditor: voice order: chars=40 call=true text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 15:21:13.793  3533  3533 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 15:21:13.806  3533  3533 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 15:21:23.473  3533  3936 I WorldNewsEditor: post order: model=true chars=690 saved=post-1798557683173.md
-12-29 15:21:24.305  3533  3533 I WorldNewsEditor: voice call: answer ready arrived=true
-12-29 15:21:24.309  3533  3533 I WorldNewsEditor: voice call: answer spoken chars=57
-12-29 15:21:28.322  3533  3533 I WorldNewsEditor: voice order: chars=41 call=true text=اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
-12-29 15:21:28.372  3533  3533 I WorldNewsEditor: chat order: اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
-12-29 15:21:28.420  3533  3533 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
-12-29 15:21:33.054  3533  4669 I WorldNewsEditor: script order: beats=5 wanted=4 lines=6 seconds=20 model=true saved=script-1798557692888.md
-12-29 15:21:33.285  3533  3533 I WorldNewsEditor: voice call: answer ready arrived=true
-12-29 15:21:33.309  3533  3533 I WorldNewsEditor: voice call: answer spoken chars=61
-12-29 15:21:42.458  3533  3533 I WorldNewsEditor: voice order: chars=4 call=true text=اقفل
-12-29 15:21:42.475  3533  3533 I WorldNewsEditor: voice call: ended — المكالمة اتقفلت.
+12-29 20:03:03.510  3376  3376 I WorldNewsEditor: voice call: started
+12-29 20:03:03.528  3376  3376 I WorldNewsEditor: voice call: scripted turns=3
+12-29 20:03:04.710  3376  3376 I WorldNewsEditor: voice call: tts ready
+12-29 20:03:05.097  3376  3376 I WorldNewsEditor: voice order: chars=40 call=true text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
+12-29 20:03:05.134  3376  3376 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
+12-29 20:03:05.141  3376  3376 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
+12-29 20:03:10.593  3376  3955 I WorldNewsEditor: post order: model=true chars=754 saved=post-1798574590307.md
+12-29 20:03:10.784  3376  3376 I WorldNewsEditor: voice call: answer ready arrived=true
+12-29 20:03:10.786  3376  3376 I WorldNewsEditor: voice call: answer spoken chars=57
+12-29 20:03:19.366  3376  3376 I WorldNewsEditor: voice order: chars=41 call=true text=اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
+12-29 20:03:19.450  3376  3376 I WorldNewsEditor: chat order: اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
+12-29 20:03:19.470  3376  3376 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
+12-29 20:03:22.308  3376  4790 I WorldNewsEditor: script order: beats=4 wanted=4 lines=6 seconds=20 model=true saved=script-1798574602242.md
+12-29 20:03:23.197  3376  3376 I WorldNewsEditor: voice call: answer ready arrived=true
+12-29 20:03:23.236  3376  3376 I WorldNewsEditor: voice call: answer spoken chars=61
+12-29 20:03:33.498  3376  3376 I WorldNewsEditor: voice order: chars=4 call=true text=اقفل
+12-29 20:03:33.501  3376  3376 I WorldNewsEditor: voice call: ended — المكالمة اتقفلت.
 --- the checks ---
 turns: 3; problems: 0
 the call ran a sentence, spoke the answer, listened again, and closed on «اقفل»
