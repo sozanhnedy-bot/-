@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T16:47:51Z",
+  "updated_at": "2026-12-29T16:49:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6642,9 +6642,9 @@
     {
       "request_id": "NR-20261229-0005",
       "created_at": "2026-12-29T14:55:22Z",
-      "updated_at": "2026-12-29T16:47:51Z",
+      "updated_at": "2026-12-29T16:49:02Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -6712,7 +6712,24 @@
         "word_count": 334,
         "prepared_at": "2026-12-29T16:47:51Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/gen-nr-20261229-0005.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0005.jpg",
+        "prompt": "Two distinct tactical boards with miniature chess pieces stand on a sunlit green grass pitch.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 118372,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
+        "alt": "مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-29T16:49:02Z"
+      },
       "publication": null,
       "events": [
         {
@@ -6744,9 +6761,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري» (334 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T16:48:51Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T16:49:02Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (115 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T16:47:27Z"
+      "started_at": "2026-12-29T16:48:51Z"
     }
   ],
   "log": [
