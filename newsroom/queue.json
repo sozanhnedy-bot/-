@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T11:58:24Z",
+  "updated_at": "2026-12-29T12:05:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6463,23 +6463,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261229-0004",
+      "created_at": "2026-12-29T12:05:34Z",
+      "updated_at": "2026-12-29T12:05:34Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "نشأت الديهي",
+        "primary_url": "https://www.aljazeera.net/news/2026/12/29/%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%A3%D8%AB%D8%A7%D8%B1%D8%AA-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A",
+        "primary_source": "الجزيرة نت",
+        "category": "arab",
+        "published_at": "2026-12-29T11:20:00Z",
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "url": "https://www.aljazeera.net/news/2026/12/29/%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%A3%D8%AB%D8%A7%D8%B1%D8%AA-%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A",
+            "summary": "لماذا أثارت زيارة الإعلامي المصري \"الديهي\" إلى دمشق جدلا بين السوريين؟",
+            "published_at": "2026-12-29T11:20:00Z"
+          },
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/egypt/2026/12/29/%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%84%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%85%D8%B1%D8%AD%D9%84%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D9%85%D8%B9-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7",
+            "summary": "الخارجية المصرية للعربية: مرحلة جديدة من التعاون مع سوريا",
+            "published_at": "2026-12-29T11:20:00Z"
+          },
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/politics/na/2283048",
+            "summary": "بدء تشغيل خط الطيران المباشر بين القاهرة وحلب اعتباراً من 12 يناير المقبل",
+            "published_at": "2026-12-29T11:20:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "نشأت الديهي",
+          "rank": 2,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "500+",
+          "appeared_at": "2026-12-29T11:20:00Z"
+        },
+        "picked_at": "2026-12-29T12:05:34Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-29T12:05:34Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «نشأت الديهي» (ترتيب 2 في google_trends_sa، ظهر 2026-12-29T11:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T14:16:59Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261228-0006 (المرحلة writer).",
-      "request_id": "NR-20261228-0006"
-    },
-    {
-      "at": "2026-12-28T14:17:06Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261228-0006 في 5 ثانية (كود 1).",
-      "request_id": "NR-20261228-0006"
-    },
     {
       "at": "2026-12-28T14:17:10Z",
       "robot": "coordinator",
@@ -7817,6 +7862,19 @@
       "robot": "coordinator",
       "status": "failure",
       "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+    },
+    {
+      "at": "2026-12-29T12:05:32Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-29T12:05:34Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261229-0004: الرادار طلب خبرًا من ترند «نشأت الديهي» (ترتيب 2 في google_trends_sa، ظهر 2026-12-29T11:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261229-0004"
     }
   ]
 }
