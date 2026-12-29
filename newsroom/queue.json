@@ -6090,12 +6090,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T01:06:33Z",
-      "robot": "coordinator",
-      "status": "heartbeat",
-      "reason_ar": "نبض 10 في الجولة الطويلة (blocked: 5 · done: 15 · failed: 1) · باقي 0.9 ساعة."
-    },
-    {
       "at": "2026-12-28T01:30:41Z",
       "robot": "coordinator",
       "status": "beat_start",
@@ -7437,6 +7431,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261229-0001 في 46 ثانية (كود 0).",
       "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T07:03:54Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
