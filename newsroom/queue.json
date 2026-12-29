@@ -5957,13 +5957,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-28T00:10:27Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261228-0001 (المرحلة writer).",
-      "request_id": "NR-20261228-0001"
-    },
-    {
       "at": "2026-12-28T00:10:29Z",
       "robot": "writer",
       "status": "step_failed",
@@ -7300,6 +7293,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-29T06:26:05Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
