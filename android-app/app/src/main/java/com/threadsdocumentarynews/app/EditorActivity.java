@@ -6237,8 +6237,10 @@ public final class EditorActivity extends Activity {
                     String query = sceneStockQuery(scenes.get(i), culturalOrder);
                     // Wikimedia Commons first: a documentary needs a real archive picture with a
                     // licence, and the stock library kept returning pictures that did not match.
+                    // Only a licensed archive picture is used. The stock library kept returning
+                    // pictures that did not match the scene, and a wrong picture is worse than a
+                    // drawn clipping: when Commons has nothing, the scene is drawn, not filled.
                     String[] stock = fetchCommonsImage(query);
-                    if (stock == null) stock = fetchSceneStock(query);
                     if (stock != null) {
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
@@ -6835,6 +6837,7 @@ public final class EditorActivity extends Activity {
                     CollageRenderer.Scene scene = new CollageRenderer.Scene();
                     scene.title = scenes.get(i).headline == null ? "" : scenes.get(i).headline;
                     scene.line1 = scenes.get(i).caption == null ? "" : scenes.get(i).caption;
+                    if (scene.line1.trim().isEmpty()) scene.line1 = "المحطة " + arabicIndex(number);
                     scene.line2 = "";
                     scene.credit = i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "";
                     // No date is drawn unless the scene text carries one: an invented year is worse
