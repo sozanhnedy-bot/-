@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:18:40Z",
+  "updated_at": "2026-12-29T17:18:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,14 +6810,14 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:18:40Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-29T17:18:43Z",
+      "state": "queued",
+      "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-29T17:20:43Z",
+      "last_error_ar": "اقتباس بدون اسم مصدره: «طرد معتمد جمال امام الطلائع قرار متسرع»، فرجع للكاتب.",
       "topic": {
         "title": "معتمد جمال",
         "primary_url": "https://www.yallakora.com/egyptian-league/3031/news/580107/%D8%B1%D8%B3%D9%85%D9%8A-%D8%A7-%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D8%B1%D8%A9-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D8%AE%D9%81%D9%8A%D8%B6-%D8%B9%D9%82%D9%88%D8%A8%D8%A9-%D9%85%D8%B9%D8%AA%D9%85%D8%AF-%D8%AC%D9%85%D8%A7%D9%84-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%88%D8%A7%D8%AD%D8%AF%D8%A9",
@@ -6971,27 +6971,23 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T17:18:43Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اقتباس بدون اسم مصدره: «طرد معتمد جمال امام الطلائع قرار متسرع»، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-29T17:18:40Z",
-      "rejection": null
+      "started_at": "2026-12-29T17:18:42Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "اقتباس بدون اسم مصدره طرد معتمد جمال امام الطلايع قرار متسرع فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T01:56:19Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261228-0008 في 5 ثانية (كود 0).",
-      "request_id": "NR-20261228-0008"
-    },
-    {
-      "at": "2026-12-29T01:56:21Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261228-0008 (المرحلة editor).",
-      "request_id": "NR-20261228-0008"
-    },
     {
       "at": "2026-12-29T01:56:24Z",
       "robot": "editor",
@@ -8329,6 +8325,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261229-0006 (المرحلة editor).",
+      "request_id": "NR-20261229-0006"
+    },
+    {
+      "at": "2026-12-29T17:18:43Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): أحداثا، كروية، الشكوى، للانسحاب، تحريض، اقتصر",
+      "request_id": "NR-20261229-0006"
+    },
+    {
+      "at": "2026-12-29T17:18:43Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261229-0006 في 0 ثانية (كود 1).",
       "request_id": "NR-20261229-0006"
     }
   ]
