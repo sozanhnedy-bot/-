@@ -74,6 +74,15 @@ public final class CollageRenderer {
         return frames;
     }
 
+    /** One frame as a bitmap: the editor's card shows the scene without rendering a whole file. */
+    public static void renderInto(Bitmap bitmap, float t, Scene scene) {
+        if (bitmap == null || scene == null) return;
+        Canvas canvas = new Canvas(bitmap);
+        bitmap.eraseColor(WALL);
+        drawFrame(canvas, bitmap.getWidth(), bitmap.getHeight(), t, scene);
+        canvas.setBitmap(null);
+    }
+
     private static void drawFrame(Canvas canvas, int width, int height, float t, Scene scene) {
         float w = width, h = height;
         Random rng = new Random(scene.seed * 7919L);

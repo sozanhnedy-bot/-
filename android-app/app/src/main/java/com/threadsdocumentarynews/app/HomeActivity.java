@@ -57,6 +57,17 @@ public class HomeActivity extends Activity {
             return;
         }
 
+        // The scene editor is not exported either: the harness reaches it through this launcher, and
+        // so does a tap that carries the extra.
+        if (getIntent() != null && getIntent().getBooleanExtra("scenes", false)) {
+            Intent sceneEditor = new Intent(this, SceneEditorActivity.class);
+            String project = getIntent().getStringExtra("project");
+            if (project != null && !project.trim().isEmpty()) sceneEditor.putExtra("project", project);
+            startActivity(sceneEditor);
+            finish();
+            return;
+        }
+
         // The app opens on the chat. The launcher lands here and is sent straight on, so the front
         // door is the chat screen; every other way in (the harness, a shared clip, an order) keeps
         // working exactly as before because those intents are not ACTION_MAIN with LAUNCHER.

@@ -6584,8 +6584,8 @@ public final class EditorActivity extends Activity {
             String search = java.net.URLEncoder.encode(rawQuery.trim() + " filetype:bitmap", "UTF-8");
             String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json"
                     + "&generator=search&gsrsearch=" + search
-                    + "&gsrnamespace=6&gsrlimit=8&prop=imageinfo"
-                    + "&iiprop=url|extmetadata&iiurlwidth=1400";
+                    + "&gsrnamespace=6&gsrlimit=10&prop=imageinfo"
+                    + "&iiprop=url|size|extmetadata&iiurlwidth=1400";
             java.net.HttpURLConnection connection =
                     (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
             connection.setConnectTimeout(15000);
@@ -6611,6 +6611,15 @@ public final class EditorActivity extends Activity {
                 if (first == null) continue;
                 String picture = first.optString("thumburl", first.optString("url", ""));
                 if (picture.isEmpty()) continue;
+                // A montage of several pictures reads as a contact sheet, not as an archive print.
+                String title = page.optString("title", "").toLowerCase(java.util.Locale.US);
+                if (title.contains("collage") || title.contains("montage") || title.contains("grid")
+                        || title.contains("comparison")) continue;
+                int width = first.optInt("width", 0), height = first.optInt("height", 0);
+                if (width > 0 && height > 0) {
+                    float ratio = width / (float) height;
+                    if (ratio > 2.2f || ratio < 0.65f || width < 700) continue;
+                }
                 org.json.JSONObject meta = first.optJSONObject("extmetadata");
                 String artist = meta == null ? "" : stripHtml(meta.optJSONObject("Artist") == null
                         ? "" : meta.getJSONObject("Artist").optString("value", ""));
@@ -6751,6 +6760,8 @@ public final class EditorActivity extends Activity {
      */
     /** One credit line per scene, so a stock picture in a scene keeps its rights line. */
     private java.util.List<String> pendingSceneCredits = new java.util.ArrayList<>();
+    /** The scene plan the editor opens, written when a video order has its pictures. */
+    private String sceneProjectPath;
 
     private void buildVideoFromScenes(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
             int seconds, String tone, String narrationPath) {
@@ -6798,6 +6809,7 @@ public final class EditorActivity extends Activity {
             clipHeadlines.set(i, scenes.get(i).headline);
             clipCredits.set(i, i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "");
         }
+        writeSceneProject(scenes, images, per);
         cardVisible = true;
         transitionMs = "fast".equals(tone) ? 250L : "calm".equals(tone) ? 900L : 400L;
         selectedClip = 0;
@@ -6922,6 +6934,42 @@ public final class EditorActivity extends Activity {
                 deleteTree(work);
             }
         }).start();
+    }
+
+    /**
+     * The scenes and their pictures as a small project file, so the editor opens on exactly what
+     * the order produced: the words, the credit line, the picture on disk and the seconds.
+     */
+    private void writeSceneProject(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
+            int per) {
+        if (scenes == null || images == null) return;
+        try {
+            org.json.JSONArray array = new org.json.JSONArray();
+            int count = Math.min(scenes.size(), images.size());
+            for (int i = 0; i < count; i++) {
+                org.json.JSONObject item = new org.json.JSONObject();
+                item.put("title", scenes.get(i).headline == null ? "" : scenes.get(i).headline);
+                item.put("line", scenes.get(i).caption == null ? "" : scenes.get(i).caption);
+                item.put("credit", i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "");
+                Uri image = images.get(i);
+                item.put("image", image == null ? "" : image.getPath() == null ? "" : image.getPath());
+                item.put("seconds", per);
+                array.put(item);
+            }
+            org.json.JSONObject root = new org.json.JSONObject();
+            root.put("scenes", array);
+            File folder = new File(getCacheDir(), "scene-editor");
+            if (!folder.exists() && !folder.mkdirs()) return;
+            File file = new File(folder, "project-" + System.currentTimeMillis() + ".json");
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                out.write(root.toString().getBytes("UTF-8"));
+            }
+            sceneProjectPath = file.getAbsolutePath();
+            android.util.Log.i("WorldNewsEditor", "scene editor project: " + sceneProjectPath
+                    + " scenes=" + count);
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "scene editor project failed: " + error);
+        }
     }
 
     /** A four-digit year in the scene becomes the big yellow number, the way the reference does it. */
@@ -7163,6 +7211,23 @@ public final class EditorActivity extends Activity {
             share.setPadding(dp(14), dp(8), dp(14), dp(8));
             share.setOnClickListener(v -> shareLastExport());
             row.addView(share, new LinearLayout.LayoutParams(-2, -2));
+            if (sceneProjectPath != null) {
+                TextView edit = new TextView(this);
+                edit.setText("عدّل المشاهد");
+                edit.setTextColor(INK);
+                edit.setTextSize(15);
+                edit.setGravity(Gravity.CENTER);
+                edit.setBackground(round(Color.parseColor("#EDEDED"), 10));
+                edit.setPadding(dp(14), dp(8), dp(14), dp(8));
+                edit.setOnClickListener(v -> {
+                    android.content.Intent intent = new android.content.Intent(this, SceneEditorActivity.class);
+                    intent.putExtra("project", sceneProjectPath);
+                    startActivity(intent);
+                });
+                LinearLayout.LayoutParams editParams = new LinearLayout.LayoutParams(-2, -2);
+                editParams.rightMargin = dp(8);
+                row.addView(edit, editParams);
+            }
             chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
             if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
         }
