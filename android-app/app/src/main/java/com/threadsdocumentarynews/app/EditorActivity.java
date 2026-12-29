@@ -6570,6 +6570,24 @@ public final class EditorActivity extends Activity {
         return out.toString();
     }
 
+    /**
+     * True for the word that ends a nominal phrase: a preposition, a particle, or a present-tense
+     * verb. «لرجل عجوز بيقرأ كتاب» gives «رجل عجوز», which is a phrase; «رجل عجوز بيقرأ» is not.
+     */
+    private static boolean isPhraseBreak(String word) {
+        String bare = word.replaceFirst("^(و|ف)", "");
+        String[] particles = {"في", "من", "على", "عن", "إلى", "الى", "مع", "أن", "إن", "اللي",
+                "التي", "الذي", "ده", "دي", "كل", "بين", "حتى", "عشان", "لأن", "لكن"};
+        for (String particle : particles) {
+            if (bare.equals(particle)) return true;
+        }
+        String[] verbStarts = {"بي", "يت", "بت", "هيب", "راح"};
+        for (String start : verbStarts) {
+            if (bare.length() >= 4 && bare.startsWith(start)) return true;
+        }
+        return false;
+    }
+
     /** «بأسلوب», «بشكل», «على طريقة»: the words that introduce a medium, never the subject. */
     private static boolean isStyleConnector(String word) {
         String bare = word.replaceFirst("^[وف]", "");
