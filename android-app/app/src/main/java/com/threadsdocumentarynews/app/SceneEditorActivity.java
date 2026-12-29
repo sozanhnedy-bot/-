@@ -350,7 +350,24 @@ public final class SceneEditorActivity extends Activity {
         android.util.Log.i("WorldNewsEditor", "editor selected: " + selected
                 + " title=" + scenes.get(selected).title);
         refreshStatus();
+        scrollStripTo(selected);
         drawPreviewFrame();
+    }
+
+    /** The strip scrolls itself so the card being edited is never off the screen. */
+    private void scrollStripTo(int index) {
+        if (strip == null || strip.getParent() == null || index < 0 || index >= scenes.size()) return;
+        final View scroller = (View) strip.getParent();
+        strip.post(() -> {
+            float left = strip.cardLeft(index);
+            float width = strip.cardWidth(scenes.get(index));
+            int viewWidth = scroller.getWidth();
+            int scrollX = scroller.getScrollX();
+            if (left < scrollX) scroller.scrollTo((int) left, 0);
+            else if (left + width > scrollX + viewWidth) {
+                scroller.scrollTo((int) Math.max(0, left + width - viewWidth), 0);
+            }
+        });
     }
 
     private void togglePlay() {
@@ -453,11 +470,11 @@ public final class SceneEditorActivity extends Activity {
         }
 
         private float pxPerSecond() {
-            return dp(26);
+            return dp(30);
         }
 
         private float cardWidth(Scene scene) {
-            return Math.max(dp(74), Math.max(1f, scene.seconds) * pxPerSecond());
+            return Math.max(dp(112), Math.max(1f, scene.seconds) * pxPerSecond());
         }
 
         private float gap() {
@@ -542,8 +559,10 @@ public final class SceneEditorActivity extends Activity {
                 canvas.drawText(String.format(Locale.US, "%.0fث", scene.seconds),
                         rect.left + dp(6), rect.bottom - dp(7), text);
                 text.setTextSize(dp(10));
+                boolean roomForTitle = rect.width() >= dp(150);
                 String label = scene.title == null || scene.title.isEmpty()
                         ? "مشهد " + (i + 1) : firstWords(scene.title, 4);
+                if (!roomForTitle) label = "";
                 // Arabic reads right to left, so the title starts at the card's right edge and is
                 // cut to fit: it used to run across the card beside it.
                 float labelRight = rect.right - dp(i == selected ? 36 : 6);
