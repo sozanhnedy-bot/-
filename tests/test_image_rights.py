@@ -47,28 +47,16 @@ class SharedNameTests(unittest.TestCase):
         self.assertEqual(common.RIGHTS_LOCAL_FALLBACK, "generated_local")
         self.assertEqual(common.RIGHTS_OURS, ("ai_generated", "generated_local"))
 
-    def test_illustrator_writes_the_shared_local_name(self):
-        original_commons, original_gemini = illustrator.find_commons_image, illustrator.draw_gemini
+    def test_illustrator_writes_the_shared_ours_name(self):
+        # غلاف المقال بقى كارت عنوان من إنتاجنا (RIGHTS_OURS)، مش صورة AI ولا بديل محلي.
+        original_commons = illustrator.find_commons_image
         illustrator.find_commons_image = lambda *a, **k: None
         try:
-            def boom(*a, **k):
-                raise RuntimeError("نموذج الصور مش متاح")
-            illustrator.draw_gemini = boom
-            payload, kind, meta = illustrator.draw("مشهد", 7, "عنوان", "arab")
-            self.assertEqual(meta["rights"], common.RIGHTS_LOCAL_FALLBACK)
+            payload, kind, meta = illustrator.draw("مشهد", 7, "عنوان الخبر للاختبار", "arab")
+            self.assertEqual(meta["rights"], common.RIGHTS_OURS)
             self.assertTrue(payload)
         finally:
-            illustrator.find_commons_image, illustrator.draw_gemini = original_commons, original_gemini
-
-    def test_illustrator_writes_the_shared_ai_name(self):
-        original_commons, original_gemini = illustrator.find_commons_image, illustrator.draw_gemini
-        illustrator.find_commons_image = lambda *a, **k: None
-        illustrator.draw_gemini = lambda *a, **k: (b"jpeg-bytes", "jpg")
-        try:
-            _, _, meta = illustrator.draw("مشهد", 7, "عنوان", "arab")
-            self.assertEqual(meta["rights"], common.RIGHTS_AI)
-        finally:
-            illustrator.find_commons_image, illustrator.draw_gemini = original_commons, original_gemini
+            illustrator.find_commons_image = original_commons
 
     def test_publisher_flag_follows_the_shared_name(self):
         self.assertEqual(publisher.gate_extra_args({"rights": common.RIGHTS_LOCAL_FALLBACK}),

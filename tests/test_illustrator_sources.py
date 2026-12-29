@@ -9,7 +9,7 @@ from unittest import mock
 
 from PIL import Image
 
-from newsroom import illustrator
+from newsroom import common, illustrator
 
 
 def commons_payload(items):
@@ -56,13 +56,27 @@ class LocalFallbackTests(unittest.TestCase):
         self.assertEqual(image.size, (illustrator.WIDTH, illustrator.HEIGHT))
         self.assertGreater(len(payload), 20000)
 
-    def test_draw_falls_back_locally_when_commons_and_gemini_fail(self):
-        with mock.patch.object(illustrator, "find_commons_image", return_value=None), \
-             mock.patch.object(illustrator, "draw_gemini", side_effect=RuntimeError("no model")):
-            payload, kind, meta = illustrator.draw("prompt", 3, "عنوان", "egypt")
+    def test_draw_returns_a_title_card_when_commons_has_nothing(self):
+        # الخلفيات العامة اتشالت: البديل بقى كارت عنوان بعنوان الخبر نفسه.
+        with mock.patch.object(illustrator, "find_commons_image", return_value=None):
+            payload, kind, meta = illustrator.draw("prompt", 3, "عنوان الخبر للاختبار", "egypt")
         self.assertEqual(kind, "jpg")
-        self.assertEqual(meta["rights"], "generated_local")
-        self.assertIn("تعبيرية", meta["caption"])
+        self.assertEqual(meta["rights"], common.RIGHTS_OURS)
+        self.assertIn("كارت", meta["caption"])
+        image = Image.open(io.BytesIO(payload))
+        self.assertEqual(image.size, (illustrator.WIDTH, illustrator.HEIGHT))
+
+    def test_card_differs_between_two_titles(self):
+        first = illustrator.draw_title_card("عنوان أول مختلف تمامًا", "sports")
+        second = illustrator.draw_title_card("عنوان تاني مختلف تمامًا", "sports")
+        self.assertNotEqual(first, second)
+
+    def test_card_failure_blocks_publication(self):
+        # مفيش صورة = مفيش نشر: الرسّام يرفع RobotError بدل بلوك بديل في القالب.
+        with mock.patch.object(illustrator, "find_commons_image", return_value=None), \
+             mock.patch.object(illustrator, "draw_title_card", side_effect=RuntimeError("no font")):
+            with self.assertRaises(common.RobotError):
+                illustrator.draw("prompt", 3, "عنوان", "egypt")
 
     def test_pollinations_is_gone(self):
         self.assertFalse(hasattr(illustrator, "draw_pollinations"))
