@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:56:10Z",
+  "updated_at": "2026-12-29T01:56:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5528,8 +5528,8 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T01:56:07Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T01:56:12Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -5671,18 +5671,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «إحالة عمرو واكد وخالد أبو النجا وآخرين للمحاكمة الجنائية أمام دوائر الإرهاب» (404 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T01:56:12Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T01:56:00Z"
+      "started_at": "2026-12-29T01:56:12Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T22:21:42Z",
-      "robot": "coordinator",
-      "status": "heartbeat",
-      "reason_ar": "نبض 4 في الجولة الطويلة (blocked: 2 · done: 14 · failed: 1) · باقي 3.6 ساعة."
-    },
     {
       "at": "2026-12-27T22:48:41Z",
       "robot": "coordinator",
@@ -7012,6 +7012,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0008 في 10 ثانية (كود 0).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T01:56:12Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0008 (المرحلة illustrator).",
       "request_id": "NR-20261228-0008"
     }
   ]
