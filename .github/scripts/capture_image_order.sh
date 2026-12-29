@@ -3,7 +3,7 @@
 # This runs the order on a real emulator, waits for the app's own provider log line, photographs the
 # chat, and pulls the picture the app saved out of its cache - the file is the proof.
 set -uo pipefail
-# Run 1 of the image order.
+# Run 3 of the image order: the collage medium, after the photographic wording comes out.
 
 ( sleep 1500; echo "::error::the image order capture hit its own 25-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
