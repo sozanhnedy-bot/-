@@ -31,6 +31,14 @@ MAX_EXCERPT_CHARS = 4_000
 MAX_SUMMARY_CHARS = 600
 MAX_STORED_EXCERPT_CHARS = 300
 MAX_AI_FAILURES_PER_RUN = 3
+
+
+class SummarizationStopped(RuntimeError):
+    """قاطع: التلخيص فشل MAX_AI_FAILURES_PER_RUN مرة ورا بعض، فمنحاولش تاني في نفس التشغيل.
+
+    الفشل المتكرر في نفس التشغيل معناه مشكلة واحدة (مفتاح، كوتة، موديل) — مش عيب في العناصر.
+    الاستمرار في المحاولة بيحرق الوقت وبيدفن السبب الحقيقي وسط محاولات فاشلة.
+    """
 MAX_STORED_ARTICLE_CHARS = 8_000
 NEWS_RETENTION_DAYS = 7
 ALLOWED_FEED_HOSTS = {
@@ -881,6 +889,11 @@ def build_update(
                 summary = clean_text(summarizer(item))
                 if not _is_substantive_copy(summary, item.get("title", ""), item.get("source_name", "")):
                     summary = RSS_NO_DETAILS
+        except SummarizationStopped as exc:
+            # قاطع الدائرة: وقفنا المحاولات وسجلنا السبب بدل ما نحرق باقي التشغيل.
+            warnings.append(str(exc))
+            print(f"[AI] {exc}", file=sys.stderr)
+            break
         except Exception as exc:
             # العنصر ما يضيعش: يتحفظ بإشعار المصدر، والسبب يتكتب بنصه عشان يتشخص.
             warnings.append(f"تعذر تلخيص خبر ({type(exc).__name__}): {str(exc)[:300]} — "
@@ -1049,18 +1062,22 @@ def main() -> int:
         from openai import OpenAI
         client = OpenAI(api_key=api_key, base_url=base_url or None)
         ai_failures = 0
+        last_ai_error = ""
 
         def summarizer(item: dict) -> str:
             """Summarise one item; a failed call degrades to a source notice, never to a crash."""
-            nonlocal ai_failures
+            nonlocal ai_failures, last_ai_error
             if ai_failures >= MAX_AI_FAILURES_PER_RUN:
-                return RSS_NO_DETAILS
+                raise SummarizationStopped(
+                    f"توقف التلخيص بعد {ai_failures} محاولات فاشلة متتالية في نفس التشغيل — "
+                    f"آخر خطأ: {last_ai_error}")
             try:
                 summary = summarize_news(client, item, model)
             except Exception as exc:  # quota, network, provider error
                 ai_failures += 1
-                print(f"[AI] summary failed: {type(exc).__name__}: {str(exc)[:300]} "
-                      f"(model={model}); falling back to a source notice", file=sys.stderr)
+                last_ai_error = f"{type(exc).__name__}: {str(exc)[:300]} (model={model})"
+                print(f"[AI] summary failed: {last_ai_error}; falling back to a source notice",
+                      file=sys.stderr)
                 return RSS_NO_DETAILS
             ai_failures = 0
             return summary
@@ -1130,13 +1147,14 @@ def main() -> int:
     for warning in warnings:
         print(warning, file=sys.stderr)
     empty_round = any(str(w).startswith("جولة بلا إضافة") for w in warnings)
+    breaker_tripped = any(str(w).startswith("توقف التلخيص") for w in warnings)
     if not changed:
         print("No new RSS items; the existing news data is unchanged.")
-        return 1 if empty_round else 0
+        return 1 if (empty_round or breaker_tripped) else 0
 
     LOCAL_NEWS_PATH.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated local news data with {len(news['items'])} items ({summary_type}).")
-    if empty_round:
+    if empty_round or breaker_tripped:
         print("جولة بلا إضافة: المحاولة اتمت ومافيش عنصر جديد — التشغيل بيتحسب فاشل عشان يبان.",
               file=sys.stderr)
         return 1
