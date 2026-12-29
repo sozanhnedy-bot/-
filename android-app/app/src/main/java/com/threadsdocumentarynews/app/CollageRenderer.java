@@ -197,24 +197,43 @@ public final class CollageRenderer {
     // ---------------------------------------------------------------- pieces
 
     /** A newspaper clipping drawn on the phone when the picture never arrived: never an empty box. */
+    /**
+     * A scene with no picture at all. It used to be a ruled page with a black band across it, which
+     * read as a broken frame; this is a pencil-hatched picture area on the same cream paper, so the
+     * card still looks like a clipping and never like a hole.
+     */
     private static void drawClipping(Canvas canvas, RectF box, float border, float tear, Random rng) {
-        Paint hatch = new Paint(Paint.ANTI_ALIAS_FLAG);
-        hatch.setColor(Color.parseColor("#DCD5C4"));
-        canvas.drawRect(box.left + border, box.top + border, box.right - border,
-                box.bottom - border, hatch);
-        Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
-        line.setColor(Color.parseColor("#C4BCA8"));
-        line.setStrokeWidth(Math.max(1f, box.width() * 0.002f));
-        for (float y = box.top + border; y < box.bottom - border; y += box.height() * 0.045f) {
-            canvas.drawLine(box.left + border, y, box.right - border, y, line);
+        float left = box.left + border, top = box.top + border;
+        float right = box.right - border, bottom = box.bottom - border;
+        Paint paperFill = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paperFill.setColor(Color.parseColor("#EFE9D9"));
+        canvas.drawRect(left, top, right, bottom, paperFill);
+        // Faint ruled lines, the notebook paper the collage is built from.
+        Paint rule = new Paint(Paint.ANTI_ALIAS_FLAG);
+        rule.setColor(Color.parseColor("#D8D0BC"));
+        rule.setStrokeWidth(Math.max(1f, box.width() * 0.0016f));
+        for (float y = top + box.height() * 0.05f; y < bottom; y += box.height() * 0.05f) {
+            canvas.drawLine(left, y, right, y, rule);
         }
-        Paint band = new Paint(Paint.ANTI_ALIAS_FLAG);
-        band.setColor(Color.parseColor("#26241F"));
-        float bandTop = box.top + box.height() * 0.40f;
-        canvas.drawRect(box.left + border, bandTop, box.right - border,
-                bandTop + box.height() * 0.14f, band);
+        // A pencil-hatched picture area: clearly a picture that is not there yet, not a black hole.
+        RectF frame = new RectF(left + box.width() * 0.07f, top + box.height() * 0.10f,
+                right - box.width() * 0.07f, bottom - box.height() * 0.10f);
+        Paint hatch = new Paint(Paint.ANTI_ALIAS_FLAG);
+        hatch.setColor(Color.parseColor("#B7AD96"));
+        hatch.setStrokeWidth(Math.max(1f, box.width() * 0.0022f));
+        float step = Math.max(6f, box.height() * 0.022f);
+        canvas.save();
+        canvas.clipRect(frame);
+        for (float x = frame.left - frame.height(); x < frame.right; x += step) {
+            canvas.drawLine(x, frame.bottom, x + frame.height(), frame.top, hatch);
+        }
+        canvas.restore();
+        Paint frameEdge = new Paint(Paint.ANTI_ALIAS_FLAG);
+        frameEdge.setStyle(Paint.Style.STROKE);
+        frameEdge.setColor(Color.parseColor("#9E947C"));
+        frameEdge.setStrokeWidth(Math.max(1.5f, box.width() * 0.0026f));
+        canvas.drawRect(frame, frameEdge);
     }
-
 
     /** A torn piece of paper: a ragged outline, a cream border, the picture inside, a shadow under. */
     private static void drawTornCard(Canvas canvas, RectF box, float tilt, float lift, Bitmap photo,
