@@ -1,0 +1,51 @@
+name: Apply the conversation gate
+
+# Two files: the desk's text-only reply and the code that drops agent calls on a talking sentence.
+# Conversation is the default in code, not only in the prompt.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src3.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write, commit and push until it lands
+        run: |
+          set -uo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          P=data/chatv5
+          write_all() {
+            base64 -d $P/ChatAgent.kt.b64 > "$MAIN/ChatAgent.kt"
+            base64 -d $P/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+          }
+          git config user.name "chat-rewrite"
+          git config user.email "actions@github.com"
+          for attempt in $(seq 1 8); do
+            echo "--- attempt $attempt ---"
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            write_all || { echo "::error::payload missing"; exit 1; }
+            grep -q 'calls ignored - this is conversation' "$MAIN/EditorActivity.java" || { echo "::error::the conversation gate is not in place"; exit 1; }
+            grep -q 'fun replyText' "$MAIN/ChatAgent.kt" || { echo "::error::the text reply is not in place"; exit 1; }
+            git add -A
+            git commit -m "Chat: a talking sentence gets words, not a video" >/dev/null || true
+            if git push origin HEAD:skills-auto; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::could not push after eight attempts"
+          exit 1
