@@ -17,7 +17,7 @@ trap 'kill "$WATCHDOG" 2>/dev/null || true; publish_report' EXIT
 
 APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
 LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
-ORDER="اعمل لي صورة رجل عجوز بيقرأ كتاب في مقهى قديم بالنهار"
+ORDER="اعمل لي صورة بأسلوب كولاج ورقي لرجل عجوز بيقرأ كتاب في مقهى قديم"
 FAILED=0
 
 shoot() {
