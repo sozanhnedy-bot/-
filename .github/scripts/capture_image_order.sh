@@ -3,7 +3,7 @@
 # This runs the order on a real emulator, waits for the app's own provider log line, photographs the
 # chat, and pulls the picture the app saved out of its cache - the file is the proof.
 set -uo pipefail
-# Run 3 of the image order: the collage medium, after the photographic wording comes out.
+# Run 4 of the image order: the picture is treated as a collage still inside the app.
 
 ( sleep 1500; echo "::error::the image order capture hit its own 25-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -82,7 +82,7 @@ adb logcat -d -s WorldNewsEditor | grep -E "image|picture|provider|worker|timeli
 echo "--- the picture the app saved ---"
 # The glob has to expand inside the app's own directory: the device shell expands it first and
 # finds nothing, which is why this looked like "the app saved no picture".
-LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/image-*.jpg cache/generated-*.jpg cache/archive-*.jpg cache/openverse-*.jpg cache/poll-*.jpg 2>/dev/null | head -1'" | tr -d '\r')
+LATEST=$(timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/collage-*.jpg cache/image-*.jpg cache/generated-*.jpg cache/archive-*.jpg cache/openverse-*.jpg cache/poll-*.jpg 2>/dev/null | head -1'" | tr -d '\r')
 if [ -z "${LATEST:-}" ]; then
   echo "no known name matched; listing the cache for any jpeg"
   timeout 30 adb shell "run-as com.worldnews.newsapp sh -c 'ls -t cache/*.jpg 2>/dev/null | head -5'" | tr -d '\r'
