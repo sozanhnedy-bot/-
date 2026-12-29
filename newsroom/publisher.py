@@ -60,11 +60,11 @@ def access_token(creds: dict) -> str:
 
 
 GATE_SCRIPTS = ("media_gate2.py", "validate_media.py")
-# البوابة المشتركة اللي بوت الأخبار بيرفعها على نفس الريبو (tools/media_gate2.py)
-# بحدودها في tools/media_gate2.json. أول ما تبقى موجودة هي اللي تحكم قبل النشر،
-# وبوابتنا القديمة تبقى خطة بديلة لو لسه ما اترفعتش.
-SHARED_GATE = common.ROOT / "tools" / "media_gate2.py"
-SHARED_GATE_CONFIG = common.ROOT / "tools" / "media_gate2.json"
+# البوابة المشتركة هي scripts/media_gate2.py — نفس اللي بوت الأخبار بينادي عليها.
+# عقدها: [البوابة, "--json"] + (--local-fallback | --image-url <الرابط المنشور>)،
+# ومفيش مسار ملف positional خالص. النداء بالشكل القديم كان بيقع دايمًا على البوابة
+# المحلية من غير ما حد ياخد باله (تقرير Main، 29 ديسمبر).
+SHARED_GATE = common.ROOT / "scripts" / "media_gate2.py"
 
 
 def gate_script():
@@ -112,17 +112,29 @@ def gate_extra_args(image: dict | None) -> list[str]:
     return ["--local-fallback"] if rights == common.RIGHTS_LOCAL_FALLBACK else []
 
 
-def run_shared_gate(local_file, image: dict | None = None) -> dict | None:
-    """البوابة المشتركة (tools/media_gate2.py) على ملف الصورة المحلي.
+def media_gate_args(image: dict | None, image_url: str) -> list[str]:
+    """وسائط البوابة المشتركة: صورة مولّدة بعلمها، وصورة حقيقية برابطها المنشور.
+
+    البوابة ما بتقبلش مسار ملف positional، فالصورة الحقيقية لازم تكون مرفوعة على
+    الموقع الأول وبعدين تتفحص بالرابط.
+    """
+    rights = str((image or {}).get("rights") or "")
+    if rights in common.RIGHTS_OURS:
+        return ["--local-fallback"]
+    return ["--image-url", str(image_url)]
+
+
+def run_shared_gate(image_url: str, image: dict | None = None) -> dict | None:
+    """البوابة المشتركة (scripts/media_gate2.py) على رابط الصورة المنشور أو البديل المحلي.
 
     بترجع None لو البوابة وقعت أو مخرجاتها مش مفهومة، عشان النشر يقع على البوابة المحلية.
     """
-    if not local_file.is_file():
-        raise common.Blocked(f"ملف الصورة {local_file.name} مش في نسخة الريبو، فالبوابة المشتركة "
-                             "ما تقدرش تفحصه والنشر بيستنى.")
+    if not SHARED_GATE.is_file():
+        print("[publisher] البوابة المشتركة مش في الريبو: هرجع للمحلية", flush=True)
+        return None
     try:
-        completed = subprocess.run([sys.executable, str(SHARED_GATE), str(local_file), "--json"]
-                                   + gate_extra_args(image),
+        completed = subprocess.run([sys.executable, str(SHARED_GATE), "--json"]
+                                   + media_gate_args(image, image_url),
                                    cwd=str(common.ROOT), capture_output=True, text=True, timeout=240)
     except Exception as exc:  # noqa: BLE001
         print(f"[publisher] البوابة المشتركة ما اشتغلتش ({type(exc).__name__}): هرجع للمحلية",
@@ -135,10 +147,12 @@ def run_shared_gate(local_file, image: dict | None = None) -> dict | None:
         print("[publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية", flush=True)
         return None
     reasons = payload.get("reasons") or []
+    reason = payload.get("reason")
+    text = reason if reason else "؛ ".join(str(r) for r in reasons)
     return {"ok": bool(payload.get("ok")),
-            "reason_ar": "؛ ".join(str(r) for r in reasons)[:400],
-            "checks": payload.get("metrics"),
-            "script": f"tools/{SHARED_GATE.name}"}
+            "reason_ar": str(text or "")[:400],
+            "checks": payload.get("checks") or payload.get("metrics"),
+            "script": f"scripts/{SHARED_GATE.name}"}
 
 
 def run_local_gate(script, image_url: str, image: dict | None = None) -> dict:
@@ -209,13 +223,13 @@ def media_gate(queue: dict, item: dict) -> None:
     verdict = None
     fallback_from = None
     if script == SHARED_GATE:
-        verdict = run_shared_gate(common.ROOT / relative, image)
+        verdict = run_shared_gate(check_url, image)
         if verdict is None:
-            fallback_from = f"tools/{SHARED_GATE.name}"
+            fallback_from = f"scripts/{SHARED_GATE.name}"
             local = None
             for name in GATE_SCRIPTS:
                 candidate = common.ROOT / "scripts" / name
-                if candidate.is_file():
+                if candidate.is_file() and candidate != SHARED_GATE:
                     local = candidate
                     break
             if local is None:
