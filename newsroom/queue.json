@@ -7602,13 +7602,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T08:32:29Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 11 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261228-0008"
-    },
-    {
       "at": "2026-12-29T08:32:37Z",
       "robot": "writer",
       "status": "digits",
@@ -8934,6 +8927,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 6 دقيقة."
+    },
+    {
+      "at": "2026-12-29T22:07:42Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد · [main cf0c749] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
