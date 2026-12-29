@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-29T21:44+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html
-تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 2 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 27 من 29 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-29T20:46:04Z
+آخر تحديث: 2026-12-29T21:06:13Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 29 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
+queued: 1 · running: 0 · blocked: 0 · done: 29 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
 اترمى لنقص مصادر: 3
 محتاج مراجعة بشرية (رفض متكرر): 1
-إجمالي الشغلانات: 34 · منشورة: 29
+إجمالي الشغلانات: 35 · منشورة: 29
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261227-0001 | done | done | حادث تصادم قطارين (#1) | تفاصيل حادث تصادم قطارين في محافظة الدقهلية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_493.html | مقبولة | — |
 | NR-20261227-0002 | failed | writer | نائب أمير منطقة الرياض (#7) | متابعة رسمية لتداعيات الاعتداءات الحوثية في الرياض وتعزيزات إقليمية | — | — | أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم ال |
 | NR-20261227-0003 | done | done | درجة حرارة (#1) | مصر تستعد لموجة شديدة البرودة وانخفاض تدريجي في الحرارة يصل إلى 6 درجا | https://ain-alkhabar-news.blogspot.com/2026/12/6.html | مقبولة | — |
 | NR-20261227-0004 | done | done | القلابات (#1) | تصعيد عسكري على حدود السودان وإثيوبيا ومطالبات دولية بوقف فوري لإطلاق  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_611.html | مقبولة | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 29 · failed: 1 · dropped_insuff
 | NR-20261229-0006 | done | done | معتمد جمال (#1) | اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html | مقبولة | — |
 | NR-20261229-0007 | done | done | modern sport vs al masry (#1) | تشكيلات الفرق ومواجهات الدوري المصري الممتاز | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html | مقبولة | — |
 | NR-20261229-0008 | done | done | everton vs man city (#2) | مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html | مقبولة | — |
+| NR-20261229-0009 | queued | writer | مطار القاهرة الدولي (#2) | مطار القاهرة الدولي | — | — | الكاتب لسه قريب من صياغة «عكاظ» (تشابه 71%) بعد 3 جولات تصحيح: «وأكدت  |
 
 ## محتاج مراجعة
 
