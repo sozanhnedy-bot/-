@@ -59,7 +59,9 @@ class WriterDigitsTests(unittest.TestCase):
         fixed = writer.use_digits(html, {18, 6, 14, 4})
         self.assertIn("18 متهماً", fixed)
         self.assertIn("و6 أشخاص", fixed)
-        self.assertIn("الدائرة 4", fixed)
+        # «الرابعة» ترتيب مش عدد: العربي بيكتب الترتيب بالحروف، وتحويله لرقم غلط.
+        self.assertNotIn("الدائرة 4", fixed)
+        self.assertIn("الدائرة الرابعة", fixed)
 
     def test_numbers_outside_the_story_are_left_alone(self):
         self.assertIn("ثمانية عشر", writer.use_digits("<p>ثمانية عشر متهماً</p>", {14}))
@@ -95,3 +97,23 @@ class WriterDigitsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OrdinalNumbersTests(unittest.TestCase):
+    """٢٩ ديسمبر: «المرتبة السادسة عشرة» اتقريت 16 والمقال السليم اترفض."""
+
+    def test_ordinal_in_words_is_not_a_number(self):
+        self.assertEqual(editor.written_numbers("ويتواجد الفريق في المرتبة السادسة عشرة"), {})
+        self.assertEqual(editor.written_numbers("وتقام المباراة في الثالثة عصرًا"), {})
+        self.assertEqual(editor.written_numbers("ويحل الخصم في العشرين من الشهر"), {})
+
+    def test_ordinal_does_not_block_a_sound_article(self):
+        item = {"request_id": "NR-ORD",
+                "article": {"html": "<p>ويتواجد الفريق في المرتبة السادسة عشرة بجدول الدوري.</p>"}}
+        sources = [{"name": "أ", "url": "https://a.example/1",
+                    "text": "ويتواجد الفريق في المرتبة السادسة عشرة بجدول الدوري."}]
+        editor.check_written_numbers(item, sources)  # ما يرفعش
+
+    def test_cardinal_with_ordinal_looking_form_still_counts(self):
+        self.assertEqual(set(editor.written_numbers("فوق سن الخامسة والستين")), {65})
+        self.assertEqual(set(editor.written_numbers("وسجل ثلاث نقاط")), {3})
