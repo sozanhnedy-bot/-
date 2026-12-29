@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T06:02:15Z",
+  "updated_at": "2026-12-29T06:02:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5764,8 +5764,8 @@
     {
       "request_id": "NR-20261229-0001",
       "created_at": "2026-12-29T04:12:44Z",
-      "updated_at": "2026-12-29T06:02:12Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T06:02:17Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {},
       "next_attempt_at": null,
@@ -5852,18 +5852,18 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «استقرار أسعار الذهب في مصر مع ترقب الأسواق لتوجهات الاحتياطي الفيدرالي» (446 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T06:02:17Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T06:01:57Z"
+      "started_at": "2026-12-29T06:02:17Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-27T23:15:41Z",
-      "robot": "coordinator",
-      "status": "beat_start",
-      "reason_ar": "النبضة 6 بدأت في الجولة الطويلة."
-    },
     {
       "at": "2026-12-27T23:15:44Z",
       "robot": "coordinator",
@@ -7196,6 +7196,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261229-0001 في 18 ثانية (كود 0).",
+      "request_id": "NR-20261229-0001"
+    },
+    {
+      "at": "2026-12-29T06:02:17Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261229-0001 (المرحلة illustrator).",
       "request_id": "NR-20261229-0001"
     }
   ]
