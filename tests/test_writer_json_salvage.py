@@ -105,6 +105,17 @@ class JsonSalvageTests(unittest.TestCase):
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
         self.assertIn("ورقة الحقائق", script.prompts[2])
 
+    def test_thin_fact_sheet_falls_back_to_the_sources_before_dropping(self):
+        """«مصادر غير كافية» على ورقة حقائق قصيرة ما ترميش الخبر قبل تجربة نص المصادر."""
+        item, script = self.run_handler([
+            json.dumps(FACTS, ensure_ascii=False),
+            '{"insufficient": true, "reason": "ورقة الحقائق مش كافية للطول"}',
+            article_json(),
+        ])
+        self.assertEqual(len(script.prompts), 3, "المفروض إعادة كتابة من المصادر")
+        self.assertIn("حشو", script.prompts[2], "الطلب التاني لازم يكون على نص المصادر الكامل")
+        self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الخبر ما اترماش")
+
     def test_unusable_replies_raise_a_clear_error(self):
         with self.assertRaises(common.RobotError) as caught:
             self.run_handler([json.dumps(FACTS, ensure_ascii=False), GARBAGE, GARBAGE])
