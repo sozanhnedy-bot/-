@@ -187,6 +187,62 @@ else
   FAILED=1
 fi
 
+# ---- 6) the same editor on a real order: the words and the archive pictures come from the chat ----
+echo "--- opening the editor on a real order ---"
+adb logcat -c || true
+adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات' --es order 'اعمل لي فيديو وثائقي بكولاج عن بداية التكنولوجيا: أدوات حجرية، النار، الكتابة، الطباعة'" || true
+PROJECT=""
+for i in $(seq 1 90); do
+  PROJECT=$(adb logcat -d -s WorldNewsEditor | grep -o "scene editor project: [^ ]*" | tail -1 | sed 's/scene editor project: //')
+  [ -n "$PROJECT" ] && break
+  sleep 5
+done
+echo "project from the order: ${PROJECT:-none}"
+if [ -z "$PROJECT" ]; then
+  echo "::error::the order did not write a scene project for the editor"
+  FAILED=1
+else
+  adb shell "am start -W -n $EDITOR --es project '$PROJECT'" || true
+  wait_activity SceneEditorActivity || FAILED=1
+  sleep 8
+  shoot shot-scene-editor-7-real.png || FAILED=1
+  cp shot-scene-editor-7-real.png docs/screenshots/scene-editor-7-real.png 2>/dev/null || true
+  adb logcat -d -s WorldNewsEditor | grep -E "scene editor: project|editor geometry|editor card" | tail -12 || true
+  geom
+  if [ -z "${CARD_COUNT:-}" ] || [ "${CARD_COUNT:-0}" -lt 3 ]; then
+    echo "::error::the editor did not lay out the real project"
+    FAILED=1
+  else
+    echo "real project: $CARD_COUNT cards; exporting it"
+    adb shell input tap "$EXPORT_X" "$EXPORT_Y"
+    for i in $(seq 1 120); do
+      if adb logcat -d -s WorldNewsEditor | grep -q "scene editor export done"; then break; fi
+      if adb logcat -d -s WorldNewsEditor | grep -q "scene editor export failed"; then break; fi
+      sleep 4
+    done
+    sleep 3
+    shoot shot-scene-editor-8-real-export.png || FAILED=1
+    cp shot-scene-editor-8-real-export.png docs/screenshots/scene-editor-8-real-export.png 2>/dev/null || true
+    REAL_DONE=$(adb logcat -d -s WorldNewsEditor | grep "scene editor export done" | tail -1)
+    echo "real export: ${REAL_DONE:-none}"
+    if [ -z "$REAL_DONE" ]; then echo "::error::the real project did not export"; FAILED=1; fi
+    LATEST2=$(timeout 30 adb shell "ls -t /sdcard/Movies/World\\ News/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null" | head -1 | tr -d '\r')
+    echo "real export file: ${LATEST2:-none}"
+    if [ -n "${LATEST2:-}" ]; then
+      timeout 120 adb pull "$LATEST2" /tmp/scene-editor-real.mp4 >/dev/null 2>&1 || true
+      if [ -s /tmp/scene-editor-real.mp4 ]; then
+        echo "pulled $(wc -c < /tmp/scene-editor-real.mp4) bytes"
+        ffprobe -v error -show_entries format=duration,size:stream=width,height -of default=nw=1 /tmp/scene-editor-real.mp4 || true
+        ffmpeg -v error -ss 2.0 -i /tmp/scene-editor-real.mp4 -frames:v 1 scene-editor-real-frame.png -y >/dev/null 2>&1 || true
+        if [ -s scene-editor-real-frame.png ]; then
+          cp scene-editor-real-frame.png docs/screenshots/scene-editor-real-frame.png
+          echo "published scene-editor-real-frame.png ($(wc -c < scene-editor-real-frame.png) bytes)"
+        fi
+      fi
+    fi
+  fi
+fi
+
 echo "--- the app's own last words ---"
 adb logcat -d -s WorldNewsEditor | tail -40 || true
 
