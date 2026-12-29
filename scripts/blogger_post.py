@@ -259,6 +259,62 @@ GATE_SCRIPT = ROOT / "scripts" / "media_gate2.py"
 GATE_SITE = os.environ.get("BLOGGER_SITE_URL", "https://sozanhnedy-bot.github.io/-/").rstrip("/") + "/"
 
 
+def url_is_live(url: str) -> bool:
+    try:
+        request = urllib.request.Request(url, method="HEAD",
+                                         headers={"User-Agent": "WorldNewsBloggerPublisher/1.0"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return 200 <= response.status < 300
+    except Exception:
+        return False
+
+
+def commit_image(relative: str) -> bool:
+    """A commit for the picture alone, so the gate has a URL the site really serves."""
+    commands = [
+        ["git", "add", "--", relative],
+        ["git", "-c", "user.name=github-actions[bot]",
+         "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+         "commit", "-m", f"news image: publish {Path(relative).name} before the gate checks it"],
+    ]
+    for command in commands:
+        done = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True)
+        if done.returncode != 0:
+            print(f"[blogger] git {command[1] if len(command) > 1 else ''} failed: "
+                  f"{(done.stderr or done.stdout or '').strip()[:200]}")
+            return False
+    for attempt in range(1, 4):
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "main"],
+                       cwd=str(ROOT), capture_output=True, text=True)
+        done = subprocess.run(["git", "push", "origin", "HEAD:main"],
+                              cwd=str(ROOT), capture_output=True, text=True)
+        if done.returncode == 0:
+            return True
+        print(f"[blogger] image push attempt {attempt} failed: {(done.stderr or '').strip()[:200]}")
+        time.sleep(attempt * 5)
+    return False
+
+
+def publish_image(image: dict) -> str:
+    """Put the picture on the site first and wait for it, then hand the gate its URL."""
+    try:
+        relative = Path(str(image.get("path") or "")).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return ""
+    url = f"{GATE_SITE}{relative}"
+    if url_is_live(url):
+        return url
+    if not commit_image(relative):
+        return ""
+    deadline = time.time() + 150
+    while time.time() < deadline:
+        if url_is_live(url):
+            print(f"[blogger] picture is live before the gate: {url}")
+            return url
+        time.sleep(6)
+    return ""
+
+
 def pixel_gate(image: dict, title: str) -> tuple[bool, str]:
     """بوابة الصور المشتركة قبل النشر: نفس فحص غرفة الأخبار على الصورة نفسها.
 
@@ -270,17 +326,16 @@ def pixel_gate(image: dict, title: str) -> tuple[bool, str]:
     path = image.get("path")
     if not path or not Path(path).is_file():
         return False, f"ملف الصورة مش موجود على القرص: {image.get('path')}"
-    # media_gate2 takes a public URL or the explicit local-fallback flag; it has no
-    # positional path argument, so the old call never ran the gate at all and every
-    # candidate was rejected. A drawn picture is the local-fallback case by design.
+    # media_gate2 checks a live URL or takes the explicit local-fallback flag; it has no
+    # positional path argument. A drawn picture is the local-fallback case by design; a
+    # real photo is published first, so the gate checks the picture the reader will see.
     if is_generated(image):
         command = [sys.executable, str(GATE_SCRIPT), "--local-fallback", "--json"]
     else:
-        try:
-            relative = Path(path).resolve().relative_to(ROOT).as_posix()
-        except ValueError:
-            return False, f"الصورة خارج الريبو: {path}"
-        command = [sys.executable, str(GATE_SCRIPT), "--image-url", f"{GATE_SITE}{relative}", "--json"]
+        url = publish_image(image)
+        if not url:
+            return False, f"الصورة مش متاحة على الموقع بعد الرفع، فما ينفعش تتفحص: {path}"
+        command = [sys.executable, str(GATE_SCRIPT), "--image-url", url, "--json"]
     try:
         done = subprocess.run(command, cwd=str(ROOT), capture_output=True, text=True, timeout=240)
     except Exception as exc:  # noqa: BLE001 - أي فشل في البوابة معناه ما ننشرش
