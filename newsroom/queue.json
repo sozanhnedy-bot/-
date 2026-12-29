@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:34:25Z",
+  "updated_at": "2026-12-29T08:34:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5530,9 +5530,9 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T08:34:25Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-29T08:34:29Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -5601,31 +5601,25 @@
         "prepared_at": "2026-12-29T08:34:21Z"
       },
       "image": {
-        "path": "assets/news-images/commons-nr-20261228-0008.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261228-0008.jpg",
-        "prompt": "A brightly lit courtroom with wooden benches, stacked law books, and an hourglass under harsh daylight.",
+        "path": "assets/news-images/gen-nr-20261228-0008.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0008.jpg",
+        "prompt": "A sunlit courtroom with wooden benches, stacked law books, and an hourglass under sharp daylight.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 90250,
-        "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
-        "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
-        "alt": "إحالة 18 متهمًا بينهم فنانون وكتاب لمحاكمات الإرهاب وتأجيل الجلسة لـ 7 فبراير",
-        "rights": "commons",
-        "licence": "CC BY-SA 3.0",
-        "artist": "Nacaru",
-        "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
+        "bytes": 111718,
+        "caption": "صورة تعبيرية غير مرتبطة بالحدث — توليد محلي",
+        "credit": "الصورة: توليد محلي",
+        "alt": "إحالة 18 متهمًا بينهم فنانون وككتّاب إلى القضاء وتحديد موعد للمحاكمة",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-29T08:20:40Z"
+        "generated_at": "2026-12-29T08:34:29Z"
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-29T01:56:21Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
         {
           "at": "2026-12-29T01:56:24Z",
           "robot": "writer",
@@ -5859,9 +5853,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-29T08:34:29Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام ولّد صورة الغلاف (109 كيلوبايت، كادر 1200x675) بدون نص داخلها."
         }
       ],
-      "started_at": "2026-12-29T08:34:25Z"
+      "started_at": "2026-12-29T08:34:27Z"
     },
     {
       "request_id": "NR-20261229-0001",
