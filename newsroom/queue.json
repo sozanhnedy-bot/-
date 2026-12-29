@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:22:50Z",
+  "updated_at": "2026-12-29T17:28:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6810,9 +6810,9 @@
     {
       "request_id": "NR-20261229-0006",
       "created_at": "2026-12-29T17:15:34Z",
-      "updated_at": "2026-12-29T17:22:50Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-29T17:28:36Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 2
       },
@@ -6896,9 +6896,28 @@
         "artist": null,
         "source_page": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-29T17:22:38Z"
+        "generated_at": "2026-12-29T17:22:38Z",
+        "gate": {
+          "ok": true,
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "checks": {
+            "local_fallback": true
+          },
+          "checked_at": "2026-12-29T17:28:34Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0006.jpg",
+          "script": "scripts/media_gate2.py"
+        }
       },
-      "publication": null,
+      "publication": {
+        "id": "5900919488689092789",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-29T19:28:35+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261229-0006.jpg",
+        "image_verified": true
+      },
       "events": [
         {
           "at": "2026-12-29T17:15:34Z",
@@ -7019,20 +7038,27 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-29T17:28:36Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html"
         }
       ],
-      "started_at": "2026-12-29T17:22:50Z",
-      "rejection": null
+      "started_at": "2026-12-29T17:22:52Z",
+      "rejection": null,
+      "blog_check": {
+        "checked_at": "2026-12-29T17:28:34Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.44,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T06:02:23Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261229-0001 في 5 ثانية (كود 0).",
-      "request_id": "NR-20261229-0001"
-    },
     {
       "at": "2026-12-29T06:02:25Z",
       "robot": "editor",
@@ -8376,6 +8402,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261229-0006 (المرحلة publisher).",
+      "request_id": "NR-20261229-0006"
+    },
+    {
+      "at": "2026-12-29T17:28:36Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261229-0006 على البلوجر.",
       "request_id": "NR-20261229-0006"
     }
   ]
