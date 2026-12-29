@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-29T19:16:16Z",
+  "generated_at": "2026-12-29T19:44:29Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر. · 1 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261229-0005 needs_review: معاينة مباراة — فئة مستبعدة: الخبر معاينة (موعد/قناة/تشكيل) مش تقرير، والرادار بقى يستبعد الفئة دي من ٢٩ ديسمبر. · 2 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-29T20:36:54+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html",
-    "request_id": "NR-20261229-0007",
-    "title": "تشكيلات الفرق ومواجهات الدوري المصري الممتاز"
+    "published_at": "2026-12-29T21:44:23+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html",
+    "request_id": "NR-20261229-0008",
+    "title": "مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص الفارق بالدوري الإنجليزي"
   },
   "images_ours": 27,
-  "published_total": 28,
+  "published_total": 29,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 3,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 0,
-    "done": 28,
+    "done": 29,
     "failed": 1,
     "dropped_insufficient_sources": 3,
     "needs_review": 1
@@ -599,6 +599,24 @@
       },
       "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html",
       "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261229-0008",
+      "state": "done",
+      "stage": "done",
+      "title": "مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص الفارق بالدوري الإنجليزي",
+      "trend": {
+        "title": "everton vs man city",
+        "rank": 2,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-29T19:20:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html",
+      "image_ours": false,
       "image_gate_ok": true,
       "last_error_ar": null
     }
