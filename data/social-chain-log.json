@@ -1,9 +1,9 @@
 {
-  "run_at": "2026-12-29T08:21:55Z",
-  "attempted_at": "2026-12-29T08:21:55Z",
-  "run_id": "52480719090",
-  "run_number": "193",
-  "event": "workflow_run",
+  "run_at": "2026-12-29T13:45:08Z",
+  "attempted_at": "2026-12-29T13:45:08Z",
+  "run_id": "52533520428",
+  "run_number": "194",
+  "event": "schedule",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
   "trend_note": "الرادار لم ينتج ملفًا حديثًا",
@@ -13,8 +13,7 @@
     "لا يرقى إلى الحد الوثائقي (1 من 2 كلمات وثائقية)": 1,
     "نُشر أو كُتب عنه من قبل": 6,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «حزب»": 1,
-    "مستبعد: موضوع رياضة — الكلمة المطابقة: «لاعب»": 1,
-    "أقدم من 36 ساعة": 22,
+    "أقدم من 36 ساعة": 23,
     "رُفض في الفحص من قبل": 1
   },
   "gate": {
@@ -39,19 +38,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-27T19:45:54Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-27T21:30:17Z",
       "topic_id": null,
@@ -184,6 +170,19 @@
     },
     {
       "at": "2026-12-29T08:21:55Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-29T13:45:08Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
