@@ -239,9 +239,13 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             String stillGeometry = "setsar=1,fps=" + FPS;
             StringBuilder graph = new StringBuilder();
             for (MediaInput input : inputs) {
-                String chain = input.rawStill != null
-                        ? (input.spec.filter == null ? stillGeometry : stillGeometry + "," + input.spec.filter)
-                        : clipGeometry(geometry, input.spec, windowWidth, windowHeight);
+                String chain;
+                if (input.rawStill != null) {
+                    chain = stillGeometry + stillMotion(input, request.getWidth(), request.getHeight());
+                    if (input.spec.filter != null) chain = chain + "," + input.spec.filter;
+                } else {
+                    chain = clipGeometry(geometry, input.spec, windowWidth, windowHeight);
+                }
                 graph.append('[').append(input.index).append(":v]")
                         .append(chain)
                         .append(",trim=duration=").append(seconds(input.durationMs))
@@ -638,6 +642,18 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         float shortSide = Math.min(width, height);
         OverlayPalette palette = OverlayPalette.from(request.getColorPalette());
         Canvas canvas = new Canvas(bitmap);
+        // One template, one painter: the card in the file is the card on the phone.
+        CardTemplate template = CardCatalog.currentTemplate();
+        CardCatalog catalog = CardCatalog.current();
+        if (template != null && catalog != null) {
+            String head = headlineOverride != null && !headlineOverride.trim().isEmpty()
+                    ? headlineOverride.trim() : request.getHeadline();
+            String cap = captionOverride != null ? captionOverride.trim() : request.getLowerThird();
+            CardTemplates.paint(canvas, width, height, template, catalog, head, cap,
+                    request.getTicker(), request.isBreakingNews(),
+                    (long) (timeSeconds * 1000000L), true, creditLine);
+            return;
+        }
             Paint shape = new Paint(Paint.ANTI_ALIAS_FLAG);
             Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
             canvas.drawColor(palette.background);
@@ -780,13 +796,21 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
      * measured here so the photo window can grow into the space a short headline leaves.
      */
     private static CardLayout cardFor(VideoExportRequest request) {
-        CardLayout base = CardLayout.of(request.getWidth(), request.getHeight());
+        // The chosen template from assets/catalog-style.json decides the geometry, so the window the
+        // clip is scaled into and the window the card leaves clear are the same rectangle.
+        CardTemplate template = CardCatalog.currentTemplate();
+        CardLayout base = template != null
+                ? CardLayout.of(request.getWidth(), request.getHeight(), template, 0f, 0f)
+                : CardLayout.of(request.getWidth(), request.getHeight());
         String headline = request.getHeadline().trim().isEmpty() ? "أخبار العالم" : request.getHeadline();
         StaticLayout head = buildLayout(headline, base.textWidth(), base.headlineSize, base.headlineMaxLines, 0);
         String lower = request.getLowerThird().trim();
         StaticLayout cap = lower.isEmpty() ? null
                 : buildLayout(lower, base.textWidth(), base.captionSize, base.captionMaxLines, 0);
-        return CardLayout.of(request.getWidth(), request.getHeight(),
+        return template != null
+                ? CardLayout.of(request.getWidth(), request.getHeight(), template,
+                        head.getHeight(), cap == null ? 0f : cap.getHeight())
+                : CardLayout.of(request.getWidth(), request.getHeight(),
                 head.getHeight(), cap == null ? 0f : cap.getHeight());
     }
 
@@ -961,6 +985,55 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         return "'" + value.replace("'", "'\\''") + "'";
     }
 
+    /**
+     * Joins the rendered scene folders into one 1080p file, each scene going into the next through a
+     * different move. Every frame already carries its own motion, so this step only has to scale the
+     * layers up, cross them, and lay the voice on top.
+     */
+    public File assembleAnimated(java.util.List<File> frameDirs, java.util.List<Float> seconds,
+            int fps, int targetWidth, int targetHeight, String narrationPath, File output,
+            Listener callback) throws Exception {
+        if (frameDirs == null || frameDirs.isEmpty()) throw new IllegalArgumentException("no frames");
+        if (output == null) throw new IllegalArgumentException("no output");
+        boolean audio = narrationPath != null && new File(narrationPath).isFile();
+        File work = new File(output.getParentFile() == null ? context.getCacheDir()
+                : context.getCacheDir(), "assemble-" + System.currentTimeMillis());
+        if (!work.isDirectory() && !work.mkdirs()) throw new IllegalStateException("no work dir");
+        // One encode per scene, then a stream copy to join them. A chain of xfades over five 1080p
+        // inputs ran past ten minutes on the phone and produced nothing; this finishes in one.
+        java.util.List<File> segments = new java.util.ArrayList<>();
+        for (int i = 0; i < frameDirs.size(); i++) {
+            File segment = new File(work, String.format(Locale.US, "seg-%02d.mp4", i));
+            String command = "-y -framerate " + fps + " -i "
+                    + q(new File(frameDirs.get(i), "frame-%05d.jpg").getAbsolutePath())
+                    + " -vf " + q("scale=" + targetWidth + ":" + targetHeight
+                    + ":flags=lanczos,setsar=1,format=yuv420p")
+                    + " -c:v libx264 -preset veryfast -crf 20 -r " + fps + " -an "
+                    + q(segment.getAbsolutePath());
+            execute(command, "encode scene " + (i + 1));
+            if (!segment.isFile() || segment.length() == 0) {
+                throw new IllegalStateException("scene " + (i + 1) + " encoded to nothing");
+            }
+            segments.add(segment);
+            progress(callback, 10 + (int) (80f * (i + 1) / frameDirs.size()));
+        }
+        File list = new File(work, "concat.txt");
+        try (java.io.PrintWriter writer = new java.io.PrintWriter(list, "UTF-8")) {
+            for (File segment : segments) writer.println("file '" + segment.getAbsolutePath() + "'");
+        }
+        StringBuilder join = new StringBuilder("-y -f concat -safe 0 -i ").append(q(list.getAbsolutePath()));
+        if (audio) join.append(" -i ").append(q(narrationPath));
+        join.append(" -c:v copy");
+        if (audio) join.append(" -map 0:v -map 1:a -af apad -c:a aac -b:a 128k -shortest");
+        join.append(" -movflags +faststart ").append(q(output.getAbsolutePath()));
+        execute(join.toString(), "join scenes");
+        progress(callback, 100);
+        if (!output.isFile() || output.length() == 0) {
+            throw new IllegalStateException("ffmpeg reported success but wrote no file");
+        }
+        return output;
+    }
+
     private static void delete(File file) {
         if (file != null && file.exists()) file.delete();
     }
@@ -970,6 +1043,24 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
         File[] children = file.listFiles();
         if (children != null) for (File child : children) deleteRecursively(child);
         delete(file);
+    }
+
+    /**
+     * A slow push on every still, alternating to a slow pull on the next scene.
+     *
+     * A card drawn as one flat picture gave five identical frames per scene, and a file that never
+     * moves is what he called «فيديو فاضي» even after the frame was no longer empty. The move is
+     * gentle - eight percent over the whole scene - so the words stay readable while the picture
+     * breathes. trim=duration below keeps exactly one pass, so the push never restarts mid-scene.
+     */
+    private static String stillMotion(MediaInput input, int width, int height) {
+        int frames = Math.max(2, Math.round(input.durationMs * FPS / 1000f));
+        boolean inward = (input.index % 2) == 0;
+        // The comma inside the expression has to be escaped: the graph is handed to ffmpeg as one
+        // string, and an unescaped comma ends the filter's options - that failure cost a whole run.
+        String expression = inward ? "min(1.0+0.0016*on\\,1.08)" : "max(1.08-0.0016*on\\,1.0)";
+        return ",zoompan=z='" + expression + "':d=" + frames + ":s=" + width + "x" + height
+                + ":fps=" + FPS;
     }
 
     /**

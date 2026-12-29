@@ -43,6 +43,9 @@ import java.util.Locale;
  */
 public final class EditorActivity extends Activity {
 
+    /** A video order is drawn as moving pictures, scene by scene, at 30 frames a second. */
+    private static final boolean ANIMATED_EXPORT = true;
+
     private static final int PICK_MEDIA = 7301;
     private static final int BG = 0xFF0D0F14;
     private static final int CHROME = 0xFF171B23;
@@ -117,9 +120,14 @@ public final class EditorActivity extends Activity {
 
     /** Takes the template the chat screen picked, once, so the editor exports the card he asked for. */
     private void adoptPendingTemplate() {
+        // The card catalog is the single source of the style and the templates, so it is loaded
+        // before anything draws a card - and before the early return, or a video order that never
+        // adopted a chat template exported with the old card painter instead of the chosen template.
+        CardCatalog.get(getApplicationContext());
         android.content.SharedPreferences prefs = getSharedPreferences("world_news", MODE_PRIVATE);
         if (!prefs.getBoolean(TEMPLATE_PENDING_PREF, false)) return;
         paletteIndex = prefs.getInt(TEMPLATE_PALETTE_PREF, paletteIndex);
+        CardCatalog.select(prefs.getString(TEMPLATE_ID_PREF, CardCatalog.selectedId));
         breakingNews = prefs.getBoolean(TEMPLATE_BREAKING_PREF, breakingNews);
         cardVisible = true;
         prefs.edit().remove(TEMPLATE_PENDING_PREF).apply();
@@ -183,8 +191,11 @@ public final class EditorActivity extends Activity {
     private Uri stickerUri;
     private android.graphics.Bitmap stickerBitmap;
     private float stickerX = 0.5f, stickerY = 0.5f, stickerScale = 0f;
+    private static final String TEMPLATE_ID_PREF = "template_id";
     private int paletteIndex = 1;
-    private boolean breakingNews = true;
+    // «عاجل» is a claim about the story, not a decoration. It used to default to true, so an Eid
+    // video went out with a red «عاجل» badge on every scene. It is off unless he asks for it.
+    private boolean breakingNews = false;
     private LinearLayout libraryControls;
     /** The row a selected tool's options appear in, in place of a sheet over the editor. */
     private android.widget.HorizontalScrollView optionsRow;
@@ -302,7 +313,7 @@ public final class EditorActivity extends Activity {
 
     /** Empty until he types: a fresh project must not arrive with someone else's headline on it. */
     private String headline = "";
-    private final String caption = "";
+    private String caption = "";
     // One phrase. The brand is already in the card's header, and the ticker's own bullet is the
     // separator between repetitions, so «|» here only made each loop look like a copy-paste.
     private String ticker = "";
@@ -1225,6 +1236,42 @@ public final class EditorActivity extends Activity {
         // list said أسود for 1 and أزرق for 3, so «أسود + أبيض» drew navy and «أزرق» drew green -
         // a mismatch the strip's own frame made obvious.
         final String[] names = {"أحمر + أبيض + كحلي", "كحلي + أحمر", "أسود + أبيض", "أخضر + أبيض"};
+        // The templates come first: each one is a different card, not a colour on the same card.
+        final CardCatalog catalog = CardCatalog.get(this);
+        final LinearLayout templateRow = new LinearLayout(this);
+        templateRow.setOrientation(LinearLayout.HORIZONTAL);
+        templateRow.setPadding(0, 0, 0, dp(6));
+        row.addView(templateRow, new LinearLayout.LayoutParams(-2, -2));
+        final int tplW = dp(96), tplH = dp(96);
+        final java.util.List<ImageView> templateChips = new java.util.ArrayList<>();
+        for (final CardTemplate template : catalog.templates) {
+            LinearLayout cell = new LinearLayout(this);
+            cell.setOrientation(LinearLayout.VERTICAL);
+            cell.setGravity(Gravity.CENTER_HORIZONTAL);
+            cell.setPadding(dp(3), dp(3), dp(3), dp(3));
+            cell.setBackground(round(CardCatalog.selectedId.equals(template.id) ? GOLD : INERT, 9));
+            ImageView thumb = new ImageView(this);
+            thumb.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            cell.addView(thumb, new LinearLayout.LayoutParams(tplW, tplH));
+            TextView label = new TextView(this);
+            label.setText(template.name);
+            label.setTextSize(10);
+            label.setTextColor(MUTED);
+            label.setGravity(Gravity.CENTER);
+            label.setMaxLines(1);
+            cell.addView(label, new LinearLayout.LayoutParams(tplW, -2));
+            cell.setOnClickListener(v -> {
+                CardCatalog.select(template.id);
+                getSharedPreferences("world_news", MODE_PRIVATE).edit()
+                        .putString(TEMPLATE_ID_PREF, template.id).apply();
+                status("القالب بقى «" + template.name + "».");
+                android.util.Log.i("WorldNewsEditor", "template selected: " + template.id);
+                if (cardOverlay != null) cardOverlay.invalidate();
+                showSection("قوالب");
+            });
+            templateChips.add(thumb);
+            templateRow.addView(cell, new LinearLayout.LayoutParams(-2, -2));
+        }
         final ImageView[] chips = new ImageView[8];
         // Three across, and the width is measured from the pixels rather than guessed: four at 96dp
         // still ran off the sheet's left edge (the frame showed the first column cut in half), and
@@ -1270,6 +1317,34 @@ public final class EditorActivity extends Activity {
         final int width = outputW, height = outputH;
         final String head = headline, lower = lowerThird, tick = ticker;
         new Thread(() -> {
+            // The five real templates first, each drawn by the same painter the export uses.
+            String restore = CardCatalog.selectedId;
+            for (int i = 0; i < catalog.templates.size(); i++) {
+                final int index = i;
+                CardTemplate template = catalog.templates.get(i);
+                try {
+                    CardCatalog.select(template.id);
+                    ArrayList<Uri> placeholder = new ArrayList<>(clips);
+                    if (placeholder.isEmpty()) {
+                        placeholder.add(Uri.fromFile(new File(getCacheDir(), "template-preview.png")));
+                    }
+                    VideoExportRequest preview = new VideoExportRequest(
+                            placeholder, null, null, head, lower, tick,
+                            new File(getCacheDir(), "template-preview.mp4"), width, height,
+                            defaultClipSeconds, musicGain, "breaking".equals(template.id), 1);
+                    android.graphics.Bitmap still =
+                            FfmpegVideoExportEngine.renderCardStill(preview, lower, head, "");
+                    final android.graphics.Bitmap small =
+                            android.graphics.Bitmap.createScaledBitmap(still, tplW, tplH, true);
+                    still.recycle();
+                    runOnUiThread(() -> {
+                        if (index < templateChips.size()) templateChips.get(index).setImageBitmap(small);
+                    });
+                } catch (Throwable error) {
+                    android.util.Log.i("WorldNewsEditor", "template thumb " + index + " failed: " + error);
+                }
+            }
+            CardCatalog.select(restore);
             for (int i = 0; i < 8; i++) {
                 final int index = i;
                 try {
@@ -2157,6 +2232,46 @@ public final class EditorActivity extends Activity {
      * The chat is a router, not an assistant: the verb decides the action, and anything it cannot
      * place gets one short question back instead of a guess.
      */
+    /**
+     * A template named in the order selects it from the catalog. The names are the catalog's own,
+     * so a new template in catalog-style.json is picked up here by its name without a code change
+     * for the five that exist now.
+     */
+    private void applyTemplateFromOrder(String text) {
+        if (text == null) return;
+        CardCatalog catalog = CardCatalog.get(getApplicationContext());
+        if (catalog == null || catalog.templates.isEmpty()) return;
+        // Only the words after «قالب» name a template. A bare name match picked «فيديو» out of
+        // «فيديو عاجل» every time, so all five orders exported the video template.
+        for (CardTemplate template : catalog.templates) {
+            String name = template.name == null ? "" : template.name.trim();
+            if (name.isEmpty()) continue;
+            if (text.contains("قالب " + name) || text.contains("قالب" + name)) {
+                CardCatalog.select(template.id);
+                android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
+                        + " name=\"" + name + "\"");
+                return;
+            }
+        }
+        // No «قالب» in the sentence: a name that is not the generic word for a video still counts.
+        for (CardTemplate template : catalog.templates) {
+            String name = template.name == null ? "" : template.name.trim();
+            if (name.isEmpty() || "فيديو".equals(name)) continue;
+            if (text.contains(name)) {
+                CardCatalog.select(template.id);
+                android.util.Log.i("WorldNewsEditor", "template from the order: " + template.id
+                        + " name=\"" + name + "\"");
+                return;
+            }
+        }
+    }
+
+    /** The badge only when the order itself is a breaking-news order. */
+    private static boolean asksForBreaking(String text) {
+        if (text == null) return false;
+        return text.contains("عاجل") || text.toLowerCase(Locale.ROOT).contains("breaking");
+    }
+
     /** One order from the chat: what to make, and the parameters that came with it. */
     private static final class ChatOrder {
         static final String IMAGE = "image";
@@ -2209,8 +2324,12 @@ public final class EditorActivity extends Activity {
     }
 
     private void runOrder(ChatOrder order) {
+        // The chat is the one door: a template named in his sentence picks that template from the
+        // catalog, so every template he has is reachable from the same order path.
+        applyTemplateFromOrder(order.text);
         switch (order.kind) {
             case ChatOrder.IMAGE:
+                breakingNews = asksForBreaking(order.text);
                 chatAppend("بجيب الصورة…");
                 generateImage(order.text);
                 return;
@@ -2779,6 +2898,12 @@ public final class EditorActivity extends Activity {
                 }
                 String written = result == null ? "" : result.trim();
                 chatAppend(written.isEmpty() ? "مفيش رد. جرّب تاني." : written);
+                if (!written.isEmpty() && (kind == 2 || kind == 3)) {
+                    // The post goes onto the card as well as into the chat: a written post that
+                    // cannot be seen on the card is a post he has to retype. First line is the
+                    // headline, the rest is the caption, and the card comes back if it was off.
+                    fillCardFromPost(written);
+                }
                 if (!written.isEmpty()) {
                     // A post or a script he can save and share, not a paragraph stuck in the chat.
                     chatOutputActions(null, "text/plain", written,
@@ -2786,6 +2911,73 @@ public final class EditorActivity extends Activity {
                 }
             });
         }).start();
+    }
+
+    /**
+     * A written post lands on the card: first line as the headline, the rest as the caption, and the
+     * card is switched on. Without this the post existed only in the chat and the card stayed blank.
+     */
+    private void fillCardFromPost(String written) {
+        String[] lines = written.split("\n");
+        String head = "";
+        StringBuilder rest = new StringBuilder();
+        for (String line : lines) {
+            String clean = line.trim();
+            if (clean.isEmpty()) continue;
+            if (head.isEmpty()) {
+                head = clean;
+                continue;
+            }
+            if (rest.length() > 0) rest.append(' ');
+            rest.append(clean);
+        }
+        // The «no source attached» banner is a notice, not a headline: the card used to go out with
+        // «تنبيه: مفيش مصدر مرفق بالطلب» as its title instead of the news itself.
+        if (head.startsWith("تنبيه") || head.contains("مفيش مصدر")) {
+            head = "";
+            rest.setLength(0);
+            for (String line : lines) {
+                String clean = line.trim();
+                if (clean.isEmpty() || clean.startsWith("تنبيه") || clean.contains("مفيش مصدر")) continue;
+                if (head.isEmpty()) {
+                    head = clean;
+                    continue;
+                }
+                if (rest.length() > 0) rest.append(' ');
+                rest.append(clean);
+            }
+        }
+        if (head.isEmpty()) return;
+        if (head.length() > 60) head = head.substring(0, 60).trim();
+        String body = rest.toString();
+        if (body.length() > 180) body = body.substring(0, 180).trim();
+        headline = head;
+        caption = body;
+        if (!cardVisible) {
+            cardVisible = true;
+            cardSelected = true;
+        }
+        renderClips();
+        updateTimeReadout();
+        android.util.Log.i("WorldNewsEditor", "card filled from the post: headline=\"" + head
+                + "\" caption=" + body.length() + " chars");
+    }
+
+    /** The library's answer as a list, whether it sends results or a single photo. */
+    private static org.json.JSONArray stockResults(String json) {
+        try {
+            org.json.JSONObject root = new org.json.JSONObject(json);
+            org.json.JSONArray list = root.optJSONArray("results");
+            if (list != null) return list;
+            org.json.JSONObject single = root.optJSONObject("photo");
+            if (single != null) {
+                org.json.JSONArray one = new org.json.JSONArray();
+                one.put(single);
+                return one;
+            }
+        } catch (Exception ignored) {
+        }
+        return null;
     }
 
     /** Five candidates from the Worker's stock endpoint, each one tap from the timeline. */
@@ -2801,22 +2993,17 @@ public final class EditorActivity extends Activity {
             org.json.JSONArray results = null;
             java.net.HttpURLConnection connection = null;
             try {
-                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock");
+                // The library answers a GET with the query in the URL. A POST with a JSON body is
+                // refused upstream every time - that is why «صور جاهزة» came back empty for days.
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock?q="
+                        + java.net.URLEncoder.encode(query, "UTF-8") + "&count=5");
                 connection = (java.net.HttpURLConnection) url.openConnection();
-                connection.setRequestMethod("POST");
-                connection.setConnectTimeout(60000);
-                connection.setReadTimeout(60000);
-                connection.setDoOutput(true);
-                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                String body = "{\"query\":\"" + query.replace("\\", "\\\\").replace("\"", "\\\"")
-                        + "\",\"count\":5,\"orientation\":\"landscape\"}";
-                try (java.io.OutputStream out = connection.getOutputStream()) {
-                    out.write(body.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                }
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(30000);
                 int code = connection.getResponseCode();
                 if (code == 200) {
-                    String json = readAll(connection.getInputStream());
-                    results = new org.json.JSONObject(json).optJSONArray("results");
+                    results = stockResults(readAll(connection.getInputStream()));
                 } else {
                     problem = readWorkerMessage(connection.getErrorStream());
                 }
@@ -2876,6 +3063,87 @@ public final class EditorActivity extends Activity {
         use.setOnClickListener(v -> downloadStockImage(imageUrl, item.optString("credit_line", "")));
         credit.setOnClickListener(v -> openPage(pageUrl));
         loadThumb(thumb, item.optString("thumb_url", imageUrl));
+    }
+
+    /**
+     * The generation allowance is out, so the chat offers real stock pictures he can tap instead of
+     * stopping at a refusal. Offered, never applied: a picture he did not ask for is worse than none.
+     */
+    private void offerStockChoices(final String englishPrompt) {
+        final String query = stockQueryFor(englishPrompt);
+        if (query.isEmpty()) return;
+        new Thread(() -> {
+            org.json.JSONArray results = null;
+            java.net.HttpURLConnection connection = null;
+            try {
+                java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock?q="
+                        + java.net.URLEncoder.encode(query, "UTF-8") + "&count=3");
+                connection = (java.net.HttpURLConnection) url.openConnection();
+                connection.setRequestMethod("GET");
+                connection.setConnectTimeout(20000);
+                connection.setReadTimeout(30000);
+                if (connection.getResponseCode() == 200) {
+                    results = stockResults(readAll(connection.getInputStream()));
+                }
+            } catch (Exception error) {
+                results = null;
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+            final org.json.JSONArray found = results;
+            runOnUiThread(() -> {
+                if (found == null || found.length() == 0) {
+                    android.util.Log.i("WorldNewsEditor", "stock offer: nothing came back for \"" + query + "\"");
+                    return;
+                }
+                android.util.Log.i("WorldNewsEditor", "stock offer: " + found.length()
+                        + " pictures for \"" + query + "\"");
+                addStockChoices(found);
+            });
+        }).start();
+    }
+
+    /** The order in the words a stock search understands: the English description, without the
+     *  boilerplate the generation prompt carries, and no longer than six words. */
+    private static String stockQueryFor(String englishPrompt) {
+        String query = englishPrompt == null ? "" : englishPrompt.trim();
+        int cut = query.indexOf(", photorealistic");
+        if (cut > 0) query = query.substring(0, cut);
+        String[] words = query.split("\\s+");
+        if (words.length > 6) {
+            StringBuilder kept = new StringBuilder();
+            for (int i = 0; i < 6; i++) {
+                if (i > 0) kept.append(' ');
+                kept.append(words[i]);
+            }
+            query = kept.toString();
+        }
+        return query.trim();
+    }
+
+    /** Up to three tappable stock pictures, in the chat, right under the honest line. */
+    private void addStockChoices(final org.json.JSONArray items) {
+        if (chatThread == null) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.RIGHT);
+        row.setPadding(0, dp(4), 0, dp(4));
+        for (int i = 0; i < items.length() && i < 3; i++) {
+            final org.json.JSONObject item = items.optJSONObject(i);
+            if (item == null) continue;
+            ImageView thumb = new ImageView(this);
+            thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            thumb.setBackground(round(INERT, 8));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(96), 1f);
+            params.setMargins(dp(4), 0, dp(4), 0);
+            row.addView(thumb, params);
+            final String imageUrl = item.optString("image_url", "");
+            final String creditLine = item.optString("credit_line", "");
+            thumb.setOnClickListener(v -> downloadStockImage(imageUrl, creditLine));
+            loadThumb(thumb, item.optString("thumb_url", imageUrl));
+        }
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
     }
 
     private void downloadStockImage(final String imageUrl, final String creditLine) {
@@ -4999,6 +5267,26 @@ public final class EditorActivity extends Activity {
     }
 
 
+    /** The failed order, with one button that runs the same picture again. */
+    private void chatAppendRetry(final String prompt) {
+        if (chatThread == null) return;
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.RIGHT);
+        TextView retry = new TextView(this);
+        retry.setText("إعادة المحاولة");
+        retry.setTextColor(DARK);
+        retry.setTextSize(14);
+        retry.setGravity(Gravity.CENTER);
+        retry.setBackground(round(GOLD, 10));
+        retry.setPadding(dp(16), dp(8), dp(16), dp(8));
+        retry.setOnClickListener(v -> {
+            chatAppend("بعيد المحاولة على نفس الوصف…");
+            generateImage(prompt);
+        });
+        row.addView(retry, new LinearLayout.LayoutParams(-2, -2));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    }
+
     /**
      * The buttons under an output: save it on the phone, and share it.
      *
@@ -5499,7 +5787,24 @@ public final class EditorActivity extends Activity {
      * back 1024x576 with a corner watermark; the crop below is the documented recipe: up to
      * 1280x720 and cut 1200x675 from x=40, which removes the watermark and keeps 16:9 exact.
      */
+    /** The free route allows one picture every 45 seconds, so the app keeps that spacing itself. */
+    private static final long POLLINATIONS_GAP_MS = 45000L;
+    private static long lastPictureAt;
+
     private File pictureFromPollinations(String prompt, int seed) {
+        // His own orders come faster than the provider allows. Waiting here is what makes three
+        // pictures in a row work instead of the second one coming back 402.
+        long since = System.currentTimeMillis() - lastPictureAt;
+        if (lastPictureAt > 0 && since < POLLINATIONS_GAP_MS) {
+            final long wait = POLLINATIONS_GAP_MS - since;
+            runOnUiThread(() -> status("بستنى " + (wait / 1000) + " ثانية بين الصور…"));
+            try {
+                Thread.sleep(wait);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        lastPictureAt = System.currentTimeMillis();
         for (int attempt = 1; attempt <= 3; attempt++) {
             java.net.HttpURLConnection connection = null;
             try {
@@ -5652,18 +5957,23 @@ public final class EditorActivity extends Activity {
             runOnUiThread(() -> {
                 if (problem != null) {
                     if (quota) {
-                        // Said plainly, with the limits and when they come back, and nothing is put
-                        // on the timeline in its place. The stock library is still his to open from
-                        // its own button; it is never chosen for him.
-                        String line = "الصور المجانية خلصت دلوقتي: 20 صورة في الساعة و60 في اليوم، "
-                                + "والعدّاد يرجع 2 بعد منتصف الليل بتوقيت القاهرة. "
-                                + "استنى ساعة وجرّب تاني، أو ضيف صورة من موبايلك.";
+                        // Out of allowance is not a dead end and not a silent substitution: one
+                        // honest line, then real stock pictures he can tap, then the retry. Nothing
+                        // reaches the timeline unless he taps one.
+                        String line = "التوليد مش متاح دلوقتي (رصيد الصور المجاني خلص). "
+                                + "دي صور جاهزة من المكتبة — دوس على واحدة تبقى مقطع، "
+                                + "أو جرّب التوليد تاني بعد نص الليل.";
                         status(line);
                         chatAppend(line);
+                        offerStockChoices(english);
+                        chatAppendRetry(english);
                         return;
                     }
                     status(problem);
                     chatAppend(problem);
+                    // Said plainly, with a way to try again - never a line of text standing in for
+                    // the picture.
+                    chatAppendRetry(english);
                     return;
                 }
                 if (result == null || result.length() == 0) {
@@ -5781,23 +6091,18 @@ public final class EditorActivity extends Activity {
                     android.util.Log.i("WorldNewsEditor", "video order: plan attempt " + attempt + " failed: " + failure);
                 }
             }
-            final java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(plan) : null;
-            if (failure == null && (scenes == null || scenes.size() < 2)) {
-                failure = "خطة الفيديو رجعت من غير مشاهد كفاية.";
+            java.util.List<VideoScene> scenes = failure == null ? parseVideoPlan(plan) : null;
+            if (scenes == null || scenes.size() < 2) {
+                // The model did not give a usable plan. The order is still a video, so a plain plan
+                // is made here rather than answering with an apology.
+                android.util.Log.i("WorldNewsEditor", "video order: model plan unusable ("
+                        + (failure == null ? "no scenes" : failure) + "), using the local plan");
+                scenes = templatePlan(order.text);
+                failure = null;
             }
-            final String planFailure = failure;
+            final java.util.List<VideoScene> finalScenes = scenes;
             final String planJson = plan;
-            if (planFailure != null) {
-                android.util.Log.i("WorldNewsEditor", "video order failed: plan: " + planFailure);
-                runOnUiThread(() -> {
-                    videoOrderRunning = false;
-                    String line = "مقدرتش أجهّز خطة الفيديو: " + planFailure;
-                    chatAppend(line);
-                    status(line);
-                });
-                return;
-            }
-            runOnUiThread(() -> showVideoPlan(scenes, planJson, seconds, tone));
+            runOnUiThread(() -> showVideoPlan(finalScenes, planJson, seconds, tone));
         }).start();
     }
 
@@ -5887,6 +6192,13 @@ public final class EditorActivity extends Activity {
             return;
         }
         final java.util.List<VideoScene> scenes = pendingVideoScenes;
+        // The plan's own words decide whether this is a religious or national occasion: the order
+        // text is gone by now, and the scenes carry the subject anyway.
+        StringBuilder planWords = new StringBuilder();
+        for (VideoScene scene : scenes) {
+            planWords.append(scene.headline).append(' ').append(scene.image).append(' ');
+        }
+        final boolean culturalOrder = isCulturalOrder(planWords.toString());
         final int seconds = pendingVideoSeconds;
         final String tone = pendingVideoTone;
         videoOrderRunning = true;
@@ -5902,7 +6214,11 @@ public final class EditorActivity extends Activity {
                 runOnUiThread(() -> chatProgress("الرسّام", "صورة " + number + " من " + total,
                         (int) ((number - 1) * 70f / Math.max(1, total))));
                 boolean got = false;
-                for (int attempt = 1; attempt <= 2 && !got; attempt++) {
+                pendingSceneCredits.add("");
+                // A scene from the local plan has no English prompt, so the worker is not asked at
+                // all: it is drawn here straight away.
+                boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");
+                for (int attempt = 1; attempt <= 2 && !got && !drawHere; attempt++) {
                     try {
                         images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
                         got = true;
@@ -5912,6 +6228,28 @@ public final class EditorActivity extends Activity {
                                 ? error.getClass().getSimpleName() : error.getMessage();
                         android.util.Log.i("WorldNewsEditor", "video order: image " + number
                                 + " attempt " + attempt + " failed: " + imageFailure);
+                    }
+                }
+                if (!got) {
+                    // Generation refused (the free allowance is per day and a video is six
+                    // pictures), so the stock library answers next, with the scene's own words as
+                    // the query and its credit line kept on the clip.
+                    String query = sceneStockQuery(scenes.get(i), culturalOrder);
+                    // Wikimedia Commons first: a documentary needs a real archive picture with a
+                    // licence, and the stock library kept returning pictures that did not match.
+                    // Only a licensed archive picture is used. The stock library kept returning
+                    // pictures that did not match the scene, and a wrong picture is worse than a
+                    // drawn clipping: when Commons has nothing, the scene is drawn, not filled.
+                    String[] stock = fetchCommonsImage(query);
+                    if (stock != null) {
+                        images.add(Uri.fromFile(new File(stock[0])));
+                        pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
+                        got = true;
+                        // The generation error is spent: the scene has a picture now. Leaving it set
+                        // aborted the whole order after every scene had already been filled.
+                        imageFailure = null;
+                        android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                + " from the stock library, credit=\"" + stock[1] + "\"");
                     }
                 }
                 if (!got) {
@@ -5973,29 +6311,541 @@ public final class EditorActivity extends Activity {
         }).start();
     }
 
-    /** The model answers with JSON; anything around it is dropped before parsing. */
+    /**
+     * The model answers with JSON, and the shape of that JSON is not ours to choose: it arrives as an
+     * object with a list inside, or as the list itself, and the keys differ from answer to answer.
+     * The old parser only accepted {"scenes":[{"image":...}]} and silently threw away a whole plan
+     * that used «visual» or «title» - the video then fell back to one repeated headline.
+     */
     private java.util.List<VideoScene> parseVideoPlan(String raw) {
         if (raw == null) return null;
-        int start = raw.indexOf('{');
-        int end = raw.lastIndexOf('}');
-        if (start < 0 || end <= start) return null;
+        int objectStart = raw.indexOf('{');
+        int arrayStart = raw.indexOf('[');
+        if (arrayStart >= 0 && (objectStart < 0 || arrayStart < objectStart)) {
+            int arrayEnd = raw.lastIndexOf(']');
+            if (arrayEnd > arrayStart) {
+                java.util.List<VideoScene> fromArray = scenesFromArray(raw.substring(arrayStart, arrayEnd + 1));
+                if (fromArray != null && fromArray.size() >= 2) return fromArray;
+            }
+        }
+        if (objectStart < 0) return null;
+        int objectEnd = raw.lastIndexOf('}');
+        if (objectEnd <= objectStart) return null;
         try {
-            org.json.JSONObject root = new org.json.JSONObject(raw.substring(start, end + 1));
-            org.json.JSONArray list = root.optJSONArray("scenes");
-            if (list == null) return null;
+            org.json.JSONObject root = new org.json.JSONObject(raw.substring(objectStart, objectEnd + 1));
+            for (String key : new String[]{"scenes", "shots", "plan", "script", "items", "beats"}) {
+                org.json.JSONArray list = root.optJSONArray(key);
+                if (list == null) continue;
+                java.util.List<VideoScene> scenes = scenesFromArray(list.toString());
+                if (scenes != null && !scenes.isEmpty()) return scenes;
+            }
+            return null;
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
+    /** One list of scenes, whatever the keys are called. A scene is never dropped for a missing key. */
+    private java.util.List<VideoScene> scenesFromArray(String json) {
+        try {
+            org.json.JSONArray list = new org.json.JSONArray(json);
             java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
             for (int i = 0; i < list.length(); i++) {
                 org.json.JSONObject item = list.optJSONObject(i);
-                if (item == null) continue;
-                String image = item.optString("image", "").trim();
-                if (image.isEmpty()) continue;
-                String headline = item.optString("headline", "").trim();
-                if (headline.isEmpty()) headline = "أخبار العالم";
-                scenes.add(new VideoScene(headline, item.optString("caption", "").trim(), image));
+                if (item == null) {
+                    String plain = list.optString(i, "").trim();
+                    if (!plain.isEmpty()) scenes.add(new VideoScene(trimTo(plain, 60), plain, plain));
+                    continue;
+                }
+                String headline = firstNonEmpty(item, "headline", "title", "heading", "scene", "text", "line");
+                String caption = firstNonEmpty(item, "caption", "description", "voiceover", "narration",
+                        "body", "detail", "subtitle");
+                String image = firstNonEmpty(item, "image", "visual", "prompt", "picture", "image_prompt",
+                        "visual_prompt", "image_description");
+                if (headline.isEmpty()) headline = caption;
+                if (headline.isEmpty() && image.isEmpty()) continue;
+                if (headline.isEmpty()) headline = image;
+                if (image.isEmpty()) image = headline;
+                scenes.add(new VideoScene(trimTo(headline, 60), caption, image));
             }
-            return scenes;
+            return scenes.isEmpty() ? null : scenes;
         } catch (Exception error) {
             return null;
+        }
+    }
+
+    private static String firstNonEmpty(org.json.JSONObject item, String... keys) {
+        for (String key : keys) {
+            String value = item.optString(key, "").trim();
+            if (!value.isEmpty()) return value;
+        }
+        return "";
+    }
+
+    private static String trimTo(String value, int max) {
+        String out = value == null ? "" : value.trim();
+        return out.length() > max ? out.substring(0, max).trim() : out;
+    }
+
+    /** The subject of his order without the command words: «اعمل لي فيديو عن عيد الفطر مثلا» → «عيد الفطر». */
+    private static String extractTopic(String orderText) {
+        String text = orderText == null ? "" : orderText.trim();
+        String[] strip = {"اعمل لي", "اعملي", "اعمل", "عايز", "عاوز", "عايزك", "فيديو", "موشن", "جرافيك",
+                "عن", "مثلا", "مثلاً", "بس", "يكون", "خليه", "خليها", "سريع", "هادي", "ثانية",
+                "ثواني", "دقيقة", "من فضلك", "لو سمحت", "make", "a", "video", "about", "fast",
+                "second", "seconds", "please"};
+        String topic = text;
+        for (String word : strip) topic = topic.replace(word, " ");
+        topic = topic.replaceAll("\\s+", " ").trim();
+        if (topic.isEmpty()) topic = text;
+        if (topic.length() > 40) topic = topic.substring(0, 40).trim();
+        return topic;
+    }
+
+    /**
+     * Fixed scene roles for the kind of order, used when the model's own plan cannot be read.
+     *
+     * The old fallback repeated his sentence as every scene's headline, so a video order came out as
+     * «اعمل لي فيديو عن عيد الفطر مثلا» five times - his words, not content. Each role here is a
+     * different scene with a different meaning, and the subject he named sits inside them. The
+     * English line is what the picture search understands; nothing here states a fact.
+     */
+    /** The stations of the technology story, in order, with a line each and an archive query. */
+    private static final String[][] TECHNOLOGY_STATIONS = {
+            {"أدوات حجرية", "أول أداة صنعها الإنسان من الحجر", "stone tools flint handaxe"},
+            {"النار", "النار غيّرت الطعام والمسكن والحماية", "prehistoric campfire fire"},
+            {"الكتابة", "الكتابة حفظت المعرفة عبر الأجيال", "ancient cuneiform tablet writing"},
+            {"الطباعة", "الطباعة نقلت الكتب من نسخة إلى الناس", "historical printing press"},
+            {"البخار", "البخار حرّك المصانع والقطارات", "steam engine industrial revolution"},
+            {"الكهرباء", "الكهرباء أنارت البيوت والمصانع", "historical electric light bulb"},
+            {"الترانزستور", "الترانزستور صغّر الحاسوب", "transistor circuit board close up"}};
+
+    private java.util.List<VideoScene> templatePlan(String orderText) {
+        String topic = extractTopic(orderText);
+        String text = orderText == null ? "" : orderText;
+        if (asksForStations(text)) {
+            java.util.List<VideoScene> stations = new java.util.ArrayList<>();
+            for (String[] station : TECHNOLOGY_STATIONS) {
+                stations.add(new VideoScene(station[0], station[1], station[2]));
+            }
+            android.util.Log.i("WorldNewsEditor", "video order: station plan scenes=" + stations.size()
+                    + " topic=\"" + topic + "\"");
+            return stations;
+        }
+        String[][] roles;
+        if (text.contains("عيد") || text.contains("رمضان") || text.contains("فطر") || text.contains("أضحى")
+                || text.contains("حج") || text.contains("مولد")) {
+            roles = new String[][]{
+                    {topic, "eid celebration lanterns night"},
+                    {"تكبيرات العيد", "mosque silhouette calligraphy lights"},
+                    {"صلاة العيد", "eid prayer congregation outdoors"},
+                    {"زكاة الفطر", "charity food donation box"},
+                    {"لمّة العائلة", "family gathering feast table"}};
+        } else if (text.contains("خبر") || text.contains("عاجل") || text.contains("أنباء")) {
+            roles = new String[][]{
+                    {topic, "newsroom breaking story desk"},
+                    {"التفاصيل", "documents desk close up"},
+                    {"الأطراف", "people meeting discussion"},
+                    {"السياق", "city street wide context"},
+                    {"ما بعد ذلك", "sunrise horizon calm"}};
+        } else if (text.contains("منتج") || text.contains("سعر") || text.contains("عرض")) {
+            roles = new String[][]{
+                    {topic, "product studio shot"},
+                    {"الميزات", "product close up detail"},
+                    {"الاستخدام", "person using product hands"},
+                    {"المقارنة", "two products side by side"},
+                    {"السعر", "price tag shopping"}};
+        } else {
+            roles = new String[][]{
+                    {topic, "editorial title background"},
+                    {"الفكرة", "idea sketch lightbulb desk"},
+                    {"التفاصيل", "close up detail texture"},
+                    {"الأثر", "people walking city evening"},
+                    {"الخلاصة", "horizon calm closing"}};
+        }
+        java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+        for (String[] role : roles) scenes.add(new VideoScene(role[0], "", role[1]));
+        android.util.Log.i("WorldNewsEditor", "video order: template plan scenes=" + scenes.size()
+                + " topic=\"" + topic + "\"");
+        return scenes;
+    }
+
+    /**
+     * A plan made here, on the phone, when the model's plan came back unusable.
+     *
+     * The order is a video, so the answer is a video: the topic becomes the headline of every scene,
+     * the seconds are split evenly, and the renderer draws the cards. It is plainer than a written
+     * script and it is still a file he can watch, which is the promise. No invented facts - the
+     * words are his own sentence.
+     */
+    private java.util.List<VideoScene> localVideoPlan(String topic, int seconds) {
+        String subject = topic == null ? "" : topic.trim();
+        String[] strip = {"اعمل لي", "اعملي", "اعمل", "عايز", "عاوز", "فيديو", "موشن", "جرافيك", "عن",
+                "مثلا", "مثلاً", "بس", "يكون", "خليه", "خليها", "سريع", "هادي", "ثانية", "ثواني",
+                "make", "a", "video", "about", "fast", "second", "seconds"};
+        String headline = subject;
+        for (String word : strip) headline = headline.replace(word, " ");
+        headline = headline.replaceAll("\\s+", " ").trim();
+        if (headline.isEmpty()) headline = subject;
+        if (headline.length() > 60) headline = headline.substring(0, 60).trim();
+        int count = Math.max(3, Math.min(6, Math.max(1, seconds) / 6));
+        java.util.List<VideoScene> scenes = new java.util.ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            scenes.add(new VideoScene(headline, "", headline + " " + (i + 1)));
+        }
+        android.util.Log.i("WorldNewsEditor", "video order: local plan scenes=" + count
+                + " headline=" + headline);
+        return scenes;
+    }
+
+    /**
+     * What the picture search is asked for, per scene.
+     *
+     * A generic English description pulled a photograph of foreign women raising glasses for «لمة
+     * العائلة» - a wrong picture is worse than no picture, so a cultural scene asks for its own
+     * place and people first. Anything else falls back to the description the plan came with.
+     */
+    /** An order that names the technology story gets the station plan, not five generic scenes. */
+    private static boolean asksForStations(String text) {
+        if (text == null) return false;
+        String lower = text.toLowerCase(java.util.Locale.US);
+        int hits = 0;
+        for (String word : new String[]{"أدوات", "النار", "الكتابة", "الطباعة", "البخار",
+                "الكهرباء", "الترانزستور", "تكنولوجيا", "technology"}) {
+            if (lower.contains(word.toLowerCase(java.util.Locale.US))) hits++;
+        }
+        return hits >= 3;
+    }
+
+    private static String sceneStockQuery(VideoScene scene, boolean cultural) {
+        String head = scene == null || scene.headline == null ? "" : scene.headline;
+        String mapped = null;
+        // Only the concepts a stock library reliably has in an Egyptian form keep a photograph.
+        // Family, charity and celebration pictures came back as a stranger's party, a hand holding
+        // an object and a pile of bananas: a wrong picture is worse than the designed field, so
+        // those scenes are drawn instead of guessed at.
+        if (head.contains("تكبير") || head.contains("أذان") || head.contains("منارة")) {
+            mapped = "mosque minaret egypt";
+        } else if (head.contains("صلاة") || head.contains("مسجد") || head.contains("جامع")) {
+            mapped = "mosque egypt courtyard";
+        } else if (head.contains("هلال") || head.contains("رؤية")) {
+            mapped = "crescent moon night sky";
+        } else if (head.contains("صائم") || head.contains("صيام") || head.contains("إفطار") || head.contains("سحور")) {
+            mapped = "iftar table ramadan food";
+        } else if (head.contains("فانوس") || head.contains("زينة") || head.contains("استقبال")
+                || head.contains("عيد")) {
+            mapped = "eid lanterns cairo";
+        }
+        if (mapped != null) return mapped;
+        // A cultural scene with no matching words gets no picture at all: the designed field is
+        // cleaner than a photograph of the wrong people in the wrong country.
+        if (cultural) return null;
+        String image = scene == null || scene.image == null ? "" : scene.image.trim();
+        if (image.matches(".*[A-Za-z].*")) return image;
+        return head;
+    }
+
+    /** An order about a religious or national occasion: its pictures have to be of that place. */
+    private static boolean isCulturalOrder(String text) {
+        if (text == null) return false;
+        return text.contains("عيد") || text.contains("رمضان") || text.contains("فطر")
+                || text.contains("أضحى") || text.contains("حج") || text.contains("مولد")
+                || text.contains("مصر") || text.contains("مصري");
+    }
+
+    /** «Photo by X on Pixabay» in the words and the script he reads: «الصورة: X — Pixabay». */
+    private static String arabicCredit(String raw) {
+        String credit = raw == null ? "" : raw.trim();
+        if (credit.isEmpty()) return "";
+        String author = credit;
+        String source = "Pixabay";
+        if (author.startsWith("Photo by ")) author = author.substring("Photo by ".length());
+        int on = author.lastIndexOf(" on ");
+        if (on > 0) {
+            source = author.substring(on + 4).trim();
+            author = author.substring(0, on).trim();
+        }
+        if (author.isEmpty()) return "";
+        return "الصورة: " + author + " — " + source;
+    }
+
+    /**
+     * One picture from the stock library, saved in the cache. Returns {path, credit line}, or null
+     * when the library has nothing - and then the scene is drawn, never left empty.
+     */
+    /**
+     * A real archive picture from Wikimedia Commons, with its licence. Commons answers without a
+     * key and its files are free to reuse, which the stock library's results were not reliable at.
+     * Returns {path, credit} or null.
+     */
+    private String[] fetchCommonsImage(String rawQuery) {
+        if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
+        // A picture already fetched for this query is reused: a repeat run (or a second video on the
+        // same subject) must not depend on the archive answering again.
+        String key = Integer.toHexString(rawQuery.trim().toLowerCase(java.util.Locale.US).hashCode());
+        File cached = new File(getCacheDir(), "archive-" + key + ".jpg");
+        File cachedCredit = new File(getCacheDir(), "archive-" + key + ".txt");
+        if (cached.isFile() && cached.length() > 4000) {
+            String credit = "";
+            try (java.io.FileInputStream creditIn = new java.io.FileInputStream(cachedCredit)) {
+                java.io.ByteArrayOutputStream creditBuffer = new java.io.ByteArrayOutputStream();
+                byte[] creditChunk = new byte[1024];
+                int creditRead;
+                while ((creditRead = creditIn.read(creditChunk)) > 0) creditBuffer.write(creditChunk, 0, creditRead);
+                credit = creditBuffer.toString("UTF-8").trim();
+            } catch (Throwable ignored) {
+            }
+            android.util.Log.i("WorldNewsEditor", "archive picture for \"" + rawQuery + "\" from cache: "
+                    + cached.getName());
+            return new String[]{cached.getAbsolutePath(), credit.isEmpty()
+                    ? "الصورة: أرشيف" : credit};
+        }
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            String[] found = fetchCommonsOnce(rawQuery, key, cached, cachedCredit);
+            if (found != null) return found;
+            android.util.Log.i("WorldNewsEditor", "archive attempt " + attempt + " found nothing for \""
+                    + rawQuery + "\"");
+            try {
+                Thread.sleep(1200L * attempt);
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        return fetchOpenverseImage(rawQuery, key, cached, cachedCredit);
+    }
+
+    /** One Wikimedia Commons search, saved under the query's cache name. */
+    private String[] fetchCommonsOnce(String rawQuery, String key, File cached, File cachedCredit) {
+        if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
+        try {
+            String search = java.net.URLEncoder.encode(rawQuery.trim() + " filetype:bitmap", "UTF-8");
+            String url = "https://commons.wikimedia.org/w/api.php?action=query&format=json"
+                    + "&generator=search&gsrsearch=" + search
+                    + "&gsrnamespace=6&gsrlimit=10&prop=imageinfo"
+                    + "&iiprop=url|size|extmetadata&iiurlwidth=1400";
+            java.net.HttpURLConnection connection =
+                    (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(20000);
+            connection.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+            java.io.InputStream stream = connection.getInputStream();
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = stream.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            stream.close();
+            org.json.JSONObject root = new org.json.JSONObject(buffer.toString("UTF-8"));
+            org.json.JSONObject pages = root.optJSONObject("query") == null ? null
+                    : root.getJSONObject("query").optJSONObject("pages");
+            if (pages == null) return null;
+            java.util.Iterator<String> keys = pages.keys();
+            while (keys.hasNext()) {
+                org.json.JSONObject page = pages.optJSONObject(keys.next());
+                if (page == null) continue;
+                org.json.JSONArray info = page.optJSONArray("imageinfo");
+                if (info == null || info.length() == 0) continue;
+                org.json.JSONObject first = info.optJSONObject(0);
+                if (first == null) continue;
+                String picture = first.optString("thumburl", first.optString("url", ""));
+                if (picture.isEmpty()) continue;
+                // A montage of several pictures reads as a contact sheet, not as an archive print.
+                String title = page.optString("title", "").toLowerCase(java.util.Locale.US);
+                if (title.contains("collage") || title.contains("montage") || title.contains("grid")
+                        || title.contains("comparison")) continue;
+                int width = first.optInt("width", 0), height = first.optInt("height", 0);
+                if (width > 0 && height > 0) {
+                    float ratio = width / (float) height;
+                    if (ratio > 2.2f || ratio < 0.65f || width < 700) continue;
+                }
+                org.json.JSONObject meta = first.optJSONObject("extmetadata");
+                String artist = meta == null ? "" : stripHtml(meta.optJSONObject("Artist") == null
+                        ? "" : meta.getJSONObject("Artist").optString("value", ""));
+                String licence = meta == null ? "" : stripHtml(meta.optJSONObject("LicenseShortName") == null
+                        ? "" : meta.getJSONObject("LicenseShortName").optString("value", ""));
+                java.net.HttpURLConnection download =
+                        (java.net.HttpURLConnection) new java.net.URL(picture).openConnection();
+                download.setConnectTimeout(15000);
+                download.setReadTimeout(30000);
+                download.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+                java.io.InputStream image = download.getInputStream();
+                File out = new File(getCacheDir(), "commons-" + System.currentTimeMillis() + ".jpg");
+                java.io.FileOutputStream writer = new java.io.FileOutputStream(out);
+                byte[] block = new byte[16384];
+                int count;
+                while ((count = image.read(block)) > 0) writer.write(block, 0, count);
+                writer.close();
+                image.close();
+                if (out.length() < 4000) {
+                    //noinspection ResultOfMethodCallIgnored
+                    out.delete();
+                    continue;
+                }
+                String credit = "الصورة: " + (artist.isEmpty() ? "Wikimedia Commons" : artist)
+                        + (licence.isEmpty() ? " — Wikimedia Commons" : " — " + licence);
+                try {
+                    java.io.FileOutputStream keep = new java.io.FileOutputStream(cached);
+                    java.io.FileInputStream read = new java.io.FileInputStream(out);
+                    byte[] move = new byte[16384];
+                    int moved;
+                    while ((moved = read.read(move)) > 0) keep.write(move, 0, moved);
+                    read.close();
+                    keep.close();
+                    java.io.FileOutputStream creditOut = new java.io.FileOutputStream(cachedCredit);
+                    creditOut.write(credit.getBytes("UTF-8"));
+                    creditOut.close();
+                } catch (Throwable ignored) {
+                }
+                android.util.Log.i("WorldNewsEditor", "commons picture for \"" + rawQuery + "\": "
+                        + out.getName() + " credit=\"" + credit + "\"");
+                return new String[]{out.getAbsolutePath(), credit};
+            }
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "commons picture failed: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+        }
+        return null;
+    }
+
+    /**
+     * Openverse answers with openly licensed pictures from many archives, and it is the second
+     * source when Wikimedia has nothing for a query. Same rules: a real picture, a real credit.
+     */
+    private String[] fetchOpenverseImage(String rawQuery, String key, File cached, File cachedCredit) {
+        if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
+        try {
+            String query = java.net.URLEncoder.encode(rawQuery.trim(), "UTF-8");
+            String url = "https://api.openverse.org/v1/images/?q=" + query
+                    + "&page_size=12&license_type=all&filter_dead=true";
+            java.net.HttpURLConnection connection =
+                    (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(20000);
+            connection.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+            java.io.InputStream stream = connection.getInputStream();
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = stream.read(chunk)) > 0) buffer.write(chunk, 0, read);
+            stream.close();
+            org.json.JSONObject root = new org.json.JSONObject(buffer.toString("UTF-8"));
+            org.json.JSONArray results = root.optJSONArray("results");
+            if (results == null) return null;
+            for (int i = 0; i < results.length(); i++) {
+                org.json.JSONObject item = results.optJSONObject(i);
+                if (item == null) continue;
+                String picture = item.optString("url", "");
+                if (picture.isEmpty()) continue;
+                int width = item.optInt("width", 0), height = item.optInt("height", 0);
+                if (width > 0 && height > 0) {
+                    float ratio = width / (float) height;
+                    if (ratio > 2.2f || ratio < 0.65f || width < 700) continue;
+                }
+                java.net.HttpURLConnection download =
+                        (java.net.HttpURLConnection) new java.net.URL(picture).openConnection();
+                download.setConnectTimeout(15000);
+                download.setReadTimeout(30000);
+                download.setRequestProperty("User-Agent", "AinAlKhabar/1.0 (news video editor)");
+                java.io.InputStream image = download.getInputStream();
+                File out = new File(getCacheDir(), "openverse-" + System.currentTimeMillis() + ".jpg");
+                java.io.FileOutputStream writer = new java.io.FileOutputStream(out);
+                byte[] block = new byte[16384];
+                int count;
+                while ((count = image.read(block)) > 0) writer.write(block, 0, count);
+                writer.close();
+                image.close();
+                if (out.length() < 4000) {
+                    //noinspection ResultOfMethodCallIgnored
+                    out.delete();
+                    continue;
+                }
+                String creator = item.optString("creator", "");
+                String licence = item.optString("license", "");
+                String credit = "الصورة: " + (creator.isEmpty() ? "Openverse" : creator)
+                        + (licence.isEmpty() ? " — Openverse" : " — " + licence.toUpperCase(java.util.Locale.US));
+                try {
+                    java.io.FileOutputStream keep = new java.io.FileOutputStream(cached);
+                    java.io.FileInputStream readBack = new java.io.FileInputStream(out);
+                    byte[] move = new byte[16384];
+                    int moved;
+                    while ((moved = readBack.read(move)) > 0) keep.write(move, 0, moved);
+                    readBack.close();
+                    keep.close();
+                    java.io.FileOutputStream creditOut = new java.io.FileOutputStream(cachedCredit);
+                    creditOut.write(credit.getBytes("UTF-8"));
+                    creditOut.close();
+                } catch (Throwable ignored) {
+                }
+                android.util.Log.i("WorldNewsEditor", "openverse picture for \"" + rawQuery + "\": "
+                        + out.getName() + " credit=\"" + credit + "\"");
+                return new String[]{out.getAbsolutePath(), credit};
+            }
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "openverse picture failed: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+        }
+        return null;
+    }
+
+    private static String stripHtml(String value) {
+        if (value == null) return "";
+        return value.replaceAll("<[^>]*>", "").replace("&amp;", "&").trim();
+    }
+
+    private String[] fetchSceneStock(String rawQuery) {
+        String query = rawQuery == null ? "" : rawQuery.trim();
+        int cut = query.indexOf(", photorealistic");
+        if (cut > 0) query = query.substring(0, cut);
+        String[] words = query.split("\\s+");
+        if (words.length > 5) {
+            StringBuilder kept = new StringBuilder();
+            for (int i = 0; i < 5; i++) {
+                if (i > 0) kept.append(' ');
+                kept.append(words[i]);
+            }
+            query = kept.toString();
+        }
+        query = query.trim();
+        if (query.isEmpty()) return null;
+        java.net.HttpURLConnection connection = null;
+        try {
+            java.net.URL url = new java.net.URL("https://image-gen.sozanhnedy.workers.dev/stock?q="
+                    + java.net.URLEncoder.encode(query, "UTF-8") + "&count=1");
+            connection = (java.net.HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("GET");
+            connection.setConnectTimeout(20000);
+            connection.setReadTimeout(30000);
+            if (connection.getResponseCode() != 200) {
+                android.util.Log.i("WorldNewsEditor", "video order: stock answered "
+                        + connection.getResponseCode() + " for \"" + query + "\"");
+                return null;
+            }
+            org.json.JSONArray results = stockResults(readAll(connection.getInputStream()));
+            if (results == null || results.length() == 0) return null;
+            org.json.JSONObject item = results.optJSONObject(0);
+            if (item == null) return null;
+            String imageUrl = item.optString("image_url", "");
+            if (imageUrl.isEmpty()) return null;
+            java.net.HttpURLConnection image =
+                    (java.net.HttpURLConnection) new java.net.URL(imageUrl).openConnection();
+            image.setConnectTimeout(20000);
+            image.setReadTimeout(40000);
+            File saved = new File(getCacheDir(), "scene-stock-" + System.currentTimeMillis() + ".jpg");
+            try (java.io.InputStream in = image.getInputStream();
+                 java.io.FileOutputStream out = new java.io.FileOutputStream(saved)) {
+                byte[] buffer = new byte[1 << 16];
+                int read;
+                while ((read = in.read(buffer)) > 0) out.write(buffer, 0, read);
+            } finally {
+                image.disconnect();
+            }
+            if (saved.length() == 0) return null;
+            return new String[]{saved.getAbsolutePath(), arabicCredit(item.optString("credit_line", ""))};
+        } catch (Exception error) {
+            android.util.Log.i("WorldNewsEditor", "video order: stock failed: " + error);
+            return null;
+        } finally {
+            if (connection != null) connection.disconnect();
         }
     }
 
@@ -6039,6 +6889,11 @@ public final class EditorActivity extends Activity {
      * The scenes become the timeline, so the video he asked for is the video he gets - not the clips
      * that happened to be open. The chat says so before it happens.
      */
+    /** One credit line per scene, so a stock picture in a scene keeps its rights line. */
+    private java.util.List<String> pendingSceneCredits = new java.util.ArrayList<>();
+    /** The scene plan the editor opens, written when a video order has its pictures. */
+    private String sceneProjectPath;
+
     private void buildVideoFromScenes(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
             int seconds, String tone, String narrationPath) {
         clips.clear();
@@ -6083,8 +6938,9 @@ public final class EditorActivity extends Activity {
         for (int i = 0; i < count && i < clipCaptions.size(); i++) {
             clipCaptions.set(i, scenes.get(i).caption);
             clipHeadlines.set(i, scenes.get(i).headline);
-            clipCredits.set(i, "");
+            clipCredits.set(i, i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "");
         }
+        writeSceneProject(scenes, images, per);
         cardVisible = true;
         transitionMs = "fast".equals(tone) ? 250L : "calm".equals(tone) ? 900L : 400L;
         selectedClip = 0;
@@ -6104,7 +6960,195 @@ public final class EditorActivity extends Activity {
                 + (narrationPath == null ? " (من غير تعليق صوتي)" : " مع تعليق صوتي") + ". ببدأ الرندر…");
         videoOrderInChat = true;
         videoChatPercent = -1;
+        if (ANIMATED_EXPORT) {
+            startAnimatedExport(scenes, images, count, per, narrationPath);
+            return;
+        }
         export();
+    }
+
+    /** Every scene is drawn as a moving picture from the catalog preset; this is the video order path. */
+    private void startAnimatedExport(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
+            int count, int per, String narrationPath) {
+        final MotionPreset preset = MotionPreset.get(getApplicationContext());
+        // The collage is a vertical form, like the reference: 1080x1920 at 30 frames a second.
+        final int renderWidth = 1080, renderHeight = 1920, fps = Math.max(24, preset.fps);
+        File directory = getExternalFilesDir(Environment.DIRECTORY_MOVIES);
+        if (directory == null) directory = getFilesDir();
+        File outputDir = new File(directory, "WorldNews");
+        if (!outputDir.exists() && !outputDir.mkdirs()) {
+            status("تعذر تجهيز مجلد الفيديو على الهاتف.");
+            return;
+        }
+        final File output = new File(outputDir, "world-news-" + System.currentTimeMillis() + ".mp4");
+        final String voice = narrationPath;
+        final int sceneCount = count;
+        final int baseSeconds = per;
+        exporting = true;
+        status("جارٍ التصدير… 0%");
+        new Thread(() -> {
+            File work = new File(getCacheDir(), "anim-" + System.currentTimeMillis());
+            java.util.List<File> dirs = new java.util.ArrayList<>();
+            java.util.List<Float> lengths = new java.util.ArrayList<>();
+            try {
+                float total = Math.max(sceneCount * (float) baseSeconds, 2f);
+                if (voice != null) {
+                    android.media.MediaPlayer probe = new android.media.MediaPlayer();
+                    try {
+                        probe.setDataSource(voice);
+                        probe.prepare();
+                        total = Math.max(total, probe.getDuration() / 1000f);
+                    } catch (Exception ignored) {
+                    } finally {
+                        probe.release();
+                    }
+                }
+                float each = total / Math.max(1, sceneCount);
+                for (int i = 0; i < sceneCount && i < images.size(); i++) {
+                    final int number = i + 1;
+                    runOnUiThread(() -> chatProgress("الموشن", "مشهد " + number + " من " + sceneCount,
+                            10 + (int) ((number - 1) * 70f / Math.max(1, sceneCount))));
+                    CollageRenderer.Scene scene = new CollageRenderer.Scene();
+                    scene.title = scenes.get(i).headline == null ? "" : scenes.get(i).headline;
+                    scene.line1 = scenes.get(i).caption == null ? "" : scenes.get(i).caption;
+                    if (scene.line1.trim().isEmpty()) scene.line1 = "المحطة " + arabicIndex(number);
+                    scene.line2 = "";
+                    scene.credit = i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "";
+                    // No date is drawn unless the scene text carries one: an invented year is worse
+                    // than no year.
+                    scene.year = yearIn(scene.title + " " + scene.line1);
+                    scene.seed = number;
+                    scene.seconds = each;
+                    scene.photo = decodeScenePhoto(images.get(i), renderWidth);
+                    File dir = new File(work, "scene" + i);
+                    int frames = CollageRenderer.render(dir, renderWidth, renderHeight, fps, scene);
+                    if (scene.photo != null) scene.photo.recycle();
+                    android.util.Log.i("WorldNewsEditor", "animated export: scene " + number
+                            + " frames=" + frames + " seconds=" + each
+                            + " photo=" + (scene.photo != null));
+                    if (frames <= 0) throw new IllegalStateException("scene " + number + " drew no frames");
+                    dirs.add(dir);
+                    lengths.add(each);
+                }
+                runOnUiThread(() -> chatProgress("الرندر", "تجميع الفيديو", 85));
+                FfmpegVideoExportEngine engine = new FfmpegVideoExportEngine(getApplicationContext());
+                engine.assembleAnimated(dirs, lengths, fps, renderWidth, renderHeight, voice, output,
+                        new VideoExportEngine.Listener() {
+                            @Override public void onProgress(int percent) {
+                                runOnUiThread(() -> status("جارٍ التصدير… " + percent + "%"));
+                            }
+                            @Override public void onCompleted(File file) { }
+                            @Override public void onError(Exception error) { }
+                        });
+                android.util.Log.i("WorldNewsEditor", "animated export done: " + output.getName()
+                        + " " + output.length() + " bytes preset=" + preset.presetName);
+                runOnUiThread(() -> {
+                    exporting = false;
+                    lastExportUri = publishToGallery(output);
+                    videoOrderInChat = false;
+                    videoOrderRunning = false;
+                    status("تم التصدير وحفظته في الاستوديو، في مجلد World News.");
+                    chatVideoReady(output);
+                });
+            } catch (Throwable error) {
+                String detail = error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage();
+                android.util.Log.i("WorldNewsEditor", "animated export failed: " + detail);
+                runOnUiThread(() -> {
+                    exporting = false;
+                    videoOrderInChat = false;
+                    videoOrderRunning = false;
+                    String line = "الفيديو وقف في المحرك: " + detail;
+                    chatAppend(line);
+                    status(line);
+                });
+            } finally {
+                deleteTree(work);
+            }
+        }).start();
+    }
+
+    /**
+     * The scenes and their pictures as a small project file, so the editor opens on exactly what
+     * the order produced: the words, the credit line, the picture on disk and the seconds.
+     */
+    private void writeSceneProject(java.util.List<VideoScene> scenes, java.util.List<Uri> images,
+            int per) {
+        if (scenes == null || images == null) return;
+        try {
+            org.json.JSONArray array = new org.json.JSONArray();
+            int count = Math.min(scenes.size(), images.size());
+            for (int i = 0; i < count; i++) {
+                org.json.JSONObject item = new org.json.JSONObject();
+                item.put("title", scenes.get(i).headline == null ? "" : scenes.get(i).headline);
+                item.put("line", scenes.get(i).caption == null ? "" : scenes.get(i).caption);
+                item.put("credit", i < pendingSceneCredits.size() ? pendingSceneCredits.get(i) : "");
+                Uri image = images.get(i);
+                item.put("image", image == null ? "" : image.getPath() == null ? "" : image.getPath());
+                item.put("seconds", per);
+                array.put(item);
+            }
+            org.json.JSONObject root = new org.json.JSONObject();
+            root.put("scenes", array);
+            File folder = new File(getCacheDir(), "scene-editor");
+            if (!folder.exists() && !folder.mkdirs()) return;
+            File file = new File(folder, "project-" + System.currentTimeMillis() + ".json");
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
+                out.write(root.toString().getBytes("UTF-8"));
+            }
+            sceneProjectPath = file.getAbsolutePath();
+            android.util.Log.i("WorldNewsEditor", "scene editor project: " + sceneProjectPath
+                    + " scenes=" + count);
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "scene editor project failed: " + error);
+        }
+    }
+
+    /** A four-digit year in the scene becomes the big yellow number, the way the reference does it. */
+    private static String yearIn(String text) {
+        if (text == null) return "";
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+                .compile("(1[89][0-9]{2}|20[0-9]{2})").matcher(text);
+        return matcher.find() ? matcher.group(1) : "";
+    }
+
+    private static String arabicIndex(int number) {
+        String[] digits = {"٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"};
+        StringBuilder out = new StringBuilder();
+        for (char c : String.valueOf(number).toCharArray()) {
+            out.append(c >= '0' && c <= '9' ? digits[c - '0'] : String.valueOf(c));
+        }
+        return out.toString();
+    }
+
+    private static void deleteTree(File file) {
+        if (file == null || !file.exists()) return;
+        File[] children = file.listFiles();
+        if (children != null) for (File child : children) deleteTree(child);
+        //noinspection ResultOfMethodCallIgnored
+        file.delete();
+    }
+
+    /** A photo for one scene, sampled down: the frames are 720p, so a full-size bitmap is waste. */
+    private android.graphics.Bitmap decodeScenePhoto(Uri uri, int targetWidth) {
+        try {
+            android.graphics.BitmapFactory.Options bounds = new android.graphics.BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            java.io.InputStream probe = getContentResolver().openInputStream(uri);
+            android.graphics.BitmapFactory.decodeStream(probe, null, bounds);
+            if (probe != null) probe.close();
+            int sample = 1;
+            while (bounds.outWidth / (sample * 2) >= targetWidth) sample *= 2;
+            android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+            options.inSampleSize = sample;
+            java.io.InputStream stream = getContentResolver().openInputStream(uri);
+            android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(stream, null, options);
+            if (stream != null) stream.close();
+            return bitmap;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "animated export: photo unreadable: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            return null;
+        }
     }
 
 
@@ -6113,34 +7157,138 @@ public final class EditorActivity extends Activity {
      *
      * A video order used to stop dead when the picture service answered «الرصيد خلص» - the free
      * allowance is 60 pictures a day and one video is six of them. The order is a video, so a
-     * scene with no picture from the worker is drawn here instead: background, headline, caption and
-     * the brand line, in the app's own colours. No substitution of his subject, no empty render.
+     * scene with no picture from the worker is drawn here instead: a designed field in the brand's
+     * colours, shapes, rules, the brand line and the scene number. The headline and the caption are
+     * left to the card, which draws them - printing them here put every line on screen twice.
      */
+    /**
+     * One big drawn element per scene, in the brand's gold, in the band the card actually shows.
+     *
+     * The card crops the still to its middle band, so anything drawn near the top is invisible and a
+     * scene with no photograph looked empty. Each scene gets a different shape at a different
+     * position and size, so five designed scenes are not five copies of the same picture.
+     */
+    private void drawSceneIcon(Canvas canvas, String headline, int number, int width, int height) {
+        String head = headline == null ? "" : headline;
+        android.graphics.Paint line = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        line.setStyle(android.graphics.Paint.Style.STROKE);
+        line.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+        line.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+        line.setColor(0xE6E8C36A);
+        android.graphics.Paint fill = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        fill.setColor(0x22E8C36A);
+        float size = width * (number % 2 == 0 ? 0.34f : 0.42f);
+        float cx = width * (number % 3 == 0 ? 0.30f : number % 3 == 1 ? 0.50f : 0.70f);
+        float cy = height * 0.5f;
+        line.setStrokeWidth(Math.max(6f, size * 0.028f));
+
+        if (head.contains("مسجد") || head.contains("صلاة") || head.contains("تكبير") || head.contains("جامع")) {
+            android.graphics.RectF dome = new android.graphics.RectF(cx - size * 0.52f, cy - size * 0.42f,
+                    cx + size * 0.52f, cy + size * 0.22f);
+            canvas.drawArc(dome, 180f, 180f, true, fill);
+            canvas.drawArc(dome, 180f, 180f, false, line);
+            canvas.drawRect(cx - size * 0.52f, cy + size * 0.22f, cx + size * 0.52f, cy + size * 0.52f, line);
+            canvas.drawLine(cx + size * 0.78f, cy + size * 0.52f, cx + size * 0.78f, cy - size * 0.52f, line);
+            canvas.drawCircle(cx + size * 0.78f, cy - size * 0.60f, size * 0.07f, line);
+        } else if (head.contains("طفل") || head.contains("بهجة") || head.contains("عيدية")) {
+            float r = size * 0.17f;
+            canvas.drawCircle(cx - size * 0.34f, cy - size * 0.18f, r, line);
+            canvas.drawCircle(cx, cy - size * 0.38f, r, line);
+            canvas.drawCircle(cx + size * 0.34f, cy - size * 0.10f, r, line);
+            canvas.drawLine(cx - size * 0.34f, cy + r, cx - size * 0.28f, cy + size * 0.48f, line);
+            canvas.drawLine(cx, cy - size * 0.20f, cx + size * 0.04f, cy + size * 0.30f, line);
+            canvas.drawLine(cx + size * 0.34f, cy + size * 0.06f, cx + size * 0.38f, cy + size * 0.52f, line);
+        } else if (head.contains("رحم") || head.contains("عائلة") || head.contains("لمة") || head.contains("بيت")) {
+            // A house: roof, body, door.
+            android.graphics.Path roof = new android.graphics.Path();
+            roof.moveTo(cx - size * 0.55f, cy - size * 0.05f);
+            roof.lineTo(cx, cy - size * 0.50f);
+            roof.lineTo(cx + size * 0.55f, cy - size * 0.05f);
+            canvas.drawPath(roof, line);
+            canvas.drawRect(cx - size * 0.42f, cy - size * 0.05f, cx + size * 0.42f, cy + size * 0.50f, line);
+            canvas.drawRect(cx - size * 0.12f, cy + size * 0.14f, cx + size * 0.12f, cy + size * 0.50f, line);
+        } else if (head.contains("فانوس") || head.contains("احتفال") || head.contains("زينة")) {
+            // A lantern: body, cap, base, glow.
+            canvas.drawRoundRect(new android.graphics.RectF(cx - size * 0.28f, cy - size * 0.34f,
+                    cx + size * 0.28f, cy + size * 0.34f), size * 0.16f, size * 0.16f, fill);
+            canvas.drawRoundRect(new android.graphics.RectF(cx - size * 0.28f, cy - size * 0.34f,
+                    cx + size * 0.28f, cy + size * 0.34f), size * 0.16f, size * 0.16f, line);
+            canvas.drawRect(cx - size * 0.20f, cy - size * 0.44f, cx + size * 0.20f, cy - size * 0.34f, line);
+            canvas.drawRect(cx - size * 0.20f, cy + size * 0.34f, cx + size * 0.20f, cy + size * 0.44f, line);
+            canvas.drawLine(cx, cy + size * 0.44f, cx, cy + size * 0.56f, line);
+        } else {
+            // Nothing to draw for this scene: a big clear mark, never an empty window.
+            canvas.drawCircle(cx, cy, size * 0.46f, fill);
+            canvas.drawCircle(cx, cy, size * 0.46f, line);
+            android.graphics.Paint digit = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            digit.setColor(0xFFE8C36A);
+            digit.setTextSize(size * 0.52f);
+            digit.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+            digit.setTextAlign(android.graphics.Paint.Align.CENTER);
+            canvas.drawText(arabicNumber(number), cx, cy + size * 0.18f, digit);
+        }
+    }
+
+    /** Scene numbers in the digits he reads, so the title card is not half English. */
+    private static String arabicNumber(int value) {
+        String digits = "٠١٢٣٤٥٦٧٨٩";
+        StringBuilder out = new StringBuilder();
+        for (char c : String.valueOf(value).toCharArray()) {
+            out.append(c >= '0' && c <= '9' ? digits.charAt(c - '0') : c);
+        }
+        return out.toString();
+    }
+
     private File drawSceneCard(VideoScene scene, int number, int total) {
         int width = 1080, height = 1920;
         android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(
                 width, height, android.graphics.Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        // The navy field with a red band at the top, the palette the cards already use.
-        canvas.drawColor(0xFF0E1524);
-        paint.setColor(0xFFD32F2F);
-        canvas.drawRect(0, 0, width, 14, paint);
-        paint.setColor(0xFF16203A);
-        canvas.drawRect(60, 300, width - 60, height - 460, paint);
+        // A designed field, not a blank box: the brand gradient, big shapes, a rule pattern and the
+        // scene number. An empty panel is what he saw as «فيديو فاضي», so there is no empty panel.
+        int paper = 0xFF0E1524, ink = 0xFFE8C36A, accent = 0xFFDC1C28;
+        paint.setShader(new android.graphics.LinearGradient(0, 0, width, height,
+                0xFF16233F, paper, android.graphics.Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, width, height, paint);
+        paint.setShader(null);
 
-        // No words here. The export draws the headline and the caption on the card itself, so text
-        // painted on this panel printed every line twice. This is the picture's stand-in: a quiet
-        // field in the card's own colours and nothing else.
-        android.graphics.Paint fade = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        fade.setShader(new android.graphics.LinearGradient(0, 300, 0, height - 460,
-                0xFF1B2742, 0xFF0E1524, android.graphics.Shader.TileMode.CLAMP));
-        canvas.drawRect(60, 300, width - 60, height - 460, fade);
-        paint.setColor(0x22FFFFFF);
-        for (int line = 360; line < height - 500; line += 46) {
-            canvas.drawRect(90, line, width - 90, line + 1, paint);
+        // A large soft disc and a ring: geometry reads as designed even when nothing else is there.
+        android.graphics.Paint shape = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        shape.setColor(0x1AE8C36A);
+        canvas.drawCircle(width * 0.78f, height * 0.30f, width * 0.46f, shape);
+        shape.setStyle(android.graphics.Paint.Style.STROKE);
+        shape.setStrokeWidth(3f);
+        shape.setColor(0x33E8C36A);
+        canvas.drawCircle(width * 0.22f, height * 0.72f, width * 0.34f, shape);
+        shape.setStyle(android.graphics.Paint.Style.FILL);
+
+        // Fine rules across the field, at the weight of a printed grid.
+        shape.setColor(0x14FFFFFF);
+        for (int line = 0; line < height; line += 64) {
+            canvas.drawRect(0, line, width, line + 2, shape);
         }
 
+        // The brand band at the top and the scene number, the two things that make it read as a
+        // title card rather than a missing picture.
+        shape.setColor(accent);
+        canvas.drawRect(0, 0, width, 18, shape);
+        android.graphics.Paint text = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        text.setColor(ink);
+        text.setTextSize(64f);
+        text.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD));
+        text.setTextAlign(android.graphics.Paint.Align.RIGHT);
+        canvas.drawText(arabicNumber(number) + " / " + arabicNumber(total), width - 70, 150, text);
+        text.setTextSize(34f);
+        text.setColor(0xFFB9C4D4);
+        text.setTextAlign(android.graphics.Paint.Align.LEFT);
+        canvas.drawText("عين الخبر  •  AIN AL KHABAR", 70, 150, text);
+
+        // A drawn element inside the window, every scene: the card crops the still to the middle
+        // band, so an empty field reads as «nothing here» no matter how nice the gradient is.
+        drawSceneIcon(canvas, scene == null ? "" : scene.headline, number, width, height);
+
+        // The headline is drawn by the card in the export, so it is not printed here again.
         File out = new File(getCacheDir(), "scene-" + number + "-" + System.currentTimeMillis() + ".jpg");
         try (java.io.FileOutputStream stream = new java.io.FileOutputStream(out)) {
             bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, stream);
@@ -6194,6 +7342,23 @@ public final class EditorActivity extends Activity {
             share.setPadding(dp(14), dp(8), dp(14), dp(8));
             share.setOnClickListener(v -> shareLastExport());
             row.addView(share, new LinearLayout.LayoutParams(-2, -2));
+            if (sceneProjectPath != null) {
+                TextView edit = new TextView(this);
+                edit.setText("عدّل المشاهد");
+                edit.setTextColor(DARK);
+                edit.setTextSize(15);
+                edit.setGravity(Gravity.CENTER);
+                edit.setBackground(round(Color.parseColor("#EDEDED"), 10));
+                edit.setPadding(dp(14), dp(8), dp(14), dp(8));
+                edit.setOnClickListener(v -> {
+                    android.content.Intent intent = new android.content.Intent(this, SceneEditorActivity.class);
+                    intent.putExtra("project", sceneProjectPath);
+                    startActivity(intent);
+                });
+                LinearLayout.LayoutParams editParams = new LinearLayout.LayoutParams(-2, -2);
+                editParams.rightMargin = dp(8);
+                row.addView(edit, editParams);
+            }
             chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
             if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
         }
@@ -6797,15 +7962,14 @@ public final class EditorActivity extends Activity {
                     && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
             // The background is painted, so the picture only shows inside the card's window: his
             // reference frames the video in the card, it does not run edge to edge behind it.
-            CardPainter.paint(canvas, outputW, outputH, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, true, shownCredit());
+            drawCardOn(canvas, outputW, outputH, shownHeadline, shownCaption, 0L, true);
             drawSticker(canvas);
             canvas.restore();
             // The player is moved into the card's own photo window instead of filling the frame:
             // the picture then sits inside the card, as in his reference, and nothing shows around
             // it. Done after drawing so the geometry is the one the card was just painted with.
             final android.graphics.RectF painted =
-                    CardPainter.photoWindow(outputW, outputH, shownHeadline, shownCaption);
+                    cardPhotoRect(outputW, outputH, shownHeadline, shownCaption);
             final int left = Math.round(offsetX + painted.left * scale);
             final int top = Math.round(offsetY + painted.top * scale);
             final int width = Math.round(painted.width() * scale);
@@ -6891,12 +8055,39 @@ public final class EditorActivity extends Activity {
                     && !clipCaptions.get(selectedClip).isEmpty() ? clipCaptions.get(selectedClip) : caption;
             String shownHeadline = selectedClip >= 0 && selectedClip < clipHeadlines.size()
                     && !clipHeadlines.get(selectedClip).isEmpty() ? clipHeadlines.get(selectedClip) : headline;
-            CardPainter.paint(canvas, width, height, shownHeadline, shownCaption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, 0L, false, shownCredit());
+            drawCardOn(canvas, width, height, shownHeadline, shownCaption, 0L, false);
             return bitmap;
         } catch (Exception error) {
             return null;
         }
+    }
+
+    /**
+     * The card, through the template engine when the catalog is loaded. The preview, the still card
+     * and the exporter all come through here, so the picture on the phone and the picture in the
+     * file are drawn by the same code and cannot drift apart.
+     */
+    private void drawCardOn(Canvas canvas, int width, int height, String head, String cap,
+            long timeUs, boolean withBackground) {
+        CardTemplate template = CardCatalog.currentTemplate();
+        CardCatalog catalog = CardCatalog.current();
+        if (template != null && catalog != null) {
+            CardTemplates.paint(canvas, width, height, template, catalog, head, cap, ticker,
+                    breakingNews, timeUs, withBackground, shownCredit());
+            return;
+        }
+        CardPainter.paint(canvas, width, height, head, cap, ticker, true,
+                CardPainter.NAVY_WHITE_RED, timeUs, withBackground, shownCredit());
+    }
+
+    /** Where the template puts the picture, so the player sits inside the card's own window. */
+    private android.graphics.RectF cardPhotoRect(int width, int height, String head, String cap) {
+        CardTemplate template = CardCatalog.currentTemplate();
+        if (template != null && template.has(template.photo)) {
+            return new android.graphics.RectF(template.photo[0] * width, template.photo[1] * height,
+                    template.photo[2] * width, template.photo[3] * height);
+        }
+        return CardPainter.photoWindow(width, height, head, cap);
     }
 
     /** Undo and redo, drawn: an arc with a head, at the weight of the tool icons. */
@@ -6937,8 +8128,15 @@ public final class EditorActivity extends Activity {
     private final class EditorCardOverlay extends CanvasOverlay {
         EditorCardOverlay() { super(false); }
         @Override public void onDraw(Canvas canvas, long presentationTimeUs) {
-            CardPainter.paint(canvas, canvas.getWidth(), canvas.getHeight(), headline, caption, ticker, true,
-                    CardPainter.NAVY_WHITE_RED, presentationTimeUs, false, shownCredit());
+            CardTemplate template = CardCatalog.currentTemplate();
+            CardCatalog catalog = CardCatalog.current();
+            if (template != null && catalog != null) {
+                CardTemplates.paint(canvas, canvas.getWidth(), canvas.getHeight(), template, catalog,
+                        headline, caption, ticker, breakingNews, presentationTimeUs, false, shownCredit());
+            } else {
+                CardPainter.paint(canvas, canvas.getWidth(), canvas.getHeight(), headline, caption, ticker, true,
+                        CardPainter.NAVY_WHITE_RED, presentationTimeUs, false, shownCredit());
+            }
             // The overlay layer travels through this path too: a sticker that shows in the preview
             // and is missing from the exported file is the one failure he would call a lie.
             if (stickerBitmap != null && stickerScale > 0f && stickerBitmap.getWidth() > 0) {
