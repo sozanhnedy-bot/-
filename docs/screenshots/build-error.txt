@@ -5,12 +5,12 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 FAILURE: Build failed with an exception.
-Execution failed for task ':app:compileDebugJavaWithJavac'.
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
   /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
   Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:packageReleaseResources FROM-CACHE
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
@@ -19,10 +19,9 @@ Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Task :app:processReleaseManifest
 > Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:processReleaseResources
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
@@ -31,15 +30,16 @@ Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
+> Task :app:processReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:optimizeReleaseResources
-> Task :app:compileDebugKotlin
 > Task :app:compileReleaseKotlin
+> Task :app:compileDebugKotlin
 
-> Task :app:compileDebugJavaWithJavac
+> Task :app:compileReleaseJavaWithJavac
 /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
                 CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
                                                                               ^
@@ -48,13 +48,13 @@ Note: Recompile with -Xlint:deprecation for details.
 Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 1 error
 
-> Task :app:compileDebugJavaWithJavac FAILED
+> Task :app:compileReleaseJavaWithJavac FAILED
 [Incubating] Problems report is available at: file:///home/runner/work/-/-/android-app/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':app:compileDebugJavaWithJavac'.
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Compilation failed; see the compiler output below.
   /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
                   CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
@@ -68,5 +68,5 @@ Execution failed for task ':app:compileDebugJavaWithJavac'.
 > Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights.
 
-BUILD FAILED in 22s
+BUILD FAILED in 25s
 66 actionable tasks: 44 executed, 22 from cache
