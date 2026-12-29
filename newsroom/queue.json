@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:06:24Z",
+  "updated_at": "2026-12-29T12:06:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -6467,9 +6467,9 @@
     {
       "request_id": "NR-20261229-0004",
       "created_at": "2026-12-29T12:05:34Z",
-      "updated_at": "2026-12-29T12:06:24Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-29T12:06:26Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -6590,19 +6590,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-29T12:06:26Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-29T12:06:24Z"
+      "started_at": "2026-12-29T12:06:26Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T15:48:22Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261228-0007 (المرحلة editor).",
-      "request_id": "NR-20261228-0007"
-    },
     {
       "at": "2026-12-28T15:48:25Z",
       "robot": "editor",
@@ -7947,6 +7946,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261229-0004 (المرحلة editor).",
+      "request_id": "NR-20261229-0004"
+    },
+    {
+      "at": "2026-12-29T12:06:26Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "13 كلمة مش في القاموس ولا في المصادر (مسموحة): ترأسه، إعلامي، قطاعات، محورية، للاتفاقيات، معبرا",
       "request_id": "NR-20261229-0004"
     }
   ]
