@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-29T11:48:22Z",
+  "generated_at": "2026-12-29T12:13:02Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 1 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-29T13:04:05+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_0210847081.html",
-    "request_id": "NR-20261229-0003",
-    "title": "إجازة رسمية لثلاثة أيام للموظفين والطلاب في مطلع العام الجديد 2027"
+    "published_at": "2026-12-29T14:12:56+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html",
+    "request_id": "NR-20261229-0004",
+    "title": "زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جديدة"
   },
-  "images_ours": 24,
-  "published_total": 25,
+  "images_ours": 25,
+  "published_total": 26,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 3,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 0,
-    "done": 25,
+    "done": 26,
     "failed": 1
   },
   "items": [
@@ -524,6 +524,24 @@
         "appeared_at": "2026-12-29T09:20:00Z"
       },
       "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_0210847081.html",
+      "image_ours": true,
+      "image_gate_ok": true,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261229-0004",
+      "state": "done",
+      "stage": "done",
+      "title": "زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جديدة",
+      "trend": {
+        "title": "نشأت الديهي",
+        "rank": 2,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "500+",
+        "appeared_at": "2026-12-29T11:20:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html",
       "image_ours": true,
       "image_gate_ok": true,
       "last_error_ar": null
