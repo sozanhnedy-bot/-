@@ -2,7 +2,7 @@
 # Reproduces the exact order Alaa sent as a voice note and then looks inside the file the app wrote:
 # «اعمل لي فيديو عن عيد الفطر مثلا بس يكون موشن جرافيك». The frames are the evidence, not the size.
 set -uo pipefail
-# Run 30: layout fill, red mark clamped inside the picture (two-arg clamp fix).
+# Run 31: the narration must be Charon at 1.08, proved from the log, the WAV and the file.
 
 ( sleep 2100; echo "::error::the video order capture hit its own 35-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
 WATCHDOG=$!
@@ -146,6 +146,63 @@ if [ ! -s video-order.mp4 ]; then
   exit 1
 fi
 cp video-order.mp4 docs/screenshots/video-order.mp4
+
+# ---- the voice: Charon, at the speed he approved on 25 December ----
+# The reels sounded wrong because the video commentary recorded Kore while the chat offered Charon.
+# The app now names the voice and the speed it used, and this gate refuses the run if either moved.
+echo "--- the narration the app recorded ---"
+NARR=$(adb logcat -d -s WorldNewsEditor 2>/dev/null | grep -E "narration: voice=|narration speed:" | tail -6)
+echo "${NARR:-none}"
+if echo "$NARR" | grep -q "voice=Charon tempo=1.08"; then
+  echo "the app recorded the narration with Charon at 1.08"
+else
+  echo "::error::the video narration was not Charon at 1.08 - the log says: ${NARR:-nothing}"
+  FAILED=1
+fi
+if echo "$NARR" | grep -q "narration speed: atempo=1.08"; then
+  echo "the read was sped up with atempo=1.08"
+else
+  echo "::error::the narration was not played at 1.08 - the log has no atempo=1.08 line"
+  FAILED=1
+fi
+RATIO=$(echo "$NARR" | grep -oE 'before=[0-9.]+s after=[0-9.]+s' | tail -1 | python3 -c "
+import sys,re
+line=sys.stdin.read()
+m=re.search(r'before=([0-9.]+)s after=([0-9.]+)s', line)
+if not m: print('none')
+else:
+    before, after = float(m.group(1)), float(m.group(2))
+    print('%.3f' % (after/before) if before > 0 else 'none')")
+echo "the read came out at ${RATIO}x its recorded length (1/1.08 is 0.926)"
+case "$RATIO" in
+  none) echo "::warning::no before/after lengths in the log, the ratio could not be checked" ;;
+  0.90*|0.91*|0.92*|0.93*|0.94*|0.95*) echo "the length matches the 1.08 speed" ;;
+  *) echo "::error::the narration length is ${RATIO}x, which is not the 1.08 speed"; FAILED=1 ;;
+esac
+# The WAV itself, off the device, so the proof is the file and not only the log line.
+NARRFILE=$(echo "$NARR" | grep -oE 'file=/[^ ]+narration-1\.08-[^ ]+\.wav' | tail -1 | sed 's/^file=//')
+if [ -n "$NARRFILE" ]; then
+  timeout 30 adb exec-out "run-as com.worldnews.newsapp sh -c 'cat ${NARRFILE#/data/user/0/com.worldnews.newsapp/}'" > /tmp/narration.wav 2>/dev/null || true
+  if [ -s /tmp/narration.wav ] && [ "$(head -c 4 /tmp/narration.wav)" = "RIFF" ]; then
+    NDUR=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 /tmp/narration.wav 2>/dev/null | head -1)
+    cp /tmp/narration.wav docs/screenshots/video-order-narration.wav
+    echo "pulled the narration WAV: ${NDUR:-unknown}s, $(wc -c < /tmp/narration.wav) bytes"
+  else
+    echo "::warning::the sped narration WAV could not be pulled off the device"
+  fi
+else
+  echo "::warning::the log did not name the sped narration file"
+fi
+echo "--- the audio stream in the file ---"
+ffprobe -v error -select_streams a -show_entries stream=codec_name,channels,sample_rate:format=duration \
+  -of default=nw=1 video-order.mp4 || true
+if ffprobe -v error -select_streams a -show_entries stream=codec_name -of default=nw=1:nk=1 video-order.mp4 2>/dev/null | grep -q .; then
+  echo "the exported file carries an audio track"
+else
+  echo "::error::the exported file has no audio track at all"
+  FAILED=1
+fi
+
 echo "--- what the file is ---"
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,nb_frames \
   -of default=nw=1 video-order.mp4 || true
