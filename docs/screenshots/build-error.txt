@@ -1,16 +1,16 @@
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6688: error: variable read is already defined in method fetchCommonsOnce(String,String,File,File)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 FAILURE: Build failed with an exception.
 Execution failed for task ':app:compileReleaseJavaWithJavac'.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6688: error: variable read is already defined in method fetchCommonsOnce(String,String,File,File)
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
 > Task :app:packageReleaseResources FROM-CACHE
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
@@ -20,8 +20,9 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:processReleaseResources
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
@@ -30,22 +31,20 @@ Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
-> Task :app:processReleaseResources
 > Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:optimizeReleaseResources
 > Task :app:compileReleaseKotlin
 > Task :app:compileDebugKotlin
 
 > Task :app:compileReleaseJavaWithJavac
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
-                CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
-                                                                              ^
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6688: error: variable read is already defined in method fetchCommonsOnce(String,String,File,File)
+                    java.io.FileInputStream read = new java.io.FileInputStream(out);
+                                            ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 1 error
 
 > Task :app:compileReleaseJavaWithJavac FAILED
@@ -56,12 +55,11 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':app:compileReleaseJavaWithJavac'.
 > Compilation failed; see the compiler output below.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/SceneEditorActivity.java:526: error: incompatible types: Paint cannot be converted to TextPaint
-                  CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
-                                                                                ^
   Note: Recompile with -Xlint:deprecation for details.
   Note: Some input files use or override a deprecated API.
-  Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:6688: error: variable read is already defined in method fetchCommonsOnce(String,String,File,File)
+                      java.io.FileInputStream read = new java.io.FileInputStream(out);
+                                              ^
   1 error
 
 * Try:
