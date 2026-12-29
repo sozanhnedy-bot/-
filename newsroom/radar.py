@@ -266,7 +266,21 @@ def trend_sources(trend: dict, entries: list[dict]) -> list[dict]:
 # فورمة «بطاقة مباراة» قصيرة، مش مقال.
 PREVIEW_MARKERS = ("موعد مباراة", "موعد لقاء", "القنوات الناقلة", "بث مباشر",
                    "كيف تشاهد", "طريقة مشاهدة", "التشكيل المتوقع", "التشكيل الرسمي",
-                   "موعد المواجهة", "توقيت مباراة")
+                   "موعد المواجهة", "توقيت مباراة", "يستعد لمواجهة", "يستعد لملاقاة",
+                   "تشكيلات الفرق", "تشكيلات", "مواجهات الدوري", "مواجهات الجولة",
+                   "ديربي", "قمة الدوري", "قمة الكأس", "قمة مصرية", "قمة محلية",
+                   "التشكيلة المتوقعة", "التشكيلة الرسمية")
+# أسماء الأندية: بنستخدمها عشان نمسك المعاينة اللي مش مكتوب فيها كلمة «تشكيل» صريحة،
+# زي «مانشستر سيتي يستعد لإيفرتون». العنوان اللي فيه ناديين + إشارة مباراة = معاينة.
+CLUB_WORDS = ("الأهلي", "الزمالك", "بيراميدز", "سيراميكا", "طلائع", "المصري", "الإسماعيلي",
+              "الهلال", "النصر", "الاتحاد", "الأهلي السعودي", "ريال", "برشلونة", "مانشستر",
+              "ليفربول", "أرسنال", "تشيلسي", "توتنهام", "يوفنتوس", "بايرن", "ميلان", "إنتر",
+              "باريس", "دورتموند", "أياكس", "بنفيكا", "بورتو", "روما", "نابولي", "إيفرتون",
+              "أستون فيلا", "نيوكاسل", "فلامنغو", "بوكا", "ريفر")
+MATCH_WORDS = ("مواجهة", "مواجهات", "مباراة", "لقاء", "تشكيل", "تشكيلة", "الدوري", "الكأس")
+# خبر النتيجة مش معاينة: «الأهلي يفوز على الزمالك» خبر حقيقي، لازم يعدّي.
+RESULT_WORDS = ("فوز", "يفوز", "فاز", "هزيمة", "يهزم", "هزم", "خسارة", "يخسر", "خسر",
+                "تعادل", "يتعادل", "هدفين", "بثلاثية", "بثنائية", "نتيجة", "يفسد", "أطاح")
 
 
 def match_preview(*titles: object) -> str | None:
@@ -276,7 +290,52 @@ def match_preview(*titles: object) -> str | None:
         for marker in PREVIEW_MARKERS:
             if marker in text:
                 return marker
+        clubs = sum(1 for club in CLUB_WORDS if club in text)
+        if (clubs >= 2 and any(word in text for word in MATCH_WORDS)
+                and not any(word in text for word in RESULT_WORDS)):
+            return "ناديان + إشارة مباراة"
     return None
+
+
+# سقف الرياضة: موقع أخبار متنوع ما ينفعش ٣ من ٨ مقالاته كرة. أقصى مقالين رياضة
+# في اليوم على السكة، وأي بند زيادة يترمي بسببه بدل ما يتنشر.
+SPORTS_DAILY_CAP = 2
+SPORTS_WORDS = ("مباراة", "مباريات", "الدوري", "كأس", "الكأس", "فريق", "الفريق", "تشكيل",
+                "تشكيلة", "مدرب", "لاعب", "لاعبين", "هدف", "أهداف", "ملعب", "ديربي",
+                "انتقالات", "منتخب", "الفيفا", "يويفا", "الزمالك", "الأهلي", "بيراميدز",
+                "سيراميكا", "طلائع", "الهلال", "النصر", "الاتحاد", "ريال", "برشلونة",
+                "مانشستر", "ليفربول", "أرسنال", "تشيلسي", "يوفنتوس", "بايرن", "ميلان",
+                "إنتر", "صلاح", "رونالدو", "ميسي")
+# ترندات كرة كتير بتيجي بالإنجليزي («everton vs man city»)، فالكشف لازم يشملها.
+SPORTS_EN = (" vs ", " fc", "match", "league", "cup", "premier", "laliga", "serie a",
+             "bundesliga", "champions", "transfer", "fixture")
+# مواقع رياضية متخصصة: الموضوع رياضة حتى لو العنوان مش فيه كلمة رياضة.
+SPORTS_HOSTS = ("yallakora.com", "filgoal.com", "kooora.com", "espn", "skysports",
+                "goal.com", "365scores", "beinsports", "alkass.net")
+
+
+def sports_topic(topic: dict) -> bool:
+    """الموضوع رياضي؟ من العنوان، أو الترند، أو مصادر متخصصة."""
+    text = " ".join([str(topic.get("title") or ""),
+                     str((topic.get("trend") or {}).get("title") or "")])
+    lowered = f" {text.lower()} "
+    if any(word in text for word in SPORTS_WORDS):
+        return True
+    if any(word in lowered for word in SPORTS_EN):
+        return True
+    for source in topic.get("sources") or []:
+        url = str(source.get("url") or "").lower()
+        if any(host in url for host in SPORTS_HOSTS):
+            return True
+    return False
+
+
+def sports_today(queue: dict) -> int:
+    """كام موضوع رياضي دخل الطابور النهاردة (منتصف الليل UTC)."""
+    today = common.iso()[:10]
+    return sum(1 for item in queue.get("items", [])
+               if str(item.get("created_at") or "").startswith(today)
+               and sports_topic(item.get("topic") or {}))
 
 
 def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
@@ -485,6 +544,17 @@ def handler(queue: dict, item: dict | None) -> None:
         common.save_queue(queue)
         print("[radar] لا ترند ولا خبر بمصدرين الآن", flush=True)
         return
+
+    if sports_topic(topic):
+        used = sports_today(queue)
+        if used >= SPORTS_DAILY_CAP:
+            reason = (f"سقف الرياضة: {used} مواضيع رياضة النهاردة والحد {SPORTS_DAILY_CAP} — "
+                      f"الموضوع «{str(topic.get('title') or '')[:90]}» اترمى.")
+            common.log_run(queue, "radar", "sports_cap", reason)
+            common.save_queue(queue)
+            common.git_commit(["newsroom/queue.json"], "newsroom: الرادار رمى موضوع فوق سقف الرياضة")
+            print(f"[radar] {reason}", flush=True)
+            return
 
     request_id = common.next_request_id(queue)
     new_item = common.make_item(request_id, topic)
