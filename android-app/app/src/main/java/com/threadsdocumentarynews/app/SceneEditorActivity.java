@@ -512,23 +512,25 @@ public final class SceneEditorActivity extends Activity {
                     canvas.drawRect(rect.left, rect.bottom - dp(22), rect.right, rect.bottom, paint);
                 }
                 // The running time sits on the card, because the width alone is hard to read.
+                canvas.save();
+                canvas.clipRect(rect.left + dp(2), rect.top, rect.right - dp(2), rect.bottom);
                 text.setColor(scene.photo != null ? Color.WHITE : INK);
                 text.setTextSize(dp(11));
-                text.setTextAlign(Paint.Align.LEFT);
+                text.setTextAlign(Paint.Align.RIGHT);
                 canvas.drawText(String.format(Locale.US, "%.0fث", scene.seconds),
-                        rect.left + dp(6), rect.bottom - dp(7), text);
-                text.setColor(scene.photo != null ? Color.WHITE : INK);
+                        rect.right - dp(6), rect.bottom - dp(7), text);
                 text.setTextSize(dp(10));
                 String label = scene.title == null || scene.title.isEmpty()
                         ? "مشهد " + (i + 1) : firstWords(scene.title, 4);
-                float labelLeft = rect.left + dp(24);
-                float labelRoom = Math.max(dp(10), rect.right - dp(6) - labelLeft);
+                // Arabic reads right to left, so the title starts at the card's right edge and is
+                // cut to fit: it used to run across the card beside it.
+                float labelRight = rect.right - dp(i == selected ? 24 : 6);
+                float labelRoom = Math.max(dp(8), labelRight - (rect.left + dp(24)));
                 CharSequence fitted = android.text.TextUtils.ellipsize(label, text, labelRoom,
                         android.text.TextUtils.TruncateAt.END);
-                canvas.save();
-                canvas.clipRect(rect.left + dp(2), rect.top, rect.right - dp(2), rect.bottom);
-                canvas.drawText(fitted.toString(), labelLeft, rect.top + dp(16), text);
+                canvas.drawText(fitted.toString(), labelRight, rect.top + dp(17), text);
                 canvas.restore();
+                text.setTextAlign(Paint.Align.LEFT);
                 // The number, so the order is readable even when the words are not.
                 paint.setColor(Color.argb(150, 0, 0, 0));
                 canvas.drawCircle(rect.left + dp(12), rect.top + dp(30), dp(8), paint);
