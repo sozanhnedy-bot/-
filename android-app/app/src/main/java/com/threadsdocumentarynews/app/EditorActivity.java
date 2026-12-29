@@ -5709,6 +5709,9 @@ public final class EditorActivity extends Activity {
      * The medium the order asked for, in its own words. The words and the cues come from the skills
      * library: an order that says «كولاج» gets torn paper and fibre, not a generic illustration.
      */
+    /** The style the last order named, so a photographic rewrite can be cleaned before the medium. */
+    private String imageStyleId = "";
+
     private String styleBriefFor(String order) {
         if (order == null || order.trim().isEmpty()) return "";
         String text = order.trim();
@@ -5734,6 +5737,7 @@ public final class EditorActivity extends Activity {
                 bestWord = hit;
             }
         }
+        imageStyleId = best.isEmpty() ? "" : bestId;
         if (!best.isEmpty()) {
             android.util.Log.i("WorldNewsEditor", "image style: " + bestId + " from \"" + bestWord + "\"");
         }
@@ -5765,10 +5769,24 @@ public final class EditorActivity extends Activity {
         }
         String styleBrief = styleBriefFor(order);
         if (!english.isEmpty() && !styleBrief.isEmpty()) {
+            // A hand-made medium and "photorealistic documentary photo" in the same prompt: the
+            // model takes the photograph every time. The rewriter's photographic words come out
+            // before the medium's own cues go in.
+            boolean photographic = "photograph".equals(imageStyleId) || "documentary".equals(imageStyleId);
+            if (!photographic) english = stripPhotographic(english);
             english = english + ", " + styleBrief;
         }
         android.util.Log.i("WorldNewsEditor", "image prompt: order=" + order + " english=" + english);
         return english;
+    }
+
+    /** The rewriter's photographic wording, out of the way of a hand-made medium. */
+    private static String stripPhotographic(String text) {
+        if (text == null) return "";
+        String out = text.replaceAll("(?i)photorealistic|photo-realistic|hyperrealistic|documentary photo(graph)?|photograph(y)?|realistic photo|camera shot", "");
+        out = out.replaceAll("\\s*,\\s*,\\s*", ", ");
+        out = out.replaceAll("^\\s*,\\s*", "").replaceAll("\\s*,\\s*$", "");
+        return out.replaceAll("\\s+", " ").trim();
     }
 
     /** The verb and the word picture come off, so only the subject reaches the model. */
