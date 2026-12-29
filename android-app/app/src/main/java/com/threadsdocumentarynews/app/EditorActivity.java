@@ -6410,9 +6410,28 @@ public final class EditorActivity extends Activity {
      * different scene with a different meaning, and the subject he named sits inside them. The
      * English line is what the picture search understands; nothing here states a fact.
      */
+    /** The stations of the technology story, in order, with a line each and an archive query. */
+    private static final String[][] TECHNOLOGY_STATIONS = {
+            {"أدوات حجرية", "أول أداة صنعها الإنسان من الحجر", "stone tools flint handaxe"},
+            {"النار", "النار غيّرت الطعام والمسكن والحماية", "prehistoric campfire fire"},
+            {"الكتابة", "الكتابة حفظت المعرفة عبر الأجيال", "ancient cuneiform tablet writing"},
+            {"الطباعة", "الطباعة نقلت الكتب من نسخة إلى الناس", "historical printing press"},
+            {"البخار", "البخار حرّك المصانع والقطارات", "steam engine industrial revolution"},
+            {"الكهرباء", "الكهرباء أنارت البيوت والمصانع", "historical electric light bulb"},
+            {"الترانزستور", "الترانزستور صغّر الحاسوب", "transistor circuit board close up"}};
+
     private java.util.List<VideoScene> templatePlan(String orderText) {
         String topic = extractTopic(orderText);
         String text = orderText == null ? "" : orderText;
+        if (asksForStations(text)) {
+            java.util.List<VideoScene> stations = new java.util.ArrayList<>();
+            for (String[] station : TECHNOLOGY_STATIONS) {
+                stations.add(new VideoScene(station[0], station[1], station[2]));
+            }
+            android.util.Log.i("WorldNewsEditor", "video order: station plan scenes=" + stations.size()
+                    + " topic=\"" + topic + "\"");
+            return stations;
+        }
         String[][] roles;
         if (text.contains("عيد") || text.contains("رمضان") || text.contains("فطر") || text.contains("أضحى")
                 || text.contains("حج") || text.contains("مولد")) {
@@ -6486,6 +6505,18 @@ public final class EditorActivity extends Activity {
      * العائلة» - a wrong picture is worse than no picture, so a cultural scene asks for its own
      * place and people first. Anything else falls back to the description the plan came with.
      */
+    /** An order that names the technology story gets the station plan, not five generic scenes. */
+    private static boolean asksForStations(String text) {
+        if (text == null) return false;
+        String lower = text.toLowerCase(java.util.Locale.US);
+        int hits = 0;
+        for (String word : new String[]{"أدوات", "النار", "الكتابة", "الطباعة", "البخار",
+                "الكهرباء", "الترانزستور", "تكنولوجيا", "technology"}) {
+            if (lower.contains(word.toLowerCase(java.util.Locale.US))) hits++;
+        }
+        return hits >= 3;
+    }
+
     private static String sceneStockQuery(VideoScene scene, boolean cultural) {
         String head = scene == null || scene.headline == null ? "" : scene.headline;
         String mapped = null;

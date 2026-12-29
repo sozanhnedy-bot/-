@@ -90,7 +90,7 @@ public final class CollageRenderer {
         float enterBlur = (1f - enter) * 34f;
 
         // The print: torn paper, tilted, with its shadow.
-        RectF print = new RectF(w * 0.10f, h * 0.34f, w * 0.90f, h * 0.62f);
+        RectF print = new RectF(w * 0.06f, h * 0.26f, w * 0.94f, h * 0.71f);
         float printTilt = 2.0f + 1.6f * (1f - enter) + 0.9f * (float) Math.sin(t * 2.1f) * 0.25f;
         float printLift = (1f - enter) * h * 0.05f;
         drawTornCard(canvas, print, printTilt, printLift, scene.photo, rng, t, true, enterBlur);
@@ -103,7 +103,7 @@ public final class CollageRenderer {
         // The marker strip with the title, landing just after the print.
         float stripIn = powerOut(clamp((t - 0.20f) / 0.4f), 3f);
         if (stripIn > 0f) {
-            RectF strip = new RectF(w * 0.05f, h * 0.215f, w * 0.95f, h * 0.215f + h * 0.075f);
+            RectF strip = new RectF(w * 0.04f, h * 0.145f, w * 0.96f, h * 0.145f + h * 0.088f);
             drawMarkerStrip(canvas, strip, -3.2f + 1.2f * (1f - stripIn), (1f - stripIn) * h * 0.03f,
                     scene.title, w, rng);
         }
@@ -121,7 +121,7 @@ public final class CollageRenderer {
             float yearWidth = yearPaint.measureText(scene.year);
             float yearX = Math.max(w * 0.08f + yearWidth / 2f,
                     Math.min(w * 0.92f - yearWidth / 2f, w * 0.60f));
-            canvas.drawText(scene.year, yearX, h * 0.115f + (1f - yearIn) * h * 0.02f, yearPaint);
+            canvas.drawText(scene.year, yearX, h * 0.085f + (1f - yearIn) * h * 0.02f, yearPaint);
         }
 
         // The note card with two lines, over the print's lower corner.
