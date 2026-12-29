@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T08:34:24Z",
+  "updated_at": "2026-12-29T08:34:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -5530,8 +5530,8 @@
     {
       "request_id": "NR-20261228-0008",
       "created_at": "2026-12-28T20:48:04Z",
-      "updated_at": "2026-12-29T08:34:21Z",
-      "state": "queued",
+      "updated_at": "2026-12-29T08:34:25Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -5620,12 +5620,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-29T01:56:16Z",
-          "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "الرسّام ولّد صورة الغلاف (109 كيلوبايت، كادر 1200x675) بدون نص داخلها."
-        },
         {
           "at": "2026-12-29T01:56:21Z",
           "robot": "editor",
@@ -5859,9 +5853,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «إحالة 18 متهمًا بينهم فنانون وككتّاب إلى القضاء وتحديد موعد للمحاكمة» (455 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-29T08:34:25Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T08:34:04Z"
+      "started_at": "2026-12-29T08:34:25Z"
     },
     {
       "request_id": "NR-20261229-0001",
@@ -6238,13 +6238,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-28T05:58:30Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261228-0003 (المرحلة publisher).",
-      "request_id": "NR-20261228-0003"
-    },
     {
       "at": "2026-12-28T05:59:51Z",
       "robot": "publisher",
@@ -7591,6 +7584,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261228-0008 في 19 ثانية (كود 0).",
+      "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T08:34:25Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261228-0008 (المرحلة illustrator).",
       "request_id": "NR-20261228-0008"
     }
   ]
