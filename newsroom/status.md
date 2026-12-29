@@ -4,7 +4,7 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-29T22:15:21Z
+آخر تحديث: 2026-12-29T22:17:01Z
 
 queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 3 · needs_review: 1
 اترمى لنقص مصادر: 3
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insuff
 | NR-20261229-0007 | done | done | modern sport vs al masry (#1) | تشكيلات الفرق ومواجهات الدوري المصري الممتاز | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html | مقبولة | — |
 | NR-20261229-0008 | done | done | everton vs man city (#2) | مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html | مقبولة | — |
 | NR-20261229-0009 | done | done | مطار القاهرة الدولي (#2) | تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html | مقبولة | — |
-| NR-20261229-0010 | queued | writer | اعراض متحور كورونا الجديد (#1) | اعراض متحور كورونا الجديد | — | — | الكاتب لسه قريب من صياغة «عكاظ» (تشابه 17%) بعد 3 جولات تصحيح: «أشار و |
+| NR-20261229-0010 | queued | writer | اعراض متحور كورونا الجديد (#1) | اعراض متحور كورونا الجديد | — | — | المقال 263 كلمة وأقل من الحد 300، فرجع للكاتب. |
 
 ## محتاج مراجعة
 
