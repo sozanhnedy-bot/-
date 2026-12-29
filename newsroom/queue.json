@@ -5702,12 +5702,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-27T22:48:53Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
-    },
-    {
       "at": "2026-12-27T22:48:55Z",
       "robot": "writer",
       "status": "step_start",
@@ -7040,6 +7034,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261228-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20261228-0008"
+    },
+    {
+      "at": "2026-12-29T01:56:29Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
