@@ -2927,9 +2927,7 @@ public final class EditorActivity extends Activity {
         final int seconds = secondsIn(order) > 0 ? secondsIn(order) : 30;
         chatAppend("بكتب السكريبت…");
         new Thread(() -> {
-            String topic = extractTopic(order);
-            if (topic == null || topic.trim().isEmpty()) topic = order;
-            topic = topic.trim();
+            String topic = scriptTopic(order);
             final int beatsWanted = beatsFor(seconds);
             java.util.List<String> lines = null;
             String failure = null;
@@ -2946,10 +2944,13 @@ public final class EditorActivity extends Activity {
             final boolean fromModel = lines != null && lines.size() >= 3;
             final java.util.List<String> finalLines = lines;
             final String why = failure == null ? "" : failure;
-            final String document = buildScriptDocument(topic, seconds, beatsWanted, finalLines);
+            // One beat per line the model wrote: a fixed beat count repeated the last line three
+            // times when the model answered in five lines, which reads as a stutter, not a script.
+            final int beats = fromModel ? Math.max(4, Math.min(12, lines.size())) : beatsWanted;
+            final String document = buildScriptDocument(topic, seconds, beats, finalLines);
             final File saved = saveScriptDocument(document);
             final java.util.List<VideoScene> card = scriptCardBeats(document);
-            android.util.Log.i("WorldNewsEditor", "script order: beats=" + beatsWanted
+            android.util.Log.i("WorldNewsEditor", "script order: beats=" + beats
                     + " seconds=" + seconds + " model=" + fromModel
                     + " saved=" + (saved == null ? "none" : saved.getName()));
             runOnUiThread(() -> {
@@ -2964,6 +2965,25 @@ public final class EditorActivity extends Activity {
                 if (card != null && !card.isEmpty()) addScriptCard(card);
             });
         }).start();
+    }
+
+    /** The subject alone: the order's words about the script itself come off. */
+    private static String scriptTopic(String order) {
+        String topic = extractTopic(order);
+        if (topic == null || topic.trim().isEmpty()) topic = order == null ? "" : order;
+        topic = topic.trim();
+        String[] noise = {"سكريبت", "سكربت", "وثائقي", "وثائقية", "عن", "حول", "بخصوص"};
+        boolean changed = true;
+        while (changed) {
+            changed = false;
+            for (String word : noise) {
+                if (topic.startsWith(word + " ")) {
+                    topic = topic.substring(word.length()).trim();
+                    changed = true;
+                }
+            }
+        }
+        return topic.trim();
     }
 
     /** Six to eight beats for half a minute, scaled for any length he asks for. */
@@ -3029,7 +3049,10 @@ public final class EditorActivity extends Activity {
                 line = lines.get(Math.min(i, lines.size() - 1));
             }
             boolean missing = line == null || line.trim().isEmpty();
-            String narration = missing ? "«اكتب السرد هنا»" : trimWords(line, perBeat);
+            // The skill's hook rule is seven words or fewer, so the first line is cut to seven
+            // rather than left at the beat's own budget.
+            String narration = missing ? "«اكتب السرد هنا»"
+                    : trimWords(line, i == 0 ? Math.min(7, perBeat) : perBeat);
             String onScreen = missing ? "«اكتب»" : trimWords(narration, 4);
             String camera = i == beats - 1 ? "ثابت" : cameras[i % cameras.length];
             float beatSeconds = Math.round((wordCount(narration) / 2.4f) * 10f) / 10f;
@@ -3047,7 +3070,7 @@ public final class EditorActivity extends Activity {
         out.append("مجموع الكلام: ").append(used).append(" كلمة في ").append(seconds)
                 .append(" ثانية (").append(Math.round((used / (float) seconds) * 10f) / 10f)
                 .append(" كلمة/ثانية).\n");
-        out.append("مفيش حركة كاميرا ممنوعة: لا أوربت، لا رول، لا دولي زوم، لا كرين.\n");
+        out.append("كل الحركات فوق من اللي الكولاج يعرف يعملها.\n");
         return out.toString();
     }
 
