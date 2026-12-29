@@ -271,6 +271,9 @@ public final class TaskAssistantActivity extends Activity {
         addText(voiceTestCard, "اختبار الصوت", 19, TEXT, true, 0, 5);
         addText(voiceTestCard, "اختبر الصوت قبل كتابة أي سكريبت. يستخدم الاختبار عبارة قصيرة ويشغّلها فعليًا.", 13, MUTED, false, 0, 8);
         voiceSpinner = makeSpinner(TTS_VOICE_LABELS);
+        // The list opens on the voice he picked. The others stay selectable; Charon is the default
+        // everywhere, so the assistant and the video narration sound the same.
+        voiceSpinner.setSelection(defaultVoicePosition());
         voiceTestCard.addView(voiceSpinner, params(-1, dp(48), 0, 0, 0, 7));
         testGeminiButton = secondaryButton("اختبار صوت Gemini الآن");
         voiceTestCard.addView(testGeminiButton, params(-1, dp(48), 0, 0, 0, 6));
@@ -873,8 +876,17 @@ public final class TaskAssistantActivity extends Activity {
                 .show();
     }
 
+    /** Where the voice list opens: Charon, the voice he chose. */
+    private static int defaultVoicePosition() {
+        for (int i = 0; i < TTS_VOICE_IDS.length; i++) {
+            if (TTS_VOICE_IDS[i].equals(NarrationVoice.VOICE)) return i;
+        }
+        return 0;
+    }
+
     private String selectedGeminiVoice() {
-        int position = voiceSpinner == null ? 0 : voiceSpinner.getSelectedItemPosition();
+        if (voiceSpinner == null) return NarrationVoice.VOICE;
+        int position = voiceSpinner.getSelectedItemPosition();
         return TTS_VOICE_IDS[Math.max(0, Math.min(position, TTS_VOICE_IDS.length - 1))];
     }
 

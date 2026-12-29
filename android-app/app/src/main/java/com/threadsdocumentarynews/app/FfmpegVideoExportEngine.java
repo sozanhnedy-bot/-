@@ -836,6 +836,56 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
     }
 
     /**
+     * The narration at the speed he approved. Gemini reads at its own pace; atempo changes the
+     * speed without changing the pitch, so the voice stays the voice he chose and still keeps up
+     * with the cuts. A failure here keeps the original track: a slower read is better than a video
+     * with no voice at all.
+     */
+    public static String speedNarration(String path, double tempo) {
+        if (path == null || path.trim().isEmpty()) return path;
+        if (Math.abs(tempo - 1.0) < 0.001) return path;
+        File input = new File(path);
+        if (!input.isFile()) return path;
+        File output = new File(input.getParentFile(),
+                "narration-" + String.format(Locale.US, "%.2f", tempo) + "-" + input.getName());
+        try {
+            double before = lastTimeSeconds(FFmpegKit.execute("-hide_banner -nostats -i "
+                    + q(input.getAbsolutePath()) + " -f null -").getAllLogsAsString());
+            FFmpegSession session = FFmpegKit.execute("-y -hide_banner -nostats -i "
+                    + q(input.getAbsolutePath())
+                    + " -filter:a " + q(NarrationVoice.filter())
+                    + " -ar 24000 " + q(output.getAbsolutePath()));
+            double after = lastTimeSeconds(session.getAllLogsAsString());
+            if (output.isFile() && output.length() > 1024L) {
+                android.util.Log.i("WorldNewsEditor", "narration speed: " + NarrationVoice.filter()
+                        + " before=" + String.format(Locale.US, "%.2f", before)
+                        + "s after=" + String.format(Locale.US, "%.2f", after)
+                        + "s file=" + output.getAbsolutePath());
+                return output.getAbsolutePath();
+            }
+            android.util.Log.i("WorldNewsEditor",
+                    "narration speed: ffmpeg wrote nothing, keeping the original track");
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "narration speed failed, keeping the original: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+        }
+        return path;
+    }
+
+    /** The last `time=hh:mm:ss.ss` FFmpeg printed, which is the length of what it processed. */
+    private static double lastTimeSeconds(String logs) {
+        if (logs == null) return 0.0;
+        Matcher matcher = Pattern.compile("time=(\\d+):(\\d{2}):(\\d{2}(?:\\.\\d+)?)").matcher(logs);
+        double seconds = 0.0;
+        while (matcher.find()) {
+            seconds = Integer.parseInt(matcher.group(1)) * 3600.0
+                    + Integer.parseInt(matcher.group(2)) * 60.0
+                    + Double.parseDouble(matcher.group(3));
+        }
+        return seconds;
+    }
+
+    /**
      * The same audibility test the export applies, exposed so a caller can drop a dead track
      * before the export starts instead of losing the whole render to it.
      */

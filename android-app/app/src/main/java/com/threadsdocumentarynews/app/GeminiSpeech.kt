@@ -57,6 +57,14 @@ object GeminiSpeech {
     fun generateWavBlocking(context: Context, text: String, voiceName: String): String =
         runBlocking { generateWav(context, text, voiceName) }
 
+    /**
+     * The narration read. It is always the voice he chose, so a screen cannot record a different
+     * one: the video commentary used to pass its own voice name and shipped a voice he never picked.
+     */
+    @JvmStatic
+    fun generateNarrationBlocking(context: Context, text: String): String =
+        generateWavBlocking(context, text, NarrationVoice.VOICE)
+
     internal fun pcmToWav(pcm: ByteArray): ByteArray {
         require(pcm.size % 2 == 0) { "بيانات PCM غير مكتملة لعينة 16-bit." }
         val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)

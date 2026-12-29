@@ -7357,8 +7357,14 @@ public final class EditorActivity extends Activity {
             if (script.length() > 0) {
                 runOnUiThread(() -> chatProgress("الصوت", "بيسجّل التعليق", 78));
                 try {
-                    narrationPath = GeminiSpeech.generateWavBlocking(getApplicationContext(),
-                            script.toString().trim(), "Kore");
+                    // The voice he chose, at the speed he approved, for every video the app makes.
+                    narrationPath = GeminiSpeech.generateNarrationBlocking(getApplicationContext(),
+                            script.toString().trim());
+                    narrationPath = FfmpegVideoExportEngine.speedNarration(narrationPath,
+                            NarrationVoice.TEMPO);
+                    android.util.Log.i("WorldNewsEditor", "narration: voice="
+                            + NarrationVoice.VOICE + " tempo=" + NarrationVoice.TEMPO
+                            + " file=" + narrationPath);
                 } catch (Throwable error) {
                     android.util.Log.i("WorldNewsEditor", "video order: tts failed: "
                             + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
