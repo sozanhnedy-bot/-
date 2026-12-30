@@ -71,14 +71,19 @@ cp shot-chat-thread-0-open.png docs/screenshots/chat-thread-0-open.png 2>/dev/nu
 say "عايز حاجة عن البحر"                shot-chat-thread-1-ordinary.png
 say "خليها أقصر"                        shot-chat-thread-2-followup.png
 say "لأ مش كده، خليها عن البحر الأحمر"   shot-chat-thread-3-correction.png
+# The video order runs against the archive on purpose: the subject check, the
+# accepted and refused titles, and the corner gate are proved on real pictures.
+printf 1 > /tmp/one.txt
+adb push /tmp/one.txt "$FILES/harness-archive.txt" >/dev/null 2>&1 || true
 say "طيب اعملها فيديو قصير"              shot-chat-thread-4-produce.png
+adb shell run-as com.worldnews.newsapp rm -f files/harness-archive.txt >/dev/null 2>&1 || true
 say "عايز حاجة حلوة"                    shot-chat-thread-5-question.png
 
 echo "--- what the app did with each line ---"
 adb logcat -d -s WorldNewsEditor | grep -E "harness chat|chat order|order hint|agent turn|agent call" | tail -40 || true
 
 echo "--- the archive: what the search returned and what was refused ---"
-adb logcat -d -s WorldNewsEditor | grep -E "subject in English|archive queries|from the stock library|archive picture refused|drawn on the phone|الصور" || true
+adb logcat -d -s WorldNewsEditor | grep -E "archive topic|subject in English|archive queries|archive picture accepted|archive picture refused|picture gate|a mark in the corner|from the stock library|drawn on the phone" || true
 
 echo "--- no tool-call syntax may reach the user ---"
 if adb logcat -d -s WorldNewsEditor | grep -E "agent turn: .*text=.*\[[a-zA-Z_]+\.[a-zA-Z_]+" ; then
