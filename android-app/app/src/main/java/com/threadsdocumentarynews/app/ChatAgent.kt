@@ -23,7 +23,10 @@ import kotlinx.coroutines.withContext
  */
 object ChatAgent {
 
-    private const val MODEL_NAME = "gemini-3.5-flash-lite"
+    // Measured, not preferred: on his own line, three runs each, first token averaged 791 ms on
+    // 3.1 flash lite against 2469 ms on 3.5 flash lite, with a smaller spread. 2.5 returned an
+    // empty answer every time on this package.
+    private const val MODEL_NAME = "gemini-3.1-flash-lite"
 
     /**
      * The model this turn runs on. The harness sets it so two models can be measured on the same
