@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:33:51Z",
+  "updated_at": "2026-12-30T15:48:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10104,23 +10104,64 @@
         "signature": "عدد مخلوط كلام عربي ورقم لاتيني في نفس التركيب الفين و# سبعه و# سبعه و# العدد او التاريخ ي",
         "count": 1
       }
+    },
+    {
+      "request_id": "NR-20261230-0014",
+      "created_at": "2026-12-30T15:48:36Z",
+      "updated_at": "2026-12-30T15:48:36Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "نقابة الموسيقيين",
+        "primary_url": "https://www.okaz.com.sa/culture/art/2283514",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-30T15:30:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/culture/art/2283514",
+            "summary": "القضية بُنيت على افتراضات وشكوك.. «الفنانين المغاربة» يطالب بإلغاء إيقاف جنات عن العمل في مصر",
+            "published_at": "2026-12-30T15:30:00Z"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "url": "https://aawsat.com/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82/5358535-%D8%A8%D9%8A%D8%A7%D9%86-%D8%A3%D8%B3%D8%B1%D8%A9-%D9%85%D9%86%D9%8A%D8%B1-%D9%8A%D9%86%D9%87%D9%8A-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A3%D8%B5%D8%A7%D9%84%D8%A9-%D9%88%D8%AC%D9%86%D8%A7%D8%AA-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1",
+            "summary": "بيان أسرة منير ينهي أزمة أصالة وجنات في مصر",
+            "published_at": "2026-12-30T15:30:00Z"
+          }
+        ],
+        "cluster_size": 2,
+        "single_source": false,
+        "source_outlets": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "نقابة الموسيقيين",
+          "rank": 2,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-30T15:30:00Z"
+        },
+        "picked_at": "2026-12-30T15:48:36Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T15:48:36Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «نقابة الموسيقيين» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T15:30:00Z) من 2 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T10:47:07Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 512 كلمة والمطلوب 550 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T10:47:07Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي دون تكرار أو حشو غير ",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-30T10:47:08Z",
       "robot": "writer",
@@ -11424,6 +11465,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T15:48:32Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T15:48:36Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0014: الرادار طلب خبرًا من ترند «نقابة الموسيقيين» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T15:30:00Z) من 2 مصادر.",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
