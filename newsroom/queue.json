@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:39:26Z",
+  "updated_at": "2026-12-30T01:39:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8030,13 +8030,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T17:01:59Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 9 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261229-0005"
-    },
-    {
       "at": "2026-12-29T17:02:17Z",
       "robot": "writer",
       "status": "similarity_repair",
@@ -9361,6 +9354,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0002: الرادار طلب خبرًا من ترند «بيزيرا» (ترتيب 6 في google_trends_eg، ظهر 2026-12-29T21:20:00Z) من 3 مصادر.",
       "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T01:39:29Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
