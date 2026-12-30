@@ -21,16 +21,25 @@ class RepeatRejectionTests(unittest.TestCase):
         self.assertEqual(item["state"], common.STATE_QUEUED)
         self.assertIsNotNone(item["next_attempt_at"])
 
-    def test_same_reason_twice_goes_to_review(self):
+    def test_the_same_reason_twice_still_retries(self):
+        # كان بيحمي: البند ما يلفّ في الطابور على نفس السبب للأبد. الحماية دي بقت
+        # «٣ مرات في نفس البوابة» (٣٠ ديسمبر): مرتين مش كفاية عشان نقتل بند — ده كان
+        # بيقفل بنود على شكل كتابة قبل ما حد يصلّحه.
         item = fresh_item()
         reason = "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «السادسة عشرة» (= 16)"
         common.apply_failure({}, item, "writer", reason, target_stage="writer")
-        # نفس السبب برقم مختلف: لازم يتعامل كإنه نفس السبب
         common.apply_failure({}, item, "writer", reason.replace("16", "17"),
                              target_stage="writer")
-        self.assertEqual(item["state"], common.STATE_REVIEW)
-        self.assertIsNone(item["next_attempt_at"])
-        self.assertIn("مرتين", item["last_error_ar"])
+        self.assertEqual(item["state"], common.STATE_QUEUED)
+        self.assertEqual(item["gates"]["numbers"], 2)
+
+    def test_the_same_gate_three_times_blocks(self):
+        item = fresh_item()
+        reason = "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «السادسة عشرة» (= 16)"
+        for _ in range(3):
+            common.apply_failure({}, item, "writer", reason, target_stage="writer")
+        self.assertEqual(item["state"], common.STATE_BLOCKED)
+        self.assertIn("نفس البوابة", item["last_error_ar"])
 
     def test_different_reasons_keep_retrying(self):
         item = fresh_item()
