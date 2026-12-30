@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:30:30Z",
+  "updated_at": "2026-12-30T14:32:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10011,13 +10011,6 @@
     {
       "at": "2026-12-30T07:41:28Z",
       "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتوفرة قليلة ولا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي دون تكرار أو ",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T07:41:28Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0005 في 63 ثانية (كود 1).",
       "request_id": "NR-20261230-0005"
@@ -11349,6 +11342,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T14:32:44Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
