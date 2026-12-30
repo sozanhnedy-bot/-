@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:30:27Z",
+  "updated_at": "2026-12-30T14:30:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25,7 +25,7 @@
       "www.masrawy.com": 1,
       "darelhilal.com": 1
     },
-    "idle_chain": 2
+    "idle_chain": 3
   },
   "items": [
     {
@@ -10011,13 +10011,6 @@
     {
       "at": "2026-12-30T07:41:27Z",
       "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T07:41:27Z",
-      "robot": "writer",
       "status": "extend_try",
       "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
       "request_id": "NR-20261230-0005"
@@ -11351,6 +11344,12 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0012 في 29 ثانية (كود 0).",
       "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:30:30Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
