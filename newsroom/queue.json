@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:04:04Z",
+  "updated_at": "2026-12-30T17:16:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10207,12 +10207,14 @@
     {
       "request_id": "NR-20261230-0015",
       "created_at": "2026-12-30T16:09:09Z",
-      "updated_at": "2026-12-30T17:04:04Z",
+      "updated_at": "2026-12-30T17:16:35Z",
       "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T17:17:05Z",
+      "last_error_ar": "المقال 441 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "عمرو قلاوة",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%AE%D9%84%D8%A7%D9%81-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D9%8A%D8%B9%D8%B7%D9%84-%D8%AD%D8%B3%D9%85-%D8%B5%D9%81%D9%82%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%89-%D9%85%D8%B9-%D8%B9%D9%85%D8%B1%D9%88-%D9%82%D9%84%D8%A7%D9%88%D8%A9/7674073",
@@ -10298,35 +10300,32 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أُعيد للطابور بأمر المشغّل: البند اتقفل على تكرار أقسام، وبريف المقدمة اتغيّر عشان ما يطلبش ملخص للأقسام."
+        },
+        {
+          "at": "2026-12-30T17:16:08Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T17:16:35Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 441 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T16:15:26Z",
-      "rejection": null,
-      "gates": {}
+      "started_at": "2026-12-30T17:16:08Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      },
+      "gates": {
+        "length": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T11:50:28Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261230-0005 في 2 ثانية (كود 0).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T11:50:30Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261230-0005 (المرحلة publisher).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T11:50:32Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
-      "request_id": "NR-20261230-0005"
-    },
     {
       "at": "2026-12-30T11:50:34Z",
       "robot": "publisher",
@@ -11608,6 +11607,27 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T17:16:21Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 13 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0015"
+    },
+    {
+      "at": "2026-12-30T17:16:30Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0015"
+    },
+    {
+      "at": "2026-12-30T17:16:35Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 450 كلمة دون تكرار أو حشو غير مبر",
+      "request_id": "NR-20261230-0015"
     }
   ]
 }
