@@ -127,9 +127,14 @@ ${'$'}SKILLS
             // Load at most a few matching local instructions or catalog cards; never pass the
             // complete library to the model. Catalog entries contain metadata, not Skill bodies.
             // Every part of what is sent with each line, so the next trim is aimed at the big one.
-            android.util.Log.i("WorldNewsEditor", "desk prompt: total=" + base.length
-                + " house=" + HOUSE_RULES.length + " skills=" + skillLines.length
-                + " state=" + state.length + " history=" + history.size + " order=" + order.length)
+            val promptTotal = base.length
+            val promptHouse = HOUSE_RULES.length
+            val promptSkills = skillLines.length
+            val promptState = state.length
+            val promptOrder = order.length
+            android.util.Log.i("WorldNewsEditor", "desk prompt: total=" + promptTotal
+                + " house=" + promptHouse + " skills=" + promptSkills + " state=" + promptState
+                + " history=" + history.size + " order=" + promptOrder)
             val loaded = LinkedHashMap<String, String>()
             var turn = ask(base)
             var rounds = 0
