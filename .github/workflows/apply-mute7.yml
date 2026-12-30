@@ -1,0 +1,100 @@
+name: Section list bottom inset
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute7.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Add the inset and run the gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "The section list clears the tab bar and the navigation bar"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          if "bottomInset()" in s:
+              print("already patched")
+          else:
+              a1 = "        scroll.setPadding(0, dp(4), 0, 0);"
+              b1 = ("        // The last row sat under the tab bar and the navigation bar: it could be reached by a\n"
+                    "        // tap and never seen. The list gets the height of both as padding, so the last row\n"
+                    "        // scrolls clear of them instead of hiding behind them.\n"
+                    "        scroll.setPadding(0, dp(4), 0, bottomInset());\n"
+                    "        scroll.setClipToPadding(false);")
+              if a1 not in s:
+                  sys.exit("scroll padding anchor missing")
+              s = s.replace(a1, b1, 1)
+
+              anchor = "    private void playFirst() {"
+              helper = '''    /** The height the tab bar and the navigation bar take at the bottom of the screen. */
+              private int bottomInset() {
+                  int nav = 0;
+                  try {
+                      if (android.os.Build.VERSION.SDK_INT >= 23) {
+                          android.view.WindowInsets insets = getWindow().getDecorView().getRootWindowInsets();
+                          if (insets != null) nav = insets.getStableInsetBottom();
+                      }
+                  } catch (Throwable ignored) {
+                  }
+                  return dp(96) + nav;
+              }
+
+          '''
+              if anchor not in s:
+                  sys.exit("playFirst anchor missing")
+              s = s.replace(anchor, helper + anchor, 1)
+
+              for attempt in range(6):
+                  try:
+                      info = api(ED)
+                      api(ED, "PUT", {"message": MSG,
+                                      "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                      "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", ED, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + ED)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          grep -q 'bottomInset()' /tmp/check.java || { echo "::error::the inset did not land"; exit 1; }
+          gh workflow run mute-gate.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 20
+          gh run list -R sozanhnedy-bot/- --workflow=mute-gate.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
