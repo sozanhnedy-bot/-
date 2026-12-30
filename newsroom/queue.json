@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:05:20Z",
+  "updated_at": "2026-12-30T22:05:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10424,7 +10424,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
       "created_at": "2026-12-30T15:48:36Z",
       "events": [
@@ -10619,25 +10619,31 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2026-12-30T22:05:41Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "gates": {
         "length": 1,
-        "other": 2
+        "other": 3
       },
       "image": null,
-      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi",
-      "next_attempt_at": "2026-12-30T21:51:47Z",
+      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-31T04:05:41Z",
       "publication": null,
       "rejection": {
-        "count": 1,
         "robot": "writer",
-        "signature": "عطل غير متوقع في writer ratelimiterror error code # error code # message you exceeded your"
+        "signature": "عطل غير متوقع في writer ratelimiterror error code # error code # message you exceeded your",
+        "count": 2
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-30T22:05:20Z",
-      "state": "running",
+      "started_at": "2026-12-30T22:05:23Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10672,7 +10678,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-30T22:05:20Z"
+      "updated_at": "2026-12-30T22:05:41Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -11081,24 +11087,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T20:34:21Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-30T20:34:24Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T20:36:17Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-30T21:02:03Z",
       "robot": "writer",
@@ -12443,6 +12431,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T22:05:32Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T22:05:39Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T22:05:41Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0014 في 17 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
     }
   ]
