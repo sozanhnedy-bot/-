@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:07:32Z",
+  "updated_at": "2026-12-30T18:07:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10181,8 +10181,8 @@
     {
       "request_id": "NR-20261230-0014",
       "created_at": "2026-12-30T15:48:36Z",
-      "updated_at": "2026-12-30T17:56:21Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T18:07:34Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -10286,9 +10286,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 319 كلمة وأقل من الحد 400، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-30T18:07:34Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T17:55:57Z",
+      "started_at": "2026-12-30T18:07:34Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -10476,13 +10482,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T14:29:55Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0012 (المرحلة writer).",
-      "request_id": "NR-20261230-0012"
-    },
     {
       "at": "2026-12-30T14:30:00Z",
       "robot": "writer",
@@ -11804,6 +11803,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0013 في 43 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T18:07:34Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
