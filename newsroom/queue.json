@@ -10700,13 +10700,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T17:55:44Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
       "at": "2026-12-30T17:55:51Z",
       "robot": "writer",
       "status": "digits",
@@ -12019,6 +12012,12 @@
     },
     {
       "at": "2026-12-30T21:06:32Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T21:08:27Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
