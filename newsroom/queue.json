@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:33:32Z",
+  "updated_at": "2026-12-30T02:42:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8254,22 +8254,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 2
       }
+    },
+    {
+      "request_id": "NR-20261230-0005",
+      "created_at": "2026-12-30T02:42:56Z",
+      "updated_at": "2026-12-30T02:42:56Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "خوليان كينيونيس",
+        "primary_url": "https://www.alarabiya.net/sport/2026/12/29/%D9%85%D8%A7-%D8%B3%D8%A8%D8%A8-%D9%88%D9%81%D8%A7%D8%A9-%D8%A7%D9%86%D8%A7-%D8%BA%D8%A7%D8%A8%D8%B1%D9%8A%D9%8A%D9%84%D8%A7-%D8%AA%D8%B3%D8%B1%D9%8A%D8%A8-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1%D8%A9-%D9%84%D8%B2%D9%88%D8%AC%D8%A9-%D9%83%D9%8A%D9%86%D9%8A%D9%88%D9%86%D9%8A%D8%B3",
+        "primary_source": "العربية",
+        "category": "arab",
+        "published_at": "2026-12-30T00:40:00Z",
+        "sources": [
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/sport/2026/12/29/%D9%85%D8%A7-%D8%B3%D8%A8%D8%A8-%D9%88%D9%81%D8%A7%D8%A9-%D8%A7%D9%86%D8%A7-%D8%BA%D8%A7%D8%A8%D8%B1%D9%8A%D9%8A%D9%84%D8%A7-%D8%AA%D8%B3%D8%B1%D9%8A%D8%A8-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1%D8%A9-%D9%84%D8%B2%D9%88%D8%AC%D8%A9-%D9%83%D9%8A%D9%86%D9%8A%D9%88%D9%86%D9%8A%D8%B3",
+            "summary": "ما سبب وفاة آنا غابرييلا؟ تسريب جديد عن الأيام الأخيرة لزوجة كينيونيس",
+            "published_at": "2026-12-30T00:40:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D9%81%D9%8A%D9%82%D8%A9-%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D8%AA%D8%A3%D9%84%D9%82-%D9%88%D8%A7%D9%84%D8%A5%D9%86%D8%AC%D8%A7%D8%B2%D8%A7%D8%AA-%D9%88%D9%81%D8%A7%D8%A9-%D8%B2%D9%88%D8%AC%D8%A9-%D9%85%D9%87%D8%A7%D8%AC%D9%85-%D8%A7%D9%84%D9%82%D8%A7%D8%AF%D8%B3%D9%8A%D8%A9-%D9%83%D9%8A%D9%86%D9%8A%D9%88%D9%86%D9%8A%D8%B3/7672598",
+            "summary": "رفيقة رحلة التألق والإنجازات.. وفاة زوجة مهاجم القادسية كينيونيس",
+            "published_at": "2026-12-30T00:40:00Z"
+          },
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/sport/na/2283365",
+            "summary": "قبل وفاتها بـ3 أيام.. ماذا قالت زوجة نجم القادسية كينونيس في رسالتها الأخيرة؟",
+            "published_at": "2026-12-30T00:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "خوليان كينيونيس",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-30T00:40:00Z"
+        },
+        "picked_at": "2026-12-30T02:42:56Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T02:42:56Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «خوليان كينيونيس» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T00:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T18:30:15Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-29T18:30:16Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0007 (المرحلة writer).",
-      "request_id": "NR-20261229-0007"
-    },
     {
       "at": "2026-12-29T18:30:32Z",
       "robot": "writer",
@@ -9588,6 +9634,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T02:42:54Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T02:42:56Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0005: الرادار طلب خبرًا من ترند «خوليان كينيونيس» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T00:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0005"
     }
   ]
 }
