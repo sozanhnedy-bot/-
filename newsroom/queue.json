@@ -8349,13 +8349,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T19:37:50Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261229-0008: الرادار طلب خبرًا من ترند «everton vs man city» (ترتيب 2 في google_trends_eg، ظهر 2026-12-29T19:20:00Z) من 3 مصادر.",
-      "request_id": "NR-20261229-0008"
-    },
-    {
       "at": "2026-12-29T19:37:54Z",
       "robot": "radar",
       "status": "step_end",
@@ -9682,6 +9675,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
+    },
+    {
+      "at": "2026-12-30T02:55:45Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
