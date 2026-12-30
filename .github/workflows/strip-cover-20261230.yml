@@ -1,0 +1,88 @@
+name: Strip wrong covers from live posts (30 Dec)
+
+# مرة واحدة: بوستات منشورة غلافها مش صورة الموضوع.
+# 1) خبر الأهلي غلافه خريطة الوطن العربي، جاية من البحث العام في كومنز (اتشال من الكود).
+# 2) ستة بوستات غلافها كارت عنوان مصمم، وده مرفوض كصورة مقال من صاحب الموقع.
+# البوست نفسه مايتلمسش: بنشيل بلوك الصورة بس، والنص بيفضل زي ما هو.
+# الصور نفسها في assets/news-images ما بتتمسحش.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: شيل الغلاف من البوستات
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+        run: |
+          python - <<'PY'
+          import json, re, sys, urllib.parse, urllib.request
+          from newsroom import publisher
+
+          POSTS = [
+              ("4638746575695799057", "commons-nr-20261230-0002.jpg",
+               "غلاف من بحث كومنز العام: خريطة الوطن العربي على خبر الأهلي"),
+              ("7306929294231824200", "card-fix-0001.jpg", "كارت عنوان مصمم — مرفوض كصورة مقال"),
+              ("5900919488689092789", "card-fix-0002.jpg", "كارت عنوان مصمم — مرفوض كصورة مقال"),
+              ("6332714380168475182", "card-fix-0003.jpg", "كارت عنوان مصمم — مرفوض كصورة مقال"),
+              ("6285464532025783563", "card-fix-0004.jpg", "كارت عنوان مصمم — مرفوض كصورة مقال"),
+              ("6984892556871841656", "card-fix-0005.jpg", "كارت عنوان مصمم — مرفوض كصورة مقال"),
+              ("1055869288262638286", "card-fix-0007.jpg", "كارت عنوان مصمم — مرفوض كصورة مقال"),
+          ]
+
+          creds = publisher.credentials()
+          token = publisher.access_token(creds)
+          blog = urllib.parse.quote(creds["blog_id"])
+          report = []
+          for post_id, cover, reason in POSTS:
+              base = f"{publisher.API_ROOT}/blogs/{blog}/posts/{post_id}"
+              request = urllib.request.Request(base, headers={
+                  "Authorization": f"Bearer {token}", "User-Agent": publisher.common.USER_AGENT})
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  post = json.loads(response.read().decode("utf-8", "replace"))
+              content = str(post.get("content") or "")
+              before_imgs = content.count("<img")
+              if cover not in content:
+                  report.append({"id": post_id, "url": post.get("url"), "skipped": "cover not found"})
+                  continue
+              figure = re.compile(r"<figure[^>]*>(?:(?!</figure>).)*?" + re.escape(cover) + r".*?</figure>",
+                                  re.S)
+              stripped = figure.sub("", content, count=1)
+              if stripped == content:
+                  stripped = re.sub(r"<img[^>]*" + re.escape(cover) + r"[^>]*>", "", content, count=1)
+              body = {"id": post_id, "title": post.get("title"), "content": stripped,
+                      "labels": post.get("labels") or []}
+              put = urllib.request.Request(base, data=json.dumps(body).encode("utf-8"), method="PUT",
+                                           headers={"Authorization": f"Bearer {token}",
+                                                    "Content-Type": "application/json; charset=UTF-8",
+                                                    "User-Agent": publisher.common.USER_AGENT})
+              with urllib.request.urlopen(put, timeout=60) as response:
+                  updated = json.loads(response.read().decode("utf-8", "replace"))
+              after = str(updated.get("content") or "")
+              report.append({"id": post_id, "url": updated.get("url") or post.get("url"),
+                             "title": (updated.get("title") or "")[:45], "reason": reason,
+                             "imgs_before": before_imgs, "imgs_after": after.count("<img"),
+                             "chars_before": len(content), "chars_after": len(after),
+                             "cover_gone": cover not in after})
+          print(json.dumps(report, ensure_ascii=False, indent=1), flush=True)
+          if any(not r.get("cover_gone", True) for r in report):
+              sys.exit(1)
+          PY
