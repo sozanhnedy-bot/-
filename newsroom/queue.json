@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:52:47Z",
+  "updated_at": "2026-12-30T11:52:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9684,13 +9684,6 @@
     {
       "at": "2026-12-30T07:07:47Z",
       "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 550 كلمة بشكل موضوعي دون تكرار أو",
-      "request_id": "NR-20261230-0001"
-    },
-    {
-      "at": "2026-12-30T07:07:47Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0001 في 15 ثانية (كود 1).",
       "request_id": "NR-20261230-0001"
@@ -11061,6 +11054,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:52:50Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261230-0009 في 44 ثانية (كود 0).",
       "request_id": "NR-20261230-0009"
     }
   ]
