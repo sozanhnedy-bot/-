@@ -1,10 +1,8 @@
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
 Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity (2).java:44: error: class EditorActivity is public, should be declared in a file named EditorActivity.java
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:7434: error: ')' or ',' expected
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:7507: error: ')' or ',' expected
 FAILURE: Build failed with an exception.
-Execution failed for task ':app:compileDebugJavaWithJavac'.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity (2).java:44: error: class EditorActivity is public, should be declared in a file named EditorActivity.java
-  Note: Recompile with -Xlint:deprecation for details.
-  Note: Some input files use or override a deprecated API.
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:7434: error: ')' or ',' expected
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:7507: error: ')' or ',' expected
