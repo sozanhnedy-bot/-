@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:48:41Z",
+  "updated_at": "2026-12-30T15:49:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10108,12 +10108,14 @@
     {
       "request_id": "NR-20261230-0014",
       "created_at": "2026-12-30T15:48:36Z",
-      "updated_at": "2026-12-30T15:48:41Z",
-      "state": "running",
+      "updated_at": "2026-12-30T15:49:22Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T15:49:52Z",
+      "last_error_ar": "المقال 295 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "نقابة الموسيقيين",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283514",
@@ -10163,53 +10165,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T15:49:22Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 295 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T15:48:41Z"
+      "started_at": "2026-12-30T15:48:44Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T10:47:15Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T10:49:15Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T10:49:24Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T10:49:29Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T10:49:37Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده، قراءة غرفة الأخبار",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T10:49:38Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-30T10:49:38Z",
       "robot": "writer",
@@ -11484,6 +11456,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:48:52Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:48:54Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:49:16Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:49:16Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:49:22Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 450 كلمة دون الوقوع في الحشو وتكر",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:49:23Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0014 في 39 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
     }
   ]
