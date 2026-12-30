@@ -640,6 +640,9 @@ def check_image_ownership(item: dict) -> None:
     image = item.get("image") or {}
     relative = str(image.get("path") or "")
     rights = str(image.get("rights") or "").strip().lower()
+    if not relative and rights in ("", "none"):
+        # مفيش غلاف أصلاً: مفيش حقوق نفحصها.
+        return
     if rights in common.RIGHTS_OURS and relative.startswith("assets/news-images/"):
         return
     if rights == common.RIGHTS_SOURCE:
@@ -775,25 +778,30 @@ def check(queue: dict, item: dict) -> None:
                                    target_stage=common.STAGE_WRITER)
 
     relative = str(image.get("path") or "").strip()
-    if not relative:
+    rights_value = str(image.get("rights") or "").strip().lower()
+    if not relative and rights_value in ("", "none"):
+        # مفيش غلاف: مسموح بعد ما اتشال الكارت من مسار الغلاف (٣٠ ديسمبر).
+        pass
+    elif not relative:
         raise common.Rejection("مفيش صورة مرفقة بالطلب، فرجع للرسّام.",
                                target_stage=common.STAGE_ILLUSTRATOR)
-    path = common.ROOT / relative
-    if not path.is_file():
-        raise common.Rejection(f"ملف الصورة {relative} مش موجود في الريبو، فرجع للرسّام.",
-                               target_stage=common.STAGE_ILLUSTRATOR)
-    size = path.stat().st_size
-    if size < MIN_IMAGE_BYTES:
-        raise common.Rejection(f"الصورة {size} بايت وأصغر من الحد، فرجع للرسّام.",
-                               target_stage=common.STAGE_ILLUSTRATOR)
-    # الوصف والقيود مفصولان في بيانات الصورة، والمنع مكتوب في النمط الملحق بالوصف.
-    prompt = (str(image.get("prompt") or "") + " " + str(image.get("style") or "")).lower()
-    if "no text" not in prompt:
-        raise common.Rejection("وصف الصورة مش بيمنع النص المحروق، فرجع للرسّام.",
-                               target_stage=common.STAGE_ILLUSTRATOR)
-    if image.get("has_burned_text"):
-        raise common.Rejection("الصورة فيها نص محروق، فرجع للرسّام.",
-                               target_stage=common.STAGE_ILLUSTRATOR)
+    else:
+        path = common.ROOT / relative
+        if not path.is_file():
+            raise common.Rejection(f"ملف الصورة {relative} مش موجود في الريبو، فرجع للرسّام.",
+                                   target_stage=common.STAGE_ILLUSTRATOR)
+        size = path.stat().st_size
+        if size < MIN_IMAGE_BYTES:
+            raise common.Rejection(f"الصورة {size} بايت وأصغر من الحد، فرجع للرسّام.",
+                                   target_stage=common.STAGE_ILLUSTRATOR)
+        # الوصف والقيود مفصولان في بيانات الصورة، والمنع مكتوب في النمط الملحق بالوصف.
+        prompt = (str(image.get("prompt") or "") + " " + str(image.get("style") or "")).lower()
+        if "no text" not in prompt:
+            raise common.Rejection("وصف الصورة مش بيمنع النص المحروق، فرجع للرسّام.",
+                                   target_stage=common.STAGE_ILLUSTRATOR)
+        if image.get("has_burned_text"):
+            raise common.Rejection("الصورة فيها نص محروق، فرجع للرسّام.",
+                                   target_stage=common.STAGE_ILLUSTRATOR)
 
     check_image_ownership(item)
     check_similarity(item)

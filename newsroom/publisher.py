@@ -200,8 +200,9 @@ def media_gate(queue: dict, item: dict) -> None:
     image = item.get("image") or {}
     relative = str(image.get("path") or "").strip()
     if not relative:
-        raise common.Rejection("مفيش صورة مرفقة بالطلب، فرجع للرسّام.",
-                               target_stage=common.STAGE_ILLUSTRATOR)
+        # مفيش غلاف: البند بينشر نص (٣٠ ديسمبر). مفيش صورة يعني مفيش بوابة ميديا.
+        print("[publisher] مفيش غلاف: النشر من غير صورة", flush=True)
+        return
     script = gate_script()
     if script is None:
         raise common.Blocked("بوابة الميديا مش موجودة في الريبو (لا tools/media_gate2.py ولا "
@@ -589,10 +590,12 @@ def handler(queue: dict, item: dict | None) -> None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
     article = item.get("article") or {}
     image = item.get("image") or {}
-    if not article.get("title") or not image.get("path"):
-        raise common.Rejection("الناشر وصله طلب بدون مقال أو بدون صورة، فرجع للمحرر.",
+    has_cover = bool(str(image.get("path") or "").strip())
+    if not article.get("title"):
+        raise common.Rejection("الناشر وصله طلب بدون مقال، فرجع للمحرر.",
                                target_stage=common.STAGE_EDITOR)
-    check_image_binding(queue, item)
+    if has_cover:
+        check_image_binding(queue, item)
 
     creds = credentials()
     missing = [name for name, value in (
@@ -607,11 +610,13 @@ def handler(queue: dict, item: dict | None) -> None:
     common.begin(item, "publisher")
     common.save_queue(queue)
 
-    card = cover_omitted(image)
+    card = cover_omitted(image) or not has_cover
     if card:
         # الكارت مصمم، وصاحب الموقع رفض الكروت كصورة مقال: البوست ينشر من غير غلاف.
         common.log_run(queue, "publisher", "cover_omitted",
-                       "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
+                       "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف."
+                       if has_cover else
+                       "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
                        item["request_id"])
         print("[publisher] الغلاف كارت عنوان: النشر من غير صورة غلاف", flush=True)
         common.save_queue(queue)

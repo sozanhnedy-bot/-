@@ -67,30 +67,34 @@ NR-20261228-0005 · blocked · writer ·
 ......................................[editor] تعذّر قراءة فيد المدونة: OSError
 .............................[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
 .[illustrator] صورة كومنز مقبولة:  (سنة ؟)
-.......................[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
+....FF.......F.........[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
 ......Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
 ....Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
-..........................................Wrote 25 blog news entries to /tmp/tmp17ov69_l/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmp17ov69_l/site
-Wrote 25 blog news entries to /tmp/tmptjvhrv3j/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmptjvhrv3j/site
+............................Wrote 26 blog news entries to /tmp/tmpckxbe4l0/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpckxbe4l0/site
+Wrote 26 blog news entries to /tmp/tmpy0jriwkx/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpy0jriwkx/site
 Rendered 1 internal news pages.
 Rendered 0 internal news pages.
 Social publisher is disabled; no external API calls were made.
-[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
+[illustrator] تعذّر وصف المشهد (Blocked)؛ نستخدم بديل الفئة
+{"request_id": "NR-20261230-0099", "image": null, "reason": "مفيش صورة حقيقية ولا مطابقة كومنز"}
+...............[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
 ........[publisher] قراءة سجل النشر فشلت (FileNotFoundError) — هنشر عادي
 ....{"request_id": "NR-TEST-0012", "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_466.html", "already_published": true}
 .[publisher] قراءة المدونة: 2 بوست في 0.0ث — لقيت البوست المطابق
 .[publisher] قراءة بوستات المدونة فشلت (RuntimeError) — هنشر عادي
 .[publisher] قراءة المدونة: 1 بوست في 0.0ث — مفيش عنوان مطابق، هننشر
-...............مفيش شغلانة بالكود NR-NOPE
+..................[radar] ترندات: 1
+[radar] ترند من غير موضوع (كله عام أو رقم): 7 يناير
+..........مفيش شغلانة بالكود NR-NOPE
 ......NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 [publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية
 ......[writer] www.mubasher.info محجوب بقرار — بنكتب من الملخص
-..........[illustrator] صورة الخبر من المصدر (؟px)
+.........F[illustrator] صورة الخبر من المصدر (؟px)
 ................[coordinator] تعذّر تحديث status.md (RuntimeError)
 ..............[writer] نص https://example.com/b رجع 4 حرف — محاولة تانية من متصفح
 [writer] المتصفح رجّع 0 حرف من https://example.com/b
@@ -99,9 +103,9 @@ NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 ..{"request_id": "NR-20261228-0005", "dropped": true, "reason": "مصادر ناقصة (مادة خام): نصوص المصادر 0 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."}
 .....بلغ الحد اليومي لنشر الأخبار؛ ستُحفظ البيانات الحالية حتى اليوم التالي.
 ...........[RSS] FAILED | اختبار | error=TimeoutError
-...........................FAI summarization is disabled; using safe RSS excerpts.
+.............................AI summarization is disabled; using safe RSS excerpts.
 [prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
-[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T12:18:32.335277Z
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T13:11:06.097685Z
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 No new RSS items; the existing news data is unchanged.
@@ -200,27 +204,45 @@ No new RSS items; the existing news data is unchanged.
 ............[writer] ورقة الحقائق فيها 8 حقيقة بس، هنكتب من المصادر مباشرة
 [writer] فحص تكرار الأقسام ما اشتغلش (IndexError)
 {"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 504}
-F..............
+...............
 ======================================================================
-FAIL: test_the_year_is_normalised_and_the_date_stays (test_writer_dates.DateStaysArabicTests.test_the_year_is_normalised_and_the_date_stays)
+FAIL: test_card_failure_blocks_publication (test_illustrator_sources.LocalFallbackTests.test_card_failure_blocks_publication)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_writer_dates.py", line 31, in test_the_year_is_normalised_and_the_date_stays
-    self.assertIn("2026", fixed)
-AssertionError: '2026' not found in 'أعلن نادي القادسية يوم الإثنين الثامن من ديسمبر لعام ألفين و6 و20 عن وفاة زوجة مهاجمه.'
+  File "/home/runner/work/-/-/tests/test_illustrator_sources.py", line 84, in test_card_failure_blocks_publication
+    with self.assertRaises(common.RobotError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RobotError not raised
 
 ======================================================================
-FAIL: test_handler_writes_digits_not_words (test_written_number_teens.WriterDigitsTests.test_handler_writes_digits_not_words)
+FAIL: test_draw_returns_a_title_card_when_commons_has_nothing (test_illustrator_sources.LocalFallbackTests.test_draw_returns_a_title_card_when_commons_has_nothing)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_written_number_teens.py", line 102, in test_handler_writes_digits_not_words
-    self.assertIn("18 متهماً", html)
-AssertionError: '18 متهماً' not found in '<h2 dir="rtl">الحقائق</h2><p dir="rtl">وحسب القرار، سيُحاكم ثمانية عشر متهماً، بينما حُدد السابع من فبراير موعداً للجلسة القادمة.</p><p dir="rtl">تفصيل00 عن الخبر ومعلومة إضافية تفصيل01 عن الخبر ومعلومة إضافية تفصيل02 عن الخبر ومعلومة إضافية تفصيل03 عن الخبر ومعلومة إضافية تفصيل04 عن الخبر ومعلومة إضافية تفصيل05 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل10 عن الخبر ومعلومة إضافية تفصيل11 عن الخبر ومعلومة إضافية تفصيل12 عن الخبر ومعلومة إضافية تفصيل13 عن الخبر ومعلومة إضافية تفصيل14 عن الخبر ومعلومة إضافية تفصيل15 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل20 عن الخبر ومعلومة إضافية تفصيل21 عن الخبر ومعلومة إضافية تفصيل22 عن الخبر ومعلومة إضافية تفصيل23 عن الخبر ومعلومة إضافية تفصيل24 عن الخبر ومعلومة إضافية تفصيل25 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل30 عن الخبر ومعلومة إضافية تفصيل31 عن الخبر ومعلومة إضافية تفصيل32 عن الخبر ومعلومة إضافية تفصيل33 عن الخبر ومعلومة إضافية تفصيل34 عن الخبر ومعلومة إضافية تفصيل35 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل40 عن الخبر ومعلومة إضافية تفصيل41 عن الخبر ومعلومة إضافية تفصيل42 عن الخبر ومعلومة إضافية تفصيل43 عن الخبر ومعلومة إضافية تفصيل44 عن الخبر ومعلومة إضافية تفصيل45 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل50 عن الخبر ومعلومة إضافية تفصيل51 عن الخبر ومعلومة إضافية تفصيل52 عن الخبر ومعلومة إضافية تفصيل53 عن الخبر ومعلومة إضافية تفصيل54 عن الخبر ومعلومة إضافية تفصيل55 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل60 عن الخبر ومعلومة إضافية تفصيل61 عن الخبر ومعلومة إضافية تفصيل62 عن الخبر ومعلومة إضافية تفصيل63 عن الخبر ومعلومة إضافية تفصيل64 عن الخبر ومعلومة إضافية تفصيل65 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل70 عن الخبر ومعلومة إضافية تفصيل71 عن الخبر ومعلومة إضافية تفصيل72 عن الخبر ومعلومة إضافية تفصيل73 عن الخبر ومعلومة إضافية تفصيل74 عن الخبر ومعلومة إضافية تفصيل75 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل80 عن الخبر ومعلومة إضافية تفصيل81 عن الخبر ومعلومة إضافية تفصيل82 عن الخبر ومعلومة إضافية تفصيل83 عن الخبر ومعلومة إضافية تفصيل84 عن الخبر ومعلومة إضافية تفصيل85 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل90 عن الخبر ومعلومة إضافية تفصيل91 عن الخبر ومعلومة إضافية تفصيل92 عن الخبر ومعلومة إضافية تفصيل93 عن الخبر ومعلومة إضافية تفصيل94 عن الخبر ومعلومة إضافية تفصيل95 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل100 عن الخبر ومعلومة إضافية تفصيل101 عن الخبر ومعلومة إضافية تفصيل102 عن الخبر ومعلومة إضافية تفصيل103 عن الخبر ومعلومة إضافية تفصيل104 عن الخبر ومعلومة إضافية تفصيل105 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل110 عن الخبر ومعلومة إضافية تفصيل111 عن الخبر ومعلومة إضافية تفصيل112 عن الخبر ومعلومة إضافية تفصيل113 عن الخبر ومعلومة إضافية تفصيل114 عن الخبر ومعلومة إضافية تفصيل115 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل120 عن الخبر ومعلومة إضافية تفصيل121 عن الخبر ومعلومة إضافية تفصيل122 عن الخبر ومعلومة إضافية تفصيل123 عن الخبر ومعلومة إضافية تفصيل124 عن الخبر ومعلومة إضافية تفصيل125 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل130 عن الخبر ومعلومة إضافية تفصيل131 عن الخبر ومعلومة إضافية تفصيل132 عن الخبر ومعلومة إضافية تفصيل133 عن الخبر ومعلومة إضافية تفصيل134 عن الخبر ومعلومة إضافية تفصيل135 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل140 عن الخبر ومعلومة إضافية تفصيل141 عن الخبر ومعلومة إضافية تفصيل142 عن الخبر ومعلومة إضافية تفصيل143 عن الخبر ومعلومة إضافية تفصيل144 عن الخبر ومعلومة إضافية تفصيل145 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل150 عن الخبر ومعلومة إضافية تفصيل151 عن الخبر ومعلومة إضافية تفصيل152 عن الخبر ومعلومة إضافية تفصيل153 عن الخبر ومعلومة إضافية تفصيل154 عن الخبر ومعلومة إضافية تفصيل155 عن الخبر ومعلومة إضافية</p><h2 dir="rtl">الحقائق</h2><h2 dir="rtl">الخلفية</h2><h2 dir="rtl">ليه يهمك</h2><h2 dir="rtl">اللي بعده</h2><h2 dir="rtl">قراءة غرفة الأخبار</h2>\n<p dir="rtl" class="src-line"><small>المصدر: <a href="https://a.example/1" rel="nofollow noopener">أ</a> · <a href="https://b.example/2" rel="nofollow noopener">ب</a></small></p>'
+  File "/home/runner/work/-/-/tests/test_illustrator_sources.py", line 69, in test_draw_returns_a_title_card_when_commons_has_nothing
+    self.assertEqual(kind, "jpg")
+AssertionError: None != 'jpg'
+
+======================================================================
+FAIL: test_illustrator_writes_the_shared_ours_name (test_image_rights.SharedNameTests.test_illustrator_writes_the_shared_ours_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/-/-/tests/test_image_rights.py", line 56, in test_illustrator_writes_the_shared_ours_name
+    self.assertIn(meta["rights"], common.RIGHTS_OURS)
+AssertionError: 'none' not found in ('ai_generated', 'generated_local')
+
+======================================================================
+FAIL: test_source_image_is_not_used_by_default (test_source_images.SourceImageTests.test_source_image_is_not_used_by_default)
+صورة الناشر مش ترخيص: مش بتاخد مكان الكارت من غير موافقة صريحة.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/-/-/tests/test_source_images.py", line 75, in test_source_image_is_not_used_by_default
+    self.assertIn(meta["rights"], common.RIGHTS_OURS)
+AssertionError: 'none' not found in ('ai_generated', 'generated_local')
 
 ----------------------------------------------------------------------
-Ran 444 tests in 12.515s
+Ran 459 tests in 28.538s
 
-FAILED (failures=2)
+FAILED (failures=4)
 
 ### assets present in the checkout
 assets/app-icon-192.png

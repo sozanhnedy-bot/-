@@ -564,18 +564,11 @@ def draw(prompt: str, seed: int, title: str = "", category: str = "",
                 "page": candidate["page"], "licence": candidate["licence"],
                 "artist": candidate["artist"],
             }
-    try:
-        payload = draw_title_card(title, category)
-    except Exception as exc:  # noqa: BLE001 - مفيش صورة = مفيش نشر
-        raise common.RobotError(
-            f"تعذّر توليد كارت العنوان ({type(exc).__name__}: {str(exc)[:160]})، "
-            "والخبر ما ينشرش من غير صورة.", target_stage=common.STAGE_ILLUSTRATOR) from exc
-    caption = "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر."
-    # rights لازم تكون قيمة واحدة، مش tuple: المحرر بيفحص `rights in common.RIGHTS_OURS`،
-    # وtuple جواها كان بيرفض كل كارت (٣٠ ديسمبر: NR-20261230-0002، مقال ٦٠٢ كلمة وقف
-    # على «الصورة مش من إنتاجنا»).
-    return payload, "jpg", {"caption": caption, "credit": "الصورة: تصميم الموقع",
-                            "rights": common.RIGHTS_LOCAL_FALLBACK}
+    # مفيش كارت عنوان في مسار الغلاف: صاحب الموقع رفض الكارت كصورة مقال مرتين،
+    # والكارت كان بيوصل للصفحة لأنه كان في المسار نفسه مش استثناء. الغلاف دلوقتي:
+    # صورة حقيقية، أو لا شيء (٣٠ ديسمبر).
+    return None, None, {"rights": "none",
+                        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز"}
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -597,6 +590,17 @@ def handler(queue: dict, item: dict | None) -> None:
                                sources=topic.get("sources") or [],
                                allow_source=bool(item.get("approved_source_image")),
                                keywords=article.get("keywords_en") or [])
+    if payload is None:
+        # مفيش غلاف: البند بينشر نص، والسبب بيتسجل عشان يبان في الطابور بعدين.
+        item["image"] = {"path": None, "url": None, "rights": "none",
+                         "reason": meta.get("reason") or "مفيش صورة حقيقية ولا مطابقة كومنز",
+                         "alt": article["title"][:180], "generated_at": common.iso()}
+        common.advance(item, "illustrator", common.STAGE_EDITOR,
+                       "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.")
+        common.save_queue(queue)
+        print(json.dumps({"request_id": item["request_id"], "image": None,
+                          "reason": item["image"]["reason"]}, ensure_ascii=False), flush=True)
+        return
     try:
         payload = tidy_image(payload)
         kind = "jpg"
