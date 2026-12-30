@@ -2959,6 +2959,32 @@ public final class EditorActivity extends Activity {
         return text;
     }
 
+    /** True when the picture carries a mark in a corner: a stamp, a logo, a burned-in URL. */
+    private boolean pictureMarked(java.io.File picture) {
+        if (picture == null || !picture.isFile()) return false;
+        try {
+            android.graphics.BitmapFactory.Options options =
+                    new android.graphics.BitmapFactory.Options();
+            options.inSampleSize = 2;
+            android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(
+                    picture.getAbsolutePath(), options);
+            if (bitmap == null) return false;
+            int w = bitmap.getWidth();
+            int h = bitmap.getHeight();
+            int[] px = new int[w * h];
+            bitmap.getPixels(px, 0, w, 0, 0, w, h);
+            bitmap.recycle();
+            boolean marked = PictureGate.marked(px, w, h);
+            android.util.Log.i("WorldNewsEditor", "picture gate: " + picture.getName() + " "
+                    + w + "x" + h + " marked=" + marked);
+            return marked;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "picture gate failed: "
+                    + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            return false;
+        }
+    }
+
     /** One agent call, run where the app can do it: the editor, the image service, the renderer. */
     private void runTool(ChatAgent.Call call) {
         String name = call.getName() == null ? "" : call.getName();
@@ -7395,7 +7421,18 @@ public final class EditorActivity extends Activity {
             String subjectEnglish = "";
             java.util.List<String> subjectTokens = new java.util.ArrayList<>();
             try {
-                subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), lastOrderText);
+                String videoTopic = "";
+                for (VideoScene scene : scenes) {
+                    String words = scene.headline == null ? "" : scene.headline.trim();
+                    if (words.isEmpty() && scene.caption != null) words = scene.caption.trim();
+                    if (!words.isEmpty()) {
+                        videoTopic = words;
+                        break;
+                    }
+                }
+                if (videoTopic.isEmpty()) videoTopic = planWords.toString();
+                android.util.Log.i("WorldNewsEditor", "video order: archive topic="" + videoTopic + """);
+                subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), videoTopic);
                 for (String word : subjectEnglish.toLowerCase(java.util.Locale.ROOT).split("[^a-z]+")) {
                     // Only linking words are dropped: a subject word like «sea» is exactly what the
                     // picture's title has to carry, so dropping it made «Red banner» pass as the sea.
@@ -7421,9 +7458,22 @@ public final class EditorActivity extends Activity {
                 // A scene from the local plan has no English prompt, so the worker is not asked at
                 // all: it is drawn here straight away.
                 boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");
-                for (int attempt = 1; attempt <= 2 && !got && !drawHere; attempt++) {
+                // A harness run can send every scene to the archive, so the subject check, the
+                // titles and the corner gate are proved on real archive pictures.
+                java.io.File harnessRoot = getExternalFilesDir(null);
+                final boolean archiveOnly = new java.io.File(
+                        harnessRoot == null ? new java.io.File("/tmp") : harnessRoot,
+                        "harness-archive.txt").isFile();
+                for (int attempt = 1; attempt <= 2 && !got && !drawHere && !archiveOnly; attempt++) {
                     try {
-                        images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
+                        java.io.File workerPicture = fetchSceneImage(scenes.get(i).image);
+                        if (pictureMarked(workerPicture)) {
+                            android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                    + " refused, a mark in the corner of the picture");
+                            workerPicture.delete();
+                            throw new IllegalStateException("marked picture");
+                        }
+                        images.add(Uri.fromFile(workerPicture));
                         got = true;
                         realPhotos++;
                         imageFailure = null;
@@ -7447,7 +7497,14 @@ public final class EditorActivity extends Activity {
                     // pictures that did not match the scene, and a wrong picture is worse than a
                     // drawn clipping: when Commons has nothing, the scene is drawn, not filled.
                     String[] stock = fetchCommonsImage(query, subjectTokens);
+                    if (stock != null && pictureMarked(new java.io.File(stock[0]))) {
+                        android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                + " archive picture refused, a mark in the corner");
+                        stock = null;
+                    }
                     if (stock != null) {
+                        android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                + " archive picture accepted, credit="" + stock[1] + """);
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
                         got = true;
