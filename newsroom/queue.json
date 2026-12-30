@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:46:44Z",
+  "updated_at": "2026-12-30T10:47:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9301,14 +9301,14 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-30T10:46:44Z",
-      "state": "running",
+      "updated_at": "2026-12-30T10:47:08Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2026-12-30T10:45:33Z",
-      "last_error_ar": "المقال 333 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-30T10:49:08Z",
+      "last_error_ar": "المقال 512 كلمة وأقل من الحد 550 كلمة المطلوبة من 2293 كلمة مادة خام، وورقة الحقائق مش كافية للتمديد.",
       "topic": {
         "title": "الشركة القابضة لكهرباء مصر",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D9%85%D8%B9-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%87%D8%A7/7672946",
@@ -9374,66 +9374,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T10:47:08Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 512 كلمة وأقل من الحد 550 كلمة المطلوبة من 2293 كلمة مادة خام، وورقة الحقائق مش كافية للتمديد. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T10:46:44Z",
+      "started_at": "2026-12-30T10:46:46Z",
       "rejection": {
         "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "signature": "المقال # كلمه واقل من الحد # كلمه المطلوبه من # كلمه ماده خام وورقه الحقايق مش كافيه للتمد",
         "count": 1
       }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:59:18Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0001 في 28 ثانية (كود 1).",
-      "request_id": "NR-20261230-0001"
-    },
-    {
-      "at": "2026-12-30T03:59:19Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0002 (المرحلة writer).",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T03:59:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T03:59:41Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T03:59:49Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 550 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T03:59:53Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى 550 كلمة بشكل موضوعي ودون تكرار أو حشو غير مب",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T03:59:53Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0002 في 31 ثانية (كود 1).",
-      "request_id": "NR-20261230-0002"
-    },
     {
       "at": "2026-12-30T03:59:55Z",
       "robot": "writer",
@@ -10766,6 +10723,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:46:54Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:47:06Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:47:07Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:47:07Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:47:07Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 512 كلمة والمطلوب 550 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:47:07Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي دون تكرار أو حشو غير ",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T10:47:08Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0009 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
     }
   ]
