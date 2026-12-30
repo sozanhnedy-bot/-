@@ -1,7 +1,3 @@
-> Task :app:configureCMakeDebug[arm64-v8a]
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2605: error: unclosed string literal
-/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2607: error: unclosed string literal
+e: file:///home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/ChatAgent.kt:130:80 Expression 'length' of type 'Int' cannot be invoked as a function. Function 'invoke()' is not found.
 FAILURE: Build failed with an exception.
-Execution failed for task ':app:compileDebugJavaWithJavac'.
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2605: error: unclosed string literal
-  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2607: error: unclosed string literal
+Execution failed for task ':app:compileDebugKotlin'.
