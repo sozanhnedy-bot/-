@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:49:37Z",
+  "updated_at": "2026-12-30T21:49:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10424,7 +10424,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "created_at": "2026-12-30T15:48:36Z",
       "events": [
@@ -10607,25 +10607,31 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T21:49:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 3: إعادة بعد 120 ثانية)"
         }
       ],
       "gates": {
-        "other": 1,
+        "other": 2,
         "length": 1
       },
       "image": null,
-      "last_error_ar": "المقال 157 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": "2026-12-30T21:48:07Z",
+      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi",
+      "next_attempt_at": "2026-12-30T21:51:47Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "signature": "عطل غير متوقع في writer ratelimiterror error code # error code # message you exceeded your",
         "count": 1
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-30T21:49:37Z",
-      "state": "running",
+      "started_at": "2026-12-30T21:49:40Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10660,7 +10666,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-30T21:49:37Z"
+      "updated_at": "2026-12-30T21:49:47Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -11069,13 +11075,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T20:34:11Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0016"
-    },
     {
       "at": "2026-12-30T20:34:15Z",
       "robot": "writer",
@@ -12435,6 +12434,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T21:49:47Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0014 في 7 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
     }
   ]
