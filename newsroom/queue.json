@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:06:12Z",
+  "updated_at": "2026-12-30T20:06:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,13 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T16:11:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0015"
-    },
-    {
       "at": "2026-12-30T16:11:59Z",
       "robot": "writer",
       "status": "sections",
@@ -11854,6 +11847,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «aston villa vs liverpool» اترمى."
+    },
+    {
+      "at": "2026-12-30T20:06:14Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 3 ثانية (كود 0)."
     }
   ]
 }
