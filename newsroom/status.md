@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-29T23:13+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html
-تحتاج مراجعة: 3 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 3 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 27 من 30 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-30T02:01:38Z
+آخر تحديث: 2026-12-30T02:21:43Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 7 · needs_review: 2
+queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 7 · needs_review: 2
 اترمى لنقص مصادر: 7
 محتاج مراجعة بشرية (رفض متكرر): 2
-إجمالي الشغلانات: 40 · منشورة: 30
+إجمالي الشغلانات: 41 · منشورة: 30
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261227-0007 | done | done | النصر ضد الوصل (#1) | النصر يستعد لمواجهة الوصل الآسيوية بقائمة بديلة وسط انتقادات حادة لموع | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_597.html | مقبولة | — |
 | NR-20261227-0008 | done | done | تشيلسي (#1) | تشيلسي يواجه كوفنتري سيتي في الدوري الإنجليزي وسط طموحات لتحسين المراك | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_851.html | مقبولة | — |
 | NR-20261227-0009 | done | done | يورو (#1) | تراجع سعر اليورو أمام الجنيه بمنتصف تعاملات الأحد في البنوك المصرية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_616.html | — | — |
 | NR-20261227-0010 | done | done | الأهرام ضد الزمالك (#2) | الزمالك يتحدى بيراميدز في قمة الدوري المصري وعيون الأهلي على مواجهة ال | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_508.html | مقبولة | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insuff
 | NR-20261230-0001 | needs_review | writer | بوسي (#5) | بوسي | — | — | المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
 | NR-20261230-0002 | needs_review | writer | بيزيرا (#6) | بيزيرا | — | — | المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
 | NR-20261230-0003 | dropped_insufficient_sources | done | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد  |
+| NR-20261230-0004 | queued | writer | متى اذان الفجر (#1) | متى اذان الفجر | — | — | المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. |
 
 ## محتاج مراجعة
 

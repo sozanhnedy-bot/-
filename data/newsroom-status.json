@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T02:01:38Z",
+  "generated_at": "2026-12-30T02:21:43Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0001 needs_review: المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة ب · NR-20261230-0002 needs_review: المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة ب · 3 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 7,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 30,
@@ -727,6 +727,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد الأدنى للطول المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص."
+    },
+    {
+      "request_id": "NR-20261230-0004",
+      "state": "queued",
+      "stage": "writer",
+      "title": "متى اذان الفجر",
+      "trend": {
+        "title": "متى اذان الفجر",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "20000+",
+        "appeared_at": "2026-12-30T02:00:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب."
     }
   ]
 }
