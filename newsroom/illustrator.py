@@ -484,8 +484,11 @@ def draw(prompt: str, seed: int, title: str = "", category: str = "",
             f"تعذّر توليد كارت العنوان ({type(exc).__name__}: {str(exc)[:160]})، "
             "والخبر ما ينشرش من غير صورة.", target_stage=common.STAGE_ILLUSTRATOR) from exc
     caption = "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر."
+    # rights لازم تكون قيمة واحدة، مش tuple: المحرر بيفحص `rights in common.RIGHTS_OURS`،
+    # وtuple جواها كان بيرفض كل كارت (٣٠ ديسمبر: NR-20261230-0002، مقال ٦٠٢ كلمة وقف
+    # على «الصورة مش من إنتاجنا»).
     return payload, "jpg", {"caption": caption, "credit": "الصورة: تصميم الموقع",
-                            "rights": common.RIGHTS_OURS}
+                            "rights": common.RIGHTS_LOCAL_FALLBACK}
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -520,7 +523,7 @@ def handler(queue: dict, item: dict | None) -> None:
         stem = "commons"
     elif rights == common.RIGHTS_SOURCE:
         stem = "source"
-    elif rights == common.RIGHTS_OURS:
+    elif rights in common.RIGHTS_OURS:
         stem = "card"
     else:
         stem = "gen"
@@ -551,7 +554,7 @@ def handler(queue: dict, item: dict | None) -> None:
     }
     common.advance(item, "illustrator", common.STAGE_EDITOR,
                    (f"غلاف المقال: كارت عنوان ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT}) "
-                    "بعنوان الخبر نفسه." if rights == common.RIGHTS_OURS else
+                    "بعنوان الخبر نفسه." if rights in common.RIGHTS_OURS else
                     f"غلاف المقال: صورة من {meta.get('source_name')} ({len(payload) // 1024} كيلوبايت)."
                     if rights == common.RIGHTS_SOURCE else
                     f"الرسّام جهّز صورة الغلاف ({len(payload) // 1024} كيلوبايت، كادر {WIDTH}x{HEIGHT})."))

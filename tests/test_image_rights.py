@@ -53,7 +53,7 @@ class SharedNameTests(unittest.TestCase):
         illustrator.find_commons_image = lambda *a, **k: None
         try:
             payload, kind, meta = illustrator.draw("مشهد", 7, "عنوان الخبر للاختبار", "arab")
-            self.assertEqual(meta["rights"], common.RIGHTS_OURS)
+            self.assertIn(meta["rights"], common.RIGHTS_OURS)
             self.assertTrue(payload)
         finally:
             illustrator.find_commons_image = original_commons

@@ -61,7 +61,7 @@ class LocalFallbackTests(unittest.TestCase):
         with mock.patch.object(illustrator, "find_commons_image", return_value=None):
             payload, kind, meta = illustrator.draw("prompt", 3, "عنوان الخبر للاختبار", "egypt")
         self.assertEqual(kind, "jpg")
-        self.assertEqual(meta["rights"], common.RIGHTS_OURS)
+        self.assertIn(meta["rights"], common.RIGHTS_OURS)
         self.assertIn("كارت", meta["caption"])
         image = Image.open(io.BytesIO(payload))
         self.assertEqual(image.size, (illustrator.WIDTH, illustrator.HEIGHT))

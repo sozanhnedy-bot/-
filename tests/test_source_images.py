@@ -72,7 +72,7 @@ class SourceImageTests(unittest.TestCase):
              mock.patch.object(illustrator, "find_commons_image", return_value=None):
             _, _, meta = illustrator.draw("p", 1, "عنوان", "world", sources=[self._source()])
         fetch.assert_not_called()
-        self.assertEqual(meta["rights"], common.RIGHTS_OURS)
+        self.assertIn(meta["rights"], common.RIGHTS_OURS)
 
     def test_source_image_is_used_only_when_approved(self):
         with mock.patch.object(illustrator, "fetch_source_image",
