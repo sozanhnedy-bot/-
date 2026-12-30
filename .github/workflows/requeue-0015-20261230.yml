@@ -1,0 +1,60 @@
+name: Requeue 0015 30 Dec
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: requeue-0015
+  cancel-in-progress: false
+
+jobs:
+  requeue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Put the two formatting-blocked items back in the queue
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          cat > /tmp/requeue.py <<'PYRQ'
+          import json, datetime
+          path = "newsroom/queue.json"
+          queue = json.load(open(path, encoding="utf-8"))
+          assert queue.get("schema_version") == 1, "طابور مش حقيقي"
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          touched = []
+          for item in queue["items"]:
+              if item["request_id"] not in ("NR-20261230-0015",):
+                  continue
+              item["state"] = "queued"
+              item["stage"] = "writer"
+              item["attempts"] = {}
+              item["gates"] = {}
+              item["next_attempt_at"] = None
+              item["last_error_ar"] = None
+              item["rejection"] = None
+              item["updated_at"] = now
+              item["events"].append({"at": now, "robot": "writer", "state": "queued",
+                                     "reason_ar": "أُعيد للطابور بأمر المشغّل: البند اتقفل على تكرار أقسام، وبريف المقدمة اتغيّر عشان ما يطلبش ملخص للأقسام."})
+              touched.append(item["request_id"])
+          assert touched, "مفيش بند اتغيّر"
+          queue["updated_at"] = now
+          with open(path, "w", encoding="utf-8") as fh:
+              json.dump(queue, fh, ensure_ascii=False, indent=2)
+              fh.write("\n")
+          print("requeued", touched)
+          PYRQ
+          for attempt in 1 2 3 4 5 6; do
+            git pull --rebase --autostash origin main || true
+            python /tmp/requeue.py
+            git add newsroom/queue.json
+            git commit -m "newsroom: إعادة 0015 للطابور بعد تغيير بريف المقدمة" || echo "nothing to commit"
+            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 5
+          done
+          echo "push failed"; exit 1
