@@ -1,0 +1,30 @@
+name: Remove leftover copies
+
+on:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/cleanup-junk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out skills-auto
+        uses: actions/checkout@v4
+        with:
+          ref: skills-auto
+      - name: Remove leftover copies
+        run: |
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          git rm -f -- "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity (2).java" || true
+          git rm -f -- ".upload/EditorActivity.java" || true
+          git rm -f -- ".upload/HarnessDoor.java" || true
+          git rm -f -- ".upload/chat-thread6.yml" || true
+          git commit -m "Remove leftover copies of the app files" || echo "nothing to commit"
+          git push origin HEAD:skills-auto
