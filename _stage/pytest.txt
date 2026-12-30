@@ -67,15 +67,15 @@ NR-20261228-0005 · blocked · writer ·
 ......................................[editor] تعذّر قراءة فيد المدونة: OSError
 .............................[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
 .[illustrator] صورة كومنز مقبولة:  (سنة ؟)
-....FF.......F.........[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
+.....................[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
 ......Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
 ....Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
-............................Wrote 26 blog news entries to /tmp/tmpckxbe4l0/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpckxbe4l0/site
-Wrote 26 blog news entries to /tmp/tmpy0jriwkx/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpy0jriwkx/site
+............................Wrote 26 blog news entries to /tmp/tmp_bbjab9t/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmp_bbjab9t/site
+Wrote 26 blog news entries to /tmp/tmpf6wviukr/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpf6wviukr/site
 Rendered 1 internal news pages.
 Rendered 0 internal news pages.
 Social publisher is disabled; no external API calls were made.
@@ -87,14 +87,14 @@ Social publisher is disabled; no external API calls were made.
 .[publisher] قراءة المدونة: 2 بوست في 0.0ث — لقيت البوست المطابق
 .[publisher] قراءة بوستات المدونة فشلت (RuntimeError) — هنشر عادي
 .[publisher] قراءة المدونة: 1 بوست في 0.0ث — مفيش عنوان مطابق، هننشر
-..................[radar] ترندات: 1
-[radar] ترند من غير موضوع (كله عام أو رقم): 7 يناير
+...................[radar] ترندات: 1
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): 7 يناير
 ..........مفيش شغلانة بالكود NR-NOPE
 ......NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 [publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية
 ......[writer] www.mubasher.info محجوب بقرار — بنكتب من الملخص
-.........F[illustrator] صورة الخبر من المصدر (؟px)
+..........[illustrator] صورة الخبر من المصدر (؟px)
 ................[coordinator] تعذّر تحديث status.md (RuntimeError)
 ..............[writer] نص https://example.com/b رجع 4 حرف — محاولة تانية من متصفح
 [writer] المتصفح رجّع 0 حرف من https://example.com/b
@@ -105,7 +105,7 @@ NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 ...........[RSS] FAILED | اختبار | error=TimeoutError
 .............................AI summarization is disabled; using safe RSS excerpts.
 [prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
-[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T13:11:06.097685Z
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T13:35:39.022083Z
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 No new RSS items; the existing news data is unchanged.
@@ -174,75 +174,48 @@ No new RSS items; the existing news data is unchanged.
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 {"request_id": "NR-TEST-DUP", "dropped": true, "reason": "القصة منشورة على المدونة بالفعل: «الذهب يستقر قرب 3542 دولارًا ويسير نحو أسوأ عام له» — https://example/2 — فالبند اترمى قبل الكتابة بدل ما ننشر قصة مكررة."}
-..........{"request_id": "NR-TEST-EXT", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+..........{"request_id": "NR-TEST-EXT", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 486}
 ..[writer] ورقة الحقائق مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
 [writer] ورقة الحقائق مش JSON — استخرجت الحقول من النص العادي
-{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 486}
 .[writer] المقال مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
 [writer] المقال مش JSON — استخرجت الحقول من النص العادي
 [writer] تكرار الأقسام مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
 [writer] فحص تكرار الأقسام ما اشتغلش (RobotError)
-{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 609}
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 486}
 .[writer] المقال مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
-{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 486}
 .[writer] ورقة الحقائق مش كافية — إعادة الكتابة من نص المصادر الكامل
-{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 486}
 .[writer] المقال مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
 ..........[writer] تشابه في 1 جملة (جولة تصحيح 1) — أ 100%
-{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 551}
-.{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 551}
+{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 548}
+.{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 548}
 .[writer] تشابه في 1 جملة (جولة تصحيح 1) — أ 100%
 [writer] تشابه في 1 جملة (جولة تصحيح 2) — أ 100%
 [writer] تشابه في 1 جملة (جولة تصحيح 3) — أ 100%
-.{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 551}
-....................{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
+.{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 548}
+...................F{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
 .{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
 .[writer] ورقة الحقائق مش كافية — إعادة الكتابة من نص المصادر الكامل
-.{"request_id": "NR-TEST-SEC", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 609}
+.{"request_id": "NR-TEST-SEC", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 506}
 ...[writer] قسم فيه حشو: المقال فيه تكرار: 97% من جمله مكررة (الحد 10%) — ده حشو للوصول للطول، والمادة مش كافية لخبر حقيقي.
 ......[writer] فحص تكرار الأقسام ما اشتغلش (RuntimeError)
 ............[writer] ورقة الحقائق فيها 8 حقيقة بس، هنكتب من المصادر مباشرة
-[writer] فحص تكرار الأقسام ما اشتغلش (IndexError)
-{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 504}
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 501}
 ...............
 ======================================================================
-FAIL: test_card_failure_blocks_publication (test_illustrator_sources.LocalFallbackTests.test_card_failure_blocks_publication)
+FAIL: test_prompt_formats_without_key_error (test_writer_prompt.WriterPromptTests.test_prompt_formats_without_key_error)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_illustrator_sources.py", line 84, in test_card_failure_blocks_publication
-    with self.assertRaises(common.RobotError):
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: RobotError not raised
-
-======================================================================
-FAIL: test_draw_returns_a_title_card_when_commons_has_nothing (test_illustrator_sources.LocalFallbackTests.test_draw_returns_a_title_card_when_commons_has_nothing)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_illustrator_sources.py", line 69, in test_draw_returns_a_title_card_when_commons_has_nothing
-    self.assertEqual(kind, "jpg")
-AssertionError: None != 'jpg'
-
-======================================================================
-FAIL: test_illustrator_writes_the_shared_ours_name (test_image_rights.SharedNameTests.test_illustrator_writes_the_shared_ours_name)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_image_rights.py", line 56, in test_illustrator_writes_the_shared_ours_name
-    self.assertIn(meta["rights"], common.RIGHTS_OURS)
-AssertionError: 'none' not found in ('ai_generated', 'generated_local')
-
-======================================================================
-FAIL: test_source_image_is_not_used_by_default (test_source_images.SourceImageTests.test_source_image_is_not_used_by_default)
-صورة الناشر مش ترخيص: مش بتاخد مكان الكارت من غير موافقة صريحة.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_source_images.py", line 75, in test_source_image_is_not_used_by_default
-    self.assertIn(meta["rights"], common.RIGHTS_OURS)
-AssertionError: 'none' not found in ('ai_generated', 'generated_local')
+  File "/home/runner/work/-/-/tests/test_writer_prompt.py", line 27, in test_prompt_formats_without_key_error
+    self.assertIn("قراءة غرفة الأخبار", rendered)
+AssertionError: 'قراءة غرفة الأخبار' not found in 'اكتب تقريرًا خبريًا عربيًا من ورقة الحقائق المرفقة (حقائق الخبر).\n\nقواعد ملزمة:\n1. لا تكتب أي رقم أو اسم أو اقتباس أو تاريخ غير موجود في ورقة الحقائق أو نصوص المصادر.\n2. المصدر مصدر للحقائق فقط، مش للنص. اكتب كل جملة بصياغتك أنت من الأول.\n2أ. ممنوع نسخ جملة من المصدر، وممنوع إعادة صياغة قريبة (نفس الكلمات بنفس الترتيب).\n2ب. ممنوع تاخد ٦ كلمات متتالية زي ما هي من نص المصدر. لو لقيت في جملتك ٦ كلمات ورا\n   بعض موجودة في المصدر، اكتب الجملة من الأول بتركيب تاني.\n2ب-1. ابنِ كل فقرة بترتيب مختلف عن ترتيب المصدر: ابدأ بالنتيجة أو بأهم رقم، مش بنفس\n   تسلسل المصدر. وممنوع تنقل تركيب الجملة (نفس البداية ونفس ترتيب الأجزاء) بكلمات مترادفة:\n   ده مش إعادة صياغة، ده نفس الجملة بلبس تاني.\n2ب-2. لو المصدر فيه قائمة أسماء أو أرقام أو محطات، حوّلها لجمل من تأليفك أو سطر واحد\n   مختصر بأسلوبك، مش نسخة من القائمة.\n2ب-3. قبل ما تسلّم، راجع كل جملة لوحدها: لو حسّيت إنها ممكن تكون في المصدر بنفس الترتيب،\n   أعد كتابتها بتركيب مختلف قبل التسليم.\n2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.\n2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.\n2هـ. التواريخ والأيام تفضل عربي زي المصدر («الإثنين الثامن من ديسمبر»)، وممنوع تخلط\n   كلام عربي برقم لاتيني في نفس التركيب («الثامن و20»). الأرقام العادية زي ما هي في\n   ورقة الحقائق.\n3. الهيكل إلزامي بهذا الترتيب:\n   - مقدمة: ٣ إلى ٤ جمل من غير عنوان، تقول إيه اللي حصل ومين ومتى.\n   - <h2 dir="rtl">الحقائق</h2> ثم ٢ إلى ٣ فقرات فيها الأرقام والأسماء والتفاصيل.\n   - <h2 dir="rtl">الخلفية</h2> ثم فقرة واحدة عن السياق اللي جاي منه الخبر.\n   - <h2 dir="rtl">ليه يهمك</h2> ثم فقرة واحدة تشرح للقارئ العادي ليه الخبر ده يفرق معاه.\n   - <h2 dir="rtl">اللي بعده</h2> ثم فقرة واحدة عن المتوقع والمواعيد الجاية المذكورة في المصادر.\n4. الطول ٣٥٠ كلمة على الأقل (الحد الأقصى ٩٠٠). لو المصادر مش فيها حقائق كافية توصل\n   للطول ده، متحاولش تحشي كلام: أعد JSON فيه {"insufficient": true, "reason": "سبب\n   مختصر"} وبس، وساعتها المشرف هيوقف الشغلانة بدل ما ينشر مقال ضعيف.\n5. لا تذكر أنك ذكاء اصطناعي، ولا تكتب ملاحظات للقارئ.\n6. اختر label واحدًا فقط من هذه القائمة: مصر، رياضة. اختاره من محتوى الخبر مش من\n   كلمة عابرة: خبر سياسي أو عسكري (مطار، حدود، قوات، حكومة، اشتباك، تصعيد،\n   سفير، وزير خارجية…) مينفعش ياخد «اقتصاد» أو «رياضة» حتى لو فيه كلمة زي\n   «مطار» أو رقم مالي. السياسي/العسكري = سياسة أو عرب أو عالم.\n7. لو الطول كافي، أعد JSON بالمفاتيح التالية حصرًا:\n   title (نص)، labels (قائمة بعنصر واحد من القائمة أعلاه)، html (فقرات HTML بصيغة\n   <p dir="rtl"> و<h2 dir="rtl">)، text (نفس النص بدون وسوم)، sources (قائمة كائنات\n   فيها name و url لكل مصدر استخدمته)، keywords_en (٣ إلى ٥ كلمات إنجليزي للموضوع:\n   الشخص والمكان والحدث — «Saudi Arabia»، «Riyadh»، «Houthi missile» — مش ترجمة\n   حرفية للعنوان ومش كلمة عامة زي «news»).\n\n\n[المصدر 1] الاسم: سكاي نيوز عربية\nالرابط: https://example.com\nالنص:\n...\n'
 
 ----------------------------------------------------------------------
-Ran 459 tests in 28.538s
+Ran 458 tests in 23.163s
 
-FAILED (failures=4)
+FAILED (failures=1)
 
 ### assets present in the checkout
 assets/app-icon-192.png

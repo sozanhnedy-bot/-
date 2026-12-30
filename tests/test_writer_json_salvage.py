@@ -139,7 +139,9 @@ class JsonSalvageTests(unittest.TestCase):
 class PayloadFromTextTests(unittest.TestCase):
     def test_headings_and_paragraphs_become_html(self):
         payload = writer.payload_from_text(markdown_article())
-        self.assertTrue(payload["html"].count("<h2") >= 5)
+        # العدد من الهيكل نفسه: كل عنوان إلزامي بيتحول <h2>، والهيكل بقى ٤ بعد
+        # ما «قراءة غرفة الأخبار» اتشالت (٣٠ ديسمبر).
+        self.assertGreaterEqual(payload["html"].count("<h2"), len(writer.REQUIRED_HEADINGS))
         self.assertTrue(payload["html"].startswith('<h2 dir="rtl">الحقائق</h2>')
                         or '<p dir="rtl">' in payload["html"])
         self.assertEqual(payload["title"], "عنوان تجريبي طويل بما يكفي للفحص")
