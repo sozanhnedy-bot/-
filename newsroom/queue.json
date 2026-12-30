@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:56:51Z",
+  "updated_at": "2026-12-30T15:23:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10005,23 +10005,64 @@
         }
       ],
       "started_at": "2026-12-30T14:29:58Z"
+    },
+    {
+      "request_id": "NR-20261230-0013",
+      "created_at": "2026-12-30T15:23:46Z",
+      "updated_at": "2026-12-30T15:23:46Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "مصطفى مدبولي",
+        "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%89-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A9/7674173",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-30T15:10:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/30/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%89-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A9/7674173",
+            "summary": "رئيس الوزراء: برنامج التحول الاقتصادى نقلة نوعية وأسلوب مختلف لمواصلة الإصلاح",
+            "published_at": "2026-12-30T15:10:00Z"
+          },
+          {
+            "name": "بوابة الشروق",
+            "url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=30122026&id=9faa0892-69dd-467e-a628-0a0002c3d377",
+            "summary": "مستشار وزير التخطيط: المواطن هدف البرنامج الوطني للتحول الاقتصادي 2027-2030",
+            "published_at": "2026-12-30T15:10:00Z"
+          }
+        ],
+        "cluster_size": 2,
+        "single_source": false,
+        "source_outlets": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "مصطفى مدبولي",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-30T15:10:00Z"
+        },
+        "picked_at": "2026-12-30T15:23:46Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T15:23:46Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «مصطفى مدبولي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:10:00Z) من 2 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T08:41:28Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T08:41:28Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0005"
-    },
     {
       "at": "2026-12-30T08:41:29Z",
       "robot": "writer",
@@ -11328,6 +11369,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T15:23:40Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T15:23:46Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0013: الرادار طلب خبرًا من ترند «مصطفى مدبولي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:10:00Z) من 2 مصادر.",
+      "request_id": "NR-20261230-0013"
     }
   ]
 }
