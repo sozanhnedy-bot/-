@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:10:44Z",
+  "updated_at": "2026-12-30T18:10:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10194,8 +10194,8 @@
     {
       "request_id": "NR-20261230-0014",
       "created_at": "2026-12-30T15:48:36Z",
-      "updated_at": "2026-12-30T18:08:12Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T18:10:46Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -10311,9 +10311,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 212 كلمة وأقل من الحد 400، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-30T18:10:46Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T18:07:36Z",
+      "started_at": "2026-12-30T18:10:46Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -10501,12 +10507,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T14:55:25Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سعر الدولار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-30T14:55:25Z",
       "robot": "radar",
@@ -11840,6 +11840,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 56 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:10:46Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
