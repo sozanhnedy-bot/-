@@ -439,7 +439,7 @@ EXTEND_PROMPT = """المقال اللي تحت أقصر من الطول الم�
 
 
 def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: dict,
-                   client, model: str) -> dict | None:
+                   client, model: str, why: dict | None = None) -> dict | None:
     """ممر تمديد واحد: يوسّع المقال بالتفاصيل اللي في ورقة الحقائق بس.
 
     الحادثة (٣٠ ديسمبر): الكاتب بيكتب ٣٤٣–٤٦٠ كلمة مهما اتطلب منه، والحد المطلوب
@@ -448,6 +448,8 @@ def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: di
     """
     facts = [str(fact).strip() for fact in (fact_sheet or {}).get("facts") or [] if str(fact).strip()]
     if not facts:
+        if why is not None:
+            why["reason"] = "مفيش حقائق في الورقة"
         return None
     prompt = EXTEND_PROMPT.format(target=MAX_MATERIAL_WORDS,
                                   headings=" · ".join(REQUIRED_HEADINGS),
@@ -458,11 +460,21 @@ def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: di
                                 queue=queue, item=item, label="التمديد")
     except Exception as exc:  # noqa: BLE001 - التمديد مساعد: فشله مايوقفش الشغلانة
         print(f"[writer] تعذّر التمديد ({type(exc).__name__})", flush=True)
+        if why is not None:
+            why["reason"] = f"استثناء {type(exc).__name__}: {str(exc)[:80]}"
         return None
-    if not isinstance(reply, dict) or reply.get("insufficient"):
+    if not isinstance(reply, dict):
+        if why is not None:
+            why["reason"] = "رد مش JSON"
+        return None
+    if reply.get("insufficient"):
+        if why is not None:
+            why["reason"] = f"الموديل رجّع insufficient: {str(reply.get('reason') or '')[:80]}"
         return None
     html = reply.get("html")
     if not isinstance(html, str) or not html.strip():
+        if why is not None:
+            why["reason"] = "رد من غير HTML"
         return None
     merged = dict(payload)
     merged["html"] = html
@@ -751,6 +763,125 @@ def enforce_originality(article: dict, item: dict, queue: dict | None, client, m
     return article
 
 
+# ---- الكتابة على أقسام ----
+# الموديل بيقفل على ~٣٥٠–٤٠٠ كلمة لما يكتب المقال مرة واحدة، مهما كانت ورقة الحقائق
+# غنية (٣٠ ديسمبر: ٩ ثم ١٥ ثم ١٩ حقيقة، والناتج ٣٣٥–٤١١ كلمة في كل مرة). فبنكتب كل
+# قسم بنداء لوحده على حقائق الورقة، والمجموع بيطلع خبر حقيقي مش مقال ممدود.
+SECTION_TARGET_WORDS = 120
+SECTION_PLAN = (
+    ("", "المقدمة: ٣ إلى ٤ جمل تقول إيه اللي حصل، مين، ومتى. بدون أي عنوان."),
+    ("الحقائق", "الحقائق الأساسية: الأرقام والأسماء والتفاصيل اللي في ورقة الحقائق."),
+    ("الخلفية", "الخلفية: السياق اللي جاي منه الخبر حسب الورقة."),
+    ("ليه يهمك", "ليه الخبر يفرق مع القارئ العادي، من غير أي معلومة جديدة."),
+    ("اللي بعده", "اللي بعده: المتوقع والمواعيد الجاية المذكورة في الورقة بس."),
+    (ORIGINAL_HEADING, "قراءة تحليلية بصياغتك أنت، من غير أي واقعة أو رقم جديد."),
+)
+
+SECTION_PROMPT = """تكتب قسمًا واحدًا من تقرير خبري عربي.
+
+القسم المطلوب: {brief}
+الطول المطلوب: {target} كلمة (مايقلّش عن {low}).
+قواعد ملزمة:
+- من ورقة الحقائق اللي تحت بس. ممنوع رقم أو اسم أو اقتباس أو تاريخ مش موجود فيها.
+- ممنوع تكرار فكرة أو جملة، وممنوع إعادة صياغة العنوان.
+- لو الحقائق المتاحة مش كفاية للقسم ده، ارجّع {{"insufficient": true, "reason": "سبب مختصر"}}
+  بدل ما تتمطّ.
+- اكتب فقرات HTML بصيغة <p dir="rtl">…</p> بدون أي عنوان جوه الرد.
+- صياغتك أنت: ممنوع نسخ ٦ كلمات متتالية من أي نص مصدر.
+
+ورقة الحقائق:
+{facts}
+
+أعد JSON بالمفاتيح: html (فقرات القسم)، text (نفس النص بدون وسوم)."""
+
+TITLE_PROMPT = """اكتب عنوان تقرير خبري عربي من ورقة الحقائق دي، واختار الليبل.
+
+قواعد:
+- العنوان من ٢٥ إلى ٩٠ حرفًا، خبري مباشر، ومينفعش يكون نسخة من عنوان مصدر.
+- الليبل واحد بس من: {labels}.
+
+ورقة الحقائق:
+{facts}
+
+أعد JSON بالمفاتيح: title (نص)، labels (قائمة بعنصر واحد)."""
+
+
+def write_section(client, model: str, facts_block: str, brief: str, queue: dict,
+                  item: dict) -> str | None:
+    """قسم واحد. None معناها إن القسم مش مسنود بحقائق كفاية أو طلع حشو."""
+    prompt = SECTION_PROMPT.format(brief=brief, target=SECTION_TARGET_WORDS,
+                                   low=SECTION_TARGET_WORDS - 20, facts=facts_block)
+    try:
+        reply = call_model_json(client, model, prompt, temperature=0.45, max_tokens=2000,
+                                queue=queue, item=item, label="قسم")
+    except Exception as exc:  # noqa: BLE001 - فشل قسم = البند يترفض برسالة واضحة
+        print(f"[writer] تعذّر كتابة قسم ({type(exc).__name__})", flush=True)
+        return None
+    if not isinstance(reply, dict) or reply.get("insufficient"):
+        return None
+    html = reply.get("html")
+    if not isinstance(html, str) or not html.strip():
+        return None
+    try:
+        check_padding("", common.strip_tags(html))
+    except common.RobotError as exc:
+        print(f"[writer] قسم فيه حشو: {exc}", flush=True)
+        return None
+    return html.strip()
+
+
+def write_title(client, model: str, facts_block: str, topic: dict, queue: dict,
+                item: dict) -> tuple[str, list[str]]:
+    """عنوان وليبل من الورقة. لو فشل، نرجع لعنوان الموضوع نفسه."""
+    fallback = " ".join(str((topic.get("sources") or [{}])[0].get("summary")
+                            or topic.get("title") or "").split())
+    if len(fallback) < 15:
+        fallback = " ".join(str(topic.get("title") or fallback).split())
+    labels = [DEFAULT_LABEL]
+    try:
+        reply = call_model_json(client, model,
+                                TITLE_PROMPT.format(labels="، ".join(LABELS), facts=facts_block),
+                                temperature=0.3, max_tokens=400, queue=queue, item=item,
+                                label="العنوان")
+    except Exception:  # noqa: BLE001 - العنوان مساعد
+        reply = None
+    title = str((reply or {}).get("title") or "").strip() or fallback
+    chosen = [label for label in ((reply or {}).get("labels") or []) if label in LABELS]
+    if chosen:
+        labels = chosen[:1]
+    else:
+        from_category = category_label(topic)
+        if from_category:
+            labels = [from_category]
+    return title[:160], labels
+
+
+def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
+                      item: dict) -> dict | None:
+    """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ."""
+    facts_block = writing_sources(fact_sheet, topic.get("sources") or [])
+    parts = []
+    for heading, brief in SECTION_PLAN:
+        body = write_section(client, model, facts_block, brief, queue, item)
+        if body is None:
+            common.log_run(queue, "writer", "section_failed",
+                           f"قسم «{heading or 'المقدمة'}» ما اتكتبش: الحقائق مش كفاية "
+                           "لل قسم أو طلع حشو.", item["request_id"])
+            common.save_queue(queue)
+            return None
+        parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body}' if heading else body)
+    html = "\n".join(parts)
+    title, labels = write_title(client, model, facts_block, topic, queue, item)
+    return {
+        "title": title,
+        "labels": labels,
+        "html": html,
+        "text": common.strip_tags(html),
+        "sources": [{"name": source["name"], "url": source["url"]}
+                    for source in (topic.get("sources") or [])[:3]],
+    }
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
@@ -820,13 +951,26 @@ def handler(queue: dict, item: dict | None) -> None:
         common.save_queue(queue)
     else:
         writing_block = block
-    prompt = PROMPT.format(original_heading=ORIGINAL_HEADING,
-                           first_source=sources[0]["name"],
-                           labels="، ".join(LABELS),
-                           editor_note=editor_note,
-                           sources=writing_block)
-    payload = call_model_json(client, model, prompt, temperature=0.45, max_tokens=6000,
-                              queue=queue, item=item, label="المقال")
+    payload = None
+    # المحاولة الأولى نداء واحد (رخيص)، ولو رجعت قصيرة المحاولة اللي بعدها بتبني
+    # المقال على أقسام: ٦ نداءات، كل واحد على حقائق الورقة. كده البند اللي بيفشل
+    # بيدفع التكلفة، والبند اللي بينجح من أول مرة مايدفعهاش.
+    previous_attempts = int((item.get("attempts") or {}).get("writer", 0) or 0)
+    if fact_sheet and previous_attempts >= 1:
+        payload = write_in_sections(client, model, fact_sheet, topic, queue, item)
+        if payload is not None:
+            common.log_run(queue, "writer", "sections",
+                           f"المقال اتكتب على {len(SECTION_PLAN)} أقسام، كل قسم على حقائق "
+                           "ورقة الحقائق.", item["request_id"])
+            common.save_queue(queue)
+    if payload is None:
+        prompt = PROMPT.format(original_heading=ORIGINAL_HEADING,
+                               first_source=sources[0]["name"],
+                               labels="، ".join(LABELS),
+                               editor_note=editor_note,
+                               sources=writing_block)
+        payload = call_model_json(client, model, prompt, temperature=0.45, max_tokens=6000,
+                                  queue=queue, item=item, label="المقال")
     if isinstance(payload, dict) and payload.get("salvaged"):
         # الرد النصي غالبًا مش فيه روابط: المقال اتبنى من ورقة حقائق المصادر دي، فإسنادها صحيح.
         if not payload.get("sources"):
@@ -896,11 +1040,12 @@ def handler(queue: dict, item: dict | None) -> None:
                        f"المقال {before} كلمة والمطلوب {required} — محاولة تمديد واحدة "
                        "من ورقة الحقائق.", item["request_id"])
         common.save_queue(queue)
-        extended = extend_article(payload, fact_sheet, queue, item, client, model)
+        why: dict = {}
+        extended = extend_article(payload, fact_sheet, queue, item, client, model, why)
         if extended is None:
             common.log_run(queue, "writer", "extend_failed",
-                           "التمديد ما نفعش: ورقة الحقائق مش كفاية أو الموديل رجّع "
-                           "insufficient.", item["request_id"])
+                           "التمديد ما نفعش: " + str(why.get("reason") or "سبب غير معروف"),
+                           item["request_id"])
             common.save_queue(queue)
             raise short_error or common.RobotError(
                 f"المقال {article['word_count']} كلمة وأقل من الحد {required} كلمة المطلوبة "
