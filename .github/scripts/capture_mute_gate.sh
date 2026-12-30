@@ -136,14 +136,18 @@ if [ "${TX:-0}" != "0" ]; then
   shot mute-0b-audio.png || true
 fi
 
-# The rows sit under the timeline and below the fold: two swipes inside the panel bring them up.
-adb shell input swipe 540 1450 540 980 400 >/dev/null 2>&1 || true
+# The rows sit under the timeline and below the fold. The swipe starts inside the list, on the
+# control's own column, and is slow enough to be read as a drag rather than a tap.
+adb shell input swipe 300 1600 300 900 600 >/dev/null 2>&1 || true
 sleep 2
-adb shell input swipe 540 1450 540 980 400 >/dev/null 2>&1 || true
+adb shell input swipe 300 1600 300 900 600 >/dev/null 2>&1 || true
 sleep 3
 dismiss_dialogs
 
 read -r CX CY <<< "$(find_center "كتم التعليق")"
+note "--- the sheet layout numbers ---"
+adb logcat -d -s WorldNewsEditor | grep -E "sheet layout" | tail -3 | tee -a "$REPORT" || true
+
 note "--- the mute control ---"
 if [ "${CX:-0}" = "0" ] || [ "${CY:-0}" = "0" ]; then
   note "::error::the mute control was not found in the dump"
