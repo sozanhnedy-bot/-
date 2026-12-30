@@ -6109,7 +6109,9 @@ public final class EditorActivity extends Activity {
                 if (!com.arthenica.ffmpegkit.ReturnCode.isSuccess(session.getReturnCode())) {
                     failure = "ffmpeg " + session.getReturnCode();
                 }
-            } catch (Exception error) {
+            } catch (Throwable error) {
+                // Error, not only Exception: a missing ffmpeg library throws UnsatisfiedLinkError,
+                // and that must cost the sample clip rather than the whole screen.
                 failure = error.getClass().getSimpleName();
             }
             final String problem = failure;
