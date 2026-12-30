@@ -492,7 +492,27 @@ AR_NUMBER_WORDS = (
 )
 
 SPLIT_NUMBER_RE = re.compile(
-    r"(?<![\w\u0600-\u06FF])(?:%s)\s+و\s*\d+" % "|".join(sorted(map(re.escape, AR_NUMBER_WORDS), key=len, reverse=True)))
+    r"(?<![\w\u0600-\u06FF])(?P<word>%s)\s+و\s*(?P<digits>\d+)"
+    % "|".join(sorted(map(re.escape, AR_NUMBER_WORDS), key=len, reverse=True)))
+
+# ٠–٩٩ بالحروف. التحويل ده لفظي بحت: الرقم 7 بيبقى «سبعة»، فمفيش أي تغيير في المعنى.
+AR_SMALL_NUMBERS = {
+    0: "صفر", 1: "واحد", 2: "اثنان", 3: "ثلاثة", 4: "أربعة", 5: "خمسة", 6: "ستة",
+    7: "سبعة", 8: "ثمانية", 9: "تسعة", 10: "عشرة", 11: "أحد عشر", 12: "اثنا عشر",
+    13: "ثلاثة عشر", 14: "أربعة عشر", 15: "خمسة عشر", 16: "ستة عشر", 17: "سبعة عشر",
+    18: "ثمانية عشر", 19: "تسعة عشر", 20: "عشرين", 30: "ثلاثين", 40: "أربعين",
+    50: "خمسين", 60: "ستين", 70: "سبعين", 80: "ثمانين", 90: "تسعين",
+}
+
+
+def spell_number(value: int) -> str | None:
+    """٠–٩٩ بالحروف، أو None لو الرقم بره المدى (ما بنخمّنش ترجمة)."""
+    if value in AR_SMALL_NUMBERS:
+        return AR_SMALL_NUMBERS[value]
+    tens, unit = (value // 10) * 10, value % 10
+    if tens in AR_SMALL_NUMBERS and unit in AR_SMALL_NUMBERS and 20 <= value <= 99:
+        return f"{AR_SMALL_NUMBERS[unit]} و{AR_SMALL_NUMBERS[tens]}"
+    return None
 
 
 def split_numbers(text: str) -> list[str]:
@@ -503,6 +523,40 @@ def split_numbers(text: str) -> list[str]:
     أو التاريخ يتكتب بصيغة واحدة، مش نصّه كلام ونصّه رقم.
     """
     return [match.group(0).strip() for match in SPLIT_NUMBER_RE.finditer(str(text or ""))]
+
+
+def join_number_words(text: str) -> str:
+    """بيحوّل «ألفين و7» لـ«ألفين وسبعة» و«سبعة و20» لـ«سبعة وعشرين».
+
+    الحادثة (٣٠ ديسمبر): الكاتب كان بيكتب «ألفين و7» و«سبعة و20»، والحارس كان
+    بيرمي المقال كله ويحرق محاولات البند (0013 اتبلوك، 0014 وقف) على شكل كتابة.
+    القاعدة ما اتغيرتش — العدد يتكتب بصيغة واحدة؛ بس بقى بنوحّدها قبل الفحص بدل
+    ما نرفض. التحويل لفظي بحت: 7 → سبعة، 20 → عشرين، فمفيش رقم معناه بيتغير.
+    التمرير متكرر لأن «ألفين و6 و20» محتاجة تمرين: 6 → ستة، وبعدها «ستة و20» → وعشرين.
+    """
+    result = str(text or "")
+    for _ in range(4):
+        pieces: list[str] = []
+        cursor = 0
+        changed = False
+        for match in re.finditer(r"\s+و\s*(?P<digits>\d+)", result):
+            head = result[:match.start()]
+            previous = head.rstrip().split()[-1] if head.strip() else ""
+            word = previous.split("و")[-1] or previous
+            if word not in AR_NUMBER_WORDS:
+                continue
+            spelled = spell_number(int(match.group("digits")))
+            if spelled is None:
+                continue
+            pieces.append(result[cursor:match.start()])
+            pieces.append(f" و{spelled}")
+            cursor = match.end()
+            changed = True
+        if not changed:
+            break
+        pieces.append(result[cursor:])
+        result = "".join(pieces)
+    return result
 
 
 def check_written_numbers(item: dict, sources: list[dict] | None = None) -> None:

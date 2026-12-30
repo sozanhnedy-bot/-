@@ -645,6 +645,9 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
     if html.count("<p") < 4:
         raise common.RobotError("المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
                                 target_stage=common.STAGE_WRITER)
+    # الأعداد المخلوطة بتتوحّد قبل الفحص (7 → سبعة) بدل ما البند يتحرق على شكل كتابة.
+    html = editor.join_number_words(html)
+    text = editor.join_number_words(text)
     split = editor.split_numbers(common.strip_tags(html))
     if split:
         raise common.RobotError(

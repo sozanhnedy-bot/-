@@ -72,16 +72,16 @@ NR-20261228-0005 · blocked · writer ·
 Rendered 59 internal news pages.
 ....Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
-............................Wrote 26 blog news entries to /tmp/tmp_bbjab9t/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmp_bbjab9t/site
-Wrote 26 blog news entries to /tmp/tmpf6wviukr/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpf6wviukr/site
+............................Wrote 26 blog news entries to /tmp/tmpj90fplxd/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpj90fplxd/site
+Wrote 26 blog news entries to /tmp/tmpdfb5cyer/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpdfb5cyer/site
 Rendered 1 internal news pages.
 Rendered 0 internal news pages.
 Social publisher is disabled; no external API calls were made.
 [illustrator] تعذّر وصف المشهد (Blocked)؛ نستخدم بديل الفئة
 {"request_id": "NR-20261230-0099", "image": null, "reason": "مفيش صورة حقيقية ولا مطابقة كومنز"}
-...............[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
+.....................[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
 ........[publisher] قراءة سجل النشر فشلت (FileNotFoundError) — هنشر عادي
 ....{"request_id": "NR-TEST-0012", "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_466.html", "already_published": true}
 .[publisher] قراءة المدونة: 2 بوست في 0.0ث — لقيت البوست المطابق
@@ -103,9 +103,9 @@ NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 ..{"request_id": "NR-20261228-0005", "dropped": true, "reason": "مصادر ناقصة (مادة خام): نصوص المصادر 0 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."}
 .....بلغ الحد اليومي لنشر الأخبار؛ ستُحفظ البيانات الحالية حتى اليوم التالي.
 ...........[RSS] FAILED | اختبار | error=TimeoutError
-.............................AI summarization is disabled; using safe RSS excerpts.
+.........................F...AI summarization is disabled; using safe RSS excerpts.
 [prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
-[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T13:35:39.022083Z
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:03:16.684075Z
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 No new RSS items; the existing news data is unchanged.
@@ -195,7 +195,7 @@ No new RSS items; the existing news data is unchanged.
 [writer] تشابه في 1 جملة (جولة تصحيح 2) — أ 100%
 [writer] تشابه في 1 جملة (جولة تصحيح 3) — أ 100%
 .{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 548}
-...................F{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
+....................{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
 .{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
 .[writer] ورقة الحقائق مش كافية — إعادة الكتابة من نص المصادر الكامل
 .{"request_id": "NR-TEST-SEC", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 506}
@@ -205,15 +205,15 @@ No new RSS items; the existing news data is unchanged.
 {"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 501}
 ...............
 ======================================================================
-FAIL: test_prompt_formats_without_key_error (test_writer_prompt.WriterPromptTests.test_prompt_formats_without_key_error)
+FAIL: test_a_split_date_is_refused (test_writer_dates.DateStaysArabicTests.test_a_split_date_is_refused)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_writer_prompt.py", line 27, in test_prompt_formats_without_key_error
-    self.assertIn("قراءة غرفة الأخبار", rendered)
-AssertionError: 'قراءة غرفة الأخبار' not found in 'اكتب تقريرًا خبريًا عربيًا من ورقة الحقائق المرفقة (حقائق الخبر).\n\nقواعد ملزمة:\n1. لا تكتب أي رقم أو اسم أو اقتباس أو تاريخ غير موجود في ورقة الحقائق أو نصوص المصادر.\n2. المصدر مصدر للحقائق فقط، مش للنص. اكتب كل جملة بصياغتك أنت من الأول.\n2أ. ممنوع نسخ جملة من المصدر، وممنوع إعادة صياغة قريبة (نفس الكلمات بنفس الترتيب).\n2ب. ممنوع تاخد ٦ كلمات متتالية زي ما هي من نص المصدر. لو لقيت في جملتك ٦ كلمات ورا\n   بعض موجودة في المصدر، اكتب الجملة من الأول بتركيب تاني.\n2ب-1. ابنِ كل فقرة بترتيب مختلف عن ترتيب المصدر: ابدأ بالنتيجة أو بأهم رقم، مش بنفس\n   تسلسل المصدر. وممنوع تنقل تركيب الجملة (نفس البداية ونفس ترتيب الأجزاء) بكلمات مترادفة:\n   ده مش إعادة صياغة، ده نفس الجملة بلبس تاني.\n2ب-2. لو المصدر فيه قائمة أسماء أو أرقام أو محطات، حوّلها لجمل من تأليفك أو سطر واحد\n   مختصر بأسلوبك، مش نسخة من القائمة.\n2ب-3. قبل ما تسلّم، راجع كل جملة لوحدها: لو حسّيت إنها ممكن تكون في المصدر بنفس الترتيب،\n   أعد كتابتها بتركيب مختلف قبل التسليم.\n2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.\n2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.\n2هـ. التواريخ والأيام تفضل عربي زي المصدر («الإثنين الثامن من ديسمبر»)، وممنوع تخلط\n   كلام عربي برقم لاتيني في نفس التركيب («الثامن و20»). الأرقام العادية زي ما هي في\n   ورقة الحقائق.\n3. الهيكل إلزامي بهذا الترتيب:\n   - مقدمة: ٣ إلى ٤ جمل من غير عنوان، تقول إيه اللي حصل ومين ومتى.\n   - <h2 dir="rtl">الحقائق</h2> ثم ٢ إلى ٣ فقرات فيها الأرقام والأسماء والتفاصيل.\n   - <h2 dir="rtl">الخلفية</h2> ثم فقرة واحدة عن السياق اللي جاي منه الخبر.\n   - <h2 dir="rtl">ليه يهمك</h2> ثم فقرة واحدة تشرح للقارئ العادي ليه الخبر ده يفرق معاه.\n   - <h2 dir="rtl">اللي بعده</h2> ثم فقرة واحدة عن المتوقع والمواعيد الجاية المذكورة في المصادر.\n4. الطول ٣٥٠ كلمة على الأقل (الحد الأقصى ٩٠٠). لو المصادر مش فيها حقائق كافية توصل\n   للطول ده، متحاولش تحشي كلام: أعد JSON فيه {"insufficient": true, "reason": "سبب\n   مختصر"} وبس، وساعتها المشرف هيوقف الشغلانة بدل ما ينشر مقال ضعيف.\n5. لا تذكر أنك ذكاء اصطناعي، ولا تكتب ملاحظات للقارئ.\n6. اختر label واحدًا فقط من هذه القائمة: مصر، رياضة. اختاره من محتوى الخبر مش من\n   كلمة عابرة: خبر سياسي أو عسكري (مطار، حدود، قوات، حكومة، اشتباك، تصعيد،\n   سفير، وزير خارجية…) مينفعش ياخد «اقتصاد» أو «رياضة» حتى لو فيه كلمة زي\n   «مطار» أو رقم مالي. السياسي/العسكري = سياسة أو عرب أو عالم.\n7. لو الطول كافي، أعد JSON بالمفاتيح التالية حصرًا:\n   title (نص)، labels (قائمة بعنصر واحد من القائمة أعلاه)، html (فقرات HTML بصيغة\n   <p dir="rtl"> و<h2 dir="rtl">)، text (نفس النص بدون وسوم)، sources (قائمة كائنات\n   فيها name و url لكل مصدر استخدمته)، keywords_en (٣ إلى ٥ كلمات إنجليزي للموضوع:\n   الشخص والمكان والحدث — «Saudi Arabia»، «Riyadh»، «Houthi missile» — مش ترجمة\n   حرفية للعنوان ومش كلمة عامة زي «news»).\n\n\n[المصدر 1] الاسم: سكاي نيوز عربية\nالرابط: https://example.com\nالنص:\n...\n'
+  File "/home/runner/work/-/-/tests/test_writer_dates.py", line 39, in test_a_split_date_is_refused
+    self.assertIn("عدد مخلوط", str(caught.exception))
+AssertionError: 'عدد مخلوط' not found in 'المقال 64 كلمة وأقل من الحد 450، فرجع للكاتب.'
 
 ----------------------------------------------------------------------
-Ran 458 tests in 23.163s
+Ran 464 tests in 24.078s
 
 FAILED (failures=1)
 
