@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:34:19Z",
+  "updated_at": "2026-12-30T21:34:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10860,6 +10860,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده. (بوابة تنسيق «headings»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-30T21:34:21Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -10868,7 +10874,7 @@
       "publication": null,
       "request_id": "NR-20261230-0017",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -10909,8 +10915,8 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-30T21:33:34Z",
-      "started_at": "2026-12-30T21:33:05Z",
+      "updated_at": "2026-12-30T21:34:21Z",
+      "started_at": "2026-12-30T21:34:21Z",
       "gates": {
         "length": 2,
         "headings": 1
@@ -10923,12 +10929,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T18:22:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الطقس غدًا» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-30T18:22:27Z",
       "robot": "radar",
@@ -12241,6 +12241,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 18 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T21:34:21Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
+      "request_id": "NR-20261230-0017"
     }
   ]
 }
