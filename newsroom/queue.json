@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T06:10:26Z",
+  "updated_at": "2026-12-30T06:12:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8872,8 +8872,8 @@
     {
       "request_id": "NR-20261230-0008",
       "created_at": "2026-12-30T06:07:34Z",
-      "updated_at": "2026-12-30T06:10:23Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T06:12:49Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -8939,9 +8939,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 23%) بعد 3 جولات تصحيح: «وقد تم إطلاق الإنذار عبر المنصة الوطنية للإنذار المبكر في حالات الطوارئ بمنطقة ج». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-30T06:12:49Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T06:10:00Z",
+      "started_at": "2026-12-30T06:12:49Z",
       "rejection": {
         "robot": "writer",
         "signature": "الكاتب لسه قريب من صياغه الشرق الاوسط تشابه # بعد # جولات تصحيح وقد تم اطلاق الانذار عبر ا",
@@ -8950,13 +8956,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T01:37:21Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261229-0010 في 9 ثانية (كود 0).",
-      "request_id": "NR-20261229-0010"
-    },
     {
       "at": "2026-12-30T01:37:23Z",
       "robot": "writer",
@@ -10311,6 +10310,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T06:12:49Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0008 (المرحلة writer).",
+      "request_id": "NR-20261230-0008"
     }
   ]
 }
