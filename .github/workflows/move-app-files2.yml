@@ -1,0 +1,47 @@
+name: Move app files take two
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+      - name: رتّب الملفات
+        run: |
+          set +e
+          {
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          echo "PWD=$(pwd)"
+          ls -la .upload
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          mkdir -p "$MAIN" "$DEBUG" .github/workflows
+          cp -f .upload/EditorActivity.java "$MAIN/EditorActivity.java" && echo "cp1 ok" || echo "cp1 FAIL"
+          cp -f .upload/HarnessDoor.java "$DEBUG/HarnessDoor.java" && echo "cp2 ok" || echo "cp2 FAIL"
+          cp -f .upload/chat-thread6.yml .github/workflows/chat-thread6.yml && echo "cp3 ok" || echo "cp3 FAIL"
+          rm -rf .upload
+          rm -f "$MAIN/EditorActivity (2).java" "$MAIN/EditorActivity (3).java" "$MAIN/EditorActivity (4).java"
+          rm -f "$DEBUG/HarnessDoor (2).java" "$DEBUG/HarnessDoor (3).java"
+          git add -A
+          git commit -m "app: المحرر وباب الهارنس ووركفلو الشات" && echo "commit ok" || echo "commit nothing"
+          git pull --rebase origin skills-auto && echo "rebase ok" || echo "rebase FAIL"
+          git push origin HEAD:skills-auto && echo "push ok" || echo "push FAIL"
+          echo "harness1=$(grep -c harnessOpenChat "$MAIN/EditorActivity.java")"
+          echo "harness2=$(grep -c harnessOpenChat "$DEBUG/HarnessDoor.java")"
+          echo "sea=$(grep -c '"sea"' "$MAIN/EditorActivity.java")"
+          } > /tmp/out.txt 2>&1
+          cp /tmp/out.txt move-log.txt
+          git add move-log.txt
+          git commit -m "move log" || echo "log commit nothing"
+          git push origin HEAD:skills-auto || echo "log push FAIL"
+          cat /tmp/out.txt
