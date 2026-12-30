@@ -1,0 +1,83 @@
+name: Fix the two log lines
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src12.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Repair the quotes and run the chat thread
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Video: the two log lines compile"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          broken_topic = '"video order: archive topic="" + videoTopic + """'
+          fixed_topic = r'"video order: archive topic=\"" + videoTopic + "\""'
+          broken_credit = '" archive picture accepted, credit="" + stock[1] + """'
+          fixed_credit = r'" archive picture accepted, credit=\"" + stock[1] + "\""'
+          changed = False
+          if broken_topic in s:
+              s = s.replace(broken_topic, fixed_topic, 1)
+              changed = True
+          if broken_credit in s:
+              s = s.replace(broken_credit, fixed_credit, 1)
+              changed = True
+          if not changed:
+              print("nothing to fix")
+          else:
+              for attempt in range(6):
+                  try:
+                      info = api(ED)
+                      api(ED, "PUT", {"message": MSG,
+                                      "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                      "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", ED, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + ED)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          grep -q 'archive topic=' /tmp/check.java || { echo "::error::the topic log is gone"; exit 1; }
+          if grep -q 'topic=""' /tmp/check.java; then echo "::error::the broken quotes are still there"; exit 1; fi
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 25
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
