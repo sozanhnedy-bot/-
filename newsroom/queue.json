@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:01:11Z",
+  "updated_at": "2026-12-30T04:01:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8005,14 +8005,15 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T04:01:11Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-30T04:01:13Z",
+      "state": "queued",
+      "stage": "illustrator",
       "attempts": {
-        "writer": 1
+        "writer": 1,
+        "illustrator": 1
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-30T04:01:43Z",
+      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: ['ai_generated', 'generated_local']، المسار: assets/news-images/gen-nr-20261230-0002.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
       "topic": {
         "title": "بيزيرا",
         "primary_url": "https://www.filgoal.com/articles/545214",
@@ -8189,10 +8190,20 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:01:13Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الصورة مش من إنتاجنا (حقوق: ['ai_generated', 'generated_local']، المسار: assets/news-images/gen-nr-20261230-0002.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T04:01:11Z",
-      "rejection": null
+      "started_at": "2026-12-30T04:01:13Z",
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "الصوره مش من انتاجنا حقوق ai_generated generated_local المسار assets news images gen nr # ",
+        "count": 1
+      }
     },
     {
       "request_id": "NR-20261230-0003",
@@ -8651,19 +8662,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:16:59Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261229-0010 في 11 ثانية (كود 1).",
-      "request_id": "NR-20261229-0010"
-    },
-    {
-      "at": "2026-12-29T22:17:03Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-29T22:17:06Z",
       "robot": "coordinator",
@@ -10000,6 +9998,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261230-0002 (المرحلة editor).",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T04:01:13Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "43 كلمة مش في القاموس ولا في المصادر (مسموحة): تزامنا، صفوفها، مطبوعة، إماراتية، القاهري، غيابه",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T04:01:14Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261230-0002 في 0 ثانية (كود 1).",
       "request_id": "NR-20261230-0002"
     }
   ]
