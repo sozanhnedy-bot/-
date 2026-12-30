@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:31:38Z",
+  "updated_at": "2026-12-30T04:42:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,8 +8643,8 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:31:38Z",
-      "state": "blocked",
+      "updated_at": "2026-12-30T04:42:52Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -8830,9 +8830,15 @@
           "robot": "coordinator",
           "state": "blocked",
           "reason_ar": "الشغلانة الواقفة اتقرّبت للجولة الجاية (كانت مستنية 359 دقيقة)."
+        },
+        {
+          "at": "2026-12-30T04:42:52Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T04:31:36Z",
+      "started_at": "2026-12-30T04:42:52Z",
       "rejection": {
         "robot": "writer",
         "signature": "رقم مش موجود في نصوص المصادر # في المصدر الجزيره نت anadolu ajansı عربي# الارقام لازم تفضل",
@@ -8841,13 +8847,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T23:01:39Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0011 (المرحلة writer).",
-      "request_id": "NR-20261229-0011"
-    },
     {
       "at": "2026-12-29T23:01:45Z",
       "robot": "writer",
@@ -10201,6 +10200,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T04:42:52Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0007 (المرحلة writer).",
+      "request_id": "NR-20261230-0007"
     }
   ]
 }
