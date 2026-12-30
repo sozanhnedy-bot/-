@@ -33,6 +33,7 @@ public final class HarnessDoor extends ContentProvider {
     private static final String FLAG = "worldnews_harness";
     private static final String ORDER_FILE = "harness-order.txt";
     private static final String CHAT_FILE = "harness-chat.txt";
+    private static final String NARRATION_FILE = "harness-narration.txt";
 
     private Handler handler;
     private EditorActivity screen;
@@ -95,6 +96,19 @@ public final class HarnessDoor extends ContentProvider {
             if (Settings.Global.getInt(context.getContentResolver(), FLAG, 0) != 1) return;
         } catch (Throwable ignored) {
             return;
+        }
+        // The narration gate first: it loads a track so the mute control has something to act on.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File flag = new File(external, NARRATION_FILE);
+                if (flag.isFile()) {
+                    flag.delete();
+                    target.harnessLoadNarration();
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
         }
         // A chat line first: the conversation is driven one line at a time, so a chat file is
         // handed to the running screen and the order file is left alone.
