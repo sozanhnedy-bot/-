@@ -1,25 +1,26 @@
 pushed the narration track
 the editor was not up; opening it again
-captured mute-0-open.png on attempt 1 (79242 bytes)
+captured mute-0-open.png on attempt 1 (78074 bytes)
 --- the narration the harness loaded ---
-12-30 12:49:31.198  2957  2957 I WorldNewsEditor: harness narration: loaded /storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 13:04:08.643  3126  3126 I WorldNewsEditor: harness narration: loaded /storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
 --- the audio section ---
-the section tab is at 122,1782
-captured mute-0b-audio.png on attempt 1 (84465 bytes)
+the section tab is at 316,1763
+captured mute-0b-audio.png on attempt 1 (83183 bytes)
 --- the sheet layout numbers ---
+12-30 13:04:40.572  3126  3126 I WorldNewsEditor: panel layout: open section=صوتيات screenH=1920 navInset=63 toolsTop=1593 toolsH=200 | 0:LinearLayout top=0 bottom=67 h=67 | 1:HorizontalScrollView top=1526 bottom=1593 h=67 | 2:LinearLayout top=0 bottom=1794 h=1794 | 3:FrameLayout top=0 bottom=1794 h=1794 | 4:FrameLayout top=63 bottom=1857 h=1794 | 5:FrameLayout top=0 bottom=1857 h=1857 | 6:DecorView top=0 bottom=1920 h=1920
 --- the mute control ---
 the mute control is at 298,1627
-captured mute-1-muted.png on attempt 1 (92389 bytes)
+captured mute-1-muted.png on attempt 1 (83220 bytes)
 --- after tap: mute ---
-12-30 12:50:23.146  2957  2957 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
-captured mute-2-restored.png on attempt 1 (92555 bytes)
+12-30 13:04:56.168  3126  3126 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+captured mute-2-restored.png on attempt 1 (83417 bytes)
 --- after tap: restore ---
-12-30 12:50:23.146  2957  2957 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
-12-30 12:50:30.240  2957  2957 I WorldNewsEditor: mute toggle: narration restored, uri=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
-captured mute-3-muted-again.png on attempt 1 (92360 bytes)
+12-30 13:04:56.168  3126  3126 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 13:05:03.069  3126  3126 I WorldNewsEditor: mute toggle: narration restored, uri=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+captured mute-3-muted-again.png on attempt 1 (83163 bytes)
 --- after tap: mute again ---
-12-30 12:50:30.240  2957  2957 I WorldNewsEditor: mute toggle: narration restored, uri=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
-12-30 12:50:37.257  2957  2957 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 13:05:03.069  3126  3126 I WorldNewsEditor: mute toggle: narration restored, uri=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 13:05:09.701  3126  3126 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
 --- the count ---
 muted taps: 2, restored taps: 1
 the mute ran twice and the restore once, from real taps
