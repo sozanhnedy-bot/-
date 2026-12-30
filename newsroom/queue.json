@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:01:00Z",
+  "updated_at": "2026-12-30T04:01:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8005,8 +8005,8 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T04:00:56Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T04:01:02Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -8149,9 +8149,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «الأهلي المصري ينفي مفاوضات التعاقد مع البرازيلي جوان بيزيرا» (602 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-30T04:01:02Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T04:00:32Z",
+      "started_at": "2026-12-30T04:01:02Z",
       "rejection": null
     },
     {
@@ -8611,13 +8617,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:16:50Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 403)",
-      "request_id": "NR-20261229-0010"
-    },
     {
       "at": "2026-12-29T22:16:53Z",
       "robot": "writer",
@@ -9960,6 +9959,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0002 في 28 ثانية (كود 0).",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T04:01:02Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0002 (المرحلة illustrator).",
       "request_id": "NR-20261230-0002"
     }
   ]
