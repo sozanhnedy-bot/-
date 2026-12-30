@@ -566,6 +566,76 @@ def english_keywords(payload: dict) -> list[str]:
     return words
 
 
+SECTIONS_REPEAT_PROMPT = """اقرا أقسام المقال دي، وحدد الأزواج اللي بتقول نفس المعلومة مرتين.
+
+المطلوب مش تشابه لفظي: لو نفس الخبر أو نفس البيان أو نفس التعزية أو نفس الرقم اتكرر في
+قسمين بصياغة مختلفة، ده تكرار. قسم بيقول حاجة جديدة = مش تكرار.
+
+الأقسام:
+{sections}
+
+أعد JSON بالمفاتيح دي حصرًا: repeats (قائمة كائنات، كل واحد فيه a رقم القسم الأول،
+b رقم القسم الثاني، why سبب مختصر في ٥ كلمات). لو مفيش تكرار: {{"repeats": []}}."""
+
+
+def article_sections(html: str) -> list[dict]:
+    """أقسام المقال: كل قسم بعنوانه ونصه، من غير وسوم."""
+    parts = [part for part in re.split(r"(?=<h2)", str(html or "")) if part.strip()]
+    sections = []
+    for part in parts:
+        heading = ""
+        found = re.search(r"(?is)<h2[^>]*>(.*?)</h2>", part)
+        if found:
+            # مش common.strip_tags: بترجّع فاضي لنص من غير وسوم، فالعنوان كان بيضيع.
+            heading = " ".join(re.sub(r"(?s)<[^>]+>", " ", found.group(1)).split())
+        body = common.strip_tags(part).strip()
+        if body:
+            sections.append({"heading": heading, "text": body})
+    return sections
+
+
+def repeated_sections(client, model: str, html: str, queue: dict,
+                      item: dict) -> list[dict]:
+    """أزواج أقسام بتقول نفس الكلام — نداء واحد لكل مقال.
+
+    القياس (٣٠ ديسمبر) على ٣ مقالات حقيقية: المقاييس اللفظية مش بتفرّق. مقال فيه تكرار
+    حقيقي سجّل containment ٠٫٣٥، ومقال سليم سجّل ٠٫٣٨ — فالقاعدة اللفظية بترفض السليم
+    وتسيب السيئ. التكرار هنا معنوي (نفس الخبر بصياغة تانية)، فالحكم لموديل شايف الأقسام
+    كلها مرة واحدة.
+    """
+    sections = article_sections(html)
+    if len(sections) < 2:
+        return []
+    listing = "\n\n".join(
+        f"[{index}] {section['heading'] or 'المقدمة'}: {section['text']}"
+        for index, section in enumerate(sections, start=1))
+    try:
+        reply = call_model_json(client, model, SECTIONS_REPEAT_PROMPT.format(sections=listing),
+                                temperature=0.1, max_tokens=600, queue=queue, item=item,
+                                label="تكرار الأقسام")
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد: فشله ما يمنعش النشر
+        print(f"[writer] فحص تكرار الأقسام ما اشتغلش ({type(exc).__name__})", flush=True)
+        return []
+    repeats = []
+    for entry in (reply or {}).get("repeats") or []:
+        if not isinstance(entry, dict):
+            continue
+        try:
+            first = int(entry.get("a"))
+            second = int(entry.get("b"))
+        except (TypeError, ValueError):
+            continue
+        if not (1 <= first <= len(sections) and 1 <= second <= len(sections)):
+            continue
+        if first == second:
+            continue
+        repeats.append({"a": first, "b": second,
+                        "why": str(entry.get("why") or "").strip()[:120],
+                        "a_heading": sections[first - 1]["heading"] or "المقدمة",
+                        "b_heading": sections[second - 1]["heading"] or "المقدمة"})
+    return repeats
+
+
 def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dict:
     title = " ".join(str(payload.get("title") or "").split())
     if not 15 <= len(title) <= 160:
@@ -1242,6 +1312,19 @@ def handler(queue: dict, item: dict | None) -> None:
         article = validate(payload, topic, min_headings)
     if not single_source:
         check_material_ratio(article["word_count"], source_words)
+    # المقال اللي بيكرر نفسه: قسمين بيقولوا نفس الخبر بصياغة تانية. الفحص بموديل شايف
+    # الأقسام كلها مرة واحدة، لأن المقاييس اللفظية بتسيب التكرار الحقيقي (٠٫٣٥) وترفض
+    # المقال السليم (٠٫٣٨) — قياس ٣٠ ديسمبر على 0005 مقابل 0002.
+    repeats = repeated_sections(client, model, article["html"], queue, item)
+    if repeats:
+        detail = "، ".join(f"«{entry['a_heading']}» و«{entry['b_heading']}»"
+                           + (f" ({entry['why']})" if entry["why"] else "")
+                           for entry in repeats[:3])
+        reason = (f"أقسام بتقول نفس الحكاية مرتين: {detail} — البند رجع للكاتب يكتب كل "
+                  "قسم بمعلومة جديدة مش بإعادة صياغة.")
+        common.log_run(queue, "writer", "repeated_sections", reason, item["request_id"])
+        common.save_queue(queue)
+        raise common.Rejection(reason, target_stage=common.STAGE_WRITER)
     check_padding(article["title"], article["text"])
     article = enforce_originality(article, item, queue, client, model, topic, allowed)
 

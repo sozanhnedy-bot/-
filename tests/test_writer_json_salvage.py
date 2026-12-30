@@ -91,6 +91,7 @@ class JsonSalvageTests(unittest.TestCase):
             "إليك المقال المطلوب: " + markdown_article(),
             article_json(),
         ])
+        # ٣: المقال ده قسم واحد، ففحص تكرار الأقسام مش بيتنفذ (محتاج قسمين على الأقل).
         self.assertEqual(len(script.prompts), 3, "المفروض إعادة واحدة بعد رد مش JSON")
         self.assertIn("أعد الإرسال الآن", script.prompts[2])
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
@@ -101,7 +102,7 @@ class JsonSalvageTests(unittest.TestCase):
             GARBAGE,
             markdown_article(),
         ])
-        self.assertEqual(len(script.prompts), 3)
+        self.assertEqual(len(script.prompts), 5)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الشغلانة ما وقفتش")
         for heading in writer.REQUIRED_HEADINGS:
             self.assertIn(heading, item["article"]["html"])

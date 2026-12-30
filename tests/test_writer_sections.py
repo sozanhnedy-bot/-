@@ -104,7 +104,8 @@ class HandlerSectionTests(unittest.TestCase):
                     for index in range(len(writer.SECTION_PLAN))]
         replies.append(json.dumps(title_payload(), ensure_ascii=False))
         item, script = self.run_handler(replies, {"writer": 1})
-        self.assertEqual(len(script.prompts), 1 + len(writer.SECTION_PLAN) + 1)
+        # +1: نداء فحص تكرار الأقسام بعد ما المقال يتجمّع.
+        self.assertEqual(len(script.prompts), 1 + len(writer.SECTION_PLAN) + 2)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
         self.assertGreaterEqual(item["article"]["word_count"], writer.MIN_WORDS)
 
