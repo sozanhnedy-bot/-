@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:44:27Z",
+  "updated_at": "2026-12-30T10:44:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9301,8 +9301,8 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-30T10:44:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T10:44:29Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -9354,18 +9354,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «الشركة القابضة لكهرباء مصر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T10:20:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-30T10:44:29Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-30T10:44:29Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:45:15Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0007"
-    },
     {
       "at": "2026-12-30T03:45:16Z",
       "robot": "writer",
@@ -10742,6 +10742,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T10:44:29Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
     }
   ]
 }
