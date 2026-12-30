@@ -1,0 +1,91 @@
+name: Harness archive run
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src10.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Push the archive flag into the capture script
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Harness: the video order runs against the archive, and the titles are printed"
+          SH = ".github/scripts/capture_chat_thread.sh"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          t = base64.b64decode(api(SH)["content"]).decode("utf-8")
+          if "harness-archive.txt" in t:
+              print("already patched")
+          else:
+              say = 'say "طيب اعملها فيديو قصير" shot-chat-thread-4-produce.png'
+              if say not in t:
+                  sys.exit("say anchor missing")
+              flag = ('# The video order runs against the archive on purpose: the subject check, the accepted\n'
+                      '# and refused titles, and the corner gate are proved on real archive pictures.\n'
+                      'printf 1 > /tmp/one.txt\n'
+                      'adb push /tmp/one.txt "$FILES/harness-archive.txt" >/dev/null 2>&1 || true\n')
+              t = t.replace(say, flag + say +
+                            '\nadb shell run-as com.worldnews.newsapp rm -f files/harness-archive.txt >/dev/null 2>&1 || true', 1)
+              old = 'adb logcat -d -s WorldNewsEditor | grep -E "subject in English|archive queries|from the stock library|archive picture refused|drawn on the phone|الصور" || true'
+              new = 'adb logcat -d -s WorldNewsEditor | grep -E "archive topic|subject in English|archive queries|archive picture accepted|archive picture refused|picture gate|a mark in the corner|from the stock library|drawn on the phone" || true'
+              if old not in t:
+                  sys.exit("grep anchor missing")
+              t = t.replace(old, new, 1)
+              content = base64.b64encode(t.encode("utf-8")).decode()
+              for attempt in range(6):
+                  try:
+                      info = api(SH)
+                      api(SH, "PUT", {"message": MSG, "content": content, "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", SH, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + SH)
+          print("done")
+          PYFIX
+
+      - name: Check and run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/.github/scripts/capture_chat_thread.sh?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.sh
+          grep -q 'harness-archive.txt' /tmp/check.sh || { echo "::error::the archive flag did not land"; exit 1; }
+          grep -q 'archive picture accepted' /tmp/check.sh || { echo "::error::the titles are not printed"; exit 1; }
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 25
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
