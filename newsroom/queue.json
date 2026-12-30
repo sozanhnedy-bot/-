@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:21:21Z",
+  "updated_at": "2026-12-30T02:21:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18,7 +18,8 @@
       "www.mubasher.info": 1,
       "english.ahram.org.eg": 1,
       "www.evertonfc.com": 1,
-      "www.reutersconnect.com": 2
+      "www.reutersconnect.com": 2,
+      "www.egypt-today.com": 1
     }
   },
   "items": [
@@ -8166,12 +8167,14 @@
     {
       "request_id": "NR-20261230-0004",
       "created_at": "2026-12-30T02:21:16Z",
-      "updated_at": "2026-12-30T02:21:21Z",
-      "state": "running",
+      "updated_at": "2026-12-30T02:21:41Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T02:22:11Z",
+      "last_error_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "متى اذان الفجر",
         "primary_url": "https://www.masrawy.com/islameyat/others-islamic_ppl_news/details/2026/12/29/3101001/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-29-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%85%D9%88%D8%B9%D8%AF-%D8%A3%D8%B0%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8",
@@ -8225,33 +8228,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T02:21:41Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T02:21:21Z"
+      "started_at": "2026-12-30T02:21:23Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:22:50Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261229-0006 (المرحلة publisher).",
-      "request_id": "NR-20261229-0006"
-    },
-    {
-      "at": "2026-12-29T17:28:36Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261229-0006 على البلوجر.",
-      "request_id": "NR-20261229-0006"
-    },
-    {
-      "at": "2026-12-29T17:28:39Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20261229-0006 في 347 ثانية (كود 0).",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:38:42Z",
       "robot": "coordinator",
@@ -9558,6 +9551,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0004 (المرحلة writer).",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T02:21:24Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.egypt-today.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 79)",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T02:21:41Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T02:21:41Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0004 في 18 ثانية (كود 1).",
       "request_id": "NR-20261230-0004"
     }
   ]
