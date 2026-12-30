@@ -674,6 +674,27 @@ def _remote_queue_json() -> dict | None:
     return data if isinstance(data, dict) else None
 
 
+def _staged_paths() -> set[str]:
+    shown = subprocess.run(["git", "diff", "--cached", "--name-only"],
+                           cwd=str(ROOT), capture_output=True, text=True, check=False)
+    return {line.strip() for line in shown.stdout.splitlines() if line.strip()}
+
+
+def _staged_only(paths: list[str]) -> bool:
+    """الكوميت ما يلمسش غير الملفات المطلوبة.
+
+    حارس ضد الحادثة اللي ضيّعت شغل (٣٠ ديسمبر): كوميت دمج كتب شجرة قديمة فوق main
+    ومسح إصلاح تاني. أي ملف زيادة في الـindex معناه إننا بنمسح شغل حد، فالكوميت يترفض.
+    """
+    allowed = {str(path).strip() for path in paths}
+    extra = _staged_paths() - allowed
+    if extra:
+        print(f"[git] ملفات في الـindex مش من حق الكوميت ده: {'، '.join(sorted(extra))}",
+              flush=True)
+        return False
+    return True
+
+
 def _merge_and_push(paths: list[str], message: str, baseline: str, remote: str) -> bool:
     """يعيد بناء كوميتنا فوق origin/main بمحتوى مدموج، ويدفع — بحد أقصى MERGE_ATTEMPTS.
 
@@ -694,12 +715,24 @@ def _merge_and_push(paths: list[str], message: str, baseline: str, remote: str) 
             except (OSError, ValueError):
                 ours = {}
             merged = merge_queue_onto_fresh(fresh, ours, baseline_items, baseline_top)
-            if subprocess.run(["git", "reset", "--soft", "origin/main"],
+            # --mixed مش --soft: الـsoft بيسيب الـindex على الشجرة القديمة، فالكوميت
+            # اللي بعده بيكتب الشجرة دي فوق main ويمسح أي إصلاح نزل في النص
+            # (٣٠ ديسمبر: 8e80288 رفع سقف الرياضة لـ٤، وبعده ٥ دقايق 70655e5 رجّعه
+            # لـ٢ ومسح ملف اختباره). الـmixed بيرجّع الـindex لشجرة origin/main،
+            # فبنضيف ملفاتنا بس والكوميت بيطلع فوق آخر main بالظبط.
+            if subprocess.run(["git", "reset", "--mixed", "origin/main"],
                               cwd=str(ROOT), check=False).returncode == 0:
                 _write_queue_file(merged)
                 _adopt_queue(merged)
                 for path in paths:
                     subprocess.run(["git", "add", "--", path], cwd=str(ROOT), check=False)
+                if not _staged_only(paths):
+                    subprocess.run(["git", "reset", "--mixed", "origin/main"],
+                                   cwd=str(ROOT), check=False)
+                    print(f"[git] merge attempt {attempt}: الـindex فيه ملفات مش بتاعتنا — "
+                          "الكوميت اترفض", flush=True)
+                    subprocess.run(["sleep", str(min(attempt * 5, 30))], cwd=str(ROOT), check=False)
+                    continue
                 subprocess.run(["git", "commit", "-m", message], cwd=str(ROOT), check=False)
                 if subprocess.run(["git", "push", "origin", "HEAD:main"],
                                   cwd=str(ROOT), check=False).returncode == 0:
