@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  DRY_RUN: 'true'
+  DRY_RUN: 'false'
   PY: |
     aW1wb3J0IGpzb24sIG9zLCByZSwgc3lzLCB1cmxsaWIucGFyc2UsIHVybGxpYi5yZXF1ZXN0
     CnN5cy5wYXRoLmluc2VydCgwLCAnLicpCmZyb20gbmV3c3Jvb20ucHVibGlzaGVyIGltcG9y
