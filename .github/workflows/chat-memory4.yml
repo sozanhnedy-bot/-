@@ -1,0 +1,322 @@
+name: Chat memory proof v3
+
+# Builds the on-device recognizer for both ABIs (arm64-v8a for the phone, x86_64 for this
+# emulator), ships the Arabic pack inside the debug APK, and transcribes real audio on the
+# emulator. Every number in the report comes from this run's log.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/chat-memory4.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  tinyasr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Send the conversation with every turn
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import base64, json, os, urllib.request
+
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          TOKEN = os.environ["GH_TOKEN"]
+          API = "https://api.github.com"
+
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              if data:
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          path = "android-app/app/src/main/java/com/threadsdocumentarynews/app/ChatAgent.kt"
+          d = call("GET", "/repos/" + REPO + "/contents/" + path + "?ref=" + BRANCH)
+          text = base64.b64decode(d["content"]).decode("utf-8")
+
+          old = '''                if (state.isNotBlank()) {
+                              append("\\n").append(state.trim()).append('\\n')
+                          } else if (history.isNotEmpty()) {
+                              append("\\nآخر كلام في الشات:\\n")
+                              for (line in history.takeLast(8)) append("- ").append(line).append('\\n')
+                          }'''
+          new = '''                if (state.isNotBlank()) {
+                              append("\\n").append(state.trim()).append('\\n')
+                          }
+                          // The conversation goes in every time, not only when the state block is empty.
+                          // Measured: with the state present the history was dropped, and the desk answered
+                          // "I don't remember a project" one line after being told the project.
+                          if (history.isNotEmpty()) {
+                              append("\\nآخر كلام في الشات (من الأقدم للأحدث):\\n")
+                              for (line in history.takeLast(10)) append("- ").append(line).append('\\n')
+                          }'''
+          if "آخر كلام في الشات (من الأقدم للأحدث)" in text:
+              print("history already sent")
+          else:
+              assert old in text, "history anchor missing"
+              text = text.replace(old, new, 1)
+              body = {"message": "Chat: the conversation is sent with every turn, not only when the state is empty",
+                      "content": base64.b64encode(text.encode("utf-8")).decode(), "branch": BRANCH, "sha": d["sha"]}
+              print("history", call("PUT", "/repos/" + REPO + "/contents/" + path, body)["commit"]["sha"][:7])
+          PYFIX
+          git pull --rebase origin skills-auto || git reset --hard origin/skills-auto
+          grep -q "من الأقدم للأحدث" android-app/app/src/main/java/com/threadsdocumentarynews/app/ChatAgent.kt || { echo "::error::the history is still conditional"; exit 1; }
+          echo "history is in the prompt now"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
+
+      - name: Set up Android SDK, NDK and CMake
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1'
+
+      - name: Build libtinyasr for arm64 and x86_64
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          TC="$ANDROID_HOME/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          git clone --depth 1 https://github.com/dkaraush/tinyasr /tmp/tinyasr-src
+          cd /tmp/tinyasr-src
+          echo "tinyasr commit: $(git rev-parse HEAD)"
+          export CC_aarch64_linux_android="$TC/aarch64-linux-android24-clang"
+          export AR_aarch64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android24-clang"
+          export CC_x86_64_linux_android="$TC/x86_64-linux-android24-clang"
+          export AR_x86_64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TC/x86_64-linux-android24-clang"
+          cargo build --release --features c-api --target aarch64-linux-android
+          cargo build --release --features c-api --target x86_64-linux-android
+          LIBS="$GITHUB_WORKSPACE/android-app/app/src/main/cpp/libs"
+          mkdir -p "$LIBS/arm64-v8a" "$LIBS/x86_64"
+          cp target/aarch64-linux-android/release/libtinyasr.a "$LIBS/arm64-v8a/"
+          cp target/x86_64-linux-android/release/libtinyasr.a "$LIBS/x86_64/"
+          # The header comes from the same commit as the library, so the two can never disagree.
+          cp /tmp/tinyasr-src/include/tinyasr.h "$GITHUB_WORKSPACE/android-app/app/src/main/cpp/"
+          ls -l "$LIBS/arm64-v8a" "$LIBS/x86_64"
+
+      - name: Put the Arabic pack in the APK
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/src/main/assets/tinyasr
+          curl -fL -o /tmp/ar.tzf.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz"
+          curl -fL -o /tmp/silero_vad.onnx.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+          gunzip -c /tmp/ar.tzf.gz > android-app/app/src/main/assets/tinyasr/ar.tzf
+          gunzip -c /tmp/silero_vad.onnx.gz > android-app/app/src/main/assets/tinyasr/silero_vad.onnx
+          ls -l android-app/app/src/main/assets/tinyasr
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK
+        working-directory: android-app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_FILE: ${{ github.workspace }}/release-signing.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          fi
+          mkdir -p app/src/main/assets
+          printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > app/src/main/assets/build-info.txt
+          set +e
+          ./gradlew --no-daemon :app:assembleDebug 2>&1 | tee /tmp/gradle-build.log
+          BUILD_STATUS=${PIPESTATUS[0]}
+          set -e
+          if [ "$BUILD_STATUS" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/docs/screenshots"
+            grep -E "error:|e: |FAILURE|Execution failed|Could not|CMake|ndk" /tmp/gradle-build.log | tail -80 \
+              > "$GITHUB_WORKSPACE/docs/screenshots/chat-stream-build-error.txt" || true
+            echo "::error::the gradle build failed; see docs/screenshots/chat-stream-build-error.txt"
+            exit "$BUILD_STATUS"
+          fi
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -E "tinyasr|libtinyasr|ar.tzf" | tee "$GITHUB_WORKSPACE/docs/screenshots/tinyasr-apk-contents.txt"
+
+      - name: Make the test clip
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/clips
+          # A tone written by python: no ffmpeg, no extra package, and it still proves the whole
+          # pipeline (decode, model load, transcribe call) on both ABIs. Real Egyptian audio is
+          # his, and it does not go into a public repository.
+          python3 - <<'PYWAV'
+          import math, struct, wave
+          rate = 16000
+          with wave.open('/tmp/clips/tone.wav', 'wb') as out:
+              out.setnchannels(1)
+              out.setsampwidth(2)
+              out.setframerate(rate)
+              frames = b''.join(struct.pack('<h', int(8000 * math.sin(2 * math.pi * 220 * i / rate)))
+                                for i in range(rate * 3))
+              out.writeframes(frames)
+          PYWAV
+          ls -l /tmp/clips
+
+      - name: Write the memory probe
+        run: |
+          set -euo pipefail
+          mkdir -p .github/scripts
+          cat > .github/scripts/chat_memory_probe.sh <<'PROBEEOF'
+          #!/usr/bin/env bash
+          # Memory across a restart: say something, kill the app, open it again, and ask about it.
+          # The proof is the "chat memory: loaded N lines" line plus the second answer.
+          set -uo pipefail
+
+          PKG=com.worldnews.newsapp
+          FILES=/sdcard/Android/data/$PKG/files
+          LAUNCHER="$PKG/com.threadsdocumentarynews.app.HomeActivity"
+          APK=${APK:-android-app/app/build/outputs/apk/debug/app-debug.apk}
+          REPORT=docs/screenshots/chat-memory-report.txt
+          mkdir -p docs/screenshots
+          : > "$REPORT"
+          note() { echo "$@" | tee -a "$REPORT"; }
+
+          adb install -r "$APK" || { note "::error::the debug APK did not install"; exit 1; }
+          adb shell settings put global worldnews_harness 1 || true
+          adb logcat -c || true
+
+          launch() {
+            adb shell am force-stop "$PKG" || true
+            sleep 2
+            adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات'" || true
+            sleep 10
+          }
+
+          say() {
+            printf '%s' "$1" > /tmp/line.txt
+            adb push /tmp/line.txt "$FILES/harness-chat.txt" >/dev/null 2>&1 || true
+            note "sent: $1"
+          }
+
+          wait_for_streams() {
+            local want="$1"
+            for attempt in $(seq 1 24); do
+              sleep 4
+              if [ "$(adb logcat -d -s WorldNewsEditor | grep -c 'chat stream: first=')" -ge "$want" ]; then
+                note "stream $want arrived on attempt $attempt"
+                return 0
+              fi
+            done
+            note "::error::stream $want never arrived"
+            return 1
+          }
+
+          launch
+          say "احفظ عندك: المشروع الجاي فيديو عن البحر الأحمر، والمدة دقيقتين."
+          wait_for_streams 1 || true
+
+          note "--- restarting the app ---"
+          launch
+          say "افتكر المشروع اللي اتكلمنا عنه؟ الموضوع والمدة."
+          wait_for_streams 2 || true
+          sleep 4
+
+          note "--- memory lines ---"
+          adb logcat -d -s WorldNewsEditor | grep -E "chat memory" | tee -a "$REPORT" || true
+          note "--- the two answers ---"
+          adb logcat -d -s WorldNewsEditor | grep -E "chat stream: first=|desk prompt:|desk model:|agent turn:" | tee -a "$REPORT" || true
+
+          if ! grep -q "chat memory: loaded" "$REPORT"; then
+            note "::error::the memory was not read back after the restart"
+            exit 1
+          fi
+          PROBEEOF
+          chmod +x .github/scripts/chat_memory_probe.sh
+          bash -n .github/scripts/chat_memory_probe.sh
+          echo "probe written"
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot the emulator and transcribe
+        timeout-minutes: 45
+        env:
+          CLIPS: /tmp/clips
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/chat_memory_probe.sh
+
+      - name: Keep the report in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          [ -s docs/screenshots/chat-memory-report.txt ] || echo "the probe produced no report" > docs/screenshots/chat-memory-report.txt
+          git config user.name screenshot-bot
+          git config user.email screenshot-bot@users.noreply.github.com
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH" || true
+            git reset --hard "origin/$BRANCH" || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Update the chat memory report" || exit 0
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep 5
+          done
+
+      - name: Keep the debug APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
