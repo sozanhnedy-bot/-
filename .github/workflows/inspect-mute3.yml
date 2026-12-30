@@ -1,0 +1,66 @@
+name: Inspect the pick rows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/inspect-mute3.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Write the pick row excerpt into the repo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          ED=android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
+          gh api "repos/$REPO/contents/$ED?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/ed.java
+          echo "lines: $(wc -l < /tmp/ed.java)" > /tmp/mute3.txt
+          echo "--- addPickRow definition ---" >> /tmp/mute3.txt
+          grep -n 'void addPickRow\|private .* addPickRow' /tmp/ed.java >> /tmp/mute3.txt
+          START=$(grep -n 'void addPickRow' /tmp/ed.java | head -1 | cut -d: -f1)
+          echo "start=$START" >> /tmp/mute3.txt
+          if [ -n "${START:-}" ]; then sed -n "${START},$((START+45))p" /tmp/ed.java >> /tmp/mute3.txt; fi
+          echo "--- the narration pick row area ---" >> /tmp/mute3.txt
+          sed -n '1700,1760p' /tmp/ed.java >> /tmp/mute3.txt
+          echo "--- playFirst ---" >> /tmp/mute3.txt
+          sed -n '5765,5800p' /tmp/ed.java >> /tmp/mute3.txt
+          echo "--- narration playback ---" >> /tmp/mute3.txt
+          grep -n 'narrationUri' /tmp/ed.java | sed -n '1,40p' >> /tmp/mute3.txt
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GH_TOKEN"]
+          repo = "sozanhnedy-bot/-"
+          branch = "skills-auto"
+          path = "data/mute-inspect3.txt"
+          body = open("/tmp/mute3.txt", "rb").read()
+          def api(url, method="GET", payload=None):
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + token)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=60) as r:
+                  return json.loads(r.read().decode())
+          sha = None
+          try:
+              sha = api("https://api.github.com/repos/%s/contents/%s?ref=%s" % (repo, path, branch))["sha"]
+          except Exception:
+              pass
+          payload = {"message": "Inspect: the pick rows and the player", "content": base64.b64encode(body).decode(), "branch": branch}
+          if sha:
+              payload["sha"] = sha
+          api("https://api.github.com/repos/%s/contents/%s" % (repo, path), "PUT", payload)
+          print("wrote", path, len(body))
+          PY
