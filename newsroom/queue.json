@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:45:06Z",
+  "updated_at": "2026-12-30T10:46:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9301,8 +9301,8 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-30T10:45:03Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T10:46:44Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -9368,9 +9368,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 333 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-30T10:46:44Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T10:44:31Z",
+      "started_at": "2026-12-30T10:46:44Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -9379,13 +9385,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:59:17Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المقدمة لا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي ودون تكرار أو حشو غير",
-      "request_id": "NR-20261230-0001"
-    },
     {
       "at": "2026-12-30T03:59:18Z",
       "robot": "writer",
@@ -10761,6 +10760,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T10:46:44Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
     }
   ]
 }
