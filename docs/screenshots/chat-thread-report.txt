@@ -6,7 +6,7 @@ none
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity (has extras) }
 
 Exception occurred while executing 'start':
-java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity (has extras) } from null (pid=2853, uid=2000) not exported from uid 10192
+java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity (has extras) } from null (pid=3565, uid=2000) not exported from uid 10192
 	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1136)
 	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1069)
 	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:742)
@@ -24,17 +24,17 @@ java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000
 	at android.os.Binder.execTransactInternal(Binder.java:1344)
 	at android.os.Binder.execTransact(Binder.java:1275)
 am start reported a non-zero status
-captured shot-chat-thread-0-open.png on attempt 1 (1378612 bytes)
+captured shot-chat-thread-0-open.png on attempt 1 (1378908 bytes)
 --- he types: عايز حاجة عن البحر
-captured shot-chat-thread-1-ordinary.png on attempt 1 (1378612 bytes)
+captured shot-chat-thread-1-ordinary.png on attempt 1 (1378908 bytes)
 --- he types: خليها أقصر
-captured shot-chat-thread-2-followup.png on attempt 1 (1378861 bytes)
+captured shot-chat-thread-2-followup.png on attempt 1 (1379314 bytes)
 --- he types: لأ مش كده، خليها عن البحر الأحمر
-captured shot-chat-thread-3-correction.png on attempt 1 (1378768 bytes)
+captured shot-chat-thread-3-correction.png on attempt 1 (1379176 bytes)
 --- he types: طيب اعملها فيديو قصير
-captured shot-chat-thread-4-produce.png on attempt 1 (1378768 bytes)
+captured shot-chat-thread-4-produce.png on attempt 1 (1379176 bytes)
 --- he types: عايز حاجة حلوة
-captured shot-chat-thread-5-question.png on attempt 1 (1378845 bytes)
+captured shot-chat-thread-5-question.png on attempt 1 (1378830 bytes)
 --- what the app did with each line ---
 --- the menu question must be gone ---
 the fixed menu question never appeared
