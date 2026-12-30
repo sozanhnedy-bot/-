@@ -1,0 +1,53 @@
+name: Radar own concurrency 30 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Give the radar its own concurrency group
+        run: |
+          python3 - <<'PY'
+          path = ".github/workflows/newsroom-radar.yml"
+          text = open(path, encoding="utf-8").read()
+          old = "concurrency:\n  group: newsroom\n  cancel-in-progress: false"
+          new = ("# مجموعة خاصة بالرادار: لما شارك مجموعة المنسّق، كل جولة منسّق كانت بتلغي\n"
+                 "# تشغيل الرادار المستنّي (٣٠ ديسمبر: تشغيلان يدويان اتلغوا قبل ما يبدأوا).\n"
+                 "concurrency:\n  group: newsroom-radar\n  cancel-in-progress: false")
+          if old not in text:
+              print("already changed or different shape")
+              raise SystemExit(0)
+          text = text.replace(old, new)
+          # سحب الكود كان بيقف على ٥ دقايق، والتشغيل المعلّق والمقفول بيبانوا زي بعض من برّه.
+          before = text
+          text = text.replace("        # خطوة السحب بتعلّق أحيانًا على GitHub؛ بعد ٥ دقايق تتقفل بدل ما تقفل الغرفة كلها\n        timeout-minutes: 5",
+                              "        # خطوة السحب بتعلّق أحيانًا على GitHub؛ بعد ١٠ دقايق تتقفل بدل ما تقفل الغرفة كلها\n        timeout-minutes: 10")
+          if text == before:
+              print("checkout timeout line not found as expected")
+          open(path, "w", encoding="utf-8").write(text)
+          print("radar concurrency group changed")
+          PY
+      - name: Tests
+        run: python -m unittest discover -s tests
+      - name: Commit and push
+        run: |
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add -A
+          git commit -m "radar: مجموعة concurrency خاصة بيه بدل ما يشارك المنسّق (كل جولة كانت بتلغي تشغيله)" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
