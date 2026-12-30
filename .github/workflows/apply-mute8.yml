@@ -1,0 +1,123 @@
+name: Sheet above the tool row
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute8.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Lift the sheet and run the gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "The sheet stops above the tool row, so its last row is reachable"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          if "sheetLp.bottomMargin" in s:
+              print("already patched")
+          else:
+              a1 = ("        screen.post(() -> {\n"
+                    "            android.view.View focused = getCurrentFocus();")
+              b1 = ("        screen.post(() -> {\n"
+                    "            // The sheet ran to the bottom of the screen and the tool row was drawn over its last\n"
+                    "            // rows: the narration mute could be tapped and never seen. The sheet now ends above\n"
+                    "            // the tool row and the navigation bar.\n"
+                    "            if (sheetBody != null && toolRowWrap != null) {\n"
+                    "                FrameLayout.LayoutParams sheetLp =\n"
+                    "                        (FrameLayout.LayoutParams) sheetBody.getLayoutParams();\n"
+                    "                if (sheetLp != null) {\n"
+                    "                    int tools = toolRowWrap.getHeight() > 0 ? toolRowWrap.getHeight() : dp(96);\n"
+                    "                    sheetLp.bottomMargin = tools + dp(8) + systemNavInset();\n"
+                    "                    sheetBody.setLayoutParams(sheetLp);\n"
+                    "                }\n"
+                    "            }\n"
+                    "            android.view.View focused = getCurrentFocus();")
+              if a1 not in s:
+                  sys.exit("the post block anchor is missing")
+              s = s.replace(a1, b1, 1)
+
+              a2 = ("    private int bottomInset() {\n"
+                    "        int nav = 0;\n"
+                    "        try {\n"
+                    "            if (android.os.Build.VERSION.SDK_INT >= 23) {\n"
+                    "                android.view.WindowInsets insets = getWindow().getDecorView().getRootWindowInsets();\n"
+                    "                if (insets != null) nav = insets.getStableInsetBottom();\n"
+                    "            }\n"
+                    "        } catch (Throwable ignored) {\n"
+                    "        }\n"
+                    "        return dp(96) + nav;\n"
+                    "    }")
+              b2 = ("    /** Just the navigation bar, which the sheet has to clear as well as the tool row. */\n"
+                    "    private int systemNavInset() {\n"
+                    "        try {\n"
+                    "            if (android.os.Build.VERSION.SDK_INT >= 23) {\n"
+                    "                android.view.WindowInsets insets = getWindow().getDecorView().getRootWindowInsets();\n"
+                    "                if (insets != null) return insets.getStableInsetBottom();\n"
+                    "            }\n"
+                    "        } catch (Throwable ignored) {\n"
+                    "        }\n"
+                    "        return 0;\n"
+                    "    }\n"
+                    "\n"
+                    "    /** The tool row and the navigation bar together. */\n"
+                    "    private int bottomInset() {\n"
+                    "        return dp(96) + systemNavInset();\n"
+                    "    }")
+              if a2 not in s:
+                  sys.exit("the bottomInset anchor is missing")
+              s = s.replace(a2, b2, 1)
+
+              for attempt in range(6):
+                  try:
+                      info = api(ED)
+                      api(ED, "PUT", {"message": MSG,
+                                      "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                      "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", ED, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + ED)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          grep -q 'sheetLp.bottomMargin' /tmp/check.java || { echo "::error::the sheet margin did not land"; exit 1; }
+          grep -q 'systemNavInset' /tmp/check.java || { echo "::error::the nav inset helper did not land"; exit 1; }
+          gh workflow run mute-gate.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 20
+          gh run list -R sozanhnedy-bot/- --workflow=mute-gate.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
