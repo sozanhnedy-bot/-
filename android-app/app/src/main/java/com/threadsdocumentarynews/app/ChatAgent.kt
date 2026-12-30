@@ -129,9 +129,13 @@ ${'$'}SKILLS
                 append(SKILL_RULES.replace("${'$'}SKILLS", skillLines.ifEmpty { "- مفيش مهارات متاحة\n" }))
                 if (state.isNotBlank()) {
                     append("\n").append(state.trim()).append('\n')
-                } else if (history.isNotEmpty()) {
-                    append("\nآخر كلام في الشات:\n")
-                    for (line in history.takeLast(8)) append("- ").append(line).append('\n')
+                }
+                // The conversation goes in every time, not only when the state block is empty.
+                // Measured: with the state present the history was dropped, and the desk answered
+                // "I don't remember a project" one line after being told the project.
+                if (history.isNotEmpty()) {
+                    append("\nآخر كلام في الشات (من الأقدم للأحدث):\n")
+                    for (line in history.takeLast(10)) append("- ").append(line).append('\n')
                 }
                 append("\nطلب المستخدم دلوقتي: ").append(order)
             }
