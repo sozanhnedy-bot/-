@@ -2880,12 +2880,33 @@ public final class EditorActivity extends Activity {
                     return;
                 }
                 String line = result.getText() == null ? "" : result.getText().trim();
-                line = readableReply(line, result.getCalls().isEmpty());
+                java.util.List<ChatAgent.Call> work = new java.util.ArrayList<>();
+                for (ChatAgent.Call c : result.getCalls()) {
+                    if (c.getName() != null && !"load_skill".equals(c.getName())) work.add(c);
+                }
+                boolean chainRan = false;
+                if (work.isEmpty() && explicitOrder) {
+                    // The desk read a card and stopped: a named order still produces, so the chain
+                    // runs here instead of the chat promising work that never starts.
+                    String subject = order;
+                    if (chatState.topic != null && !chatState.topic.isEmpty()
+                            && (order.split("\\s+").length < 4 || order.contains("اعملها")
+                            || order.contains("اعمله") || order.contains("كمّلها"))) {
+                        subject = chatState.topic;
+                    }
+                    work.add(new ChatAgent.Call("writer",
+                            java.util.Collections.singletonMap("task", subject)));
+                    chainRan = true;
+                    android.util.Log.i("WorldNewsEditor",
+                            "agent turn: order with no work call - the chain runs here");
+                }
+                line = readableReply(line, work.isEmpty());
+                if (chainRan) line = "ماشي، بشتغل عليه دلوقتي.";
                 if (!line.isEmpty()) {
                     chatAppend(line);
                     chatState.addDesk(line);
                 }
-                java.util.List<ChatAgent.Call> calls = result.getCalls();
+                java.util.List<ChatAgent.Call> calls = work;
                 android.util.Log.i("WorldNewsEditor", "agent turn: calls=" + calls.size()
                         + " text=" + (line.isEmpty() ? "-" : line));
                 if (calls.isEmpty()) {
@@ -2902,6 +2923,7 @@ public final class EditorActivity extends Activity {
                     return;
                 }
                 videoTurn = false;
+                if (chainRan && namesVideo(order)) videoTurn = true;
                 for (ChatAgent.Call call : calls) {
                     if ("render".equals(call.getName()) || "artist".equals(call.getName())) videoTurn = true;
                 }
