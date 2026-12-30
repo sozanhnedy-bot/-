@@ -188,6 +188,8 @@ def handoff_age_hours(item: dict, moment: datetime | None = None) -> float:
 # الحادثة (٣٠ ديسمبر): إعادة بند للطابور اتمسحت بصمت لأن جولة منسّق كانت شغالة على
 # نسخة قديمة وكتبت فوقها. تعديل بيضيع من غير ما حد يعرف أخطر من أي بوابة.
 _QUEUE_STAMP: dict[str, str] = {}
+# آخر نسخة من الطابور قريتها العملية دي من الريبو (مش من كتاباتها هي).
+_QUEUE_BASELINE: dict[str, str] = {}
 
 
 def load_queue() -> dict:
@@ -203,6 +205,7 @@ def load_queue() -> dict:
     data.setdefault("items", [])
     data.setdefault("log", [])
     _QUEUE_STAMP[str(QUEUE_PATH)] = str(data.get("updated_at") or "")
+    _QUEUE_BASELINE.setdefault(str(QUEUE_PATH), str(data.get("updated_at") or ""))
     policy = data.get("policy") if isinstance(data.get("policy"), dict) else {}
     merged = dict(DEFAULT_POLICY)
     merged.update({k: v for k, v in policy.items() if v is not None})
@@ -549,6 +552,18 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
 # ----------------------------------------------------------------------------
 # Git: الطابور ملف في الريبو، فالتغيير يتدفع بعد كل خطوة
 # ----------------------------------------------------------------------------
+def _remote_queue_updated_at() -> str:
+    """نسخة الطابور على origin/main — للمقارنة قبل الدفع."""
+    try:
+        shown = subprocess.run(["git", "show", "origin/main:newsroom/queue.json"],
+                               cwd=str(ROOT), capture_output=True, text=True, check=False)
+        if shown.returncode != 0:
+            return ""
+        return str(json.loads(shown.stdout).get("updated_at") or "")
+    except (OSError, ValueError):
+        return ""
+
+
 def git_commit(paths: list[str], message: str) -> bool:
     if (os.environ.get("NEWSROOM_COMMIT") or "").strip() not in {"1", "true", "yes"}:
         print(f"[git] skip commit (NEWSROOM_COMMIT off): {message}", flush=True)
@@ -568,6 +583,17 @@ def git_commit(paths: list[str], message: str) -> bool:
     if commit.returncode != 0:
         print("[git] commit failed", flush=True)
         return False
+    # الحادثة (٣٠ ديسمبر): جولة اتشغلت من كوميت أقدم كتبت نسخة قديمة من الطابور فوق
+    # إعادة بندين نزلت بعدها. القفل المحلي ما بيمسكش دي، لأن النسخة القديمة كانت
+    # على القرص وقت القراءة. الحل: قبل أي دفع نقارن نسخة origin/main بالنسخة اللي
+    # العملية بدأت منها، ولو الريموت أحدث بنرفض الدفع ونرمي خطأ.
+    subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=str(ROOT), check=False)
+    baseline = _QUEUE_BASELINE.get(str(QUEUE_PATH))
+    remote = _remote_queue_updated_at()
+    if baseline and remote and remote != baseline and remote != _QUEUE_STAMP.get(str(QUEUE_PATH)):
+        raise Fatal(
+            "الطابور على origin/main اتغيّر بعد ما بدأت (" + baseline + " → " + remote +
+            "): الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة.")
     # المراحل بقت في مجموعات تشغيل منفصلة، فممكن أكتر من روبوت يكتب في queue.json
     # في نفس اللحظة: 6 محاولات بانتظار متزايد بدل 3.
     for attempt in range(1, 7):
@@ -576,8 +602,9 @@ def git_commit(paths: list[str], message: str) -> bool:
             if subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=str(ROOT), check=False).returncode == 0:
                 print(f"[git] pushed: {message}", flush=True)
                 try:
-                    _QUEUE_STAMP[str(QUEUE_PATH)] = str(
-                        json.loads(QUEUE_PATH.read_text(encoding="utf-8")).get("updated_at") or "")
+                    pushed = str(json.loads(QUEUE_PATH.read_text(encoding="utf-8")).get("updated_at") or "")
+                    _QUEUE_STAMP[str(QUEUE_PATH)] = pushed
+                    _QUEUE_BASELINE[str(QUEUE_PATH)] = pushed
                 except (OSError, ValueError):
                     pass
                 return True

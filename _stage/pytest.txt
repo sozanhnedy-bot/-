@@ -72,10 +72,10 @@ NR-20261228-0005 · blocked · writer ·
 Rendered 59 internal news pages.
 ....Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
-............................Wrote 26 blog news entries to /tmp/tmpj4b99vlc/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpj4b99vlc/site
-Wrote 26 blog news entries to /tmp/tmpa7ik52es/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpa7ik52es/site
+............................Wrote 25 blog news entries to /tmp/tmphbsw4jpg/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmphbsw4jpg/site
+Wrote 25 blog news entries to /tmp/tmplfdgo1sz/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmplfdgo1sz/site
 Rendered 1 internal news pages.
 Rendered 0 internal news pages.
 Social publisher is disabled; no external API calls were made.
@@ -87,9 +87,9 @@ Social publisher is disabled; no external API calls were made.
 .[publisher] قراءة المدونة: 2 بوست في 0.0ث — لقيت البوست المطابق
 .[publisher] قراءة بوستات المدونة فشلت (RuntimeError) — هنشر عادي
 .[publisher] قراءة المدونة: 1 بوست في 0.0ث — مفيش عنوان مطابق، هننشر
-...................[radar] ترندات: 1
+............F..........[radar] ترندات: 1
 [radar] ترند من غير موضوع (أقل من كلمتين مميزتين): 7 يناير
-.......F..مفيش شغلانة بالكود NR-NOPE
+...........مفيش شغلانة بالكود NR-NOPE
 ......NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 [publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية
@@ -105,7 +105,7 @@ NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 ...........[RSS] FAILED | اختبار | error=TimeoutError
 ..............................AI summarization is disabled; using safe RSS excerpts.
 [prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
-[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:18:58.052015Z
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:46:26.784670Z
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 No new RSS items; the existing news data is unchanged.
@@ -205,18 +205,15 @@ No new RSS items; the existing news data is unchanged.
 {"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 501}
 ...............
 ======================================================================
-FAIL: test_same_reason_twice_goes_to_review (test_repeat_rejection.RepeatRejectionTests.test_same_reason_twice_goes_to_review)
+FAIL: test_no_remote_copy_means_no_block (test_queue_write_guard.RemoteQueueGuardTests.test_no_remote_copy_means_no_block)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_repeat_rejection.py", line 31, in test_same_reason_twice_goes_to_review
-    self.assertEqual(item["state"], common.STATE_REVIEW)
-AssertionError: 'queued' != 'needs_review'
-- queued
-+ needs_review
-
+  File "/home/runner/work/-/-/tests/test_queue_write_guard.py", line 66, in test_no_remote_copy_means_no_block
+    self.assertIn(common._remote_queue_updated_at(), ("", ) or ("",))
+AssertionError: '2026-12-30T16:39:52Z' not found in ('',)
 
 ----------------------------------------------------------------------
-Ran 474 tests in 14.956s
+Ran 479 tests in 17.601s
 
 FAILED (failures=1)
 

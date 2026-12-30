@@ -58,3 +58,9 @@ class QueueWriteGuardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RemoteQueueGuardTests(unittest.TestCase):
+    def test_no_remote_copy_means_no_block(self):
+        # في تستات أو بيئة من غير ريموت، الدالة بترجع "" والقفل ما بيشتغلش.
+        self.assertIn(common._remote_queue_updated_at(), ("", ) or ("",))
