@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:22:08Z",
+  "updated_at": "2026-12-30T21:22:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10746,30 +10746,70 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 3
       }
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-30T21:22:16Z",
+      "events": [
+        {
+          "at": "2026-12-30T21:22:16Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «ليلة رأس السنة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T21:10:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261230-0017",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-30T21:22:16Z",
+        "primary_source": "سكاي نيوز عربية",
+        "primary_url": "https://www.skynewsarabia.com/world/1914712-%D9%87%D8%AF%D9%86%D8%A9-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D8%AF%D8%A7%D9%85-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%88%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7",
+        "published_at": "2026-12-30T21:10:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2026-12-30T18:00:28Z",
+            "summary": "قتل 11 شخصا على الأقل وأصيب العشرات، الأربعاء، جراء هجمات متبادلة بين روسيا وأوكرانيا، قبل ساعات من دخول هدنة مؤقتة لمدة 48 ساعة بمناسبة رأس السنة حيز التنفيذ، وسط تحذيرات أوكرانية من ضربات روسية جديدة.",
+            "url": "https://www.skynewsarabia.com/world/1914712-%D9%87%D8%AF%D9%86%D8%A9-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D8%AF%D8%A7%D9%85-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%88%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7"
+          },
+          {
+            "name": "فرانس 24 عربي",
+            "published_at": "2026-12-30T11:10:55Z",
+            "summary": "انطلقت أمس فعاليات الاحتفال السنوي لثقافة \"الفايكنغ\" في جزر إسكتلندية، والذي يتضمن أكبر مهرجان للنيران في المدينة القديمة في إدنبرة، بمشاركة 15 ألف شخص يحملون المشاعل. يُعلن هذا الموكب التقليدي انطلاق احتفالات رأس السنة الميلادية، وتحتشد جماهير غفيرة على طول مسار الموكب للمشاركة في الأجواء الاحتفالية.",
+            "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261230-%D8%A8%D8%AF%D8%A1-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%81%D8%A7%D9%8A%D9%83%D9%86%D8%BA-%D9%81%D9%8A-%D8%A5%D8%B3%D9%83%D8%AA%D9%84%D9%86%D8%AF%D8%A7"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2026-12-30T14:38:35Z",
+            "summary": "وجه وزير الداخلية المصري محمود توفيق بـ«رفع درجة الاستعداد القصوى»... وراجع خطط انتشار القوات.",
+            "url": "https://aawsat.com/node/5358528"
+          }
+        ],
+        "title": "ليلة رأس السنة",
+        "trend": {
+          "appeared_at": "2026-12-30T21:10:00Z",
+          "geo": "SA",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "title": "ليلة رأس السنة",
+          "traffic": "1000+"
+        }
+      },
+      "updated_at": "2026-12-30T21:22:16Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T18:07:19Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 335 كلمة والمطلوب 400 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T18:07:32Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى 400 كلمة دون تكرار أو حشو غير مسموح.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T18:07:32Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0013 في 43 ثانية (كود 1).",
-      "request_id": "NR-20261230-0013"
-    },
     {
       "at": "2026-12-30T18:07:34Z",
       "robot": "writer",
@@ -12067,6 +12107,25 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0013 في 30 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:22:10Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T21:22:16Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الجزيرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T21:22:16Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0017: الرادار طلب خبرًا من ترند «ليلة رأس السنة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T21:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0017"
     }
   ]
 }
