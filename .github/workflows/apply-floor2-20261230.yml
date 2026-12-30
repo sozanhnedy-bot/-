@@ -1,0 +1,65 @@
+name: Flat floor 450 only 30 Dec v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pytest
+        run: python3 -m pip install --quiet pytest
+      - name: Write the flat floor files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_floor.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python3 -m pytest -q tests/ 2>&1 | tee /tmp/pytest.txt
+      - name: Dump the pytest tail when the tests fail
+        if: failure()
+        run: |
+          mkdir -p _stage
+          {
+            echo '### pytest -q tests/'
+            cat /tmp/pytest.txt
+            echo
+            echo '### assets present in the checkout'
+            git ls-files assets | sed -n '1,80p'
+          } > _stage/pytest.txt
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add -A
+          git commit -m "debug: pytest tail for the flat floor run"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          exit 0
+      - name: Commit the flat floor
+        if: success()
+        run: |
+          git rm -q _stage/payload_floor.json
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add -A
+          git commit -m "writer: الحد المطلوب ٤٥٠ ثابت مهما كانت المادة، والنسبة بقت فحص على ركاكة المصادر؛ وممر التمديد بيستهدف ٤٥٠"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
