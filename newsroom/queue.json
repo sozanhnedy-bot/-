@@ -10538,12 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T16:09:12Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 7 ثانية (كود 0)."
-    },
-    {
       "at": "2026-12-30T16:09:14Z",
       "robot": "writer",
       "status": "step_start",
@@ -11860,6 +11854,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2026-12-30T19:37:50Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
