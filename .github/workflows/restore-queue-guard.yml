@@ -1,0 +1,137 @@
+name: Restore the queue and guard it
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/restore-queue-guard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  P: |
+    ZGlmZiAtLWdpdCBhL25ld3Nyb29tL2NvbW1vbi5weSBiL25ld3Nyb29tL2NvbW1vbi5weQpp
+    bmRleCBiNDRmOWZlLi5iZDE0MTllIDEwMDY0NAotLS0gYS9uZXdzcm9vbS9jb21tb24ucHkK
+    KysrIGIvbmV3c3Jvb20vY29tbW9uLnB5CkBAIC0xNjAsNyArMTYwLDE5IEBAIGRlZiBsb2Fk
+    X3F1ZXVlKCkgLT4gZGljdDoKICAgICByZXR1cm4gZGF0YQogCiAKK1FVRVVFX1NDSEVNQV9W
+    RVJTSU9OID0gMQorCisKIGRlZiBzYXZlX3F1ZXVlKHF1ZXVlOiBkaWN0KSAtPiBOb25lOgor
+    ICAgICIiItmK2YPYqtioINin2YTYt9in2KjZiNixINi52YTZiSDYp9mE2YLYsdi1LiDYt9in
+    2KjZiNixINmF2LQg2LfYp9io2YjYsSDYrdmC2YrZgtmKINmF2KfZitiq2YPYqtio2LQuCisK
+    KyAgICDYp9mE2K3Yp9iv2KvYqSAo2aPZoCDYr9mK2LPZhdio2LEpOiDYqtiz2Kog2LTYutmR
+    2YQgd3JpdGVfaW5fc2VjdGlvbnMg2KjYp9mE2LfYp9io2YjYsSDYp9mE2YjZh9mF2YoKKyAg
+    ICB7Iml0ZW1zIjogW10sICJwb2xpY3kiOiB7fX3YjCDZiNin2YTYr9in2YTYqSDZhtin2K/Y
+    qiBzYXZlX3F1ZXVl2Iwg2YHYp9mE2YXZhNmBINin2YTYrdmC2YrZgtmKCisgICAgbmV3c3Jv
+    b20vcXVldWUuanNvbiDYp9iq2YPYqtioINmB2YjZgtmHINin2YTYt9in2KjZiNixINin2YTZ
+    iNmH2YXZiiDZiNin2KrYr9mB2Lkg2LnZhNmJIG1haW4uINin2YTYrdin2LHYsyDYr9mHCisg
+    ICAg2KjZitmF2YbYuSDYp9mE2YPYqtin2KjYqSDZhNij2Yog2LfYp9io2YjYsSDZhdin2YTZ
+    iNi0IHNjaGVtYV92ZXJzaW9uIOKAlCDZg9mEINin2YTYt9mI2KfYqNmK2LEg2KfZhNit2YLZ
+    itmC2YrYqSDYudmG2K/Zh9inINmI2KfYrdivLgorICAgICIiIgorICAgIGlmIG5vdCBpc2lu
+    c3RhbmNlKHF1ZXVlLCBkaWN0KSBvciBxdWV1ZS5nZXQoInNjaGVtYV92ZXJzaW9uIikgIT0g
+    UVVFVUVfU0NIRU1BX1ZFUlNJT046CisgICAgICAgIHJhaXNlIEZhdGFsKCLYt9in2KjZiNix
+    INmF2KfZhNmI2LQgc2NoZW1hX3ZlcnNpb24g4oCUINmF2LQg2YfZhtmD2KrYqNmHINmB2YjZ
+    giDYp9mE2LfYp9io2YjYsSDYp9mE2K3ZgtmK2YLZii4iKQogICAgIHF1ZXVlWyJ1cGRhdGVk
+    X2F0Il0gPSBpc28oKQogICAgIFFVRVVFX1BBVEgucGFyZW50Lm1rZGlyKHBhcmVudHM9VHJ1
+    ZSwgZXhpc3Rfb2s9VHJ1ZSkKICAgICBoYW5kbGUsIHRlbXBfcGF0aCA9IHRlbXBmaWxlLm1r
+    c3RlbXAoZGlyPXN0cihRVUVVRV9QQVRILnBhcmVudCksIHByZWZpeD0iLnF1ZXVlLSIsIHN1
+    ZmZpeD0iLmpzb24iKQpkaWZmIC0tZ2l0IGEvdGVzdHMvdGVzdF93cml0ZXJfc2VjdGlvbnMu
+    cHkgYi90ZXN0cy90ZXN0X3dyaXRlcl9zZWN0aW9ucy5weQppbmRleCA0Y2MzMTZlLi45Njc1
+    MjE1IDEwMDY0NAotLS0gYS90ZXN0cy90ZXN0X3dyaXRlcl9zZWN0aW9ucy5weQorKysgYi90
+    ZXN0cy90ZXN0X3dyaXRlcl9zZWN0aW9ucy5weQpAQCAtMzUsNyArMzUsOSBAQCBjbGFzcyBX
+    cml0ZUluU2VjdGlvbnNUZXN0cyh1bml0dGVzdC5UZXN0Q2FzZSk6CiAgICAgZGVmIHRlc3Rf
+    c2l4X3NlY3Rpb25zX2FuZF9hX3RpdGxlX21ha2VfdGhlX2FydGljbGUoc2VsZik6CiAgICAg
+    ICAgIHJlcGxpZXMgPSBbc2VjdGlvbl9wYXlsb2FkKGluZGV4KSBmb3IgaW5kZXggaW4gcmFu
+    Z2UobGVuKHdyaXRlci5TRUNUSU9OX1BMQU4pKV0KICAgICAgICAgcmVwbGllcy5hcHBlbmQo
+    dGl0bGVfcGF5bG9hZCgpKQotICAgICAgICB3aXRoIG1vY2sucGF0Y2gub2JqZWN0KHdyaXRl
+    ciwgImNhbGxfbW9kZWxfanNvbiIsIHNpZGVfZWZmZWN0PXJlcGxpZXMpOgorICAgICAgICB3
+    aXRoIG1vY2sucGF0Y2gub2JqZWN0KHdyaXRlciwgImNhbGxfbW9kZWxfanNvbiIsIHNpZGVf
+    ZWZmZWN0PXJlcGxpZXMpLCBcCisgICAgICAgICAgICAgbW9jay5wYXRjaC5vYmplY3QoY29t
+    bW9uLCAic2F2ZV9xdWV1ZSIsIGxhbWJkYSBxOiBOb25lKSwgXAorICAgICAgICAgICAgIG1v
+    Y2sucGF0Y2gub2JqZWN0KGNvbW1vbiwgImxvZ19ydW4iLCBsYW1iZGEgKmEsICoqazogTm9u
+    ZSk6CiAgICAgICAgICAgICBhcnRpY2xlID0gd3JpdGVyLndyaXRlX2luX3NlY3Rpb25zKG9i
+    amVjdCgpLCAibSIsIEZBQ1RTLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+    ICAgICAgICAgICAgICB7InNvdXJjZXMiOiBTT1VSQ0VTLCAiY2F0ZWdvcnkiOiAiYXJhYiJ9
+    LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB7Iml0
+    ZW1zIjogW10sICJwb2xpY3kiOiB7fX0sIHsicmVxdWVzdF9pZCI6ICJOUi1TIn0pCkBAIC00
+    OCw3ICs1MCw5IEBAIGNsYXNzIFdyaXRlSW5TZWN0aW9uc1Rlc3RzKHVuaXR0ZXN0LlRlc3RD
+    YXNlKToKIAogICAgIGRlZiB0ZXN0X2Ffc2VjdGlvbl93aXRob3V0X2ZhY3RzX3N0b3BzX3Ro
+    ZV9hcnRpY2xlKHNlbGYpOgogICAgICAgICByZXBsaWVzID0gW3NlY3Rpb25fcGF5bG9hZCgw
+    KSwgeyJpbnN1ZmZpY2llbnQiOiBUcnVlLCAicmVhc29uIjogItmF2YHZiti0INit2YLYp9im
+    2YIg2YPZgdin2YrYqSJ9XQotICAgICAgICB3aXRoIG1vY2sucGF0Y2gub2JqZWN0KHdyaXRl
+    ciwgImNhbGxfbW9kZWxfanNvbiIsIHNpZGVfZWZmZWN0PXJlcGxpZXMpOgorICAgICAgICB3
+    aXRoIG1vY2sucGF0Y2gub2JqZWN0KHdyaXRlciwgImNhbGxfbW9kZWxfanNvbiIsIHNpZGVf
+    ZWZmZWN0PXJlcGxpZXMpLCBcCisgICAgICAgICAgICAgbW9jay5wYXRjaC5vYmplY3QoY29t
+    bW9uLCAic2F2ZV9xdWV1ZSIsIGxhbWJkYSBxOiBOb25lKSwgXAorICAgICAgICAgICAgIG1v
+    Y2sucGF0Y2gub2JqZWN0KGNvbW1vbiwgImxvZ19ydW4iLCBsYW1iZGEgKmEsICoqazogTm9u
+    ZSk6CiAgICAgICAgICAgICBhcnRpY2xlID0gd3JpdGVyLndyaXRlX2luX3NlY3Rpb25zKG9i
+    amVjdCgpLCAibSIsIEZBQ1RTLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+    ICAgICAgICAgICAgICB7InNvdXJjZXMiOiBTT1VSQ0VTLCAiY2F0ZWdvcnkiOiAiYXJhYiJ9
+    LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB7Iml0
+    ZW1zIjogW10sICJwb2xpY3kiOiB7fX0sIHsicmVxdWVzdF9pZCI6ICJOUi1TIn0pCkBAIC0x
+    MDAsNiArMTA0LDIwIEBAIGNsYXNzIEhhbmRsZXJTZWN0aW9uVGVzdHModW5pdHRlc3QuVGVz
+    dENhc2UpOgogICAgICAgICBzZWN0aW9ucy5hc3NlcnRfbm90X2NhbGxlZCgpCiAKIAorY2xh
+    c3MgUXVldWVHdWFyZFRlc3RzKHVuaXR0ZXN0LlRlc3RDYXNlKToKKyAgICAiIiLYt9in2KjZ
+    iNixINmI2YfZhdmKINmF2KfZitiq2YPYqtio2LQg2YHZiNmCINin2YTYt9in2KjZiNixINin
+    2YTYrdmC2YrZgtmKICjYrdin2K/Yq9ipINmj2aAg2K/Zitiz2YXYqNixKS4iIiIKKworICAg
+    IGRlZiB0ZXN0X2FfcXVldWVfd2l0aG91dF9zY2hlbWFfdmVyc2lvbl9pc19yZWZ1c2VkKHNl
+    bGYpOgorICAgICAgICB3aXRoIHNlbGYuYXNzZXJ0UmFpc2VzKGNvbW1vbi5GYXRhbCk6Cisg
+    ICAgICAgICAgICBjb21tb24uc2F2ZV9xdWV1ZSh7Iml0ZW1zIjogW10sICJwb2xpY3kiOiB7
+    fX0pCisKKyAgICBkZWYgdGVzdF90aGVfcmVhbF9xdWV1ZV9maWxlX2lzX25vdF90b3VjaGVk
+    KHNlbGYpOgorICAgICAgICBiZWZvcmUgPSBjb21tb24uUVVFVUVfUEFUSC5yZWFkX2J5dGVz
+    KCkKKyAgICAgICAgd2l0aCBzZWxmLmFzc2VydFJhaXNlcyhjb21tb24uRmF0YWwpOgorICAg
+    ICAgICAgICAgY29tbW9uLnNhdmVfcXVldWUoeyJpdGVtcyI6IFtdfSkKKyAgICAgICAgc2Vs
+    Zi5hc3NlcnRFcXVhbChjb21tb24uUVVFVUVfUEFUSC5yZWFkX2J5dGVzKCksIGJlZm9yZSkK
+    KworCiBjbGFzcyBTY3JpcHQ6CiAgICAgZGVmIF9faW5pdF9fKHNlbGYsIHJlcGxpZXMpOgog
+    ICAgICAgICBzZWxmLnJlcGxpZXMgPSBsaXN0KHJlcGxpZXMpCg==
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Restore queue.json from the last good commit
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          git checkout 5554b73 -- newsroom/queue.json
+          python3 -c "import json;d=json.load(open('newsroom/queue.json'));print('items',len(d['items']),'updated_at',d['updated_at'])"
+          git add newsroom/queue.json
+          git commit -m "queue: استرجاع الطابور بعد ما تست كتب فوقه"
+          git push origin HEAD:main
+      - name: Apply the write guard and check it
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          printf '%s' "$P" | tr -d ' \n' | base64 -d > /tmp/g.patch
+          wc -c /tmp/g.patch
+          git apply --3way /tmp/g.patch || git apply /tmp/g.patch
+          python3 -m py_compile newsroom/common.py newsroom/writer.py
+          grep -n "QUEUE_SCHEMA_VERSION" newsroom/common.py | head -3
+          pip install -q -r requirements.txt pytest
+          python3 -m pytest -q
+          if [ -n "$(git status --porcelain newsroom/queue.json)" ]; then
+            echo "queue.json was modified by the test suite"; git diff --stat newsroom/queue.json; exit 1
+          fi
+          python3 -c "import json;d=json.load(open('newsroom/queue.json'));print('items after suite',len(d['items']))"
+          git add -A
+          git diff --cached --stat
+          git commit -m "queue: refuse to save a queue that is not ours"
+          git push origin HEAD:main
+      - name: Wake the newsroom chain
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/newsroom.yml/dispatches" \
+            -d '{"ref":"main"}' -w '\nHTTP %{http_code}\n'
