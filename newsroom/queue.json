@@ -9283,13 +9283,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T03:36:46Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 22 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0006"
-    },
-    {
       "at": "2026-12-30T03:36:57Z",
       "robot": "writer",
       "status": "json_retry",
@@ -10668,6 +10661,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0005 في 105 ثانية (كود 1).",
       "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:51:31Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
