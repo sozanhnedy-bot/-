@@ -184,8 +184,48 @@ ${'$'}SKILLS
         }
     }
 
+    /**
+     * The turn that is being written right now, or null. The chat paints the answer as it arrives
+     * instead of waiting for the whole line: the desk turn is the only thing streaming at a time.
+     */
+    @Volatile
+    private var chunkSink: java.util.function.Consumer<String>? = null
+
+    /** Same turn as [reply], with every piece of the answer handed to [onText] as it is written. */
+    @JvmStatic
+    fun replyStream(context: Context, order: String, history: List<String>, state: String,
+                    onText: java.util.function.Consumer<String>): Turn {
+        chunkSink = onText
+        try {
+            return reply(context, order, history, null, state)
+        } finally {
+            chunkSink = null
+        }
+    }
+
     /** One model call: the text it answered and the calls it asked for. */
+    @OptIn(com.google.firebase.ai.type.PublicPreviewAPI::class)
     private suspend fun ask(prompt: String): Turn {
+        val sink = chunkSink
+        if (sink != null) {
+            // Streamed: the text is painted while it is written, and the calls are collected from
+            // whichever piece carries them. A tool call is not text, so the bubble stays empty
+            // until the desk actually says something.
+            val written = StringBuilder()
+            val streamed = ArrayList<Call>()
+            model().generateContentStream(prompt).collect { chunk ->
+                val piece = chunk.text
+                if (!piece.isNullOrEmpty()) {
+                    written.append(piece)
+                    sink.accept(piece)
+                }
+                for (part in chunk.functionCalls) {
+                    val call = readCall(part)
+                    if (call != null) streamed.add(call)
+                }
+            }
+            return Turn(written.toString().trim(), streamed)
+        }
         val response = model().generateContent(prompt)
         val calls = ArrayList<Call>()
         for (part in response.functionCalls) {
@@ -194,6 +234,8 @@ ${'$'}SKILLS
         }
         return Turn(response.text?.trim().orEmpty(), calls)
     }
+
+
 
     /** The agent's own standing prompt, so the work is done under its rules and not the desk's. */
     @JvmStatic
