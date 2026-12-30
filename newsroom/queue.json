@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:42:37Z",
+  "updated_at": "2026-12-30T07:42:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9192,13 +9192,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T03:24:51Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.spa.gov.sa: جلب 54 حرف ← متصفح 54 حرف (النهاية 109)، www.alarabiya.net: جلب 0 حرف ← متصفح 381 حرف (النهاية 448)",
-      "request_id": "NR-20261230-0006"
-    },
-    {
       "at": "2026-12-30T03:25:02Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -10572,6 +10565,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0008"
+    },
+    {
+      "at": "2026-12-30T07:42:40Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261230-0008 في 66 ثانية (كود 0).",
       "request_id": "NR-20261230-0008"
     }
   ]
