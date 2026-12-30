@@ -1,0 +1,66 @@
+name: Inspect the video subject source
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/inspect-src.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Print the archive subject code and write it into the repo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          ED=android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
+          gh api "repos/$REPO/contents/$ED?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/ed.java
+          {
+            echo "lines: $(wc -l < /tmp/ed.java)"
+            echo "--- englishSubject / subjectTokens / archive ---"
+            grep -n 'englishSubject\|subjectTokens\|subject in English\|archive picture\|not a photograph\|culturalOrder\|realPhotos\|from the stock library\|drawn on the phone' /tmp/ed.java
+            echo "--- the method that owns them ---"
+            START=$(grep -n 'archive queries=' /tmp/ed.java | head -1 | cut -d: -f1)
+            echo "start=$START"
+            sed -n "$((START-40)),$((START+60))p" /tmp/ed.java
+            echo "--- video subject plumbing ---"
+            grep -n 'pendingVideoPlanJson\|String culturalOrder\|videoSubject\|planSubject' /tmp/ed.java | head -40
+          } > /tmp/inspect.txt
+          cat /tmp/inspect.txt
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GH_TOKEN"]
+          repo = "sozanhnedy-bot/-"
+          branch = "skills-auto"
+          path = "data/chatv9-inspect.txt"
+          body = open("/tmp/inspect.txt", "rb").read()
+          def api(url, method="GET", payload=None):
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + token)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=60) as r:
+                  return json.loads(r.read().decode())
+          sha = None
+          try:
+              sha = api("https://api.github.com/repos/%s/contents/%s?ref=%s" % (repo, path, branch))["sha"]
+          except Exception:
+              pass
+          payload = {"message": "Inspect: where the video archive subject comes from", "content": base64.b64encode(body).decode(), "branch": branch}
+          if sha:
+              payload["sha"] = sha
+          api("https://api.github.com/repos/%s/contents/%s" % (repo, path), "PUT", payload)
+          print("wrote", path)
+          PY
