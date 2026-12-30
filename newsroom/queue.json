@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:35:42Z",
+  "updated_at": "2026-12-30T18:47:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,26 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:48:39Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 7 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-30T15:48:41Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:48:52Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0014"
-    },
-    {
       "at": "2026-12-30T15:48:54Z",
       "robot": "writer",
       "status": "fact_sheet_thin",
@@ -11880,6 +11860,24 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T18:47:35Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T18:47:38Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «man utd vs sunderland» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T18:47:38Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «fulham vs arsenal» اترمى."
     }
   ]
 }
