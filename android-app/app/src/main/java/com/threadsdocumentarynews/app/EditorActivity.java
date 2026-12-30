@@ -2532,12 +2532,29 @@ public final class EditorActivity extends Activity {
     private long streamStartedAt;
     private long streamFirstChunkAt;
     private int streamPaints;
+    private boolean streamingToLog;
+    private String streamLogPrefix = "";
     private final android.os.Handler streamHandler =
             new android.os.Handler(android.os.Looper.getMainLooper());
 
     /** The empty bubble the answer will be written into. Called on the UI thread. */
     private void chatStreamStart() {
-        if (chatThread == null) return;
+        streamLogPrefix = chatLog == null || chatLog.getText() == null ? "" : chatLog.getText().toString();
+        if (chatThread == null) {
+            // No bubble thread here: the answer streams into the text log instead, so it still
+            // appears while it is written rather than after the whole turn.
+            streamingToLog = true;
+            streamingBubble = null;
+            synchronized (streamingText) {
+                streamingText.setLength(0);
+            }
+            streamPaints = 0;
+            streamPaintPending = false;
+            streamFirstChunkAt = 0;
+            streamStartedAt = android.os.SystemClock.uptimeMillis();
+            android.util.Log.i("WorldNewsEditor", "chat stream: no bubble thread, streaming into the log");
+            return;
+        }
         if (chatEmptyHint != null) chatEmptyHint.setVisibility(View.GONE);
         if (chatHintColumn != null) chatHintColumn.setVisibility(View.GONE);
         TextView bubble = new TextView(this);
@@ -2579,6 +2596,20 @@ public final class EditorActivity extends Activity {
 
     private void chatStreamPaint() {
         streamPaintPending = false;
+        if (streamingToLog) {
+            String streamed;
+            synchronized (streamingText) {
+                streamed = streamingText.toString();
+            }
+            if (chatLog != null && !streamed.isEmpty()) {
+                chatLog.setText(streamLogPrefix.isEmpty() ? streamed : streamLogPrefix + "
+
+" + streamed);
+                streamPaints++;
+                if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
+            }
+            return;
+        }
         if (streamingBubble == null) return;
         String text;
         synchronized (streamingText) {
@@ -2591,6 +2622,19 @@ public final class EditorActivity extends Activity {
 
     /** Ends the streamed bubble and returns what it showed, so the caller never adds it twice. */
     private String chatStreamFinish() {
+        if (streamingToLog) {
+            streamingToLog = false;
+            chatStreamPaint();
+            String logged;
+            synchronized (streamingText) {
+                logged = streamingText.toString().trim();
+            }
+            long logTook = android.os.SystemClock.uptimeMillis() - streamStartedAt;
+            long logFirst = streamFirstChunkAt == 0 ? -1 : streamFirstChunkAt - streamStartedAt;
+            android.util.Log.i("WorldNewsEditor", "chat stream: first=" + logFirst + "ms total=" + logTook
+                    + "ms paints=" + streamPaints + " chars=" + logged.length() + " (log)");
+            return logged;
+        }
         if (streamingBubble == null) return "";
         chatStreamPaint();
         String text;
