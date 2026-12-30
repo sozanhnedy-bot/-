@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:37:42Z",
+  "updated_at": "2026-12-30T19:37:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26,7 +26,7 @@
       "darelhilal.com": 1,
       "www.alyaum.com": 1
     },
-    "idle_chain": 3
+    "idle_chain": 4
   },
   "items": [
     {
@@ -10538,13 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T16:09:09Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261230-0015: الرادار طلب خبرًا من ترند «عمرو قلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:50:00Z) من 2 مصادر.",
-      "request_id": "NR-20261230-0015"
-    },
-    {
       "at": "2026-12-30T16:09:12Z",
       "robot": "radar",
       "status": "step_end",
@@ -11861,6 +11854,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T19:37:46Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
