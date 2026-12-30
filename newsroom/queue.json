@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:02:03Z",
+  "updated_at": "2026-12-30T21:02:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10075,12 +10075,14 @@
     {
       "request_id": "NR-20261230-0013",
       "created_at": "2026-12-30T15:23:46Z",
-      "updated_at": "2026-12-30T21:02:03Z",
-      "state": "running",
+      "updated_at": "2026-12-30T21:02:22Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T21:02:52Z",
+      "last_error_ar": "المقال 329 كلمة وأقل من الحد 400، فرجع للكاتب.",
       "topic": {
         "title": "مصطفى مدبولي",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%89-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A9/7674173",
@@ -10214,11 +10216,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T21:02:22Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 329 كلمة وأقل من الحد 400، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T21:02:03Z",
-      "rejection": null,
-      "gates": {}
+      "started_at": "2026-12-30T21:02:06Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      },
+      "gates": {
+        "length": 1
+      }
     },
     {
       "request_id": "NR-20261230-0014",
@@ -10636,38 +10650,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T17:24:57Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0015 في 29 ثانية (كود 1).",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T17:25:01Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-30T17:25:04Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T17:26:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T17:40:13Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0015 (المرحلة writer).",
-      "request_id": "NR-20261230-0015"
-    },
     {
       "at": "2026-12-30T17:40:22Z",
       "robot": "writer",
@@ -11950,6 +11932,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:02:13Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:02:15Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:02:20Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 324 كلمة والمطلوب 400 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:02:22Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى حد 400 كلمة بشكل موضوعي دون تكرار محظور.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:02:22Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0013 في 16 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
     }
   ]
