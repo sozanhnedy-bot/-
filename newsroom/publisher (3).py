@@ -1,0 +1,751 @@
+"""ناشر: ينشر المقال على البلوجر بالصورة والليبل، ويسجّل رابط البوست في الطابور.
+
+الصورة لازم تكون متاحة على رابط الموقع قبل النشر، لأن البلوجر يسحبها من هناك.
+لو الموقع لسه ما نشرش الملف، الحالة تتسجّل blocked بسبب عربي وتُعاد المحاولة بعد نصف ساعة.
+"""
+from __future__ import annotations
+
+import difflib
+import html as html_lib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+from . import common
+
+# فحص التكرار قبل النشر: المدونة الحية نفسها هي المرجع، مش الطابور.
+BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=25"
+DUP_CHECK_POSTS = 25
+SIMILAR_TITLE = 0.9
+
+BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+API_ROOT = "https://www.googleapis.com/blogger/v3"
+IMAGE_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_WAIT_SECONDS") or 600)
+IMAGE_POLL_SECONDS = 20
+PAGES_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_URL_WAIT_SECONDS") or 300)
+PUBLISH_VERIFY_SECONDS = int(os.environ.get("NEWSROOM_PUBLISH_VERIFY_SECONDS") or 180)
+PUBLISH_VERIFY_POLL_SECONDS = 15
+# اسم الصورة المتولّدة جوه فيه رقم الطلب اللي اتولدت له؛ ده اللي بيربط الصورة بالخبر.
+IMAGE_NAME_RE = re.compile(r"^assets/news-images/gen-nr-(?P<rid>\d{8}-\d{4})\.(?:jpe?g|png|webp)$")
+
+
+def credentials() -> dict:
+    return {
+        "client_id": (os.environ.get("BLOGGER_CLIENT_ID") or "").strip(),
+        "client_secret": (os.environ.get("BLOGGER_CLIENT_SECRET") or "").strip(),
+        "refresh_token": (os.environ.get("BLOGGER_REFRESH_TOKEN") or "").strip(),
+        "blog_id": (os.environ.get("BLOGGER_BLOG_ID") or "").strip(),
+    }
+
+
+def access_token(creds: dict) -> str:
+    body = urllib.parse.urlencode({
+        "client_id": creds["client_id"],
+        "client_secret": creds["client_secret"],
+        "refresh_token": creds["refresh_token"],
+        "grant_type": "refresh_token",
+    }).encode()
+    request = urllib.request.Request(TOKEN_URL, data=body, method="POST", headers={
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": common.USER_AGENT,
+    })
+    with urllib.request.urlopen(request, timeout=30) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    token = str(payload.get("access_token") or "")
+    if not token:
+        raise common.RobotError("جوجل ما رجّعتش توكن وصول، فالنشر ما تمّش.")
+    return token
+
+
+GATE_SCRIPTS = ("media_gate2.py", "validate_media.py")
+# البوابة المشتركة هي scripts/media_gate2.py — نفس اللي بوت الأخبار بينادي عليها.
+# عقدها: [البوابة, "--json"] + (--local-fallback | --image-url <الرابط المنشور>)،
+# ومفيش مسار ملف positional خالص. النداء بالشكل القديم كان بيقع دايمًا على البوابة
+# المحلية من غير ما حد ياخد باله (تقرير Main، 29 ديسمبر).
+SHARED_GATE = common.ROOT / "scripts" / "media_gate2.py"
+
+
+def gate_script():
+    """بوابة الميديا في الريبو: المشتركة أولًا، وبعدها نسخ scripts."""
+    if SHARED_GATE.is_file():
+        return SHARED_GATE
+    for name in GATE_SCRIPTS:
+        path = common.ROOT / "scripts" / name
+        if path.is_file():
+            return path
+    return None
+
+
+def verdict_ok(verdict: dict) -> bool | None:
+    """نتيجة البوابة: ok أو passed أو valid. None يعني شكل نتيجة مش معروف (يتعامل كرفض)."""
+    for key in ("ok", "passed", "valid", "accepted"):
+        if key in verdict:
+            return bool(verdict[key])
+    return None
+
+
+def _last_json(stdout: str) -> object | None:
+    """آخر JSON في المخرجات: البوابة المحلية بتطبع كائن، والمشتركة بتطبع مصفوفة."""
+    text = (stdout or "").strip()
+    if not text:
+        return None
+    try:
+        return json.loads(text)
+    except ValueError:
+        pass
+    for opener, closer in (("[", "]"), ("{", "}")):
+        left = text.find(opener)
+        right = text.rfind(closer)
+        if left != -1 and right > left:
+            try:
+                return json.loads(text[left:right + 1])
+            except ValueError:
+                continue
+    return None
+
+
+def gate_extra_args(image: dict | None) -> list[str]:
+    """البديل المحلي المتولّد بياخد علم صريح للبوابة بدل ما يتقبل بالصدفة."""
+    rights = str((image or {}).get("rights") or "")
+    return ["--local-fallback"] if rights == common.RIGHTS_LOCAL_FALLBACK else []
+
+
+def media_gate_args(image: dict | None, image_url: str) -> list[str]:
+    """وسائط البوابة المشتركة: صورة مولّدة بعلمها، وصورة حقيقية برابطها المنشور.
+
+    البوابة ما بتقبلش مسار ملف positional، فالصورة الحقيقية لازم تكون مرفوعة على
+    الموقع الأول وبعدين تتفحص بالرابط.
+    """
+    rights = str((image or {}).get("rights") or "")
+    if rights in common.RIGHTS_OURS:
+        return ["--local-fallback"]
+    return ["--image-url", str(image_url)]
+
+
+def run_shared_gate(image_url: str, image: dict | None = None) -> dict | None:
+    """البوابة المشتركة (scripts/media_gate2.py) على رابط الصورة المنشور أو البديل المحلي.
+
+    بترجع None لو البوابة وقعت أو مخرجاتها مش مفهومة، عشان النشر يقع على البوابة المحلية.
+    """
+    if not SHARED_GATE.is_file():
+        print("[publisher] البوابة المشتركة مش في الريبو: هرجع للمحلية", flush=True)
+        return None
+    try:
+        completed = subprocess.run([sys.executable, str(SHARED_GATE), "--json"]
+                                   + media_gate_args(image, image_url),
+                                   cwd=str(common.ROOT), capture_output=True, text=True, timeout=240)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[publisher] البوابة المشتركة ما اشتغلتش ({type(exc).__name__}): هرجع للمحلية",
+              flush=True)
+        return None
+    payload = _last_json(completed.stdout)
+    if isinstance(payload, list):
+        payload = payload[0] if payload else None
+    if not isinstance(payload, dict) or "ok" not in payload:
+        print("[publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية", flush=True)
+        return None
+    reasons = payload.get("reasons") or []
+    reason = payload.get("reason")
+    text = reason if reason else "؛ ".join(str(r) for r in reasons)
+    return {"ok": bool(payload.get("ok")),
+            "reason_ar": str(text or "")[:400],
+            "checks": payload.get("checks") or payload.get("metrics"),
+            "script": f"scripts/{SHARED_GATE.name}"}
+
+
+def run_local_gate(script, image_url: str, image: dict | None = None) -> dict:
+    """البوابة المحلية (scripts/) على رابط الصورة على دومين Pages، بنفس عقدها القديم."""
+    try:
+        completed = subprocess.run(
+            [sys.executable, str(script), "--image-url", image_url, "--json"]
+            + gate_extra_args(image),
+            cwd=str(common.ROOT), capture_output=True, text=True, timeout=180)
+    except Exception as exc:  # noqa: BLE001
+        raise common.Blocked(f"بوابة الميديا ما اشتغلتش ({type(exc).__name__})، والنشر بيستنى.")
+    verdict = _last_json(completed.stdout)
+    if not isinstance(verdict, dict):
+        raise common.Blocked("بوابة الميديا ما رجّعتش نتيجة مفهومة، والنشر بيستنى.")
+    ok = verdict_ok(verdict)
+    if ok is None:
+        raise common.Blocked(f"بوابة الميديا رجّعت نتيجة بشكل مش معروف ({script.name})، "
+                             "والنشر بيستنى لحد ما تتظبط.")
+    return {"ok": ok,
+            "reason_ar": verdict.get("reason"),
+            "checks": verdict.get("checks"),
+            "script": f"{script.parent.name}/{script.name}"}
+
+
+def pages_url(relative: str, image: dict | None = None) -> str:
+    """رابط الصورة على دومين Pages بتاع الموقع؛ raw.githubusercontent ممنوع في أي مكان."""
+    stored = str((image or {}).get("url") or "").strip()
+    if stored.startswith(common.SITE_URL):
+        return stored
+    return common.SITE_URL + relative.lstrip("/")
+
+
+def media_gate(queue: dict, item: dict) -> None:
+    """بوابة الميديا قبل النشر: المشتركة tools/media_gate2.py، والمحلية بديل لو وقعت.
+
+    الفحص على الصورة نفسها؛ ورابط Pages بنستناه لأنه المصدر اللي البلوجر بيسحب منه.
+    أي رفض يرجع الشغلانة للرسّام يعيد التوليد، وبعد محاولتين تتوقف blocked بسبب عربي.
+    """
+    image = item.get("image") or {}
+    relative = str(image.get("path") or "").strip()
+    if not relative:
+        raise common.Rejection("مفيش صورة مرفقة بالطلب، فرجع للرسّام.",
+                               target_stage=common.STAGE_ILLUSTRATOR)
+    script = gate_script()
+    if script is None:
+        raise common.Blocked("بوابة الميديا مش موجودة في الريبو (لا tools/media_gate2.py ولا "
+                             + " أو ".join(f"scripts/{name}" for name in GATE_SCRIPTS)
+                             + ")، والنشر بيستنى ترجع.")
+    # رابط raw ممنوع هنا: جيت‌هَب بيبعت عليه CSP default-src 'none' فالبلوجر بيحوّل الصورة
+    # لكارت أسود. الفحص كله على دومين Pages بتاع الموقع.
+    image_url = pages_url(relative, image)
+    # نسخة الصورة ممكن تتبدل على نفس المسار (إعادة توليد)، والـCDN بيخزّن نسخة قديمة دقايق،
+    # فالفحص بيطلب نسخة جديدة بوسم وقت عشان ما يقراش البايتات القديمة.
+    stamp = str(int(time.time()))
+    check_url = f"{image_url}?v={stamp}"
+    # الصورة بتتكتب في الريبو قبل الفحص بلحظات، والصفحة بتتبني بعدها بدقايق؛ نستنى الأول
+    # بدل ما البوابة ترفضها وهي أصلاً مش موجودة.
+    deadline = time.time() + PAGES_WAIT_SECONDS
+    while time.time() < deadline and not common.http_head_ok(check_url):
+        print(f"[publisher] الصورة لسه ما ظهرتش على دومين Pages: {relative}", flush=True)
+        time.sleep(15)
+        stamp = str(int(time.time()))
+        check_url = f"{image_url}?v={stamp}"
+    if not common.http_head_ok(check_url):
+        raise common.Blocked(f"الصورة {relative} لسه ما ظهرتش على {image_url} بعد "
+                             f"{PAGES_WAIT_SECONDS // 60} دقايق، والنشر بيستنى.")
+
+    verdict = None
+    fallback_from = None
+    if script == SHARED_GATE:
+        verdict = run_shared_gate(check_url, image)
+        if verdict is None:
+            fallback_from = f"scripts/{SHARED_GATE.name}"
+            local = None
+            for name in GATE_SCRIPTS:
+                candidate = common.ROOT / "scripts" / name
+                if candidate.is_file() and candidate != SHARED_GATE:
+                    local = candidate
+                    break
+            if local is None:
+                raise common.Blocked("البوابة المشتركة وقعت ومفيش بوابة محلية بديلة، "
+                                     "والنشر بيستنى.")
+            print(f"[publisher] رجعت للبوابة المحلية {local.name}", flush=True)
+            verdict = run_local_gate(local, check_url, image)
+    else:
+        verdict = run_local_gate(script, check_url, image)
+
+    gate_record = {"ok": verdict["ok"],
+                   "reason_ar": verdict.get("reason_ar"),
+                   "checks": verdict.get("checks"),
+                   "checked_at": common.iso(),
+                   "url": image_url,
+                   "script": verdict.get("script")}
+    if fallback_from:
+        gate_record["fallback_from"] = fallback_from
+    item.setdefault("image", {})["gate"] = gate_record
+    if verdict["ok"]:
+        return
+    reason = str(verdict.get("reason_ar") or "بوابة الميديا رفضت الصورة بدون سبب مكتوب.")
+    tried = int((item.get("attempts") or {}).get(common.STAGE_ILLUSTRATOR, 0))
+    if tried >= 2:
+        raise common.Blocked(f"الصورة اترفضت من بوابة الميديا مرتين: {reason} محتاجة مراجعة بشرية.")
+    raise common.Rejection(f"بوابة الميديا رفضت الصورة: {reason}",
+                           target_stage=common.STAGE_ILLUSTRATOR)
+
+
+def wait_for_image(url: str) -> None:
+    """يستنى الصورة تطلع على الموقع، ويطلب بناء الموقع لو لسه ما اتبناش."""
+    deadline = time.time() + IMAGE_WAIT_SECONDS
+    asked_deploy = False
+    waited = 0
+    while time.time() < deadline:
+        if common.http_head_ok(url):
+            return
+        print(f"[publisher] الصورة لسه مش متاحة: {url}", flush=True)
+        waited += IMAGE_POLL_SECONDS
+        if not asked_deploy and waited >= 60:
+            asked_deploy = common.trigger_pages_deploy()
+            waited = 0
+        time.sleep(IMAGE_POLL_SECONDS)
+    raise common.Blocked(f"صورة المقال مش متاحة على {url} بعد {IMAGE_WAIT_SECONDS // 60} دقائق، "
+                         "والنشر بيستنى الصورة تطلع على الموقع.")
+
+
+def caption_footer(caption: str, credit: str) -> str:
+    """سطر الكابشن تحت الصورة.
+
+    الرسّام بيسجّل نفس النص في caption وcredit لصور المصدر وكومنس، فالسطر
+    كان بيتكتب مرتين («الصورة: عكاظ · الصورة: عكاظ») وده كان بيبان للقارئ
+    وكمان بيدخل في og:description. النص المتكرر يتكتب مرة واحدة.
+    """
+    caption = (caption or "").strip()
+    credit = (credit or "").strip()
+    if not caption:
+        return credit
+    if not credit or credit == caption:
+        return caption
+    if credit in caption or caption in credit:
+        return caption if len(caption) >= len(credit) else credit
+    return f"{caption} · {credit}"
+
+
+def build_content(article: dict, image: dict) -> str:
+    caption = str(image.get("caption") or "")
+    credit = str(image.get("credit") or "")
+    alt = html_lib.escape(str(image.get("alt") or article.get("title") or "").strip())[:200]
+    source = html_lib.escape(str(image.get("url") or ""))
+    footer = html_lib.escape(caption_footer(caption, credit))
+    return (f'<figure dir="rtl" style="margin:0 0 1.2em">'
+            f'<img src="{source}" alt="{alt}" style="width:100%;height:auto;border-radius:10px" />'
+            f'<figcaption dir="rtl" style="font-size:.85em;color:#555">{footer}</figcaption>'
+            f'</figure>' + common.normalize_direction(str(article.get("html") or "")))
+
+
+def cover_omitted(image: dict | None) -> bool:
+    """الكارت مش بينشر كغلاف: البديل المحلي (كارت عنوان مصمم) مرفوض كصورة مقال.
+
+    الكارت بيفضل غلاف المسودة والبديل داخل التطبيق، لكن البوست الحقيقي بينشر من غير
+    صورة غلاف بدل ما يطلع للناس بصورة اتقال عليها لأ (٣٠ ديسمبر).
+    """
+    return str((image or {}).get("rights") or "").strip().lower() == common.RIGHTS_LOCAL_FALLBACK
+
+
+def content_without_cover(article: dict) -> str:
+    """نفس محتوى المقال من غير بلوك الصورة."""
+    return common.normalize_direction(str(article.get("html") or ""))
+
+
+def record_state(entry: dict) -> None:
+    state = {"schema_version": 1, "published": []}
+    if BLOGGER_STATE.is_file():
+        try:
+            loaded = json.loads(BLOGGER_STATE.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                state = loaded
+                state.setdefault("published", [])
+        except ValueError:
+            pass
+    state["published"].append(entry)
+    BLOGGER_STATE.parent.mkdir(parents=True, exist_ok=True)
+    BLOGGER_STATE.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def check_image_binding(queue: dict, item: dict) -> None:
+    """الصورة لازم تكون بتاعة الطلب ده بالتحديد، مش طلب تاني ولا مستخدمة في مكان تاني.
+
+    اسم الصورة المتولّدة فيه رقم الطلب؛ لو فيه رقم تاني، أو نفس الملف مربوط بطلب تاني
+    في الطابور، الشغلانة ترجع للرسّام يولّد صورة للخبر ده. ده اللي يمنع تبديل الصور
+    بين الأخبار بدل ما التبديل يوصل للقارئ.
+    """
+    image = item.get("image") or {}
+    relative = str(image.get("path") or "").strip()
+    request_id = str(item.get("request_id") or "").strip()
+    if not relative.startswith("assets/news-images/"):
+        raise common.Blocked(f"مسار الصورة {relative} مش جوه مجلد صور الموقع، والنشر مستني مراجعة.")
+    match = IMAGE_NAME_RE.match(relative)
+    if match:
+        rid_in_name = match.group("rid").lower()
+        expected = request_id.lower()
+        if expected.startswith("nr-"):
+            expected = expected[3:]
+        if rid_in_name != expected:
+            raise common.Rejection(
+                f"الصورة {relative} متولدة للطلب NR-{rid_in_name.upper()} مش للطلب {request_id}، "
+                "فرجع للرسّام.", target_stage=common.STAGE_ILLUSTRATOR)
+    for other in queue.get("items") or []:
+        if other is item or str(other.get("request_id") or "") == request_id:
+            continue
+        other_path = str((other.get("image") or {}).get("path") or "").strip()
+        if other_path and other_path == relative:
+            raise common.Rejection(
+                f"الصورة {relative} مربوطة كمان بالطلب {other.get('request_id')}، "
+                "فمينفعش تتنشر في خبرين. رجع للرسّام.", target_stage=common.STAGE_ILLUSTRATOR)
+
+
+def verify_published_image(post_url: str, image_url: str) -> None:
+    """بعد النشر: يتأكد إن البوست بيعرض صورة الخبر نفسه فعلًا.
+
+    بيفتح صفحة البوست المنشورة ويدوّر على رابط الصورة (أو اسم ملفها، لأن البلوجر
+    بيلفّ الروابط أحيانًا). لو ما لقهاش، البوست بيتسجّل blocked مع رابطه عشان
+    يتراجع، بدل ما يعدّي وهو شايل صورة غلط.
+    """
+    name = image_url.rsplit("/", 1)[-1]
+    problem = "الصفحة ما اتقرتش"
+    deadline = time.time() + PUBLISH_VERIFY_SECONDS
+    while True:
+        try:
+            page = common.http_get(post_url, timeout=30).decode("utf-8", "replace")
+        except Exception as exc:  # noqa: BLE001 - أي فشل قراءة معناه إن التحقق ما تمّش
+            problem = f"قراءة البوست فشلت ({type(exc).__name__})"
+        else:
+            if image_url and (image_url in page or (name and name in page)):
+                return
+            problem = "الصفحة ظهرت بس من غير صورة الخبر"
+        if time.time() >= deadline:
+            break
+        time.sleep(PUBLISH_VERIFY_POLL_SECONDS)
+    raise common.Blocked(
+        f"البوست اتنشر ({post_url}) بس الصفحة مش بتعرض صورة الخبر {image_url} — {problem}. "
+        "محتاج مراجعة قبل ما يتحسب منشور.")
+
+
+def recent_posts(creds: dict, token: str, limit: int = 100) -> list[dict]:
+    """آخر بوستات المدونة الحيّة من البلوجر نفسه (مش من الطابور)."""
+    url = (f"{API_ROOT}/blogs/{urllib.parse.quote(creds['blog_id'])}/posts"
+           f"?maxResults={limit}&fetchBodies=false&status=live"
+           "&fields=items(id,url,title,published,labels)")
+    request = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "User-Agent": common.USER_AGENT,
+    })
+    with urllib.request.urlopen(request, timeout=60) as response:
+        payload = json.loads(response.read().decode("utf-8", "replace"))
+    items = payload.get("items") or []
+    return [post for post in items if isinstance(post, dict)]
+
+
+def normalize_source_url(url: object) -> str:
+    """رابط مصدر للمقارنة: من غير بروتوكول وwww وquery وfragment وشرطة أخيرة."""
+    text = str(url or "").strip().lower()
+    if not text:
+        return ""
+    text = re.sub(r"^https?://", "", text)
+    text = re.sub(r"^www\.", "", text)
+    text = text.split("#")[0].split("?")[0]
+    return text.rstrip("/")
+
+
+def published_source_urls() -> set[str]:
+    """روابط المصادر اللي نشرناها قبل كده من data/blogger-api-state.json."""
+    try:
+        state = json.loads(BLOGGER_STATE.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد، وفشله ما يمنعش النشر
+        print(f"[publisher] قراءة سجل النشر فشلت ({type(exc).__name__}) — هنشر عادي", flush=True)
+        return set()
+    if not isinstance(state, dict):
+        return set()
+    urls: set[str] = set()
+    for entry in state.get("published") or []:
+        if not isinstance(entry, dict):
+            continue
+        for raw in [entry.get("primary_url")] + list(entry.get("source_urls") or []):
+            normalized = normalize_source_url(raw)
+            if normalized:
+                urls.add(normalized)
+    return urls
+
+
+def item_source_urls(item: dict) -> list[str]:
+    """روابط المصادر في البند: الأساسي وكل مصدر في القائمة."""
+    topic = item.get("topic") or {}
+    raw = [topic.get("primary_url")]
+    raw += [source.get("url") for source in (topic.get("sources") or [])
+            if isinstance(source, dict)]
+    urls: list[str] = []
+    for url in raw:
+        normalized = normalize_source_url(url)
+        if normalized and normalized not in urls:
+            urls.append(normalized)
+    return urls
+
+
+def duplicate_source(item: dict, published: set[str]) -> str | None:
+    """أول رابط مصدر في البند اتنشر قبل كده (نفس المادة من نفس الوكالة)."""
+    if not published:
+        return None
+    for url in item_source_urls(item):
+        if url in published:
+            return url
+    return None
+
+
+def live_blog_titles(limit: int = DUP_CHECK_POSTS) -> list[tuple[str, str]]:
+    """آخر عناوين المدونة الحية (عنوان، رابط). فشل القراءة بيرجّع فاضي — الفحص بيفشل مفتوح."""
+    try:
+        request = urllib.request.Request(BLOG_FEED, headers={"User-Agent": common.USER_AGENT})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8", "replace"))
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد، وفشله ما يمنعش النشر
+        print(f"[publisher] قراءة فيد المدونة فشلت ({type(exc).__name__}) — هنشر عادي", flush=True)
+        return []
+    posts: list[tuple[str, str]] = []
+    for entry in ((payload.get("feed") or {}).get("entry") or [])[:limit]:
+        if not isinstance(entry, dict):
+            continue
+        title = str((entry.get("title") or {}).get("$t") or "").strip()
+        url = ""
+        for link in entry.get("link") or []:
+            if isinstance(link, dict) and link.get("rel") == "alternate":
+                url = str(link.get("href") or "")
+        if title:
+            posts.append((title, url))
+    return posts
+
+
+def near_duplicate_on_blog(title: str,
+                           posts: list[tuple[str, str]]) -> tuple[str, str, float] | None:
+    """نفس القصة بصياغة تانية على المدونة: (العنوان، الرابط، نسبة التشابه).
+
+    المقارنة بعد normalize_ar (همزات وحركات وعلامات ترقيم)، وبعدها تشابه حروف —
+    لأن اللي بيحصل بين سلسلتين هو نفس العنوان بكلمة متكتبة غير («أميركي»/«امريكي»)
+    أو فاصلة اتحركت، وده لازم يتوقف برضه.
+    """
+    wanted = common.normalize_ar(title)
+    if not wanted:
+        return None
+    best: tuple[str, str, float] | None = None
+    for post_title, url in posts:
+        normalized = common.normalize_ar(post_title)
+        if not normalized:
+            continue
+        if normalized == wanted:
+            return (post_title, url, 1.0)
+        ratio = difflib.SequenceMatcher(None, wanted, normalized).ratio()
+        if ratio >= SIMILAR_TITLE and (best is None or ratio > best[2]):
+            best = (post_title, url, ratio)
+    return best
+
+
+def find_existing_post(creds: dict, token: str, title: str, item: dict | None = None) -> dict | None:
+    """البوست ممكن يكون اتنشر فعلًا قبل ما دفعة الطابور تفشل، فالطابور يفضل فاكره معلّق.
+
+    بنقرأ المدونة نفسها: لو نفس العنوان موجود، الناشر يسجّله منشور بدل ما ينشره تاني.
+    """
+    wanted = common.normalize_ar(title)
+    if not wanted:
+        return None
+    started = time.time()
+    try:
+        posts = recent_posts(creds, token)
+    except Exception as exc:  # noqa: BLE001 - فشل القراءة ما يمنعش النشر
+        print(f"[publisher] قراءة بوستات المدونة فشلت ({type(exc).__name__}) — هنشر عادي",
+              flush=True)
+        if item is not None:
+            item["blog_check"] = {"checked_at": common.iso(), "ok": False,
+                                  "error": type(exc).__name__,
+                                  "seconds": round(time.time() - started, 2)}
+        return None
+    elapsed = round(time.time() - started, 2)
+    found = None
+    for post in posts:
+        if common.normalize_ar(post.get("title") or "") == wanted:
+            found = post
+            break
+    # بنسجّل نتيجة القراءة في الطلب نفسه، عشان تبان من غير ما حد يفتح لوج الـrun.
+    if item is not None:
+        item["blog_check"] = {"checked_at": common.iso(), "ok": True,
+                              "posts_read": len(posts), "seconds": elapsed,
+                              "matched": bool(found),
+                              "matched_url": (found or {}).get("url")}
+    print(f"[publisher] قراءة المدونة: {len(posts)} بوست في {elapsed}ث — "
+          + ("لقيت البوست المطابق" if found else "مفيش عنوان مطابق، هننشر"), flush=True)
+    return found
+
+
+def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
+                           post: dict) -> str:
+    """تسجيل بوست موجود بالفعل كـdone من غير نشر تاني."""
+    post_url = str(post.get("url") or "")
+    item["publication"] = {
+        "id": post.get("id"),
+        "url": post_url,
+        "labels": [label for label in (post.get("labels") or article.get("labels") or [])],
+        "published_at": post.get("published") or common.iso(),
+        "image_url": str(image.get("url") or ""),
+        "image_verified": False,
+        "found_on_blog": True,
+    }
+    item["state"] = common.STATE_DONE
+    item["stage"] = common.STAGE_DONE
+    item["next_attempt_at"] = None
+    item["last_error_ar"] = None
+    common.record_event(item, "publisher", common.STATE_DONE,
+                        f"البوست كان منشور على المدونة بالفعل: {post_url} — اتسجّل done بدون نشر تاني.")
+    common.log_run(queue, "publisher", "done",
+                   f"{item['request_id']} كان منشور بالفعل على المدونة، اتسجّل done.",
+                   item["request_id"])
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"],
+                      f"newsroom: {item['request_id']} كان منشور بالفعل — تسجيل done")
+    print(json.dumps({"request_id": item["request_id"], "url": post_url,
+                      "already_published": True}, ensure_ascii=False), flush=True)
+    return post_url
+
+
+def handler(queue: dict, item: dict | None) -> None:
+    if item is None:
+        raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
+    article = item.get("article") or {}
+    image = item.get("image") or {}
+    if not article.get("title") or not image.get("path"):
+        raise common.Rejection("الناشر وصله طلب بدون مقال أو بدون صورة، فرجع للمحرر.",
+                               target_stage=common.STAGE_EDITOR)
+    check_image_binding(queue, item)
+
+    creds = credentials()
+    missing = [name for name, value in (
+        ("BLOGGER_CLIENT_ID", creds["client_id"]),
+        ("BLOGGER_CLIENT_SECRET", creds["client_secret"]),
+        ("BLOGGER_REFRESH_TOKEN", creds["refresh_token"]),
+        ("BLOGGER_BLOG_ID", creds["blog_id"]),
+    ) if not value]
+    if missing:
+        raise common.Blocked("مفاتيح البلوجر مش متسجّلة في أسرار الريبو: " + ", ".join(missing))
+
+    common.begin(item, "publisher")
+    common.save_queue(queue)
+
+    card = cover_omitted(image)
+    if card:
+        # الكارت مصمم، وصاحب الموقع رفض الكروت كصورة مقال: البوست ينشر من غير غلاف.
+        common.log_run(queue, "publisher", "cover_omitted",
+                       "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
+                       item["request_id"])
+        print("[publisher] الغلاف كارت عنوان: النشر من غير صورة غلاف", flush=True)
+        common.save_queue(queue)
+    else:
+        wait_for_image(str(image.get("url") or ""))
+        media_gate(queue, item)
+        common.save_queue(queue)
+    token = access_token(creds)
+    # قبل النشر: المدونة نفسها هي الحكم. دفعة الطابور ممكن تفشل بعد نشر ناجح،
+    # فالطابور يفضل فاكس الشغلانة معلّقة — هنا بنسجّلها done بدل ما ننشر نسخة تانية.
+    existing = find_existing_post(creds, token, str(article.get("title") or ""), item)
+    if existing:
+        mark_already_published(queue, item, article, image, existing)
+        return
+    # فحص المصدر نفسه: نفس مادة الوكالة اتنشرت قبل كده، حتى لو العنوان اتغيّر تمامًا.
+    # ده اللي بيمسك نفس الخبر من وكالة تانية بعنوان مالوش كلمة مشتركة مع الأول.
+    repeated = duplicate_source(item, published_source_urls())
+    if repeated:
+        reason = (f"مصدر الخبر اتنشر قبل كده: {repeated} — البند اترمى قبل النشر "
+                  "بدل ما ينشر نفس المادة مرتين.")
+        common.drop_item(queue, item, "publisher", reason)
+        common.save_queue(queue)
+        common.log_run(queue, "publisher", "duplicate_source", reason, item["request_id"])
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {item['request_id']} لتكرار المصدر")
+        print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                          "reason": reason}, ensure_ascii=False), flush=True)
+        return
+    # فحص التكرار قبل بناء طلب النشر: المدونة الحية ممكن يكون فيها نفس القصة بصياغة
+    # تانية، من سلسلة تانية. من غير الفحص ده الكاتب يعدّي والناشر ينشرها جنب أختها.
+    near = near_duplicate_on_blog(str(article.get("title") or ""), live_blog_titles())
+    if near:
+        post_title, post_url, ratio = near
+        if ratio >= 1.0 and post_url:
+            mark_already_published(queue, item, article, image,
+                                   {"url": post_url, "title": post_title})
+            return
+        reason = (f"القصة قريبة من بوست منشور على المدونة: «{post_title}» — "
+                  f"{post_url or 'بلا رابط'} — تشابه {ratio:.2f} — فالبند اترمى قبل النشر "
+                  "بدل ما ينشر نسخة تانية.")
+        common.drop_item(queue, item, "publisher", reason)
+        common.save_queue(queue)
+        common.log_run(queue, "publisher", "duplicate_blog", reason, item["request_id"])
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {item['request_id']} لتكرار على المدونة")
+        print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                          "reason": reason}, ensure_ascii=False), flush=True)
+        return
+    payload = {
+        "title": article["title"],
+        "content": content_without_cover(article) if card else build_content(article, image),
+        "labels": [label for label in (article.get("labels") or []) if str(label).strip()],
+    }
+    url = f"{API_ROOT}/blogs/{urllib.parse.quote(creds['blog_id'])}/posts/?isDraft=false"
+    request = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST", headers={
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json; charset=UTF-8",
+        "User-Agent": common.USER_AGENT,
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response:
+            created = json.loads(response.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as exc:
+        detail = exc.read()[:400].decode("utf-8", "replace")
+        raise common.RobotError(f"البلوجر رفض النشر: HTTP {exc.code}. {detail}")
+
+    post_url = str(created.get("url") or "")
+    if not post_url:
+        raise common.RobotError("البلوجر قبل الطلب لكن ما رجّعش رابط بوست، فالنشر مش مؤكد.")
+
+    published_at = created.get("published") or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    item["publication"] = {
+        "id": created.get("id"),
+        "url": post_url,
+        "labels": payload["labels"],
+        "published_at": published_at,
+        "image_url": "" if card else str(image.get("url") or ""),
+        "image_verified": bool(card),
+    }
+    if card:
+        item["publication"]["cover_omitted"] = "title_card"
+    common.save_queue(queue)
+    if not card:
+        try:
+            verify_published_image(post_url, item["publication"]["image_url"])
+        except common.RobotError as exc:
+            common.record_event(item, "publisher", common.STATE_BLOCKED, str(exc))
+            common.save_queue(queue)
+            raise
+        item["publication"]["image_verified"] = True
+    item["state"] = common.STATE_DONE
+    item["stage"] = common.STAGE_DONE
+    item["next_attempt_at"] = None
+    item["last_error_ar"] = None
+    # النشر خلّص والرابط اتكتب في نفس الخطوة: الـclaim بيتشال هنا كمان، وإلا الحارس
+    # يفتكر البند معلّق وينشره تاني.
+    common.release_claim(item)
+    item["handoff_at"] = None
+    common.record_event(item, "publisher", common.STATE_DONE, f"اتنشر على البلوجر: {post_url}")
+    common.log_run(queue, "publisher", "done", f"نشر {item['request_id']} على البلوجر.", item["request_id"])
+    common.save_queue(queue)
+
+    record_state({
+        "id": created.get("id"),
+        "url": post_url,
+        "title": article["title"],
+        "labels": payload["labels"],
+        "primary_url": (item.get("topic") or {}).get("primary_url"),
+        "source_urls": item_source_urls(item),
+        "published_at": published_at,
+        "prepared_at": article.get("prepared_at"),
+        "image_path": image.get("path"),
+        "image_url": item["publication"]["image_url"],
+        "image_verified": item["publication"]["image_verified"],
+        "cover_omitted": "title_card" if card else None,
+    })
+    # سجل المواضيع المشترك: بعد النشر بس، وبنفس الشكل المتفق عليه مع وكيل إكس.
+    topic = item.get("topic") or {}
+    trend = topic.get("trend") or {}
+    common.append_topic_log({
+        "date": str(published_at)[:10],
+        "platform": "blog",
+        "topic": common.topic_key(trend.get("title") or article["title"]),
+        "title": article["title"],
+        "link": post_url,
+    })
+    common.git_commit(["newsroom/queue.json", "data/blogger-api-state.json"],
+                      f"newsroom: نشر {item['request_id']}")
+    print(json.dumps({"request_id": item["request_id"], "url": post_url}, ensure_ascii=False), flush=True)
+
+
+def main() -> int:
+    return common.robot_main("publisher", handler)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
