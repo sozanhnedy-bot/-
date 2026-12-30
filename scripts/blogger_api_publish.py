@@ -16,6 +16,7 @@ because another pipeline writes to the same blog.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -140,6 +141,25 @@ def normalize_title(value: str) -> str:
     return " ".join(text.split()).casefold()
 
 
+SIMILAR_TITLE = 0.9
+
+
+def titles_match(left: str, right: str) -> bool:
+    """The same story in two spellings, or two different stories.
+
+    Folding alone only catches harakat and hamza forms. What actually happens between two
+    pipelines is the same headline with a word re-spelled (أميركي / امريكي) or a comma moved,
+    and that has to be refused too: a duplicate is a duplicate whether the headline is
+    identical or just close. A different story about the same subject stays well below the
+    ratio, so it still publishes.
+    """
+    if not left or not right:
+        return False
+    if left == right:
+        return True
+    return difflib.SequenceMatcher(None, left, right).ratio() >= SIMILAR_TITLE
+
+
 def live_posts(limit: int = LIVE_POSTS) -> list[dict]:
     """The blog's own latest posts: the reference for "has this story been written"."""
     url = f"{FEED_URL}?alt=json&max-results={int(limit)}"
@@ -260,7 +280,7 @@ def main() -> int:
         return refuse(post, f"مش بننشر من غير ما نتأكد إن الخبر مش منشور: قراءة المدونة فشلت ({type(exc).__name__}).")
     wanted = normalize_title(str(post.get("title") or ""))
     for entry in on_the_blog:
-        if wanted and normalize_title(entry["title"]) == wanted:
+        if titles_match(wanted, normalize_title(entry["title"])):
             note(f"already on the blog: {entry['url']} — nothing to do")
             print(json.dumps({"decision": "duplicate", "live_posts": len(on_the_blog),
                               "matched": entry}, ensure_ascii=False, indent=2))
