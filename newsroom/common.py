@@ -160,7 +160,19 @@ def load_queue() -> dict:
     return data
 
 
+QUEUE_SCHEMA_VERSION = 1
+
+
 def save_queue(queue: dict) -> None:
+    """يكتب الطابور على القرص. طابور مش طابور حقيقي مايتكتبش.
+
+    الحادثة (٣٠ ديسمبر): تست شغّل write_in_sections بالطابور الوهمي
+    {"items": [], "policy": {}}، والدالة نادت save_queue، فالملف الحقيقي
+    newsroom/queue.json اتكتب فوقه الطابور الوهمي واتدفع على main. الحارس ده
+    بيمنع الكتابة لأي طابور مالوش schema_version — كل الطوابير الحقيقية عندها واحد.
+    """
+    if not isinstance(queue, dict) or queue.get("schema_version") != QUEUE_SCHEMA_VERSION:
+        raise Fatal("طابور مالوش schema_version — مش هنكتبه فوق الطابور الحقيقي.")
     queue["updated_at"] = iso()
     QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)
     handle, temp_path = tempfile.mkstemp(dir=str(QUEUE_PATH.parent), prefix=".queue-", suffix=".json")

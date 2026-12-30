@@ -35,7 +35,9 @@ class WriteInSectionsTests(unittest.TestCase):
     def test_six_sections_and_a_title_make_the_article(self):
         replies = [section_payload(index) for index in range(len(writer.SECTION_PLAN))]
         replies.append(title_payload())
-        with mock.patch.object(writer, "call_model_json", side_effect=replies):
+        with mock.patch.object(writer, "call_model_json", side_effect=replies), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "log_run", lambda *a, **k: None):
             article = writer.write_in_sections(object(), "m", FACTS,
                                                {"sources": SOURCES, "category": "arab"},
                                                {"items": [], "policy": {}}, {"request_id": "NR-S"})
@@ -48,7 +50,9 @@ class WriteInSectionsTests(unittest.TestCase):
 
     def test_a_section_without_facts_stops_the_article(self):
         replies = [section_payload(0), {"insufficient": True, "reason": "مفيش حقائق كفاية"}]
-        with mock.patch.object(writer, "call_model_json", side_effect=replies):
+        with mock.patch.object(writer, "call_model_json", side_effect=replies), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "log_run", lambda *a, **k: None):
             article = writer.write_in_sections(object(), "m", FACTS,
                                                {"sources": SOURCES, "category": "arab"},
                                                {"items": [], "policy": {}}, {"request_id": "NR-S"})
@@ -98,6 +102,20 @@ class HandlerSectionTests(unittest.TestCase):
                     '{"insufficient": true, "reason": "قصير"}',
                 ], {})
         sections.assert_not_called()
+
+
+class QueueGuardTests(unittest.TestCase):
+    """طابور وهمي مايتكتبش فوق الطابور الحقيقي (حادثة ٣٠ ديسمبر)."""
+
+    def test_a_queue_without_schema_version_is_refused(self):
+        with self.assertRaises(common.Fatal):
+            common.save_queue({"items": [], "policy": {}})
+
+    def test_the_real_queue_file_is_not_touched(self):
+        before = common.QUEUE_PATH.read_bytes()
+        with self.assertRaises(common.Fatal):
+            common.save_queue({"items": []})
+        self.assertEqual(common.QUEUE_PATH.read_bytes(), before)
 
 
 class Script:
