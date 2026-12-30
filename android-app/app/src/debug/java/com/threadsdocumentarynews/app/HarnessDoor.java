@@ -98,6 +98,23 @@ public final class HarnessDoor extends ContentProvider {
         } catch (Throwable ignored) {
             return;
         }
+        // Which model the desk runs on, so the same sentence can be measured on more than one.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File modelFile = new File(external, "harness-model.txt");
+                if (modelFile.isFile()) {
+                    String name = readText(modelFile);
+                    modelFile.delete();
+                    if (!name.isEmpty()) {
+                        ChatAgent.setModelOverride(name);
+                        android.util.Log.i("WorldNewsEditor", "harness model: " + name);
+                        return;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         // The recognizer gate: it runs the on-device model over whatever clips were pushed, and
         // logs one line per clip, so the transcript is a log line and not an impression.
         try {
