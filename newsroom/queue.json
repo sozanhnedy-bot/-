@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:55:30Z",
+  "updated_at": "2026-12-30T14:56:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10009,13 +10009,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T08:40:26Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T08:41:20Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -11330,6 +11323,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T14:56:51Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
