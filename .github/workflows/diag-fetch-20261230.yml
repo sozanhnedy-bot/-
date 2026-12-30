@@ -1,0 +1,59 @@
+name: Diagnose source fetch 30 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Fetch the sources of the last three items the way the writer does
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, '.')
+          from newsroom import writer
+          queue = json.loads(pathlib.Path('newsroom/queue.json').read_text(encoding='utf-8'))
+          wanted = ('NR-20261230-0013', 'NR-20261230-0014', 'NR-20261230-0015')
+          report = []
+          for item in queue.get('items') or []:
+              rid = item.get('request_id')
+              if rid not in wanted:
+                  continue
+              for source in (item.get('topic') or {}).get('sources') or []:
+                  body, info = writer.fetch_source_text(
+                      {"name": source.get('name'), "url": source.get('url'),
+                       "summary": source.get('summary') or ""})
+                  report.append({"request_id": rid, "name": source.get('name'),
+                                 "url": source.get('url'),
+                                 "summary_chars": len(str(source.get('summary') or '')),
+                                 "plain_chars": info.get('plain'),
+                                 "browser_chars": info.get('browser'),
+                                 "final_chars": info.get('final'),
+                                 "body_chars": len(body),
+                                 "head": body[:300]})
+                  print(rid, source.get('name'), info, len(body), flush=True)
+          pathlib.Path('_stage').mkdir(exist_ok=True)
+          pathlib.Path('_stage/fetch-report.json').write_text(
+              json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding='utf-8')
+          PY
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add _stage/fetch-report.json || true
+          git commit -m "diag: تقرير جلب نصوص مصادر آخر ٣ بنود" || echo "nothing"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
