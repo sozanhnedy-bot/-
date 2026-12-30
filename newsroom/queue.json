@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T00:53:02Z",
+  "updated_at": "2026-12-30T00:53:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7832,12 +7832,14 @@
     {
       "request_id": "NR-20261230-0001",
       "created_at": "2026-12-30T00:51:13Z",
-      "updated_at": "2026-12-30T00:53:02Z",
-      "state": "running",
+      "updated_at": "2026-12-30T00:53:14Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T00:53:44Z",
+      "last_error_ar": "المقال 357 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "بوسي",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283302",
@@ -7891,24 +7893,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T00:53:14Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 357 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T00:53:02Z"
+      "started_at": "2026-12-30T00:53:04Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T11:58:24Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 6 دقيقة."
-    },
-    {
-      "at": "2026-12-29T11:58:26Z",
-      "robot": "coordinator",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
     {
       "at": "2026-12-29T12:05:32Z",
       "robot": "radar",
@@ -9229,6 +9230,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0001 (المرحلة writer).",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T00:53:14Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T00:53:14Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0001 في 10 ثانية (كود 1).",
       "request_id": "NR-20261230-0001"
     }
   ]
