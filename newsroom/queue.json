@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:42:40Z",
+  "updated_at": "2026-12-30T07:42:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9070,8 +9070,8 @@
     {
       "request_id": "NR-20261230-0008",
       "created_at": "2026-12-30T06:07:34Z",
-      "updated_at": "2026-12-30T07:42:37Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T07:42:41Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 2
@@ -9184,20 +9184,19 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان» (546 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-30T07:42:41Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T07:41:33Z",
+      "started_at": "2026-12-30T07:42:41Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:25:02Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0006"
-    },
     {
       "at": "2026-12-30T03:25:15Z",
       "robot": "writer",
@@ -10572,6 +10571,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0008 في 66 ثانية (كود 0).",
+      "request_id": "NR-20261230-0008"
+    },
+    {
+      "at": "2026-12-30T07:42:41Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0008 (المرحلة illustrator).",
       "request_id": "NR-20261230-0008"
     }
   ]
