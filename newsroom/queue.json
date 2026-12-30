@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:11:54Z",
+  "updated_at": "2026-12-30T14:13:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22,7 +22,8 @@
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
       "arabi21.com": 6,
-      "www.masrawy.com": 1
+      "www.masrawy.com": 1,
+      "darelhilal.com": 1
     },
     "idle_chain": 2
   },
@@ -9934,12 +9935,14 @@
     {
       "request_id": "NR-20261230-0012",
       "created_at": "2026-12-30T14:11:54Z",
-      "updated_at": "2026-12-30T14:11:54Z",
+      "updated_at": "2026-12-30T14:13:59Z",
       "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T14:14:29Z",
+      "last_error_ar": "المقال 306 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "النيابة العامة",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D8%AA%D9%86%D9%87%D9%8A-%D8%AA%D8%AF%D8%A7%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%AD%D8%B1%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%88%D8%B1%D9%82%D9%8A%D8%A9-%D9%81%D9%8A-%D8%AF%D9%88%D8%B1%D8%A9-%D8%B9%D9%85%D9%84-%D9%86%D9%8A%D8%A7%D8%A8%D8%A7%D8%AA/7671671",
@@ -9989,46 +9992,29 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «النيابة العامة» (ترتيب 4 في google_trends_eg، ظهر 2026-12-30T13:30:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-30T14:13:19Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T14:13:59Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 306 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
-      ]
+      ],
+      "started_at": "2026-12-30T14:13:19Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T07:20:04Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20261230-0004"
-    },
-    {
-      "at": "2026-12-30T07:20:13Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0004"
-    },
-    {
-      "at": "2026-12-30T07:20:28Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، الخلفية، ليه يهمك، قراءة غرفة الأخبار",
-      "request_id": "NR-20261230-0004"
-    },
-    {
-      "at": "2026-12-30T07:20:35Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0004"
-    },
-    {
-      "at": "2026-12-30T07:20:35Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0004"
-    },
     {
       "at": "2026-12-30T07:40:23Z",
       "robot": "writer",
@@ -11341,6 +11327,41 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0012: الرادار طلب خبرًا من ترند «النيابة العامة» (ترتيب 4 في google_trends_eg، ظهر 2026-12-30T13:30:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:13:21Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — darelhilal.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 104)",
+      "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:13:32Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:13:34Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:13:58Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:13:59Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى الطول المطلوب (450 كلمة) دون تكرار أو حشو غير",
       "request_id": "NR-20261230-0012"
     }
   ]
