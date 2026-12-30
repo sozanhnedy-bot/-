@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:47:38Z",
+  "updated_at": "2026-12-30T18:47:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,13 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:48:54Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
       "at": "2026-12-30T15:49:16Z",
       "robot": "writer",
       "status": "digits",
@@ -11878,6 +11871,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «fulham vs arsenal» اترمى."
+    },
+    {
+      "at": "2026-12-30T18:47:40Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
