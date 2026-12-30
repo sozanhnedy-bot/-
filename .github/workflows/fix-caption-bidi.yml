@@ -1,0 +1,92 @@
+name: Fix the caption direction in published posts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-caption-bidi.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  DRY_RUN: 'true'
+  PY: |
+    aW1wb3J0IGpzb24sIG9zLCByZSwgc3lzLCB1cmxsaWIucGFyc2UsIHVybGxpYi5yZXF1ZXN0
+    CnN5cy5wYXRoLmluc2VydCgwLCAnLicpCmZyb20gbmV3c3Jvb20ucHVibGlzaGVyIGltcG9y
+    dCBBUElfUk9PVCwgYWNjZXNzX3Rva2VuLCBjcmVkZW50aWFscwoKY3JlZHMgPSBjcmVkZW50
+    aWFscygpCnRva2VuID0gYWNjZXNzX3Rva2VuKGNyZWRzKQpibG9nID0gdXJsbGliLnBhcnNl
+    LnF1b3RlKGNyZWRzWydibG9nX2lkJ10pCkRSWSA9IG9zLmVudmlyb24uZ2V0KCdEUllfUlVO
+    JywgJ3RydWUnKS5sb3dlcigpID09ICd0cnVlJwoKCmRlZiBjYWxsKHVybCwgZGF0YT1Ob25l
+    KToKICAgIGJvZHkgPSBqc29uLmR1bXBzKGRhdGEpLmVuY29kZSgndXRmLTgnKSBpZiBkYXRh
+    IGlzIG5vdCBOb25lIGVsc2UgTm9uZQogICAgcmVxID0gdXJsbGliLnJlcXVlc3QuUmVxdWVz
+    dCh1cmwsIGRhdGE9Ym9keSwgbWV0aG9kPSgnUEFUQ0gnIGlmIGRhdGEgaXMgbm90IE5vbmUg
+    ZWxzZSAnR0VUJykpCiAgICByZXEuYWRkX2hlYWRlcignQXV0aG9yaXphdGlvbicsICdCZWFy
+    ZXIgJyArIHRva2VuKQogICAgcmVxLmFkZF9oZWFkZXIoJ0NvbnRlbnQtVHlwZScsICdhcHBs
+    aWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04JykKICAgIHdpdGggdXJsbGliLnJlcXVlc3Qu
+    dXJsb3BlbihyZXEsIHRpbWVvdXQ9OTApIGFzIHI6CiAgICAgICAgcmV0dXJuIGpzb24ubG9h
+    ZHMoci5yZWFkKCkuZGVjb2RlKCd1dGYtOCcpKQoKCkZJRyA9IHJlLmNvbXBpbGUocicoPGZp
+    Z2NhcHRpb25bXj5dKj4pKC4qPykoPC9maWdjYXB0aW9uPiknLCByZS5TKQpMQVQgPSByZS5j
+    b21waWxlKHIiW0EtWmEtel1bQS1aYS16MC05IC4sLyYoKSdcLV0qW0EtWmEtejAtOS4pXXxb
+    QS1aYS16XSIpCgoKZGVmIGZpeF9pbm5lcihpbm5lcik6CiAgICBpZiAnPHNwYW4gZGlyPSJs
+    dHIiPicgaW4gaW5uZXI6CiAgICAgICAgcmV0dXJuIGlubmVyLCBGYWxzZQogICAgb3V0ID0g
+    W10KICAgIHBvcyA9IDAKICAgIGNoYW5nZWQgPSBGYWxzZQogICAgZm9yIG0gaW4gTEFULmZp
+    bmRpdGVyKGlubmVyKToKICAgICAgICBzID0gbS5ncm91cCgwKQogICAgICAgIGlmIGxlbihz
+    LnN0cmlwKCkpIDwgMjoKICAgICAgICAgICAgY29udGludWUKICAgICAgICBvdXQuYXBwZW5k
+    KGlubmVyW3BvczptLnN0YXJ0KCldKQogICAgICAgIG91dC5hcHBlbmQoJzxzcGFuIGRpcj0i
+    bHRyIj4nICsgcyArICc8L3NwYW4+JykKICAgICAgICBwb3MgPSBtLmVuZCgpCiAgICAgICAg
+    Y2hhbmdlZCA9IFRydWUKICAgIG91dC5hcHBlbmQoaW5uZXJbcG9zOl0pCiAgICByZXR1cm4g
+    Jycuam9pbihvdXQpLCBjaGFuZ2VkCgoKcG9zdHMgPSBbXQp0b2sgPSBOb25lCndoaWxlIFRy
+    dWU6CiAgICB1ID0gZiJ7QVBJX1JPT1R9L2Jsb2dzL3tibG9nfS9wb3N0cz9tYXhSZXN1bHRz
+    PTUwJnN0YXR1cz1saXZlJmZldGNoQm9kaWVzPXRydWUiCiAgICBpZiB0b2s6CiAgICAgICAg
+    dSArPSAiJnBhZ2VUb2tlbj0iICsgdXJsbGliLnBhcnNlLnF1b3RlKHRvaykKICAgIGQgPSBj
+    YWxsKHUpCiAgICBwb3N0cyArPSBkLmdldCgnaXRlbXMnLCBbXSkKICAgIHRvayA9IGQuZ2V0
+    KCduZXh0UGFnZVRva2VuJykKICAgIGlmIG5vdCB0b2s6CiAgICAgICAgYnJlYWsKCmxpbmVz
+    ID0gW10KbiA9IDAKZmFpbHMgPSAwCmZvciBwIGluIHBvc3RzOgogICAgYyA9IHAuZ2V0KCdj
+    b250ZW50Jykgb3IgJycKICAgIG0gPSBGSUcuc2VhcmNoKGMpCiAgICBpZiBub3QgbToKICAg
+    ICAgICBjb250aW51ZQogICAgaW5uZXIgPSBtLmdyb3VwKDIpCiAgICBpZiBub3QgcmUuc2Vh
+    cmNoKHInW0EtWmEtel17Mix9JywgaW5uZXIpOgogICAgICAgIGNvbnRpbnVlCiAgICBuZXdf
+    aW5uZXIsIGNoID0gZml4X2lubmVyKGlubmVyKQogICAgaWYgbm90IGNoOgogICAgICAgIGNv
+    bnRpbnVlCiAgICBuICs9IDEKICAgIGxpbmVzLmFwcGVuZCgnUE9TVCAlcyAlcycgJSAocFsn
+    aWQnXSwgKHAuZ2V0KCd1cmwnKSBvciAnJylbOjcwXSkpCiAgICBsaW5lcy5hcHBlbmQoJyAg
+    YmVmb3JlOiAnICsgaW5uZXIuc3RyaXAoKVs6MTIwXSkKICAgIGxpbmVzLmFwcGVuZCgnICBh
+    ZnRlciA6ICcgKyBuZXdfaW5uZXIuc3RyaXAoKVs6MTYwXSkKICAgIGlmIERSWToKICAgICAg
+    ICBjb250aW51ZQogICAgbmV3X2MgPSBjWzptLnN0YXJ0KDIpXSArIG5ld19pbm5lciArIGNb
+    bS5lbmQoMik6XQogICAgdHJ5OgogICAgICAgIHIgPSBjYWxsKGYie0FQSV9ST09UfS9ibG9n
+    cy97YmxvZ30vcG9zdHMvIiArIHVybGxpYi5wYXJzZS5xdW90ZShwWydpZCddKSwgeyJjb250
+    ZW50IjogbmV3X2N9KQogICAgICAgIG9rID0gJzxzcGFuIGRpcj0ibHRyIj4nIGluIChyLmdl
+    dCgnY29udGVudCcpIG9yICcnKQogICAgICAgIGxpbmVzLmFwcGVuZCgnICBwYXRjaGVkICVz
+    IGx0cl9pbl9jb250ZW50PSVzJyAlIChyLmdldCgnaWQnKSwgb2spKQogICAgZXhjZXB0IEV4
+    Y2VwdGlvbiBhcyBlOgogICAgICAgIGZhaWxzICs9IDEKICAgICAgICBsaW5lcy5hcHBlbmQo
+    JyAgRkFJTEVEICVzICVzJyAlIChwWydpZCddLCByZXByKGUpWzoyMDBdKSkKCmxpbmVzLmFw
+    cGVuZCgncG9zdHM9JWQgY2hhbmdlZD0lZCBmYWlsZWQ9JWQgZHJ5PSVzJyAlIChsZW4ocG9z
+    dHMpLCBuLCBmYWlscywgRFJZKSkKdGV4dCA9ICdcbicuam9pbihsaW5lcykKcHJpbnQodGV4
+    dCkKb3MubWFrZWRpcnMoJ2RvY3MvY2FwdGlvbi1iaWRpJywgZXhpc3Rfb2s9VHJ1ZSkKd2l0
+    aCBvcGVuKCdkb2NzL2NhcHRpb24tYmlkaS9yZXBvcnQudHh0JywgJ3cnLCBlbmNvZGluZz0n
+    dXRmLTgnKSBhcyBmaDoKICAgIGZoLndyaXRlKHRleHQgKyAnXG4nKQo=
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Walk the posts and fix the caption direction
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          printf '%s' "$PY" | tr -d ' \n' | base64 -d > /tmp/fix_captions.py
+          pip install -q -r requirements.txt
+          python3 /tmp/fix_captions.py
+          git add docs/caption-bidi/report.txt
+          if git diff --cached --quiet; then echo "report unchanged"; else git commit -m "caption bidi: report for dry run $DRY_RUN"; git push origin HEAD:main; fi
