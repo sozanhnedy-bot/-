@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:50:25Z",
+  "updated_at": "2026-12-30T11:50:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9588,13 +9588,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T06:09:56Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0007"
-    },
-    {
       "at": "2026-12-30T06:09:57Z",
       "robot": "writer",
       "status": "extend_failed",
@@ -10962,6 +10955,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "46 كلمة مش في القاموس ولا في المصادر (مسموحة): شريكة، المفجع، الأسى، المواساة، التامة، سيطرت",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T11:50:28Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261230-0005 في 2 ثانية (كود 0).",
       "request_id": "NR-20261230-0005"
     }
   ]
