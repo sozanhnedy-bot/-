@@ -184,6 +184,12 @@ def handoff_age_hours(item: dict, moment: datetime | None = None) -> float:
     return max(0.0, (moment - since).total_seconds() / 3600.0)
 
 
+# بصمة آخر قراءة للطابور: أي كتابة بتحصل على نسخة أقدم من اللي على القرص بترفض.
+# الحادثة (٣٠ ديسمبر): إعادة بند للطابور اتمسحت بصمت لأن جولة منسّق كانت شغالة على
+# نسخة قديمة وكتبت فوقها. تعديل بيضيع من غير ما حد يعرف أخطر من أي بوابة.
+_QUEUE_STAMP: dict[str, str] = {}
+
+
 def load_queue() -> dict:
     if not QUEUE_PATH.is_file():
         return empty_queue()
@@ -196,6 +202,7 @@ def load_queue() -> dict:
     data.setdefault("schema_version", 1)
     data.setdefault("items", [])
     data.setdefault("log", [])
+    _QUEUE_STAMP[str(QUEUE_PATH)] = str(data.get("updated_at") or "")
     policy = data.get("policy") if isinstance(data.get("policy"), dict) else {}
     merged = dict(DEFAULT_POLICY)
     merged.update({k: v for k, v in policy.items() if v is not None})
@@ -216,7 +223,18 @@ def save_queue(queue: dict) -> None:
     """
     if not isinstance(queue, dict) or queue.get("schema_version") != QUEUE_SCHEMA_VERSION:
         raise Fatal("طابور مالوش schema_version — مش هنكتبه فوق الطابور الحقيقي.")
+    loaded = _QUEUE_STAMP.get(str(QUEUE_PATH))
+    if loaded is not None and QUEUE_PATH.is_file():
+        try:
+            on_disk = str(json.loads(QUEUE_PATH.read_text(encoding="utf-8")).get("updated_at") or "")
+        except ValueError:
+            on_disk = ""
+        if on_disk and on_disk != loaded:
+            raise Fatal(
+                "الطابور اتغيّر على القرص بعد ما قريته (" + loaded + " → " + on_disk +
+                "): الكتابة اتلغت بدل ما تمسح شغل حد. أعد قراءة الطابور وكرر الخطوة.")
     queue["updated_at"] = iso()
+    _QUEUE_STAMP[str(QUEUE_PATH)] = queue["updated_at"]
     QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)
     handle, temp_path = tempfile.mkstemp(dir=str(QUEUE_PATH.parent), prefix=".queue-", suffix=".json")
     try:
@@ -557,13 +575,19 @@ def git_commit(paths: list[str], message: str) -> bool:
                           cwd=str(ROOT), check=False).returncode == 0:
             if subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=str(ROOT), check=False).returncode == 0:
                 print(f"[git] pushed: {message}", flush=True)
+                try:
+                    _QUEUE_STAMP[str(QUEUE_PATH)] = str(
+                        json.loads(QUEUE_PATH.read_text(encoding="utf-8")).get("updated_at") or "")
+                except (OSError, ValueError):
+                    pass
                 return True
             print(f"[git] push attempt {attempt} failed (push rejected)", flush=True)
         else:
             print(f"[git] push attempt {attempt} failed (rebase conflict on {paths})", flush=True)
         subprocess.run(["sleep", str(min(attempt * 5, 30))], cwd=str(ROOT), check=False)
-    print(f"[git] GAVE UP after 6 attempts: {message}", flush=True)
-    return False
+    raise Fatal(
+        "الدفع فشل بعد ٦ محاولات (" + message + "): الشغل مش محفوظ في الريبو، "
+        "والخطوة لازم تعتبر نفسها فاشلة بدل ما تكمل كإنها نجحت.")
 
 
 # ----------------------------------------------------------------------------
