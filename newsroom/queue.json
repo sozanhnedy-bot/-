@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:21:19Z",
+  "updated_at": "2026-12-30T02:21:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8166,8 +8166,8 @@
     {
       "request_id": "NR-20261230-0004",
       "created_at": "2026-12-30T02:21:16Z",
-      "updated_at": "2026-12-30T02:21:16Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T02:21:21Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -8219,18 +8219,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «متى اذان الفجر» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T02:00:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-30T02:21:21Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-30T02:21:21Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:22:48Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261229-0006 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:22:50Z",
       "robot": "publisher",
@@ -9552,6 +9552,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T02:21:21Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0004 (المرحلة writer).",
+      "request_id": "NR-20261230-0004"
     }
   ]
 }
