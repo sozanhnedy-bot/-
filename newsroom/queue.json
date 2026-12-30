@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:22:34Z",
+  "updated_at": "2026-12-30T12:22:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23,7 +23,8 @@
       "www.spa.gov.sa": 3,
       "arabi21.com": 6,
       "www.masrawy.com": 1
-    }
+    },
+    "idle_chain": 1
   },
   "items": [
     {
@@ -9744,13 +9745,6 @@
     {
       "at": "2026-12-30T07:09:00Z",
       "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0001"
-    },
-    {
-      "at": "2026-12-30T07:09:00Z",
-      "robot": "writer",
       "status": "extend_try",
       "reason_ar": "المقال 0 كلمة والمطلوب 522 — محاولة تمديد واحدة من ورقة الحقائق.",
       "request_id": "NR-20261230-0001"
@@ -11117,6 +11111,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في جولة الانتظار في 1 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T12:22:36Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
