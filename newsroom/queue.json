@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:01:05Z",
+  "updated_at": "2026-12-30T04:01:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8646,13 +8646,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T22:16:53Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 11 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261229-0010"
-    },
-    {
       "at": "2026-12-29T22:16:59Z",
       "robot": "writer",
       "status": "digits",
@@ -9994,6 +9987,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261230-0002 (المرحلة illustrator).",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T04:01:09Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261230-0002 في 5 ثانية (كود 0).",
       "request_id": "NR-20261230-0002"
     }
   ]
