@@ -626,6 +626,17 @@ def http_get(url: str, *, timeout: int = 25) -> bytes:
         return response.read()
 
 
+def http_get_final(url: str, *, timeout: int = 25) -> tuple[bytes, str]:
+    """زي http_get بس بترجّع كمان الرابط النهائي بعد التحويلات.
+
+    محتاجينها عشان روابط جوجل نيوز بتبقى تحويلات (news.google.com/rss/articles/…)،
+    ولازم نعرف الموقع الحقيقي عشان نتحقق من الدومين ونكتب المصدر في المقال.
+    """
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(), str(response.geturl() or url)
+
+
 def trigger_pages_deploy() -> bool:
     """يطلب بناء الموقع، لأن دفعة من GITHUB_TOKEN لا تشغّل سير النشر تلقائيًا.
 

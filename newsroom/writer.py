@@ -9,6 +9,7 @@ import json
 import re
 import sys
 import urllib.parse
+import xml.etree.ElementTree
 
 from . import common, editor, spelling
 
@@ -633,6 +634,65 @@ def repeated_sections(client, model: str, html: str, queue: dict,
                         "a_heading": sections[first - 1]["heading"] or "المقدمة",
                         "b_heading": sections[second - 1]["heading"] or "المقدمة"})
     return repeats
+
+
+# مصادر إضافية مسموحة: وكالات وصحف كبيرة، بنسأل عليها قبل ما نرمي بند «مصادر غير كافية».
+# الحادثة (٣٠ ديسمبر): ٥ من ١٥ بند اترموا نقص مصادر، والتحويل واقف على ٢٧٪.
+EXTRA_SOURCE_HOSTS = (
+    "youm7.com", "almasryalyoum.com", "shorouknews.com", "ahram.org.eg", "elwatannews.com",
+    "masrawy.com", "aljazeera.net", "bbc.com", "skynewsarabia.com", "alarabiya.net",
+    "aawsat.com", "france24.com", "dw.com", "reuters.com", "apnews.com", "cnn.com",
+    "alarab.com", "alkhaleej.ae", "alittihad.ae", "okaz.com.sa", "aleqtisadiah.com",
+    "alriyadh.com", "sabq.org", "arabic.rt.com", "alghad.com", "addustour.com",
+)
+EXTRA_SOURCE_MIN_CHARS = 400
+
+
+def find_extra_source(topic: dict, item: dict) -> dict | None:
+    """مصدر تالت للخبر من قائمة مواقع مسموحة، قبل ما البند يترمي نقص مصادر.
+
+    بنسأل جوجل نيوز بعنوان الموضوع، وبناخد أول نتيجة من موقع مسموح ومش محجوب ومش
+    موجود أصلاً في مصادر البند، وبنشترط نص حقيقي (مش عنوان). ملقاش = يترمي زي الأول.
+    """
+    title = str(topic.get("title") or "").strip()
+    if not title:
+        return None
+    existing = {host_of(source.get("url") or "") for source in topic.get("sources") or []}
+    query = urllib.parse.quote(title)
+    feed = (f"https://news.google.com/rss/search?q={query}"
+            "&hl=ar&gl=EG&ceid=EG:ar")
+    try:
+        raw = common.http_get(feed, timeout=20)
+    except Exception as exc:  # noqa: BLE001 - البحث مساعد، وفشله ما يمنعش الرمي
+        print(f"[writer] بحث المصدر الإضافي فشل ({type(exc).__name__})", flush=True)
+        return None
+    try:
+        root = xml.etree.ElementTree.fromstring(raw)
+    except xml.etree.ElementTree.ParseError:
+        return None
+    blocked = blocked_hosts()
+    for entry in root.iter("item"):
+        link = (entry.findtext("link") or "").strip()
+        name = (entry.findtext("source") or "").strip() or "مصدر"
+        if not link:
+            continue
+        try:
+            _, final_url = common.http_get_final(link, timeout=20)
+        except Exception:  # noqa: BLE001 - رابط واقع = نجرب اللي بعده
+            continue
+        host = host_of(final_url)
+        if not host or host in existing or host in blocked:
+            continue
+        if not any(host.endswith(allowed) for allowed in EXTRA_SOURCE_HOSTS):
+            continue
+        text, meta = fetch_source_text({"url": final_url, "name": name})
+        if len(text or "") < EXTRA_SOURCE_MIN_CHARS:
+            continue
+        found = {"name": str(meta.get("name") or name), "url": final_url,
+                 "summary": text[:400], "extra": True}
+        print(f"[writer] مصدر إضافي: {found['name']} ({host})", flush=True)
+        return found
+    return None
 
 
 def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dict:
@@ -1296,6 +1356,27 @@ def handler(queue: dict, item: dict | None) -> None:
                                                 sources=block),
                                   temperature=0.45, max_tokens=6000,
                                   queue=queue, item=item, label="المقال من المصادر")
+    if isinstance(payload, dict) and payload.get("insufficient"):
+        # قبل الرمي: مصدر تالت من قائمة مسموحة. لو لقيناه نعيد الطلب مرة واحدة بيه،
+        # ولو ملقيناه يترمي زي الأول (٣٠ ديسمبر: التحويل ٢٧٪ والهدف ٤٥–٥٠٪).
+        extra = find_extra_source(topic, item)
+        if extra:
+            sources = list(sources) + [extra]
+            topic = {**topic, "sources": list(topic.get("sources") or []) + [extra]}
+            item["topic"] = topic
+            block, urls = build_sources_block(sources, str(item.get("request_id") or ""))
+            common.log_run(queue, "writer", "extra_source",
+                           f"مصدر إضافي قبل الرمي: {extra['name']} — {extra['url']}",
+                           item["request_id"])
+            common.save_queue(queue)
+            payload = call_model_json(client, model,
+                                      PROMPT.format(original_heading=ORIGINAL_HEADING,
+                                                    first_source=sources[0]["name"],
+                                                    labels="، ".join(LABELS),
+                                                    editor_note=editor_note,
+                                                    sources=block),
+                                      temperature=0.45, max_tokens=6000,
+                                      queue=queue, item=item, label="المقال بمصدر إضافي")
     if isinstance(payload, dict) and payload.get("insufficient"):
         reason = (f"مصادر غير كافية للكتابة: {str(payload.get('reason') or '')[:200]} — "
                   "الخبر اترمى، ومفيش كتابة من ملخص.")

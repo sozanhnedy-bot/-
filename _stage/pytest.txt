@@ -65,17 +65,19 @@ NR-20261228-0005 · blocked · writer ·
 [coordinator] رادار فاضي — جولة جديدة (1/6)
 [coordinator] طلب الجولة الجاية بعد 0 ثانية: تم
 ......................................[editor] تعذّر قراءة فيد المدونة: OSError
-................................[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
+.....................[writer] بحث المصدر الإضافي فشل (OSError)
+...[writer] مصدر إضافي: اليوم السابع (www.youm7.com)
+............[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
 .[illustrator] صورة كومنز مقبولة:  (سنة ؟)
 .....................[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
 ......Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
 ....Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
-............................Wrote 25 blog news entries to /tmp/tmphbsw4jpg/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmphbsw4jpg/site
-Wrote 25 blog news entries to /tmp/tmplfdgo1sz/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmplfdgo1sz/site
+............................Wrote 25 blog news entries to /tmp/tmpzo7f2702/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpzo7f2702/site
+Wrote 25 blog news entries to /tmp/tmpq7jb4aa5/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpq7jb4aa5/site
 Rendered 1 internal news pages.
 Rendered 0 internal news pages.
 Social publisher is disabled; no external API calls were made.
@@ -105,7 +107,7 @@ NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 ...........[RSS] FAILED | اختبار | error=TimeoutError
 ..............................AI summarization is disabled; using safe RSS excerpts.
 [prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
-[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:46:26.784670Z
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:57:30.116957Z
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 No new RSS items; the existing news data is unchanged.
@@ -210,10 +212,10 @@ FAIL: test_no_remote_copy_means_no_block (test_queue_write_guard.RemoteQueueGuar
 Traceback (most recent call last):
   File "/home/runner/work/-/-/tests/test_queue_write_guard.py", line 66, in test_no_remote_copy_means_no_block
     self.assertIn(common._remote_queue_updated_at(), ("", ) or ("",))
-AssertionError: '2026-12-30T16:39:52Z' not found in ('',)
+AssertionError: '2026-12-30T16:51:22Z' not found in ('',)
 
 ----------------------------------------------------------------------
-Ran 479 tests in 17.601s
+Ran 483 tests in 26.865s
 
 FAILED (failures=1)
 
