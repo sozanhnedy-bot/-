@@ -2524,6 +2524,102 @@ public final class EditorActivity extends Activity {
         }
     }
 
+    // The answer is painted while the model writes it: one bubble that grows, at most one paint
+    // every 40 ms, because a paint per character is what makes a chat freeze.
+    private TextView streamingBubble;
+    private final StringBuilder streamingText = new StringBuilder();
+    private boolean streamPaintPending;
+    private long streamStartedAt;
+    private long streamFirstChunkAt;
+    private int streamPaints;
+    private final android.os.Handler streamHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+
+    /** The empty bubble the answer will be written into. Called on the UI thread. */
+    private void chatStreamStart() {
+        if (chatThread == null) return;
+        if (chatEmptyHint != null) chatEmptyHint.setVisibility(View.GONE);
+        if (chatHintColumn != null) chatHintColumn.setVisibility(View.GONE);
+        TextView bubble = new TextView(this);
+        bubble.setTextColor(WHITE);
+        bubble.setTextSize(15);
+        bubble.setLineSpacing(dp(4), 1f);
+        bubble.setTextIsSelectable(true);
+        bubble.setTextDirection(View.TEXT_DIRECTION_RTL);
+        bubble.setBackground(round(INERT, 16));
+        bubble.setPadding(dp(12), dp(9), dp(12), dp(9));
+        bubble.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.80f));
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.RIGHT);
+        row.setPadding(0, dp(3), 0, dp(3));
+        row.addView(bubble, new LinearLayout.LayoutParams(0, -2, 1f));
+        chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        streamingBubble = bubble;
+        synchronized (streamingText) {
+            streamingText.setLength(0);
+        }
+        streamPaints = 0;
+        streamPaintPending = false;
+        streamFirstChunkAt = 0;
+        streamStartedAt = android.os.SystemClock.uptimeMillis();
+    }
+
+    /** One piece of the answer, from the model's thread. Painted on the UI thread, throttled. */
+    private void chatStreamAccept(String piece) {
+        if (piece == null || piece.isEmpty()) return;
+        synchronized (streamingText) {
+            streamingText.append(piece);
+        }
+        if (streamFirstChunkAt == 0) streamFirstChunkAt = android.os.SystemClock.uptimeMillis();
+        if (streamPaintPending) return;
+        streamPaintPending = true;
+        streamHandler.postDelayed(this::chatStreamPaint, 40L);
+    }
+
+    private void chatStreamPaint() {
+        streamPaintPending = false;
+        if (streamingBubble == null) return;
+        String text;
+        synchronized (streamingText) {
+            text = streamingText.toString();
+        }
+        streamingBubble.setText(text);
+        streamPaints++;
+        if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
+    }
+
+    /** Ends the streamed bubble and returns what it showed, so the caller never adds it twice. */
+    private String chatStreamFinish() {
+        if (streamingBubble == null) return "";
+        chatStreamPaint();
+        String text;
+        synchronized (streamingText) {
+            text = streamingText.toString().trim();
+        }
+        long took = android.os.SystemClock.uptimeMillis() - streamStartedAt;
+        long first = streamFirstChunkAt == 0 ? -1 : streamFirstChunkAt - streamStartedAt;
+        android.util.Log.i("WorldNewsEditor", "chat stream: first=" + first + "ms total=" + took
+                + "ms paints=" + streamPaints + " chars=" + text.length());
+        TextView bubble = streamingBubble;
+        streamingBubble = null;
+        if (text.isEmpty()) {
+            // Nothing was said: a tool call only, or an empty answer. The bubble goes away.
+            android.view.View row = bubble == null ? null : (android.view.View) bubble.getParent();
+            android.view.ViewGroup thread = row == null ? null : (android.view.ViewGroup) row.getParent();
+            if (row != null && thread != null) thread.removeView(row);
+            return "";
+        }
+        lastAnswerText = text;
+        return text;
+    }
+
+    /** The finished line replaced what was streamed, when the cleanup changed the words. */
+    private void chatStreamReplace(String line) {
+        if (streamingBubble == null || line == null) return;
+        streamingBubble.setText(line);
+    }
+
     private void chatAppend(String line) {
         if (line != null && !line.trim().isEmpty()) lastAnswerText = line.trim();
         rememberChat(line == null ? "" : "أنت: " + line);
@@ -2907,14 +3003,15 @@ public final class EditorActivity extends Activity {
         lastOrderText = order;
         chatProgressCard = null;
         final String state = chatState.block();
+        chatStreamStart();
         new Thread(() -> {
             ChatAgent.Turn turn = null;
             String failure = null;
             // One retry, as the desk is meant to: a single failed turn is not a failed order.
             for (int attempt = 1; attempt <= 2; attempt++) {
                 try {
-                    turn = ChatAgent.reply(getApplicationContext(), order, chatHistorySnapshot(),
-                            null, state);
+                    turn = ChatAgent.replyStream(getApplicationContext(), order, chatHistorySnapshot(),
+                            state, this::chatStreamAccept);
                     failure = null;
                     break;
                 } catch (Throwable error) {
@@ -2948,6 +3045,7 @@ public final class EditorActivity extends Activity {
             runOnUiThread(() -> {
                 if (why != null) {
                     android.util.Log.i("WorldNewsEditor", "agent turn failed: " + why);
+                    chatStreamFinish();
                     // One line, in his voice. No error text, no apology paragraph.
                     chatAppend("مش قادر أوصل للموديل دلوقتي. جرّب تاني بعد شوية.");
                     return;
@@ -2988,8 +3086,14 @@ public final class EditorActivity extends Activity {
                 }
                 line = readableReply(line, work.isEmpty());
                 if (chainRan) line = "ماشي، بشتغل عليه دلوقتي.";
+                String streamed = chatStreamFinish();
                 if (!line.isEmpty()) {
-                    chatAppend(line);
+                    if (streamed.isEmpty()) {
+                        chatAppend(line);
+                    } else if (!streamed.equals(line)) {
+                        chatStreamReplace(line);
+                        rememberChat("أنت: " + line);
+                    }
                     chatState.addDesk(line);
                 }
                 java.util.List<ChatAgent.Call> calls = work;
