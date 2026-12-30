@@ -1,0 +1,10 @@
+> Task :app:configureCMakeDebug[arm64-v8a]
+> Task :app:buildCMakeDebug[arm64-v8a] FAILED
+C/C++: /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dtinyasr_jni_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -MD -MT CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o -MF CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o.d -o CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o -c /home/runner/work/-/-/android-app/app/src/main/cpp/tinyasr_jni.c
+C/C++: /home/runner/work/-/-/android-app/app/src/main/cpp/tinyasr_jni.c:15:10: fatal error: 'tinyasr.h' file not found
+FAILURE: Build failed with an exception.
+Execution failed for task ':app:buildCMakeDebug[arm64-v8a]'.
+  [1/2] Building C object CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o
+  FAILED: CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o 
+  /usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android24 --sysroot=/usr/local/lib/android/sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dtinyasr_jni_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -MD -MT CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o -MF CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o.d -o CMakeFiles/tinyasr_jni.dir/tinyasr_jni.c.o -c /home/runner/work/-/-/android-app/app/src/main/cpp/tinyasr_jni.c
+  /home/runner/work/-/-/android-app/app/src/main/cpp/tinyasr_jni.c:15:10: fatal error: 'tinyasr.h' file not found
