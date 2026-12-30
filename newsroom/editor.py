@@ -661,6 +661,29 @@ def check_spelling(queue: dict, item: dict) -> None:
                        + "، ".join(report["unknown"][:6]), str(item.get("request_id")))
 
 
+def check_keywords(queue: dict, item: dict) -> None:
+    """كلمات إنجليزي للموضوع: مطلوبة للرسّام، ومحاولة واحدة بس.
+
+    القرار (٣٠ ديسمبر): كلمات فاضية معناها إن الكاتب ساب حقل، فالبند يرجع له مرة
+    واحدة يعيد المحاولة. لو رجعت فاضية تاني، الخبر بينشر من غير غلاف — النشر اليومي
+    أهم من صورة — والسبب بيتسجل بسطر واحد نقدر نحسب بيه المعدل.
+    """
+    article = item.get("article") or {}
+    if article.get("keywords_en"):
+        return
+    if item.get("keywords_retry"):
+        common.record_event(item, "editor", common.STATE_RUNNING,
+                            "الكلمات الإنجليزية فاضية بعد المحاولة التانية — بينشر من غير غلاف.")
+        common.log_run(queue, "editor", "no_keywords",
+                       f"{item.get('request_id')}: بينشر من غير غلاف "
+                       "(keywords_en فاضية بعد محاولتين).", item.get("request_id"))
+        return
+    item["keywords_retry"] = True
+    raise common.Rejection(
+        "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة.",
+        target_stage=common.STAGE_WRITER)
+
+
 def check(queue: dict, item: dict) -> None:
     topic = item.get("topic") or {}
     article = item.get("article") or {}
@@ -690,6 +713,8 @@ def check(queue: dict, item: dict) -> None:
     if not article.get("html") or not article.get("title"):
         raise common.Rejection("مفيش مقال مكتمل في الطلب، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
+
+    check_keywords(queue, item)
 
     check_spelling(queue, item)
     # التصنيف قبل النشر: ليبل اقتصادي/رياضي على عنوان سياسي أو عسكري يترفض ويرجع للكاتب.
