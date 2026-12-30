@@ -1,0 +1,315 @@
+lines: 9524
+--- mute and narration references ---
+190:    private Uri narrationUri, musicUri;
+254:    private Uri savedNarration;
+1724:            addPickRow("اختار التعليق الصوتي", () -> pickAudio(1), narrationUri == null ? "مفيش تعليق" : "التعليق متحدد");
+4524:        if (narrationUri != null) root.put("narration", narrationUri.toString());
+4527:        if (savedNarration != null) root.put("narrationSaved", savedNarration.toString());
+4704:        narrationUri = narration.isEmpty() ? null : Uri.parse(narration);
+4706:        savedNarration = narrationSaved.isEmpty() ? null : Uri.parse(narrationSaved);
+4961:            addPickRow("اختار التعليق", () -> pickAudio(1), narrationUri == null ? "مفيش" : "متحدد");
+5534:            if (requestCode == 1) narrationUri = picked; else musicUri = picked;
+5678:            // refusal and a codec refusal both arrive as MediaPlayer error 1, so the source has to
+5722:    private void toggleTrackMute(int track) {
+5734:            // Both null is the only case with nothing to toggle: after a mute, narrationUri is null
+5735:            // and savedNarration holds the file, so testing narrationUri alone made the second tap
+5737:            if (narrationUri == null && savedNarration == null) {
+5741:            if (savedNarration == null) {
+5742:                savedNarration = narrationUri;
+5743:                narrationUri = null;
+5746:                narrationUri = savedNarration;
+5747:                savedNarration = null;
+5940:                new ArrayList<>(clips), narrationUri, musicUri,
+8270:            android.media.MediaPlayer probe = new android.media.MediaPlayer();
+8285:        narrationUri = narrationPath == null ? null : Uri.fromFile(new File(narrationPath));
+8286:        // The project's narration replaces whatever was muted before it: a stale savedNarration
+8288:        savedNarration = null;
+8347:                    android.media.MediaPlayer probe = new android.media.MediaPlayer();
+--- toggleTrackMute body ---
+start=5722
+        else effectsLocked = !effectsLocked;
+        boolean locked = track == 0 ? videoLocked : track == 1 ? textLocked : track == 2 ? audioLocked : effectsLocked;
+        status(locked ? "المسار مقفول: التعديل عليه ممنوع." : "المسار مفتوح للتعديل.");
+    }
+
+    /** A2 is the music bed and A1 the narration, so muting one really removes it from the export. */
+    private void toggleTrackMute(int track) {
+        if (track == 2) {
+            musicMuted = !musicMuted;
+            if (musicMuted) {
+                musicGainBeforeMute = musicGain;
+                musicGain = 0f;
+                status("الموسيقى مقفولة، مش هتطلع في التصدير.");
+            } else {
+                musicGain = musicGainBeforeMute;
+                status("الموسيقى رجعت.");
+            }
+        } else if (track == 3) {
+            // Both null is the only case with nothing to toggle: after a mute, narrationUri is null
+            // and savedNarration holds the file, so testing narrationUri alone made the second tap
+            // a dead end that could never restore it.
+            if (narrationUri == null && savedNarration == null) {
+                status("مفيش تعليق صوتي متحدد.");
+                return;
+            }
+            if (savedNarration == null) {
+                savedNarration = narrationUri;
+                narrationUri = null;
+                status("التعليق مقفول، مش هيطلع في التصدير.");
+            } else {
+                narrationUri = savedNarration;
+                savedNarration = null;
+                status("التعليق رجع.");
+            }
+        } else {
+            status("المسار ده مش صوتي.");
+        }
+    }
+
+    private void stepClip(int delta) {
+        if (clips.isEmpty()) return;
+        int next = Math.max(0, Math.min(clips.size() - 1, (selectedClip < 0 ? 0 : selectedClip) + delta));
+        selectedClip = next;
+        renderClips();
+        renderMediaCards();
+        showClip(next);
+        status("المقطع " + (next + 1) + " من " + clips.size());
+    }
+
+    private void playFirst() {
+        if (clips.isEmpty()) {
+            status("اختر مقطعًا أولًا.");
+--- playback start ---
+1416:        }).start();
+2792:        }).start();
+2945:        }).start();
+3320:        }).start();
+3381:        }).start();
+3451:        }).start();
+4091:        }).start();
+4161:        }).start();
+4251:        }).start();
+4278:        }).start();
+5765:    private void playFirst() {
+5771:        if (previewVideo.getVisibility() == View.VISIBLE) previewVideo.start();
+5856:                previewVideo.start();
+5908:        }).start();
+6140:                v.animate().scaleX(0.95f).scaleY(0.95f).setDuration(80).start();
+6143:                v.animate().scaleX(1f).scaleY(1f).setDuration(140).start();
+6534:        }).start();
+6624:        }).start();
+6668:        }).start();
+7236:        }).start();
+--- harness door ---
+package com.threadsdocumentarynews.app;
+
+import android.app.Activity;
+import android.app.Application;
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * The harness door, and it exists only in the debug build: this file lives in src/debug, and so does
+ * the manifest entry that starts it. The release variant has neither the class nor the declaration,
+ * so the APK he installs carries no door at all - not even the words for one, which the build step
+ * proves by grepping the release dex.
+ *
+ * It exists for one input: Arabic. adb cannot type Arabic, and the Arabic sentence is the only input
+ * the rewrite exists for, so the harness has to hand it over some other way. Two gates stay on - the
+ * build must be debuggable, and the global flag below must be 1, which only a shell with
+ * WRITE_SECURE_SETTINGS can write. The sentence itself is a file in this app's own storage.
+ */
+public final class HarnessDoor extends ContentProvider {
+
+    private static final String FLAG = "worldnews_harness";
+    private static final String ORDER_FILE = "harness-order.txt";
+    private static final String CHAT_FILE = "harness-chat.txt";
+
+    private Handler handler;
+    private EditorActivity screen;
+
+    @Override public boolean onCreate() {
+        try {
+            Context app = getContext().getApplicationContext();
+            if (app instanceof Application) {
+                ((Application) app).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+                    @Override public void onActivityCreated(Activity activity, Bundle state) { }
+                    @Override public void onActivityStarted(Activity activity) { }
+                    @Override public void onActivityResumed(Activity activity) {
+                        if (activity instanceof EditorActivity) {
+                            screen = (EditorActivity) activity;
+                            watch(activity);
+                        }
+                    }
+                    @Override public void onActivityPaused(Activity activity) { }
+                    @Override public void onActivityStopped(Activity activity) { }
+                    @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) { }
+                    @Override public void onActivityDestroyed(Activity activity) {
+                        if (activity == screen) {
+                            stop();
+                            screen = null;
+                        }
+                    }
+                });
+            }
+        } catch (Throwable ignored) {
+            // A door that fails to open must never take the app down with it.
+        }
+        return true;
+    }
+
+    private void watch(Activity activity) {
+        if ((activity.getApplicationInfo().flags
+                & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) == 0) return;
+        if (handler != null) return;
+        handler = new Handler(Looper.getMainLooper());
+        handler.postDelayed(new Runnable() {
+            @Override public void run() {
+                read();
+                if (handler != null) handler.postDelayed(this, 2000);
+            }
+        }, 2000);
+    }
+
+    private void stop() {
+        if (handler != null) {
+            handler.removeCallbacksAndMessages(null);
+            handler = null;
+        }
+    }
+
+    private void read() {
+        EditorActivity target = screen;
+        if (target == null) return;
+        Context context = target.getApplicationContext();
+        try {
+            if (Settings.Global.getInt(context.getContentResolver(), FLAG, 0) != 1) return;
+        } catch (Throwable ignored) {
+            return;
+        }
+        // A chat line first: the conversation is driven one line at a time, so a chat file is
+        // handed to the running screen and the order file is left alone.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File chat = new File(external, CHAT_FILE);
+                if (chat.isFile()) {
+                    String line = readText(chat);
+                    chat.delete();
+                    if (!line.isEmpty()) {
+                        android.util.Log.i("WorldNewsEditor", "harness chat line: " + line);
+                        // The chat screen first, then the line: the bubbles are what the shot shows.
+                        target.harnessOpenChat();
+                        new Handler(Looper.getMainLooper()).postDelayed(() -> target.harnessChat(line), 900L);
+                        return;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        File file = null;
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File candidate = new File(external, ORDER_FILE);
+                if (candidate.isFile()) file = candidate;
+            }
+        } catch (Throwable ignored) {
+        }
+        if (file == null) {
+            File internal = new File(context.getFilesDir(), ORDER_FILE);
+            if (internal.isFile()) file = internal;
+        }
+        if (file == null) return;
+        String text = "";
+        try (FileInputStream in = new FileInputStream(file)) {
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int got;
+            while ((got = in.read(chunk)) > 0) buffer.write(chunk, 0, got);
+            text = new String(buffer.toByteArray(), StandardCharsets.UTF_8).trim();
+        } catch (Throwable ignored) {
+        }
+        file.delete();
+        if (text.isEmpty()) return;
+        android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
+        target.runImageOrder(text);
+    }
+
+    private static String readText(File file) {
+        try (FileInputStream in = new FileInputStream(file)) {
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            byte[] chunk = new byte[4096];
+            int got;
+            while ((got = in.read(chunk)) > 0) buffer.write(chunk, 0, got);
+            return new String(buffer.toByteArray(), StandardCharsets.UTF_8).trim();
+        } catch (Throwable error) {
+            return "";
+        }
+    }
+
+    @Override public Cursor query(Uri uri, String[] projection, String selection,
+            String[] selectionArgs, String sortOrder) { return null; }
+
+    @Override public String getType(Uri uri) { return null; }
+
+    @Override public Uri insert(Uri uri, ContentValues values) { return null; }
+
+    @Override public int delete(Uri uri, String selection, String[] selectionArgs) { return 0; }
+
+    @Override public int update(Uri uri, ContentValues values, String selection,
+            String[] selectionArgs) { return 0; }
+}
+--- capture script head ---
+#!/usr/bin/env bash
+# Run 1: a real conversation in the app - an ordinary sentence, a follow-up, a correction, a vague
+# line that must get one question, and a plain sentence that must still produce the file.
+set -uo pipefail
+
+( sleep 1800; echo "::error::the chat thread capture hit its own 30-minute limit" >> /tmp/watchdog.log; kill -TERM $$ ) >/tmp/watchdog.log 2>&1 &
+WATCHDOG=$!
+exec > >(tee /tmp/chat-thread-report.txt) 2>&1
+publish_report() {
+  sleep 1
+  mkdir -p docs/screenshots
+  cp /tmp/chat-thread-report.txt docs/screenshots/chat-thread-report.txt 2>/dev/null || true
+}
+trap 'kill "$WATCHDOG" 2>/dev/null || true; publish_report' EXIT
+
+APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
+LAUNCHER="com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity"
+FILES="/sdcard/Android/data/com.worldnews.newsapp/files"
+FINDER_ALL='ls -t /sdcard/Movies/*/world-news-*.mp4 /sdcard/Movies/world-news-*.mp4 2>/dev/null'
+FAILED=0
+
+shoot() {
+  local name="$1" attempt
+  for attempt in 1 2 3 4 5; do
+    adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
+    if adb exec-out screencap -p > "$name" 2>/dev/null && [ -s "$name" ]; then
+      echo "captured $name on attempt $attempt ($(wc -c < "$name") bytes)"
+      return 0
+    fi
+    timeout 30 adb wait-for-device || true
+    sleep 5
+  done
+  echo "::error::could not capture $name"
+  return 1
+}
+
+say() {   # say "<his line>" "<screenshot name>"
+  local line="$1" shot="$2"
+  printf '%s' "$line" > /tmp/chat-line.txt
+  adb push /tmp/chat-line.txt "$FILES/harness-chat.txt" >/dev/null 2>&1 || { echo "::error::could not push the line"; FAILED=1; return 1; }
