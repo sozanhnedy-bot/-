@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:22:19Z",
+  "updated_at": "2026-12-30T18:22:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,25 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:26:27Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-30T15:26:30Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T15:32:54Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
-      "request_id": "NR-20261230-0013"
-    },
-    {
       "at": "2026-12-30T15:33:11Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -11886,6 +11867,24 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 32 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:22:24Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T18:22:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الطقس غدًا» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T18:22:27Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «منصف بقرار» اترمى."
     }
   ]
 }
