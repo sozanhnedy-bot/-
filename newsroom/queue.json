@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:31:54Z",
+  "updated_at": "2026-12-30T20:31:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10545,6 +10545,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «دندي يونايتد ضد سيلتك» (ترتيب 2 في google_trends_eg، ظهر 2026-12-30T20:00:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-30T20:31:56Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -10553,7 +10559,7 @@
       "publication": null,
       "request_id": "NR-20261230-0016",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -10594,17 +10600,11 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-30T20:31:50Z"
+      "updated_at": "2026-12-30T20:31:56Z",
+      "started_at": "2026-12-30T20:31:56Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T16:16:19Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0015"
-    },
     {
       "at": "2026-12-30T16:16:24Z",
       "robot": "writer",
@@ -11908,6 +11908,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T20:31:56Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0016 (المرحلة writer).",
+      "request_id": "NR-20261230-0016"
     }
   ]
 }
