@@ -1503,7 +1503,11 @@ public final class EditorActivity extends Activity {
 
         ScrollView scroll = new ScrollView(this);
         sheetScroll = scroll;
-        scroll.setPadding(0, dp(4), 0, 0);
+        // The last row sat under the tab bar and the navigation bar: it could be reached by a
+        // tap and never seen. The list gets the height of both as padding, so the last row
+        // scrolls clear of them instead of hiding behind them.
+        scroll.setPadding(0, dp(4), 0, bottomInset());
+        scroll.setClipToPadding(false);
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         libraryBody = new TextView(this);
@@ -5791,6 +5795,19 @@ public final class EditorActivity extends Activity {
         } catch (Throwable error) {
             android.util.Log.i("WorldNewsEditor", "harness narration failed: " + error);
         }
+    }
+
+    /** The height the tab bar and the navigation bar take at the bottom of the screen. */
+    private int bottomInset() {
+        int nav = 0;
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                android.view.WindowInsets insets = getWindow().getDecorView().getRootWindowInsets();
+                if (insets != null) nav = insets.getStableInsetBottom();
+            }
+        } catch (Throwable ignored) {
+        }
+        return dp(96) + nav;
     }
 
     private void playFirst() {
