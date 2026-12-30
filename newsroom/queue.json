@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T13:04:53Z",
+  "updated_at": "2026-12-30T13:07:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9743,9 +9743,9 @@
     {
       "request_id": "NR-20261230-0011",
       "created_at": "2026-12-30T12:51:12Z",
-      "updated_at": "2026-12-30T13:04:53Z",
-      "state": "queued",
-      "stage": "publisher",
+      "updated_at": "2026-12-30T13:07:41Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -9839,7 +9839,17 @@
         "has_burned_text": false,
         "generated_at": "2026-12-30T12:53:40Z"
       },
-      "publication": null,
+      "publication": {
+        "id": "493334036201612398",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2026-12-30T15:07:41+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "events": [
         {
           "at": "2026-12-30T12:51:12Z",
@@ -9894,29 +9904,35 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "إصلاح بأمر المشغّل: «الأمر» (حروف عبريّة) → «الأحد»، وحذف رقم قرار وزير العمل 294/2025 لأنه مش في أي مصدر."
+        },
+        {
+          "at": "2026-12-30T13:07:39Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-30T13:07:41Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html"
         }
       ],
-      "started_at": "2026-12-30T12:54:39Z",
+      "started_at": "2026-12-30T13:07:39Z",
       "rejection": null,
-      "handoff_at": "2026-12-30T12:54:40Z",
-      "claim": null
+      "handoff_at": null,
+      "claim": null,
+      "blog_check": {
+        "checked_at": "2026-12-30T13:07:40Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.29,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T07:09:59Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 379 حرف (النهاية 449)",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T07:10:02Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
     {
       "at": "2026-12-30T07:10:06Z",
       "robot": "writer",
@@ -11270,6 +11286,20 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «ريال سعودي» اترمى."
+    },
+    {
+      "at": "2026-12-30T13:07:39Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
+      "request_id": "NR-20261230-0011"
+    },
+    {
+      "at": "2026-12-30T13:07:41Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261230-0011 على البلوجر.",
+      "request_id": "NR-20261230-0011"
     }
   ]
 }
