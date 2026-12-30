@@ -45,7 +45,13 @@ class CommonsPickTests(unittest.TestCase):
     def test_search_terms_prefer_latin_words(self):
         self.assertEqual(illustrator.commons_search_terms("Arsenal FC يكتفي بالتعادل", "sport"),
                          "Arsenal")
-        self.assertEqual(illustrator.commons_search_terms("خبر عربي", "egypt"), "Egypt")
+
+    def test_no_latin_words_means_no_search_at_all(self):
+        # ٣٠ ديسمبر: العنوان العربي كان بيرجع "newsroom" أو اسم منطقة، وكومنز كان
+        # بيرجّع خريطة الوطن العربي أو مكتب أخبار يغطّي خبر رياضة. مفيش بحث = مفيش غلاف.
+        self.assertEqual(illustrator.commons_search_terms("خبر عربي", "egypt"), "")
+        self.assertEqual(illustrator.commons_search_terms("الدفاع المدني السعودي", "arab"), "")
+        self.assertIsNone(illustrator.find_commons_image("خبر عربي", "egypt"))
 
 
 class LocalFallbackTests(unittest.TestCase):
