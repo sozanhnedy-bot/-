@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:26:24Z",
+  "updated_at": "2026-12-30T15:26:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10098,13 +10098,6 @@
     {
       "at": "2026-12-30T10:45:03Z",
       "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 550 كلمة بشكل موضوعي دون تكرار أو",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T10:45:03Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 31 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
@@ -11414,6 +11407,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0013 في 40 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:26:27Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
