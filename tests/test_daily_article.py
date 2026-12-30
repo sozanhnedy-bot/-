@@ -18,7 +18,7 @@ SENTENCE = "قالت بوابة الأخبار إن الاجتماع ناقش م
 
 
 def draft(**overrides):
-    paragraphs = [SENTENCE * 3 for _ in range(2)]
+    paragraphs = [SENTENCE * 5 for _ in range(2)]
     payload = {
         "title": "تقرير عربي عن ملف المياه في المحافظات",
         "dek": "نظرة على ما أوردته المصادر حول ملف المياه والتشغيل، دون استباق قرارات لم تُعلن.",
