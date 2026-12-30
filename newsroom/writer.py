@@ -108,7 +108,8 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من ورقة ال
 2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.
 2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.
 2هـ. كل عدد تكتبه بالأرقام اللاتينية زي ما هو في ورقة الحقائق (18، مش «ثمانية عشر»)،
-   وممنوع كتابة أي عدد بالحروف مهما كان موقعه في الجملة.
+   وممنوع كتابة أي عدد بالحروف مهما كان موقعه في الجملة — والسنوات كمان: «2020» مش
+   «ألفين و20» ولا «ألفين وعشرين».
 3. الهيكل إلزامي بهذا الترتيب:
    - مقدمة: ٣ إلى ٤ جمل من غير عنوان، تقول إيه اللي حصل ومين ومتى.
    - <h2 dir="rtl">الحقائق</h2> ثم ٢ إلى ٣ فقرات فيها الأرقام والأسماء والتفاصيل.
@@ -891,6 +892,75 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
     }
 
 
+# ---- منع تكرار اللي منشور على المدونة ----
+# المدونة بقى فيها سلسلة نشر واحدة (الغرفة)، بس نفس القصة بتوصل من ترندات مختلفة.
+# الفحص هنا قبل الكتابة، على عناوين فيد المدونة الحية، مش على طابورنا — الطابور
+# مابيعرفش حاجة عن البوستات اللي نزلت من مسار تاني.
+BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=25"
+DUPLICATE_SHARED_TOKENS = 3
+DUPLICATE_CONTAINMENT = 0.5
+TITLE_STOP_WORDS = {
+    "في", "من", "على", "إلى", "عن", "مع", "بعد", "قبل", "بين", "أن", "إن", "التي",
+    "الذي", "هذه", "هذا", "كما", "حتى", "قد", "ما", "لا", "لم", "هو", "هي", "وقال",
+    "قال", "ضد", "أمام", "خلال", "حول", "عند", "كل", "بعض",
+}
+
+
+def title_token(word: str) -> str:
+    """جذر خفيف: شيل و/ف في الأول و«ال» التعريف، عشان «والحوثيون» = «الحوثيون» = «حوثيون»."""
+    stem = str(word or "").strip()
+    if len(stem) > 3 and stem[0] in "وف":
+        stem = stem[1:]
+    if len(stem) > 3 and stem.startswith("ال"):
+        stem = stem[2:]
+    return stem
+
+
+def title_tokens(text: str) -> set[str]:
+    """كلمات العنوان المعتبرة: من غير حروف الجر والكلمات الوظيفية."""
+    words = re.split(r"\s+", common.normalize_ar(str(text or "")))
+    stems = {title_token(word) for word in words}
+    return {stem for stem in stems if len(stem) >= 3 and stem not in TITLE_STOP_WORDS}
+
+
+def blog_recent_titles(limit: int = 25) -> list[tuple[str, str]]:
+    """آخر عناوين المدونة الحية (عنوان، رابط). فشل القراءة مش سبب لرمي الخبر."""
+    try:
+        payload = common.http_get(BLOG_FEED, timeout=20)
+        data = json.loads(payload.decode("utf-8", "replace"))
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد
+        print(f"[writer] تعذّر قراءة فيد المدونة ({type(exc).__name__})", flush=True)
+        return []
+    entries = []
+    for entry in ((data.get("feed") or {}).get("entry") or [])[:limit]:
+        if not isinstance(entry, dict):
+            continue
+        title = str((entry.get("title") or {}).get("$t") or "").strip()
+        url = ""
+        for link in entry.get("link") or []:
+            if isinstance(link, dict) and link.get("rel") == "alternate":
+                url = str(link.get("href") or "")
+        if title:
+            entries.append((title, url))
+    return entries
+
+
+def duplicate_on_blog(title: str, entries: list[tuple[str, str]]) -> tuple[str, str] | None:
+    """نفس القصة المنشورة: ٣ كلمات مشتركة على الأقل و٥٠٪ احتواء في العنوان الأقصر."""
+    tokens = title_tokens(title)
+    if len(tokens) < DUPLICATE_SHARED_TOKENS:
+        return None
+    for blog_title, url in entries:
+        other = title_tokens(blog_title)
+        if not other:
+            continue
+        shared = tokens & other
+        if (len(shared) >= DUPLICATE_SHARED_TOKENS
+                and len(shared) / min(len(tokens), len(other)) >= DUPLICATE_CONTAINMENT):
+            return blog_title, url
+    return None
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
@@ -1089,8 +1159,36 @@ def handler(queue: dict, item: dict | None) -> None:
                       "words": article["word_count"]}, ensure_ascii=False), flush=True)
 
 
+def drop_if_duplicate(queue: dict, item: dict) -> bool:
+    """يرمي البند لو نفس القصة منشورة على المدونة. True معناها اترمى.
+
+    الفحص هنا (مش جوه handler) عشان مايتنفذش في التستات اللي بتنادي handler
+    مباشرة، ومايعملش طلب شبكة في كل تشغيل تجريبي.
+    """
+    topic = item.get("topic") or {}
+    duplicate = duplicate_on_blog(str(topic.get("title") or ""), blog_recent_titles())
+    if not duplicate:
+        return False
+    reason = (f"القصة منشورة على المدونة بالفعل: «{duplicate[0][:90]}» — "
+              f"{duplicate[1] or 'بلا رابط'} — فالبند اترمى قبل الكتابة بدل ما ننشر "
+              "قصة مكررة.")
+    common.drop_item(queue, item, "writer", reason)
+    common.save_queue(queue)
+    common.log_run(queue, "writer", "duplicate_blog", reason, item["request_id"])
+    common.git_commit(["newsroom/queue.json"],
+                      f"newsroom: رمي {item['request_id']} لتكرار على المدونة")
+    print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                      "reason": reason}, ensure_ascii=False), flush=True)
+    return True
+
+
 def main() -> int:
-    return common.robot_main("writer", handler)
+    def run(queue: dict, item: dict | None) -> None:
+        if item is not None and drop_if_duplicate(queue, item):
+            return
+        handler(queue, item)
+
+    return common.robot_main("writer", run)
 
 
 if __name__ == "__main__":
