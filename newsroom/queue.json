@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:12:10Z",
+  "updated_at": "2026-12-30T19:12:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,12 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:51:23Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2026-12-30T15:51:27Z",
       "robot": "coordinator",
       "status": "success",
@@ -11867,6 +11861,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «نيوكاسل يونايتد ضد نوتينغهام فورست» اترمى."
+    },
+    {
+      "at": "2026-12-30T19:12:13Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
