@@ -293,7 +293,7 @@ jobs:
           git apply --3way /tmp/p.patch || git apply /tmp/p.patch
           python3 -m py_compile newsroom/writer.py
           grep -n "MAX_MATERIAL_WORDS" newsroom/writer.py | head -3
-          pip install -q pytest
+          pip install -q -r requirements.txt pytest
           python3 -m pytest tests/test_writer_extend.py -q
           git add newsroom/writer.py tests/test_writer_extend.py
           git diff --cached --stat
