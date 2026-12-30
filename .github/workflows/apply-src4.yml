@@ -1,0 +1,53 @@
+name: Apply the subject-checked archive and the removed mark
+
+# The archive is searched by the video's subject and every picture must say so in its own title;
+# the red circle that pointed at nothing is gone.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src4.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write, commit and push until it lands
+        run: |
+          set -uo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          P=data/chatv7
+          write_all() {
+            base64 -d $P/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+            base64 -d $P/ChatRouter.kt.b64 > "$MAIN/ChatRouter.kt"
+            base64 -d $P/CollageRenderer.java.b64 > "$MAIN/CollageRenderer.java"
+          }
+          git config user.name "chat-rewrite"
+          git config user.email "actions@github.com"
+          for attempt in $(seq 1 8); do
+            echo "--- attempt $attempt ---"
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            write_all || { echo "::error::payload missing"; exit 1; }
+            grep -q 'archive picture refused, not about the subject' "$MAIN/EditorActivity.java" || { echo "::error::the subject check is not in place"; exit 1; }
+            grep -q 'fun englishSubject' "$MAIN/ChatRouter.kt" || { echo "::error::the subject translation is not in place"; exit 1; }
+            if grep -q 'drawAnnotation' "$MAIN/CollageRenderer.java"; then echo "::error::the red mark is still drawn"; exit 1; fi
+            git add -A
+            git commit -m "Video: the archive is searched by the subject and checked against it; the mark that pointed at nothing is gone" >/dev/null || true
+            if git push origin HEAD:skills-auto; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::could not push after eight attempts"
+          exit 1
