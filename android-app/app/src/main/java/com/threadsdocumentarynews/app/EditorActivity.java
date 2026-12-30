@@ -2887,8 +2887,21 @@ public final class EditorActivity extends Activity {
                 boolean chainRan = false;
                 if (work.isEmpty() && explicitOrder) {
                     // The desk read a card and stopped: a named order still produces, so the chain
-                    // runs here instead of the chat promising work that never starts.
+                    // runs here instead of the chat promising work that never starts. The sentence alone
+                    // is not the subject: the last few lines of the chat are, or the writer invents one.
+                    StringBuilder recentTalk = new StringBuilder();
+                    java.util.List<String> talk = chatHistorySnapshot();
+                    for (int i = Math.max(0, talk.size() - 4); i < talk.size(); i++) {
+                        String piece = talk.get(i) == null ? "" : talk.get(i).trim();
+                        if (piece.isEmpty() || piece.contains(order)) continue;
+                        recentTalk.append(piece).append(" | ");
+                    }
                     String subject = order;
+                    if (recentTalk.length() > 0) {
+                        subject = order + "\n\u0627\u0644\u0645\u0648\u0636\u0648\u0639 \u0627\u0644\u0644\u064a \u0628\u0646\u062a\u0643\u0644\u0645 \u0639\u0646\u0647: " + recentTalk;
+                    } else if (chatState.topic != null && !chatState.topic.isEmpty()) {
+                        subject = order + "\n\u0627\u0644\u0645\u0648\u0636\u0648\u0639: " + chatState.topic;
+                    }
                     if (chatState.topic != null && !chatState.topic.isEmpty()
                             && (order.split("\\s+").length < 4 || order.contains("اعملها")
                             || order.contains("اعمله") || order.contains("كمّلها"))) {
