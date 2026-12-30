@@ -87,7 +87,11 @@ class NoSubjectTests(unittest.TestCase):
         self.assertEqual(radar.distinctive_tokens("أسعار اليوم"), set())
 
     def test_a_real_topic_has_a_subject(self):
-        self.assertTrue(radar.distinctive_tokens("مصفاة جازان"))
+        self.assertGreaterEqual(len(radar.distinctive_tokens("مصفاة جازان")), 2)
+
+    def test_one_word_is_not_a_topic(self):
+        self.assertLess(len(radar.distinctive_tokens("فيروس")), radar.MIN_DISTINCTIVE_TOKENS)
+        self.assertLess(len(radar.distinctive_tokens("سبيكة")), radar.MIN_DISTINCTIVE_TOKENS)
 
     def test_the_guard_runs_before_any_sourcing(self):
         """ترند بلا موضوع بيتخطى قبل ما نشوف مصادره أصلاً."""

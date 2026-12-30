@@ -277,6 +277,9 @@ def sensitive(text: str) -> bool:
     return any(common.normalize_ar(word) in plain for word in SENSITIVE_WORDS)
 
 
+MIN_DISTINCTIVE_TOKENS = 2
+
+
 def distinctive_tokens(text: str) -> set[str]:
     """كلمات الموضوع في الترند: ≥٤ حروف ومش في قايمة العامة/الشهور/الأرقام."""
     return {token for token in common.tokens_of(text)
@@ -426,8 +429,10 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
         # ترند من غير موضوع: مفيش فيه ولا كلمة ≥٤ حروف مش عامة/شهر/رقم. «7 يناير» مش
         # خبر، مهما حمله من منافذ — مفيش حاجة تتكتب. الفحص هنا قبل أي قرار مصادر، فبيمسك
         # الشكلين اللي شفناهم: التاريخ بلا موضوع، والعبارة العامة اللي طابقت خبر إسكان.
-        if not distinctive_tokens(trend["title"]):
-            print(f"[radar] ترند من غير موضوع (كله عام أو رقم): {trend['title']}", flush=True)
+        # كلمة واحدة مش موضوع: «فيروس» و«سبيكة» بلا حدث، والكاتب بيملأ الفراغ
+        # بأقسام مالهاش معلومة. الموضوع محتاج كلمتين مميزتين على الأقل (٣٠ ديسمبر).
+        if len(distinctive_tokens(trend["title"])) < MIN_DISTINCTIVE_TOKENS:
+            print(f"[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): {trend['title']}", flush=True)
             common.log_run(queue, "radar", "no_subject",
                            f"ترند «{trend['title']}» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر.",
                            None)
