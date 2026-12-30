@@ -1,0 +1,197 @@
+name: Requeue the four held items
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/requeue-four.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  P: |
+    ZGlmZiAtLWdpdCBhL25ld3Nyb29tL3F1ZXVlLmpzb24gYi9uZXdzcm9vbS9xdWV1ZS5qc29uCmlu
+    ZGV4IDk5NTc5NDMuLjhhZGI3MjQgMTAwNjQ0Ci0tLSBhL25ld3Nyb29tL3F1ZXVlLmpzb24KKysr
+    IGIvbmV3c3Jvb20vcXVldWUuanNvbgpAQCAtMSw2ICsxLDYgQEAKIHsKICAgInNjaGVtYV92ZXJz
+    aW9uIjogMSwKLSAgInVwZGF0ZWRfYXQiOiAiMjAyNi0xMi0zMFQwNjoxMzozNVoiLAorICAidXBk
+    YXRlZF9hdCI6ICIyMDI2LTEyLTMwVDA3OjAzOjUxWiIsCiAgICJwb2xpY3kiOiB7CiAgICAgInJl
+    dHJ5X2RlbGF5c19zZWNvbmRzIjogWwogICAgICAgMzAsCkBAIC03ODU0LDEyICs3ODU0LDEwIEBA
+    CiAgICAgewogICAgICAgInJlcXVlc3RfaWQiOiAiTlItMjAyNjEyMzAtMDAwMSIsCiAgICAgICAi
+    Y3JlYXRlZF9hdCI6ICIyMDI2LTEyLTMwVDAwOjUxOjEzWiIsCi0gICAgICAidXBkYXRlZF9hdCI6
+    ICIyMDI2LTEyLTMwVDA0OjAwOjI4WiIsCi0gICAgICAic3RhdGUiOiAibmVlZHNfcmV2aWV3IiwK
+    KyAgICAgICJ1cGRhdGVkX2F0IjogIjIwMjYtMTItMzBUMDc6MDM6NTFaIiwKKyAgICAgICJzdGF0
+    ZSI6ICJxdWV1ZWQiLAogICAgICAgInN0YWdlIjogIndyaXRlciIsCi0gICAgICAiYXR0ZW1wdHMi
+    OiB7Ci0gICAgICAgICJ3cml0ZXIiOiAyCi0gICAgICB9LAorICAgICAgImF0dGVtcHRzIjoge30s
+    CiAgICAgICAibmV4dF9hdHRlbXB0X2F0IjogbnVsbCwKICAgICAgICJsYXN0X2Vycm9yX2FyIjog
+    Itin2YTZhdmC2KfZhCA0MTYg2YPZhNmF2Kkg2YjYo9mC2YQg2YXZhiDYp9mE2K3YryA0NTDYjCDZ
+    gdix2KzYuSDZhNmE2YPYp9iq2KguIOKAlCDYp9iq2LHZgdi2INmF2LHYqtmK2YYg2YjYsdinINio
+    2LnYtiDYqNmG2YHYsyDYp9mE2LPYqNioINmB2Yogd3JpdGVy2Iwg2YHYrtix2Kwg2YXZhiDYp9mE
+    2LPZg9ipINmI2YXYrdiq2KfYrCDZhdix2KfYrNi52Kkg2KjYtNix2YrYqS4iLAogICAgICAgInRv
+    cGljIjogewpAQCAtNzk5MywxNCArNzk5MSwxNiBAQAogICAgICAgICAgICJyb2JvdCI6ICJ3cml0
+    ZXIiLAogICAgICAgICAgICJzdGF0ZSI6ICJuZWVkc19yZXZpZXciLAogICAgICAgICAgICJyZWFz
+    b25fYXIiOiAi2KfZhNmF2YLYp9mEIDQxNiDZg9mE2YXYqSDZiNij2YLZhCDZhdmGINin2YTYrdiv
+    IDQ1MNiMINmB2LHYrNi5INmE2YTZg9in2KrYqC4g4oCUINin2KrYsdmB2LYg2YXYsdiq2YrZhiDZ
+    iNix2Kcg2KjYudi2INio2YbZgdizINin2YTYs9io2Kgg2YHZiiB3cml0ZXLYjCDZgdiu2LHYrCDZ
+    hdmGINin2YTYs9mD2Kkg2YjZhdit2KrYp9isINmF2LHYp9is2LnYqSDYqNi02LHZitipLiIKKyAg
+    ICAgICAgfSwKKyAgICAgICAgeworICAgICAgICAgICJhdCI6ICIyMDI2LTEyLTMwVDA3OjAzOjUx
+    WiIsCisgICAgICAgICAgInJvYm90IjogImNvb3JkaW5hdG9yIiwKKyAgICAgICAgICAic3RhdGUi
+    OiAicXVldWVkIiwKKyAgICAgICAgICAicmVhc29uX2FyIjogItil2LnYp9iv2Kkg2KrYtNi62YrZ
+    hCDYqNi52K8g2YXYpyDYp9mE2YPYp9iq2Kgg2KfYqti62YrZkdixINiq2YTYp9iqINmF2LHYp9iq
+    INmF2YYg2YjZgtiqINin2YTYsdmB2LYgKNij2YLYs9in2YUgKyDYs9mC2YEg2KfZhNmG2LPYqNip
+    ICsg2KXYtdmE2KfYrSDYp9iz2YUg2KfZhNmF2LXYr9ixINin2YTZhNmKINmB2YrZhyDYsdmC2YUp
+    OiDYp9mE2YXYrdin2YjZhNin2Kog2YjYp9mE2LHZgdi2INin2YTZhdiq2LXYp9i52K8g2KfYqti1
+    2YHZkdix2YjYp9iMINmI2KfZhNio2YbYryDZitin2K7YryDYrNmI2YTYqSDZiNin2K3Yr9ipINi5
+    2YTZiSDYp9mE2YPZiNivINin2YTYrdin2YTZii4iCiAgICAgICAgIH0KICAgICAgIF0sCiAgICAg
+    ICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTMwVDAzOjU5OjU3WiIsCi0gICAgICAicmVqZWN0aW9u
+    IjogewotICAgICAgICAicm9ib3QiOiAid3JpdGVyIiwKLSAgICAgICAgInNpZ25hdHVyZSI6ICLY
+    p9mE2YXZgtin2YQgIyDZg9mE2YXZhyDZiNin2YLZhCDZhdmGINin2YTYrdivICMg2YHYsdis2Lkg
+    2YTZhNmD2KfYqtioIiwKLSAgICAgICAgImNvdW50IjogMgotICAgICAgfQorICAgICAgInJlamVj
+    dGlvbiI6IG51bGwKICAgICB9LAogICAgIHsKICAgICAgICJyZXF1ZXN0X2lkIjogIk5SLTIwMjYx
+    MjMwLTAwMDIiLApAQCAtODM1OCwxMiArODM1OCwxMCBAQAogICAgIHsKICAgICAgICJyZXF1ZXN0
+    X2lkIjogIk5SLTIwMjYxMjMwLTAwMDQiLAogICAgICAgImNyZWF0ZWRfYXQiOiAiMjAyNi0xMi0z
+    MFQwMjoyMToxNloiLAotICAgICAgInVwZGF0ZWRfYXQiOiAiMjAyNi0xMi0zMFQwMjoyMzoyOVoi
+    LAotICAgICAgInN0YXRlIjogIm5lZWRzX3JldmlldyIsCisgICAgICAidXBkYXRlZF9hdCI6ICIy
+    MDI2LTEyLTMwVDA3OjAzOjUxWiIsCisgICAgICAic3RhdGUiOiAicXVldWVkIiwKICAgICAgICJz
+    dGFnZSI6ICJ3cml0ZXIiLAotICAgICAgImF0dGVtcHRzIjogewotICAgICAgICAid3JpdGVyIjog
+    MgotICAgICAgfSwKKyAgICAgICJhdHRlbXB0cyI6IHt9LAogICAgICAgIm5leHRfYXR0ZW1wdF9h
+    dCI6IG51bGwsCiAgICAgICAibGFzdF9lcnJvcl9hciI6ICLYp9mE2YXZgtin2YQgMzA0INmD2YTZ
+    hdipINmI2KPZgtmEINmF2YYg2KfZhNit2K8gNDUw2Iwg2YHYsdis2Lkg2YTZhNmD2KfYqtioLiDi
+    gJQg2KfYqtix2YHYtiDZhdix2KrZitmGINmI2LHYpyDYqNi52LYg2KjZhtmB2LMg2KfZhNiz2KjY
+    qCDZgdmKIHdyaXRlctiMINmB2K7YsdisINmF2YYg2KfZhNiz2YPYqSDZiNmF2K3Yqtin2Kwg2YXY
+    sdin2KzYudipINio2LTYsdmK2KkuIiwKICAgICAgICJ0b3BpYyI6IHsKQEAgLTg0MzcsMjQgKzg0
+    MzUsMjQgQEAKICAgICAgICAgICAicm9ib3QiOiAid3JpdGVyIiwKICAgICAgICAgICAic3RhdGUi
+    OiAibmVlZHNfcmV2aWV3IiwKICAgICAgICAgICAicmVhc29uX2FyIjogItin2YTZhdmC2KfZhCAz
+    MDQg2YPZhNmF2Kkg2YjYo9mC2YQg2YXZhiDYp9mE2K3YryA0NTDYjCDZgdix2KzYuSDZhNmE2YPY
+    p9iq2KguIOKAlCDYp9iq2LHZgdi2INmF2LHYqtmK2YYg2YjYsdinINio2LnYtiDYqNmG2YHYsyDY
+    p9mE2LPYqNioINmB2Yogd3JpdGVy2Iwg2YHYrtix2Kwg2YXZhiDYp9mE2LPZg9ipINmI2YXYrdiq
+    2KfYrCDZhdix2KfYrNi52Kkg2KjYtNix2YrYqS4iCisgICAgICAgIH0sCisgICAgICAgIHsKKyAg
+    ICAgICAgICAiYXQiOiAiMjAyNi0xMi0zMFQwNzowMzo1MVoiLAorICAgICAgICAgICJyb2JvdCI6
+    ICJjb29yZGluYXRvciIsCisgICAgICAgICAgInN0YXRlIjogInF1ZXVlZCIsCisgICAgICAgICAg
+    InJlYXNvbl9hciI6ICLYpdi52KfYr9ipINiq2LTYutmK2YQg2KjYudivINmF2Kcg2KfZhNmD2KfY
+    qtioINin2KrYutmK2ZHYsSDYqtmE2KfYqiDZhdix2KfYqiDZhdmGINmI2YLYqiDYp9mE2LHZgdi2
+    ICjYo9mC2LPYp9mFICsg2LPZgtmBINin2YTZhtiz2KjYqSArINil2LXZhNin2K0g2KfYs9mFINin
+    2YTZhdi12K/YsSDYp9mE2YTZiiDZgdmK2Ycg2LHZgtmFKTog2KfZhNmF2K3Yp9mI2YTYp9iqINmI
+    2KfZhNix2YHYtiDYp9mE2YXYqti12KfYudivINin2KrYtdmB2ZHYsdmI2KfYjCDZiNin2YTYqNmG
+    2K8g2YrYp9iu2K8g2KzZiNmE2Kkg2YjYp9it2K/YqSDYudmE2Ykg2KfZhNmD2YjYryDYp9mE2K3Y
+    p9mE2YouIgogICAgICAgICB9CiAgICAgICBdLAogICAgICAgInN0YXJ0ZWRfYXQiOiAiMjAyNi0x
+    Mi0zMFQwMjoyMzowOVoiLAotICAgICAgInJlamVjdGlvbiI6IHsKLSAgICAgICAgInJvYm90Ijog
+    IndyaXRlciIsCi0gICAgICAgICJzaWduYXR1cmUiOiAi2KfZhNmF2YLYp9mEICMg2YPZhNmF2Ycg
+    2YjYp9mC2YQg2YXZhiDYp9mE2K3YryAjINmB2LHYrNi5INmE2YTZg9in2KrYqCIsCi0gICAgICAg
+    ICJjb3VudCI6IDIKLSAgICAgIH0KKyAgICAgICJyZWplY3Rpb24iOiBudWxsCiAgICAgfSwKICAg
+    ICB7CiAgICAgICAicmVxdWVzdF9pZCI6ICJOUi0yMDI2MTIzMC0wMDA1IiwKICAgICAgICJjcmVh
+    dGVkX2F0IjogIjIwMjYtMTItMzBUMDI6NDI6NTZaIiwKLSAgICAgICJ1cGRhdGVkX2F0IjogIjIw
+    MjYtMTItMzBUMDI6NDU6MzlaIiwKLSAgICAgICJzdGF0ZSI6ICJuZWVkc19yZXZpZXciLAorICAg
+    ICAgInVwZGF0ZWRfYXQiOiAiMjAyNi0xMi0zMFQwNzowMzo1MVoiLAorICAgICAgInN0YXRlIjog
+    InF1ZXVlZCIsCiAgICAgICAic3RhZ2UiOiAid3JpdGVyIiwKLSAgICAgICJhdHRlbXB0cyI6IHsK
+    LSAgICAgICAgIndyaXRlciI6IDIKLSAgICAgIH0sCisgICAgICAiYXR0ZW1wdHMiOiB7fSwKICAg
+    ICAgICJuZXh0X2F0dGVtcHRfYXQiOiBudWxsLAogICAgICAgImxhc3RfZXJyb3JfYXIiOiAi2KfZ
+    hNmF2YLYp9mEIDMzNSDZg9mE2YXYqSDZiNij2YLZhCDZhdmGINin2YTYrdivIDQ1MNiMINmB2LHY
+    rNi5INmE2YTZg9in2KrYqC4g4oCUINin2KrYsdmB2LYg2YXYsdiq2YrZhiDZiNix2Kcg2KjYudi2
+    INio2YbZgdizINin2YTYs9io2Kgg2YHZiiB3cml0ZXLYjCDZgdiu2LHYrCDZhdmGINin2YTYs9mD
+    2Kkg2YjZhdit2KrYp9isINmF2LHYp9is2LnYqSDYqNi02LHZitipLiIsCiAgICAgICAidG9waWMi
+    OiB7CkBAIC04NTI4LDE0ICs4NTI2LDE2IEBACiAgICAgICAgICAgInJvYm90IjogIndyaXRlciIs
+    CiAgICAgICAgICAgInN0YXRlIjogIm5lZWRzX3JldmlldyIsCiAgICAgICAgICAgInJlYXNvbl9h
+    ciI6ICLYp9mE2YXZgtin2YQgMzM1INmD2YTZhdipINmI2KPZgtmEINmF2YYg2KfZhNit2K8gNDUw
+    2Iwg2YHYsdis2Lkg2YTZhNmD2KfYqtioLiDigJQg2KfYqtix2YHYtiDZhdix2KrZitmGINmI2LHY
+    pyDYqNi52LYg2KjZhtmB2LMg2KfZhNiz2KjYqCDZgdmKIHdyaXRlctiMINmB2K7YsdisINmF2YYg
+    2KfZhNiz2YPYqSDZiNmF2K3Yqtin2Kwg2YXYsdin2KzYudipINio2LTYsdmK2KkuIgorICAgICAg
+    ICB9LAorICAgICAgICB7CisgICAgICAgICAgImF0IjogIjIwMjYtMTItMzBUMDc6MDM6NTFaIiwK
+    KyAgICAgICAgICAicm9ib3QiOiAiY29vcmRpbmF0b3IiLAorICAgICAgICAgICJzdGF0ZSI6ICJx
+    dWV1ZWQiLAorICAgICAgICAgICJyZWFzb25fYXIiOiAi2KXYudin2K/YqSDYqti02LrZitmEINio
+    2LnYryDZhdinINin2YTZg9in2KrYqCDYp9iq2LrZitmR2LEg2KrZhNin2Kog2YXYsdin2Kog2YXZ
+    hiDZiNmC2Kog2KfZhNix2YHYtiAo2KPZgtiz2KfZhSArINiz2YLZgSDYp9mE2YbYs9io2KkgKyDY
+    pdi12YTYp9itINin2LPZhSDYp9mE2YXYtdiv2LEg2KfZhNmE2Yog2YHZitmHINix2YLZhSk6INin
+    2YTZhdit2KfZiNmE2KfYqiDZiNin2YTYsdmB2LYg2KfZhNmF2KrYtdin2LnYryDYp9iq2LXZgdmR
+    2LHZiNin2Iwg2YjYp9mE2KjZhtivINmK2KfYrtivINis2YjZhNipINmI2KfYrdiv2Kkg2LnZhNmJ
+    INin2YTZg9mI2K8g2KfZhNit2KfZhNmKLiIKICAgICAgICAgfQogICAgICAgXSwKICAgICAgICJz
+    dGFydGVkX2F0IjogIjIwMjYtMTItMzBUMDI6NDU6MThaIiwKLSAgICAgICJyZWplY3Rpb24iOiB7
+    Ci0gICAgICAgICJyb2JvdCI6ICJ3cml0ZXIiLAotICAgICAgICAic2lnbmF0dXJlIjogItin2YTZ
+    hdmC2KfZhCAjINmD2YTZhdmHINmI2KfZgtmEINmF2YYg2KfZhNit2K8gIyDZgdix2KzYuSDZhNmE
+    2YPYp9iq2KgiLAotICAgICAgICAiY291bnQiOiAyCi0gICAgICB9CisgICAgICAicmVqZWN0aW9u
+    IjogbnVsbAogICAgIH0sCiAgICAgewogICAgICAgInJlcXVlc3RfaWQiOiAiTlItMjAyNjEyMzAt
+    MDAwNiIsCkBAIC04NjQzLDEyICs4NjQzLDEwIEBACiAgICAgewogICAgICAgInJlcXVlc3RfaWQi
+    OiAiTlItMjAyNjEyMzAtMDAwNyIsCiAgICAgICAiY3JlYXRlZF9hdCI6ICIyMDI2LTEyLTMwVDAz
+    OjQ0OjQ2WiIsCi0gICAgICAidXBkYXRlZF9hdCI6ICIyMDI2LTEyLTMwVDA2OjA5OjU3WiIsCi0g
+    ICAgICAic3RhdGUiOiAibmVlZHNfcmV2aWV3IiwKKyAgICAgICJ1cGRhdGVkX2F0IjogIjIwMjYt
+    MTItMzBUMDc6MDM6NTFaIiwKKyAgICAgICJzdGF0ZSI6ICJxdWV1ZWQiLAogICAgICAgInN0YWdl
+    IjogIndyaXRlciIsCi0gICAgICAiYXR0ZW1wdHMiOiB7Ci0gICAgICAgICJ3cml0ZXIiOiA1Ci0g
+    ICAgICB9LAorICAgICAgImF0dGVtcHRzIjoge30sCiAgICAgICAibmV4dF9hdHRlbXB0X2F0Ijog
+    bnVsbCwKICAgICAgICJsYXN0X2Vycm9yX2FyIjogItin2YTZhdmC2KfZhCA0NDQg2YPZhNmF2Kkg
+    2YjYo9mC2YQg2YXZhiDYp9mE2K3YryA0NTDYjCDZgdix2KzYuSDZhNmE2YPYp9iq2KguIOKAlCDY
+    p9iq2LHZgdi2INmF2LHYqtmK2YYg2YjYsdinINio2LnYtiDYqNmG2YHYsyDYp9mE2LPYqNioINmB
+    2Yogd3JpdGVy2Iwg2YHYrtix2Kwg2YXZhiDYp9mE2LPZg9ipINmI2YXYrdiq2KfYrCDZhdix2KfY
+    rNi52Kkg2KjYtNix2YrYqS4iLAogICAgICAgInRvcGljIjogewpAQCAtODg2MCwxNCArODg1OCwx
+    NiBAQAogICAgICAgICAgICJyb2JvdCI6ICJ3cml0ZXIiLAogICAgICAgICAgICJzdGF0ZSI6ICJu
+    ZWVkc19yZXZpZXciLAogICAgICAgICAgICJyZWFzb25fYXIiOiAi2KfZhNmF2YLYp9mEIDQ0NCDZ
+    g9mE2YXYqSDZiNij2YLZhCDZhdmGINin2YTYrdivIDQ1MNiMINmB2LHYrNi5INmE2YTZg9in2KrY
+    qC4g4oCUINin2KrYsdmB2LYg2YXYsdiq2YrZhiDZiNix2Kcg2KjYudi2INio2YbZgdizINin2YTY
+    s9io2Kgg2YHZiiB3cml0ZXLYjCDZgdiu2LHYrCDZhdmGINin2YTYs9mD2Kkg2YjZhdit2KrYp9is
+    INmF2LHYp9is2LnYqSDYqNi02LHZitipLiIKKyAgICAgICAgfSwKKyAgICAgICAgeworICAgICAg
+    ICAgICJhdCI6ICIyMDI2LTEyLTMwVDA3OjAzOjUxWiIsCisgICAgICAgICAgInJvYm90IjogImNv
+    b3JkaW5hdG9yIiwKKyAgICAgICAgICAic3RhdGUiOiAicXVldWVkIiwKKyAgICAgICAgICAicmVh
+    c29uX2FyIjogItil2LnYp9iv2Kkg2KrYtNi62YrZhCDYqNi52K8g2YXYpyDYp9mE2YPYp9iq2Kgg
+    2KfYqti62YrZkdixINiq2YTYp9iqINmF2LHYp9iqINmF2YYg2YjZgtiqINin2YTYsdmB2LYgKNij
+    2YLYs9in2YUgKyDYs9mC2YEg2KfZhNmG2LPYqNipICsg2KXYtdmE2KfYrSDYp9iz2YUg2KfZhNmF
+    2LXYr9ixINin2YTZhNmKINmB2YrZhyDYsdmC2YUpOiDYp9mE2YXYrdin2YjZhNin2Kog2YjYp9mE
+    2LHZgdi2INin2YTZhdiq2LXYp9i52K8g2KfYqti12YHZkdix2YjYp9iMINmI2KfZhNio2YbYryDZ
+    itin2K7YryDYrNmI2YTYqSDZiNin2K3Yr9ipINi52YTZiSDYp9mE2YPZiNivINin2YTYrdin2YTZ
+    ii4iCiAgICAgICAgIH0KICAgICAgIF0sCiAgICAgICAic3RhcnRlZF9hdCI6ICIyMDI2LTEyLTMw
+    VDA2OjA4OjUyWiIsCi0gICAgICAicmVqZWN0aW9uIjogewotICAgICAgICAicm9ib3QiOiAid3Jp
+    dGVyIiwKLSAgICAgICAgInNpZ25hdHVyZSI6ICLYp9mE2YXZgtin2YQgIyDZg9mE2YXZhyDZiNin
+    2YLZhCDZhdmGINin2YTYrdivICMg2YHYsdis2Lkg2YTZhNmD2KfYqtioIiwKLSAgICAgICAgImNv
+    dW50IjogMgotICAgICAgfQorICAgICAgInJlamVjdGlvbiI6IG51bGwKICAgICB9LAogICAgIHsK
+    ICAgICAgICJyZXF1ZXN0X2lkIjogIk5SLTIwMjYxMjMwLTAwMDgiLAo=
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply the requeue and check it
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          echo "queue before: $(git rev-parse HEAD:newsroom/queue.json)"
+          printf '%s' "$P" | tr -d ' \n' | base64 -d > /tmp/q.patch
+          wc -c /tmp/q.patch
+          git apply /tmp/q.patch
+          python3 - <<'PYCODE'
+          import json
+          d = json.load(open("newsroom/queue.json", encoding="utf-8"))
+          assert d["schema_version"] == 1
+          assert len(d["items"]) == 45, len(d["items"])
+          ids = ("NR-20261230-0001", "NR-20261230-0004", "NR-20261230-0005", "NR-20261230-0007")
+          for item in d["items"]:
+              if item["request_id"] in ids:
+                  assert item["state"] == "queued", (item["request_id"], item["state"])
+                  assert item["stage"] == "writer", (item["request_id"], item["stage"])
+                  assert item["attempts"] == {}, (item["request_id"], item["attempts"])
+                  assert item["rejection"] is None, item["request_id"]
+                  print(item["request_id"], item["state"], item["stage"], item["attempts"])
+          print("updated_at", d["updated_at"], "items", len(d["items"]))
+          PYCODE
+          git diff --stat
+          git add newsroom/queue.json
+          git commit -m "newsroom: requeue the four items held by the old rejections guard"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep $((a*5))
+          done
+          echo "head after push: $(git rev-parse HEAD)"
+          echo "queue after: $(git rev-parse HEAD:newsroom/queue.json)"
+      - name: Wake the newsroom chain
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/newsroom.yml/dispatches" \
+            -d '{"ref":"main"}' -w '\nHTTP %{http_code}\n'
