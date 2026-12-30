@@ -49,26 +49,24 @@ def title_is_political(title: str) -> bool:
 def label_conflict(title: str, label: str) -> bool:
     """ليبل اقتصادي/رياضي على عنوان سياسي أو عسكري = تصنيف غلط."""
     return str(label) in NON_POLITICAL_LABELS and title_is_political(title)
-MIN_WORDS = 450
+# الأرضية ٣٨٠ لكل البنود (قرار نهائي ٣٠ ديسمبر): السقف الحقيقي للكاتب ٣٧٠–٤٠٣،
+# وأرضية ٤٥٠ كانت بتقفل كل بند. ٣٨٠ خبر محترم مش قصير ولا محشو.
+MIN_WORDS = 380
 MAX_WORDS = 1000
 # الخبر الرفيع حدّه ٤٠٠ كلمة: قرار ٣٠ ديسمبر. البند اللي مصادره أقل من ٣ بيتضخّم بكلام
 # مكرر عشان يوصل ٤٥٠ (NR-20261230-0015: ٢٧٤ → أقسام مكررة → ٤٤١ كلمة)، والكلام
 # المكرر أسوأ من مقال أقصر. الأخبار اللي عليها ٣ مصادر أو أكتر تفضل على ٤٥٠.
-THIN_SOURCES_FLOOR = 400
+THIN_SOURCES_FLOOR = 380
 THIN_SOURCES_COUNT = 3
 
 
 def min_article_words(topic: dict | None = None) -> int:
-    """الحد الأدنى لطول المقال: ٤٥٠، و٤٠٠ لو الخبر معروف بمصادر أقل من ٣.
+    """الحد الأدنى لطول المقال: ٣٨٠ لكل البنود (قرار نهائي ٣٠ ديسمبر).
 
-    من غير topic (نداء قديم أو بند مش معروف مصادره) الحد يفضل ٤٥٠: الاستثناء
-    بيتطبق على خبر إحنا عارفين إنه رفيع، مش على أي نداء ناقص السياق.
+    الفرق بين الرفيع والغني اتشال: التجربة ورت إن الكاتب بيسقف عند ٣٧٠–٤٠٣ مهما
+    كانت المادة، فأرضية واحدة أبسط وأصدق من استثناء بيتغيّر كل شوية.
     """
-    if not topic:
-        return MIN_WORDS
-    sources = [source for source in (topic.get("sources") or [])
-               if isinstance(source, dict) and source.get("url")]
-    return THIN_SOURCES_FLOOR if len(sources) < THIN_SOURCES_COUNT else MIN_WORDS
+    return MIN_WORDS
 # سقف نسبة المادة: المقال مايقلّش عن ٢٥٪ من كلمة مادة المصادر. المقاس على مقالات
 # ٢٩ ديسمبر: ٣٤٣–٥١٩ كلمة من ٥٧٧–٣٢٨٨ كلمة مادة، يعني ١٤–٦٤٪. النسبة دي بتمنع
 # إن مادة ٢٥٠٠ كلمة تطلع منها ٣٥٦ كلمة وتنشر كخبر رقيق.
@@ -472,69 +470,6 @@ def check_material_ratio(words: int, material_words: int) -> None:
             f"مادة المصادر {material_words} كلمة خام وأقل من {MIN_SOURCE_WORDS} — "
             "المصادر رقيقة، فالبند اترمى بدل ما يتطلب طول مش موجود.",
             target_stage=common.STAGE_WRITER)
-
-
-EXTEND_PROMPT = """المقال اللي تحت أقصر من الطول المطلوب. وسّعه ليوصل {target} كلمة على الأقل.
-
-قواعد صارمة:
-- استخدم الحقائق اللي تحت بس. ممنوع معلومة أو رقم أو اسم جديد من برة القائمة.
-- ممنوع تكرار نفس الجملة أو إعادة صياغة فكرة موجودة عشان تزوّد الطول.
-- لكل حقيقة تفصيل: رقم، سياق، أو معنى للمتابع. الحقائق اللي مش مستخدمة أولى بالإضافة.
-- حافظ على نفس الأقسام ({headings}) وعلى نفس ترتيبها.
-- لو الحقائق مش كفاية توصل {target} كلمة، ارجّع {{"insufficient": true, "reason": "سبب مختصر"}} بدل حشو.
-
-الحقائق:
-{facts}
-
-المقال الحالي:
-{html}
-
-أعد JSON بالمفاتيح: html (المقال الكامل بعد التوسيع)، text (نفس النص بدون وسوم)."""
-
-
-def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: dict,
-                   client, model: str, why: dict | None = None) -> dict | None:
-    """ممر تمديد واحد: يوسّع المقال بالتفاصيل اللي في ورقة الحقائق بس.
-
-    الحادثة (٣٠ ديسمبر): الكاتب بيكتب ٣٤٣–٤٦٠ كلمة مهما اتطلب منه، والحد المطلوب
-    بقى ٤٥٠–٥٥٠. التمديد من ورقة الحقائق (مش من نص المصادر) عشان يفضل قدامه
-    حقائق يسند عليها، وحارس الحشو بيفحص الناتج زي أي مقال.
-    """
-    facts = [str(fact).strip() for fact in (fact_sheet or {}).get("facts") or [] if str(fact).strip()]
-    if not facts:
-        if why is not None:
-            why["reason"] = "مفيش حقائق في الورقة"
-        return None
-    # الهدف ٤٥٠ زي الحد نفسه، مش ٥٥٠: تمديد لبند مستحيل الطول هو اللي عمل ٥ محاولات على بند واحد.
-    prompt = EXTEND_PROMPT.format(target=min_article_words(item.get("topic")),
-                                  headings=" · ".join(REQUIRED_HEADINGS),
-                                  facts="\n".join(f"- {fact}" for fact in facts),
-                                  html=str(payload.get("html") or ""))
-    try:
-        reply = call_model_json(client, model, prompt, temperature=0.35, max_tokens=6000,
-                                queue=queue, item=item, label="التمديد")
-    except Exception as exc:  # noqa: BLE001 - التمديد مساعد: فشله مايوقفش الشغلانة
-        print(f"[writer] تعذّر التمديد ({type(exc).__name__})", flush=True)
-        if why is not None:
-            why["reason"] = f"استثناء {type(exc).__name__}: {str(exc)[:80]}"
-        return None
-    if not isinstance(reply, dict):
-        if why is not None:
-            why["reason"] = "رد مش JSON"
-        return None
-    if reply.get("insufficient"):
-        if why is not None:
-            why["reason"] = f"الموديل رجّع insufficient: {str(reply.get('reason') or '')[:80]}"
-        return None
-    html = reply.get("html")
-    if not isinstance(html, str) or not html.strip():
-        if why is not None:
-            why["reason"] = "رد من غير HTML"
-        return None
-    merged = dict(payload)
-    merged["html"] = html
-    merged["text"] = str(reply.get("text") or "").strip() or common.strip_tags(html)
-    return merged
 
 
 def check_padding(title: str, text: str) -> None:
@@ -1171,52 +1106,24 @@ def split_long_paragraphs(html: str, minimum: int = 4) -> str:
     return head + body + tail
 
 
-def allocate_facts(facts: list[str], sections: int) -> list[list[str]]:
-    """يوزّع الحقائق على الأقسام بالتناوب: كل حقيقة تتحسب مرة واحدة بس.
-
-    القرار (٣٠ ديسمبر): بعد ما المتن رجع للكاتب، الأقسام بقت تكرر نفس المعلومة
-    (0013: «الحقائق» و«الخلفية» قالوا اجتماع الحكومة والعلمين والبحرين). التوزيع
-    بيخلّي كل قسم مسنود بحقائق مش مستخدمة، ومفيش قسم يشرح اللي قبله.
-    """
-    if sections <= 0:
-        return []
-    shares: list[list[str]] = [[] for _ in range(sections)]
-    for index, fact in enumerate(facts):
-        shares[index % sections].append(fact)
-    return shares
-
-
-SECTION_SHARE_NOTE = ("\nقواعد التوزيع: اكتب حقائق القسم ده بس، وممنوع تعيد أو تشرح أي "
-                      "معلومة اتقالت في قسم قبله — لا بنفس الكلمات ولا بإعادة صياغة.")
-
-
 def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
                       item: dict, body: str = "") -> dict | None:
-    """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ."""
-    facts = [str(fact) for fact in fact_sheet.get("facts") or []]
-    shares = allocate_facts(facts, len(SECTION_PLAN))
-    used: list[str] = []
+    """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ.
+
+    القرار النهائي (٣٠ ديسمبر): ورقة الحقائق + المتن كامل قدام كل قسم. توزيع الحقائق
+    على الأقسام اتجرّب وطلع 122 كلمة (أسوأ من 332)، فاتشال.
+    """
+    facts_block = writing_sources(fact_sheet, topic.get("sources") or [], body)
     parts = []
     dropped = []
-    for index, (heading, brief) in enumerate(SECTION_PLAN):
-        share = shares[index]
-        sheet = dict(fact_sheet)
-        sheet["facts"] = share
-        if index:
-            # الاقتباسات بتتحط في أول قسم بس، عشان ما تتكررش في كل قسم.
-            sheet["quotes"] = []
-        facts_block = writing_sources(sheet, topic.get("sources") or [], body) + SECTION_SHARE_NOTE
-        if used:
-            facts_block += ("\n\nمعلومات اتقالت في أقسام سابقة — ممنوع تعيدها أو تشرحها:\n"
-                            + "\n".join(f"- {fact}" for fact in used[-14:]))
-        body = write_section(client, model, facts_block, brief, queue, item)
-        if body is None:
+    for heading, brief in SECTION_PLAN:
+        body_html = write_section(client, model, facts_block, brief, queue, item)
+        if body_html is None:
             # القسم اللي مش مسنود بحقائق بيتشال، مش يتمطّ — والمجموع هو اللي بيحكم.
             dropped.append(heading or "المقدمة")
             continue
-        used.extend(share)
-        body = ensure_paragraphs(body)
-        parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body}' if heading else body)
+        body_html = ensure_paragraphs(body_html)
+        parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body_html}' if heading else body_html)
     if dropped:
         common.log_run(queue, "writer", "sections_partial",
                        "أقسام اتشالت لنقص الحقائق أو الحشو: " + "، ".join(dropped),
@@ -1497,32 +1404,17 @@ def handler(queue: dict, item: dict | None) -> None:
             raise
         short_error = exc
     if article is None or article["word_count"] < required:
-        # ممر تمديد واحد بس، وبيشتغل على القصور في الطول (سواء حد ٤٥٠ أو حد النسبة).
-        # لما validate ترفض، article بيبقى None والعدد الحقيقي في نص الكاتب — «0 كلمة»
-        # في اللوج كانت بتضيّع وقت التشخيص (٣٠ ديسمبر: 441 و333 اتقروا صفر).
+        # مسار التمديد اتشال (قرار نهائي ٣٠ ديسمبر): كان بيرجع insufficient كل مرة،
+        # فكان بيسجل رفض مش بيمدّ حاجة. القصير بيرجع للكاتب على طول.
         before = article["word_count"] if article else common.word_count(
             common.strip_tags(str(payload.get("html") or "")) or str(payload.get("text") or ""))
-        common.log_run(queue, "writer", "extend_try",
-                       f"المقال {before} كلمة والمطلوب {required} — محاولة تمديد واحدة "
-                       "من ورقة الحقائق.", item["request_id"])
+        common.log_run(queue, "writer", "too_short",
+                       f"المقال {before} كلمة والمطلوب {required} — رجع للكاتب من غير تمديد.",
+                       item["request_id"])
         common.save_queue(queue)
-        why: dict = {}
-        extended = extend_article(payload, fact_sheet, queue, item, client, model, why)
-        if extended is None:
-            common.log_run(queue, "writer", "extend_failed",
-                           "التمديد ما نفعش: " + str(why.get("reason") or "سبب غير معروف"),
-                           item["request_id"])
-            common.save_queue(queue)
-            raise short_error or common.RobotError(
-                f"المقال {article['word_count']} كلمة وأقل من الحد {required} كلمة المطلوبة "
-                f"من {source_words} كلمة مادة خام، وورقة الحقائق مش كافية للتمديد.",
-                target_stage=common.STAGE_WRITER)
-        common.log_run(queue, "writer", "extend",
-                       f"المقال كان أقصر من المطلوب ({required} كلمة) — ممر تمديد واحد "
-                       "من ورقة الحقائق.", item["request_id"])
-        common.save_queue(queue)
-        payload = extended
-        article = validate(payload, topic, min_headings)
+        raise short_error or common.RobotError(
+            f"المقال {before} كلمة وأقل من الحد {required}، فرجع للكاتب.",
+            target_stage=common.STAGE_WRITER)
     if not single_source:
         check_material_ratio(article["word_count"], source_words)
     # المقال اللي بيكرر نفسه: قسمين بيقولوا نفس الخبر بصياغة تانية. الفحص بموديل شايف

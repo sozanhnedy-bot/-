@@ -1,8 +1,7 @@
-"""ممر التمديد: المقال القصير بياخد نداء واحد يوسّعه من ورقة الحقائق.
+"""الحد المطلوب للمقال: أرضية واحدة ٣٨٠ لكل البنود.
 
-الحادثة (٣٠ ديسمبر): الكاتب بيكتب ٣٤٣–٤٦٠ كلمة مهما طُلب منه، والحد المطلوب بقى
-٤٥٠–٥٥٠. الحل: بعد فشل الطول بس، نداء واحد بالمقال + ورقة الحقائق (مش نص المصادر)،
-وحارس الحشو بيفحص الناتج زي أي مقال.
+القرار النهائي (٣٠ ديسمبر): مسار التمديد اتشال — كان بيرجع insufficient كل مرة،
+فكان بيسجل رفض مش بيمدّ حاجة. والأرضية بقت ٣٨٠ لكل بند لأن سقف الكاتب ٣٧٠–٤٠٣.
 """
 import json
 import sys
@@ -55,70 +54,18 @@ class Script:
 
 class RequiredWordsTests(unittest.TestCase):
     def test_the_floor_is_flat_whatever_the_material(self):
-        # ٣٠ ديسمبر: ٢٢٩٣ كلمة مادة طلبت ٥٥٠ والكاتب جاب ٥١٢ — المادة الأغنى بقت أصعب.
         for material in (10, 1417, 2287, 5000, 40000):
             self.assertEqual(writer.required_article_words(material), writer.MIN_WORDS)
 
+    def test_the_floor_is_380_for_every_item(self):
+        self.assertEqual(writer.MIN_WORDS, 380)
+        self.assertEqual(writer.min_article_words(None), 380)
+        self.assertEqual(writer.min_article_words({"sources": SOURCES}), 380)
+        self.assertEqual(writer.min_article_words({"sources": SOURCES * 3}), 380)
 
-class ExtendArticleTests(unittest.TestCase):
-    def payload(self):
-        return {"title": "عنوان تجريبي", "html": article_html(4), "text": "نص"}
-
-    def test_extension_rewrites_the_html(self):
-        longer = article_json(12)
-        with mock.patch.object(writer, "call_model_json", return_value=json.loads(longer)):
-            merged = writer.extend_article(self.payload(), FACTS, {}, {"request_id": "NR-T"},
-                                           object(), "m")
-        self.assertIsNotNone(merged)
-        self.assertGreater(common.word_count(common.strip_tags(merged["html"])), 400)
-
-    def test_no_facts_means_no_extension(self):
-        self.assertIsNone(writer.extend_article(self.payload(), {"facts": []}, {}, {}, object(), "m"))
-
-    def test_insufficient_reply_means_no_extension(self):
-        with mock.patch.object(writer, "call_model_json",
-                               return_value={"insufficient": True, "reason": "مش كفاية"}):
-            self.assertIsNone(writer.extend_article(self.payload(), FACTS, {}, {}, object(), "m"))
-
-
-class HandlerExtensionTests(unittest.TestCase):
-    def run_handler(self, replies):
-        item = {"request_id": "NR-TEST-EXT", "state": "queued", "stage": "writer",
-                "attempts": {}, "events": [], "last_error_ar": None,
-                "topic": {"sources": SOURCES, "category": "arab"}}
-        queue = {"items": [item], "policy": {}}
-        script = Script(replies)
-        with mock.patch.object(writer, "build_sources_block",
-                               lambda src, rid="": ("[المصدر 1] النص:\n" + ("حشو " * 500), [], [])), \
-             mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
-             mock.patch.object(common, "ai_text", script), \
-             mock.patch.object(common, "save_queue", lambda q: None), \
-             mock.patch.object(common, "git_commit", lambda p, m: True), \
-             mock.patch.object(common, "log_run", lambda *a, **k: None):
-            writer.handler(queue, item)
-        return item, script
-
-    def test_short_article_is_extended_instead_of_rejected(self):
-        item, script = self.run_handler([
-            json.dumps(FACTS, ensure_ascii=False),
-            article_json(4),    # قصير: ~١٦٠ كلمة
-            article_json(12),   # بعد التمديد: ~٤٨٠ كلمة
-        ])
-        self.assertEqual(len(script.prompts), 3)
-        self.assertIn("وسّعه", script.prompts[-1])
-        self.assertNotEqual(item["state"], "needs_review")
-        self.assertGreaterEqual(int((item.get("article") or {}).get("word_count") or 0),
-                                writer.MIN_WORDS)
-
-    def test_extension_is_not_tried_twice(self):
-        # لو التمديد نفسه ماوصلش، الشغلانة ترجع للكاتب برسالة، مش تفضل تمدد.
-        with self.assertRaises(common.RobotError) as caught:
-            self.run_handler([
-                json.dumps(FACTS, ensure_ascii=False),
-                article_json(4),
-                article_json(4),
-            ])
-        self.assertIn("أقل من الحد", str(caught.exception))
+    def test_the_extension_path_is_gone(self):
+        self.assertFalse(hasattr(writer, "extend_article"))
+        self.assertFalse(hasattr(writer, "EXTEND_PROMPT"))
 
 
 if __name__ == "__main__":

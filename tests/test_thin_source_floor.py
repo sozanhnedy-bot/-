@@ -1,9 +1,8 @@
-"""حد الطول للخبر الرفيع: ٤٠٠ كلمة لو المصادر أقل من ٣، و٤٥٠ لو ٣ أو أكتر.
+"""أرضية الطول: ٣٨٠ لكل البنود (قرار نهائي ٣٠ ديسمبر).
 
-القرار (٣٠ ديسمبر): بند مصادره مصدرين بيدور بين بوابة الطول وبوابة تكرار الأقسام —
-كل ما يتضخّم لـ٤٥٠ بيتقال إنه بيكرر، وكل ما يتكتب من غير حشو بيفضل تحت ٤٥٠
-(NR-20261230-0015: ٢٧٤ → أقسام مكررة → ٤٤١ كلمة). فالحد بقى ٤٠٠ للرفيع بس،
-والأخبار الكبيرة تفضل على ٤٥٠.
+التجربة: الحد كان ٤٥٠، وبعده ٤٠٠ للخبر الرفيع. القياس على 0013 و0016 و0017 ورا
+بعض ورا إن سقف الكاتب الحقيقي ٣٧٠–٤٠٣ مهما كانت المادة، فالأرضية اتوحّدت على ٣٨٠
+والاستثناء اتشال.
 """
 import sys
 import unittest
@@ -40,31 +39,23 @@ def article(words: int) -> dict:
 
 
 class ThinSourceFloorTests(unittest.TestCase):
-    def test_two_sources_get_the_400_floor(self):
-        self.assertEqual(writer.min_article_words({"sources": TWO_SOURCES}), 400)
+    def test_the_floor_is_the_same_for_every_item(self):
+        for topic in (None, {"sources": TWO_SOURCES}, {"sources": THREE_SOURCES}):
+            self.assertEqual(writer.min_article_words(topic), 380)
 
-    def test_three_sources_keep_the_450_floor(self):
-        self.assertEqual(writer.min_article_words({"sources": THREE_SOURCES}), 450)
-
-    def test_no_topic_keeps_the_450_floor(self):
-        # من غير سياق، الحد القديم يفضل زي ما هو (اختبار test_writer_extend بيثبت ده).
-        self.assertEqual(writer.min_article_words(None), 450)
-
-    def test_required_words_follow_the_sources(self):
-        self.assertEqual(writer.required_article_words(1200, {"sources": TWO_SOURCES}), 400)
-        self.assertEqual(writer.required_article_words(1200, {"sources": THREE_SOURCES}), 450)
+    def test_required_words_ignore_the_sources(self):
+        self.assertEqual(writer.required_article_words(1200, {"sources": TWO_SOURCES}), 380)
+        self.assertEqual(writer.required_article_words(1200, {"sources": THREE_SOURCES}), 380)
 
     def test_420_words_pass_on_two_sources(self):
         topic = {"sources": list(TWO_SOURCES), "category": "arab"}
         result = writer.validate(article(420), topic)
-        self.assertGreaterEqual(result["word_count"], 400)
-        self.assertLess(result["word_count"], 450)
+        self.assertGreaterEqual(result["word_count"], 380)
 
-    def test_420_words_still_fail_on_three_sources(self):
+    def test_420_words_pass_on_three_sources_too(self):
         topic = {"sources": list(THREE_SOURCES), "category": "arab"}
-        with self.assertRaises(common.RobotError) as caught:
-            writer.validate(article(420), topic)
-        self.assertIn("450", str(caught.exception))
+        result = writer.validate(article(420), topic)
+        self.assertGreaterEqual(result["word_count"], 380)
 
     def test_the_editor_uses_the_same_floor(self):
         # المحرر والكاتب لازم يحسبوا بنفس الرقم، وإلا البند يعدي الكاتب ويقع في المحرر.
