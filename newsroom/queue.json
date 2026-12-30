@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:44:49Z",
+  "updated_at": "2026-12-30T03:45:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20,7 +20,8 @@
       "www.evertonfc.com": 1,
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 2,
-      "www.spa.gov.sa": 3
+      "www.spa.gov.sa": 3,
+      "arabi21.com": 1
     }
   },
   "items": [
@@ -8453,12 +8454,14 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T03:44:49Z",
-      "state": "running",
+      "updated_at": "2026-12-30T03:45:16Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T03:45:46Z",
+      "last_error_ar": "المقال 413 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "نفتالي بينيت",
         "primary_url": "https://www.aljazeera.net/news/2026/12/29/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D9%8A%D9%86%D9%8A%D8%AA-%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81-%D9%82%D8%B7%D8%B1-%D8%AF%D9%88%D9%84%D8%A9-%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9",
@@ -8512,52 +8515,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T03:45:16Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 413 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T03:44:49Z"
+      "started_at": "2026-12-30T03:44:51Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T21:06:12Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261229-0009 في 16 ثانية (كود 1).",
-      "request_id": "NR-20261229-0009"
-    },
-    {
-      "at": "2026-12-29T21:06:15Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-29T21:06:18Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-29T21:07:30Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0009 (المرحلة writer).",
-      "request_id": "NR-20261229-0009"
-    },
-    {
-      "at": "2026-12-29T21:07:37Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 13 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261229-0009"
-    },
-    {
-      "at": "2026-12-29T21:07:38Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261229-0009"
-    },
     {
       "at": "2026-12-29T21:07:51Z",
       "robot": "writer",
@@ -9856,6 +9830,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0007 (المرحلة writer).",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T03:44:55Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 79)",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T03:45:01Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T03:45:02Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T03:45:15Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T03:45:16Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي دون تكرار أو حشو غير ",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T03:45:16Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0007 في 24 ثانية (كود 1).",
       "request_id": "NR-20261230-0007"
     }
   ]
