@@ -1,0 +1,65 @@
+name: Panel numbers compile fix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute13.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Use the window height
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import base64, json, os, urllib.request
+
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          TOKEN = os.environ["GH_TOKEN"]
+          API = "https://api.github.com"
+
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              if data:
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read().decode())
+
+          def get(path):
+              d = call("GET", "/repos/%s/contents/%s?ref=%s" % (REPO, path, BRANCH))
+              return base64.b64decode(d["content"]).decode("utf-8"), d["sha"]
+
+          def put(path, text, sha, message):
+              body = {"message": message, "content": base64.b64encode(text.encode("utf-8")).decode(), "branch": BRANCH, "sha": sha}
+              return call("PUT", "/repos/%s/contents/%s" % (REPO, path), body)["commit"]["sha"]
+
+          src_path = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+          src, sha = get(src_path)
+
+          old = '.append(" screenH=").append(screen == null ? -1 : screen.getHeight())'
+          new = '.append(" screenH=").append(getWindow().getDecorView().getHeight())'
+          assert old in src, "the line is not there"
+          src = src.replace(old, new, 1)
+          assert "screen.getHeight()" not in src.split("logPanelLayout")[1][:1500], "still uses the local screen"
+          print("EditorActivity", put(src_path, src, sha, "The panel numbers use the window height, not the local screen")[:7])
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/Ed.java
+          grep -q 'getWindow().getDecorView().getHeight()' /tmp/Ed.java || { echo "::error::the fix is not in the source"; exit 1; }
+          gh workflow run mute-gate.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 20
+          gh run list -R sozanhnedy-bot/- --workflow=mute-gate.yml --limit 1 --json databaseId,headSha,status --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status)"'
