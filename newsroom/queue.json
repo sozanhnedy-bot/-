@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:45:16Z",
+  "updated_at": "2026-12-30T03:50:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7854,12 +7854,10 @@
     {
       "request_id": "NR-20261230-0001",
       "created_at": "2026-12-30T00:51:13Z",
-      "updated_at": "2026-12-30T01:39:21Z",
-      "state": "needs_review",
+      "updated_at": "2026-12-30T03:50:07Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 2
-      },
+      "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": "المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
@@ -7963,24 +7961,24 @@
           "robot": "writer",
           "state": "needs_review",
           "reason_ar": "المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
+        },
+        {
+          "at": "2026-12-30T03:50:07Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة تشغيل بعد ما الكتابة بالأقسام اشتغلت (المحاولة اللي بعد الأولى بتبني المقال على أقسام مسنودة بحقائق). المحاولات والرفض المتكرر اتصفّروا."
         }
       ],
       "started_at": "2026-12-30T01:39:11Z",
-      "rejection": {
-        "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 2
-      }
+      "rejection": null
     },
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T01:51:44Z",
-      "state": "needs_review",
+      "updated_at": "2026-12-30T03:50:07Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
+      "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": "المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
@@ -8066,14 +8064,16 @@
           "robot": "writer",
           "state": "needs_review",
           "reason_ar": "المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
+        },
+        {
+          "at": "2026-12-30T03:50:07Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "إعادة تشغيل بعد ما الكتابة بالأقسام اشتغلت (المحاولة اللي بعد الأولى بتبني المقال على أقسام مسنودة بحقائق). المحاولات والرفض المتكرر اتصفّروا."
         }
       ],
       "started_at": "2026-12-30T01:51:31Z",
-      "rejection": {
-        "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 2
-      }
+      "rejection": null
     },
     {
       "request_id": "NR-20261230-0003",
