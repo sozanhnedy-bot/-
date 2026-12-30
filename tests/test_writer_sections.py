@@ -48,15 +48,30 @@ class WriteInSectionsTests(unittest.TestCase):
         self.assertGreaterEqual(common.word_count(article["text"]), writer.MIN_WORDS)
         self.assertEqual(len(article["sources"]), 2)
 
-    def test_a_section_without_facts_stops_the_article(self):
-        replies = [section_payload(0), {"insufficient": True, "reason": "مفيش حقائق كفاية"}]
+    def test_a_section_without_facts_is_dropped_not_stretched(self):
+        # قسم مالوش حقائق بيتشال، والباقي بيتجمّع — والمجموع هو اللي بيحكم بعد كده.
+        replies = [{"insufficient": True, "reason": "مفيش حقائق كفاية"}]
+        replies += [section_payload(index) for index in range(1, len(writer.SECTION_PLAN))]
+        replies.append(title_payload())
         with mock.patch.object(writer, "call_model_json", side_effect=replies), \
              mock.patch.object(common, "save_queue", lambda q: None), \
              mock.patch.object(common, "log_run", lambda *a, **k: None):
             article = writer.write_in_sections(object(), "m", FACTS,
                                                {"sources": SOURCES, "category": "arab"},
                                                {"items": [], "policy": {}}, {"request_id": "NR-S"})
-        self.assertIsNone(article, "القسم الفاشل يوقف المقال بدل ما يتمطّ")
+        self.assertIsNotNone(article)
+        self.assertIn("الحقائق", article["html"])
+        self.assertTrue(article.get("sections"))
+
+    def test_when_every_section_fails_there_is_no_article(self):
+        replies = [{"insufficient": True, "reason": "مفيش حقائق كفاية"}] * len(writer.SECTION_PLAN)
+        with mock.patch.object(writer, "call_model_json", side_effect=replies), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "log_run", lambda *a, **k: None):
+            article = writer.write_in_sections(object(), "m", FACTS,
+                                               {"sources": SOURCES, "category": "arab"},
+                                               {"items": [], "policy": {}}, {"request_id": "NR-S"})
+        self.assertIsNone(article)
 
     def test_a_padded_section_is_not_assembled(self):
         padded = {"html": "<p dir=\"rtl\">" + ("نفس الجملة تتكرر " * 30) + "</p>"}

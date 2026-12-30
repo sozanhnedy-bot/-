@@ -503,7 +503,7 @@ def check_padding(title: str, text: str) -> None:
             target_stage=common.STAGE_WRITER)
 
 
-def validate(payload: dict, topic: dict) -> dict:
+def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dict:
     title = " ".join(str(payload.get("title") or "").split())
     if not 15 <= len(title) <= 160:
         raise common.RobotError("عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر.",
@@ -521,14 +521,14 @@ def validate(payload: dict, topic: dict) -> dict:
         raise common.RobotError(f"المقال {words} كلمة وأطول من الحد {MAX_WORDS}، فرجع للكاتب.",
                                 target_stage=common.STAGE_WRITER)
     missing_headings = [heading for heading in REQUIRED_HEADINGS if heading not in html]
-    if missing_headings:
+    # المقال المبني على أقسام بيسمح بقسمين مش مسنودين بحقائق يتشالوا (مش يتمطّوا)؛
+    # المقال اللي بيتكتب مرة واحدة لازم يطلع بالهيكل كامل.
+    allowed_missing = 0 if min_headings is None else max(0, len(REQUIRED_HEADINGS) - min_headings)
+    if len(missing_headings) > allowed_missing:
         raise common.RobotError(
             "المقال مافيهوش الأقسام الإلزامية: " + "، ".join(f"«{h}»" for h in missing_headings)
             + " — الهيكل لازم يكون: " + " · ".join(REQUIRED_HEADINGS) + ".",
             target_stage=common.STAGE_WRITER)
-    if ORIGINAL_HEADING not in html:
-        raise common.RobotError(f"المقال مافيهوش فقرة «{ORIGINAL_HEADING}»، فرجع للكاتب.",
-                                target_stage=common.STAGE_WRITER)
 
     supplied = {str(source["url"]): source["name"] for source in topic.get("sources", [])}
     by_host = {host_of(url): (name, url) for url, name in supplied.items()}
@@ -768,6 +768,8 @@ def enforce_originality(article: dict, item: dict, queue: dict | None, client, m
 # غنية (٣٠ ديسمبر: ٩ ثم ١٥ ثم ١٩ حقيقة، والناتج ٣٣٥–٤١١ كلمة في كل مرة). فبنكتب كل
 # قسم بنداء لوحده على حقائق الورقة، والمجموع بيطلع خبر حقيقي مش مقال ممدود.
 SECTION_TARGET_WORDS = 120
+# أقل عدد أقسام لازم تفضل في المقال المبني على أقسام: ٣ من ٥ (+ المقدمة).
+SECTION_MIN_HEADINGS = 3
 SECTION_PLAN = (
     ("", "المقدمة: ٣ إلى ٤ جمل تقول إيه اللي حصل، مين، ومتى. بدون أي عنوان."),
     ("الحقائق", "الحقائق الأساسية: الأرقام والأسماء والتفاصيل اللي في ورقة الحقائق."),
@@ -861,15 +863,21 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
     """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ."""
     facts_block = writing_sources(fact_sheet, topic.get("sources") or [])
     parts = []
+    dropped = []
     for heading, brief in SECTION_PLAN:
         body = write_section(client, model, facts_block, brief, queue, item)
         if body is None:
-            common.log_run(queue, "writer", "section_failed",
-                           f"قسم «{heading or 'المقدمة'}» ما اتكتبش: الحقائق مش كفاية "
-                           "لل قسم أو طلع حشو.", item["request_id"])
-            common.save_queue(queue)
-            return None
+            # القسم اللي مش مسنود بحقائق بيتشال، مش يتمطّ — والمجموع هو اللي بيحكم.
+            dropped.append(heading or "المقدمة")
+            continue
         parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body}' if heading else body)
+    if dropped:
+        common.log_run(queue, "writer", "sections_partial",
+                       "أقسام اتشالت لنقص الحقائق أو الحشو: " + "، ".join(dropped),
+                       item["request_id"])
+        common.save_queue(queue)
+    if not parts:
+        return None
     html = "\n".join(parts)
     title, labels = write_title(client, model, facts_block, topic, queue, item)
     return {
@@ -879,6 +887,7 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
         "text": common.strip_tags(html),
         "sources": [{"name": source["name"], "url": source["url"]}
                     for source in (topic.get("sources") or [])[:3]],
+        "sections": True,
     }
 
 
@@ -1027,8 +1036,9 @@ def handler(queue: dict, item: dict | None) -> None:
     required = required_article_words(source_words)
     article = None
     short_error = None
+    min_headings = SECTION_MIN_HEADINGS if isinstance(payload, dict) and payload.get("sections") else None
     try:
-        article = validate(payload, topic)
+        article = validate(payload, topic, min_headings)
     except common.RobotError as exc:
         if "أقل من الحد" not in str(exc):
             raise
@@ -1056,7 +1066,7 @@ def handler(queue: dict, item: dict | None) -> None:
                        "من ورقة الحقائق.", item["request_id"])
         common.save_queue(queue)
         payload = extended
-        article = validate(payload, topic)
+        article = validate(payload, topic, min_headings)
     check_material_ratio(article["word_count"], source_words)
     check_padding(article["title"], article["text"])
     article = enforce_originality(article, item, queue, client, model, topic, allowed)
