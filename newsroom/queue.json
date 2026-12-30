@@ -9743,13 +9743,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:09:28Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20261230-0004"
-    },
-    {
       "at": "2026-12-30T07:09:52Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -11111,6 +11104,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 36 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2026-12-30T12:46:31Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
