@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:02:16Z",
+  "updated_at": "2026-12-30T12:22:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9742,20 +9742,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:08:31Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0001"
-    },
-    {
-      "at": "2026-12-30T07:08:51Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده، قراءة غرفة الأخبار",
-      "request_id": "NR-20261230-0001"
-    },
-    {
       "at": "2026-12-30T07:09:00Z",
       "robot": "writer",
       "status": "sections",
@@ -11120,6 +11106,18 @@
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — اليوم السابع 59%",
       "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T12:22:33Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
+    },
+    {
+      "at": "2026-12-30T12:22:33Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.5 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
     }
   ]
 }
