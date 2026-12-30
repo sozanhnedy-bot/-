@@ -906,9 +906,14 @@ def build_fact_sheet(client, model: str, sources_block: str, queue: dict | None 
     return payload
 
 
-def writing_sources(fact_sheet: dict, sources: list[dict]) -> str:
-    """اللي بيتحط قدام الكاتب وقت الكتابة: حقائق جافة + أسماء المصادر وروابطها بس."""
-    lines = ["ورقة الحقائق (كل اللي تعرفه عن الخبر — منها بس تكتب، ومفيش نص مصدر قدامك):"]
+def writing_sources(fact_sheet: dict, sources: list[dict], body: str = "") -> str:
+    """اللي بيتحط قدام الكاتب: ورقة الحقائق (المرساة) + متن المصادر (التفاصيل والصياغة).
+
+    القرار (٣٠ ديسمبر): الكاتب كان بياخد ورقة الحقائق بس (١٤–٢١ حقيقة) وبيقف عند
+    ٣٣٠ كلمة مهما كانت المادة ١٢٠٠+ كلمة. فالمتن بيرجع قدامه للتفاصيل والسياق،
+    والحقائق تفضل المرساة: الأرقام من ورقة الحقائق، والاقتباس لازم حرفي ومنسوب.
+    """
+    lines = ["ورقة الحقائق (المرساة: كل رقم أو اسم تكتبه لازم يكون منها أو من المتن):"]
     lines += [f"- {fact}" for fact in fact_sheet.get("facts") or []]
     quotes = [q for q in (fact_sheet.get("quotes") or []) if isinstance(q, dict) and q.get("text")]
     if quotes:
@@ -925,6 +930,14 @@ def writing_sources(fact_sheet: dict, sources: list[dict]) -> str:
     lines.append("")
     lines.append("المصادر (أسماء وروابط للإسناد في آخر المقال بس، مش للنقل):")
     lines += [f"- {source['name']}: {source['url']}" for source in sources]
+    if body:
+        lines.append("")
+        lines.append("متن المصادر (للتفاصيل والسياق والترتيب — مش للنقل):")
+        lines.append("- اكتب من المتن بجملة من تأليفك. ممنوع نسخ ٥ كلمات متتالية من المتن.")
+        lines.append("- الاقتباس الحرفي مسموح بس بين «» ومعه صاحبه في نفس الجملة.")
+        lines.append("- أي رقم تكتبه لازم يكون موجود في المتن أو في ورقة الحقائق زي ما هو.")
+        lines.append("")
+        lines.append(body)
     return "\n".join(lines)
 
 
@@ -1159,9 +1172,9 @@ def split_long_paragraphs(html: str, minimum: int = 4) -> str:
 
 
 def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
-                      item: dict) -> dict | None:
+                      item: dict, body: str = "") -> dict | None:
     """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ."""
-    facts_block = writing_sources(fact_sheet, topic.get("sources") or [])
+    facts_block = writing_sources(fact_sheet, topic.get("sources") or [], body)
     parts = []
     dropped = []
     for heading, brief in SECTION_PLAN:
@@ -1340,7 +1353,7 @@ def handler(queue: dict, item: dict | None) -> None:
     if fact_sheet:
         # الكتابة من الحقائق بس: نص المصدر مابيعديش للكاتب في مرحلة الكتابة، فمفيش
         # جملة يتنقلها. لو التفكيك فشل نرجع للنص الخام زي الأول.
-        writing_block = writing_sources(fact_sheet, sources)
+        writing_block = writing_sources(fact_sheet, sources, block)
         common.log_run(queue, "writer", "fact_sheet",
                        f"ورقة حقائق فيها {len(fact_sheet['facts'])} حقيقة — الكتابة من الحقائق "
                        "مش من نص المصدر", item["request_id"])
@@ -1353,7 +1366,7 @@ def handler(queue: dict, item: dict | None) -> None:
     # بيدفع التكلفة، والبند اللي بينجح من أول مرة مايدفعهاش.
     previous_attempts = int((item.get("attempts") or {}).get("writer", 0) or 0)
     if fact_sheet and previous_attempts >= 1:
-        payload = write_in_sections(client, model, fact_sheet, topic, queue, item)
+        payload = write_in_sections(client, model, fact_sheet, topic, queue, item, block)
         if payload is not None:
             common.log_run(queue, "writer", "sections",
                            f"المقال اتكتب على {len(SECTION_PLAN)} أقسام، كل قسم على حقائق "

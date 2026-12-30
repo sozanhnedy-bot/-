@@ -2,8 +2,12 @@
 
 الحادثة (٢٩ ديسمبر): 0001 رجعت مرتين بتشابه ٤١٪ مع «اليوم السابع»، و0008 اتحوّلت
 blocked بعد ٣ محاولات بتشابه ٢٣٪ مع «المصري اليوم». المحرر كان بيعمل الصح ويرفض،
-وإعادة الصياغة على نفس المحتوى كانت بترجع نفس التشابه. الحل: الكاتب مابيشوفش نص
-المصدر وقت الكتابة (ورقة حقائق بس)، وبيقيس تشابهه بنفس حارس المحرر ويصححه فورًا.
+وإعادة الصياغة على نفس المحتوى كانت بترجع نفس التشابه. الحل الأصلي: الكاتب مابيشوفش
+نص المصدر وقت الكتابة (ورقة حقائق بس)، وبيقيس تشابهه بنفس حارس المحرر ويصححه فورًا.
+
+تعديل ٣٠ ديسمبر: الكاتب بقى بياخد المتن كمان (للتفاصيل والسياق) لأن ورقة الحقائق
+وحدها كانت بتوقفه عند ٣٣٠ كلمة. الحماية من النسخ فضلت: قواعد صريحة في البرومبت،
+وحارس التشابه بيتشغّل بعد الكتابة على نفس المتن.
 """
 import sys
 import unittest
@@ -84,8 +88,13 @@ class WriterOriginalityTests(unittest.TestCase):
             writer.handler(queue, item)
         return item, script
 
-    def test_writing_pass_never_sees_the_source_prose(self):
-        """المرحلة التانية بتاخد حقائق بس: جملة المصدر مابتوصلش للكاتب وقت الكتابة."""
+    def test_the_writing_pass_gets_the_body_under_strict_rules(self):
+        """القرار (٣٠ ديسمبر): المتن بيوصل للكاتب للتفاصيل، وورقة الحقائق هي المرساة.
+
+        القديم كان «الكاتب مابيشوفش نص المصدر»، وده اللي خلّاه يقف عند ٢١٠–٣٣٥ كلمة
+        مهما كانت المادة ١٢٠٠+ كلمة. الأمان اتنقل مش اتشال: قواعد منع النسخ في
+        البرومبت، وبوابة التشابه بعد الكتابة (الاختبار اللي بعده بيثبت إنها شغالة).
+        """
         item, script = self.run_handler([
             __import__("json").dumps(FACTS, ensure_ascii=False),
             __import__("json").dumps(article_payload(CLEAN), ensure_ascii=False),
@@ -93,8 +102,10 @@ class WriterOriginalityTests(unittest.TestCase):
         self.assertEqual(len(script.prompts), 2, "لازم مرحلتين: حقائق ثم كتابة")
         facts_prompt, writing_prompt = script.prompts
         self.assertIn(COPIED, facts_prompt, "مرحلة التفكيك بتقرأ المصدر")
-        self.assertNotIn(COPIED, writing_prompt, "نص المصدر مابيعديش لمرحلة الكتابة")
-        self.assertIn("الدولار سجل 47.85 جنيه", writing_prompt)
+        self.assertIn(COPIED, writing_prompt, "المتن بيوصل للكاتب للتفاصيل والسياق")
+        self.assertIn("ممنوع نسخ ٥ كلمات متتالية", writing_prompt)
+        self.assertIn("الاقتباس الحرفي", writing_prompt)
+        self.assertIn("الدولار سجل 47.85 جنيه", writing_prompt, "ورقة الحقائق مرساة")
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
 
     def test_copied_sentence_is_repaired_inside_the_same_attempt(self):
