@@ -190,6 +190,100 @@ def handoff_age_hours(item: dict, moment: datetime | None = None) -> float:
 _QUEUE_STAMP: dict[str, str] = {}
 # آخر نسخة من الطابور قريتها العملية دي من الريبو (مش من كتاباتها هي).
 _QUEUE_BASELINE: dict[str, str] = {}
+# بصمة كل بند وقت القراءة: بيها نعرف إحنا غيّرنا إيه بالظبط، فنطبّق التغيير على نسخة
+# الريموت الجديدة بند بند بدل ما نرمي الجولة كلها.
+_QUEUE_BASELINE_ITEMS: dict[str, dict[str, str]] = {}
+_QUEUE_BASELINE_TOP: dict[str, dict[str, str]] = {}
+# آخر نسخة حيّة من الطابور في العملية (نفس الكائن اللي الروبوت شايله)، عشان بعد
+# الدمج نحدّثه في مكانه ومايفضلش في إيده طابور قديم.
+_QUEUE_LIVE: dict[str, dict] = {}
+
+
+def _items_fingerprint(queue: dict) -> dict[str, str]:
+    fingerprints: dict[str, str] = {}
+    for item in queue.get("items") or []:
+        if isinstance(item, dict) and item.get("request_id"):
+            fingerprints[str(item["request_id"])] = json.dumps(item, ensure_ascii=False, sort_keys=True)
+    return fingerprints
+
+
+def _top_fingerprint(queue: dict) -> dict[str, str]:
+    return {key: json.dumps(value, ensure_ascii=False, sort_keys=True)
+            for key, value in queue.items() if key not in {"items", "updated_at"}}
+
+
+def merge_queue_onto_fresh(fresh: dict, ours: dict,
+                           baseline_items: dict[str, str] | None = None,
+                           baseline_top: dict[str, str] | None = None) -> dict:
+    """يطبّق تعديلات العملية دي على نسخة أحدث من الطابور، بند بند.
+
+    الحادثة (٣٠ ديسمبر، ١٨:٢٢): الرادار خرج بكود ١ لأن الطابور اتغيّر على origin/main
+    أثناء شغله، فالجولة راحت كلها. تعارض كتابة مش سبب كفاية لضياع شغل: اللي احنا
+    غيّرناه (أو ضفناه) بيتكتب فوق النسخة الجديدة، وكل اللي محدش فينا غيّره بيفضل
+    من النسخة الجديدة.
+    """
+    if baseline_items is None:
+        baseline_items = _QUEUE_BASELINE_ITEMS.get(str(QUEUE_PATH)) or {}
+    if baseline_top is None:
+        baseline_top = _QUEUE_BASELINE_TOP.get(str(QUEUE_PATH)) or {}
+    merged = json.loads(json.dumps(fresh, ensure_ascii=False))
+    merged.setdefault("items", [])
+    position_of = {str(item.get("request_id")): index
+                   for index, item in enumerate(merged["items"]) if isinstance(item, dict)}
+    for item in ours.get("items") or []:
+        if not isinstance(item, dict) or not item.get("request_id"):
+            continue
+        request_id = str(item["request_id"])
+        fingerprint = json.dumps(item, ensure_ascii=False, sort_keys=True)
+        if baseline_items.get(request_id) == fingerprint:
+            continue  # محدش لمسه — نسخة الريموت هي الصح
+        payload = json.loads(fingerprint)
+        if request_id in position_of:
+            merged["items"][position_of[request_id]] = payload
+        else:
+            position_of[request_id] = len(merged["items"])
+            merged["items"].append(payload)
+    for key, value in ours.items():
+        if key in {"items", "updated_at"}:
+            continue
+        if baseline_top.get(key) == json.dumps(value, ensure_ascii=False, sort_keys=True):
+            continue
+        fresh_value = merged.get(key)
+        if isinstance(value, dict) and isinstance(fresh_value, dict):
+            # قاموس (زي policy): مفاتيحنا تغلب، ومفاتيح الريموت الجديدة تفضل.
+            combined = dict(fresh_value)
+            combined.update(value)
+            merged[key] = json.loads(json.dumps(combined, ensure_ascii=False))
+            continue
+        merged[key] = json.loads(json.dumps(value, ensure_ascii=False))
+    merged["updated_at"] = str(ours.get("updated_at") or merged.get("updated_at") or "")
+    return merged
+
+
+def _write_queue_file(queue: dict) -> None:
+    QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    handle, temp_path = tempfile.mkstemp(dir=str(QUEUE_PATH.parent), prefix=".queue-", suffix=".json")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            json.dump(queue, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        os.replace(temp_path, QUEUE_PATH)
+    finally:
+        if os.path.exists(temp_path):
+            os.unlink(temp_path)
+
+
+def _adopt_queue(queue: dict) -> None:
+    """يخلّي النسخة الحيّة في العملية هي النسخة المدمجة، ويحدّث البصمات."""
+    live = _QUEUE_LIVE.get(str(QUEUE_PATH))
+    if isinstance(live, dict) and live is not queue:
+        live.clear()
+        live.update(queue)
+    stamp = str(queue.get("updated_at") or "")
+    _QUEUE_STAMP[str(QUEUE_PATH)] = stamp
+    _QUEUE_BASELINE[str(QUEUE_PATH)] = stamp
+    _QUEUE_BASELINE_ITEMS[str(QUEUE_PATH)] = _items_fingerprint(queue)
+    _QUEUE_BASELINE_TOP[str(QUEUE_PATH)] = _top_fingerprint(queue)
 
 
 def load_queue() -> dict:
@@ -206,6 +300,9 @@ def load_queue() -> dict:
     data.setdefault("log", [])
     _QUEUE_STAMP[str(QUEUE_PATH)] = str(data.get("updated_at") or "")
     _QUEUE_BASELINE.setdefault(str(QUEUE_PATH), str(data.get("updated_at") or ""))
+    _QUEUE_BASELINE_ITEMS.setdefault(str(QUEUE_PATH), _items_fingerprint(data))
+    _QUEUE_BASELINE_TOP.setdefault(str(QUEUE_PATH), _top_fingerprint(data))
+    _QUEUE_LIVE[str(QUEUE_PATH)] = data
     policy = data.get("policy") if isinstance(data.get("policy"), dict) else {}
     merged = dict(DEFAULT_POLICY)
     merged.update({k: v for k, v in policy.items() if v is not None})
@@ -238,16 +335,8 @@ def save_queue(queue: dict) -> None:
                 "): الكتابة اتلغت بدل ما تمسح شغل حد. أعد قراءة الطابور وكرر الخطوة.")
     queue["updated_at"] = iso()
     _QUEUE_STAMP[str(QUEUE_PATH)] = queue["updated_at"]
-    QUEUE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    handle, temp_path = tempfile.mkstemp(dir=str(QUEUE_PATH.parent), prefix=".queue-", suffix=".json")
-    try:
-        with os.fdopen(handle, "w", encoding="utf-8") as stream:
-            json.dump(queue, stream, ensure_ascii=False, indent=2)
-            stream.write("\n")
-        os.replace(temp_path, QUEUE_PATH)
-    finally:
-        if os.path.exists(temp_path):
-            os.unlink(temp_path)
+    _QUEUE_LIVE[str(QUEUE_PATH)] = queue
+    _write_queue_file(queue)
 
 
 def get_item(queue: dict, request_id: str) -> dict | None:
@@ -569,6 +658,61 @@ def _remote_queue_updated_at() -> str:
         return ""
 
 
+# محاولات دمج الطابور لما الريموت يكون اتغيّر: أول محاولة + محاولتين إعادة.
+MERGE_ATTEMPTS = 3
+
+
+def _remote_queue_json() -> dict | None:
+    shown = subprocess.run(["git", "show", "origin/main:newsroom/queue.json"],
+                           cwd=str(ROOT), capture_output=True, text=True, check=False)
+    if shown.returncode != 0:
+        return None
+    try:
+        data = json.loads(shown.stdout)
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _merge_and_push(paths: list[str], message: str, baseline: str, remote: str) -> bool:
+    """يعيد بناء كوميتنا فوق origin/main بمحتوى مدموج، ويدفع — بحد أقصى MERGE_ATTEMPTS.
+
+    الترتيب: fetch → reset --soft على origin/main (التاريخ يبقى خط واحد) → نكتب
+    النسخة المدمجة → كوميت جديد → دفع. ولو حد دفع في النص، بنعيد من الأول بنفس
+    البصمة الأصلية، فتعديلاتنا تتحسب تاني على النسخة الأحدث.
+    """
+    baseline_items = dict(_QUEUE_BASELINE_ITEMS.get(str(QUEUE_PATH)) or {})
+    baseline_top = dict(_QUEUE_BASELINE_TOP.get(str(QUEUE_PATH)) or {})
+    for attempt in range(1, MERGE_ATTEMPTS + 1):
+        subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=str(ROOT), check=False)
+        fresh = _remote_queue_json()
+        if fresh is None:
+            print(f"[git] merge attempt {attempt}: مقدرتش أقرا طابور origin/main", flush=True)
+        else:
+            try:
+                ours = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                ours = {}
+            merged = merge_queue_onto_fresh(fresh, ours, baseline_items, baseline_top)
+            if subprocess.run(["git", "reset", "--soft", "origin/main"],
+                              cwd=str(ROOT), check=False).returncode == 0:
+                _write_queue_file(merged)
+                _adopt_queue(merged)
+                for path in paths:
+                    subprocess.run(["git", "add", "--", path], cwd=str(ROOT), check=False)
+                subprocess.run(["git", "commit", "-m", message], cwd=str(ROOT), check=False)
+                if subprocess.run(["git", "push", "origin", "HEAD:main"],
+                                  cwd=str(ROOT), check=False).returncode == 0:
+                    print(f"[git] pushed after merge (attempt {attempt}): {message}", flush=True)
+                    return True
+                print(f"[git] merge attempt {attempt}: الدفع اترفض تاني، بنعيد", flush=True)
+            else:
+                print(f"[git] merge attempt {attempt}: reset --soft فشل", flush=True)
+        subprocess.run(["sleep", str(min(attempt * 5, 30))], cwd=str(ROOT), check=False)
+    print(f"[git] الدمج فشل بعد {MERGE_ATTEMPTS} محاولات ({baseline} → {remote})", flush=True)
+    return False
+
+
 def git_commit(paths: list[str], message: str) -> bool:
     if (os.environ.get("NEWSROOM_COMMIT") or "").strip() not in {"1", "true", "yes"}:
         print(f"[git] skip commit (NEWSROOM_COMMIT off): {message}", flush=True)
@@ -596,9 +740,14 @@ def git_commit(paths: list[str], message: str) -> bool:
     baseline = _QUEUE_BASELINE.get(str(QUEUE_PATH))
     remote = _remote_queue_updated_at()
     if queue_moved_on_remote(baseline or "", remote, _QUEUE_STAMP.get(str(QUEUE_PATH)) or ""):
-        raise Fatal(
-            "الطابور على origin/main اتغيّر بعد ما بدأت (" + baseline + " → " + remote +
-            "): الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة.")
+        # تعارض كتابة مش سبب إن الجولة تروح (٣٠ ديسمبر ١٨:٢٢: الرادار خرج بكود ١
+        # وضاع شغله). بنقرا نسخة الريموت، بنطبّق تعديلاتنا عليها بند بند، وندفع تاني.
+        if not _merge_and_push(paths, message, baseline or "", remote):
+            raise Fatal(
+                "الطابور على origin/main اتغيّر بعد ما بدأت (" + baseline + " → " + remote +
+                ") والدمج فشل بعد " + str(MERGE_ATTEMPTS) + " محاولات: الدفع اتلغى بدل ما "
+                "يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة.")
+        return True
     # المراحل بقت في مجموعات تشغيل منفصلة، فممكن أكتر من روبوت يكتب في queue.json
     # في نفس اللحظة: 6 محاولات بانتظار متزايد بدل 3.
     for attempt in range(1, 7):
@@ -607,9 +756,12 @@ def git_commit(paths: list[str], message: str) -> bool:
             if subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=str(ROOT), check=False).returncode == 0:
                 print(f"[git] pushed: {message}", flush=True)
                 try:
-                    pushed = str(json.loads(QUEUE_PATH.read_text(encoding="utf-8")).get("updated_at") or "")
+                    written = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+                    pushed = str(written.get("updated_at") or "")
                     _QUEUE_STAMP[str(QUEUE_PATH)] = pushed
                     _QUEUE_BASELINE[str(QUEUE_PATH)] = pushed
+                    _QUEUE_BASELINE_ITEMS[str(QUEUE_PATH)] = _items_fingerprint(written)
+                    _QUEUE_BASELINE_TOP[str(QUEUE_PATH)] = _top_fingerprint(written)
                 except (OSError, ValueError):
                     pass
                 return True
