@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:31:32Z",
+  "updated_at": "2026-12-30T04:31:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,8 +8643,8 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:31:29Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T04:31:34Z",
+      "state": "running",
       "stage": "editor",
       "attempts": {
         "writer": 2
@@ -8812,20 +8812,19 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675)."
+        },
+        {
+          "at": "2026-12-30T04:31:34Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T04:31:27Z",
+      "started_at": "2026-12-30T04:31:34Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:58:48Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — مجلة سيدتي 41%",
-      "request_id": "NR-20261229-0011"
-    },
     {
       "at": "2026-12-29T22:58:51Z",
       "robot": "writer",
@@ -10177,6 +10176,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261230-0007 في 5 ثانية (كود 0).",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T04:31:34Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261230-0007 (المرحلة editor).",
       "request_id": "NR-20261230-0007"
     }
   ]
