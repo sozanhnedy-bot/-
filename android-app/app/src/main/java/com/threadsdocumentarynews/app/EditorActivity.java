@@ -736,6 +736,18 @@ public final class EditorActivity extends Activity {
         screen.requestFocus();
         setContentView(screen);
         screen.post(() -> {
+            // The sheet ran to the bottom of the screen and the tool row was drawn over its last
+            // rows: the narration mute could be tapped and never seen. The sheet now ends above
+            // the tool row and the navigation bar.
+            if (sheetBody != null && toolRowWrap != null) {
+                FrameLayout.LayoutParams sheetLp =
+                        (FrameLayout.LayoutParams) sheetBody.getLayoutParams();
+                if (sheetLp != null) {
+                    int tools = toolRowWrap.getHeight() > 0 ? toolRowWrap.getHeight() : dp(96);
+                    sheetLp.bottomMargin = tools + dp(8) + systemNavInset();
+                    sheetBody.setLayoutParams(sheetLp);
+                }
+            }
             android.view.View focused = getCurrentFocus();
             if (focused != null) focused.clearFocus();
         });
@@ -5798,16 +5810,21 @@ public final class EditorActivity extends Activity {
     }
 
     /** The height the tab bar and the navigation bar take at the bottom of the screen. */
-    private int bottomInset() {
-        int nav = 0;
+    /** Just the navigation bar, which the sheet has to clear as well as the tool row. */
+    private int systemNavInset() {
         try {
             if (android.os.Build.VERSION.SDK_INT >= 23) {
                 android.view.WindowInsets insets = getWindow().getDecorView().getRootWindowInsets();
-                if (insets != null) nav = insets.getStableInsetBottom();
+                if (insets != null) return insets.getStableInsetBottom();
             }
         } catch (Throwable ignored) {
         }
-        return dp(96) + nav;
+        return 0;
+    }
+
+    /** The tool row and the navigation bar together. */
+    private int bottomInset() {
+        return dp(96) + systemNavInset();
     }
 
     private void playFirst() {
