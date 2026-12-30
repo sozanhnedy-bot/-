@@ -3,44 +3,71 @@ Success
 --- exports before the conversation ---
 none
 --- open the chat ---
-Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity (has extras) }
-
-Exception occurred while executing 'start':
-java.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity (has extras) } from null (pid=3565, uid=2000) not exported from uid 10192
-	at com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1136)
-	at com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1069)
-	at com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:742)
-	at com.android.server.wm.ActivityTaskManagerService.startActivityAndWait(ActivityTaskManagerService.java:1548)
-	at com.android.server.am.ActivityManagerService.startActivityAndWait(ActivityManagerService.java:3257)
-	at com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:719)
-	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:233)
-	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
-	at android.os.ShellCommand.exec(ShellCommand.java:38)
-	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:9697)
-	at android.os.Binder.shellCommand(Binder.java:1068)
-	at android.os.Binder.onTransact(Binder.java:888)
-	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5267)
-	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
-	at android.os.Binder.execTransactInternal(Binder.java:1344)
-	at android.os.Binder.execTransact(Binder.java:1275)
-am start reported a non-zero status
-captured shot-chat-thread-0-open.png on attempt 1 (1378908 bytes)
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 5618
+WaitTime: 5725
+Complete
+captured shot-chat-thread-0-open.png on attempt 1 (81537 bytes)
 --- he types: عايز حاجة عن البحر
-captured shot-chat-thread-1-ordinary.png on attempt 1 (1378908 bytes)
+captured shot-chat-thread-1-ordinary.png on attempt 1 (123043 bytes)
 --- he types: خليها أقصر
-captured shot-chat-thread-2-followup.png on attempt 1 (1379314 bytes)
+captured shot-chat-thread-2-followup.png on attempt 1 (127557 bytes)
 --- he types: لأ مش كده، خليها عن البحر الأحمر
-captured shot-chat-thread-3-correction.png on attempt 1 (1379176 bytes)
+captured shot-chat-thread-3-correction.png on attempt 1 (135786 bytes)
 --- he types: طيب اعملها فيديو قصير
-captured shot-chat-thread-4-produce.png on attempt 1 (1379176 bytes)
+captured shot-chat-thread-4-produce.png on attempt 1 (241454 bytes)
 --- he types: عايز حاجة حلوة
-captured shot-chat-thread-5-question.png on attempt 1 (1378830 bytes)
+captured shot-chat-thread-5-question.png on attempt 1 (168140 bytes)
 --- what the app did with each line ---
+12-30 01:22:19.995  3551  3551 I WorldNewsEditor: harness chat line: عايز حاجة عن البحر
+12-30 01:22:21.025  3551  3551 I WorldNewsEditor: harness chat: عايز حاجة عن البحر
+12-30 01:22:21.025  3551  3551 I WorldNewsEditor: chat order: عايز حاجة عن البحر
+12-30 01:22:21.040  3551  3551 I WorldNewsEditor: order hint: chat text=عايز حاجة عن البحر
+12-30 01:22:27.891  3551  4615 I WorldNewsEditor: agent turn: 2 calls ignored - this is conversation, not an order
+12-30 01:22:29.358  3551  3551 I WorldNewsEditor: agent turn: calls=0 text=قصدك نعمل فيديو ولا سكريبت عن البحر؟
+12-30 01:22:29.362  3551  3551 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 01:22:42.478  3551  3551 I WorldNewsEditor: harness chat line: خليها أقصر
+12-30 01:22:43.443  3551  3551 I WorldNewsEditor: harness chat: خليها أقصر
+12-30 01:22:43.446  3551  3551 I WorldNewsEditor: chat order: خليها أقصر
+12-30 01:22:43.448  3551  3551 I WorldNewsEditor: order hint: chat text=خليها أقصر
+12-30 01:22:48.226  3551  4967 I WorldNewsEditor: agent turn: 1 calls ignored - this is conversation, not an order
+12-30 01:22:48.234  3551  3551 I WorldNewsEditor: agent turn: calls=0 text=تمام، فهمت إننا هنقصر كلامنا عن البحر، هبدأ أجهزه فوراً.
+12-30 01:22:48.235  3551  3551 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 01:23:08.781  3551  3551 I WorldNewsEditor: harness chat line: لأ مش كده، خليها عن البحر الأحمر
+12-30 01:23:09.812  3551  3551 I WorldNewsEditor: harness chat: لأ مش كده، خليها عن البحر الأحمر
+12-30 01:23:09.812  3551  3551 I WorldNewsEditor: chat order: لأ مش كده، خليها عن البحر الأحمر
+12-30 01:23:09.814  3551  3551 I WorldNewsEditor: order hint: chat text=لأ مش كده، خليها عن البحر الأحمر
+12-30 01:23:11.851  3551  5371 I WorldNewsEditor: agent turn: 5 calls ignored - this is conversation, not an order
+12-30 01:23:11.854  3551  3551 I WorldNewsEditor: agent turn: calls=0 text=تمام، فهمت، هعملك فيديو عن البحر الأحمر ودلوقتي بجهز السكريبت.
+12-30 01:23:11.854  3551  3551 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 01:23:31.026  3551  3551 I WorldNewsEditor: harness chat line: طيب اعملها فيديو قصير
+12-30 01:23:31.981  3551  3551 I WorldNewsEditor: harness chat: طيب اعملها فيديو قصير
+12-30 01:23:31.981  3551  3551 I WorldNewsEditor: chat order: طيب اعملها فيديو قصير
+12-30 01:23:31.983  3551  3551 I WorldNewsEditor: order hint: video text=طيب اعملها فيديو قصير
+12-30 01:23:36.512  3551  3551 I WorldNewsEditor: agent turn: calls=5 text=تمام، من عينيا، هبدأ أنفذ الفيديو القصير عن البحر الأحمر حالا.
+12-30 01:23:36.512  3551  3551 I WorldNewsEditor: agent call: load_skill task= videoTurn=true
+12-30 01:23:36.524  3551  3551 I WorldNewsEditor: agent call: writer task=اكتب سكريبت فيديو قصير عن البحر الأحمر بدون أرقام مخترعة videoTurn=true
+12-30 01:23:36.535  3551  3551 I WorldNewsEditor: agent call: artist task=جهّز صور مشاهد فيديو عن البحر الأحمر بأسلوب جذاب videoTurn=true
+12-30 01:23:36.541  3551  3551 I WorldNewsEditor: agent call: editor task=رتّب تايم لاين فيديو البحر الأحمر وظبط الكابشن والانتقالات videoTurn=true
+12-30 01:23:36.548  3551  3551 I WorldNewsEditor: agent call: render task=صدّر فيديو البحر الأحمر من المحرك videoTurn=true
+12-30 01:23:53.542  3551  3551 I WorldNewsEditor: harness chat line: عايز حاجة حلوة
+12-30 01:23:54.618  3551  3551 I WorldNewsEditor: harness chat: عايز حاجة حلوة
+12-30 01:23:54.618  3551  3551 I WorldNewsEditor: chat order: عايز حاجة حلوة
+12-30 01:23:54.620  3551  3551 I WorldNewsEditor: order hint: chat text=عايز حاجة حلوة
+12-30 01:23:55.838  3551  3551 I WorldNewsEditor: agent turn: calls=0 text=«عايز حاجة حلوة» مش طلب واضح لفيديو أو موضوع محدد. تقصد فيديو عن إيه بالظبط؟
+12-30 01:23:55.839  3551  3551 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
 --- the menu question must be gone ---
 the fixed menu question never appeared
 --- the conversation reached the model ---
-agent turns: 0
-::error::only 0 turns reached the desk, expected at least 4
+agent turns: 12
 --- the plain sentence still produced a file ---
-::error::the conversation produced no video file
-::error::the chat thread did not pass; the shots above are the evidence
+the export appeared: /sdcard/Movies/World News/world-news-1798593833848.mp4
+codec_name=h264
+width=1080
+height=1920
+duration=30.000000
+size=16881002
+the conversation understood him and still produced the file
