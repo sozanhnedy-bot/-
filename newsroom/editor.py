@@ -840,8 +840,10 @@ def check(queue: dict, item: dict) -> None:
                 target_stage=common.STAGE_WRITER)
 
     words = int(article.get("word_count") or common.word_count(article.get("text") or ""))
-    if words < MIN_WORDS:
-        raise common.Rejection(f"طول المقال {words} كلمة وأقل من {MIN_WORDS}، فرجع للكاتب.",
+    # نفس حد الكاتب بالظبط: ٤٥٠، و٤٠٠ لو مصادر الخبر أقل من ٣ (قرار ٣٠ ديسمبر).
+    floor = writer.min_article_words(topic)
+    if words < floor:
+        raise common.Rejection(f"طول المقال {words} كلمة وأقل من {floor}، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
     if words > MAX_WORDS:
         raise common.Rejection(f"طول المقال {words} كلمة وأكثر من {MAX_WORDS}، فرجع للكاتب.",

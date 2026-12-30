@@ -51,6 +51,24 @@ def label_conflict(title: str, label: str) -> bool:
     return str(label) in NON_POLITICAL_LABELS and title_is_political(title)
 MIN_WORDS = 450
 MAX_WORDS = 1000
+# الخبر الرفيع حدّه ٤٠٠ كلمة: قرار ٣٠ ديسمبر. البند اللي مصادره أقل من ٣ بيتضخّم بكلام
+# مكرر عشان يوصل ٤٥٠ (NR-20261230-0015: ٢٧٤ → أقسام مكررة → ٤٤١ كلمة)، والكلام
+# المكرر أسوأ من مقال أقصر. الأخبار اللي عليها ٣ مصادر أو أكتر تفضل على ٤٥٠.
+THIN_SOURCES_FLOOR = 400
+THIN_SOURCES_COUNT = 3
+
+
+def min_article_words(topic: dict | None = None) -> int:
+    """الحد الأدنى لطول المقال: ٤٥٠، و٤٠٠ لو الخبر معروف بمصادر أقل من ٣.
+
+    من غير topic (نداء قديم أو بند مش معروف مصادره) الحد يفضل ٤٥٠: الاستثناء
+    بيتطبق على خبر إحنا عارفين إنه رفيع، مش على أي نداء ناقص السياق.
+    """
+    if not topic:
+        return MIN_WORDS
+    sources = [source for source in (topic.get("sources") or [])
+               if isinstance(source, dict) and source.get("url")]
+    return THIN_SOURCES_FLOOR if len(sources) < THIN_SOURCES_COUNT else MIN_WORDS
 # سقف نسبة المادة: المقال مايقلّش عن ٢٥٪ من كلمة مادة المصادر. المقاس على مقالات
 # ٢٩ ديسمبر: ٣٤٣–٥١٩ كلمة من ٥٧٧–٣٢٨٨ كلمة مادة، يعني ١٤–٦٤٪. النسبة دي بتمنع
 # إن مادة ٢٥٠٠ كلمة تطلع منها ٣٥٦ كلمة وتنشر كخبر رقيق.
@@ -429,14 +447,17 @@ def headline_echo(text: str, title: str) -> float:
     return echoed / len(sentences)
 
 
-def required_article_words(material_words: int) -> int:
+def required_article_words(material_words: int, topic: dict | None = None) -> int:
     """الحد المطلوب للمقال: ٤٥٠ كلمة دايمًا، مهما كانت المادة.
 
     القرار (٣٠ ديسمبر): كان ٢٥٪ من المادة بسقف ٥٥٠، والبند NR-20261230-0009 مادته
     ٢٢٩٣ كلمة خام طلب ٥٥٠ والكاتب جاب ٥١٢ — يعني كل ما المادة تتحسن البند يصعب.
     الطول بقى ثابت، والمادة بتتحاكم لوحدها في check_material_ratio.
+
+    الاستثناء (قرار ٣٠ ديسمبر): الخبر اللي مصادره أقل من ٣ حدّه ٤٠٠، لأن ضغط بند
+    مصادره مصدرين على ٤٥٠ بيخرّجه حشو مكرر ترفضه بوابة التكرار.
     """
-    return MIN_WORDS
+    return min_article_words(topic)
 
 
 def check_material_ratio(words: int, material_words: int) -> None:
@@ -485,7 +506,7 @@ def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: di
             why["reason"] = "مفيش حقائق في الورقة"
         return None
     # الهدف ٤٥٠ زي الحد نفسه، مش ٥٥٠: تمديد لبند مستحيل الطول هو اللي عمل ٥ محاولات على بند واحد.
-    prompt = EXTEND_PROMPT.format(target=MIN_WORDS,
+    prompt = EXTEND_PROMPT.format(target=min_article_words(item.get("topic")),
                                   headings=" · ".join(REQUIRED_HEADINGS),
                                   facts="\n".join(f"- {fact}" for fact in facts),
                                   html=str(payload.get("html") or ""))
@@ -720,8 +741,9 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
             "اللي فاضل: «" + "»، «".join(split[:3]) + "».",
             target_stage=common.STAGE_WRITER)
     words = common.word_count(re.sub(r"(?s)<[^>]+>", " ", html))
-    if words < MIN_WORDS:
-        raise common.RobotError(f"المقال {words} كلمة وأقل من الحد {MIN_WORDS}، فرجع للكاتب.",
+    floor = min_article_words(topic)
+    if words < floor:
+        raise common.RobotError(f"المقال {words} كلمة وأقل من الحد {floor}، فرجع للكاتب.",
                                 target_stage=common.STAGE_WRITER)
     if words > MAX_WORDS:
         raise common.RobotError(f"المقال {words} كلمة وأطول من الحد {MAX_WORDS}، فرجع للكاتب.",
@@ -987,8 +1009,7 @@ SECTION_PLAN = (
     # نفس محتوى «الحقائق» و«الخلفية»، فكل مقال بيطلع بمقدمة بتلخّص اللي بعدها وفحص
     # تكرار الأقسام بيرفضه (0015: المقدمة×الخلفية ثم المقدمة×الحقائق). البريف بقى
     # زاوية تفتح الخبر مش ملخص ليه.
-    ("", "المقدمة: جملة أو جملتين تفتح الخبر من الزاوية اللي تهم القارئ، من غير رقم أو اسم "
-         "أو تفصيل موجود في الأقسام التانية."),
+    ("", "المقدمة: جملة أو جملتين تفتح الخبر بأهم ما فيه — مين/إيه اللي حصل — من غير ما تعيد شرح التفاصيل اللي في الأقسام التانية."),
     ("الحقائق", "الحقائق الأساسية: الأرقام والأسماء والتفاصيل اللي في ورقة الحقائق."),
     ("الخلفية", "الخلفية: السياق اللي جاي منه الخبر حسب الورقة."),
     ("ليه يهمك", "ليه الخبر يفرق مع القارئ العادي، من غير أي معلومة جديدة."),
@@ -1412,7 +1433,7 @@ def handler(queue: dict, item: dict | None) -> None:
             common.log_run(queue, "writer", "digits",
                            "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.", item["request_id"])
             common.save_queue(queue)
-    required = required_article_words(source_words)
+    required = required_article_words(source_words, topic)
     article = None
     short_error = None
     min_headings = SECTION_MIN_HEADINGS if isinstance(payload, dict) and payload.get("sections") else None
@@ -1424,7 +1445,10 @@ def handler(queue: dict, item: dict | None) -> None:
         short_error = exc
     if article is None or article["word_count"] < required:
         # ممر تمديد واحد بس، وبيشتغل على القصور في الطول (سواء حد ٤٥٠ أو حد النسبة).
-        before = article["word_count"] if article else 0
+        # لما validate ترفض، article بيبقى None والعدد الحقيقي في نص الكاتب — «0 كلمة»
+        # في اللوج كانت بتضيّع وقت التشخيص (٣٠ ديسمبر: 441 و333 اتقروا صفر).
+        before = article["word_count"] if article else common.word_count(
+            common.strip_tags(str(payload.get("html") or "")) or str(payload.get("text") or ""))
         common.log_run(queue, "writer", "extend_try",
                        f"المقال {before} كلمة والمطلوب {required} — محاولة تمديد واحدة "
                        "من ورقة الحقائق.", item["request_id"])

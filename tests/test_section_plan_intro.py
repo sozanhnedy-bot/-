@@ -16,15 +16,18 @@ from newsroom import writer  # noqa: E402
 
 
 class IntroBriefTests(unittest.TestCase):
-    def test_the_intro_asks_for_an_angle_not_a_summary(self):
+    def test_the_intro_opens_with_the_lead_fact(self):
+        # النسخة الأولى منعت الرقم والاسم تمامًا، فالموديل مالوش مادة ورماها
+        # والمقال خسر المقدمة (٣٠ ديسمبر). المقدمة بتفتح بأهم ما في الخبر.
         brief = writer.SECTION_PLAN[0][1]
-        self.assertIn("جملة أو جملتين تفتح الخبر من الزاوية اللي تهم القارئ", brief)
-        self.assertIn("من غير رقم أو اسم أو تفصيل موجود في الأقسام التانية", brief)
+        self.assertIn("جملة أو جملتين تفتح الخبر بأهم ما فيه", brief)
+        self.assertIn("مين/إيه اللي حصل", brief)
+        self.assertIn("من غير ما تعيد شرح التفاصيل اللي في الأقسام التانية", brief)
 
-    def test_the_old_summary_instruction_is_gone(self):
+    def test_the_old_instructions_are_gone(self):
         brief = writer.SECTION_PLAN[0][1]
-        self.assertNotIn("إيه اللي حصل", brief)
-        self.assertNotIn("مين، ومتى", brief)
+        self.assertNotIn("من الزاوية اللي تهم القارئ", brief)
+        self.assertNotIn("٣ إلى ٤ جمل", brief)
 
     def test_the_plan_still_has_five_sections_with_the_required_headings(self):
         headings = [heading for heading, _ in writer.SECTION_PLAN]
