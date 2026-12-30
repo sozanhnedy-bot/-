@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:13:07Z",
+  "updated_at": "2026-12-30T18:13:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22,7 +22,7 @@
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
       "arabi21.com": 6,
-      "www.masrawy.com": 3,
+      "www.masrawy.com": 4,
       "darelhilal.com": 1,
       "www.alyaum.com": 1
     },
@@ -9400,14 +9400,14 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-30T18:13:07Z",
-      "state": "running",
+      "updated_at": "2026-12-30T18:13:44Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 5
+        "writer": 6
       },
-      "next_attempt_at": "2026-12-30T18:12:44Z",
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار نسبة 45% لعام 2028.)، «الحقائق» و«الخلفية» (تكرار مساحة المشروعات 46500 كيلومتر.)، «الحقائق» و«الخلفية» (تكرار مبادرة الربط مع اليونان.) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "next_attempt_at": "2026-12-30T18:15:44Z",
+      "last_error_ar": "المقال 316 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "الشركة القابضة لكهرباء مصر",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D9%85%D8%B9-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%87%D8%A7/7672946",
@@ -9660,16 +9660,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T18:13:44Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 316 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 6: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T18:13:07Z",
+      "started_at": "2026-12-30T18:13:10Z",
       "rejection": {
         "robot": "writer",
-        "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار نسبه # لعام # الحقايق و الخلفيه تكرا",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       },
       "gates": {
-        "length": 1,
+        "length": 2,
         "other": 1
       }
     },
@@ -10519,53 +10525,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T15:23:40Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
-      "at": "2026-12-30T15:23:46Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261230-0013: الرادار طلب خبرًا من ترند «مصطفى مدبولي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:10:00Z) من 2 مصادر.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T15:23:50Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-30T15:23:51Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T15:23:59Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T15:24:00Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T15:24:11Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0013"
-    },
     {
       "at": "2026-12-30T15:24:11Z",
       "robot": "writer",
@@ -11866,6 +11825,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:15Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:40Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، ليه يهمك",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:43Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 5 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:43Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:43Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 318 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:44Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى 450 كلمة دون تكرار أو حشو محظور.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:45Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0009 في 35 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
     }
   ]
