@@ -154,7 +154,8 @@ def image_kind(payload: bytes) -> str:
     return ""
 
 
-def commons_search_terms(title: str, category: str) -> str:
+def commons_search_terms(title: str, category: str,
+                         keywords: list[str] | None = None) -> str:
     """كلمات البحث في كومنز: كلمات العنوان العربي مش مفيدة هناك، فبنستخدم الإنجليزي منه.
 
     مفيش كلمة إنجليزية في العنوان = مفيش موضوع ندوّر بيه = **مفيش بحث ومفيش غلاف**.
@@ -162,6 +163,9 @@ def commons_search_terms(title: str, category: str) -> str:
     وكومنز كان بيرجّع صورة مكتب أخبار أو خريطة الوطن العربي تغطّي خبر رياضة أو اقتصاد.
     صورة مش الموضوع أسوأ من مفيش صورة، فالسقوط بقى للناشر من غير غلاف.
     """
+    words = [str(word).strip() for word in (keywords or []) if str(word).strip()]
+    if words:
+        return " ".join(words)[:120]
     ascii_words = " ".join(re.findall(r"[A-Za-z]{3,}", title or ""))[:120]
     return ascii_words
 
@@ -210,9 +214,10 @@ def pick_commons_image(payload: dict) -> dict | None:
     return None
 
 
-def find_commons_image(title: str, category: str) -> dict | None:
+def find_commons_image(title: str, category: str,
+                       keywords: list[str] | None = None) -> dict | None:
     """صورة مرخّصة موثّقة من ويكيميديا كومنز — أول خيار في الترتيب."""
-    terms = commons_search_terms(title, category)
+    terms = commons_search_terms(title, category, keywords)
     if not terms:
         print("[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف",
               flush=True)
@@ -531,7 +536,8 @@ def draw_local_fallback(prompt: str, seed: int) -> tuple[bytes, str]:
 
 def draw(prompt: str, seed: int, title: str = "", category: str = "",
          sources: list[dict] | None = None,
-         allow_source: bool = False) -> tuple[bytes, str, dict]:
+         allow_source: bool = False,
+         keywords: list[str] | None = None) -> tuple[bytes, str, dict]:
     """الترتيب: كومنز (مرخّصة) → كارت عنوان من تصميمنا → صورة المصدر باستثناء موافَق عليه.
 
     صورة الناشر مش ترخيص: الكريديت مش بيحوّل صورة وكالة لصورة مسموحة، ومراجع
@@ -547,7 +553,7 @@ def draw(prompt: str, seed: int, title: str = "", category: str = "",
             print(f"[illustrator] صورة الخبر من {meta.get('source_name')} "
                   f"({meta.get('width') or '؟'}px)", flush=True)
             return payload, "jpg", meta
-    candidate = find_commons_image(title or prompt, category)
+    candidate = find_commons_image(title or prompt, category, keywords)
     if candidate:
         downloaded = download_commons(candidate)
         if downloaded:
@@ -589,7 +595,8 @@ def handler(queue: dict, item: dict | None) -> None:
             + attempt * 7919) % 1000000
     payload, kind, meta = draw(prompt, seed, article["title"], topic.get("category"),
                                sources=topic.get("sources") or [],
-                               allow_source=bool(item.get("approved_source_image")))
+                               allow_source=bool(item.get("approved_source_image")),
+                               keywords=article.get("keywords_en") or [])
     try:
         payload = tidy_image(payload)
         kind = "jpg"

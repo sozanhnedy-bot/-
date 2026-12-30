@@ -129,7 +129,9 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من ورقة ال
 7. لو الطول كافي، أعد JSON بالمفاتيح التالية حصرًا:
    title (نص)، labels (قائمة بعنصر واحد من القائمة أعلاه)، html (فقرات HTML بصيغة
    <p dir="rtl"> و<h2 dir="rtl">)، text (نفس النص بدون وسوم)، sources (قائمة كائنات
-   فيها name و url لكل مصدر استخدمته).
+   فيها name و url لكل مصدر استخدمته)، keywords_en (٣ إلى ٥ كلمات إنجليزي للموضوع:
+   الشخص والمكان والحدث — «Saudi Arabia»، «Riyadh»، «Houthi missile» — مش ترجمة
+   حرفية للعنوان ومش كلمة عامة زي «news»).
 
 {editor_note}
 {sources}
@@ -504,6 +506,35 @@ def check_padding(title: str, text: str) -> None:
             target_stage=common.STAGE_WRITER)
 
 
+KEYWORDS_EN_MAX = 5
+EN_KEYWORD_RE = re.compile(r"^[A-Za-z][A-Za-z \-'.]{1,40}$")
+
+
+def english_keywords(payload: dict) -> list[str]:
+    """كلمات إنجليزي للموضوع، بيسأل بيها الرسّام في كومنز بدل عنوان عربي.
+
+    الحادثة (٣٠ ديسمبر): الرسّام كان بيدوّر بكلمة «newsroom» لما العنوان عربي بحت،
+    فجاب مكتب أخبار تلفزيون إسرائيلي لخبر عن الدفاع المدني السعودي — صورة حقيقية
+    حديثة لموضوع غلط. مفيش كلمة عامة بديلة: قائمة فاضية = الخبر بينشر من غير غلاف.
+    """
+    raw = payload.get("keywords_en")
+    if isinstance(raw, str):
+        raw = re.split(r"[,،;؛\n]", raw)
+    if not isinstance(raw, (list, tuple)):
+        return []
+    words: list[str] = []
+    for entry in raw:
+        text = " ".join(str(entry or "").split())
+        if not EN_KEYWORD_RE.match(text):
+            continue
+        if text.lower() in {word.lower() for word in words}:
+            continue
+        words.append(text)
+        if len(words) >= KEYWORDS_EN_MAX:
+            break
+    return words
+
+
 def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dict:
     title = " ".join(str(payload.get("title") or "").split())
     if not 15 <= len(title) <= 160:
@@ -593,6 +624,7 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
         "text": text,
         "labels": labels[:2],
         "sources": named,
+        "keywords_en": english_keywords(payload),
         "word_count": words,
         "prepared_at": common.iso(),
     }
@@ -806,7 +838,8 @@ TITLE_PROMPT = """اكتب عنوان تقرير خبري عربي من ورقة
 ورقة الحقائق:
 {facts}
 
-أعد JSON بالمفاتيح: title (نص)، labels (قائمة بعنصر واحد)."""
+أعد JSON بالمفاتيح: title (نص)، labels (قائمة بعنصر واحد)، keywords_en (٣ إلى ٥ كلمات
+إنجليزي للموضوع: الشخص والمكان والحدث، مش كلمة عامة زي «news»)."""
 
 
 def write_section(client, model: str, facts_block: str, brief: str, queue: dict,
@@ -834,7 +867,7 @@ def write_section(client, model: str, facts_block: str, brief: str, queue: dict,
 
 
 def write_title(client, model: str, facts_block: str, topic: dict, queue: dict,
-                item: dict) -> tuple[str, list[str]]:
+                item: dict) -> tuple[str, list[str], list[str]]:
     """عنوان وليبل من الورقة. لو فشل، نرجع لعنوان الموضوع نفسه."""
     fallback = " ".join(str((topic.get("sources") or [{}])[0].get("summary")
                             or topic.get("title") or "").split())
@@ -849,6 +882,7 @@ def write_title(client, model: str, facts_block: str, topic: dict, queue: dict,
     except Exception:  # noqa: BLE001 - العنوان مساعد
         reply = None
     title = str((reply or {}).get("title") or "").strip() or fallback
+    keywords = english_keywords(reply or {})
     chosen = [label for label in ((reply or {}).get("labels") or []) if label in LABELS]
     if chosen:
         labels = chosen[:1]
@@ -856,7 +890,7 @@ def write_title(client, model: str, facts_block: str, topic: dict, queue: dict,
         from_category = category_label(topic)
         if from_category:
             labels = [from_category]
-    return title[:160], labels
+    return title[:160], labels, keywords
 
 
 def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
@@ -880,10 +914,11 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
     if not parts:
         return None
     html = "\n".join(parts)
-    title, labels = write_title(client, model, facts_block, topic, queue, item)
+    title, labels, keywords = write_title(client, model, facts_block, topic, queue, item)
     return {
         "title": title,
         "labels": labels,
+        "keywords_en": keywords,
         "html": html,
         "text": common.strip_tags(html),
         "sources": [{"name": source["name"], "url": source["url"]}
@@ -1169,7 +1204,7 @@ def drop_if_duplicate(queue: dict, item: dict) -> bool:
     duplicate = duplicate_on_blog(str(topic.get("title") or ""), blog_recent_titles())
     if not duplicate:
         return False
-    reason = (f"القصة منشورة على المدونة بالفعل: «{duplicate[0][:90]}» — "
+    reason = (f"القصة منشورة على المدونة بالفعل: «{duplicate[0]}» — "
               f"{duplicate[1] or 'بلا رابط'} — فالبند اترمى قبل الكتابة بدل ما ننشر "
               "قصة مكررة.")
     common.drop_item(queue, item, "writer", reason)

@@ -5,6 +5,7 @@
 """
 from __future__ import annotations
 
+import difflib
 import html as html_lib
 import json
 import os
@@ -18,6 +19,11 @@ import urllib.request
 from datetime import datetime, timezone
 
 from . import common
+
+# فحص التكرار قبل النشر: المدونة الحية نفسها هي المرجع، مش الطابور.
+BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=25"
+DUP_CHECK_POSTS = 25
+SIMILAR_TITLE = 0.9
 
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
@@ -410,6 +416,108 @@ def recent_posts(creds: dict, token: str, limit: int = 100) -> list[dict]:
     return [post for post in items if isinstance(post, dict)]
 
 
+def normalize_source_url(url: object) -> str:
+    """رابط مصدر للمقارنة: من غير بروتوكول وwww وquery وfragment وشرطة أخيرة."""
+    text = str(url or "").strip().lower()
+    if not text:
+        return ""
+    text = re.sub(r"^https?://", "", text)
+    text = re.sub(r"^www\.", "", text)
+    text = text.split("#")[0].split("?")[0]
+    return text.rstrip("/")
+
+
+def published_source_urls() -> set[str]:
+    """روابط المصادر اللي نشرناها قبل كده من data/blogger-api-state.json."""
+    try:
+        state = json.loads(BLOGGER_STATE.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد، وفشله ما يمنعش النشر
+        print(f"[publisher] قراءة سجل النشر فشلت ({type(exc).__name__}) — هنشر عادي", flush=True)
+        return set()
+    if not isinstance(state, dict):
+        return set()
+    urls: set[str] = set()
+    for entry in state.get("published") or []:
+        if not isinstance(entry, dict):
+            continue
+        for raw in [entry.get("primary_url")] + list(entry.get("source_urls") or []):
+            normalized = normalize_source_url(raw)
+            if normalized:
+                urls.add(normalized)
+    return urls
+
+
+def item_source_urls(item: dict) -> list[str]:
+    """روابط المصادر في البند: الأساسي وكل مصدر في القائمة."""
+    topic = item.get("topic") or {}
+    raw = [topic.get("primary_url")]
+    raw += [source.get("url") for source in (topic.get("sources") or [])
+            if isinstance(source, dict)]
+    urls: list[str] = []
+    for url in raw:
+        normalized = normalize_source_url(url)
+        if normalized and normalized not in urls:
+            urls.append(normalized)
+    return urls
+
+
+def duplicate_source(item: dict, published: set[str]) -> str | None:
+    """أول رابط مصدر في البند اتنشر قبل كده (نفس المادة من نفس الوكالة)."""
+    if not published:
+        return None
+    for url in item_source_urls(item):
+        if url in published:
+            return url
+    return None
+
+
+def live_blog_titles(limit: int = DUP_CHECK_POSTS) -> list[tuple[str, str]]:
+    """آخر عناوين المدونة الحية (عنوان، رابط). فشل القراءة بيرجّع فاضي — الفحص بيفشل مفتوح."""
+    try:
+        request = urllib.request.Request(BLOG_FEED, headers={"User-Agent": common.USER_AGENT})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8", "replace"))
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد، وفشله ما يمنعش النشر
+        print(f"[publisher] قراءة فيد المدونة فشلت ({type(exc).__name__}) — هنشر عادي", flush=True)
+        return []
+    posts: list[tuple[str, str]] = []
+    for entry in ((payload.get("feed") or {}).get("entry") or [])[:limit]:
+        if not isinstance(entry, dict):
+            continue
+        title = str((entry.get("title") or {}).get("$t") or "").strip()
+        url = ""
+        for link in entry.get("link") or []:
+            if isinstance(link, dict) and link.get("rel") == "alternate":
+                url = str(link.get("href") or "")
+        if title:
+            posts.append((title, url))
+    return posts
+
+
+def near_duplicate_on_blog(title: str,
+                           posts: list[tuple[str, str]]) -> tuple[str, str, float] | None:
+    """نفس القصة بصياغة تانية على المدونة: (العنوان، الرابط، نسبة التشابه).
+
+    المقارنة بعد normalize_ar (همزات وحركات وعلامات ترقيم)، وبعدها تشابه حروف —
+    لأن اللي بيحصل بين سلسلتين هو نفس العنوان بكلمة متكتبة غير («أميركي»/«امريكي»)
+    أو فاصلة اتحركت، وده لازم يتوقف برضه.
+    """
+    wanted = common.normalize_ar(title)
+    if not wanted:
+        return None
+    best: tuple[str, str, float] | None = None
+    for post_title, url in posts:
+        normalized = common.normalize_ar(post_title)
+        if not normalized:
+            continue
+        if normalized == wanted:
+            return (post_title, url, 1.0)
+        ratio = difflib.SequenceMatcher(None, wanted, normalized).ratio()
+        if ratio >= SIMILAR_TITLE and (best is None or ratio > best[2]):
+            best = (post_title, url, ratio)
+    return best
+
+
 def find_existing_post(creds: dict, token: str, title: str, item: dict | None = None) -> dict | None:
     """البوست ممكن يكون اتنشر فعلًا قبل ما دفعة الطابور تفشل، فالطابور يفضل فاكره معلّق.
 
@@ -518,6 +626,40 @@ def handler(queue: dict, item: dict | None) -> None:
     if existing:
         mark_already_published(queue, item, article, image, existing)
         return
+    # فحص المصدر نفسه: نفس مادة الوكالة اتنشرت قبل كده، حتى لو العنوان اتغيّر تمامًا.
+    # ده اللي بيمسك نفس الخبر من وكالة تانية بعنوان مالوش كلمة مشتركة مع الأول.
+    repeated = duplicate_source(item, published_source_urls())
+    if repeated:
+        reason = (f"مصدر الخبر اتنشر قبل كده: {repeated} — البند اترمى قبل النشر "
+                  "بدل ما ينشر نفس المادة مرتين.")
+        common.drop_item(queue, item, "publisher", reason)
+        common.save_queue(queue)
+        common.log_run(queue, "publisher", "duplicate_source", reason, item["request_id"])
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {item['request_id']} لتكرار المصدر")
+        print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                          "reason": reason}, ensure_ascii=False), flush=True)
+        return
+    # فحص التكرار قبل بناء طلب النشر: المدونة الحية ممكن يكون فيها نفس القصة بصياغة
+    # تانية، من سلسلة تانية. من غير الفحص ده الكاتب يعدّي والناشر ينشرها جنب أختها.
+    near = near_duplicate_on_blog(str(article.get("title") or ""), live_blog_titles())
+    if near:
+        post_title, post_url, ratio = near
+        if ratio >= 1.0 and post_url:
+            mark_already_published(queue, item, article, image,
+                                   {"url": post_url, "title": post_title})
+            return
+        reason = (f"القصة قريبة من بوست منشور على المدونة: «{post_title}» — "
+                  f"{post_url or 'بلا رابط'} — تشابه {ratio:.2f} — فالبند اترمى قبل النشر "
+                  "بدل ما ينشر نسخة تانية.")
+        common.drop_item(queue, item, "publisher", reason)
+        common.save_queue(queue)
+        common.log_run(queue, "publisher", "duplicate_blog", reason, item["request_id"])
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {item['request_id']} لتكرار على المدونة")
+        print(json.dumps({"request_id": item["request_id"], "dropped": True,
+                          "reason": reason}, ensure_ascii=False), flush=True)
+        return
     payload = {
         "title": article["title"],
         "content": content_without_cover(article) if card else build_content(article, image),
@@ -578,6 +720,7 @@ def handler(queue: dict, item: dict | None) -> None:
         "title": article["title"],
         "labels": payload["labels"],
         "primary_url": (item.get("topic") or {}).get("primary_url"),
+        "source_urls": item_source_urls(item),
         "published_at": published_at,
         "prepared_at": article.get("prepared_at"),
         "image_path": image.get("path"),

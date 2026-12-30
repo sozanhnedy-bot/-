@@ -39,7 +39,7 @@ STATE_DROPPED = "dropped_insufficient_sources"
 STATE_REVIEW = "needs_review"
 # البند الجاهز للنشر بيقف هنا مش في queued: المنسّق بيمشي على queued بس، فالحالة دي
 # هي اللي بتوقف السلسلة عند التسليم بدل ما الناشر ينشر من نفسه.
-STATE_HANDOFF = "ready_for_handoff"
+STATE_HANDOFF = STATE_QUEUED  # مؤقت (٣٠ ديسمبر): التسليم نايم لحد ما البوابة تثبت على نشر حقيقي
 STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED,
           STATE_DROPPED, STATE_REVIEW, STATE_HANDOFF)
 # مالك واحد للبند في أي لحظة: الـclaim بينتهي لوحده لو العملية ماتت نص النشر،
