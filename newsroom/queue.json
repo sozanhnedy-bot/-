@@ -9743,13 +9743,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:09:01Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0001 في 38 ثانية (كود 1).",
-      "request_id": "NR-20261230-0001"
-    },
-    {
       "at": "2026-12-30T07:09:03Z",
       "robot": "writer",
       "status": "step_start",
@@ -11115,6 +11108,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2026-12-30T12:23:49Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
