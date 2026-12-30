@@ -9934,13 +9934,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:10:58Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0005 (المرحلة writer).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T07:11:01Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -11291,6 +11284,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 0 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2026-12-30T14:01:59Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
