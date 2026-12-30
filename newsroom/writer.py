@@ -1171,18 +1171,50 @@ def split_long_paragraphs(html: str, minimum: int = 4) -> str:
     return head + body + tail
 
 
+def allocate_facts(facts: list[str], sections: int) -> list[list[str]]:
+    """يوزّع الحقائق على الأقسام بالتناوب: كل حقيقة تتحسب مرة واحدة بس.
+
+    القرار (٣٠ ديسمبر): بعد ما المتن رجع للكاتب، الأقسام بقت تكرر نفس المعلومة
+    (0013: «الحقائق» و«الخلفية» قالوا اجتماع الحكومة والعلمين والبحرين). التوزيع
+    بيخلّي كل قسم مسنود بحقائق مش مستخدمة، ومفيش قسم يشرح اللي قبله.
+    """
+    if sections <= 0:
+        return []
+    shares: list[list[str]] = [[] for _ in range(sections)]
+    for index, fact in enumerate(facts):
+        shares[index % sections].append(fact)
+    return shares
+
+
+SECTION_SHARE_NOTE = ("\nقواعد التوزيع: اكتب حقائق القسم ده بس، وممنوع تعيد أو تشرح أي "
+                      "معلومة اتقالت في قسم قبله — لا بنفس الكلمات ولا بإعادة صياغة.")
+
+
 def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
                       item: dict, body: str = "") -> dict | None:
     """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ."""
-    facts_block = writing_sources(fact_sheet, topic.get("sources") or [], body)
+    facts = [str(fact) for fact in fact_sheet.get("facts") or []]
+    shares = allocate_facts(facts, len(SECTION_PLAN))
+    used: list[str] = []
     parts = []
     dropped = []
-    for heading, brief in SECTION_PLAN:
+    for index, (heading, brief) in enumerate(SECTION_PLAN):
+        share = shares[index]
+        sheet = dict(fact_sheet)
+        sheet["facts"] = share
+        if index:
+            # الاقتباسات بتتحط في أول قسم بس، عشان ما تتكررش في كل قسم.
+            sheet["quotes"] = []
+        facts_block = writing_sources(sheet, topic.get("sources") or [], body) + SECTION_SHARE_NOTE
+        if used:
+            facts_block += ("\n\nمعلومات اتقالت في أقسام سابقة — ممنوع تعيدها أو تشرحها:\n"
+                            + "\n".join(f"- {fact}" for fact in used[-14:]))
         body = write_section(client, model, facts_block, brief, queue, item)
         if body is None:
             # القسم اللي مش مسنود بحقائق بيتشال، مش يتمطّ — والمجموع هو اللي بيحكم.
             dropped.append(heading or "المقدمة")
             continue
+        used.extend(share)
         body = ensure_paragraphs(body)
         parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body}' if heading else body)
     if dropped:
