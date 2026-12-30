@@ -1,0 +1,221 @@
+name: Video gate, archive topic and titles
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src9.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Write the gate and patch the editor and the capture script
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          GATE_B64 = 'cGFja2FnZSBjb20udGhyZWFkc2RvY3VtZW50YXJ5bmV3cy5hcHA7CgovKioKICogQSBwaWN0dXJlIHdpdGggYSBtYXJrIG9uIGl0IGNhbm5vdCBnbyBpbiBhIHZpZGVvLgogKgogKiBBIHN0b2NrIGFnZW5jeSdzIHN0YW1wLCBhIGxvZ28gb3IgYSBVUkwgYnVybmVkIGludG8gYSBjb3JuZXIgaXMgYSBsaWNlbnNpbmcgcHJvYmxlbSwgbm90IGEgdGFzdGUKICogcHJvYmxlbSwgYW5kIGl0IGlzIHdvcnNlIHRoYW4gYSB3cm9uZyBzdWJqZWN0OiBhIHdyb25nIHN1YmplY3QgaXMgY2F1Z2h0IGJ5IHRoZSBzY2VuZSdzIHdvcmRzLAogKiB3aGlsZSBhIHdhdGVybWFyayBzaGlwcyBzaWxlbnRseSBpbiBhIHB1Ymxpc2hlZCBmaWxlLiBUaGUgZm91ciBjb3JuZXJzIGFyZSBjaGVja2VkLCBiZWNhdXNlIHRoYXQKICogaXMgd2hlcmUgdGhvc2UgbWFya3Mgc2l0LCBhbmQgYSBwaWN0dXJlIHRoYXQgbG9va3MgbWFya2VkIGlzIGRyb3BwZWQgZm9yIGEgZHJhd24gY2FyZCBpbnN0ZWFkLgogKgogKiBUaGUgdGVzdCBpcyB0ZXh0LXNoYXBlZCwgbm90IGNvbG91ci1zaGFwZWQ6IGEgbWFyayBpcyBhIHJ1biBvZiBzbWFsbCBzdHJva2VzIG9mIHRoZSBzYW1lIGhlaWdodCwKICogc2l0dGluZyBvbiBvbmUgbGluZSwgc3Bhbm5pbmcgYSBnb29kIHBhcnQgb2YgdGhlIGNvcm5lci4gQ29yYWwsIHdhdGVyIGFuZCBzYW5kIGhhdmUgdGV4dHVyZQogKiBldmVyeXdoZXJlIGJ1dCByYXJlbHkgcHJvZHVjZSB0aGF0LgogKi8KcHVibGljIGZpbmFsIGNsYXNzIFBpY3R1cmVHYXRlIHsKCiAgICAvKiogQSBjb3JuZXIgaXMgdGhpcyBzaGFyZSBvZiB0aGUgcGljdHVyZSdzIHdpZHRoLiAqLwogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgZG91YmxlIEJPWF9XID0gMC4zNDsKICAgIC8qKiBBbmQgdGhpcyBzaGFyZSBvZiBpdHMgaGVpZ2h0LiAqLwogICAgcHJpdmF0ZSBzdGF0aWMgZmluYWwgZG91YmxlIEJPWF9IID0gMC4xNjsKCiAgICBwcml2YXRlIFBpY3R1cmVHYXRlKCkgewogICAgfQoKICAgIC8qKgogICAgICogVHJ1ZSB3aGVuIGEgY29ybmVyIG9mIHRoZSBwaWN0dXJlIGNhcnJpZXMgYSB0ZXh0LXNoYXBlZCBtYXJrLgogICAgICoKICAgICAqIEBwYXJhbSBhcmdiIHBpeGVscywgb25lIGludCBwZXIgcGl4ZWwsIEFSR0IgYXMgQW5kcm9pZCBzdG9yZXMgdGhlbQogICAgICovCiAgICBwdWJsaWMgc3RhdGljIGJvb2xlYW4gbWFya2VkKGludFtdIGFyZ2IsIGludCB3aWR0aCwgaW50IGhlaWdodCkgewogICAgICAgIGlmIChhcmdiID09IG51bGwgfHwgd2lkdGggPCA2NCB8fCBoZWlnaHQgPCA2NCB8fCBhcmdiLmxlbmd0aCA8IHdpZHRoICogaGVpZ2h0KSByZXR1cm4gZmFsc2U7CiAgICAgICAgaW50IGJ3ID0gTWF0aC5tYXgoMjQsIChpbnQpICh3aWR0aCAqIEJPWF9XKSk7CiAgICAgICAgaW50IGJoID0gTWF0aC5tYXgoMTYsIChpbnQpIChoZWlnaHQgKiBCT1hfSCkpOwogICAgICAgIGludFtdW10gY29ybmVycyA9IHt7MCwgMH0sIHt3aWR0aCAtIGJ3LCAwfSwgezAsIGhlaWdodCAtIGJofSwge3dpZHRoIC0gYncsIGhlaWdodCAtIGJofX07CiAgICAgICAgZm9yIChpbnRbXSBjb3JuZXIgOiBjb3JuZXJzKSB7CiAgICAgICAgICAgIGlmIChjb3JuZXJNYXJrZWQoYXJnYiwgd2lkdGgsIGNvcm5lclswXSwgY29ybmVyWzFdLCBidywgYmgpKSByZXR1cm4gdHJ1ZTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgfQoKICAgIC8qKiBPbmUgY29ybmVyOiBpcyB0aGVyZSBhIGxpbmUgb2YgZ2x5cGgtc2l6ZWQgc3Ryb2tlcyBhY3Jvc3MgaXQ/ICovCiAgICBzdGF0aWMgYm9vbGVhbiBjb3JuZXJNYXJrZWQoaW50W10gYXJnYiwgaW50IHN0cmlkZSwgaW50IHgwLCBpbnQgeTAsIGludCBidywgaW50IGJoKSB7CiAgICAgICAgaW50W10gbHVtID0gbmV3IGludFtidyAqIGJoXTsKICAgICAgICBpbnRbXSBoaXN0ID0gbmV3IGludFsyNTZdOwogICAgICAgIGZvciAoaW50IHkgPSAwOyB5IDwgYmg7IHkrKykgewogICAgICAgICAgICBpbnQgcm93ID0gKHkwICsgeSkgKiBzdHJpZGUgKyB4MDsKICAgICAgICAgICAgZm9yIChpbnQgeCA9IDA7IHggPCBidzsgeCsrKSB7CiAgICAgICAgICAgICAgICBpbnQgcCA9IGFyZ2Jbcm93ICsgeF07CiAgICAgICAgICAgICAgICBpbnQgciA9IChwID4+IDE2KSAmIDB4ZmY7CiAgICAgICAgICAgICAgICBpbnQgZyA9IChwID4+IDgpICYgMHhmZjsKICAgICAgICAgICAgICAgIGludCBiID0gcCAmIDB4ZmY7CiAgICAgICAgICAgICAgICBpbnQgdiA9IChyICogMjk5ICsgZyAqIDU4NyArIGIgKiAxMTQpIC8gMTAwMDsKICAgICAgICAgICAgICAgIGx1bVt5ICogYncgKyB4XSA9IHY7CiAgICAgICAgICAgICAgICBoaXN0W3ZdKys7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgaW50IGhhbGYgPSAoYncgKiBiaCkgLyAyOwogICAgICAgIGludCBhY2MgPSAwOwogICAgICAgIGludCBtZWRpYW4gPSAwOwogICAgICAgIGZvciAoaW50IHYgPSAwOyB2IDwgMjU2OyB2KyspIHsKICAgICAgICAgICAgYWNjICs9IGhpc3Rbdl07CiAgICAgICAgICAgIGlmIChhY2MgPj0gaGFsZikgewogICAgICAgICAgICAgICAgbWVkaWFuID0gdjsKICAgICAgICAgICAgICAgIGJyZWFrOwogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGZvciAoaW50IHNpZ24gPSAtMTsgc2lnbiA8PSAxOyBzaWduICs9IDIpIHsKICAgICAgICAgICAgYm9vbGVhbltdIG1hc2sgPSBuZXcgYm9vbGVhbltidyAqIGJoXTsKICAgICAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCBsdW0ubGVuZ3RoOyBpKyspIHsKICAgICAgICAgICAgICAgIG1hc2tbaV0gPSBzaWduIDwgMCA/IG1lZGlhbiAtIGx1bVtpXSA+IDQwIDogbHVtW2ldIC0gbWVkaWFuID4gNDA7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaW50IGluayA9IDA7CiAgICAgICAgICAgIGZvciAoYm9vbGVhbiBtIDogbWFzaykgaWYgKG0pIGluaysrOwogICAgICAgICAgICBkb3VibGUgaW5rRnJhY3Rpb24gPSAoZG91YmxlKSBpbmsgLyBtYXNrLmxlbmd0aDsKICAgICAgICAgICAgLy8gQSB3b3JkIGNvdmVycyBhIGxpdHRsZSBvZiB0aGUgY29ybmVyOyBhIHBpY3R1cmUgZnVsbCBvZiBjb250cmFzdCBjb3ZlcnMgYSBsb3QuCiAgICAgICAgICAgIGlmIChpbmtGcmFjdGlvbiA8IDAuMDA0IHx8IGlua0ZyYWN0aW9uID4gMC4xOCkgY29udGludWU7CiAgICAgICAgICAgIGlmIChsaW5lT2ZHbHlwaHMobWFzaywgYncsIGJoKSkgcmV0dXJuIHRydWU7CiAgICAgICAgfQogICAgICAgIHJldHVybiBmYWxzZTsKICAgIH0KCiAgICAvKiogQ29tcG9uZW50cyB0aGF0IGxvb2sgbGlrZSBsZXR0ZXJzIG9mIG9uZSB3b3JkOiBzYW1lIGhlaWdodCwgb25lIGxpbmUsIHdpZGUgYWNyb3NzLiAqLwogICAgcHJpdmF0ZSBzdGF0aWMgYm9vbGVhbiBsaW5lT2ZHbHlwaHMoYm9vbGVhbltdIG1hc2ssIGludCB3LCBpbnQgaCkgewogICAgICAgIGJvb2xlYW5bXSBzZWVuID0gbmV3IGJvb2xlYW5bbWFzay5sZW5ndGhdOwogICAgICAgIGludFtdIHN0YWNrID0gbmV3IGludFttYXNrLmxlbmd0aF07CiAgICAgICAgamF2YS51dGlsLkFycmF5TGlzdDxpbnRbXT4gYm94ZXMgPSBuZXcgamF2YS51dGlsLkFycmF5TGlzdDw+KCk7CiAgICAgICAgZm9yIChpbnQgc3RhcnQgPSAwOyBzdGFydCA8IG1hc2subGVuZ3RoOyBzdGFydCsrKSB7CiAgICAgICAgICAgIGlmICghbWFza1tzdGFydF0gfHwgc2VlbltzdGFydF0pIGNvbnRpbnVlOwogICAgICAgICAgICBpbnQgdG9wID0gc3RhY2subGVuZ3RoOwogICAgICAgICAgICBzdGFja1stLXRvcF0gPSBzdGFydDsKICAgICAgICAgICAgc2VlbltzdGFydF0gPSB0cnVlOwogICAgICAgICAgICBpbnQgbWluWCA9IHcsIG1heFggPSAtMSwgbWluWSA9IGgsIG1heFkgPSAtMSwgYXJlYSA9IDA7CiAgICAgICAgICAgIHdoaWxlICh0b3AgPCBzdGFjay5sZW5ndGgpIHsKICAgICAgICAgICAgICAgIGludCBwID0gc3RhY2tbdG9wKytdOwogICAgICAgICAgICAgICAgaW50IHggPSBwICUgdzsKICAgICAgICAgICAgICAgIGludCB5ID0gcCAvIHc7CiAgICAgICAgICAgICAgICBhcmVhKys7CiAgICAgICAgICAgICAgICBpZiAoeCA8IG1pblgpIG1pblggPSB4OwogICAgICAgICAgICAgICAgaWYgKHggPiBtYXhYKSBtYXhYID0geDsKICAgICAgICAgICAgICAgIGlmICh5IDwgbWluWSkgbWluWSA9IHk7CiAgICAgICAgICAgICAgICBpZiAoeSA+IG1heFkpIG1heFkgPSB5OwogICAgICAgICAgICAgICAgZm9yIChpbnQgZHkgPSAtMTsgZHkgPD0gMTsgZHkrKykgewogICAgICAgICAgICAgICAgICAgIGZvciAoaW50IGR4ID0gLTE7IGR4IDw9IDE7IGR4KyspIHsKICAgICAgICAgICAgICAgICAgICAgICAgaW50IG54ID0geCArIGR4OwogICAgICAgICAgICAgICAgICAgICAgICBpbnQgbnkgPSB5ICsgZHk7CiAgICAgICAgICAgICAgICAgICAgICAgIGlmIChueCA8IDAgfHwgbnkgPCAwIHx8IG54ID49IHcgfHwgbnkgPj0gaCkgY29udGludWU7CiAgICAgICAgICAgICAgICAgICAgICAgIGludCBxID0gbnkgKiB3ICsgbng7CiAgICAgICAgICAgICAgICAgICAgICAgIGlmIChtYXNrW3FdICYmICFzZWVuW3FdKSB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBzZWVuW3FdID0gdHJ1ZTsKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHN0YWNrWy0tdG9wXSA9IHE7CiAgICAgICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaW50IGN3ID0gbWF4WCAtIG1pblg7CiAgICAgICAgICAgIGludCBjaCA9IG1heFkgLSBtaW5ZOwogICAgICAgICAgICBpbnQgbWluV2lkdGggPSBNYXRoLm1heCgzLCAoaW50KSAoMC4wMTIgKiB3KSk7CiAgICAgICAgICAgIGlmIChjaCA+PSA2ICYmIGNoIDw9IDkwICYmIGN3ID49IG1pbldpZHRoICYmIGN3IDw9IDkwICYmIGFyZWEgPj0gNDAgJiYgYXJlYSA8PSA0MDAwKSB7CiAgICAgICAgICAgICAgICBib3hlcy5hZGQobmV3IGludFtde21pblgsIG1pblksIG1heFgsIG1heFksIGNofSk7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgaWYgKGJveGVzLnNpemUoKSA8IDMpIHJldHVybiBmYWxzZTsKICAgICAgICBpbnRbXSBoZWlnaHRzID0gbmV3IGludFtib3hlcy5zaXplKCldOwogICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgYm94ZXMuc2l6ZSgpOyBpKyspIGhlaWdodHNbaV0gPSBib3hlcy5nZXQoaSlbNF07CiAgICAgICAgamF2YS51dGlsLkFycmF5cy5zb3J0KGhlaWdodHMpOwogICAgICAgIGludCBtZWRIID0gaGVpZ2h0c1toZWlnaHRzLmxlbmd0aCAvIDJdOwogICAgICAgIGlmIChtZWRIIDwgMC4wOSAqIGggfHwgbWVkSCA+IDAuNDUgKiBoKSByZXR1cm4gZmFsc2U7CiAgICAgICAgamF2YS51dGlsLkFycmF5TGlzdDxpbnRbXT4gc2FtZSA9IG5ldyBqYXZhLnV0aWwuQXJyYXlMaXN0PD4oKTsKICAgICAgICBmb3IgKGludFtdIGJveCA6IGJveGVzKSB7CiAgICAgICAgICAgIGlmIChNYXRoLmFicyhib3hbNF0gLSBtZWRIKSA8PSBNYXRoLm1heCgyLCAoaW50KSAobWVkSCAqIDAuMzUpKSkgc2FtZS5hZGQoYm94KTsKICAgICAgICB9CiAgICAgICAgaWYgKHNhbWUuc2l6ZSgpIDwgMykgcmV0dXJuIGZhbHNlOwogICAgICAgIGludCBiYW5kID0gTWF0aC5tYXgoNiwgKGludCkgKG1lZEggKiAwLjgpKTsKICAgICAgICBpbnQgYmVzdCA9IDA7CiAgICAgICAgZm9yIChpbnRbXSBhIDogc2FtZSkgewogICAgICAgICAgICBpbnQgY291bnQgPSAwOwogICAgICAgICAgICBmb3IgKGludFtdIGIgOiBzYW1lKSB7CiAgICAgICAgICAgICAgICBpZiAoTWF0aC5hYnMoYVsxXSAtIGJbMV0pIDw9IGJhbmQpIGNvdW50Kys7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaWYgKGNvdW50ID4gYmVzdCkgYmVzdCA9IGNvdW50OwogICAgICAgIH0KICAgICAgICBpZiAoYmVzdCA8IDMpIHJldHVybiBmYWxzZTsKICAgICAgICBpbnQgbWluWCA9IHc7CiAgICAgICAgaW50IG1heFggPSAtMTsKICAgICAgICBmb3IgKGludFtdIGJveCA6IHNhbWUpIHsKICAgICAgICAgICAgaWYgKGJveFswXSA8IG1pblgpIG1pblggPSBib3hbMF07CiAgICAgICAgICAgIGlmIChib3hbMl0gPiBtYXhYKSBtYXhYID0gYm94WzJdOwogICAgICAgIH0KICAgICAgICByZXR1cm4gKG1heFggLSBtaW5YKSA+PSAwLjI1ICogdzsKICAgIH0KfQo='
+          TEST_B64 = 'cGFja2FnZSBjb20udGhyZWFkc2RvY3VtZW50YXJ5bmV3cy5hcHA7CgppbXBvcnQgc3RhdGljIG9yZy5qdW5pdC5Bc3NlcnQuYXNzZXJ0RmFsc2U7CmltcG9ydCBzdGF0aWMgb3JnLmp1bml0LkFzc2VydC5hc3NlcnRUcnVlOwoKaW1wb3J0IG9yZy5qdW5pdC5UZXN0OwoKLyoqIFRoZSBjb3JuZXIgZ2F0ZSwgb24gcGljdHVyZXMgbWFkZSBoZXJlOiBhIG1hcmsgaXMgcmVmdXNlZCwgcGxhaW4gdGV4dHVyZSBpcyBub3QuICovCnB1YmxpYyBjbGFzcyBQaWN0dXJlR2F0ZVRlc3QgewoKICAgIHByaXZhdGUgc3RhdGljIGludFtdIHBpY3R1cmUoaW50IHcsIGludCBoLCBpbnQgYmFzZSkgewogICAgICAgIGludFtdIHB4ID0gbmV3IGludFt3ICogaF07CiAgICAgICAgamF2YS51dGlsLkFycmF5cy5maWxsKHB4LCAweGZmMDAwMDAwIHwgKGJhc2UgPDwgMTYpIHwgKGJhc2UgPDwgOCkgfCBiYXNlKTsKICAgICAgICByZXR1cm4gcHg7CiAgICB9CgogICAgcHJpdmF0ZSBzdGF0aWMgdm9pZCBnbHlwaChpbnRbXSBweCwgaW50IHcsIGludCB4LCBpbnQgeSwgaW50IGd3LCBpbnQgZ2gsIGludCB0b25lKSB7CiAgICAgICAgZm9yIChpbnQgaiA9IDA7IGogPCBnaDsgaisrKSB7CiAgICAgICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgZ3c7IGkrKykgewogICAgICAgICAgICAgICAgcHhbKHkgKyBqKSAqIHcgKyAoeCArIGkpXSA9IDB4ZmYwMDAwMDAgfCAodG9uZSA8PCAxNikgfCAodG9uZSA8PCA4KSB8IHRvbmU7CiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgQFRlc3QKICAgIHB1YmxpYyB2b2lkIGFMaW5lT2ZMZXR0ZXJzSW5UaGVDb3JuZXJJc0FNYXJrKCkgewogICAgICAgIGludCB3ID0gODAwOwogICAgICAgIGludCBoID0gNjAwOwogICAgICAgIGludFtdIHB4ID0gcGljdHVyZSh3LCBoLCAxNTApOwogICAgICAgIC8vIEZvdXIgbGV0dGVycyBvZiB0aGUgc2FtZSBoZWlnaHQsIG9uIG9uZSBsaW5lLCBhY3Jvc3MgdGhlIHRvcC1yaWdodCBjb3JuZXIuCiAgICAgICAgZm9yIChpbnQgaSA9IDA7IGkgPCA0OyBpKyspIGdseXBoKHB4LCB3LCB3IC0gMTQwICsgaSAqIDI4LCAyMCwgMjAsIDI2LCA2MCk7CiAgICAgICAgYXNzZXJ0VHJ1ZShQaWN0dXJlR2F0ZS5tYXJrZWQocHgsIHcsIGgpKTsKICAgIH0KCiAgICBAVGVzdAogICAgcHVibGljIHZvaWQgcGxhaW5XYXRlcklzTm90QU1hcmsoKSB7CiAgICAgICAgaW50IHcgPSA4MDA7CiAgICAgICAgaW50IGggPSA2MDA7CiAgICAgICAgYXNzZXJ0RmFsc2UoUGljdHVyZUdhdGUubWFya2VkKHBpY3R1cmUodywgaCwgMTUwKSwgdywgaCkpOwogICAgfQoKICAgIEBUZXN0CiAgICBwdWJsaWMgdm9pZCB0ZXh0dXJlRXZlcnl3aGVyZUlzTm90QU1hcmsoKSB7CiAgICAgICAgaW50IHcgPSA4MDA7CiAgICAgICAgaW50IGggPSA2MDA7CiAgICAgICAgaW50W10gcHggPSBuZXcgaW50W3cgKiBoXTsKICAgICAgICBqYXZhLnV0aWwuUmFuZG9tIHJhbmRvbSA9IG5ldyBqYXZhLnV0aWwuUmFuZG9tKDcpOwogICAgICAgIGZvciAoaW50IGkgPSAwOyBpIDwgcHgubGVuZ3RoOyBpKyspIHsKICAgICAgICAgICAgaW50IHYgPSByYW5kb20ubmV4dEludCgyNTYpOwogICAgICAgICAgICBweFtpXSA9IDB4ZmYwMDAwMDAgfCAodiA8PCAxNikgfCAodiA8PCA4KSB8IHY7CiAgICAgICAgfQogICAgICAgIGFzc2VydEZhbHNlKFBpY3R1cmVHYXRlLm1hcmtlZChweCwgdywgaCkpOwogICAgfQoKICAgIEBUZXN0CiAgICBwdWJsaWMgdm9pZCBhQmlnQnJpZ2h0QmxvYklzTm90QUxldHRlcigpIHsKICAgICAgICBpbnQgdyA9IDgwMDsKICAgICAgICBpbnQgaCA9IDYwMDsKICAgICAgICBpbnRbXSBweCA9IHBpY3R1cmUodywgaCwgMTIwKTsKICAgICAgICBnbHlwaChweCwgdywgdyAtIDE3MCwgMjAsIDE1MCwgMTUwLCAyNDApOwogICAgICAgIGFzc2VydEZhbHNlKFBpY3R1cmVHYXRlLm1hcmtlZChweCwgdywgaCkpOwogICAgfQp9Cg=='
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Video: a marked picture never ships, and the archive searches the video's own topic"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+          GATE = "android-app/app/src/main/java/com/threadsdocumentarynews/app/PictureGate.java"
+          TEST = "android-app/app/src/test/java/com/threadsdocumentarynews/app/PictureGateTest.java"
+          SH = ".github/scripts/capture_chat_thread.sh"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          def put(path, body):
+              content = base64.b64encode(body).decode()
+              for attempt in range(6):
+                  try:
+                      sha = None
+                      try:
+                          sha = api(path)["sha"]
+                      except Exception:
+                          sha = None
+                      payload = {"message": MSG, "content": content, "branch": BRANCH}
+                      if sha:
+                          payload["sha"] = sha
+                      api(path, "PUT", payload)
+                      print("wrote", path, "on attempt", attempt + 1)
+                      return
+                  except Exception as e:
+                      print("retry", path, e)
+                      time.sleep(4)
+              sys.exit("could not write " + path)
+
+          put(GATE, base64.b64decode(GATE_B64))
+          put(TEST, base64.b64decode(TEST_B64))
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+
+          if "PictureGate.marked" not in s:
+              a1 = "subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), lastOrderText);"
+              b1 = ('''String videoTopic = "";
+                          for (VideoScene scene : scenes) {
+                              String words = scene.headline == null ? "" : scene.headline.trim();
+                              if (words.isEmpty() && scene.caption != null) words = scene.caption.trim();
+                              if (!words.isEmpty()) {
+                                  videoTopic = words;
+                                  break;
+                              }
+                          }
+                          if (videoTopic.isEmpty()) videoTopic = planWords.toString();
+                          android.util.Log.i("WorldNewsEditor", "video order: archive topic=\"" + videoTopic + "\"");
+                          subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), videoTopic);''')
+              if a1 not in s: sys.exit("subject anchor missing")
+              s = s.replace(a1, b1, 1)
+
+              a2 = '''                    try {
+                                  images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));'''
+              b2 = '''                    try {
+                                  java.io.File workerPicture = fetchSceneImage(scenes.get(i).image);
+                                  if (pictureMarked(workerPicture)) {
+                                      android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                              + " refused, a mark in the corner of the picture");
+                                      workerPicture.delete();
+                                      throw new IllegalStateException("marked picture");
+                                  }
+                                  images.add(Uri.fromFile(workerPicture));'''
+              if a2 not in s: sys.exit("generated picture anchor missing")
+              s = s.replace(a2, b2, 1)
+
+              a3 = '''                    String[] stock = fetchCommonsImage(query, subjectTokens);
+                              if (stock != null) {'''
+              b3 = '''                    String[] stock = fetchCommonsImage(query, subjectTokens);
+                              if (stock != null && pictureMarked(new java.io.File(stock[0]))) {
+                                  android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                          + " archive picture refused, a mark in the corner");
+                                  stock = null;
+                              }
+                              if (stock != null) {
+                                  android.util.Log.i("WorldNewsEditor", "video order: scene " + number
+                                          + " archive picture accepted, credit=\"" + stock[1] + "\"");'''
+              if a3 not in s: sys.exit("archive picture anchor missing")
+              s = s.replace(a3, b3, 1)
+
+              a4 = '''                boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");'''
+              b4 = '''                boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");
+                          // A harness run can send every scene to the archive, so the subject check, the
+                          // titles and the corner gate are proved on real archive pictures.
+                          java.io.File harnessRoot = getExternalFilesDir(null);
+                          final boolean archiveOnly = new java.io.File(
+                                  harnessRoot == null ? new java.io.File("/tmp") : harnessRoot,
+                                  "harness-archive.txt").isFile();'''
+              if a4 not in s: sys.exit("drawHere anchor missing")
+              s = s.replace(a4, b4, 1)
+
+              a5 = "for (int attempt = 1; attempt <= 2 && !got && !drawHere; attempt++) {"
+              b5 = "for (int attempt = 1; attempt <= 2 && !got && !drawHere && !archiveOnly; attempt++) {"
+              if a5 not in s: sys.exit("attempt loop anchor missing")
+              s = s.replace(a5, b5, 1)
+
+              anchor = "    /** One agent call, run where the app can do it: the editor, the image service, the renderer. */"
+              helper = '''    /** True when the picture carries a mark in a corner: a stamp, a logo, a burned-in URL. */
+              private boolean pictureMarked(java.io.File picture) {
+                  if (picture == null || !picture.isFile()) return false;
+                  try {
+                      android.graphics.BitmapFactory.Options options =
+                              new android.graphics.BitmapFactory.Options();
+                      options.inSampleSize = 2;
+                      android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeFile(
+                              picture.getAbsolutePath(), options);
+                      if (bitmap == null) return false;
+                      int w = bitmap.getWidth();
+                      int h = bitmap.getHeight();
+                      int[] px = new int[w * h];
+                      bitmap.getPixels(px, 0, w, 0, 0, w, h);
+                      bitmap.recycle();
+                      boolean marked = PictureGate.marked(px, w, h);
+                      android.util.Log.i("WorldNewsEditor", "picture gate: " + picture.getName() + " "
+                              + w + "x" + h + " marked=" + marked);
+                      return marked;
+                  } catch (Throwable error) {
+                      android.util.Log.i("WorldNewsEditor", "picture gate failed: "
+                              + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+                      return false;
+                  }
+              }
+
+          ''' + anchor
+              if anchor not in s: sys.exit("helper anchor missing")
+              s = s.replace(anchor, helper, 1)
+              put(ED, s.encode("utf-8"))
+          else:
+              print("EditorActivity already carries the gate")
+
+          t = base64.b64decode(api(SH)["content"]).decode("utf-8")
+          if "harness-archive.txt" not in t:
+              a6 = 'say "طيب اعملها فيديو قصير"              shot-chat-thread-4-produce.png'
+              b6 = ('''# The video order runs against the archive on purpose: the subject check, the accepted and
+          # refused titles, and the corner gate are proved on real archive pictures.
+          printf 1 > /tmp/one.txt
+          adb push /tmp/one.txt "$FILES/harness-archive.txt" >/dev/null 2>&1 || true
+          ''' + a6 + '''
+          adb shell run-as com.worldnews.newsapp rm -f files/harness-archive.txt >/dev/null 2>&1 || true''')
+              if a6 not in t: sys.exit("say anchor missing")
+              t = t.replace(a6, b6, 1)
+              a7 = 'adb logcat -d -s WorldNewsEditor | grep -E "subject in English|archive queries|from the stock library|archive picture refused|drawn on the phone" || true'
+              b7 = 'adb logcat -d -s WorldNewsEditor | grep -E "archive topic|subject in English|archive queries|archive picture accepted|archive picture refused|picture gate|a mark in the corner|from the stock library|drawn on the phone" || true'
+              if a7 not in t: sys.exit("grep anchor missing")
+              t = t.replace(a7, b7, 1)
+              put(SH, t.encode("utf-8"))
+          else:
+              print("the capture script already pushes the archive flag")
+          print("done")
+          PYFIX
+
+      - name: Check what landed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          for f in \
+            android-app/app/src/main/java/com/threadsdocumentarynews/app/PictureGate.java \
+            android-app/app/src/test/java/com/threadsdocumentarynews/app/PictureGateTest.java
+          do
+            gh api "repos/$REPO/contents/$f?ref=$BRANCH" --jq '.content' | base64 -d | head -3
+          done
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          echo "gate call: $(grep -c 'PictureGate.marked' /tmp/check.java)"
+          grep -q 'archive topic=' /tmp/check.java || { echo "::error::the video topic did not land"; exit 1; }
+          grep -q 'archive picture accepted' /tmp/check.java || { echo "::error::the accepted title log did not land"; exit 1; }
+          grep -q 'a mark in the corner' /tmp/check.java || { echo "::error::the corner gate did not land"; exit 1; }
+          grep -q 'harness-archive.txt' /tmp/check.java || { echo "::error::the archive harness flag did not land"; exit 1; }
+          gh api "repos/$REPO/contents/.github/scripts/capture_chat_thread.sh?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.sh
+          grep -q 'harness-archive.txt' /tmp/check.sh || { echo "::error::the script does not push the archive flag"; exit 1; }
+          echo "all checks passed"
+
+      - name: Run the chat thread on the new build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 25
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 3 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
