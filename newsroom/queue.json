@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:59:31Z",
+  "updated_at": "2026-12-30T01:59:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8074,8 +8074,8 @@
     {
       "request_id": "NR-20261230-0003",
       "created_at": "2026-12-30T01:59:31Z",
-      "updated_at": "2026-12-30T01:59:31Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T01:59:34Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -8127,18 +8127,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «hull city vs leeds united f.c. standings» (ترتيب 4 في google_trends_sa، ظهر 2026-12-29T21:50:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-30T01:59:34Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-30T01:59:34Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:18:29Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261229-0006 في 34 ثانية (كود 0).",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:18:31Z",
       "robot": "illustrator",
@@ -9461,6 +9461,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0003: الرادار طلب خبرًا من ترند «hull city vs leeds united f.c. standings» (ترتيب 4 في google_trends_sa، ظهر 2026-12-29T21:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0003"
+    },
+    {
+      "at": "2026-12-30T01:59:34Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0003 (المرحلة writer).",
       "request_id": "NR-20261230-0003"
     }
   ]
