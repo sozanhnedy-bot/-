@@ -1,0 +1,188 @@
+name: Narration mute control and its gate v2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute2.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Write the control, the gate and the script
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Narration mute: a control that exists, and a harness that taps it three times"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+          HD = "android-app/app/src/debug/java/com/threadsdocumentarynews/app/HarnessDoor.java"
+          SH = ".github/scripts/capture_mute_gate.sh"
+          SCRIPT_B64 = "IyEvdXNyL2Jpbi9lbnYgYmFzaAojIFRoZSBuYXJyYXRpb24gbXV0ZSwgZHJpdmVuIGJ5IHJlYWwgdGFwcyBvbiB0aGUgZW11bGF0b3I6IG11dGUsIHJlc3RvcmUsIG11dGUuCiMKIyBUaGUgY29udHJvbCBkaWQgbm90IGV4aXN0IHVudGlsIHRvZGF5IC0gdGhlIG1ldGhvZCB3YXMgdGhlcmUgYW5kIG5vdGhpbmcgY2FsbGVkIGl0IC0gc28gdGhpcyBydW4KIyBwcm92ZXMgdGhlIGNvbnRyb2wsIHRoZSB0d28td2F5IHN0YXRlLCBhbmQgdGhlIHRyYWNrIGl0IGFjdHMgb24uIE5vIGNsYWltIGFib3V0IHRoZSB2b2ljZSBpcyBtYWRlCiMgaGVyZTogR2VtaW5pIFRUUyByZWZ1c2VzIG9uIHRoZSBlbXVsYXRvciwgc28gdGhlIHRyYWNrIGlzIGEgdG9uZSBhbmQgdGhlIHZvaWNlIGlzIHByb3ZlZCBieSB0aGUKIyBmaWx0ZXIgbGluZSwgbm90IGJ5IHRoaXMgZmlsZS4Kc2V0IC11byBwaXBlZmFpbAoKUEtHPWNvbS53b3JsZG5ld3MubmV3c2FwcApGSUxFUz0vc2RjYXJkL0FuZHJvaWQvZGF0YS8kUEtHL2ZpbGVzCkxBVU5DSEVSPSIkUEtHL2NvbS50aHJlYWRzZG9jdW1lbnRhcnluZXdzLmFwcC5Ib21lQWN0aXZpdHkiCkFQSz0ke0FQSzotYW5kcm9pZC1hcHAvYXBwL2J1aWxkL291dHB1dHMvYXBrL2RlYnVnL2FwcC1kZWJ1Zy5hcGt9CkZBSUxFRD0wClJFUE9SVD1kb2NzL3NjcmVlbnNob3RzL211dGUtZ2F0ZS1yZXBvcnQudHh0Cm1rZGlyIC1wIGRvY3Mvc2NyZWVuc2hvdHMKOiA+ICIkUkVQT1JUIgoKbm90ZSgpIHsgZWNobyAiJEAiIHwgdGVlIC1hICIkUkVQT1JUIjsgfQoKc2hvdCgpIHsKICBsb2NhbCBuYW1lPSIkMSIKICBmb3IgYXR0ZW1wdCBpbiAxIDIgMzsgZG8KICAgIGlmIHRpbWVvdXQgMzAgYWRiIGV4ZWMtb3V0IHNjcmVlbmNhcCAtcCA+ICIkbmFtZSIgMj4vZGV2L251bGwgJiYgWyAtcyAiJG5hbWUiIF07IHRoZW4KICAgICAgbm90ZSAiY2FwdHVyZWQgJG5hbWUgb24gYXR0ZW1wdCAkYXR0ZW1wdCAoJCh3YyAtYyA8ICIkbmFtZSIpIGJ5dGVzKSIKICAgICAgcmV0dXJuIDAKICAgIGZpCiAgICBzbGVlcCA0CiAgZG9uZQogIG5vdGUgIjo6ZXJyb3I6OmNvdWxkIG5vdCBjYXB0dXJlICRuYW1lIgogIEZBSUxFRD0xCiAgcmV0dXJuIDEKfQoKdGltZW91dCA5MCBhZGIgd2FpdC1mb3ItZGV2aWNlIHx8IHRydWUKYWRiIGluc3RhbGwgLXIgIiRBUEsiIHx8IHsgbm90ZSAiOjplcnJvcjo6dGhlIGRlYnVnIEFQSyBkaWQgbm90IGluc3RhbGwiOyBleGl0IDE7IH0KYWRiIHNoZWxsIHNldHRpbmdzIHB1dCBnbG9iYWwgaGlkZV9lcnJvcl9kaWFsb2dzIDEgfHwgdHJ1ZQphZGIgc2hlbGwgc2V0dGluZ3MgcHV0IGdsb2JhbCB3b3JsZG5ld3NfaGFybmVzcyAxIHx8IHRydWUKYWRiIHNoZWxsIHdtIHNpemUgMTA4MHgxOTIwIHx8IHRydWUKYWRiIHNoZWxsIHdtIGRlbnNpdHkgNDIwIHx8IHRydWUKYWRiIHNoZWxsIHNldHRpbmdzIHB1dCBzeXN0ZW0gZm9udF9zY2FsZSAxLjAgfHwgdHJ1ZQphZGIgc2hlbGwgbWtkaXIgLXAgIiRGSUxFUyIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKCiMgVGhlIHRyYWNrIHRoZSBhcHAgd2lsbCBwbGF5OiBhIHRvbmUsIGJlY2F1c2UgdGhlIGVtdWxhdG9yIGNhbm5vdCByZWNvcmQgYSB2b2ljZS4KZmZtcGVnIC15IC1mIGxhdmZpIC1pICJzaW5lPWZyZXF1ZW5jeT0yMjA6ZHVyYXRpb249ODpzYW1wbGVfcmF0ZT0yNDAwMCIgLWFmIHZvbHVtZT0wLjYgLWFjIDEgXAogIC90bXAvcmVhZHktbmFycmF0aW9uLndhdiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQphZGIgcHVzaCAvdG1wL3JlYWR5LW5hcnJhdGlvbi53YXYgIiRGSUxFUy9yZWFkeS1uYXJyYXRpb24ud2F2IiA+L2Rldi9udWxsIDI+JjEgXAogICYmIG5vdGUgInB1c2hlZCB0aGUgbmFycmF0aW9uIHRyYWNrIiB8fCBub3RlICI6Ondhcm5pbmc6OmNvdWxkIG5vdCBwdXNoIHRoZSB0cmFjayIKcHJpbnRmIDEgPiAvdG1wL29uZS50eHQKYWRiIHB1c2ggL3RtcC9vbmUudHh0ICIkRklMRVMvaGFybmVzcy1uYXJyYXRpb24udHh0IiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQoKYWRiIHNoZWxsIGFtIGZvcmNlLXN0b3AgIiRQS0ciIHx8IHRydWUKc2xlZXAgMgphZGIgbG9nY2F0IC1jIHx8IHRydWUKYWRiIHNoZWxsICJhbSBzdGFydCAtVyAtbiAkTEFVTkNIRVIgLS1leiBzdGFydGVyIHRydWUgLS1lcyBzZWN0aW9uICfYtdmI2KrZitin2KonIiB8fCBub3RlICJhbSBzdGFydCByZXBvcnRlZCBub24temVybyIKc2xlZXAgMTQKc2hvdCBtdXRlLTAtb3Blbi5wbmcgfHwgdHJ1ZQpub3RlICItLS0gdGhlIG5hcnJhdGlvbiB0aGUgaGFybmVzcyBsb2FkZWQgLS0tIgphZGIgbG9nY2F0IC1kIC1zIFdvcmxkTmV3c0VkaXRvciB8IGdyZXAgLUUgImhhcm5lc3MgbmFycmF0aW9uIiB8IHRhaWwgLTQgfCB0ZWUgLWEgIiRSRVBPUlQiIHx8IHRydWUKCiMgVGhlIGJ1dHRvbidzIGJvdW5kcyBjb21lIGZyb20gdGhlIGR1bXAsIG5vdCBmcm9tIGEgZ3Vlc3M6IHRoZSBsYWJlbCBpcyBzdGFibGUuCmFkYiBzaGVsbCB1aWF1dG9tYXRvciBkdW1wIC9zZGNhcmQvdWkueG1sID4vZGV2L251bGwgMj4mMQphZGIgcHVsbCAvc2RjYXJkL3VpLnhtbCAvdG1wL3VpLnhtbCA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQpyZWFkIC1yIENYIENZIDw8PCAiJChweXRob24zIC0gPDwnUFknCmltcG9ydCByZSwgc3lzCnRyeToKICAgIHhtbCA9IG9wZW4oIi90bXAvdWkueG1sIiwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpCmV4Y2VwdCBFeGNlcHRpb246CiAgICBwcmludCgiMCAwIik7IHN5cy5leGl0KCkKZm9yIG5vZGUgaW4gcmUuZmluZGFsbChyIjxub2RlW14+XSo+IiwgeG1sKToKICAgIGlmICLZg9iq2YUg2KfZhNiq2LnZhNmK2YIiIGluIG5vZGUgb3IgImthdHRtIiBpbiBub2RlOgogICAgICAgIG0gPSByZS5zZWFyY2gocidib3VuZHM9IlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXSInLCBub2RlKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIHgxLCB5MSwgeDIsIHkyID0gbWFwKGludCwgbS5ncm91cHMoKSkKICAgICAgICAgICAgcHJpbnQoKHgxICsgeDIpIC8vIDIsICh5MSArIHkyKSAvLyAyKQogICAgICAgICAgICBzeXMuZXhpdCgpCnByaW50KCIwIDAiKQpQWQopIgpub3RlICItLS0gdGhlIG11dGUgY29udHJvbCAtLS0iCmlmIFsgIiR7Q1g6LTB9IiA9ICIwIiBdIHx8IFsgIiR7Q1k6LTB9IiA9ICIwIiBdOyB0aGVuCiAgbm90ZSAiOjplcnJvcjo6dGhlIG11dGUgY29udHJvbCB3YXMgbm90IGZvdW5kIGluIHRoZSBkdW1wIgogIGFkYiBwdWxsIC9zZGNhcmQvdWkueG1sIGRvY3Mvc2NyZWVuc2hvdHMvbXV0ZS1nYXRlLXVpLnhtbCA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIEZBSUxFRD0xCmVsc2UKICBub3RlICJ0aGUgbXV0ZSBjb250cm9sIGlzIGF0ICRDWCwkQ1kiCmZpCgp0YXAoKSB7ICAgIyB0YXAgPHNob3QgbmFtZT4gPHdoYXQ+CiAgbG9jYWwgc2hvdG5hbWU9IiQxIiB3aGF0PSIkMiIKICBhZGIgc2hlbGwgaW5wdXQgdGFwICIke0NYOi0wfSIgIiR7Q1k6LTB9IgogIHNsZWVwIDQKICBzaG90ICIkc2hvdG5hbWUiIHx8IHRydWUKICBub3RlICItLS0gYWZ0ZXIgdGFwOiAkd2hhdCAtLS0iCiAgYWRiIGxvZ2NhdCAtZCAtcyBXb3JsZE5ld3NFZGl0b3IgfCBncmVwIC1FICJtdXRlIHRvZ2dsZSIgfCB0YWlsIC0yIHwgdGVlIC1hICIkUkVQT1JUIiB8fCB0cnVlCn0KCmlmIFsgIiR7Q1g6LTB9IiAhPSAiMCIgXTsgdGhlbgogIHRhcCBtdXRlLTEtbXV0ZWQucG5nICJtdXRlIgogIHRhcCBtdXRlLTItcmVzdG9yZWQucG5nICJyZXN0b3JlIgogIHRhcCBtdXRlLTMtbXV0ZWQtYWdhaW4ucG5nICJtdXRlIGFnYWluIgpmaQoKTE9HUz0kKGFkYiBsb2djYXQgLWQgLXMgV29ybGROZXdzRWRpdG9yIHwgZ3JlcCAtRSAibXV0ZSB0b2dnbGUiIHx8IHRydWUpCk1VVEVEPSQoZWNobyAiJExPR1MiIHwgZ3JlcCAtYyAibmFycmF0aW9uIG11dGVkIiB8fCB0cnVlKQpSRVNUT1JFRD0kKGVjaG8gIiRMT0dTIiB8IGdyZXAgLWMgIm5hcnJhdGlvbiByZXN0b3JlZCIgfHwgdHJ1ZSkKbm90ZSAiLS0tIHRoZSBjb3VudCAtLS0iCm5vdGUgIm11dGVkIHRhcHM6ICRNVVRFRCwgcmVzdG9yZWQgdGFwczogJFJFU1RPUkVEIgppZiBbICIke01VVEVEOi0wfSIgLWx0IDIgXSB8fCBbICIke1JFU1RPUkVEOi0wfSIgLWx0IDEgXTsgdGhlbgogIG5vdGUgIjo6ZXJyb3I6OnRoZSB0aHJlZSB0YXBzIGRpZCBub3QgcmVhY2ggdGhlIG11dGU6IG11dGVkPSRNVVRFRCByZXN0b3JlZD0kUkVTVE9SRUQiCiAgRkFJTEVEPTEKZWxzZQogIG5vdGUgInRoZSBtdXRlIHJhbiB0d2ljZSBhbmQgdGhlIHJlc3RvcmUgb25jZSwgZnJvbSByZWFsIHRhcHMiCmZpCgpjcCAvdG1wL3JlYWR5LW5hcnJhdGlvbi53YXYgZG9jcy9zY3JlZW5zaG90cy9uYXJyYXRpb24tdHJhY2stcGxheWVkLndhdiAyPi9kZXYvbnVsbCB8fCB0cnVlCmV4aXQgIiRGQUlMRUQiCg=="
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          def put(path, text):
+              content = base64.b64encode(text.encode("utf-8")).decode()
+              for attempt in range(6):
+                  try:
+                      sha = None
+                      try:
+                          sha = api(path)["sha"]
+                      except Exception:
+                          sha = None
+                      payload = {"message": MSG, "content": content, "branch": BRANCH}
+                      if sha:
+                          payload["sha"] = sha
+                      api(path, "PUT", payload)
+                      print("wrote", path, "on attempt", attempt + 1)
+                      return
+                  except Exception as e:
+                      print("retry", path, e)
+                      time.sleep(4)
+              sys.exit("could not write " + path)
+
+          put(SH, base64.b64decode(SCRIPT_B64).decode("utf-8"))
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          changed = False
+
+          a1 = "        b.setOnClickListener(v -> action.run());"
+          if "b.setContentDescription(label);" not in s:
+              if a1 not in s:
+                  sys.exit("addPickRow anchor missing")
+              s = s.replace(a1, "        b.setContentDescription(label);\n" + a1, 1)
+              changed = True
+
+          if "كتم التعليق الصوتي" not in s:
+              out = []
+              placed = False
+              for line in s.split("\n"):
+                  out.append(line)
+                  if (not placed) and "pickAudio(1), narrationUri == null" in line:
+                      out.append('            addPickRow("كتم التعليق الصوتي", () -> {')
+                      out.append("                toggleTrackMute(3);")
+                      out.append('                showSection("صوتيات");')
+                      out.append('            }, narrationUri == null && savedNarration == null ? "مفيش تعليق"')
+                      out.append('                    : (savedNarration != null ? "التعليق مقفول" : "التعليق شغال"));')
+                      placed = True
+              if not placed:
+                  sys.exit("the narration pick row was not found")
+              s = "\n".join(out)
+              changed = True
+
+          a3 = "                savedNarration = narrationUri;\n                narrationUri = null;"
+          if "mute toggle: narration muted" not in s:
+              if a3 not in s:
+                  sys.exit("mute branch anchor missing")
+              s = s.replace(a3, a3 + '\n                android.util.Log.i("WorldNewsEditor", "mute toggle: narration muted, saved=" + savedNarration);', 1)
+              changed = True
+
+          a4 = "                narrationUri = savedNarration;\n                savedNarration = null;"
+          if "mute toggle: narration restored" not in s:
+              if a4 not in s:
+                  sys.exit("restore branch anchor missing")
+              s = s.replace(a4, a4 + '\n                android.util.Log.i("WorldNewsEditor", "mute toggle: narration restored, uri=" + narrationUri);', 1)
+              changed = True
+
+          anchor5 = "    private void playFirst() {"
+          if "harnessLoadNarration" not in s:
+              if anchor5 not in s:
+                  sys.exit("playFirst anchor missing")
+              method = '''    /** The harness hands the editor a narration track, so the mute control has something to mute. */
+              public void harnessLoadNarration() {
+                  try {
+                      java.io.File folder = getExternalFilesDir(null);
+                      java.io.File track = folder == null ? null : new java.io.File(folder, "ready-narration.wav");
+                      if (track == null || !track.isFile()) {
+                          android.util.Log.i("WorldNewsEditor", "harness narration: no track in the app folder");
+                          return;
+                      }
+                      narrationUri = Uri.fromFile(track);
+                      savedNarration = null;
+                      android.util.Log.i("WorldNewsEditor", "harness narration: loaded " + track.getAbsolutePath());
+                      showSection("صوتيات");
+                  } catch (Throwable error) {
+                      android.util.Log.i("WorldNewsEditor", "harness narration failed: " + error);
+                  }
+              }
+
+          '''
+              s = s.replace(anchor5, method + anchor5, 1)
+              changed = True
+
+          if changed:
+              put(ED, s)
+          else:
+              print("EditorActivity already carries the control")
+
+          h = base64.b64decode(api(HD)["content"]).decode("utf-8")
+          if "NARRATION_FILE" not in h:
+              h1 = '    private static final String CHAT_FILE = "harness-chat.txt";'
+              if h1 not in h:
+                  sys.exit("chat file constant missing")
+              h = h.replace(h1, h1 + '\n    private static final String NARRATION_FILE = "harness-narration.txt";', 1)
+              a = "        // A chat line first: the conversation is driven one line at a time, so a chat file is"
+              if a not in h:
+                  sys.exit("chat block anchor missing")
+              block = '''        // The narration gate first: it loads a track so the mute control has something to act on.
+                  try {
+                      File external = context.getExternalFilesDir(null);
+                      if (external != null) {
+                          File flag = new File(external, NARRATION_FILE);
+                          if (flag.isFile()) {
+                              flag.delete();
+                              target.harnessLoadNarration();
+                              return;
+                          }
+                      }
+                  } catch (Throwable ignored) {
+                  }
+          '''
+              h = h.replace(a, block + a, 1)
+              put(HD, h)
+          else:
+              print("HarnessDoor already opens the narration gate")
+          print("done")
+          PYFIX
+
+      - name: Check what landed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          echo "mute row: $(grep -c 'toggleTrackMute(3)' /tmp/check.java)"
+          echo "content desc: $(grep -c 'setContentDescription(label)' /tmp/check.java)"
+          echo "harness: $(grep -c 'harnessLoadNarration' /tmp/check.java)"
+          grep -q 'mute toggle: narration muted' /tmp/check.java || { echo "::error::the mute log did not land"; exit 1; }
+          grep -q 'mute toggle: narration restored' /tmp/check.java || { echo "::error::the restore log did not land"; exit 1; }
+          gh api "repos/$REPO/contents/android-app/app/src/debug/java/com/threadsdocumentarynews/app/HarnessDoor.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/checkh.java
+          grep -q 'NARRATION_FILE' /tmp/checkh.java || { echo "::error::the door does not read the narration flag"; exit 1; }
+          echo "all checks passed"
