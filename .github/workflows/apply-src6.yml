@@ -1,0 +1,75 @@
+name: Apply the chat files through the contents API
+
+# git push from a workflow's detached checkout kept losing to the newsroom commits on this branch.
+# The contents API writes one file per call with its own base commit, so there is no race to lose:
+# on a conflict it re-reads the file's sha and retries.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src6.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Write each file through the API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          put() {   # put <payload> <destination>
+            local payload="$1" dest="$2" attempt sha content
+            content=$(base64 -w0 "$payload")
+            for attempt in $(seq 1 6); do
+              sha=$(gh api "repos/$REPO/contents/$dest?ref=$BRANCH" --jq '.sha' 2>/dev/null || echo "")
+              if [ -n "$sha" ]; then
+                if gh api --method PUT "repos/$REPO/contents/$dest" \
+                    -f message="Chat: the chat screen opens from inside the app, and the archive check is tightened" \
+                    -f content="$content" -f branch="$BRANCH" -f sha="$sha" >/dev/null 2>&1; then
+                  echo "wrote $dest (attempt $attempt)"; return 0
+                fi
+              else
+                if gh api --method PUT "repos/$REPO/contents/$dest" \
+                    -f message="Chat: the chat screen opens from inside the app, and the archive check is tightened" \
+                    -f content="$content" -f branch="$BRANCH" >/dev/null 2>&1; then
+                  echo "created $dest (attempt $attempt)"; return 0
+                fi
+              fi
+              sleep 4
+            done
+            echo "::error::could not write $dest"
+            return 1
+          }
+          # The payloads hold the file bytes base64'd once more, so decode them to a temp file first.
+          for pair in \
+            "data/chatv8/EditorActivity.java.b64:android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java" \
+            "data/chatv8/HarnessDoor.java.b64:android-app/app/src/debug/java/com/threadsdocumentarynews/app/HarnessDoor.java" \
+            "data/chatv8/capture_chat_thread.sh.b64:.github/scripts/capture_chat_thread.sh"
+          do
+            src="${pair%%:*}"; dest="${pair#*:}"
+            gh api "repos/$REPO/contents/$src?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/payload.out
+            put /tmp/payload.out "$dest" || exit 1
+          done
+
+      - name: Check what landed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' \
+            | base64 -d > /tmp/check.java
+          echo "harnessOpenChat: $(grep -c harnessOpenChat /tmp/check.java)"
+          echo "map rejection: $(grep -c 'not a photograph of the subject' /tmp/check.java)"
+          grep -c harnessOpenChat /tmp/check.java | grep -qx 1 || { echo "::error::the harness hook did not land"; exit 1; }
+          grep -q 'not a photograph of the subject' /tmp/check.java || { echo "::error::the map rejection did not land"; exit 1; }
