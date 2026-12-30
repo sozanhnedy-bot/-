@@ -1,0 +1,28 @@
+name: Newsroom heartbeat
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: newsroom-heartbeat
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Dispatch the coordinator every twenty minutes for five hours
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in $(seq 1 15); do
+            echo "beat $i at $(date -u +%H:%M:%SZ)"
+            gh workflow run newsroom.yml --ref main || echo "dispatch $i failed"
+            if [ "$i" -lt 15 ]; then sleep 1200; fi
+          done
+      - name: Hand off to the next heartbeat
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 30
+          gh workflow run heartbeat-20261230.yml --ref main || echo "handoff failed"
