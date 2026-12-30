@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:55:25Z",
+  "updated_at": "2026-12-30T14:55:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10009,12 +10009,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:51:30Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-30T08:39:41Z",
       "robot": "writer",
       "status": "step_start",
@@ -11332,6 +11326,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «ريال سعودي» اترمى."
+    },
+    {
+      "at": "2026-12-30T14:55:27Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 4 ثانية (كود 0)."
     }
   ]
 }
