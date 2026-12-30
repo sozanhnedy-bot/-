@@ -10339,13 +10339,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T11:51:10Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.mubasher.info: جلب 0 حرف ← متصفح 16 حرف (النهاية 94)، www.alyaum.com: جلب 0 حرف ← متصفح 742 حرف (النهاية 742)",
-      "request_id": "NR-20261230-0010"
-    },
-    {
       "at": "2026-12-30T11:51:14Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -11639,6 +11632,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-30T17:25:04Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
