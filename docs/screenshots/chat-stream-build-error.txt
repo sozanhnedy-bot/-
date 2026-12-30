@@ -1,0 +1,7 @@
+> Task :app:configureCMakeDebug[arm64-v8a]
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2605: error: unclosed string literal
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2607: error: unclosed string literal
+FAILURE: Build failed with an exception.
+Execution failed for task ':app:compileDebugJavaWithJavac'.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2605: error: unclosed string literal
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:2607: error: unclosed string literal
