@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:52:12Z",
+  "updated_at": "2026-12-30T22:52:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11192,13 +11192,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T21:03:25Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 329 كلمة والمطلوب 400 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
       "at": "2026-12-30T21:03:35Z",
       "robot": "writer",
       "status": "extend_failed",
@@ -12545,6 +12538,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-30T22:52:16Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261230-0018 في 20 ثانية (كود 0).",
       "request_id": "NR-20261230-0018"
     }
   ]
