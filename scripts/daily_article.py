@@ -37,7 +37,7 @@ REPORTS_PATH = ROOT / "data" / "reports.json"
 MAX_SOURCES = 3
 MIN_SOURCE_CHARS = 900
 MAX_SOURCE_CHARS = 6_000
-MIN_REPORT_WORDS = 260
+MIN_REPORT_WORDS = 450
 MAX_REPORT_WORDS = 900
 MAX_REPORTS_STORED = 40
 LOOKBACK_HOURS = 72
@@ -186,7 +186,7 @@ def build_prompt(item: dict, sources: list[dict], problems: list[str] | None = N
         "- لا تُضف سببًا أو نتيجة أو خلفية غير مذكورة في النصوص.\n"
         "- انسب كل معلومة إلى مصدرها بالاسم داخل النص، مثل: «وبحسب " + sources[0]["name"] + "».\n"
         "- أسلوب تقريري هادئ، بلا مبالغة وبلا وصف تصويري للمشاهد.\n"
-        "- البنية: عنوان، ثم مقدمة قصيرة، ثم ثلاثة أقسام بعناوين فرعية، كل قسم فقرتان، والإجمالي بين ٤٠٠ و٦٥٠ كلمة.\n"
+        "- البنية: عنوان، ثم مقدمة قصيرة، ثم ثلاثة أقسام بعناوين فرعية، كل قسم فقرتان، والإجمالي بين ٤٥٠ و٧٠٠ كلمة.\n"
         "- أخرج JSON صالحًا فقط، بلا أي نص قبله أو بعده، بهذا الشكل:\n"
         '{"title": "…", "dek": "…", "sections": [{"heading": "…", "paragraphs": ["…", "…"]}], '
         '"sources": ["…"], "social_caption": "…", "video_script": [{"duration": "…", "visual": "…", "voiceover": "…"}]}\n'
