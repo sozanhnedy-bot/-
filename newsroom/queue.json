@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:11:24Z",
+  "updated_at": "2026-12-30T04:12:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,9 +8643,9 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:01:59Z",
+      "updated_at": "2026-12-30T04:12:21Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {
         "writer": 1
       },
@@ -8713,7 +8713,26 @@
         "word_count": 550,
         "prepared_at": "2026-12-30T04:01:59Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/commons-nr-20261230-0007.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261230-0007.jpg",
+        "prompt": "Bright daytime parliamentary hall, wooden desks, gavel resting on paper, harsh shadows, sharp contrast, political tension.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 90250,
+        "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "alt": "مشروع قانون في الكنيست لتصنيف قطر دولة معادية لإسرائيل",
+        "rights": "commons",
+        "licence": "CC BY-SA 3.0",
+        "artist": "Nacaru",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
+        "source_image_url": null,
+        "source_name": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-30T04:12:21Z"
+      },
       "publication": null,
       "events": [
         {
@@ -8745,9 +8764,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «مشروع قانون في الكنيست لتصنيف قطر دولة معادية لإسرائيل» (550 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-30T04:12:15Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:12:21Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675)."
         }
       ],
-      "started_at": "2026-12-30T04:01:18Z",
+      "started_at": "2026-12-30T04:12:15Z",
       "rejection": null
     }
   ],
