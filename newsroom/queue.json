@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:13:42Z",
+  "updated_at": "2026-12-30T04:30:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,8 +8643,8 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:13:42Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T04:30:30Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -8788,9 +8788,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "رقم مش موجود في نصوص المصادر: «21» في «المصدر: الجزيرة نت · Anadolu Ajansı · عربي21 .». الأرقام لازم تفضل زي المصدر. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-30T04:30:30Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T04:13:42Z",
+      "started_at": "2026-12-30T04:30:30Z",
       "rejection": {
         "robot": "writer",
         "signature": "رقم مش موجود في نصوص المصادر # في المصدر الجزيره نت anadolu ajansı عربي# الارقام لازم تفضل",
@@ -8799,12 +8805,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:56:12Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 4 ثانية (كود 0)."
-    },
     {
       "at": "2026-12-29T22:56:13Z",
       "robot": "writer",
@@ -10154,6 +10154,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "54 كلمة مش في القاموس ولا في المصادر (مسموحة): مقترح، إضفاء، عدائية، وظيفية، الحراك، تفاعلات",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T04:30:30Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0007 (المرحلة writer).",
       "request_id": "NR-20261230-0007"
     }
   ]
