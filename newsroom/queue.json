@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:00:42Z",
+  "updated_at": "2026-12-30T19:12:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,48 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:50:46Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:50:57Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:51:18Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:51:20Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 5 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:51:20Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:51:20Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0014 في 32 ثانية (كود 1).",
-      "request_id": "NR-20261230-0014"
-    },
-    {
       "at": "2026-12-30T15:51:23Z",
       "robot": "coordinator",
       "status": "restart",
@@ -11873,6 +11831,42 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T19:12:07Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T19:12:10Z",
+      "robot": "radar",
+      "status": "skipped_preview",
+      "reason_ar": "معاينة مباراة («القنوات الناقلة») اتخطّت: فولهام ضد آرسنال"
+    },
+    {
+      "at": "2026-12-30T19:12:10Z",
+      "robot": "radar",
+      "status": "skipped_preview",
+      "reason_ar": "معاينة مباراة («التشكيل الرسمي») اتخطّت: مان يونايتد ضد سندرلاند"
+    },
+    {
+      "at": "2026-12-30T19:12:10Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «man utd vs sunderland» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T19:12:10Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «إعلام» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T19:12:10Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «نيوكاسل يونايتد ضد نوتينغهام فورست» اترمى."
     }
   ]
 }
