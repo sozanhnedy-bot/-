@@ -246,10 +246,43 @@ def request_next_round(queue: dict, reason: str, delay_seconds: int | None = Non
     return pushed
 
 
+def publisher_items(queue: dict) -> list[dict]:
+    """الشغلانات المستحقة على مرحلة النشر."""
+    ready = []
+    for item in queue.get("items", []):
+        if item.get("stage") != common.STAGE_PUBLISHER:
+            continue
+        if item.get("state") not in (common.STATE_QUEUED, common.STATE_BLOCKED):
+            continue
+        ready.append(item)
+    return ready
+
+
+def dispatch_publisher(queue: dict) -> bool:
+    """بند على مرحلة النشر؟ نطلب الناشر المخصص بدل ما نعتمد على كرونه.
+
+    الحادثة (٣٠ ديسمبر): كرون الناشر ما اشتغلش ولا مرة في اليوم (تشغيل واحد بس،
+    يدوي)، فبند مستحق كان ممكن يقعد ساعات والمدونة تقف. المنسّق بقى يطلب الناشر
+    أول ما يلاقي شغلانة على مرحلته، والكرون بقى فرصة تانية مش الأساس.
+    النشر المزدوج محمي: الناشر بيقرا المدونة الحية قبل ما ينشر (find_existing_post)
+    فالتشغيلين مش بينشروا نفس الخبر مرتين.
+    """
+    due = publisher_items(queue)
+    if not due:
+        return False
+    pushed = common.dispatch_workflow("newsroom-publisher-slots.yml")
+    print(f"[coordinator] {len(due)} شغلانة على مرحلة النشر — طلب ناشر: "
+          f"{'تم' if pushed else 'مش ممكن'}", flush=True)
+    return pushed
+
+
 def run_pass(queue: dict, max_steps: int) -> dict:
     steps = 0
     while steps < max_steps:
         queue = common.load_queue()
+        # الناشر له كرون، بس الكرون بيضيع. أول ما يبان بند على مرحلته بنطلبه.
+        if dispatch_publisher(queue):
+            pass
         recovered = recover_stale(queue)
         if recovered:
             common.save_queue(queue)
