@@ -2532,6 +2532,8 @@ public final class EditorActivity extends Activity {
     private long streamStartedAt;
     private long streamFirstChunkAt;
     private int streamPaints;
+    /** Shown the instant he sends: the wait is the model's, and it should look like writing. */
+    private static final String PLACEHOLDER = "\u2026";
     private boolean streamingToLog;
     private String streamLogPrefix = "";
     private final android.os.Handler streamHandler =
@@ -2552,6 +2554,9 @@ public final class EditorActivity extends Activity {
             streamPaintPending = false;
             streamFirstChunkAt = 0;
             streamStartedAt = android.os.SystemClock.uptimeMillis();
+            if (chatLog != null) {
+                chatLog.setText(streamLogPrefix.isEmpty() ? PLACEHOLDER : streamLogPrefix + "\n\n" + PLACEHOLDER);
+            }
             android.util.Log.i("WorldNewsEditor", "chat stream: no bubble thread, streaming into the log");
             return;
         }
@@ -2572,6 +2577,7 @@ public final class EditorActivity extends Activity {
         row.setPadding(0, dp(3), 0, dp(3));
         row.addView(bubble, new LinearLayout.LayoutParams(0, -2, 1f));
         chatThread.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        bubble.setText(PLACEHOLDER);
         streamingBubble = bubble;
         synchronized (streamingText) {
             streamingText.setLength(0);
