@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:51:44Z",
+  "updated_at": "2026-12-30T01:59:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8070,16 +8070,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 2
       }
+    },
+    {
+      "request_id": "NR-20261230-0003",
+      "created_at": "2026-12-30T01:59:31Z",
+      "updated_at": "2026-12-30T01:59:31Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "hull city vs leeds united f.c. standings",
+        "primary_url": "https://www.bbc.com/sport/football/live/ckreez4znq0jt",
+        "primary_source": "BBC",
+        "category": "arab",
+        "published_at": "2026-12-29T21:50:00Z",
+        "sources": [
+          {
+            "name": "BBC",
+            "url": "https://www.bbc.com/sport/football/live/ckreez4znq0jt",
+            "summary": "Hull City 0-5 Leeds United: Daniel Farke's side brush aside Hull to move into top four",
+            "published_at": "2026-12-29T21:50:00Z"
+          },
+          {
+            "name": "Leeds United | Official Website",
+            "url": "https://www.leedsunited.com/en/news/farke-gives-updates-on-ampadu-okafor-and-gudmundsson-ahead-of-hull-trip",
+            "summary": "Farke gives updates on Ampadu, Okafor & Gudmundsson ahead of Hull trip",
+            "published_at": "2026-12-29T21:50:00Z"
+          },
+          {
+            "name": "Reuters Connect",
+            "url": "https://www.reutersconnect.com/item/everton-v-manchester-city-premier-league/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVNJUEEwMDBDWE9BRzI",
+            "summary": "Licensable picture: Everton v Manchester City Premier League",
+            "published_at": "2026-12-29T21:50:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "hull city vs leeds united f.c. standings",
+          "rank": 4,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "2000+",
+          "appeared_at": "2026-12-29T21:50:00Z"
+        },
+        "picked_at": "2026-12-30T01:59:31Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T01:59:31Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «hull city vs leeds united f.c. standings» (ترتيب 4 في google_trends_sa، ظهر 2026-12-29T21:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:18:10Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:18:29Z",
       "robot": "writer",
@@ -9403,6 +9455,13 @@
       "status": "fact_sheet_thin",
       "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
       "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T01:59:31Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0003: الرادار طلب خبرًا من ترند «hull city vs leeds united f.c. standings» (ترتيب 4 في google_trends_sa، ظهر 2026-12-29T21:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0003"
     }
   ]
 }
