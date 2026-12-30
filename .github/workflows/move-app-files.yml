@@ -1,0 +1,38 @@
+name: Move app files into place
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+      - name: رتّب الملفات
+        run: |
+          set -euo pipefail
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          mkdir -p "$MAIN" "$DEBUG" .github/workflows
+          cp -f .upload/EditorActivity.java "$MAIN/EditorActivity.java"
+          cp -f .upload/HarnessDoor.java "$DEBUG/HarnessDoor.java"
+          cp -f .upload/chat-thread6.yml .github/workflows/chat-thread6.yml
+          rm -rf .upload
+          rm -f "$MAIN/EditorActivity (2).java" "$MAIN/EditorActivity (3).java" "$MAIN/EditorActivity (4).java"
+          rm -f "$DEBUG/HarnessDoor (2).java" "$DEBUG/HarnessDoor (3).java"
+          git add -A
+          git commit -m "app: المحرر وباب الهارنس ووركفلو الشات من .upload إلى مساراتها" || echo "nothing to commit"
+          git push origin HEAD:skills-auto
+          echo "--- checks ---"
+          grep -c harnessOpenChat "$MAIN/EditorActivity.java" || true
+          grep -c harnessOpenChat "$DEBUG/HarnessDoor.java" || true
+          grep -c '"sea"' "$MAIN/EditorActivity.java" || true
