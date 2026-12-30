@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:50:15Z",
+  "updated_at": "2026-12-30T11:50:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,9 +8521,9 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T11:50:15Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-30T11:50:19Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 6
       },
@@ -8601,14 +8601,14 @@
       "image": {
         "path": "assets/news-images/card-nr-20261230-0005.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/card-nr-20261230-0005.jpg",
-        "prompt": "A soccer field with a solitary jersey, a wilting white rose, and a glowing trophy in daylight.",
+        "prompt": "A bright sunlit stadium with an empty green pitch, a single wilted white rose on the bench.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 76673,
+        "bytes": 76938,
         "caption": "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر.",
         "credit": "الصورة: تصميم الموقع",
-        "alt": "نادي القادسية السعودي يعلن وفاة زوجة المهاجم خوليان كينيونيس",
+        "alt": "نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس",
         "rights": "generated_local",
         "licence": null,
         "artist": null,
@@ -8616,7 +8616,7 @@
         "source_image_url": null,
         "source_name": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-30T07:11:46Z"
+        "generated_at": "2026-12-30T11:50:19Z"
       },
       "publication": null,
       "events": [
@@ -8793,9 +8793,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T11:50:19Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: كارت عنوان (75 كيلوبايت، كادر 1200x675) بعنوان الخبر نفسه."
         }
       ],
-      "started_at": "2026-12-30T11:50:15Z",
+      "started_at": "2026-12-30T11:50:16Z",
       "rejection": null
     },
     {
