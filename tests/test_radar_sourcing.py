@@ -6,6 +6,7 @@ trend_sources كانت عمرها ما بتشتغل. والمطابقة الحق
 """
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +75,33 @@ class SingleSourceTests(unittest.TestCase):
     def test_the_exception_needs_two_google_outlets(self):
         self.assertEqual(radar.SINGLE_SOURCE_MIN_OUTLETS, 2)
         self.assertEqual(radar.MIN_SOURCES, 2)
+
+
+class NoSubjectTests(unittest.TestCase):
+    """الترند اللي مافيهوش كلمة موضوع مايبقاش بند، مهما حمله من منافذ (٣٠ ديسمبر)."""
+
+    def test_a_date_trend_has_no_subject(self):
+        self.assertEqual(radar.distinctive_tokens("7 يناير"), set())
+
+    def test_a_generic_phrase_has_no_subject(self):
+        self.assertEqual(radar.distinctive_tokens("أسعار اليوم"), set())
+
+    def test_a_real_topic_has_a_subject(self):
+        self.assertTrue(radar.distinctive_tokens("مصفاة جازان"))
+
+    def test_the_guard_runs_before_any_sourcing(self):
+        """ترند بلا موضوع بيتخطى قبل ما نشوف مصادره أصلاً."""
+        trend = {"title": "7 يناير", "rank": 2, "news": [
+            {"name": "اليوم السابع", "url": "https://www.youm7.com/1", "title": "خبر"},
+            {"name": "المصري اليوم", "url": "https://www.almasryalyoum.com/2", "title": "خبر"},
+            {"name": "صدى البلد", "url": "https://www.elbalad.news/3", "title": "خبر"}]}
+        queue = {"schema_version": 1, "items": [], "policy": {}, "log": []}
+        with mock.patch.object(radar, "all_trends", lambda: [trend]), \
+             mock.patch.object(radar, "known_urls", lambda q: set()), \
+             mock.patch.object(radar.common, "load_topics_log", lambda: {}), \
+             mock.patch.object(radar.common, "topic_used_recently", lambda *a, **k: None):
+            self.assertIsNone(radar.pick_from_trends(queue, []))
+        self.assertEqual(queue["log"][-1]["status"], "no_subject")
 
 
 if __name__ == "__main__":

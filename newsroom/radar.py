@@ -41,6 +41,9 @@ GENERIC_TITLE_WORDS = {
     "اغسطس", "سبتمبر", "أكتوبر", "اكتوبر", "نوفمبر", "ديسمبر", "كانون", "شباط",
     "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول", "تشرين",
 }
+# التوكنات بترجع مطبَّعة (همزات و«ال»)، فلازم القايمة تتطبع بنفس الشكل، وإلا «أسعار»
+# في القايمة ما تطابقش «اسعار» في النص — وده كان بيخلي الكلمات العامة تعدّي (٣٠ ديسمبر).
+GENERIC_NORMALIZED = {common.normalize_ar(word) for word in GENERIC_TITLE_WORDS}
 # مصدر واحد مقروء كفاية لو الترند متأكد من أكتر من منفذ في جوجل نيوز.
 SINGLE_SOURCE_MIN_OUTLETS = 2
 MATCH_MIN_SHARED = 3
@@ -274,6 +277,12 @@ def sensitive(text: str) -> bool:
     return any(common.normalize_ar(word) in plain for word in SENSITIVE_WORDS)
 
 
+def distinctive_tokens(text: str) -> set[str]:
+    """كلمات الموضوع في الترند: ≥٤ حروف ومش في قايمة العامة/الشهور/الأرقام."""
+    return {token for token in common.tokens_of(text)
+            if len(token) >= 4 and token not in GENERIC_NORMALIZED}
+
+
 def feed_match(trend_title: str, entry_title: str) -> bool:
     """نفس القصة في خلاصة بنقراها؟ عتبة ٠٫٢٠ + الترند ≥٣ كلمات + الكلمة المميزة موجودة.
 
@@ -287,8 +296,7 @@ def feed_match(trend_title: str, entry_title: str) -> bool:
     entry_tokens = common.tokens_of(entry_title)
     if not entry_tokens:
         return False
-    distinctive = {token for token in trend_tokens
-                   if len(token) >= 4 and token not in GENERIC_TITLE_WORDS}
+    distinctive = distinctive_tokens(trend_title)
     if not distinctive or not (distinctive & entry_tokens):
         return False
     return common.jaccard(trend_tokens, entry_tokens) >= FEED_MATCH_MIN
@@ -414,6 +422,15 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
     topics_log = common.load_topics_log()
     for trend in trends:
         if trend["title"] in used_titles:
+            continue
+        # ترند من غير موضوع: مفيش فيه ولا كلمة ≥٤ حروف مش عامة/شهر/رقم. «7 يناير» مش
+        # خبر، مهما حمله من منافذ — مفيش حاجة تتكتب. الفحص هنا قبل أي قرار مصادر، فبيمسك
+        # الشكلين اللي شفناهم: التاريخ بلا موضوع، والعبارة العامة اللي طابقت خبر إسكان.
+        if not distinctive_tokens(trend["title"]):
+            print(f"[radar] ترند من غير موضوع (كله عام أو رقم): {trend['title']}", flush=True)
+            common.log_run(queue, "radar", "no_subject",
+                           f"ترند «{trend['title']}» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر.",
+                           None)
             continue
         # سجل المواضيع المشترك: لو الموضوع نزل على الموقع أو إكس أو الصفحة في آخر
         # ١٤ يوم، الرادار يسيبه ويروح لترند تاني.
