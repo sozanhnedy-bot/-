@@ -1,0 +1,44 @@
+name: Batch image four
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/batch-image4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch the fourth image
+        run: |
+          set -eu
+          mkdir -p assets/news-images
+          curl -sSfL -A "AinAlKhabarBot/1.0 (contact: sozanhnedy@gmail.com)" -o assets/news-images/batch-20261230-phone.jpg "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Adult_uses_a_smartphone_beside_a_young_child_sitting_together_indoors.jpg/1280px-Adult_uses_a_smartphone_beside_a_young_child_sitting_together_indoors.jpg"
+          ls -l assets/news-images/batch-20261230-phone.jpg
+      - name: Commit and push
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          git add assets/news-images/batch-20261230-phone.jpg
+          git commit -m "assets: cover for the digital-hate-speech post"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep $((a*5))
+          done
+      - name: Build the site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy-static.yml/dispatches" \
+            -d '{"ref":"main"}' -w '\nHTTP %{http_code}\n'
