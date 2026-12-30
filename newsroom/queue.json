@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:11:46Z",
+  "updated_at": "2026-12-30T02:21:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8162,23 +8162,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
+    },
+    {
+      "request_id": "NR-20261230-0004",
+      "created_at": "2026-12-30T02:21:16Z",
+      "updated_at": "2026-12-30T02:21:16Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "متى اذان الفجر",
+        "primary_url": "https://www.masrawy.com/islameyat/others-islamic_ppl_news/details/2026/12/29/3101001/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-29-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%85%D9%88%D8%B9%D8%AF-%D8%A3%D8%B0%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8",
+        "primary_source": "Masrawy",
+        "category": "arab",
+        "published_at": "2026-12-30T02:00:00Z",
+        "sources": [
+          {
+            "name": "Masrawy",
+            "url": "https://www.masrawy.com/islameyat/others-islamic_ppl_news/details/2026/12/29/3101001/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-29-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%85%D9%88%D8%B9%D8%AF-%D8%A3%D8%B0%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8",
+            "summary": "مواقيت الصلاة اليوم الثلاثاء 29 ديسمبر 2026.. موعد أذان المغرب",
+            "published_at": "2026-12-30T02:00:00Z"
+          },
+          {
+            "name": "www.egypt-today.com",
+            "url": "https://www.egypt-today.com/2953/084151-%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-28-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D9%83%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D9%88%D9%84-2026",
+            "summary": "مواعيد الصلاة في مصر اليوم الإثنين 28 ديسمبر/ كانون الأول 2026",
+            "published_at": "2026-12-30T02:00:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4452066",
+            "summary": "«الظهر في الإسكندرية 12.03».. مواقيت الصلوات الخمسة في مصر غداً الأربعاء 30 ديسمبر 2026",
+            "published_at": "2026-12-30T02:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "متى اذان الفجر",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "20000+",
+          "appeared_at": "2026-12-30T02:00:00Z"
+        },
+        "picked_at": "2026-12-30T02:21:16Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T02:21:16Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «متى اذان الفجر» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T02:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:22:41Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261229-0006 في 4 ثانية (كود 0).",
-      "request_id": "NR-20261229-0006"
-    },
-    {
-      "at": "2026-12-29T17:22:43Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261229-0006 (المرحلة editor).",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:22:45Z",
       "robot": "editor",
@@ -9495,6 +9540,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T02:21:13Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T02:21:16Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0004: الرادار طلب خبرًا من ترند «متى اذان الفجر» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T02:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0004"
     }
   ]
 }
