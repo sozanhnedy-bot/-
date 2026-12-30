@@ -1,0 +1,94 @@
+name: Chain subject
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src13.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Carry the conversation into the chain and run the chat thread
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Chat: the chain carries the conversation's subject"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          anchor = ('                    // The desk read a card and stopped: a named order still produces, so the chain\n'
+                    '                    // runs here instead of the chat promising work that never starts.\n'
+                    '                    String subject = order;')
+          replacement = ('                    // The desk read a card and stopped: a named order still produces, so the chain\n'
+                         '                    // runs here instead of the chat promising work that never starts. The sentence alone\n'
+                         '                    // is not the subject: the last few lines of the chat are, or the writer invents one.\n'
+                         '                    StringBuilder recentTalk = new StringBuilder();\n'
+                         '                    java.util.List<String> talk = chatHistorySnapshot();\n'
+                         '                    for (int i = Math.max(0, talk.size() - 4); i < talk.size(); i++) {\n'
+                         '                        String piece = talk.get(i) == null ? "" : talk.get(i).trim();\n'
+                         '                        if (piece.isEmpty() || piece.contains(order)) continue;\n'
+                         '                        recentTalk.append(piece).append(" | ");\n'
+                         '                    }\n'
+                         '                    String subject = order;\n'
+                         '                    if (recentTalk.length() > 0) {\n'
+                         '                        subject = order + "\\n\\u0627\\u0644\\u0645\\u0648\\u0636\\u0648\\u0639 '
+                         '\\u0627\\u0644\\u0644\\u064a \\u0628\\u0646\\u062a\\u0643\\u0644\\u0645 \\u0639\\u0646\\u0647: " + recentTalk;\n'
+                         '                    } else if (chatState.topic != null && !chatState.topic.isEmpty()) {\n'
+                         '                        subject = order + "\\n\\u0627\\u0644\\u0645\\u0648\\u0636\\u0648\\u0639: " + chatState.topic;\n'
+                         '                    }')
+          if "recentTalk" in s:
+              print("already patched")
+          else:
+              if anchor not in s:
+                  sys.exit("anchor missing")
+              s = s.replace(anchor, replacement, 1)
+              for attempt in range(6):
+                  try:
+                      info = api(ED)
+                      api(ED, "PUT", {"message": MSG,
+                                      "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                      "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", ED, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + ED)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          grep -q 'recentTalk' /tmp/check.java || { echo "::error::the subject carry did not land"; exit 1; }
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 25
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
