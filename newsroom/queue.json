@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:41:36Z",
+  "updated_at": "2026-12-30T01:51:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7971,14 +7971,14 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T01:41:33Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T01:51:44Z",
+      "state": "needs_review",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-30T01:43:33Z",
-      "last_error_ar": "المقال 408 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
         "title": "بيزيرا",
         "primary_url": "https://www.filgoal.com/articles/545214",
@@ -8050,30 +8050,29 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 408 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-30T01:51:31Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T01:51:44Z",
+          "robot": "writer",
+          "state": "needs_review",
+          "reason_ar": "المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
         }
       ],
-      "started_at": "2026-12-30T01:41:21Z",
+      "started_at": "2026-12-30T01:51:31Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
+        "count": 2
       }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:16:23Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-29T17:17:52Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0006 (المرحلة writer).",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:18:10Z",
       "robot": "writer",
@@ -9390,6 +9389,20 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T01:51:36Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T01:51:37Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0002"
     }
   ]
 }
