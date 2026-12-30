@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:48:36Z",
+  "updated_at": "2026-12-30T15:48:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10163,13 +10163,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T10:47:08Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0009 في 21 ثانية (كود 1).",
-      "request_id": "NR-20261230-0009"
-    },
-    {
       "at": "2026-12-30T10:47:11Z",
       "robot": "coordinator",
       "status": "restart",
@@ -11478,6 +11471,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0014: الرادار طلب خبرًا من ترند «نقابة الموسيقيين» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T15:30:00Z) من 2 مصادر.",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:48:39Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 7 ثانية (كود 0)."
     }
   ]
 }
