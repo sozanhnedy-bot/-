@@ -23,7 +23,7 @@ FACTS = {"facts": [f"حقيقة رقم {index} عن الخبر بتفصيل مخ
 
 def section_payload(index: int) -> dict:
     # كل كلمة مختلفة عن التانية: حارس الحشو بيرفض أي قسم فيه خماسيات مكررة.
-    words = " ".join(f"تفصيل{index}رقم{number}عنالخبر{number}" for number in range(100))
+    words = " ".join(f"تفصيل{index}رقم{number}عنالخبر{number}" for number in range(160))
     return {"html": f'<p dir="rtl">{words}</p>', "text": words}
 
 
@@ -50,8 +50,10 @@ class WriteInSectionsTests(unittest.TestCase):
 
     def test_a_section_without_facts_is_dropped_not_stretched(self):
         # قسم مالوش حقائق بيتشال، والباقي بيتجمّع — والمجموع هو اللي بيحكم بعد كده.
-        replies = [{"insufficient": True, "reason": "مفيش حقائق كفاية"}]
-        replies += [section_payload(index) for index in range(1, len(writer.SECTION_PLAN))]
+        # القسم اللي بيتشال هو «الخلفية» (مش الأول: الأول بقى المقدمة والحقائق مع بعض).
+        replies = [section_payload(0)]
+        replies += [{"insufficient": True, "reason": "مفيش حقائق كفاية"}]
+        replies += [section_payload(index) for index in range(2, len(writer.SECTION_PLAN))]
         replies.append(title_payload())
         with mock.patch.object(writer, "call_model_json", side_effect=replies), \
              mock.patch.object(common, "save_queue", lambda q: None), \

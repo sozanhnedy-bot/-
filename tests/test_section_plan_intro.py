@@ -16,22 +16,22 @@ from newsroom import writer  # noqa: E402
 
 
 class IntroBriefTests(unittest.TestCase):
-    def test_the_intro_opens_with_the_lead_fact(self):
-        # النسخة الأولى منعت الرقم والاسم تمامًا، فالموديل مالوش مادة ورماها
-        # والمقال خسر المقدمة (٣٠ ديسمبر). المقدمة بتفتح بأهم ما في الخبر.
+    def test_the_intro_and_facts_are_one_section(self):
+        # ٣٠ ديسمبر: قسمين بيكتبوا نفس الحاجة = فحص تكرار بيرفض، أو مقدمة بتترمي
+        # فينزل الطول (٣٨٣ → ٢٨٩ في المتوسط). بقوا قسم واحد بيفتح الخبر ويحكي التفاصيل.
         brief = writer.SECTION_PLAN[0][1]
-        self.assertIn("جملة أو جملتين تفتح الخبر بأهم ما فيه", brief)
-        self.assertIn("مين/إيه اللي حصل", brief)
-        self.assertIn("من غير ما تعيد شرح التفاصيل اللي في الأقسام التانية", brief)
+        self.assertIn("المقدمة والحقائق", brief)
+        self.assertIn("افتح الخبر بأهم ما فيه", brief)
+        self.assertIn("من غير تكرار", brief)
 
     def test_the_old_instructions_are_gone(self):
         brief = writer.SECTION_PLAN[0][1]
         self.assertNotIn("من الزاوية اللي تهم القارئ", brief)
         self.assertNotIn("٣ إلى ٤ جمل", brief)
 
-    def test_the_plan_still_has_five_sections_with_the_required_headings(self):
+    def test_the_plan_has_four_sections_with_the_required_headings(self):
         headings = [heading for heading, _ in writer.SECTION_PLAN]
-        self.assertEqual(len(writer.SECTION_PLAN), 5)
+        self.assertEqual(len(writer.SECTION_PLAN), 4)
         for required in writer.REQUIRED_HEADINGS:
             self.assertIn(required, headings)
 
