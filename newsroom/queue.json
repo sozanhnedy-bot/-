@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:47:40Z",
+  "updated_at": "2026-12-30T18:47:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26,7 +26,7 @@
       "darelhilal.com": 1,
       "www.alyaum.com": 1
     },
-    "idle_chain": 1
+    "idle_chain": 2
   },
   "items": [
     {
@@ -10540,13 +10540,6 @@
     {
       "at": "2026-12-30T15:49:16Z",
       "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T15:49:16Z",
-      "robot": "writer",
       "status": "extend_try",
       "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
       "request_id": "NR-20261230-0014"
@@ -11877,6 +11870,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T18:47:44Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
