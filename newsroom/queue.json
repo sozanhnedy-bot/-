@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:32:44Z",
+  "updated_at": "2026-12-30T14:44:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10009,13 +10009,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:41:31Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0008 (المرحلة writer).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
       "at": "2026-12-30T07:41:38Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -11347,6 +11340,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T14:44:00Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 45 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
