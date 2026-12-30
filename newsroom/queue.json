@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:34:16Z",
+  "updated_at": "2026-12-30T20:34:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10635,13 +10635,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T17:24:52Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، ليه يهمك",
-      "request_id": "NR-20261230-0015"
-    },
-    {
       "at": "2026-12-30T17:24:56Z",
       "robot": "writer",
       "status": "sections",
@@ -11952,6 +11945,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0016 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:21Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
