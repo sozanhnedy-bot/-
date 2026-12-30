@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:44:20Z",
+  "updated_at": "2026-12-30T10:44:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9297,23 +9297,68 @@
         "matched": false,
         "matched_url": null
       }
+    },
+    {
+      "request_id": "NR-20261230-0009",
+      "created_at": "2026-12-30T10:44:25Z",
+      "updated_at": "2026-12-30T10:44:25Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "الشركة القابضة لكهرباء مصر",
+        "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D9%85%D8%B9-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%87%D8%A7/7672946",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-30T10:20:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D9%85%D8%B9-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%87%D8%A7/7672946",
+            "summary": "رئيس الوزراء يتابع مع وزير الكهرباء مستجدات المشروعات الجاري تنفيذها",
+            "published_at": "2026-12-30T10:20:00Z"
+          },
+          {
+            "name": "صدى البلد",
+            "url": "https://www.elbalad.news/7237190",
+            "summary": "نائب يشيد باعتبار مصر وجهة جاذبة للاستثمارات الأجنبية في مجال الطاقة المتجددة",
+            "published_at": "2026-12-30T10:20:00Z"
+          },
+          {
+            "name": "Masrawy",
+            "url": "https://www.masrawy.com/news/news_egypt/details/2026/12/29/3100930/-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-11-%D8%A3%D9%84%D9%81-%D9%85%D9%8A%D8%AC%D8%A7%D9%88%D8%A7%D8%AA-%D8%B7%D8%A7%D9%82%D8%A9-%D9%85%D8%AA%D8%AC%D8%AF%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-45-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AC-%D8%A8%D8%AD%D9%84%D9%88%D9%84-2028",
+            "summary": "\"الكهرباء\": 11 ألف ميجاوات طاقة متجددة.. والحكومة تستهدف 45% في المزيج بحلول 2028",
+            "published_at": "2026-12-30T10:20:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "الشركة القابضة لكهرباء مصر",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-30T10:20:00Z"
+        },
+        "picked_at": "2026-12-30T10:44:25Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T10:44:25Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «الشركة القابضة لكهرباء مصر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T10:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:44:55Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 79)",
-      "request_id": "NR-20261230-0007"
-    },
-    {
-      "at": "2026-12-30T03:45:01Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0007"
-    },
     {
       "at": "2026-12-30T03:45:02Z",
       "robot": "writer",
@@ -10685,6 +10730,19 @@
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — عكاظ 21%",
       "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T10:44:22Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T10:44:25Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0009: الرادار طلب خبرًا من ترند «الشركة القابضة لكهرباء مصر» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T10:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0009"
     }
   ]
 }
