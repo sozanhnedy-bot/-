@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-30T12:46:26Z",
+  "generated_at": "2026-12-30T13:15:31Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0009 blocked: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 59%) بعد 3 جولات تصحيح: «عقد الدكتور مصطفى مدبولي، رئيس مجلس الوزراء، اجت · NR-20261230-0010 blocked: المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول  · 4 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-30T13:50:33+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html",
-    "request_id": "NR-20261230-0005",
-    "title": "نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس"
+    "published_at": "2026-12-30T15:07:41+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html",
+    "request_id": "NR-20261230-0011",
+    "title": "تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027"
   },
-  "images_ours": 29,
-  "published_total": 33,
+  "images_ours": 30,
+  "published_total": 34,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 11,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 2,
-    "done": 33,
+    "done": 34,
     "failed": 1,
     "dropped_insufficient_sources": 11,
     "needs_review": 0
@@ -853,6 +853,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    },
+    {
+      "request_id": "NR-20261230-0011",
+      "state": "done",
+      "stage": "done",
+      "title": "تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027",
+      "trend": {
+        "title": "7 يناير",
+        "rank": 2,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "500+",
+        "appeared_at": "2026-12-30T11:10:00Z"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html",
+      "image_ours": true,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }

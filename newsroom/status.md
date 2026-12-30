@@ -1,21 +1,20 @@
-آخر نشر: 2026-12-30T13:50+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html
+آخر نشر: 2026-12-30T15:07+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html
 تحتاج مراجعة: 3 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 29 من 33 خبر منشور
+صور من إنتاجنا: 30 من 34 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-30T12:46:26Z
+آخر تحديث: 2026-12-30T13:15:31Z
 
-queued: 0 · running: 0 · blocked: 2 · done: 33 · failed: 1 · dropped_insufficient_sources: 11 · needs_review: 0
+queued: 0 · running: 0 · blocked: 2 · done: 34 · failed: 1 · dropped_insufficient_sources: 11 · needs_review: 0
 اترمى لنقص مصادر: 11
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 47 · منشورة: 33
+إجمالي الشغلانات: 48 · منشورة: 34
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261227-0014 | done | done | crystal palace f.c. vs arsenal f.c. standings (#1) | تعادل مثير بين أرسنال وكريستال بالاس في الدوري الإنجليزي | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_28.html | مقبولة | — |
 | NR-20261228-0001 | done | done | premier league (#4) | أرسنال يكتفي بتعادل أمام كريستال بالاس ويتقلص الفارق في صدارة الدوري ا | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_699.html | مقبولة | — |
 | NR-20261228-0002 | done | done | كرياتين (#6) | دراسات حديثة تكشف فوائد محتملة للكرياتين في دعم الذاكرة وطاقة الدماغ | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_610.html | مقبولة | — |
 | NR-20261228-0003 | done | done | شاروخان (#2) | عودة قوية لشاروخان بفيلم «King» وتعديلات عاجلة بعد أزمة قانونية | https://ain-alkhabar-news.blogspot.com/2026/12/king.html | مقبولة | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 2 · done: 33 · failed: 1 · dropped_insuff
 | NR-20261230-0008 | done | done | دفاع مدني (#1) | الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html | — | — |
 | NR-20261230-0009 | blocked | writer | الشركة القابضة لكهرباء مصر (#1) | مباحثات حكومية لمتابعة مشروعات قطاع الكهرباء وزيادة الطاقات المتجددة | — | — | الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 59%) بعد 3 جولات تصحيح: |
 | NR-20261230-0010 | blocked | writer | جنيه مصري (#1) | جنيه مصري | — | — | المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات ف |
+| NR-20261230-0011 | done | done | 7 يناير (#2) | تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html | — | — |
 
 ## محتاج مراجعة
 
