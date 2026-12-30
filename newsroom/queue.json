@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:52:47Z",
+  "updated_at": "2026-12-30T12:53:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9743,9 +9743,9 @@
     {
       "request_id": "NR-20261230-0011",
       "created_at": "2026-12-30T12:51:12Z",
-      "updated_at": "2026-12-30T12:52:47Z",
+      "updated_at": "2026-12-30T12:53:40Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -9819,7 +9819,26 @@
         "word_count": 490,
         "prepared_at": "2026-12-30T12:52:46Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/card-nr-20261230-0011.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/card-nr-20261230-0011.jpg",
+        "prompt": "A brightly lit modern bank building facade, a gleaming metal clock, and a vibrant green calendar page outdoors.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 81369,
+        "caption": "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر.",
+        "credit": "الصورة: تصميم الموقع",
+        "alt": "تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
+        "source_image_url": null,
+        "source_name": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-30T12:53:40Z"
+      },
       "publication": null,
       "events": [
         {
@@ -9839,9 +9858,21 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027» (490 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-30T12:53:39Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T12:53:40Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: كارت عنوان (79 كيلوبايت، كادر 1200x675) بعنوان الخبر نفسه."
         }
       ],
-      "started_at": "2026-12-30T12:52:33Z",
+      "started_at": "2026-12-30T12:53:39Z",
       "rejection": null
     }
   ],
