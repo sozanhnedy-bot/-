@@ -155,13 +155,15 @@ def image_kind(payload: bytes) -> str:
 
 
 def commons_search_terms(title: str, category: str) -> str:
-    """كلمات البحث في كومنز: كلمات العنوان العربي مش مفيدة هناك، فبنستخدم الفئة والإنجليزي."""
+    """كلمات البحث في كومنز: كلمات العنوان العربي مش مفيدة هناك، فبنستخدم الإنجليزي منه.
+
+    مفيش كلمة إنجليزية في العنوان = مفيش موضوع ندوّر بيه = **مفيش بحث ومفيش غلاف**.
+    الحادثة (٣٠ ديسمبر): العنوان العربي كان بيرجع كلمة عامة ("newsroom" أو اسم منطقة)،
+    وكومنز كان بيرجّع صورة مكتب أخبار أو خريطة الوطن العربي تغطّي خبر رياضة أو اقتصاد.
+    صورة مش الموضوع أسوأ من مفيش صورة، فالسقوط بقى للناشر من غير غلاف.
+    """
     ascii_words = " ".join(re.findall(r"[A-Za-z]{3,}", title or ""))[:120]
-    if ascii_words:
-        return ascii_words
-    return {"egypt": "Egypt", "arab": "Arab world", "africa": "Africa", "asia": "Asia",
-            "europe": "Europe", "americas": "Americas"}.get(str(category or "").lower(),
-                                                            "newsroom")
+    return ascii_words
 
 
 def pick_commons_image(payload: dict) -> dict | None:
@@ -210,9 +212,14 @@ def pick_commons_image(payload: dict) -> dict | None:
 
 def find_commons_image(title: str, category: str) -> dict | None:
     """صورة مرخّصة موثّقة من ويكيميديا كومنز — أول خيار في الترتيب."""
+    terms = commons_search_terms(title, category)
+    if not terms:
+        print("[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف",
+              flush=True)
+        return None
     query = urllib.parse.urlencode({
         "action": "query", "format": "json", "generator": "search",
-        "gsrsearch": commons_search_terms(title, category), "gsrnamespace": "6",
+        "gsrsearch": terms, "gsrnamespace": "6",
         "gsrlimit": "24", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
         "iiurlwidth": str(WIDTH), "origin": "*",
     })
