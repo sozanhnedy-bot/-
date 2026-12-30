@@ -1,0 +1,181 @@
+name: TinyASR build and probe v2
+
+# Builds the on-device recognizer for both ABIs (arm64-v8a for the phone, x86_64 for this
+# emulator), ships the Arabic pack inside the debug APK, and transcribes real audio on the
+# emulator. Every number in the report comes from this run's log.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/tinyasr-build2.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  tinyasr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
+
+      - name: Set up Android SDK, NDK and CMake
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1'
+
+      - name: Build libtinyasr for arm64 and x86_64
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          TC="$ANDROID_HOME/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          git clone --depth 1 https://github.com/dkaraush/tinyasr /tmp/tinyasr-src
+          cd /tmp/tinyasr-src
+          echo "tinyasr commit: $(git rev-parse HEAD)"
+          export CC_aarch64_linux_android="$TC/aarch64-linux-android24-clang"
+          export AR_aarch64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android24-clang"
+          export CC_x86_64_linux_android="$TC/x86_64-linux-android24-clang"
+          export AR_x86_64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TC/x86_64-linux-android24-clang"
+          cargo build --release --features c-api --target aarch64-linux-android
+          cargo build --release --features c-api --target x86_64-linux-android
+          LIBS="$GITHUB_WORKSPACE/android-app/app/src/main/cpp/libs"
+          mkdir -p "$LIBS/arm64-v8a" "$LIBS/x86_64"
+          cp target/aarch64-linux-android/release/libtinyasr.a "$LIBS/arm64-v8a/"
+          cp target/x86_64-linux-android/release/libtinyasr.a "$LIBS/x86_64/"
+          ls -l "$LIBS/arm64-v8a" "$LIBS/x86_64"
+
+      - name: Put the Arabic pack in the APK
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/src/main/assets/tinyasr
+          curl -fL -o /tmp/ar.tzf.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz"
+          curl -fL -o /tmp/silero_vad.onnx.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+          gunzip -c /tmp/ar.tzf.gz > android-app/app/src/main/assets/tinyasr/ar.tzf
+          gunzip -c /tmp/silero_vad.onnx.gz > android-app/app/src/main/assets/tinyasr/silero_vad.onnx
+          ls -l android-app/app/src/main/assets/tinyasr
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK
+        working-directory: android-app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_FILE: ${{ github.workspace }}/release-signing.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+          fi
+          mkdir -p app/src/main/assets
+          printf 'sha=%s\nbuilt=%s\n' "$(git rev-parse --short HEAD)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            > app/src/main/assets/build-info.txt
+          set +e
+          ./gradlew --no-daemon :app:assembleDebug 2>&1 | tee /tmp/gradle-build.log
+          BUILD_STATUS=${PIPESTATUS[0]}
+          set -e
+          if [ "$BUILD_STATUS" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/docs/screenshots"
+            grep -E "error:|e: |FAILURE|Execution failed|Could not|CMake|ndk" /tmp/gradle-build.log | tail -80 \
+              > "$GITHUB_WORKSPACE/docs/screenshots/tinyasr-build-error.txt" || true
+            echo "::error::the gradle build failed; see docs/screenshots/tinyasr-build-error.txt"
+            exit "$BUILD_STATUS"
+          fi
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | grep -E "tinyasr|libtinyasr|ar.tzf" | tee "$GITHUB_WORKSPACE/docs/screenshots/tinyasr-apk-contents.txt"
+
+      - name: Make the test clip
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/clips
+          # A tone only: it proves the pipeline end to end (decode, model load, transcribe call) on
+          # both ABIs. Real Egyptian audio is his, and it does not go into a public repository.
+          ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=220:duration=3" -ac 1 -ar 16000 /tmp/clips/tone.wav
+          ls -l /tmp/clips
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot the emulator and transcribe
+        timeout-minutes: 45
+        env:
+          CLIPS: /tmp/clips
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/tinyasr_probe.sh
+
+      - name: Keep the report in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          [ -s docs/screenshots/tinyasr-report.txt ] || echo "the probe produced no report" > docs/screenshots/tinyasr-report.txt
+          git config user.name screenshot-bot
+          git config user.email screenshot-bot@users.noreply.github.com
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH" || true
+            git reset --hard "origin/$BRANCH" || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Update the tinyasr report" || exit 0
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep 5
+          done
+
+      - name: Keep the debug APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tinyasr-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
