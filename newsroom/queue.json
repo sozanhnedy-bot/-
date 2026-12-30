@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:25:25Z",
+  "updated_at": "2026-12-30T03:25:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8429,13 +8429,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T19:38:34Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): إيفرتون، ديكنسون، للمشاركين، ماريس، نيوكاسل، جعبته",
-      "request_id": "NR-20261229-0008"
-    },
-    {
       "at": "2026-12-29T19:38:37Z",
       "robot": "editor",
       "status": "step_end",
@@ -9760,6 +9753,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0006 في 39 ثانية (كود 1).",
       "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:25:29Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
