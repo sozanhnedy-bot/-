@@ -896,6 +896,27 @@ def write_title(client, model: str, facts_block: str, topic: dict, queue: dict,
     return title[:160], labels, keywords
 
 
+def ensure_paragraphs(html: str) -> str:
+    """يلفّ نص القسم في فقرات <p> لو الموديل رجّع نص خام.
+
+    الحادثة (٣٠ ديسمبر): البند NR-20261230-0010 اتكتب على ٦ أقسام، وبعدها validate()
+    رفضته بـ«أقل من أربع فقرات» لأن الأقسام رجعت نص خام من غير <p> — البرومبت بيطلب
+    <p dir="rtl"> والموديل مابيلتزمش. ده تنسيق، مش محتوى: القاعدة (٤ فقرات) تفضل
+    زي ما هي، والنص اللي بيتحاسب عليها بقى فيه فقرات فعلًا.
+    """
+    text = str(html or "")
+    if not text.strip():
+        return text
+    if "<p" in text.lower():
+        return text
+    blocks = [block.strip() for block in re.split(r"\n\s*\n", text) if block.strip()]
+    if len(blocks) < 2:
+        blocks = [line.strip() for line in text.splitlines() if line.strip()]
+    if not blocks:
+        return text
+    return "\n".join(f'<p dir="rtl">{block}</p>' for block in blocks)
+
+
 def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
                       item: dict) -> dict | None:
     """المقال كله على أقسام. None معناها إن قسم فشل → البند يترفض، مش يتمطّ."""
@@ -908,6 +929,7 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
             # القسم اللي مش مسنود بحقائق بيتشال، مش يتمطّ — والمجموع هو اللي بيحكم.
             dropped.append(heading or "المقدمة")
             continue
+        body = ensure_paragraphs(body)
         parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body}' if heading else body)
     if dropped:
         common.log_run(queue, "writer", "sections_partial",
