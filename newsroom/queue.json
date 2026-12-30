@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:12:13Z",
+  "updated_at": "2026-12-30T19:12:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26,7 +26,7 @@
       "darelhilal.com": 1,
       "www.alyaum.com": 1
     },
-    "idle_chain": 2
+    "idle_chain": 3
   },
   "items": [
     {
@@ -10538,12 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:51:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-30T15:53:20Z",
       "robot": "coordinator",
       "status": "success",
@@ -11867,6 +11861,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T19:12:17Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
