@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:52:03Z",
+  "updated_at": "2026-12-30T17:52:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15,7 +15,7 @@
       "www.elwatannews.com": 1,
       "www.albawabhnews.com": 10,
       "gate.ahram.org.eg": 3,
-      "www.mubasher.info": 4,
+      "www.mubasher.info": 5,
       "english.ahram.org.eg": 1,
       "www.evertonfc.com": 1,
       "www.reutersconnect.com": 2,
@@ -23,7 +23,8 @@
       "www.spa.gov.sa": 3,
       "arabi21.com": 6,
       "www.masrawy.com": 1,
-      "darelhilal.com": 1
+      "darelhilal.com": 1,
+      "www.alyaum.com": 1
     },
     "idle_chain": 0
   },
@@ -9641,14 +9642,14 @@
     {
       "request_id": "NR-20261230-0010",
       "created_at": "2026-12-30T11:20:37Z",
-      "updated_at": "2026-12-30T17:52:03Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2026-12-30T17:52:34Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {
         "writer": 3
       },
-      "next_attempt_at": "2026-12-30T17:52:02Z",
-      "last_error_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": null,
+      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات المتوفرة في النصوص المصدرية قصيرة للغاية ولا تتيح كتابة تقرير بالحد الأدنى المطلوب للطول وهو 450 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص.",
       "topic": {
         "title": "جنيه مصري",
         "primary_url": "https://www.mubasher.info/news/21595661/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%81%D9%8A-11-%D8%A8%D9%86%D9%83%D8%A7-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1",
@@ -9738,9 +9739,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T17:52:34Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مصادر غير كافية للكتابة: المعلومات المتوفرة في النصوص المصدرية قصيرة للغاية ولا تتيح كتابة تقرير بالحد الأدنى المطلوب للطول وهو 450 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
         }
       ],
-      "started_at": "2026-12-30T17:52:03Z",
+      "started_at": "2026-12-30T17:52:06Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
