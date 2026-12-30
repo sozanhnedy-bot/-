@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:32:16Z",
+  "updated_at": "2026-12-30T20:32:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1
     },
-    "idle_chain": 5
+    "idle_chain": 0
   },
   "items": [
     {
@@ -10623,12 +10623,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T16:39:55Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-30T16:51:22Z",
       "robot": "coordinator",
       "status": "restart",
@@ -11937,6 +11931,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0016 في 18 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:20Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
