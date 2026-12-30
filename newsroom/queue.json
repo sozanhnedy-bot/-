@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:43:34Z",
+  "updated_at": "2026-12-30T06:07:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8856,16 +8856,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
+    },
+    {
+      "request_id": "NR-20261230-0008",
+      "created_at": "2026-12-30T06:07:34Z",
+      "updated_at": "2026-12-30T06:07:34Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "دفاع مدني",
+        "primary_url": "https://ajel.sa/local/kzfuppy9r",
+        "primary_source": "صحيفة عاجل",
+        "category": "arab",
+        "published_at": "2026-12-30T05:40:00Z",
+        "sources": [
+          {
+            "name": "صحيفة عاجل",
+            "url": "https://ajel.sa/local/kzfuppy9r",
+            "summary": "\"الدفاع المدني\" يعلن زوال الخطر في جازان",
+            "published_at": "2026-12-30T05:40:00Z"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC/5358268-%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D9%8A%D8%AF%D9%85%D8%B1-%D9%88%D8%B1%D8%B4%D8%A7%D9%8B-%D9%84%D9%84%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D9%91%D8%B1%D8%A7%D8%AA-%D9%88%D9%85%D8%B9%D8%A7%D9%85%D9%84-%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86",
+            "summary": "التحالف يدمر ورشاً للصواريخ والمسيّرات ومعامل كيميائية للحوثيين",
+            "published_at": "2026-12-30T05:40:00Z"
+          },
+          {
+            "name": "إرم نيوز",
+            "url": "https://www.eremnews.com/news/arab-world/pi2s0ak",
+            "summary": "الدفاع المدني السعودي يعلن زوال الخطر في جازان بعد تحذير من هجمات محتملة",
+            "published_at": "2026-12-30T05:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "دفاع مدني",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "200+",
+          "appeared_at": "2026-12-30T05:40:00Z"
+        },
+        "picked_at": "2026-12-30T06:07:34Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T06:07:34Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «دفاع مدني» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T05:40:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T00:52:51Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261229-0011"
-    },
     {
       "at": "2026-12-30T00:52:58Z",
       "robot": "writer",
@@ -10219,6 +10271,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T06:07:34Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0008: الرادار طلب خبرًا من ترند «دفاع مدني» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T05:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0008"
     }
   ]
 }
