@@ -1202,7 +1202,7 @@ public final class EditorActivity extends Activity {
                 + (toolRowWrap == null ? -1 : toolRowWrap.getHeight())
                 + " sheetBottom=" + (sheetBody == null ? -1 : sheetBody.getBottom())
                 + " sheetH=" + (sheetBody == null ? -1 : sheetBody.getHeight())
-                + " screenH=" + (screen == null ? -1 : screen.getHeight())), 700L);
+                + " scrimH=" + sheetScrim.getHeight()), 700L);
     }
 
     /**
