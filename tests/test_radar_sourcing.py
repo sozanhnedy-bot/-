@@ -23,19 +23,28 @@ class FeedMatchTests(unittest.TestCase):
         self.assertTrue(radar.feed_match(
             "مصفاة جازان السعودية", "مقذوف مجهول يصيب ناقلة في مصفاة جازان السعودية"))
 
-    def test_a_two_word_trend_is_below_the_word_floor(self):
-        # قرار ٣٠ ديسمبر: شرط الـ٣ كلمات باقي زي ما هو، وتكلفته إن ترند بكلمتين
-        # زي «مصفاة جازان» مايتطابقش حتى لو القصة عندنا.
-        self.assertEqual(radar.FEED_MATCH_MIN_WORDS, 3)
-        self.assertFalse(radar.feed_match(
+    def test_a_two_word_trend_now_matches(self):
+        # ٣٠ ديسمبر: الشرط كان ٣ كلمات، وكان بيرمي «مصفاة جازان» (٠٫٢٩) و«الدفاع المدني»
+        # — وهما بالظبط المطابقتين الحقيقيتين. اتنزل لـ٢، واللي بيمنع الأخطاء بقى
+        # قايمة الكلمات العامة (فيها الشهور) وشرط الـ٤ حروف.
+        self.assertEqual(radar.FEED_MATCH_MIN_WORDS, 2)
+        self.assertTrue(radar.feed_match(
             "مصفاة جازان", "مقذوف مجهول يصيب ناقلة في مصفاة جازان السعودية"))
+        self.assertTrue(radar.feed_match(
+            "الدفاع المدني", "الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان"))
+
+    def test_a_month_is_not_a_distinctive_word(self):
+        self.assertIn("يناير", radar.GENERIC_TITLE_WORDS)
 
     def test_a_one_word_trend_never_matches(self):
         self.assertFalse(radar.feed_match("فيروس", "فيروس غامض ينتقل من الأبقار إلى البشر"))
 
     def test_a_short_trend_with_a_common_word_does_not_match(self):
+        # «يناير» شهر مش كلمة مميزة، فالترند مالوش ولا كلمة مميزة.
         self.assertFalse(radar.feed_match(
             "7 يناير", "أسعار المنازل في بريطانيا تسجل أول تراجع سنوي"))
+        self.assertFalse(radar.feed_match(
+            "7 يناير", "تقرير عن يناير وأثره على أسعار المنازل في بريطانيا"))
 
     def test_an_unrelated_story_does_not_match(self):
         self.assertFalse(radar.feed_match(
