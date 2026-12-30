@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:55:55Z",
+  "updated_at": "2026-12-30T17:56:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10142,12 +10142,14 @@
     {
       "request_id": "NR-20261230-0014",
       "created_at": "2026-12-30T15:48:36Z",
-      "updated_at": "2026-12-30T17:55:55Z",
-      "state": "running",
+      "updated_at": "2026-12-30T17:56:21Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T17:56:51Z",
+      "last_error_ar": "المقال 319 كلمة وأقل من الحد 400، فرجع للكاتب.",
       "topic": {
         "title": "نقابة الموسيقيين",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283514",
@@ -10239,11 +10241,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T17:56:21Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 319 كلمة وأقل من الحد 400، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T17:55:55Z",
-      "rejection": null,
-      "gates": {}
+      "started_at": "2026-12-30T17:55:57Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      },
+      "gates": {
+        "length": 1
+      }
     },
     {
       "request_id": "NR-20261230-0015",
@@ -10417,39 +10431,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T12:54:40Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "25 كلمة مش في القاموس ولا في المصادر (مسموحة): مصرفية، عملاءها، مهامهم، وتجدر، خدماتها، للجمهور",
-      "request_id": "NR-20261230-0011"
-    },
-    {
-      "at": "2026-12-30T13:02:22Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «ريال سعودي» اترمى."
-    },
-    {
-      "at": "2026-12-30T13:07:39Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
-      "request_id": "NR-20261230-0011"
-    },
-    {
-      "at": "2026-12-30T13:07:41Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261230-0011 على البلوجر.",
-      "request_id": "NR-20261230-0011"
-    },
-    {
-      "at": "2026-12-30T13:15:33Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 46 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2026-12-30T13:15:36Z",
       "robot": "coordinator",
@@ -11719,6 +11700,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T17:56:02Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 21 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T17:56:12Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T17:56:17Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 313 كلمة والمطلوب 400 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T17:56:21Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى 400 كلمة دون تكرار أو حشو غير مبرر.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T17:56:21Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0014 في 24 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
     }
   ]
