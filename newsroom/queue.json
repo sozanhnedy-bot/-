@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:37:39Z",
+  "updated_at": "2026-12-30T19:37:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,12 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T16:09:08Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «بول سليمان» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
       "at": "2026-12-30T16:09:09Z",
       "robot": "radar",
       "status": "queued",
@@ -11861,6 +11855,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «newcastle vs nottm forest» اترمى."
+    },
+    {
+      "at": "2026-12-30T19:37:42Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
