@@ -1,0 +1,92 @@
+name: Remove duplicate figures three
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dedup3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dedup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Dedup figures and write the report
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, re, urllib.request, urllib.parse
+          
+          CID = os.environ["BLOGGER_CLIENT_ID"]; CSEC = os.environ["BLOGGER_CLIENT_SECRET"]
+          RT = os.environ["BLOGGER_REFRESH_TOKEN"]; BLOG = os.environ["BLOGGER_BLOG_ID"]
+          IDS = ["9083202599004961055", "5171491164427945695", "6529402988737362433", "7110574238798000088"]
+          OUT = []
+          
+          def token():
+              data = urllib.parse.urlencode({"client_id": CID, "client_secret": CSEC,
+                                             "refresh_token": RT, "grant_type": "refresh_token"}).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data, method="POST")
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)["access_token"]
+          
+          def call(url, tok, body=None, method="GET"):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(url, data=data, method=method, headers={
+                  "Authorization": "Bearer " + tok, "Content-Type": "application/json; charset=UTF-8"})
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  return json.load(r)
+          
+          tok = token()
+          base = "https://www.googleapis.com/blogs"  # unused
+          base = "https://www.googleapis.com/blogger/v3/blogs/" + BLOG + "/posts/"
+          for pid in IDS:
+              post = call(base + pid, tok)
+              c = post.get("content") or ""
+              figs = [m.start() for m in re.finditer(r"<figure", c)]
+              marks = [m.start() for m in re.finditer(re.escape('<div dir="rtl">'), c)]
+              OUT.append("%s len=%d figures=%d rtl=%d" % (pid, len(c), len(figs), len(marks)))
+              if len(figs) < 2:
+                  OUT.append("  nothing to remove")
+                  continue
+              # drop every figure block after the first
+              first_end = c.find("</figure>", figs[0])
+              if first_end < 0:
+                  OUT.append("  first figure has no close tag, left alone")
+                  continue
+              head = c[:first_end + len("</figure>")]
+              rest = c[first_end + len("</figure>"):]
+              rest_clean = re.sub(r"<figure[\s\S]*?</figure>", "", rest)
+              new = (head + rest_clean).strip()
+              body = {"kind": "blogger#post", "id": post["id"], "title": post["title"],
+                      "content": new, "labels": post.get("labels") or []}
+              out = call(base + pid, tok, body, method="PUT")
+              oc = out.get("content") or ""
+              OUT.append("  fixed len %d -> %d, figures now %d" % (len(c), len(oc), oc.count("<figure")))
+              OUT.append("  title kept: " + (out.get("title") or "")[:40])
+          
+          open("docs/dedup-report.txt", "w", encoding="utf-8").write("\n".join(OUT) + "\n")
+          print("\n".join(OUT))
+          PYCODE
+      - name: Commit the report
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          git add docs/dedup-report.txt
+          git commit -m "docs: report from the duplicate-figure pass" || true
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep $((a*5))
+          done
