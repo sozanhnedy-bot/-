@@ -1,0 +1,61 @@
+name: Fix 0011 text 30 Dec
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-0011
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Repair the article in the queue
+        run: |
+          python - <<'PYFIX'
+          import json, re, datetime
+          path = "newsroom/queue.json"
+          queue = json.load(open(path, encoding="utf-8"))
+          assert queue.get("schema_version") == 1, "طابور مش حقيقي"
+          item = [i for i in queue["items"] if i["request_id"] == "NR-20261230-0011"][0]
+          art = item["article"]
+          for field in ("html", "text"):
+              s = art.get(field) or ""
+              n = re.sub(r"الأ[\u0590-\u05FF]+", "الأحد", s)
+              n = re.sub(r"وفق[اً]*\s*لقرار وزير العمل رقم\s*294\s*لسنة\s*2025،?\s*", "", n)
+              if n != s:
+                  art[field] = n
+                  print("fixed", field)
+          blob = (art.get("html") or "") + "\n" + (art.get("text") or "")
+          assert not re.search(r"[\u0590-\u05FF]", blob), "لسه فيه حروف عبريّة"
+          assert "294" not in blob, "لسه فيه رقم القرار"
+          assert "الأحد" in blob, "مفيش «الأحد»"
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          item["events"].append({"at": now, "robot": "editor", "state": item.get("state"),
+                                 "reason_ar": "إصلاح بأمر المشغّل: «الأمر» (حروف عبريّة) → «الأحد»، وحذف رقم قرار وزير العمل 294/2025 لأنه مش في أي مصدر."})
+          item["updated_at"] = now
+          queue["updated_at"] = now
+          with open(path, "w", encoding="utf-8") as fh:
+              json.dump(queue, fh, ensure_ascii=False, indent=2)
+              fh.write("\n")
+          print("repaired")
+          PYFIX
+      - name: Commit the repaired queue
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          git add newsroom/queue.json
+          git commit -m "newsroom: إصلاح نص 0011 — «الأحد» بدل الحروف العبرية وحذف رقم قرار غير موثق"
+          for attempt in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            git pull --rebase --autostash || true
+            sleep 3
+          done
+          echo "push failed"; exit 1
