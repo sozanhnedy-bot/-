@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:33:57Z",
+  "updated_at": "2026-12-30T21:33:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10462,6 +10462,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 315 كلمة وأقل من الحد 380، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-30T21:33:59Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -10478,8 +10484,8 @@
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-30T21:32:49Z",
-      "state": "queued",
+      "started_at": "2026-12-30T21:33:59Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10514,7 +10520,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-30T21:33:01Z"
+      "updated_at": "2026-12-30T21:33:59Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -10911,13 +10917,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T18:22:15Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-30T18:22:16Z",
       "robot": "writer",
@@ -12228,6 +12227,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0013 في 18 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:33:59Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
