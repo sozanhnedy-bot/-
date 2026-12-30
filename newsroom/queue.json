@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T16:09:02Z",
+  "updated_at": "2026-12-30T16:09:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10203,30 +10203,64 @@
         "signature": "المقال اقل من اربع فقرات فالمقال اترفض قبل النشر",
         "count": 1
       }
+    },
+    {
+      "request_id": "NR-20261230-0015",
+      "created_at": "2026-12-30T16:09:09Z",
+      "updated_at": "2026-12-30T16:09:09Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "عمرو قلاوة",
+        "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%AE%D9%84%D8%A7%D9%81-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D9%8A%D8%B9%D8%B7%D9%84-%D8%AD%D8%B3%D9%85-%D8%B5%D9%81%D9%82%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%89-%D9%85%D8%B9-%D8%B9%D9%85%D8%B1%D9%88-%D9%82%D9%84%D8%A7%D9%88%D8%A9/7674073",
+        "primary_source": "اليوم السابع",
+        "category": "arab",
+        "published_at": "2026-12-30T15:50:00Z",
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/30/%D8%AE%D9%84%D8%A7%D9%81-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D9%8A%D8%B9%D8%B7%D9%84-%D8%AD%D8%B3%D9%85-%D8%B5%D9%81%D9%82%D8%A9-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%89-%D9%85%D8%B9-%D8%B9%D9%85%D8%B1%D9%88-%D9%82%D9%84%D8%A7%D9%88%D8%A9/7674073",
+            "summary": "خلاف على المقابل يعطل حسم صفقة الأهلى مع عمرو قلاوة فى يناير",
+            "published_at": "2026-12-30T15:50:00Z"
+          },
+          {
+            "name": "صدى البلد",
+            "url": "https://www.elbalad.news/7237124",
+            "summary": "أحمد شوبير: الأهلي أنهى اتفاقه مع عمرو قلاوة واللاعب وافق.. وسيراميكا يطلب أحمد رضا وعمر سيد معوض",
+            "published_at": "2026-12-30T15:50:00Z"
+          }
+        ],
+        "cluster_size": 2,
+        "single_source": false,
+        "source_outlets": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "عمرو قلاوة",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "500+",
+          "appeared_at": "2026-12-30T15:50:00Z"
+        },
+        "picked_at": "2026-12-30T16:09:09Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T16:09:09Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «عمرو قلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:50:00Z) من 2 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T11:23:00Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T11:23:27Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T11:23:29Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-30T11:23:29Z",
       "robot": "writer",
@@ -11521,6 +11555,25 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 37 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T16:09:04Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T16:09:08Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «بول سليمان» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T16:09:09Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0015: الرادار طلب خبرًا من ترند «عمرو قلاوة» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:50:00Z) من 2 مصادر.",
+      "request_id": "NR-20261230-0015"
     }
   ]
 }
