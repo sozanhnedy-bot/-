@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:50:30Z",
+  "updated_at": "2026-12-30T11:50:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,9 +8521,9 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T11:50:30Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-30T11:50:34Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 6
       },
@@ -8618,7 +8618,17 @@
         "has_burned_text": false,
         "generated_at": "2026-12-30T11:50:19Z"
       },
-      "publication": null,
+      "publication": {
+        "id": "9156511639692653338",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-30T13:50:33+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "events": [
         {
           "at": "2026-12-30T02:42:56Z",
@@ -8823,12 +8833,26 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-30T11:50:34Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html"
         }
       ],
-      "started_at": "2026-12-30T11:50:30Z",
+      "started_at": "2026-12-30T11:50:32Z",
       "rejection": null,
-      "handoff_at": "2026-12-30T11:50:25Z",
-      "claim": null
+      "handoff_at": null,
+      "claim": null,
+      "blog_check": {
+        "checked_at": "2026-12-30T11:50:33Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.47,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "request_id": "NR-20261230-0006",
@@ -9593,20 +9617,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T06:09:57Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0007 في 64 ثانية (كود 1).",
-      "request_id": "NR-20261230-0007"
-    },
-    {
-      "at": "2026-12-30T06:09:59Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0008 (المرحلة writer).",
-      "request_id": "NR-20261230-0008"
-    },
     {
       "at": "2026-12-30T06:10:10Z",
       "robot": "writer",
@@ -10968,6 +10978,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261230-0005 (المرحلة publisher).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T11:50:32Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T11:50:34Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261230-0005 على البلوجر.",
       "request_id": "NR-20261230-0005"
     }
   ]
