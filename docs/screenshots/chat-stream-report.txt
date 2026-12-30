@@ -1,151 +1,73 @@
-resumed:  topResumedActivity=ActivityRecord{1141c89 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t8}
-model set to: gemini-3.5-flash-lite
+resumed:  topResumedActivity=ActivityRecord{e63c18f u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t8}
 sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-3.5-flash-lite round 1 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-3.5-flash-lite round 2 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-3.5-flash-lite round 3 finished
-model set to: gemini-3.1-flash-lite
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-3.1-flash-lite round 1 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-3.1-flash-lite round 2 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-3.1-flash-lite round 3 finished
-model set to: gemini-2.5-flash-lite
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-2.5-flash-lite round 1 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-2.5-flash-lite round 2 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-gemini-2.5-flash-lite round 3 finished
-sent: ازيك يا علاء، ايه اخبار النهاردة؟
-round 1 finished on attempt 1
+round 1 finished on attempt 2
 sent: ازيك يا علاء، ايه اخبار النهاردة؟
 round 2 finished on attempt 1
 sent: ازيك يا علاء، ايه اخبار النهاردة؟
 round 3 finished on attempt 1
 --- the stream ---
-12-30 20:47:47.642  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:47:48.582  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:47:48.587  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:47:48.619  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:47:52.097  3579  3579 I WorldNewsEditor: chat stream: first=3242ms total=3479ms paints=2 chars=60 (log)
-12-30 20:47:52.097  3579  3579 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كله تمام وشغال، قولي حابب نعمل فيديو إيه النهاردة؟
-12-30 20:47:52.097  3579  3579 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
-12-30 20:47:59.845  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:00.882  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:00.884  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:00.906  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:02.383  3579  3579 I WorldNewsEditor: chat stream: first=1408ms total=1481ms paints=1 chars=54 (log)
-12-30 20:48:02.383  3579  3579 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كله تمام، قولي حابب نعمل فيديو إيه النهاردة؟
-12-30 20:48:02.383  3579  3579 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
-12-30 20:48:06.075  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:07.081  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:07.083  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:07.095  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:10.115  3579  3579 I WorldNewsEditor: chat stream: first=2758ms total=3022ms paints=2 chars=54 (log)
-12-30 20:48:10.115  3579  3579 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كلو تمام، قولي حابب نعمل فيديو إيه النهاردة؟
-12-30 20:48:10.115  3579  3579 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
-12-30 20:48:20.250  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:21.190  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:21.192  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:21.198  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:22.335  3579  3579 I WorldNewsEditor: chat stream: first=956ms total=1138ms paints=1 chars=54 (log)
-12-30 20:48:22.335  3579  3579 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كله تمام، قولي حابب نعمل فيديو إيه النهاردة؟
-12-30 20:48:22.335  3579  3579 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
-12-30 20:48:28.354  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:29.308  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:29.310  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:29.316  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:29.890  3579  3579 I WorldNewsEditor: chat stream: first=542ms total=575ms paints=0 chars=54 (log)
-12-30 20:48:29.890  3579  3579 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كله تمام، قولي حابب نعمل فيديو إيه النهاردة؟
-12-30 20:48:29.890  3579  3579 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
-12-30 20:48:34.418  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:35.347  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:35.349  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:35.354  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:36.314  3579  3579 I WorldNewsEditor: chat stream: first=874ms total=961ms paints=0 chars=57 (log)
-12-30 20:48:36.316  3579  3579 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله زي الفل، قولي بقى ناوي نعمل فيديو إيه النهاردة؟
-12-30 20:48:36.316  3579  3579 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
-12-30 20:48:48.471  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:49.399  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:49.400  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:49.406  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:49.905  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:48:49.905  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=500ms paints=0 chars=0 (log)
-12-30 20:48:54.505  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:55.434  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:55.436  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:48:55.441  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:48:55.954  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:48:55.954  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=514ms paints=0 chars=0 (log)
-12-30 20:49:02.543  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:03.473  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:03.475  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:03.480  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:49:04.058  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:04.058  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=579ms paints=0 chars=0 (log)
-12-30 20:49:08.581  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:09.522  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:09.523  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:09.528  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:49:10.081  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:10.082  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=555ms paints=0 chars=0 (log)
-12-30 20:49:16.631  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:17.560  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:17.562  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:17.566  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:49:18.108  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:18.109  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=543ms paints=0 chars=0 (log)
-12-30 20:49:22.670  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:23.611  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:23.613  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:23.618  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:49:24.045  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:24.045  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=428ms paints=0 chars=0 (log)
+12-30 21:02:39.324  3545  3545 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:40.318  3545  3545 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:40.323  3545  3545 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:40.372  3545  3545 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
+12-30 21:02:43.361  3545  3545 I WorldNewsEditor: chat stream: first=2450ms total=2991ms paints=3 chars=66 (log)
+12-30 21:02:43.361  3545  3545 I WorldNewsEditor: agent turn: calls=0 text=أهلاً بيك، النهاردة الأجواء رايقة والشغل كتير، قولي تحب نبدأ بإيه؟
+12-30 21:02:43.361  3545  3545 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 21:02:49.576  3545  3545 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:50.508  3545  3545 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:50.510  3545  3545 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:50.516  3545  3545 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
+12-30 21:02:51.751  3545  3545 I WorldNewsEditor: chat stream: first=1141ms total=1236ms paints=1 chars=66 (log)
+12-30 21:02:51.752  3545  3545 I WorldNewsEditor: agent turn: calls=0 text=أهلاً بيك، النهاردة الأجواء رايقة والشغل كتير، قولي تحب نبدأ بإيه؟
+12-30 21:02:51.752  3545  3545 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 21:02:57.693  3545  3545 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:58.630  3545  3545 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:58.633  3545  3545 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:58.642  3545  3545 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
+12-30 21:02:59.883  3545  3545 I WorldNewsEditor: chat stream: first=1220ms total=1242ms paints=0 chars=66 (log)
+12-30 21:02:59.883  3545  3545 I WorldNewsEditor: agent turn: calls=0 text=أهلاً بيك، النهاردة الأجواء رايقة والشغل كتير، قولي تحب نبدأ بإيه؟
+12-30 21:02:59.883  3545  3545 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
 --- the last lines of the app, whatever they are ---
-12-30 20:49:09.741  3579  5920 I WorldNewsEditor: agent turn attempt 1 failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:09.755  3579  4942 I WorldNewsEditor: desk model: gemini-2.5-flash-lite
-12-30 20:49:09.756  3579  4942 I WorldNewsEditor: desk prompt: total=3205 house=1359 skills=85 state=392 history=20 order=33
-12-30 20:49:10.080  3579  5920 I WorldNewsEditor: agent turn attempt 2 failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:10.081  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:10.082  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=555ms paints=0 chars=0 (log)
-12-30 20:49:16.631  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:16.646  3579  3579 I WorldNewsEditor: sheet opened: الشات at 155435
-12-30 20:49:17.361  3579  3579 I WorldNewsEditor: sheet layout: tools=200 sheetBottom=1925 sheetH=1909 scrimH=2209
-12-30 20:49:17.459  3579  3579 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=99 bottom=576 h=477 | 1:LinearLayout top=11 bottom=587 h=576 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=576 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
-12-30 20:49:17.560  3579  3579 I WorldNewsEditor: harness chat: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:17.560  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:17.562  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:17.565  3579  3579 I WorldNewsEditor: skill matched: none
-12-30 20:49:17.566  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:49:17.571  3579  4826 I WorldNewsEditor: desk model: gemini-2.5-flash-lite
-12-30 20:49:17.571  3579  4826 I WorldNewsEditor: desk prompt: total=3205 house=1359 skills=85 state=392 history=20 order=33
-12-30 20:49:17.812  3579  5928 I WorldNewsEditor: agent turn attempt 1 failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:17.819  3579  4826 I WorldNewsEditor: desk model: gemini-2.5-flash-lite
-12-30 20:49:17.819  3579  4826 I WorldNewsEditor: desk prompt: total=3205 house=1359 skills=85 state=392 history=20 order=33
-12-30 20:49:18.103  3579  5928 I WorldNewsEditor: agent turn attempt 2 failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:18.108  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:18.109  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=543ms paints=0 chars=0 (log)
-12-30 20:49:22.670  3579  3579 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:22.697  3579  3579 I WorldNewsEditor: sheet opened: الشات at 161486
-12-30 20:49:23.412  3579  3579 I WorldNewsEditor: sheet layout: tools=200 sheetBottom=1925 sheetH=1909 scrimH=2209
-12-30 20:49:23.510  3579  3579 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=99 bottom=576 h=477 | 1:LinearLayout top=11 bottom=587 h=576 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=576 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
-12-30 20:49:23.611  3579  3579 I WorldNewsEditor: harness chat: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:23.611  3579  3579 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:23.613  3579  3579 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
-12-30 20:49:23.616  3579  3579 I WorldNewsEditor: skill matched: none
-12-30 20:49:23.618  3579  3579 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
-12-30 20:49:23.622  3579  4838 I WorldNewsEditor: desk model: gemini-2.5-flash-lite
-12-30 20:49:23.622  3579  4838 I WorldNewsEditor: desk prompt: total=3180 house=1359 skills=85 state=367 history=20 order=33
-12-30 20:49:23.790  3579  5954 I WorldNewsEditor: agent turn attempt 1 failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:23.797  3579  4827 I WorldNewsEditor: desk model: gemini-2.5-flash-lite
-12-30 20:49:23.797  3579  4827 I WorldNewsEditor: desk prompt: total=3180 house=1359 skills=85 state=367 history=20 order=33
-12-30 20:49:24.045  3579  5954 I WorldNewsEditor: agent turn attempt 2 failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:24.045  3579  3579 I WorldNewsEditor: agent turn failed: This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
-12-30 20:49:24.045  3579  3579 I WorldNewsEditor: chat stream: first=-1ms total=428ms paints=0 chars=0 (log)
+12-30 21:02:40.216  3545  3545 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=99 bottom=576 h=477 | 1:LinearLayout top=11 bottom=587 h=576 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=576 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
+12-30 21:02:40.318  3545  3545 I WorldNewsEditor: harness chat: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:40.318  3545  3545 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:40.323  3545  3545 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:40.370  3545  3545 I WorldNewsEditor: skill matched: none
+12-30 21:02:40.372  3545  3545 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
+12-30 21:02:40.790  3545  4626 I WorldNewsEditor: skill catalog unreadable: skills-manifest.jsonl.gz
+12-30 21:02:40.890  3545  4626 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
+12-30 21:02:40.890  3545  4626 I WorldNewsEditor: desk prompt: total=2872 house=1359 skills=85 state=59 history=2 order=33
+12-30 21:02:43.361  3545  3545 I WorldNewsEditor: chat stream: first=2450ms total=2991ms paints=3 chars=66 (log)
+12-30 21:02:43.361  3545  3545 I WorldNewsEditor: agent turn: calls=0 text=أهلاً بيك، النهاردة الأجواء رايقة والشغل كتير، قولي تحب نبدأ بإيه؟
+12-30 21:02:43.361  3545  3545 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 21:02:49.576  3545  3545 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:49.592  3545  3545 I WorldNewsEditor: sheet opened: الشات at 72076
+12-30 21:02:50.308  3545  3545 I WorldNewsEditor: sheet layout: tools=200 sheetBottom=1925 sheetH=1909 scrimH=2209
+12-30 21:02:50.406  3545  3545 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=99 bottom=576 h=477 | 1:LinearLayout top=11 bottom=587 h=576 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=576 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
+12-30 21:02:50.508  3545  3545 I WorldNewsEditor: harness chat: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:50.508  3545  3545 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:50.510  3545  3545 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:50.515  3545  3545 I WorldNewsEditor: skill matched: none
+12-30 21:02:50.516  3545  3545 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
+12-30 21:02:50.555  3545  4628 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
+12-30 21:02:50.556  3545  4628 I WorldNewsEditor: desk prompt: total=2989 house=1359 skills=85 state=176 history=4 order=33
+12-30 21:02:51.751  3545  3545 I WorldNewsEditor: chat stream: first=1141ms total=1236ms paints=1 chars=66 (log)
+12-30 21:02:51.752  3545  3545 I WorldNewsEditor: agent turn: calls=0 text=أهلاً بيك، النهاردة الأجواء رايقة والشغل كتير، قولي تحب نبدأ بإيه؟
+12-30 21:02:51.752  3545  3545 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 21:02:57.693  3545  3545 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:57.711  3545  3545 I WorldNewsEditor: sheet opened: الشات at 80195
+12-30 21:02:58.428  3545  3545 I WorldNewsEditor: sheet layout: tools=200 sheetBottom=1925 sheetH=1909 scrimH=2209
+12-30 21:02:58.527  3545  3545 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=99 bottom=576 h=477 | 1:LinearLayout top=11 bottom=587 h=576 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=576 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
+12-30 21:02:58.630  3545  3545 I WorldNewsEditor: harness chat: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:58.630  3545  3545 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:58.633  3545  3545 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 21:02:58.641  3545  3545 I WorldNewsEditor: skill matched: none
+12-30 21:02:58.642  3545  3545 I WorldNewsEditor: chat stream: no bubble thread, streaming into the log
+12-30 21:02:58.732  3545  4626 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
+12-30 21:02:58.732  3545  4626 I WorldNewsEditor: desk prompt: total=3106 house=1359 skills=85 state=293 history=6 order=33
+12-30 21:02:59.883  3545  3545 I WorldNewsEditor: chat stream: first=1220ms total=1242ms paints=0 chars=66 (log)
+12-30 21:02:59.883  3545  3545 I WorldNewsEditor: agent turn: calls=0 text=أهلاً بيك، النهاردة الأجواء رايقة والشغل كتير، قولي تحب نبدأ بإيه؟
+12-30 21:02:59.883  3545  3545 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
 --- resumed at the end ---
-    topResumedActivity=ActivityRecord{1141c89 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t8}
+    topResumedActivity=ActivityRecord{e63c18f u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t8}
 --- crashes ---
