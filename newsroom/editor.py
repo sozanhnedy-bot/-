@@ -16,7 +16,7 @@ BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 # المرجع الحقيقي لكشف التكرار: آخر بوستات المدونة نفسها، مش ملف حالة مشترك.
 BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=20"
 MIN_IMAGE_BYTES = 30000
-MIN_WORDS = 300
+MIN_WORDS = 450
 MAX_WORDS = 1000
 
 
