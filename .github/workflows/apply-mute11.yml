@@ -1,0 +1,69 @@
+name: Mute gate measured run
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute11.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Print the numbers and run the gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Mute gate: close the system dialog, open the audio section, then tap"
+          SH = ".github/scripts/capture_mute_gate.sh"
+          SCRIPT_B64 = "IyEvdXNyL2Jpbi9lbnYgYmFzaAojIFRoZSBuYXJyYXRpb24gbXV0ZSwgZHJpdmVuIGJ5IHJlYWwgdGFwcyBvbiB0aGUgZW11bGF0b3I6IG11dGUsIHJlc3RvcmUsIG11dGUuCiMKIyBUaGUgY29udHJvbCBkaWQgbm90IGV4aXN0IHVudGlsIHRvZGF5IC0gdGhlIG1ldGhvZCB3YXMgdGhlcmUgYW5kIG5vdGhpbmcgY2FsbGVkIGl0IC0gc28gdGhpcyBydW4KIyBwcm92ZXMgdGhlIGNvbnRyb2wsIHRoZSB0d28td2F5IHN0YXRlLCBhbmQgdGhlIHRyYWNrIGl0IGFjdHMgb24uIE5vIGNsYWltIGFib3V0IHRoZSB2b2ljZSBpcyBtYWRlCiMgaGVyZTogR2VtaW5pIFRUUyByZWZ1c2VzIG9uIHRoZSBlbXVsYXRvciwgc28gdGhlIHRyYWNrIGlzIGEgdG9uZSBhbmQgdGhlIHZvaWNlIGlzIHByb3ZlZCBieSB0aGUKIyBmaWx0ZXIgbGluZSwgbm90IGJ5IHRoaXMgZmlsZS4Kc2V0IC11byBwaXBlZmFpbAoKUEtHPWNvbS53b3JsZG5ld3MubmV3c2FwcApGSUxFUz0vc2RjYXJkL0FuZHJvaWQvZGF0YS8kUEtHL2ZpbGVzCkxBVU5DSEVSPSIkUEtHL2NvbS50aHJlYWRzZG9jdW1lbnRhcnluZXdzLmFwcC5Ib21lQWN0aXZpdHkiCkFQSz0ke0FQSzotYW5kcm9pZC1hcHAvYXBwL2J1aWxkL291dHB1dHMvYXBrL2RlYnVnL2FwcC1kZWJ1Zy5hcGt9CkZBSUxFRD0wClJFUE9SVD1kb2NzL3NjcmVlbnNob3RzL211dGUtZ2F0ZS1yZXBvcnQudHh0Cm1rZGlyIC1wIGRvY3Mvc2NyZWVuc2hvdHMKOiA+ICIkUkVQT1JUIgoKbm90ZSgpIHsgZWNobyAiJEAiIHwgdGVlIC1hICIkUkVQT1JUIjsgfQoKc2hvdCgpIHsKICBsb2NhbCBuYW1lPSIkMSIKICBmb3IgYXR0ZW1wdCBpbiAxIDIgMzsgZG8KICAgIGlmIHRpbWVvdXQgMzAgYWRiIGV4ZWMtb3V0IHNjcmVlbmNhcCAtcCA+ICIkbmFtZSIgMj4vZGV2L251bGwgJiYgWyAtcyAiJG5hbWUiIF07IHRoZW4KICAgICAgbm90ZSAiY2FwdHVyZWQgJG5hbWUgb24gYXR0ZW1wdCAkYXR0ZW1wdCAoJCh3YyAtYyA8ICIkbmFtZSIpIGJ5dGVzKSIKICAgICAgcmV0dXJuIDAKICAgIGZpCiAgICBzbGVlcCA0CiAgZG9uZQogIG5vdGUgIjo6ZXJyb3I6OmNvdWxkIG5vdCBjYXB0dXJlICRuYW1lIgogIEZBSUxFRD0xCiAgcmV0dXJuIDEKfQoKIyBBIHN5c3RlbSBkaWFsb2cgb24gdG9wIG9mIHRoZSBhcHAgaGlkZXMgZXZlcnkgY29udHJvbC4gQmFjayB3b3VsZCBjbG9zZSB0aGUgZWRpdG9yIGl0c2VsZiwgc28gdGhlCiMgZGlhbG9nJ3Mgb3duIGJ1dHRvbiBpcyB0YXBwZWQgaW5zdGVhZCAtIGFuZCBvbmx5IHdoZW4gdGhlIGRpYWxvZyBpcyBhY3R1YWxseSB0aGVyZS4KZGlzbWlzc19kaWFsb2dzKCkgewogIGFkYiBzaGVsbCB1aWF1dG9tYXRvciBkdW1wIC9zZGNhcmQvdWkueG1sID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgYWRiIHB1bGwgL3NkY2FyZC91aS54bWwgL3RtcC91aS54bWwgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKICByZWFkIC1yIERYIERZIDw8PCAiJChweXRob24zIC0gPDwnV0FJVFBZJwppbXBvcnQgcmUKdHJ5OgogICAgeG1sID0gb3BlbigiL3RtcC91aS54bWwiLCBlbmNvZGluZz0idXRmLTgiKS5yZWFkKCkKZXhjZXB0IEV4Y2VwdGlvbjoKICAgIHByaW50KCIwIDAiKTsgcmFpc2UgU3lzdGVtRXhpdAppZiAicmVzcG9uZGluZyIgbm90IGluIHhtbDoKICAgIHByaW50KCIwIDAiKTsgcmFpc2UgU3lzdGVtRXhpdApmb3Igbm9kZSBpbiByZS5maW5kYWxsKHIiPG5vZGVbXj5dKj4iLCB4bWwpOgogICAgaWYgJ3RleHQ9IldhaXQiJyBpbiBub2RlOgogICAgICAgIG0gPSByZS5zZWFyY2gocidib3VuZHM9IlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXSInLCBub2RlKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIHgxLCB5MSwgeDIsIHkyID0gbWFwKGludCwgbS5ncm91cHMoKSkKICAgICAgICAgICAgcHJpbnQoKHgxICsgeDIpIC8vIDIsICh5MSArIHkyKSAvLyAyKQogICAgICAgICAgICByYWlzZSBTeXN0ZW1FeGl0CnByaW50KCIwIDAiKQpXQUlUUFkKKSIKICBpZiBbICIke0RYOi0wfSIgIT0gIjAiIF07IHRoZW4KICAgIGFkYiBzaGVsbCBpbnB1dCB0YXAgIiREWCIgIiREWSIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKICAgIG5vdGUgImNsb3NlZCBhIHN5c3RlbSBkaWFsb2cgYXQgJERYLCREWSIKICAgIHNsZWVwIDIKICBmaQp9CgojIGZpbmRfY2VudGVyICI8bmVlZGxlPiIgLT4gInggeSIsIG9yICIwIDAiLiBUaGUgbG93ZXN0IG1hdGNoIHdpbnMsIHNvIGEgYm90dG9tIHRhYiBiZWF0cyBhIHRpdGxlLgpmaW5kX2NlbnRlcigpIHsKICBhZGIgc2hlbGwgdWlhdXRvbWF0b3IgZHVtcCAvc2RjYXJkL3VpLnhtbCA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIGFkYiBwdWxsIC9zZGNhcmQvdWkueG1sIC90bXAvdWkueG1sID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgcHl0aG9uMyAtICIkMSIgPDwnUFknCmltcG9ydCByZSwgc3lzCm5lZWRsZSA9IHN5cy5hcmd2WzFdCnRyeToKICAgIHhtbCA9IG9wZW4oIi90bXAvdWkueG1sIiwgZW5jb2Rpbmc9InV0Zi04IikucmVhZCgpCmV4Y2VwdCBFeGNlcHRpb246CiAgICBwcmludCgiMCAwIik7IHJhaXNlIFN5c3RlbUV4aXQKYmVzdCA9IE5vbmUKZm9yIG5vZGUgaW4gcmUuZmluZGFsbChyIjxub2RlW14+XSo+IiwgeG1sKToKICAgIGlmIG5lZWRsZSBpbiBub2RlOgogICAgICAgIG0gPSByZS5zZWFyY2gocidib3VuZHM9IlxbKFxkKyksKFxkKylcXVxbKFxkKyksKFxkKylcXSInLCBub2RlKQogICAgICAgIGlmIG06CiAgICAgICAgICAgIHgxLCB5MSwgeDIsIHkyID0gbWFwKGludCwgbS5ncm91cHMoKSkKICAgICAgICAgICAgaWYgYmVzdCBpcyBOb25lIG9yICh5MSArIHkyKSA+IGJlc3RbMF06CiAgICAgICAgICAgICAgICBiZXN0ID0gKCh5MSArIHkyKSwgKCh4MSArIHgyKSAvLyAyLCAoeTEgKyB5MikgLy8gMikpCmlmIGJlc3Q6CiAgICBwcmludChiZXN0WzFdWzBdLCBiZXN0WzFdWzFdKQplbHNlOgogICAgcHJpbnQoIjAgMCIpClBZCn0KCnRhcF9hdCgpIHsKICBhZGIgc2hlbGwgaW5wdXQgdGFwICIkMSIgIiQyIiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIHNsZWVwIDMKfQoKdGltZW91dCA5MCBhZGIgd2FpdC1mb3ItZGV2aWNlIHx8IHRydWUKYWRiIGluc3RhbGwgLXIgIiRBUEsiIHx8IHsgbm90ZSAiOjplcnJvcjo6dGhlIGRlYnVnIEFQSyBkaWQgbm90IGluc3RhbGwiOyBleGl0IDE7IH0KYWRiIHNoZWxsIHNldHRpbmdzIHB1dCBnbG9iYWwgaGlkZV9lcnJvcl9kaWFsb2dzIDEgfHwgdHJ1ZQphZGIgc2hlbGwgc2V0dGluZ3MgcHV0IGdsb2JhbCB3b3JsZG5ld3NfaGFybmVzcyAxIHx8IHRydWUKYWRiIHNoZWxsIHdtIHNpemUgMTA4MHgxOTIwIHx8IHRydWUKYWRiIHNoZWxsIHdtIGRlbnNpdHkgNDIwIHx8IHRydWUKYWRiIHNoZWxsIHNldHRpbmdzIHB1dCBzeXN0ZW0gZm9udF9zY2FsZSAxLjAgfHwgdHJ1ZQphZGIgc2hlbGwgbWtkaXIgLXAgIiRGSUxFUyIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKCmZmbXBlZyAteSAtZiBsYXZmaSAtaSAic2luZT1mcmVxdWVuY3k9MjIwOmR1cmF0aW9uPTg6c2FtcGxlX3JhdGU9MjQwMDAiIC1hZiB2b2x1bWU9MC42IC1hYyAxIFwKICAvdG1wL3JlYWR5LW5hcnJhdGlvbi53YXYgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKYWRiIHB1c2ggL3RtcC9yZWFkeS1uYXJyYXRpb24ud2F2ICIkRklMRVMvcmVhZHktbmFycmF0aW9uLndhdiIgPi9kZXYvbnVsbCAyPiYxIFwKICAmJiBub3RlICJwdXNoZWQgdGhlIG5hcnJhdGlvbiB0cmFjayIgfHwgbm90ZSAiOjp3YXJuaW5nOjpjb3VsZCBub3QgcHVzaCB0aGUgdHJhY2siCnByaW50ZiAxID4gL3RtcC9vbmUudHh0CmFkYiBwdXNoIC90bXAvb25lLnR4dCAiJEZJTEVTL2hhcm5lc3MtbmFycmF0aW9uLnR4dCIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKCmFkYiBzaGVsbCBhbSBmb3JjZS1zdG9wICIkUEtHIiB8fCB0cnVlCnNsZWVwIDIKYWRiIGxvZ2NhdCAtYyB8fCB0cnVlCmFkYiBzaGVsbCAiYW0gc3RhcnQgLVcgLW4gJExBVU5DSEVSIC0tZXogc3RhcnRlciB0cnVlIC0tZXogY2FyZCB0cnVlIC0tZXMgc2VjdGlvbiAn2KfZhNi02KfYqiciIHx8IG5vdGUgImFtIHN0YXJ0IHJlcG9ydGVkIG5vbi16ZXJvIgpzbGVlcCAxNApkaXNtaXNzX2RpYWxvZ3MKIyBUaGUgZWRpdG9yIGlzIHdoZXJlIHRoZSBhdWRpbyBzZWN0aW9uIGxpdmVzOiBpZiB0aGUgZHVtcCBpcyBzdGlsbCB0aGUgaG9tZSBzY3JlZW4sIG9wZW4gaXQgYWdhaW4uCmlmICEgZ3JlcCAtcSAi2KrYudiv2YrZhCIgL3RtcC91aS54bWwgMj4vZGV2L251bGw7IHRoZW4KICBub3RlICJ0aGUgZWRpdG9yIHdhcyBub3QgdXA7IG9wZW5pbmcgaXQgYWdhaW4iCiAgYWRiIHNoZWxsICJhbSBzdGFydCAtVyAtbiAkTEFVTkNIRVIgLS1leiBzdGFydGVyIHRydWUgLS1leiBjYXJkIHRydWUgLS1lcyBzZWN0aW9uICfYp9mE2LTYp9iqJyIgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKICBzbGVlcCAxMAogIGRpc21pc3NfZGlhbG9ncwpmaQpzaG90IG11dGUtMC1vcGVuLnBuZyB8fCB0cnVlCm5vdGUgIi0tLSB0aGUgbmFycmF0aW9uIHRoZSBoYXJuZXNzIGxvYWRlZCAtLS0iCmFkYiBsb2djYXQgLWQgLXMgV29ybGROZXdzRWRpdG9yIHwgZ3JlcCAtRSAiaGFybmVzcyBuYXJyYXRpb24iIHwgdGFpbCAtNCB8IHRlZSAtYSAiJFJFUE9SVCIgfHwgdHJ1ZQoKIyBUaGUgYXVkaW8gc2VjdGlvbiwgdGhlbiB0aGUgY29udHJvbCBpbnNpZGUgaXQuCnJlYWQgLXIgVFggVFkgPDw8ICIkKGZpbmRfY2VudGVyICLYtdmI2KrZitin2KoiKSIKbm90ZSAiLS0tIHRoZSBhdWRpbyBzZWN0aW9uIC0tLSIKbm90ZSAidGhlIHNlY3Rpb24gdGFiIGlzIGF0ICR7VFg6LTB9LCR7VFk6LTB9IgppZiBbICIke1RYOi0wfSIgIT0gIjAiIF07IHRoZW4KICB0YXBfYXQgIiRUWCIgIiRUWSIKICBkaXNtaXNzX2RpYWxvZ3MKICBzaG90IG11dGUtMGItYXVkaW8ucG5nIHx8IHRydWUKZmkKCiMgVGhlIHJvd3Mgc2l0IHVuZGVyIHRoZSB0aW1lbGluZSBhbmQgYmVsb3cgdGhlIGZvbGQuIFRoZSBzd2lwZSBzdGFydHMgaW5zaWRlIHRoZSBsaXN0LCBvbiB0aGUKIyBjb250cm9sJ3Mgb3duIGNvbHVtbiwgYW5kIGlzIHNsb3cgZW5vdWdoIHRvIGJlIHJlYWQgYXMgYSBkcmFnIHJhdGhlciB0aGFuIGEgdGFwLgphZGIgc2hlbGwgaW5wdXQgc3dpcGUgMzAwIDE2MDAgMzAwIDkwMCA2MDAgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKc2xlZXAgMgphZGIgc2hlbGwgaW5wdXQgc3dpcGUgMzAwIDE2MDAgMzAwIDkwMCA2MDAgPi9kZXYvbnVsbCAyPiYxIHx8IHRydWUKc2xlZXAgMwpkaXNtaXNzX2RpYWxvZ3MKCnJlYWQgLXIgQ1ggQ1kgPDw8ICIkKGZpbmRfY2VudGVyICLZg9iq2YUg2KfZhNiq2LnZhNmK2YIiKSIKbm90ZSAiLS0tIHRoZSBzaGVldCBsYXlvdXQgbnVtYmVycyAtLS0iCmFkYiBsb2djYXQgLWQgLXMgV29ybGROZXdzRWRpdG9yIHwgZ3JlcCAtRSAic2hlZXQgbGF5b3V0IiB8IHRhaWwgLTMgfCB0ZWUgLWEgIiRSRVBPUlQiIHx8IHRydWUKCm5vdGUgIi0tLSB0aGUgbXV0ZSBjb250cm9sIC0tLSIKaWYgWyAiJHtDWDotMH0iID0gIjAiIF0gfHwgWyAiJHtDWTotMH0iID0gIjAiIF07IHRoZW4KICBub3RlICI6OmVycm9yOjp0aGUgbXV0ZSBjb250cm9sIHdhcyBub3QgZm91bmQgaW4gdGhlIGR1bXAiCiAgYWRiIHB1bGwgL3NkY2FyZC91aS54bWwgZG9jcy9zY3JlZW5zaG90cy9tdXRlLWdhdGUtdWkueG1sID4vZGV2L251bGwgMj4mMSB8fCB0cnVlCiAgRkFJTEVEPTEKZWxzZQogIG5vdGUgInRoZSBtdXRlIGNvbnRyb2wgaXMgYXQgJENYLCRDWSIKZmkKCnRhcF9tdXRlKCkgeyAgICMgdGFwX211dGUgPHNob3QgbmFtZT4gPHdoYXQ+CiAgbG9jYWwgc2hvdG5hbWU9IiQxIiB3aGF0PSIkMiIKICBhZGIgc2hlbGwgaW5wdXQgdGFwICIke0NYOi0wfSIgIiR7Q1k6LTB9IiA+L2Rldi9udWxsIDI+JjEgfHwgdHJ1ZQogIHNsZWVwIDQKICBkaXNtaXNzX2RpYWxvZ3MKICBzaG90ICIkc2hvdG5hbWUiIHx8IHRydWUKICBub3RlICItLS0gYWZ0ZXIgdGFwOiAkd2hhdCAtLS0iCiAgYWRiIGxvZ2NhdCAtZCAtcyBXb3JsZE5ld3NFZGl0b3IgfCBncmVwIC1FICJtdXRlIHRvZ2dsZSIgfCB0YWlsIC0yIHwgdGVlIC1hICIkUkVQT1JUIiB8fCB0cnVlCn0KCmlmIFsgIiR7Q1g6LTB9IiAhPSAiMCIgXTsgdGhlbgogIHRhcF9tdXRlIG11dGUtMS1tdXRlZC5wbmcgIm11dGUiCiAgdGFwX211dGUgbXV0ZS0yLXJlc3RvcmVkLnBuZyAicmVzdG9yZSIKICB0YXBfbXV0ZSBtdXRlLTMtbXV0ZWQtYWdhaW4ucG5nICJtdXRlIGFnYWluIgpmaQoKTE9HUz0kKGFkYiBsb2djYXQgLWQgLXMgV29ybGROZXdzRWRpdG9yIHwgZ3JlcCAtRSAibXV0ZSB0b2dnbGUiIHx8IHRydWUpCk1VVEVEPSQoZWNobyAiJExPR1MiIHwgZ3JlcCAtYyAibmFycmF0aW9uIG11dGVkIiB8fCB0cnVlKQpSRVNUT1JFRD0kKGVjaG8gIiRMT0dTIiB8IGdyZXAgLWMgIm5hcnJhdGlvbiByZXN0b3JlZCIgfHwgdHJ1ZSkKbm90ZSAiLS0tIHRoZSBjb3VudCAtLS0iCm5vdGUgIm11dGVkIHRhcHM6ICRNVVRFRCwgcmVzdG9yZWQgdGFwczogJFJFU1RPUkVEIgppZiBbICIke01VVEVEOi0wfSIgLWx0IDIgXSB8fCBbICIke1JFU1RPUkVEOi0wfSIgLWx0IDEgXTsgdGhlbgogIG5vdGUgIjo6ZXJyb3I6OnRoZSB0aHJlZSB0YXBzIGRpZCBub3QgcmVhY2ggdGhlIG11dGU6IG11dGVkPSRNVVRFRCByZXN0b3JlZD0kUkVTVE9SRUQiCiAgRkFJTEVEPTEKZWxzZQogIG5vdGUgInRoZSBtdXRlIHJhbiB0d2ljZSBhbmQgdGhlIHJlc3RvcmUgb25jZSwgZnJvbSByZWFsIHRhcHMiCmZpCgpjcCAvdG1wL3JlYWR5LW5hcnJhdGlvbi53YXYgZG9jcy9zY3JlZW5zaG90cy9uYXJyYXRpb24tdHJhY2stcGxheWVkLndhdiAyPi9kZXYvbnVsbCB8fCB0cnVlCmV4aXQgIiRGQUlMRUQiCg=="
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          body = base64.b64decode(SCRIPT_B64).decode("utf-8")
+          for attempt in range(6):
+              try:
+                  info = api(SH)
+                  api(SH, "PUT", {"message": MSG, "content": base64.b64encode(body.encode()).decode(),
+                                  "branch": BRANCH, "sha": info["sha"]})
+                  print("wrote", SH, "on attempt", attempt + 1)
+                  break
+              except Exception as e:
+                  print("retry", e)
+                  time.sleep(4)
+          else:
+              sys.exit("could not write " + SH)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/.github/scripts/capture_mute_gate.sh?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.sh
+          grep -q 'sheet layout' /tmp/check.sh || { echo "::error::the numbers are not printed"; exit 1; }
+          grep -q 'input swipe 300 1600' /tmp/check.sh || { echo "::error::the swipe did not change"; exit 1; }
+          gh workflow run mute-gate.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 20
+          gh run list -R sozanhnedy-bot/- --workflow=mute-gate.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
