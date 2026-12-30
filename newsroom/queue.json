@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:29:49Z",
+  "updated_at": "2026-12-30T14:29:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9995,13 +9995,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:20:35Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0004"
-    },
-    {
       "at": "2026-12-30T07:40:23Z",
       "robot": "writer",
       "status": "step_start",
@@ -11338,6 +11331,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0012: الرادار طلب خبرًا من ترند «النيابة العامة» (ترتيب 4 في google_trends_eg، ظهر 2026-12-30T13:30:00Z) من 3 مصادر.",
       "request_id": "NR-20261230-0012"
+    },
+    {
+      "at": "2026-12-30T14:29:53Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 8 ثانية (كود 0)."
     }
   ]
 }
