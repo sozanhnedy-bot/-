@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:23:51Z",
+  "updated_at": "2026-12-30T15:24:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10009,12 +10009,14 @@
     {
       "request_id": "NR-20261230-0013",
       "created_at": "2026-12-30T15:23:46Z",
-      "updated_at": "2026-12-30T15:23:51Z",
-      "state": "running",
+      "updated_at": "2026-12-30T15:24:12Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T15:24:42Z",
+      "last_error_ar": "المقال 355 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "مصطفى مدبولي",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%89-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A9/7674173",
@@ -10064,54 +10066,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T15:24:12Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 355 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T15:23:51Z"
+      "started_at": "2026-12-30T15:23:54Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T09:13:11Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 378 حرف (النهاية 448)",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T09:13:18Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T09:13:46Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T09:13:51Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T09:13:51Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T09:13:51Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — عكاظ 21%",
-      "request_id": "NR-20261230-0005"
-    },
     {
       "at": "2026-12-30T10:44:22Z",
       "robot": "radar",
@@ -11388,6 +11359,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:23:59Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:24:00Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:24:11Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:24:11Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:24:12Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى 450 كلمة دون تكرار أو إضافة معلومات خارجية غي",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:24:12Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0013 في 19 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
     }
   ]
