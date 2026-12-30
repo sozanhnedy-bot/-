@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:39:31Z",
+  "updated_at": "2026-12-30T01:40:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7971,12 +7971,14 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T01:39:31Z",
-      "state": "running",
+      "updated_at": "2026-12-30T01:40:07Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T01:40:37Z",
+      "last_error_ar": "المقال 460 كلمة وأقل من الحد 571 كلمة (25% من 2287 كلمة مادة خام) — المادة موجودة والكاتب سابها، فرجع للكاتب.",
       "topic": {
         "title": "بيزيرا",
         "primary_url": "https://www.filgoal.com/articles/545214",
@@ -8030,32 +8032,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T01:40:07Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 460 كلمة وأقل من الحد 571 كلمة (25% من 2287 كلمة مادة خام) — المادة موجودة والكاتب سابها، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T01:39:31Z"
+      "started_at": "2026-12-30T01:39:33Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # كلمه # من # كلمه ماده خام الماده موجوده والكاتب سابها فرجع لل",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:09:01Z",
-      "robot": "coordinator",
-      "status": "needs_review",
-      "reason_ar": "NR-20261229-0005 خرج من السكة: معاينة مباراة — فئة مستبعدة.",
-      "request_id": "NR-20261229-0005"
-    },
-    {
-      "at": "2026-12-29T17:15:30Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
-      "at": "2026-12-29T17:15:34Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261229-0006: الرادار طلب خبرًا من ترند «معتمد جمال» (ترتيب 1 في google_trends_eg، ظهر 2026-12-29T17:00:00Z) من 3 مصادر.",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:15:38Z",
       "robot": "radar",
@@ -9366,6 +9359,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0002 (المرحلة writer).",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T01:39:58Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T01:39:58Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T01:40:07Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0002 في 34 ثانية (كود 1).",
       "request_id": "NR-20261230-0002"
     }
   ]
