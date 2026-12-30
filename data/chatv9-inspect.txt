@@ -1,0 +1,142 @@
+lines: 9449
+--- englishSubject / subjectTokens / archive ---
+7368:        final boolean culturalOrder = isCulturalOrder(planWords.toString());
+7396:            java.util.List<String> subjectTokens = new java.util.ArrayList<>();
+7398:                subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), lastOrderText);
+7404:                        subjectTokens.add(word);
+7407:                android.util.Log.i("WorldNewsEditor", "video order: subject in English=\"" + subjectEnglish
+7408:                        + "\" tokens=" + subjectTokens);
+7413:            int realPhotos = 0;
+7428:                        realPhotos++;
+7442:                    String query = subjectEnglish.isEmpty() ? sceneStockQuery(scenes.get(i), culturalOrder)
+7444:                    // Wikimedia Commons first: a documentary needs a real archive picture with a
+7446:                    // Only a licensed archive picture is used. The stock library kept returning
+7449:                    String[] stock = fetchCommonsImage(query, subjectTokens);
+7454:                        realPhotos++;
+7459:                                + " from the stock library, credit=\"" + stock[1] + "\"");
+7471:                                "video order: scene " + number + " drawn on the phone");
+7478:            if (realPhotos == 0) {
+7484:                final int photoCount = realPhotos;
+7819:     * One picture from the stock library, saved in the cache. Returns {path, credit line}, or null
+7823:     * A real archive picture from Wikimedia Commons, with its licence. Commons answers without a
+7832:     * An archive picture that must mention the video's subject in its own title. A street in New
+7836:    private String[] fetchCommonsImage(String rawQuery, java.util.List<String> subjectTokens) {
+7843:        if (subjectTokens.isEmpty() && cached.isFile() && cached.length() > 4000) {
+7853:            android.util.Log.i("WorldNewsEditor", "archive picture for \"" + rawQuery + "\" from cache: "
+7859:            String[] found = fetchCommonsOnce(rawQuery, key, cached, cachedCredit, subjectTokens);
+7870:        return subjectTokens.isEmpty() ? fetchOpenverseImage(rawQuery, key, cached, cachedCredit) : null;
+7875:            java.util.List<String> subjectTokens) {
+7910:                // A contact sheet, a map, a diagram or a crest is not a photograph of the subject:
+7920:                if (!subjectTokens.isEmpty()) {
+7922:                    for (String token : subjectTokens) if (title.contains(token)) { matches = true; break; }
+7924:                        android.util.Log.i("WorldNewsEditor", "archive picture refused, not about the subject: "
+8448:     * One scene drawn on the phone: the same card the export draws, as a still.
+--- the method that owns them ---
+start=7388
+                }
+                showVideoPlan(scenes, planJson, seconds, tone);
+            });
+        }).start();
+    }
+
+    /** Approved: the pictures, then the timeline, then the render. */
+    private void renderPendingPlan() {
+        if (pendingVideoScenes == null) return;
+        if (videoOrderRunning) {
+            chatAppend("فيه فيديو بيتعمل دلوقتي. استنى لما يخلص.");
+            return;
+        }
+        final java.util.List<VideoScene> scenes = pendingVideoScenes;
+        // The plan's own words decide whether this is a religious or national occasion: the order
+        // text is gone by now, and the scenes carry the subject anyway.
+        StringBuilder planWords = new StringBuilder();
+        for (VideoScene scene : scenes) {
+            planWords.append(scene.headline).append(' ').append(scene.image).append(' ');
+        }
+        final boolean culturalOrder = isCulturalOrder(planWords.toString());
+        final int seconds = pendingVideoSeconds;
+        final String tone = pendingVideoTone;
+        videoOrderRunning = true;
+        pendingVideoScenes = null;
+        pendingVideoPlanJson = null;
+        chatAppend("تمام. بجيب صور المشاهد وأرندر…");
+        new Thread(() -> {
+            final java.util.List<Uri> images = new java.util.ArrayList<>();
+            String imageFailure = null;
+            // The archive is searched in English: its captions are English, and an Arabic query
+            // finds almost nothing there. One small model call for the whole video, and a scene
+            // with no English words of its own still falls back to its own text.
+            final java.util.List<String> archiveQueries = new java.util.ArrayList<>();
+            try {
+                java.util.List<String> topics = new java.util.ArrayList<>();
+                for (VideoScene scene : scenes) {
+                    topics.add(scene.headline.isEmpty() ? scene.caption : scene.headline);
+                }
+                archiveQueries.addAll(ChatRouter.stockQueries(getApplicationContext(), topics));
+                android.util.Log.i("WorldNewsEditor", "video order: archive queries=" + archiveQueries.size());
+            } catch (Throwable error) {
+                android.util.Log.i("WorldNewsEditor", "video order: archive queries unavailable: "
+                        + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            }
+            // The subject he asked for, in English, once: the archive is searched by the subject
+            // and a picture whose own title does not mention it is refused.
+            String subjectEnglish = "";
+            java.util.List<String> subjectTokens = new java.util.ArrayList<>();
+            try {
+                subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), lastOrderText);
+                for (String word : subjectEnglish.toLowerCase(java.util.Locale.ROOT).split("[^a-z]+")) {
+                    // Only linking words are dropped: a subject word like «sea» is exactly what the
+                    // picture's title has to carry, so dropping it made «Red banner» pass as the sea.
+                    if (word.length() > 1 && !java.util.Arrays.asList("the", "and", "for", "with",
+                            "of", "in", "on", "a", "an", "at", "by", "to").contains(word)) {
+                        subjectTokens.add(word);
+                    }
+                }
+                android.util.Log.i("WorldNewsEditor", "video order: subject in English=\"" + subjectEnglish
+                        + "\" tokens=" + subjectTokens);
+            } catch (Throwable error) {
+                android.util.Log.i("WorldNewsEditor", "video order: subject translation failed: "
+                        + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            }
+            int realPhotos = 0;
+            for (int i = 0; i < scenes.size(); i++) {
+                final int number = i + 1;
+                final int total = scenes.size();
+                runOnUiThread(() -> chatProgress("الرسّام", "صورة " + number + " من " + total,
+                        (int) ((number - 1) * 70f / Math.max(1, total))));
+                boolean got = false;
+                pendingSceneCredits.add("");
+                // A scene from the local plan has no English prompt, so the worker is not asked at
+                // all: it is drawn here straight away.
+                boolean drawHere = !scenes.get(i).image.matches(".*[A-Za-z].*");
+                for (int attempt = 1; attempt <= 2 && !got && !drawHere; attempt++) {
+                    try {
+                        images.add(Uri.fromFile(fetchSceneImage(scenes.get(i).image)));
+                        got = true;
+                        realPhotos++;
+                        imageFailure = null;
+                    } catch (Throwable error) {
+                        imageFailure = error.getMessage() == null
+                                ? error.getClass().getSimpleName() : error.getMessage();
+                        android.util.Log.i("WorldNewsEditor", "video order: image " + number
+                                + " attempt " + attempt + " failed: " + imageFailure);
+                    }
+                }
+                if (!got) {
+                    // Generation refused (the free allowance is per day and a video is six
+                    // pictures), so the stock library answers next, with the scene's own words as
+                    // the query and its credit line kept on the clip.
+                    String sceneWords = i < archiveQueries.size() ? archiveQueries.get(i) : "";
+                    String query = subjectEnglish.isEmpty() ? sceneStockQuery(scenes.get(i), culturalOrder)
+                            : (subjectEnglish + (sceneWords.isEmpty() ? "" : " " + sceneWords));
+                    // Wikimedia Commons first: a documentary needs a real archive picture with a
+                    // licence, and the stock library kept returning pictures that did not match.
+                    // Only a licensed archive picture is used. The stock library kept returning
+                    // pictures that did not match the scene, and a wrong picture is worse than a
+                    // drawn clipping: when Commons has nothing, the scene is drawn, not filled.
+--- video subject plumbing ---
+7207:    private String pendingVideoPlanJson;
+7242:        pendingVideoPlanJson = null;
+7280:        pendingVideoPlanJson = planJson;
+7323:        final String currentPlan = pendingVideoPlanJson;
+7373:        pendingVideoPlanJson = null;
