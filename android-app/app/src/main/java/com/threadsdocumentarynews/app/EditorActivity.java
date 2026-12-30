@@ -1722,6 +1722,11 @@ public final class EditorActivity extends Activity {
         } else if ("صوتيات".equals(section)) {
             libraryBody.setText("التعليق الصوتي والموسيقى من ملفات الهاتف، ونفس المسار اللي في الاستوديو.");
             addPickRow("اختار التعليق الصوتي", () -> pickAudio(1), narrationUri == null ? "مفيش تعليق" : "التعليق متحدد");
+            addPickRow("كتم التعليق الصوتي", () -> {
+                toggleTrackMute(3);
+                showSection("صوتيات");
+            }, narrationUri == null && savedNarration == null ? "مفيش تعليق"
+                    : (savedNarration != null ? "التعليق مقفول" : "التعليق شغال"));
             addPickRow("اختار الموسيقى", () -> pickAudio(2), musicUri == null ? "مفيش موسيقى" : "الموسيقى متحددة");
         } else if ("تأثيرات".equals(section)) {
             libraryBody.setText("اختار فلتر للمقطع المحدد.");
@@ -1900,6 +1905,7 @@ public final class EditorActivity extends Activity {
         b.setTextColor(WHITE);
         b.setTextSize(14);
         b.setBackground(round(INERT, 7));
+        b.setContentDescription(label);
         b.setOnClickListener(v -> action.run());
         // 44dp: the Android minimum for a touch target, and enough height for Arabic ascenders
         // and descenders at 13sp, which a 32dp row clipped.
@@ -5741,10 +5747,12 @@ public final class EditorActivity extends Activity {
             if (savedNarration == null) {
                 savedNarration = narrationUri;
                 narrationUri = null;
+                android.util.Log.i("WorldNewsEditor", "mute toggle: narration muted, saved=" + savedNarration);
                 status("التعليق مقفول، مش هيطلع في التصدير.");
             } else {
                 narrationUri = savedNarration;
                 savedNarration = null;
+                android.util.Log.i("WorldNewsEditor", "mute toggle: narration restored, uri=" + narrationUri);
                 status("التعليق رجع.");
             }
         } else {
@@ -5760,6 +5768,24 @@ public final class EditorActivity extends Activity {
         renderMediaCards();
         showClip(next);
         status("المقطع " + (next + 1) + " من " + clips.size());
+    }
+
+    /** The harness hands the editor a narration track, so the mute control has something to mute. */
+    public void harnessLoadNarration() {
+        try {
+            java.io.File folder = getExternalFilesDir(null);
+            java.io.File track = folder == null ? null : new java.io.File(folder, "ready-narration.wav");
+            if (track == null || !track.isFile()) {
+                android.util.Log.i("WorldNewsEditor", "harness narration: no track in the app folder");
+                return;
+            }
+            narrationUri = Uri.fromFile(track);
+            savedNarration = null;
+            android.util.Log.i("WorldNewsEditor", "harness narration: loaded " + track.getAbsolutePath());
+            showSection("صوتيات");
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "harness narration failed: " + error);
+        }
     }
 
     private void playFirst() {
