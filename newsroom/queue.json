@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:42:56Z",
+  "updated_at": "2026-12-30T07:42:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9070,9 +9070,9 @@
     {
       "request_id": "NR-20261230-0008",
       "created_at": "2026-12-30T06:07:34Z",
-      "updated_at": "2026-12-30T07:42:56Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-30T07:42:58Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {
         "writer": 2
       },
@@ -9221,19 +9221,19 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:42:58Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-30T07:42:56Z",
+      "started_at": "2026-12-30T07:42:58Z",
       "rejection": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:25:29Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-30T03:25:33Z",
       "robot": "coordinator",
@@ -10609,6 +10609,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261230-0008 (المرحلة editor).",
+      "request_id": "NR-20261230-0008"
+    },
+    {
+      "at": "2026-12-30T07:42:58Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "48 كلمة مش في القاموس ولا في المصادر (مسموحة): وتجدر، بالغة، أبرزها، ميلادية، معامل، تسجيلا",
       "request_id": "NR-20261230-0008"
     }
   ]
