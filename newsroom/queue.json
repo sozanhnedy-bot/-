@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:31:56Z",
+  "updated_at": "2026-12-30T20:32:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24,7 +24,8 @@
       "arabi21.com": 6,
       "www.masrawy.com": 5,
       "darelhilal.com": 1,
-      "www.alyaum.com": 1
+      "www.alyaum.com": 1,
+      "www.yallakora.com": 1
     },
     "idle_chain": 5
   },
@@ -10537,7 +10538,9 @@
     },
     {
       "article": null,
-      "attempts": {},
+      "attempts": {
+        "writer": 1
+      },
       "created_at": "2026-12-30T20:31:50Z",
       "events": [
         {
@@ -10551,15 +10554,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T20:32:16Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 286 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "المقال 286 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-30T20:32:46Z",
       "publication": null,
       "request_id": "NR-20261230-0016",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -10600,55 +10609,19 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-30T20:31:56Z",
-      "started_at": "2026-12-30T20:31:56Z"
+      "updated_at": "2026-12-30T20:32:16Z",
+      "started_at": "2026-12-30T20:31:58Z",
+      "gates": {
+        "length": 1
+      },
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T16:16:24Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (اتفاق شوبير وتوقف المفاوضات المالية)، «المقدمة» و«الخلفية» (مساعي ضم لاعب وسط سيراميكا)، «الحقائق» و«الخلفية» (عقد اللاعب ونهاية الموسم الحالي) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T16:16:24Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0015 في 58 ثانية (كود 1).",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T16:16:28Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 52 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-30T16:16:32Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T16:28:03Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 41 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-30T16:28:06Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T16:39:52Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 29 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2026-12-30T16:39:55Z",
       "robot": "coordinator",
@@ -11914,6 +11887,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0016 (المرحلة writer).",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:31:59Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.yallakora.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 92)",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:05Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:07Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:12Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:12Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 280 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:16Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: عدد الحقائق المتاحة غير كافٍ للوصول إلى حد 450 كلمة بشكل موضوعي دون تكرار أو حشو",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:32:16Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0016 في 18 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
     }
   ]
