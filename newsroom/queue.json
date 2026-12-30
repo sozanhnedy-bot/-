@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:26:27Z",
+  "updated_at": "2026-12-30T15:32:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10009,8 +10009,8 @@
     {
       "request_id": "NR-20261230-0013",
       "created_at": "2026-12-30T15:23:46Z",
-      "updated_at": "2026-12-30T15:26:23Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T15:32:54Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -10084,9 +10084,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "عدد مخلوط: كلام عربي ورقم لاتيني في نفس التركيب («ألفين و30»، «ألفين و30»، «ألفين و7») — العدد أو التاريخ يتكتب بصيغة واحدة، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-30T15:32:54Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T15:25:44Z",
+      "started_at": "2026-12-30T15:32:54Z",
       "rejection": {
         "robot": "writer",
         "signature": "عدد مخلوط كلام عربي ورقم لاتيني في نفس التركيب الفين و# الفين و# الفين و# العدد او التاريخ",
@@ -10095,12 +10101,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T10:45:06Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-30T10:45:09Z",
       "robot": "coordinator",
@@ -11412,6 +11412,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T15:32:54Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
+      "request_id": "NR-20261230-0013"
     }
   ]
 }
