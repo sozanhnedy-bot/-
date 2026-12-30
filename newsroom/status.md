@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-29T23:13+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 27 من 30 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-30T02:45:41Z
+آخر تحديث: 2026-12-30T03:25:27Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 7 · needs_review: 4
+queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 7 · needs_review: 4
 اترمى لنقص مصادر: 7
 محتاج مراجعة بشرية (رفض متكرر): 4
-إجمالي الشغلانات: 42 · منشورة: 30
+إجمالي الشغلانات: 43 · منشورة: 30
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261227-0009 | done | done | يورو (#1) | تراجع سعر اليورو أمام الجنيه بمنتصف تعاملات الأحد في البنوك المصرية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_616.html | — | — |
 | NR-20261227-0010 | done | done | الأهرام ضد الزمالك (#2) | الزمالك يتحدى بيراميدز في قمة الدوري المصري وعيون الأهلي على مواجهة ال | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_508.html | مقبولة | — |
 | NR-20261227-0011 | done | done | كامل الوزير (#1) | أزمة مشادة وزير النقل ونائب قنا تتفاعل.. وساويرس يدخل على الخط | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_585.html | مقبولة | — |
 | NR-20261227-0012 | done | done | نادي أرسنال (#1) | انقلاب موقف فينيسيوس جونيور يشعل صراع الانتقالات بين أرسنال وباريس سان | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_466.html | — | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insuff
 | NR-20261230-0003 | dropped_insufficient_sources | done | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد  |
 | NR-20261230-0004 | needs_review | writer | متى اذان الفجر (#1) | متى اذان الفجر | — | — | المقال 304 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
 | NR-20261230-0005 | needs_review | writer | خوليان كينيونيس (#1) | خوليان كينيونيس | — | — | المقال 335 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
+| NR-20261230-0006 | queued | writer | وكالة الأنباء السعودية (#1) | وكالة الأنباء السعودية | — | — | الكاتب لسه قريب من صياغة «عكاظ» (تشابه 20%) بعد 3 جولات تصحيح: «عقد ول |
 
 ## محتاج مراجعة
 
