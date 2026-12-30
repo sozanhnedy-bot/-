@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:51:20Z",
+  "updated_at": "2026-12-30T15:51:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10195,13 +10195,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T11:22:04Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 13 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T11:22:11Z",
       "robot": "writer",
       "status": "json_retry",
@@ -11512,6 +11505,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 32 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T15:51:23Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
