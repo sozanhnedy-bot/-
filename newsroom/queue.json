@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:12:44Z",
+  "updated_at": "2026-12-30T07:20:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19,7 +19,7 @@
       "english.ahram.org.eg": 1,
       "www.evertonfc.com": 1,
       "www.reutersconnect.com": 2,
-      "www.egypt-today.com": 4,
+      "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
       "arabi21.com": 6
     }
@@ -8388,14 +8388,14 @@
     {
       "request_id": "NR-20261230-0004",
       "created_at": "2026-12-30T02:21:16Z",
-      "updated_at": "2026-12-30T07:09:54Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T07:20:35Z",
+      "state": "needs_review",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-30T07:11:54Z",
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
+      "next_attempt_at": null,
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
         "title": "متى اذان الفجر",
         "primary_url": "https://www.masrawy.com/islameyat/others-islamic_ppl_news/details/2026/12/29/3101001/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-29-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%85%D9%88%D8%B9%D8%AF-%D8%A3%D8%B0%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8",
@@ -8497,13 +8497,25 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-30T07:19:54Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:20:35Z",
+          "robot": "writer",
+          "state": "needs_review",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
         }
       ],
-      "started_at": "2026-12-30T07:09:05Z",
+      "started_at": "2026-12-30T07:19:54Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال اقل من اربع فقرات فالمقال اترفض قبل النشر",
-        "count": 1
+        "count": 2
       }
     },
     {
@@ -9130,47 +9142,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T02:43:09Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:43:10Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:43:26Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:43:28Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: ورقة الحقائق مش كفاية أو الموديل رجّع insufficient.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:43:28Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0005 في 24 ثانية (كود 1).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:43:31Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-30T02:43:34Z",
       "robot": "coordinator",
@@ -10506,6 +10477,48 @@
       "status": "spelling_unknown",
       "reason_ar": "60 كلمة مش في القاموس ولا في المصادر (مسموحة): شريكة، الحزين، ليخيم، ظروفها، التاسع، تعقبها",
       "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:19:55Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.egypt-today.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 79)",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T07:20:04Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T07:20:13Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T07:20:28Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، الخلفية، ليه يهمك، قراءة غرفة الأخبار",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T07:20:35Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T07:20:35Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0004"
     }
   ]
 }
