@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:34:40Z",
+  "generated_at": "2026-12-30T21:38:12Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0009 blocked: المقال 207 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0016 blocked: المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · 4 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 34,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 14,
+  "dropped_insufficient_sources": 15,
   "counts": {
-    "queued": 2,
+    "queued": 1,
     "running": 0,
     "blocked": 3,
     "done": 34,
     "failed": 1,
-    "dropped_insufficient_sources": 14,
+    "dropped_insufficient_sources": 15,
     "needs_review": 0
   },
   "items": [
@@ -894,24 +894,24 @@
       "request_id": "NR-20261230-0013",
       "state": "queued",
       "stage": "writer",
-      "title": "مصطفى مدبولي",
+      "title": "الحكومة تطلق البرنامج الوطني للتحول الاقتصادي لتوفير ثلاثة ملايين فرصة عمل ورفع الأجور",
       "trend": {
-        "title": "مصطفى مدبولي",
+        "appeared_at": "2026-12-30T15:10:00Z",
+        "geo": "EG",
         "rank": 1,
         "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-30T15:10:00Z"
+        "title": "مصطفى مدبولي",
+        "traffic": "200+"
       },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 236 كلمة وأقل من الحد 380، فرجع للكاتب."
+      "last_error_ar": "اقتباس بدون اسم مصدره: «ونحن نتكلم هنا عن البرنامج الهدف بتاعنا المواطن»، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261230-0014",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "نقابة الموسيقيين",
       "trend": {
         "appeared_at": "2026-12-30T15:30:00Z",
@@ -924,7 +924,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 265 كلمة وأقل من الحد 380، فرجع للكاتب."
+      "last_error_ar": "مصادر غير كافية للكتابة: الكلمات المطلوبة لا تتوفر بالعدد الكافي داخل المصادر المعطاة للوصول للحد الأدنى المسموح به. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20261230-0015",
