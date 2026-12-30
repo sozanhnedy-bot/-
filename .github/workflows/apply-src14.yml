@@ -1,0 +1,83 @@
+name: Archive query
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src14.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Search the archive with the scene words and run the chat thread
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Archive: search the scene's own words, and keep the subject as the filter"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          anchor = ('                    String query = subjectEnglish.isEmpty() ? sceneStockQuery(scenes.get(i), culturalOrder)\n'
+                    '                            : (subjectEnglish + (sceneWords.isEmpty() ? "" : " " + sceneWords));')
+          replacement = ('                    // The archive is searched with the scene\'s own words: a poetic English subject\n'
+                         '                    // ("Underwater magic") matches nothing in a captions index, while the subject\n'
+                         '                    // stays the filter that refuses a picture whose title is about something else.\n'
+                         '                    String query = sceneWords.isEmpty()\n'
+                         '                            ? (subjectEnglish.isEmpty()\n'
+                         '                                    ? sceneStockQuery(scenes.get(i), culturalOrder) : subjectEnglish)\n'
+                         '                            : sceneWords;')
+          if "The archive is searched with the scene's own words" in s:
+              print("already patched")
+          else:
+              if anchor not in s:
+                  sys.exit("query anchor missing")
+              s = s.replace(anchor, replacement, 1)
+              for attempt in range(6):
+                  try:
+                      info = api(ED)
+                      api(ED, "PUT", {"message": MSG,
+                                      "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                      "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", ED, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + ED)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          grep -q "scene's own words" /tmp/check.java || { echo "::error::the query change did not land"; exit 1; }
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 25
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
