@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:02:04Z",
+  "updated_at": "2026-12-30T04:02:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8005,15 +8005,15 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T04:02:04Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-30T04:02:09Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 1,
         "illustrator": 1
       },
-      "next_attempt_at": "2026-12-30T04:01:43Z",
-      "last_error_ar": "الصورة مش من إنتاجنا (حقوق: ['ai_generated', 'generated_local']، المسار: assets/news-images/gen-nr-20261230-0002.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام.",
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "بيزيرا",
         "primary_url": "https://www.filgoal.com/articles/545214",
@@ -8077,27 +8077,24 @@
         "prepared_at": "2026-12-30T04:00:56Z"
       },
       "image": {
-        "path": "assets/news-images/gen-nr-20261230-0002.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261230-0002.jpg",
-        "prompt": "A bright soccer field with a glowing red jersey, a glowing yellow football, and a desk with a closed contract folder in harsh sunlight.",
+        "path": "assets/news-images/commons-nr-20261230-0002.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261230-0002.jpg",
+        "prompt": "A bright daylight scene showing a glowing red jersey and a yellow soccer ball on grass under sharp shadows.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
-        "bytes": 72488,
-        "caption": "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر.",
-        "credit": "الصورة: تصميم الموقع",
+        "bytes": 90250,
+        "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
+        "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
         "alt": "الأهلي المصري ينفي مفاوضات التعاقد مع البرازيلي جوان بيزيرا",
-        "rights": [
-          "ai_generated",
-          "generated_local"
-        ],
-        "licence": null,
-        "artist": null,
-        "source_page": null,
+        "rights": "commons",
+        "licence": "CC BY-SA 3.0",
+        "artist": "Nacaru",
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_map_of_the_Arab_World_with_the_rainbow_flag.png",
         "source_image_url": null,
         "source_name": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-30T04:01:05Z"
+        "generated_at": "2026-12-30T04:02:09Z"
       },
       "publication": null,
       "events": [
@@ -8202,14 +8199,16 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:02:09Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675)."
         }
       ],
-      "started_at": "2026-12-30T04:02:04Z",
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "الصوره مش من انتاجنا حقوق ai_generated generated_local المسار assets news images gen nr # ",
-        "count": 1
-      }
+      "started_at": "2026-12-30T04:02:06Z",
+      "rejection": null
     },
     {
       "request_id": "NR-20261230-0003",
