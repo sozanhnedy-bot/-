@@ -1722,11 +1722,16 @@ public final class EditorActivity extends Activity {
         } else if ("صوتيات".equals(section)) {
             libraryBody.setText("التعليق الصوتي والموسيقى من ملفات الهاتف، ونفس المسار اللي في الاستوديو.");
             addPickRow("اختار التعليق الصوتي", () -> pickAudio(1), narrationUri == null ? "مفيش تعليق" : "التعليق متحدد");
-            addPickRow("كتم التعليق الصوتي", () -> {
-                toggleTrackMute(3);
-                showSection("صوتيات");
+            final Button muteNarration = addPickRow("كتم التعليق الصوتي", () -> {
             }, narrationUri == null && savedNarration == null ? "مفيش تعليق"
                     : (savedNarration != null ? "التعليق مقفول" : "التعليق شغال"));
+            // The row answers the tap itself: the panel is not rebuilt, so the label has to change
+            // here or he taps twice and the screen never tells him which way it went.
+            muteNarration.setOnClickListener(v -> {
+                toggleTrackMute(3);
+                muteNarration.setText("كتم التعليق الصوتي · " + (narrationUri == null && savedNarration == null
+                        ? "مفيش تعليق" : (savedNarration != null ? "التعليق مقفول" : "التعليق شغال")));
+            });
             addPickRow("اختار الموسيقى", () -> pickAudio(2), musicUri == null ? "مفيش موسيقى" : "الموسيقى متحددة");
         } else if ("تأثيرات".equals(section)) {
             libraryBody.setText("اختار فلتر للمقطع المحدد.");
