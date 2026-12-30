@@ -44,13 +44,13 @@ def queue_with(*items) -> dict:
 
 
 class ResumeStalledTests(unittest.TestCase):
-    def test_far_blocked_item_is_pulled_forward(self):
+    def test_a_blocked_item_is_never_pulled_forward(self):
+        # ٣٠ ديسمبر: 0005 اتبلوك ورجع ٣ مرات لوحده = ٥ محاولات كاتب على بند واحد.
+        # blocked بقت نهائية لحد قرار بشري.
         item = blocked_item(6)
-        moved = coordinator.resume_stalled(queue_with(item))
-        self.assertEqual(moved, 1)
-        left = (common.parse_ts(item["next_attempt_at"]) - common.now_utc()).total_seconds()
-        self.assertLessEqual(left, coordinator.RESUME_AFTER_FAILURE_SECONDS + 5)
-        self.assertGreater(left, 0)
+        before = item["next_attempt_at"]
+        self.assertEqual(coordinator.resume_stalled(queue_with(item)), 0)
+        self.assertEqual(item["next_attempt_at"], before)
 
     def test_item_already_due_is_left_alone(self):
         item = blocked_item(0.05)

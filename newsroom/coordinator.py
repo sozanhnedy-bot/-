@@ -201,27 +201,11 @@ def resume_stalled(queue: dict) -> int:
     السبب اللي وقفت الجولة الليلة الماضية: محرر فشل، والشغلانة اتحولت blocked بموعد
     بعد ٦ ساعات، فما بقاش فيه شغل مستحق، والجولة خرجت من غير ما تطلب اللي بعدها.
     """
-    now = common.now_utc()
-    moved = 0
-    for item in queue.get("items", []):
-        if str(item.get("state")) != common.STATE_BLOCKED:
-            continue
-        when = common.parse_ts(item.get("next_attempt_at"))
-        if when is None:
-            continue
-        left = (when - now).total_seconds()
-        if left <= RESUME_AFTER_FAILURE_SECONDS:
-            continue
-        attempts = item.get("attempts") or {}
-        tries = sum(int(value or 0) for value in attempts.values())
-        if tries > MAX_AUTO_RESUME_ATTEMPTS:
-            continue
-        item["next_attempt_at"] = common.iso(
-            now + timedelta(seconds=RESUME_AFTER_FAILURE_SECONDS))
-        common.record_event(item, "coordinator", common.STATE_BLOCKED,
-                            f"الشغلانة الواقفة اتقرّبت للجولة الجاية (كانت مستنية {int(left // 60)} دقيقة).")
-        moved += 1
-    return moved
+    # القرار (٣٠ ديسمبر): blocked معناها blocked. مفيش تقريب تلقائي لموعدها.
+    # الحادثة: NR-20261230-0005 اتبلوك 07:41 ورجع 08:39 و09:13 و10:44 — ٥ محاولات
+    # كاتب على بند واحد بتفشل بنفس عائلة السبب. ده لف، مش مثابرة.
+    # البند المبلوك بيستنى قرار بشري، والمنسّق مايلمسوش.
+    return 0
 
 
 def request_next_round(queue: dict, reason: str, delay_seconds: int | None = None) -> bool:
