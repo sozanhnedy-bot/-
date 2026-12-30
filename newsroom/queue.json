@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T17:50:21Z",
+  "updated_at": "2026-12-30T17:50:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10377,13 +10377,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T12:02:13Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — اليوم السابع 59%",
-      "request_id": "NR-20261230-0009"
-    },
-    {
       "at": "2026-12-30T12:22:33Z",
       "robot": "radar",
       "status": "step_start",
@@ -11672,6 +11665,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0015 في 19 ثانية (كود 1).",
       "request_id": "NR-20261230-0015"
+    },
+    {
+      "at": "2026-12-30T17:50:26Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
