@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:31:25Z",
+  "updated_at": "2026-12-30T04:31:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,9 +8643,9 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:31:25Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-30T04:31:29Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 2
       },
@@ -8716,14 +8716,14 @@
       "image": {
         "path": "assets/news-images/commons-nr-20261230-0007.jpg",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20261230-0007.jpg",
-        "prompt": "Bright daytime parliamentary hall, wooden desks, gavel resting on paper, harsh shadows, sharp contrast, political tension.",
+        "prompt": "A bright sunlit office desk featuring a gavel, a legal document, and a toy map with distinct borders.",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "width": 1200,
         "height": 675,
         "bytes": 90250,
         "caption": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
         "credit": "صورة: Nacaru — CC BY-SA 3.0 — ويكيميديا كومنز",
-        "alt": "مشروع قانون في الكنيست لتصنيف قطر دولة معادية لإسرائيل",
+        "alt": "نفتالي بينيت يقدم مشروع قانون لتصنيف قطر دولة معادية لإسرائيل",
         "rights": "commons",
         "licence": "CC BY-SA 3.0",
         "artist": "Nacaru",
@@ -8731,7 +8731,7 @@
         "source_image_url": null,
         "source_name": null,
         "has_burned_text": false,
-        "generated_at": "2026-12-30T04:12:21Z"
+        "generated_at": "2026-12-30T04:31:29Z"
       },
       "publication": null,
       "events": [
@@ -8806,9 +8806,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:31:29Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675)."
         }
       ],
-      "started_at": "2026-12-30T04:31:25Z",
+      "started_at": "2026-12-30T04:31:27Z",
       "rejection": null
     }
   ],
