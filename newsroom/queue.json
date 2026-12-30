@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:01:56Z",
+  "updated_at": "2026-12-30T14:03:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9934,20 +9934,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:11:01Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 417)",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T07:11:06Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T07:11:33Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -11290,6 +11276,18 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T14:03:57Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
+    },
+    {
+      "at": "2026-12-30T14:03:57Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.9 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
     }
   ]
 }
