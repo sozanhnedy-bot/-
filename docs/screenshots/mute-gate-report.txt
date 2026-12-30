@@ -1,11 +1,24 @@
 pushed the narration track
-captured mute-0-open.png on attempt 1 (129700 bytes)
+the editor was not up; opening it again
+captured mute-0-open.png on attempt 1 (79086 bytes)
 --- the narration the harness loaded ---
-12-30 08:58:00.219  3784  3784 I WorldNewsEditor: harness narration: loaded /storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 09:25:09.377  3326  3326 I WorldNewsEditor: harness narration: loaded /storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
 --- the audio section ---
-the section tab is at 0,0
+the section tab is at 316,1763
+captured mute-0b-audio.png on attempt 1 (91263 bytes)
 --- the mute control ---
-::error::the mute control was not found in the dump
+the mute control is at 298,1629
+captured mute-1-muted.png on attempt 1 (91263 bytes)
+--- after tap: mute ---
+12-30 09:25:51.848  3326  3326 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+captured mute-2-restored.png on attempt 1 (91403 bytes)
+--- after tap: restore ---
+12-30 09:25:51.848  3326  3326 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 09:25:58.646  3326  3326 I WorldNewsEditor: mute toggle: narration restored, uri=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+captured mute-3-muted-again.png on attempt 1 (91403 bytes)
+--- after tap: mute again ---
+12-30 09:25:58.646  3326  3326 I WorldNewsEditor: mute toggle: narration restored, uri=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
+12-30 09:26:05.640  3326  3326 I WorldNewsEditor: mute toggle: narration muted, saved=file:///storage/emulated/0/Android/data/com.worldnews.newsapp/files/ready-narration.wav
 --- the count ---
-muted taps: 0, restored taps: 0
-::error::the three taps did not reach the mute: muted=0 restored=0
+muted taps: 2, restored taps: 1
+the mute ran twice and the restore once, from real taps
