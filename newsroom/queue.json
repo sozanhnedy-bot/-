@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T15:23:46Z",
+  "updated_at": "2026-12-30T15:23:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10064,13 +10064,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T08:41:29Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0005 في 105 ثانية (كود 1).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T08:51:31Z",
       "robot": "coordinator",
       "status": "success",
@@ -11382,6 +11375,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0013: الرادار طلب خبرًا من ترند «مصطفى مدبولي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T15:10:00Z) من 2 مصادر.",
       "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T15:23:50Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
     }
   ]
 }
