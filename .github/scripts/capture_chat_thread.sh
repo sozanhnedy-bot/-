@@ -77,6 +77,17 @@ say "عايز حاجة حلوة"                    shot-chat-thread-5-question.
 echo "--- what the app did with each line ---"
 adb logcat -d -s WorldNewsEditor | grep -E "harness chat|chat order|order hint|agent turn|agent call" | tail -40 || true
 
+echo "--- the archive: what the search returned and what was refused ---"
+adb logcat -d -s WorldNewsEditor | grep -E "subject in English|archive queries|from the stock library|archive picture refused|drawn on the phone|الصور" || true
+
+echo "--- no tool-call syntax may reach the user ---"
+if adb logcat -d -s WorldNewsEditor | grep -E "agent turn: .*text=.*\[[a-zA-Z_]+\.[a-zA-Z_]+" ; then
+  echo "::error::a tool call leaked into the displayed reply"
+  FAILED=1
+else
+  echo "the displayed replies carry no call syntax"
+fi
+
 echo "--- the menu question must be gone ---"
 if adb logcat -d | grep -q "أعملها إزاي"; then
   echo "::error::the old menu question still fires"
