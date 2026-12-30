@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:10:46Z",
+  "updated_at": "2026-12-30T18:11:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10194,14 +10194,14 @@
     {
       "request_id": "NR-20261230-0014",
       "created_at": "2026-12-30T15:48:36Z",
-      "updated_at": "2026-12-30T18:10:46Z",
-      "state": "running",
+      "updated_at": "2026-12-30T18:11:48Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-30T18:10:12Z",
-      "last_error_ar": "المقال 212 كلمة وأقل من الحد 400، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T00:11:48Z",
+      "last_error_ar": "المقال 308 كلمة وأقل من الحد 400، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "نقابة الموسيقيين",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283514",
@@ -10317,16 +10317,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T18:11:48Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "المقال 308 كلمة وأقل من الحد 400، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-30T18:10:46Z",
+      "started_at": "2026-12-30T18:10:48Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 2
+        "count": 3
       },
       "gates": {
-        "length": 2
+        "length": 3
       }
     },
     {
@@ -10507,48 +10513,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T14:55:25Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الاسماعيلي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-30T14:55:25Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «مادتي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-30T14:55:25Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «رأس السنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-30T14:55:25Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-30T14:55:25Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «ريال سعودي» اترمى."
-    },
-    {
-      "at": "2026-12-30T14:55:27Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 4 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-30T14:55:30Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
     {
       "at": "2026-12-30T14:55:34Z",
       "robot": "coordinator",
@@ -11846,6 +11810,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:10:59Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:11:40Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:11:41Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 5 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:11:41Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:11:41Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 308 كلمة والمطلوب 400 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:11:48Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة غير كافية للوصول إلى 400 كلمة بناءً على القيود الصارمة بعدم التك",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-30T18:11:49Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0014 في 60 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
     }
   ]
