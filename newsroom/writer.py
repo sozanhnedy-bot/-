@@ -69,6 +69,13 @@ SINGLE_SOURCE_MIN_CHARS = 1500
 # حارس الحشو: الحشو مش بيجيب معلومة جديدة، بيعيد نفس الجملة بصياغة قريبة أو بيلف
 # حوالين العنوان. المقاس على آخر ١٢ مقال منشور: نسبة الخماسيات المكررة ٠–٢٪،
 # وصفر جمل بتعيد العنوان — فالحدود دي مابتلمسش أي مقال حقيقي.
+# أسماء الشهور العربية: علامة إن الجملة فيها تاريخ، فالأرقام فيها تفضل عربي (٣٠ ديسمبر).
+AR_MONTHS = (
+    "يناير", "فبراير", "مارس", "أبريل", "ابريل", "مايو", "يونيو", "يونيه", "يوليو",
+    "يوليه", "أغسطس", "اغسطس", "سبتمبر", "أكتوبر", "اكتوبر", "نوفمبر", "ديسمبر",
+    "كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران", "تموز", "آب", "أيلول",
+    "تشرين الأول", "تشرين الثاني", "كانون الأول",
+)
 MAX_REPEAT_RATIO = 0.10
 MAX_HEADLINE_ECHO = 0.25
 # سقف جولات التصحيح الذاتي للتشابه جوه محاولة الكاتب الواحدة. الهدف إن الشغلانة
@@ -684,10 +691,15 @@ def use_digits(html: str, allowed: set[int]) -> str:
         return text
     replacements: list[tuple[str, str]] = []
     for sentence in editor.all_sentences(text):
+        # جملة فيها اسم شهر = تاريخ، والأرقام فيها تفضل عربي. من غير الحارس ده،
+        # «الثامن والعشرين من ديسمبر» بتتحول «الثامن و28 من ديسمبر» (٣٠ ديسمبر).
+        date_sentence = any(month in sentence for month in AR_MONTHS)
         for value, phrase in editor.written_numbers(sentence).items():
             if value < editor.AR_MIN_CHECKED:
                 continue
             if allowed and value not in allowed:
+                continue
+            if date_sentence and (1 <= value <= 31 or 1900 <= value <= 2100):
                 continue
             phrase = phrase.strip(".,،؛:!?»«\u06d4")
             if phrase:

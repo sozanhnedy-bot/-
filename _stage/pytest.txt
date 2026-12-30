@@ -1,42 +1,222 @@
-### pytest -q tests/
+### python -m unittest discover -s tests
+..........[blogger-api] live check: 1 posts read, title is new
+[blogger-api] already on the blog: https://example.com/already-there — nothing to do
+.{
+  "decision": "duplicate",
+  "live_posts": 1,
+  "matched": {
+    "title": "كيم يدين الهجوم الأميركي على كوبا ويعتبره أخطر أشكال انتهاك السيادة",
+    "url": "https://example.com/already-there"
+  }
+}
+[blogger-api] already on the blog: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_30.html — nothing to do
+........................................................{
+  "decision": "duplicate",
+  "live_posts": 1,
+  "matched": {
+    "title": "كيم يدين الهجوم الأميركي على كوبا ويعتبره أخطر أشكال انتهاك السيادة",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_30.html"
+  }
+}
+[blogger] dropping search term 'NATO summit': no matching evidence in the sources
+[blogger] dropping search term 'Barack Obama': no matching evidence in the sources
+[coordinator] طلب الجولة الجاية بعد 600 ثانية: تم
+.[coordinator] طلب الجولة الجاية بعد 240 ثانية: تم
+.[coordinator] طلب الجولة الجاية بعد 0 ثانية: تم
+....الطابور: 1 شغلانة · blocked: 1
+NR-20261229-0008 · blocked · editor ·
+[coordinator] كله بعيد والرادار لسه في فترته: فاضل 60 دقيقة — جولة جديدة بدل ما السلسلة تقف.
+[coordinator] طلب الجولة الجاية بعد 600 ثانية: تم
+.الطابور: 0 شغلانة · 
+[coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار
+[coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 50 دقيقة.
+[coordinator] طلب الجولة الجاية بعد 600 ثانية: تم
+..الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+[coordinator] الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة.
+[coordinator] رادار فاضي — جولة جديدة (1/6)
+[coordinator] طلب الجولة الجاية بعد 0 ثانية: تم
+.الطابور: 1 شغلانة · queued: 1 · queued: 1
+NR-20261228-0005 · queued · writer ·
+[coordinator] فيه شغل مفتوح مستحق بعد 119 ثانية: نستنى 119 ثانية
+الطابور: 1 شغلانة · queued: 1 · queued: 1
+NR-20261228-0005 · queued · writer ·
+[coordinator] الشغل المفتوح لسه مش مستحق بعد 1 دقايق انتظار — الجولة الجاية بعد 2 دقيقة.
+[coordinator] طلب الجولة الجاية بعد 119 ثانية: تم
+..[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
+...الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+[coordinator] الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة.
+[coordinator] السلسلة وصلت حدها: جولة أبطأ بدل التوقف
+[coordinator] طلب الجولة الجاية بعد 600 ثانية: تم
+.الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+[coordinator] كله بعيد والرادار لسه في فترته: فاضل 50 دقيقة — جولة جديدة بدل ما السلسلة تقف.
+[coordinator] طلب الجولة الجاية بعد 600 ثانية: تم
+.الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+الطابور: 1 شغلانة · blocked: 1
+NR-20261228-0005 · blocked · writer ·
+[coordinator] الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة.
+[coordinator] رادار فاضي — جولة جديدة (1/6)
+[coordinator] طلب الجولة الجاية بعد 0 ثانية: تم
+......................................[editor] تعذّر قراءة فيد المدونة: OSError
+.............................[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
+.[illustrator] صورة كومنز مقبولة:  (سنة ؟)
+.......................[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
+......Rendered 14 internal report pages and short aliases.
+Rendered 59 internal news pages.
+....Rendered 14 internal report pages and short aliases.
+Rendered 59 internal news pages.
+..........................................Wrote 26 blog news entries to /tmp/tmp6oq6gd1y/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmp6oq6gd1y/site
+Wrote 26 blog news entries to /tmp/tmp9uyyzoj_/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmp9uyyzoj_/site
+Rendered 1 internal news pages.
+Rendered 0 internal news pages.
+Social publisher is disabled; no external API calls were made.
+[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
+........[publisher] قراءة سجل النشر فشلت (FileNotFoundError) — هنشر عادي
+....{"request_id": "NR-TEST-0012", "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_466.html", "already_published": true}
+.[publisher] قراءة المدونة: 2 بوست في 0.0ث — لقيت البوست المطابق
+.[publisher] قراءة بوستات المدونة فشلت (RuntimeError) — هنشر عادي
+.[publisher] قراءة المدونة: 1 بوست في 0.0ث — مفيش عنوان مطابق، هننشر
+...............مفيش شغلانة بالكود NR-NOPE
+......NR-20261228-0008: dropped_insufficient_sources → queued (writer)
+NR-20261228-0008: dropped_insufficient_sources → queued (writer)
+[publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية
+......[writer] www.mubasher.info محجوب بقرار — بنكتب من الملخص
+..........[illustrator] صورة الخبر من المصدر (؟px)
+................[coordinator] تعذّر تحديث status.md (RuntimeError)
+..............[writer] نص https://example.com/b رجع 4 حرف — محاولة تانية من متصفح
+[writer] المتصفح رجّع 0 حرف من https://example.com/b
+.[writer] نص https://example.com/a رجع 7 حرف — محاولة تانية من متصفح
+[writer] المتصفح رجّع 800 حرف من https://example.com/a
+..{"request_id": "NR-20261228-0005", "dropped": true, "reason": "مصادر ناقصة (مادة خام): نصوص المصادر 0 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."}
+.....بلغ الحد اليومي لنشر الأخبار؛ ستُحفظ البيانات الحالية حتى اليوم التالي.
+...........[RSS] FAILED | اختبار | error=TimeoutError
+...........................FAI summarization is disabled; using safe RSS excerpts.
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T12:12:28.304107Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+No new RSS items; the existing news data is unchanged.
+[prune] stored 1 -> 0 items (dropped 1 with a non-Arabic title)
+[prune] feed candidates 0 -> 0 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=0 | failed=1
+[prune] stored 1 -> 0 items (dropped 1 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-30T22:00:00Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=3 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 3 -> 2 kept (dropped 0 with a non-Arabic title, resolved 3 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | الجزيرة نت | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 0 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 0 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=0 | newest_published_at=unknown
+[prune] feed candidates 0 -> 0 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 2 -> 2 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=0 | newest_published_at=unknown
+[prune] feed candidates 0 -> 0 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=0 | newest_published_at=unknown
+[prune] feed candidates 0 -> 0 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 0 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 1 -> 1 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=3 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 3 -> 3 kept (dropped 0 with a non-Arabic title, resolved 3 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 2 -> 1 kept (dropped 0 with a non-Arabic title, resolved 2 aggregator link(s))
+[RSS] Cycle summary | enabled=2 | successful=2 | failed=0
+[prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
+[RSS] OK | اختبار | entries=1 | newest_published_at=2026-10-31T00:00:00Z
+[prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 1 aggregator link(s))
+[RSS] Cycle summary | enabled=1 | successful=1 | failed=0
+{"request_id": "NR-TEST-DUP", "dropped": true, "reason": "القصة منشورة على المدونة بالفعل: «الذهب يستقر قرب 3542 دولارًا ويسير نحو أسوأ عام له» — https://example/2 — فالبند اترمى قبل الكتابة بدل ما ننشر قصة مكررة."}
+..........{"request_id": "NR-TEST-EXT", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+..[writer] ورقة الحقائق مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
+[writer] ورقة الحقائق مش JSON — استخرجت الحقول من النص العادي
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+.[writer] المقال مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
+[writer] المقال مش JSON — استخرجت الحقول من النص العادي
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 609}
+.[writer] المقال مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+.[writer] ورقة الحقائق مش كافية — إعادة الكتابة من نص المصادر الكامل
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 489}
+.[writer] المقال مش JSON صالح (ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.) — إعادة بصيغة أضيق
+..........[writer] تشابه في 1 جملة (جولة تصحيح 1) — أ 100%
+{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 551}
+.{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 551}
+.[writer] تشابه في 1 جملة (جولة تصحيح 1) — أ 100%
+[writer] تشابه في 1 جملة (جولة تصحيح 2) — أ 100%
+[writer] تشابه في 1 جملة (جولة تصحيح 3) — أ 100%
+.{"request_id": "NR-TEST-0001", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 551}
+....................{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
+.{"request_id": "NR-TEST", "dropped": true, "reason": "مصادر غير كافية للكتابة: اختبار — الخبر اترمى، ومفيش كتابة من ملخص."}
+.[writer] ورقة الحقائق مش كافية — إعادة الكتابة من نص المصادر الكامل
+.{"request_id": "NR-TEST-SEC", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 609}
+...[writer] قسم فيه حشو: المقال فيه تكرار: 97% من جمله مكررة (الحد 10%) — ده حشو للوصول للطول، والمادة مش كافية لخبر حقيقي.
+...........[writer] ورقة الحقائق فيها 8 حقيقة بس، هنكتب من المصادر مباشرة
+{"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 504}
+F..............
+======================================================================
+FAIL: test_the_year_is_normalised_and_the_date_stays (test_writer_dates.DateStaysArabicTests.test_the_year_is_normalised_and_the_date_stays)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/-/-/tests/test_writer_dates.py", line 31, in test_the_year_is_normalised_and_the_date_stays
+    self.assertIn("2026", fixed)
+AssertionError: '2026' not found in 'أعلن نادي القادسية يوم الإثنين الثامن من ديسمبر لعام ألفين و6 و20 عن وفاة زوجة مهاجمه.'
 
-==================================== ERRORS ====================================
-______________ ERROR collecting tests/test_illustrator_sources.py ______________
-ImportError while importing test module '/home/runner/work/-/-/tests/test_illustrator_sources.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py:126: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_illustrator_sources.py:10: in <module>
-    from PIL import Image
-E   ModuleNotFoundError: No module named 'PIL'
-___________ ERROR collecting tests/test_media_gate_local_fallback.py ___________
-ImportError while importing test module '/home/runner/work/-/-/tests/test_media_gate_local_fallback.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py:126: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_media_gate_local_fallback.py:14: in <module>
-    from PIL import Image
-E   ModuleNotFoundError: No module named 'PIL'
-_________________ ERROR collecting tests/test_source_images.py _________________
-ImportError while importing test module '/home/runner/work/-/-/tests/test_source_images.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py:126: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_source_images.py:8: in <module>
-    from PIL import Image
-E   ModuleNotFoundError: No module named 'PIL'
-=========================== short test summary info ============================
-ERROR tests/test_illustrator_sources.py
-ERROR tests/test_media_gate_local_fallback.py
-ERROR tests/test_source_images.py
-!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
-3 errors in 0.38s
+======================================================================
+FAIL: test_handler_writes_digits_not_words (test_written_number_teens.WriterDigitsTests.test_handler_writes_digits_not_words)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/-/-/tests/test_written_number_teens.py", line 102, in test_handler_writes_digits_not_words
+    self.assertIn("18 متهماً", html)
+AssertionError: '18 متهماً' not found in '<h2 dir="rtl">الحقائق</h2><p dir="rtl">وحسب القرار، سيُحاكم ثمانية عشر متهماً، بينما حُدد السابع من فبراير موعداً للجلسة القادمة.</p><p dir="rtl">تفصيل00 عن الخبر ومعلومة إضافية تفصيل01 عن الخبر ومعلومة إضافية تفصيل02 عن الخبر ومعلومة إضافية تفصيل03 عن الخبر ومعلومة إضافية تفصيل04 عن الخبر ومعلومة إضافية تفصيل05 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل10 عن الخبر ومعلومة إضافية تفصيل11 عن الخبر ومعلومة إضافية تفصيل12 عن الخبر ومعلومة إضافية تفصيل13 عن الخبر ومعلومة إضافية تفصيل14 عن الخبر ومعلومة إضافية تفصيل15 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل20 عن الخبر ومعلومة إضافية تفصيل21 عن الخبر ومعلومة إضافية تفصيل22 عن الخبر ومعلومة إضافية تفصيل23 عن الخبر ومعلومة إضافية تفصيل24 عن الخبر ومعلومة إضافية تفصيل25 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل30 عن الخبر ومعلومة إضافية تفصيل31 عن الخبر ومعلومة إضافية تفصيل32 عن الخبر ومعلومة إضافية تفصيل33 عن الخبر ومعلومة إضافية تفصيل34 عن الخبر ومعلومة إضافية تفصيل35 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل40 عن الخبر ومعلومة إضافية تفصيل41 عن الخبر ومعلومة إضافية تفصيل42 عن الخبر ومعلومة إضافية تفصيل43 عن الخبر ومعلومة إضافية تفصيل44 عن الخبر ومعلومة إضافية تفصيل45 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل50 عن الخبر ومعلومة إضافية تفصيل51 عن الخبر ومعلومة إضافية تفصيل52 عن الخبر ومعلومة إضافية تفصيل53 عن الخبر ومعلومة إضافية تفصيل54 عن الخبر ومعلومة إضافية تفصيل55 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل60 عن الخبر ومعلومة إضافية تفصيل61 عن الخبر ومعلومة إضافية تفصيل62 عن الخبر ومعلومة إضافية تفصيل63 عن الخبر ومعلومة إضافية تفصيل64 عن الخبر ومعلومة إضافية تفصيل65 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل70 عن الخبر ومعلومة إضافية تفصيل71 عن الخبر ومعلومة إضافية تفصيل72 عن الخبر ومعلومة إضافية تفصيل73 عن الخبر ومعلومة إضافية تفصيل74 عن الخبر ومعلومة إضافية تفصيل75 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل80 عن الخبر ومعلومة إضافية تفصيل81 عن الخبر ومعلومة إضافية تفصيل82 عن الخبر ومعلومة إضافية تفصيل83 عن الخبر ومعلومة إضافية تفصيل84 عن الخبر ومعلومة إضافية تفصيل85 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل90 عن الخبر ومعلومة إضافية تفصيل91 عن الخبر ومعلومة إضافية تفصيل92 عن الخبر ومعلومة إضافية تفصيل93 عن الخبر ومعلومة إضافية تفصيل94 عن الخبر ومعلومة إضافية تفصيل95 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل100 عن الخبر ومعلومة إضافية تفصيل101 عن الخبر ومعلومة إضافية تفصيل102 عن الخبر ومعلومة إضافية تفصيل103 عن الخبر ومعلومة إضافية تفصيل104 عن الخبر ومعلومة إضافية تفصيل105 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل110 عن الخبر ومعلومة إضافية تفصيل111 عن الخبر ومعلومة إضافية تفصيل112 عن الخبر ومعلومة إضافية تفصيل113 عن الخبر ومعلومة إضافية تفصيل114 عن الخبر ومعلومة إضافية تفصيل115 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل120 عن الخبر ومعلومة إضافية تفصيل121 عن الخبر ومعلومة إضافية تفصيل122 عن الخبر ومعلومة إضافية تفصيل123 عن الخبر ومعلومة إضافية تفصيل124 عن الخبر ومعلومة إضافية تفصيل125 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل130 عن الخبر ومعلومة إضافية تفصيل131 عن الخبر ومعلومة إضافية تفصيل132 عن الخبر ومعلومة إضافية تفصيل133 عن الخبر ومعلومة إضافية تفصيل134 عن الخبر ومعلومة إضافية تفصيل135 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل140 عن الخبر ومعلومة إضافية تفصيل141 عن الخبر ومعلومة إضافية تفصيل142 عن الخبر ومعلومة إضافية تفصيل143 عن الخبر ومعلومة إضافية تفصيل144 عن الخبر ومعلومة إضافية تفصيل145 عن الخبر ومعلومة إضافية</p><p dir="rtl">تفصيل150 عن الخبر ومعلومة إضافية تفصيل151 عن الخبر ومعلومة إضافية تفصيل152 عن الخبر ومعلومة إضافية تفصيل153 عن الخبر ومعلومة إضافية تفصيل154 عن الخبر ومعلومة إضافية تفصيل155 عن الخبر ومعلومة إضافية</p><h2 dir="rtl">الحقائق</h2><h2 dir="rtl">الخلفية</h2><h2 dir="rtl">ليه يهمك</h2><h2 dir="rtl">اللي بعده</h2><h2 dir="rtl">قراءة غرفة الأخبار</h2>\n<p dir="rtl" class="src-line"><small>المصدر: <a href="https://a.example/1" rel="nofollow noopener">أ</a> · <a href="https://b.example/2" rel="nofollow noopener">ب</a></small></p>'
+
+----------------------------------------------------------------------
+Ran 437 tests in 23.885s
+
+FAILED (failures=2)
 
 ### assets present in the checkout
 assets/app-icon-192.png
