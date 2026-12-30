@@ -1,0 +1,31 @@
+name: Remove the last spent applier
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/delete-oneoffs2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remove the two files
+        run: |
+          set -eu
+          git config user.name "sozanhnedy-bot"
+          git config user.email "sozanhnedy-bot@users.noreply.github.com"
+          git rm -q --ignore-unmatch .github/workflows/delete-oneoffs.yml
+          git rm -q --ignore-unmatch .github/workflows/delete-oneoffs2.yml
+          git commit -m "ci: drop the last spent applier"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep $((a*5))
+          done
