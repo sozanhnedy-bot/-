@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:22:20Z",
+  "updated_at": "2026-12-30T21:22:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10757,6 +10757,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «ليلة رأس السنة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T21:10:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-30T21:22:22Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -10765,7 +10771,7 @@
       "publication": null,
       "request_id": "NR-20261230-0017",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -10806,17 +10812,11 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-30T21:22:16Z"
+      "updated_at": "2026-12-30T21:22:22Z",
+      "started_at": "2026-12-30T21:22:22Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T18:07:41Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-30T18:08:06Z",
       "robot": "writer",
@@ -12125,6 +12125,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-30T21:22:22Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
+      "request_id": "NR-20261230-0017"
     }
   ]
 }
