@@ -71,12 +71,7 @@ cp shot-chat-thread-0-open.png docs/screenshots/chat-thread-0-open.png 2>/dev/nu
 say "عايز حاجة عن البحر"                shot-chat-thread-1-ordinary.png
 say "خليها أقصر"                        shot-chat-thread-2-followup.png
 say "لأ مش كده، خليها عن البحر الأحمر"   shot-chat-thread-3-correction.png
-# The video order runs against the archive on purpose: the subject check, the
-# accepted and refused titles, and the corner gate are proved on real pictures.
-printf 1 > /tmp/one.txt
-adb push /tmp/one.txt "$FILES/harness-archive.txt" >/dev/null 2>&1 || true
 say "طيب اعملها فيديو قصير"              shot-chat-thread-4-produce.png
-adb shell run-as com.worldnews.newsapp rm -f files/harness-archive.txt >/dev/null 2>&1 || true
 say "عايز حاجة حلوة"                    shot-chat-thread-5-question.png
 
 echo "--- what the app did with each line ---"
