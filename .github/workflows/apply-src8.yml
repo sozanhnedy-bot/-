@@ -121,6 +121,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh workflow run chat-thread6.yml --ref skills-auto
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
           sleep 25
-          gh run list --workflow=chat-thread6.yml --limit 3 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 3 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
