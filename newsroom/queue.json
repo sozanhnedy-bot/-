@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:50:23Z",
+  "updated_at": "2026-12-30T11:50:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,9 +8521,9 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T11:50:23Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-30T11:50:25Z",
+      "state": "queued",
+      "stage": "publisher",
       "attempts": {
         "writer": 6
       },
@@ -8805,10 +8805,24 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T11:50:25Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-30T11:50:25Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
-      "started_at": "2026-12-30T11:50:23Z",
-      "rejection": null
+      "started_at": "2026-12-30T11:50:25Z",
+      "rejection": null,
+      "handoff_at": "2026-12-30T11:50:25Z",
+      "claim": null
     },
     {
       "request_id": "NR-20261230-0006",
@@ -9573,13 +9587,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T06:09:56Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0007"
-    },
     {
       "at": "2026-12-30T06:09:56Z",
       "robot": "writer",
@@ -10948,6 +10955,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261230-0005 (المرحلة editor).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T11:50:25Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "46 كلمة مش في القاموس ولا في المصادر (مسموحة): شريكة، المفجع، الأسى، المواساة، التامة، سيطرت",
       "request_id": "NR-20261230-0005"
     }
   ]
