@@ -1,0 +1,65 @@
+name: Inspect the track rows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/inspect-mute2.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Write the track row excerpt into the repo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          ED=android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
+          gh api "repos/$REPO/contents/$ED?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/ed.java
+          {
+            echo "lines: $(wc -l < /tmp/ed.java)"
+            echo "--- every Mute / Gain / track == 3 reference ---"
+            grep -n 'Mute\|Gain\|track == 3\|toggleTrack\|addTrackRow\|trackRow\|renderTracks' /tmp/ed.java | head -60
+            echo "--- the track row builder ---"
+            START=$(grep -n 'private void renderTracks\|private View trackRow\|addTrackRow(' /tmp/ed.java | head -1 | cut -d: -f1)
+            echo "start=$START"
+            [ -n "$START" ] && sed -n "$((START-4)),$((START+70))p" /tmp/ed.java
+            echo "--- playFirst and the preview player ---"
+            sed -n '5765,5800p' /tmp/ed.java
+          } > /tmp/mute2.txt
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GH_TOKEN"]
+          repo = "sozanhnedy-bot/-"
+          branch = "skills-auto"
+          path = "data/mute-inspect2.txt"
+          body = open("/tmp/mute2.txt", "rb").read()
+          def api(url, method="GET", payload=None):
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + token)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=60) as r:
+                  return json.loads(r.read().decode())
+          sha = None
+          try:
+              sha = api("https://api.github.com/repos/%s/contents/%s?ref=%s" % (repo, path, branch))["sha"]
+          except Exception:
+              pass
+          payload = {"message": "Inspect: the track rows and the player", "content": base64.b64encode(body).decode(), "branch": branch}
+          if sha:
+              payload["sha"] = sha
+          api("https://api.github.com/repos/%s/contents/%s" % (repo, path), "PUT", payload)
+          print("wrote", path, len(body))
+          PY
