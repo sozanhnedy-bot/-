@@ -1,0 +1,53 @@
+name: Apply the chat-screen harness
+
+# The chat screen opens from inside the app (EditorActivity is not exported), and the capture script
+# launches the exported launcher again.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src5.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+
+      - name: Write, commit and push until it lands
+        run: |
+          set -uo pipefail
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          P=data/chatv8
+          write_all() {
+            base64 -d $P/EditorActivity.java.b64 > "$MAIN/EditorActivity.java"
+            base64 -d $P/HarnessDoor.java.b64 > "$DEBUG/HarnessDoor.java"
+            base64 -d $P/capture_chat_thread.sh.b64 > .github/scripts/capture_chat_thread.sh
+            chmod +x .github/scripts/capture_chat_thread.sh
+          }
+          git config user.name "chat-rewrite"
+          git config user.email "actions@github.com"
+          for attempt in $(seq 1 8); do
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            write_all || { echo "::error::payload missing"; exit 1; }
+            grep -q 'harnessOpenChat' "$MAIN/EditorActivity.java" || { echo "::error::the chat screen hook is missing"; exit 1; }
+            grep -q 'harnessOpenChat' "$DEBUG/HarnessDoor.java" || { echo "::error::the door does not open the chat"; exit 1; }
+            git add -A
+            git commit -m "Chat capture: open the chat screen from inside the app" >/dev/null || true
+            if git push origin HEAD:skills-auto; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 8
+          done
+          echo "::error::could not push after eight attempts"
+          exit 1
