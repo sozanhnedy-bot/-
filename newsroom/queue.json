@@ -10489,12 +10489,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T14:44:00Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 45 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
       "at": "2026-12-30T14:44:03Z",
       "robot": "coordinator",
       "status": "success",
@@ -11819,6 +11813,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-30T18:08:19Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
