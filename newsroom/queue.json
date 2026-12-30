@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:50:13Z",
+  "updated_at": "2026-12-30T11:50:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,8 +8521,8 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T11:50:10Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T11:50:15Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 6
@@ -8787,9 +8787,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس» (515 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-30T11:50:15Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T11:49:23Z",
+      "started_at": "2026-12-30T11:50:15Z",
       "rejection": null
     },
     {
@@ -9555,13 +9561,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T06:09:07Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 23 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0007"
-    },
     {
       "at": "2026-12-30T06:09:48Z",
       "robot": "writer",
@@ -10930,6 +10929,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0005 في 51 ثانية (كود 0).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T11:50:15Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0005 (المرحلة illustrator).",
       "request_id": "NR-20261230-0005"
     }
   ]
