@@ -39,4 +39,4 @@ jobs:
       - name: Compile Python files
         run: python -m compileall -q scripts tests
       - name: Run news pipeline tests
-        run: python -m unittest discover -s tests -v
+        run: python -m pip install -r requirements.txt && python -m unittest discover -s tests -v
