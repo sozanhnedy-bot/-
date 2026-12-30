@@ -9743,13 +9743,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:09:05Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.egypt-today.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 79)",
-      "request_id": "NR-20261230-0004"
-    },
-    {
       "at": "2026-12-30T07:09:19Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -11113,6 +11106,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 47 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2026-12-30T12:35:08Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
