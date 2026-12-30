@@ -1,0 +1,73 @@
+name: Inspect the mute and narration code
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/inspect-mute.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Write the excerpts into the repo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          ED=android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java
+          HD=android-app/app/src/debug/java/com/threadsdocumentarynews/app/HarnessDoor.java
+          SH=.github/scripts/capture_chat_thread.sh
+          gh api "repos/$REPO/contents/$ED?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/ed.java
+          gh api "repos/$REPO/contents/$HD?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/hd.java
+          gh api "repos/$REPO/contents/$SH?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/sh.sh
+          {
+            echo "lines: $(wc -l < /tmp/ed.java)"
+            echo "--- mute and narration references ---"
+            grep -n 'toggleTrackMute\|savedNarration\|narrationUri\|contentDescription\|mediaPlayer\|MediaPlayer' /tmp/ed.java | head -60
+            echo "--- toggleTrackMute body ---"
+            START=$(grep -n 'private void toggleTrackMute' /tmp/ed.java | head -1 | cut -d: -f1)
+            echo "start=$START"
+            sed -n "$((START-6)),$((START+45))p" /tmp/ed.java
+            echo "--- playback start ---"
+            grep -n 'private void play\|startPlayback\|player.start()\|\.start();' /tmp/ed.java | head -20
+            echo "--- harness door ---"
+            cat /tmp/hd.java
+            echo "--- capture script head ---"
+            sed -n '1,40p' /tmp/sh.sh
+          } > /tmp/mute-inspect.txt
+          python3 - <<'PY'
+          import base64, json, os, urllib.request
+          token = os.environ["GH_TOKEN"]
+          repo = "sozanhnedy-bot/-"
+          branch = "skills-auto"
+          path = "data/mute-inspect.txt"
+          body = open("/tmp/mute-inspect.txt", "rb").read()
+          def api(url, method="GET", payload=None):
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + token)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=60) as r:
+                  return json.loads(r.read().decode())
+          sha = None
+          try:
+              sha = api("https://api.github.com/repos/%s/contents/%s?ref=%s" % (repo, path, branch))["sha"]
+          except Exception:
+              pass
+          payload = {"message": "Inspect: the mute control, the player and the harness door", "content": base64.b64encode(body).decode(), "branch": branch}
+          if sha:
+              payload["sha"] = sha
+          api("https://api.github.com/repos/%s/contents/%s" % (repo, path), "PUT", payload)
+          print("wrote", path, len(body))
+          PY
