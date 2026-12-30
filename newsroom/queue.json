@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:13:45Z",
+  "updated_at": "2026-12-30T18:13:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10526,13 +10526,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:24:11Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
       "at": "2026-12-30T15:24:12Z",
       "robot": "writer",
       "status": "extend_failed",
@@ -11875,6 +11868,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 35 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T18:13:49Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
