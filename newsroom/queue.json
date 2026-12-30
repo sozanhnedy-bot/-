@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:44:00Z",
+  "updated_at": "2026-12-30T14:55:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10009,97 +10009,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:42:30Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:37Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:37Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:40Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261230-0008 في 66 ثانية (كود 0).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:41Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261230-0008 (المرحلة illustrator).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:55Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261230-0008 في 11 ثانية (كود 0).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:56Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261230-0008 (المرحلة editor).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:42:58Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "48 كلمة مش في القاموس ولا في المصادر (مسموحة): وتجدر، بالغة، أبرزها، ميلادية، معامل، تسجيلا",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:43:00Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261230-0008 في 2 ثانية (كود 0).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:43:01Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261230-0008 (المرحلة publisher).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:43:03Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:43:04Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261230-0008 على البلوجر.",
-      "request_id": "NR-20261230-0008"
-    },
-    {
-      "at": "2026-12-30T07:43:07Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20261230-0008 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261230-0008"
-    },
-    {
       "at": "2026-12-30T07:51:30Z",
       "robot": "coordinator",
       "status": "success",
@@ -11345,6 +11254,84 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T14:55:22Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «دولار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سهم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «إثيوبيا» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «البحرين» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طوارئ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «كأس السوبر المصري» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سعر الدولار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الاسماعيلي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «مادتي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «رأس السنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-30T14:55:25Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «ريال سعودي» اترمى."
     }
   ]
 }
