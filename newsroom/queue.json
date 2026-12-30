@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:50:28Z",
+  "updated_at": "2026-12-30T11:50:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,8 +8521,8 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T11:50:25Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T11:50:30Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {
         "writer": 6
@@ -8817,9 +8817,15 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+        },
+        {
+          "at": "2026-12-30T11:50:30Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T11:50:25Z",
+      "started_at": "2026-12-30T11:50:30Z",
       "rejection": null,
       "handoff_at": "2026-12-30T11:50:25Z",
       "claim": null
@@ -9587,13 +9593,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T06:09:57Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي وبدون حشو أو تكرار.",
-      "request_id": "NR-20261230-0007"
-    },
     {
       "at": "2026-12-30T06:09:57Z",
       "robot": "writer",
@@ -10962,6 +10961,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261230-0005 في 2 ثانية (كود 0).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T11:50:30Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261230-0005 (المرحلة publisher).",
       "request_id": "NR-20261230-0005"
     }
   ]
