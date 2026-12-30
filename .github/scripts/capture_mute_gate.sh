@@ -146,7 +146,7 @@ dismiss_dialogs
 
 read -r CX CY <<< "$(find_center "كتم التعليق")"
 note "--- the sheet layout numbers ---"
-adb logcat -d -s WorldNewsEditor | grep -E "sheet layout" | tail -3 | tee -a "$REPORT" || true
+adb logcat -d -s WorldNewsEditor | grep -E "sheet layout|panel layout" | tail -3 | tee -a "$REPORT" || true
 
 note "--- the mute control ---"
 if [ "${CX:-0}" = "0" ] || [ "${CY:-0}" = "0" ]; then
