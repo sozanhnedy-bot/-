@@ -1,0 +1,127 @@
+name: Panel layout numbers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute12.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Make the panel numbers print
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import base64, json, os, urllib.request
+
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          TOKEN = os.environ["GH_TOKEN"]
+          API = "https://api.github.com"
+
+          def call(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              req = urllib.request.Request(API + path, data=data, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              if data:
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read().decode())
+
+          def get(path):
+              d = call("GET", "/repos/%s/contents/%s?ref=%s" % (REPO, path, BRANCH))
+              return base64.b64decode(d["content"]).decode("utf-8"), d["sha"]
+
+          def put(path, text, sha, message):
+              body = {"message": message, "content": base64.b64encode(text.encode("utf-8")).decode(), "branch": BRANCH, "sha": sha}
+              d = call("PUT", "/repos/%s/contents/%s" % (REPO, path), body)
+              return d["commit"]["sha"]
+
+          src_path = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+          src, src_sha = get(src_path)
+
+          helper = '''    /**
+               * The panel's own geometry, logged after it has been laid out, so the next person reads numbers
+               * instead of measuring a screenshot. The section strip under the timeline fills libraryControls
+               * through showSection; the sheet with the close button is a different view and its numbers are
+               * not these.
+               */
+              private void logPanelLayout(String why) {
+                  final android.view.View anchor = libraryControls != null ? libraryControls : libraryBody;
+                  if (anchor == null) {
+                      android.util.Log.i("WorldNewsEditor", "panel layout: no anchor (" + why + ")");
+                      return;
+                  }
+                  anchor.postDelayed(() -> {
+                      StringBuilder sb = new StringBuilder("panel layout: ").append(why)
+                              .append(" section=").append(currentSection)
+                              .append(" screenH=").append(screen == null ? -1 : screen.getHeight())
+                              .append(" navInset=").append(systemNavInset())
+                              .append(" toolsTop=").append(toolRowWrap == null ? -1 : toolRowWrap.getTop())
+                              .append(" toolsH=").append(toolRowWrap == null ? -1 : toolRowWrap.getHeight());
+                      android.view.View v = anchor;
+                      int depth = 0;
+                      while (v != null && depth < 8) {
+                          sb.append(" | ").append(depth).append(":").append(v.getClass().getSimpleName())
+                                  .append(" top=").append(v.getTop()).append(" bottom=").append(v.getBottom())
+                                  .append(" h=").append(v.getHeight());
+                          if (v instanceof android.widget.ScrollView) {
+                              android.widget.ScrollView sv = (android.widget.ScrollView) v;
+                              sb.append(" scrollY=").append(sv.getScrollY());
+                              if (sv.getChildCount() > 0) sb.append(" contentH=").append(sv.getChildAt(0).getHeight());
+                          }
+                          if (!(v.getParent() instanceof android.view.View)) break;
+                          v = (android.view.View) v.getParent();
+                          depth++;
+                      }
+                      android.util.Log.i("WorldNewsEditor", sb.toString());
+                  }, 800L);
+              }
+
+          '''
+
+          anchor_helper = "    private void openSheet(String section) {"
+          if "logPanelLayout" not in src:
+              assert anchor_helper in src, "helper anchor missing"
+              src = src.replace(anchor_helper, helper + anchor_helper, 1)
+
+          anchor_call = '''        android.util.Log.i("WorldNewsEditor", "sheet opened: " + section + " at "
+                          + android.os.SystemClock.uptimeMillis());'''
+          if 'logPanelLayout("open")' not in src:
+              assert anchor_call in src, "call anchor missing"
+              src = src.replace(anchor_call, anchor_call + '\n        logPanelLayout("open");', 1)
+
+          commit = put(src_path, src, src_sha, "The section panel logs its own geometry after layout")
+          print("EditorActivity", commit[:7])
+
+          sh_path = ".github/scripts/capture_mute_gate.sh"
+          sh, sh_sha = get(sh_path)
+          old = 'grep -E "sheet layout"'
+          new = 'grep -E "sheet layout|panel layout"'
+          if new not in sh:
+              assert old in sh, "grep anchor missing"
+              sh = sh.replace(old, new, 1)
+              print("script", put(sh_path, sh, sh_sha, "The gate prints the panel numbers too")[:7])
+          else:
+              print("script already prints them")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/Ed.java
+          grep -q 'panel layout: ' /tmp/Ed.java || { echo "::error::the numbers are not in the source"; exit 1; }
+          grep -q 'logPanelLayout("open");' /tmp/Ed.java || { echo "::error::the call is not in showSection"; exit 1; }
+          gh api "repos/$REPO/contents/.github/scripts/capture_mute_gate.sh?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.sh
+          grep -q 'panel layout' /tmp/check.sh || { echo "::error::the gate does not print them"; exit 1; }
+          gh workflow run mute-gate.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 20
+          gh run list -R sozanhnedy-bot/- --workflow=mute-gate.yml --limit 1 --json databaseId,headSha,status --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status)"'
