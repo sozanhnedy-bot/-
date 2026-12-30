@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:23:08Z",
+  "updated_at": "2026-12-30T02:23:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19,7 +19,7 @@
       "english.ahram.org.eg": 1,
       "www.evertonfc.com": 1,
       "www.reutersconnect.com": 2,
-      "www.egypt-today.com": 1
+      "www.egypt-today.com": 2
     }
   },
   "items": [
@@ -8167,14 +8167,14 @@
     {
       "request_id": "NR-20261230-0004",
       "created_at": "2026-12-30T02:21:16Z",
-      "updated_at": "2026-12-30T02:23:08Z",
-      "state": "running",
+      "updated_at": "2026-12-30T02:23:29Z",
+      "state": "needs_review",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2026-12-30T02:22:11Z",
-      "last_error_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "المقال 304 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
         "title": "متى اذان الفجر",
         "primary_url": "https://www.masrawy.com/islameyat/others-islamic_ppl_news/details/2026/12/29/3101001/%D9%85%D9%88%D8%A7%D9%82%D9%8A%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-29-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%85%D9%88%D8%B9%D8%AF-%D8%A3%D8%B0%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8",
@@ -8240,35 +8240,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T02:23:29Z",
+          "robot": "writer",
+          "state": "needs_review",
+          "reason_ar": "المقال 304 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
         }
       ],
-      "started_at": "2026-12-30T02:23:08Z",
+      "started_at": "2026-12-30T02:23:09Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
+        "count": 2
       }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T18:00:15Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: * branch            main       -> FETCH_HEAD · Current branch main is up to date. · To https://github.com/sozanhnedy-bot/- · 8d8d43e..43306b2  HEAD -> main · [git] pushed: newsroom: طلب جولة جديدة · [coordinator] طلب الجولة الجاية بعد 600 ثانية: تم"
-    },
-    {
-      "at": "2026-12-29T18:21:35Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
-    },
-    {
-      "at": "2026-12-29T18:21:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد · [main 361db7e] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD · b5fd483..2472600  main       -> origin/main"
-    },
     {
       "at": "2026-12-29T18:30:08Z",
       "robot": "radar",
@@ -9579,6 +9567,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0004 (المرحلة writer).",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T02:23:10Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.egypt-today.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 79)",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T02:23:29Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T02:23:29Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0004 في 19 ثانية (كود 1).",
       "request_id": "NR-20261230-0004"
     }
   ]
