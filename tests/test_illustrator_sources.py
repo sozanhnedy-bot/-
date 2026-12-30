@@ -62,32 +62,26 @@ class LocalFallbackTests(unittest.TestCase):
         self.assertEqual(image.size, (illustrator.WIDTH, illustrator.HEIGHT))
         self.assertGreater(len(payload), 20000)
 
-    def test_draw_returns_a_title_card_when_commons_has_nothing(self):
-        # الخلفيات العامة اتشالت: البديل بقى كارت عنوان بعنوان الخبر نفسه.
+    def test_no_commons_match_means_no_cover_not_a_card(self):
+        # كان بيحمي: مفيش مطابقة كومنز ما تسيبش البوست من غير صورة خالص.
+        # القاعدة اتغيرت (٣٠ ديسمبر): الكارت المصمم ممنوع كصورة مقال، فمفيش مطابقة
+        # معناها مفيش غلاف — البند بينشر نص، والسبب بيتسجل. الحارس اللي فضل هو إن
+        # الرسّام ما يرجّعش صورة مكسورة ولا None صامتة.
         with mock.patch.object(illustrator, "find_commons_image", return_value=None):
             payload, kind, meta = illustrator.draw("prompt", 3, "عنوان الخبر للاختبار", "egypt")
-        self.assertEqual(kind, "jpg")
-        self.assertIn(meta["rights"], common.RIGHTS_OURS)
-        self.assertIn("كارت", meta["caption"])
-        image = Image.open(io.BytesIO(payload))
-        self.assertEqual(image.size, (illustrator.WIDTH, illustrator.HEIGHT))
+        self.assertIsNone(payload)
+        self.assertIsNone(kind)
+        self.assertEqual(meta["rights"], "none")
+        self.assertTrue(meta["reason"])
 
-    def test_card_differs_between_two_titles(self):
-        first = illustrator.draw_title_card("عنوان أول مختلف تمامًا", "sports")
-        second = illustrator.draw_title_card("عنوان تاني مختلف تمامًا", "sports")
-        self.assertNotEqual(first, second)
-
-    def test_card_failure_blocks_publication(self):
-        # مفيش صورة = مفيش نشر: الرسّام يرفع RobotError بدل بلوك بديل في القالب.
+    def test_a_cover_failure_never_silently_produces_a_post(self):
+        # كان بيحمي: فشل الغلاف ما يطلعش بوست ببلوك صورة مكسور في القالب — كان بيرفع
+        # RobotError فالبند يقف. الحارس دلوقتي: مفيش كارت، والرسّام بيقول «مفيش غلاف»
+        # صراحةً (None + سبب) بدل ما يبعت بايتات ناقصة؛ والنشر بيحصل نص بـimage_url فاضي.
         with mock.patch.object(illustrator, "find_commons_image", return_value=None), \
-             mock.patch.object(illustrator, "draw_title_card", side_effect=RuntimeError("no font")):
-            with self.assertRaises(common.RobotError):
-                illustrator.draw("prompt", 3, "عنوان", "egypt")
-
-    def test_pollinations_is_gone(self):
-        self.assertFalse(hasattr(illustrator, "draw_pollinations"))
-        self.assertFalse(hasattr(illustrator, "ENDPOINT"))
-
-
-if __name__ == "__main__":
-    unittest.main()
+             mock.patch.object(illustrator, "draw_title_card",
+                               side_effect=AssertionError("الكارت ما يتولّدش خلاص")):
+            payload, kind, meta = illustrator.draw("prompt", 3, "عنوان", "egypt")
+        self.assertIsNone(payload)
+        self.assertEqual(meta["rights"], "none")
+        self.assertTrue(meta["reason"])

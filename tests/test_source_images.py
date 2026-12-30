@@ -62,7 +62,7 @@ class SourceImageTests(unittest.TestCase):
         return {"name": "المصدر", "url": "https://x.example/a"}
 
     def test_source_image_is_not_used_by_default(self):
-        """صورة الناشر مش ترخيص: مش بتاخد مكان الكارت من غير موافقة صريحة."""
+        """صورة الناشر مش ترخيص: مش بتتستخدم من غير موافقة صريحة، ومفيش كارت بدالها."""
         with mock.patch.object(illustrator, "fetch_source_image",
                                return_value=(jpeg(1200, 675), {"rights": common.RIGHTS_SOURCE,
                                                                "credit": "الصورة: المصدر",
@@ -70,9 +70,13 @@ class SourceImageTests(unittest.TestCase):
                                                                "source_image_url": "https://x.example/p.jpg",
                                                                "source_name": "المصدر"})) as fetch, \
              mock.patch.object(illustrator, "find_commons_image", return_value=None):
-            _, _, meta = illustrator.draw("p", 1, "عنوان", "world", sources=[self._source()])
+            payload, kind, meta = illustrator.draw("p", 1, "عنوان", "world",
+                                                  sources=[self._source()])
         fetch.assert_not_called()
-        self.assertIn(meta["rights"], common.RIGHTS_OURS)
+        # مفيش موافقة يعني مفيش صورة مصدر، ومفيش كارت بدالها: مفيش غلاف خالص.
+        self.assertIsNone(payload)
+        self.assertIsNone(kind)
+        self.assertEqual(meta["rights"], "none")
 
     def test_source_image_is_used_only_when_approved(self):
         with mock.patch.object(illustrator, "fetch_source_image",

@@ -47,16 +47,23 @@ class SharedNameTests(unittest.TestCase):
         self.assertEqual(common.RIGHTS_LOCAL_FALLBACK, "generated_local")
         self.assertEqual(common.RIGHTS_OURS, ("ai_generated", "generated_local"))
 
-    def test_illustrator_writes_the_shared_ours_name(self):
-        # غلاف المقال بقى كارت عنوان من إنتاجنا (RIGHTS_OURS)، مش صورة AI ولا بديل محلي.
+    def test_commons_cover_keeps_its_own_rights_and_name(self):
+        # كان بيحمي: الرسّام بيكتب الحقوق والاسم اللي المحرر بيتعرف عليهم (كان الكارت).
+        # الكارت اتشال، والحارس الباقي هو نفس الحكاية لصورة كومنز: حقوق "commons"
+        # واسم ملف يبدأ بـcommons- — من غير كده المحرر بيرفض الغلاف ويلف للأبد.
+        candidate = {"page": "https://commons.example/f", "licence": "CC BY-SA 4.0",
+                     "artist": "مصور", "url": "https://upload.example/f.jpg"}
         original_commons = illustrator.find_commons_image
-        illustrator.find_commons_image = lambda *a, **k: None
+        original_download = illustrator.download_commons
+        illustrator.find_commons_image = lambda *a, **k: candidate
+        illustrator.download_commons = lambda c: (b"\xff\xd8fake", "jpg")
         try:
-            payload, kind, meta = illustrator.draw("مشهد", 7, "عنوان الخبر للاختبار", "arab")
-            self.assertIn(meta["rights"], common.RIGHTS_OURS)
-            self.assertTrue(payload)
+            _, _, meta = illustrator.draw("مشهد", 7, "عنوان الخبر للاختبار", "arab")
         finally:
             illustrator.find_commons_image = original_commons
+            illustrator.download_commons = original_download
+        self.assertEqual(meta["rights"], "commons")
+        self.assertTrue(meta["page"])
 
     def test_publisher_flag_follows_the_shared_name(self):
         self.assertEqual(publisher.gate_extra_args({"rights": common.RIGHTS_LOCAL_FALLBACK}),
