@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:07:47Z",
+  "updated_at": "2026-12-30T07:07:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8376,8 +8376,8 @@
     {
       "request_id": "NR-20261230-0004",
       "created_at": "2026-12-30T02:21:16Z",
-      "updated_at": "2026-12-30T07:03:51Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T07:07:48Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -8459,9 +8459,15 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة تشغيل بعد ما الكاتب اتغيّر تلات مرات من وقت الرفض (أقسام + سقف النسبة + إصلاح اسم المصدر اللي فيه رقم): المحاولات والرفض المتصاعد اتصفّروا، والبند ياخد جولة واحدة على الكود الحالي."
+        },
+        {
+          "at": "2026-12-30T07:07:48Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T02:23:09Z",
+      "started_at": "2026-12-30T07:07:48Z",
       "rejection": null
     },
     {
@@ -8980,12 +8986,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T01:40:10Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-30T01:40:13Z",
       "robot": "coordinator",
@@ -10342,6 +10342,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0001 في 15 ثانية (كود 1).",
       "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:48Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0004 (المرحلة writer).",
+      "request_id": "NR-20261230-0004"
     }
   ]
 }
