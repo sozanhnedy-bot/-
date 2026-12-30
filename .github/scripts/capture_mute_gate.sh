@@ -32,10 +32,34 @@ shot() {
   return 1
 }
 
-# A system dialog on top of the app hides every control: back closes it, and the dump is retaken.
+# A system dialog on top of the app hides every control. Back would close the editor itself, so the
+# dialog's own button is tapped instead - and only when the dialog is actually there.
 dismiss_dialogs() {
-  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
-  sleep 2
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1 || true
+  read -r DX DY <<< "$(python3 - <<'WAITPY'
+import re
+try:
+    xml = open("/tmp/ui.xml", encoding="utf-8").read()
+except Exception:
+    print("0 0"); raise SystemExit
+if "responding" not in xml:
+    print("0 0"); raise SystemExit
+for node in re.findall(r"<node[^>]*>", xml):
+    if 'text="Wait"' in node:
+        m = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
+        if m:
+            x1, y1, x2, y2 = map(int, m.groups())
+            print((x1 + x2) // 2, (y1 + y2) // 2)
+            raise SystemExit
+print("0 0")
+WAITPY
+)"
+  if [ "${DX:-0}" != "0" ]; then
+    adb shell input tap "$DX" "$DY" >/dev/null 2>&1 || true
+    note "closed a system dialog at $DX,$DY"
+    sleep 2
+  fi
 }
 
 # find_center "<needle>" -> "x y", or "0 0". The lowest match wins, so a bottom tab beats a title.
@@ -88,9 +112,16 @@ adb push /tmp/one.txt "$FILES/harness-narration.txt" >/dev/null 2>&1 || true
 adb shell am force-stop "$PKG" || true
 sleep 2
 adb logcat -c || true
-adb shell "am start -W -n $LAUNCHER --ez starter true" || note "am start reported non-zero"
+adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات'" || note "am start reported non-zero"
 sleep 14
 dismiss_dialogs
+# The editor is where the audio section lives: if the dump is still the home screen, open it again.
+if ! grep -q "تعديل" /tmp/ui.xml 2>/dev/null; then
+  note "the editor was not up; opening it again"
+  adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات'" >/dev/null 2>&1 || true
+  sleep 10
+  dismiss_dialogs
+fi
 shot mute-0-open.png || true
 note "--- the narration the harness loaded ---"
 adb logcat -d -s WorldNewsEditor | grep -E "harness narration" | tail -4 | tee -a "$REPORT" || true
