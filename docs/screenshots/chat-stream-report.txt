@@ -1,51 +1,37 @@
-resumed:  topResumedActivity=ActivityRecord{7e1c2d9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity t8}
+resumed:  topResumedActivity=ActivityRecord{6877559 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t8}
 sent: ازيك يا علاء، ايه اخبار النهاردة؟
 --- the stream ---
+12-30 19:23:32.521  2411  2411 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:33.472  2411  2411 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:33.478  2411  2411 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:38.393  2411  2411 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كله تمام وشغالين. محتاج نعمل فيديو إيه النهاردة؟
+12-30 19:23:38.393  2411  2411 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
 --- the last lines of the app, whatever they are ---
 --------- beginning of main
-12-30 19:15:09.941  3383  3383 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
-12-30 19:15:09.988  3383  3383 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-12-30 19:15:10.060  3383  3383 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-30 19:15:10.075  3383  3383 I WorldNewsEditor: build info: بصمة البناء: d587643 · 2026-12-30T19:11:42Z · اتحطت: 30/12 19:15
-12-30 19:15:10.191  3383  3383 I WorldNewsEditor: preview surface laid out 1048x590
-12-30 19:15:10.191  3383  3383 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-12-30 19:15:10.200  3383  3383 I WorldNewsEditor: preview surface laid out 1048x590
-12-30 19:15:10.320  3383  3383 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-30 19:15:11.835  3383  3383 I WorldNewsEditor: بجهّز مقطع العيّنة…
-12-30 19:15:11.886  3383  3383 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-30 19:15:11.908  3383  3383 I WorldNewsEditor: preview surface laid out 1048x590
-12-30 19:15:14.825  3801  3801 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
-12-30 19:15:14.831  3801  3801 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-12-30 19:15:14.861  3801  3801 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-12-30 19:15:14.864  3801  3801 I WorldNewsEditor: build info: بصمة البناء: d587643 · 2026-12-30T19:11:42Z · اتحطت: 30/12 19:15
-12-30 19:15:15.008  3801  3801 I WorldNewsEditor: preview surface laid out 1048x590
-12-30 19:15:15.008  3801  3801 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-12-30 19:15:15.025  3801  3801 I WorldNewsEditor: preview surface laid out 1048x590
-12-30 19:15:15.095  3801  3801 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-12-30 19:15:16.010  3801  3801 I WorldNewsEditor: بجهّز مقطع العيّنة…
-12-30 19:15:16.038  3801  3801 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-12-30 19:15:16.050  3801  3801 I WorldNewsEditor: preview surface laid out 1048x590
+12-30 19:23:19.996  2411  2411 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
+12-30 19:23:20.008  2411  2411 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+12-30 19:23:20.076  2411  2411 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+12-30 19:23:20.196  2411  2411 I WorldNewsEditor: build info: بصمة البناء: 680d313 · 2026-12-30T19:20:07Z · اتحطت: 30/12 19:23
+12-30 19:23:20.310  2411  2411 I WorldNewsEditor: preview surface laid out 1048x590
+12-30 19:23:20.310  2411  2411 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+12-30 19:23:20.321  2411  2411 I WorldNewsEditor: preview surface laid out 1048x590
+12-30 19:23:20.339  2411  2411 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+12-30 19:23:21.299  2411  2411 I WorldNewsEditor: بجهّز مقطع العيّنة…
+12-30 19:23:21.422  2411  2411 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+12-30 19:23:21.479  2411  2411 I WorldNewsEditor: preview surface laid out 1048x590
+12-30 19:23:21.538  2411  2411 I WorldNewsEditor: مقدرتش أجهّز مقطع العيّنة: Error
+12-30 19:23:32.521  2411  2411 I WorldNewsEditor: harness chat line: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:32.540  2411  2411 I WorldNewsEditor: sheet opened: الشات at 53076
+12-30 19:23:33.272  2411  2411 I WorldNewsEditor: sheet layout: tools=200 sheetBottom=1925 sheetH=1909 scrimH=2209
+12-30 19:23:33.370  2411  2411 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=99 bottom=576 h=477 | 1:LinearLayout top=11 bottom=587 h=576 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=576 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
+12-30 19:23:33.471  2411  2411 I WorldNewsEditor: harness chat: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:33.472  2411  2411 I WorldNewsEditor: chat order: ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:33.478  2411  2411 I WorldNewsEditor: order hint: chat text=ازيك يا علاء، ايه اخبار النهاردة؟
+12-30 19:23:33.534  2411  2411 I WorldNewsEditor: skill matched: none
+12-30 19:23:33.792  2411  4260 I WorldNewsEditor: skill catalog unreadable: skills-manifest.jsonl.gz
+12-30 19:23:38.393  2411  2411 I WorldNewsEditor: agent turn: calls=0 text=الحمد لله كله تمام وشغالين. محتاج نعمل فيديو إيه النهاردة؟
+12-30 19:23:38.393  2411  2411 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
 --- resumed at the end ---
-    topResumedActivity=ActivityRecord{7e1c2d9 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity t8}
+    topResumedActivity=ActivityRecord{6877559 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity t8}
 --- crashes ---
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: FATAL EXCEPTION: Thread-2
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: Process: com.worldnews.newsapp, PID: 3801
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: java.lang.Error: FFmpegKit failed to start on brand: google, model: sdk_gphone64_x86_64, device: emu64xa, api level: 34, abis: x86_64 arm64-v8a, 32bit abis: , 64bit abis: x86_64 arm64-v8a.
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.NativeLoader$Companion.loadLibrary(NativeLoader.kt:45)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.NativeLoader$Companion.loadFFmpegKitAbiDetect$ffmpeg_kit_next_release(NativeLoader.kt:128)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.AbiDetect.<clinit>(AbiDetect.kt:36)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.NativeLoader$Companion.loadNativeAbi(NativeLoader.kt:57)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.NativeLoader$Companion.loadFFmpegKit$ffmpeg_kit_next_release(NativeLoader.kt:141)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.FFmpegKitConfig.<clinit>(FFmpegKitConfig.kt:132)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.FFmpegKit$Companion.execute(FFmpegKit.kt:160)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.FFmpegKit.execute(Unknown Source:2)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity.lambda$addStarterClip$188$com-threadsdocumentarynews-app-EditorActivity(EditorActivity.java:6108)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.threadsdocumentarynews.app.EditorActivity$$ExternalSyntheticLambda146.run(D8$$SyntheticClass:0)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at java.lang.Thread.run(Thread.java:1012)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: Caused by: java.lang.UnsatisfiedLinkError: dlopen failed: library "libffmpegkit_abidetect.so" not found
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1082)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at java.lang.Runtime.loadLibrary0(Runtime.java:1003)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at java.lang.System.loadLibrary(System.java:1661)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	at com.arthenica.ffmpegkit.NativeLoader$Companion.loadLibrary(NativeLoader.kt:43)
-12-30 19:15:16.312  3801  3992 E AndroidRuntime: 	... 10 more
 ::error::no streaming line was produced
