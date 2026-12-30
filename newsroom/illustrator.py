@@ -9,10 +9,16 @@
 الخلفيات العامة (تدرّجات ودواير وصور AI مش مربوطة بالحدث) اتشالت: علاء شافها على الموقع
 وقال إن كل مقال بيطلع بخلفية ملهاش علاقة بالخبر ونفس الشكل بيتكرر على مقالات مختلفة.
 Pollinations اتشال قبل كده لأنه بيرجّع 402/rate limit.
+
+فلتر الصور الضعيفة (٣٠ ديسمبر): علاء رفض صورة مطار القاهرة لأنها منظر جوي أشبه بخريطة،
+ورفض صورة مانشستر ٢٠١١ على خبر ٢٠٢٦. فبقى كومنز يرفض المناظر الجوية والفضائية والخرائط
+والرسوم والشعارات، وأي صورة تاريخها أقدم من الحد، ويفضّل صورة أرضية قريبة من تاريخ الخبر.
+لو مفيش صورة تعدّي، الخبر بينشر من غير غلاف — مش بصورة ضعيفة.
 """
 from __future__ import annotations
 
 import base64
+import datetime
 import hashlib
 import io
 import json
@@ -31,6 +37,61 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 COMMONS_MIN_WIDTH = 900
 # تراخيص مقبولة للنشر مع نسبة المصوّر
 FREE_LICENCE_HINTS = ("cc0", "cc by", "cc-by", "public domain", "pd-", "cc by-sa", "cc-by-sa")
+# صورة الغلاف لازم تكون صورة أرضية للموضوع نفسه: مفيش منظر جوي ولا خريطة ولا رسم،
+# ومفيش صورة من زمن تاني على خبر النهاردة.
+WEAK_IMAGE_PATTERN = re.compile(
+    r"\b(aerial|satellite|landsat|sentinel-?2|nasa|astronaut|from above|bird'?s[- ]?eye|"
+    r"top[- ]down|overhead|maps?|map of|locator|diagrams?|charts?|graphs?|infographics?|"
+    r"schematics?|blueprints?|floor plan|plan of|logos?|coat of arms|emblems?|seal of|"
+    r"flag of|stamps?|screenshots?|3d model|svg)\b", re.IGNORECASE)
+PORTRAIT_PATTERN = re.compile(r"\b(portrait|portraits|headshot|official photo)\b", re.IGNORECASE)
+# الصور الفوتوغرافية في كومنز بتيجي JPG. الـPNG والـSVG والـGIF في الغالب خرايط
+# ورسوم وشعارات — وواحدة منهم عدّت الفلتر (خريطة وجهات مطار القاهرة) فأضفنا الامتداد.
+PHOTO_EXTENSIONS = (".jpg", ".jpeg")
+MAX_IMAGE_AGE_YEARS = 3
+MAX_PORTRAIT_AGE_YEARS = 12
+
+
+def _meta_text(meta: dict, key: str) -> str:
+    return re.sub(r"<[^>]+>", " ", str((meta.get(key) or {}).get("value") or "")).strip()
+
+
+def _image_year(meta: dict) -> int:
+    """سنة التقاط الصورة من بيانات كومنز، أو صفر لو مش مذكورة."""
+    for key in ("DateTimeOriginal", "DateTime", "DateTimeDigitized"):
+        match = re.search(r"\b(1[89]\d\d|20\d\d)\b", _meta_text(meta, key))
+        if match:
+            return int(match.group(1))
+    return 0
+
+
+def image_weakness(page: dict, today_year: int | None = None) -> str:
+    """سبب رفض الصورة، أو نص فاضي لو الصورة تصلح غلافًا.
+
+    بنرفض: المناظر الجوية والفضائية، والخرائط والرسوم البيانية، والشعارات والأعلام،
+    وأي صورة أقدم من الحد المسموح. صورة الشخص (بورتريه) ليها حد أطول لأن صور
+    المسؤولين القديمة مقبولة كصورة تعريفية.
+    """
+    info = (page.get("imageinfo") or [{}])[0]
+    meta = info.get("extmetadata") or {}
+    title = str(page.get("title") or "")
+    extension = title.rsplit(".", 1)[-1].lower() if "." in title else ""
+    if extension and f".{extension}" not in PHOTO_EXTENSIONS:
+        return f"مش صورة فوتوغرافية ({extension[:5]})"
+    blob = " ".join((_meta_text(meta, "Categories"), _meta_text(meta, "ImageDescription"),
+                     _meta_text(meta, "ObjectName"), title))
+    hit = WEAK_IMAGE_PATTERN.search(blob)
+    if hit:
+        return f"نوع مرفوض: {hit.group(1)}"
+    year = _image_year(meta)
+    if year:
+        age = (today_year or datetime.datetime.now().year) - year
+        limit = MAX_PORTRAIT_AGE_YEARS if PORTRAIT_PATTERN.search(blob) else MAX_IMAGE_AGE_YEARS
+        if age > limit:
+            return f"صورة من {year} (أقدم من {limit} سنة)"
+    return ""
+
+
 GEMINI_IMAGE_MODEL = (os.environ.get("GEMINI_IMAGE_MODEL") or "gemini-2.5-flash-image").strip()
 STYLE = ("wide editorial illustration filling the frame, bright daylight scene, high contrast, "
          "colourful, richly detailed, dense texture, many small elements across the whole frame, "
@@ -104,7 +165,11 @@ def commons_search_terms(title: str, category: str) -> str:
 
 
 def pick_commons_image(payload: dict) -> dict | None:
-    """أول ملف في نتيجة كومنز بترخيص حر ومقاس كافي، مع بيانات النسبة."""
+    """أفضل ملف في نتيجة كومنز: ترخيص حر، مقاس كافي، ومش صورة ضعيفة.
+
+    بنفحص كل النتايج مش أول واحدة بس: اللي بيعدّي فلتر الضعف بيفضل بترتيب صلة كومنز.
+    الصور المرفوضة بتتسجل بسببها في اللوج عشان نعرف ليه الخبر نزل من غير غلاف.
+    """
     pages = ((payload.get("query") or {}).get("pages") or {})
     ordered = sorted(pages.values(), key=lambda page: int(page.get("index") or 0))
     for page in ordered:
@@ -123,13 +188,22 @@ def pick_commons_image(payload: dict) -> dict | None:
             continue
         if not url.startswith("https://"):
             continue
+        weak = image_weakness(page)
+        if weak:
+            print(f"[illustrator] صورة مرفوضة: {str(page.get('title') or '')[:70]} — {weak}",
+                  flush=True)
+            continue
         artist_html = str((meta.get("Artist") or {}).get("value") or "")
         artist = re.sub(r"<[^>]+>", "", artist_html).strip() or "غير معروف"
+        year = _image_year(meta)
+        print(f"[illustrator] صورة كومنز مقبولة: {str(page.get('title') or '')[:70]} "
+              f"(سنة {year or '؟'})", flush=True)
         return {
             "url": url,
             "page": str(info.get("descriptionurl") or ""),
             "artist": artist[:120],
             "licence": licence[:60],
+            "year": year,
         }
     return None
 
@@ -139,7 +213,7 @@ def find_commons_image(title: str, category: str) -> dict | None:
     query = urllib.parse.urlencode({
         "action": "query", "format": "json", "generator": "search",
         "gsrsearch": commons_search_terms(title, category), "gsrnamespace": "6",
-        "gsrlimit": "12", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+        "gsrlimit": "24", "prop": "imageinfo", "iiprop": "url|size|extmetadata",
         "iiurlwidth": str(WIDTH), "origin": "*",
     })
     try:
@@ -258,7 +332,7 @@ CARD_SITE_NAME = "عين الخبر"
 # المصدر اللي نشر الخبر، وبننشرها بنسبة صريحة للمصدر تحت الصورة.
 SOURCE_IMAGE_BAD = re.compile(
     r"logo|icon|sprite|avatar|placeholder|default|banner|spacer|pixel|1x1|favicon|"
-    r"share|social|brand|watermark|loading", re.IGNORECASE)
+    r"share|social|brand|watermark|loading|aerial|satellite", re.IGNORECASE)
 SOURCE_IMAGE_MIN_WIDTH = 600
 SOURCE_IMAGE_MIN_BYTES = 20 * 1024
 SOURCE_IMAGE_MAX_BYTES = 6 * 1024 * 1024
