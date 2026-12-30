@@ -1192,7 +1192,7 @@ public final class EditorActivity extends Activity {
         anchor.postDelayed(() -> {
             StringBuilder sb = new StringBuilder("panel layout: ").append(why)
                     .append(" section=").append(currentSection)
-                    .append(" screenH=").append(screen == null ? -1 : screen.getHeight())
+                    .append(" screenH=").append(getWindow().getDecorView().getHeight())
                     .append(" navInset=").append(systemNavInset())
                     .append(" toolsTop=").append(toolRowWrap == null ? -1 : toolRowWrap.getTop())
                     .append(" toolsH=").append(toolRowWrap == null ? -1 : toolRowWrap.getHeight());
