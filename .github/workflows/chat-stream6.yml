@@ -1,0 +1,143 @@
+name: Chat streaming measure only
+
+# No rebuild: the APK from the last build of this commit, measured with the probe that waits for
+# the finished stream instead of the first line about it.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/chat-stream6.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Take the APK from the last build
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: chat-stream5.yml
+          workflow_conclusion: ""
+          branch: skills-auto
+          name: tinyasr-debug-apk
+          path: /tmp/apk
+          if_no_artifact_found: fail
+
+      - name: Put the APK and the probe where the script expects them
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/build/outputs/apk/debug .github/scripts
+          find /tmp/apk -name "*.apk" -exec cp {} android-app/app/build/outputs/apk/debug/app-debug.apk \;
+          ls -l android-app/app/build/outputs/apk/debug/app-debug.apk
+          cat > .github/scripts/chat_stream_probe.sh <<'PROBEEOF'
+          #!/usr/bin/env bash
+          # Streaming, measured: one conversational line into the app's chat, and the log says when the
+          # first piece of the answer appeared, when the answer finished, and how many paints it took.
+          set -uo pipefail
+
+          PKG=com.worldnews.newsapp
+          FILES=/sdcard/Android/data/$PKG/files
+          LAUNCHER="$PKG/com.threadsdocumentarynews.app.HomeActivity"
+          APK=${APK:-android-app/app/build/outputs/apk/debug/app-debug.apk}
+          REPORT=docs/screenshots/chat-stream-report.txt
+          mkdir -p docs/screenshots
+          : > "$REPORT"
+          note() { echo "$@" | tee -a "$REPORT"; }
+
+          adb install -r "$APK" || { note "::error::the debug APK did not install"; exit 1; }
+          adb shell settings put global worldnews_harness 1 || true
+          adb shell mkdir -p "$FILES" || true
+          adb logcat -c || true
+          adb shell am force-stop "$PKG" || true
+          adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es section 'الشات'" || note "am start reported non-zero"
+          sleep 10
+
+          note "resumed: $(adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tr -s ' ')"
+          say() {
+            printf '%s' "$1" > /tmp/line.txt
+            adb push /tmp/line.txt "$FILES/harness-chat.txt" >/dev/null 2>&1 || true
+            note "sent: $1"
+          }
+
+          say "ازيك يا علاء، ايه اخبار النهاردة؟"
+          for attempt in $(seq 1 24); do
+            sleep 5
+            if adb logcat -d -s WorldNewsEditor | grep -q "chat stream: first="; then
+              note "the stream finished on attempt $attempt"
+              break
+            fi
+          done
+          sleep 4
+
+          note "--- the stream ---"
+          adb logcat -d -s WorldNewsEditor | grep -E "chat stream:|agent turn:|agent turn failed|agent text reply failed|harness chat line|chat order:|order hint" | tee -a "$REPORT" || true
+          note "--- the last lines of the app, whatever they are ---"
+          adb logcat -d -s WorldNewsEditor | tail -40 | tee -a "$REPORT" || true
+          note "--- resumed at the end ---"
+          adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | tee -a "$REPORT" || true
+          note "--- crashes ---"
+          adb logcat -d | grep -E "FATAL EXCEPTION|AndroidRuntime" | tail -20 | tee -a "$REPORT" || true
+
+          if ! grep -q "chat stream: first=" "$REPORT"; then
+            note "::error::no streaming line was produced"
+            exit 1
+          fi
+          PROBEEOF
+          chmod +x .github/scripts/chat_stream_probe.sh
+          bash -n .github/scripts/chat_stream_probe.sh
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot the emulator and measure the stream
+        timeout-minutes: 30
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: bash .github/scripts/chat_stream_probe.sh
+
+      - name: Keep the report in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          [ -s docs/screenshots/chat-stream-report.txt ] || echo "the probe produced no report" > docs/screenshots/chat-stream-report.txt
+          git config user.name screenshot-bot
+          git config user.email screenshot-bot@users.noreply.github.com
+          BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH" || true
+            git reset --hard "origin/$BRANCH" || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Update the chat stream report" || exit 0
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            sleep 5
+          done
