@@ -10195,13 +10195,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T11:22:20Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T11:22:38Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -11507,6 +11500,12 @@
     },
     {
       "at": "2026-12-30T15:51:27Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T15:53:20Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
