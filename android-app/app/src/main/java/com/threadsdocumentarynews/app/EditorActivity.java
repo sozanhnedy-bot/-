@@ -2602,9 +2602,7 @@ public final class EditorActivity extends Activity {
                 streamed = streamingText.toString();
             }
             if (chatLog != null && !streamed.isEmpty()) {
-                chatLog.setText(streamLogPrefix.isEmpty() ? streamed : streamLogPrefix + "
-
-" + streamed);
+                chatLog.setText(streamLogPrefix.isEmpty() ? streamed : streamLogPrefix + "\n\n" + streamed);
                 streamPaints++;
                 if (sheetScroll != null) sheetScroll.post(() -> sheetScroll.fullScroll(View.FOCUS_DOWN));
             }
