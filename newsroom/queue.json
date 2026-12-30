@@ -9380,13 +9380,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T03:59:16Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 522 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0001"
-    },
-    {
       "at": "2026-12-30T03:59:17Z",
       "robot": "writer",
       "status": "extend_failed",
@@ -10762,6 +10755,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-30T10:45:09Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
