@@ -307,6 +307,20 @@ def build_content(article: dict, image: dict) -> str:
             f'</figure>' + common.normalize_direction(str(article.get("html") or "")))
 
 
+def cover_omitted(image: dict | None) -> bool:
+    """الكارت مش بينشر كغلاف: البديل المحلي (كارت عنوان مصمم) مرفوض كصورة مقال.
+
+    الكارت بيفضل غلاف المسودة والبديل داخل التطبيق، لكن البوست الحقيقي بينشر من غير
+    صورة غلاف بدل ما يطلع للناس بصورة اتقال عليها لأ (٣٠ ديسمبر).
+    """
+    return str((image or {}).get("rights") or "").strip().lower() == common.RIGHTS_LOCAL_FALLBACK
+
+
+def content_without_cover(article: dict) -> str:
+    """نفس محتوى المقال من غير بلوك الصورة."""
+    return common.normalize_direction(str(article.get("html") or ""))
+
+
 def record_state(entry: dict) -> None:
     state = {"schema_version": 1, "published": []}
     if BLOGGER_STATE.is_file():
@@ -485,9 +499,18 @@ def handler(queue: dict, item: dict | None) -> None:
     common.begin(item, "publisher")
     common.save_queue(queue)
 
-    wait_for_image(str(image.get("url") or ""))
-    media_gate(queue, item)
-    common.save_queue(queue)
+    card = cover_omitted(image)
+    if card:
+        # الكارت مصمم، وصاحب الموقع رفض الكروت كصورة مقال: البوست ينشر من غير غلاف.
+        common.log_run(queue, "publisher", "cover_omitted",
+                       "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
+                       item["request_id"])
+        print("[publisher] الغلاف كارت عنوان: النشر من غير صورة غلاف", flush=True)
+        common.save_queue(queue)
+    else:
+        wait_for_image(str(image.get("url") or ""))
+        media_gate(queue, item)
+        common.save_queue(queue)
     token = access_token(creds)
     # قبل النشر: المدونة نفسها هي الحكم. دفعة الطابور ممكن تفشل بعد نشر ناجح،
     # فالطابور يفضل فاكس الشغلانة معلّقة — هنا بنسجّلها done بدل ما ننشر نسخة تانية.
@@ -497,7 +520,7 @@ def handler(queue: dict, item: dict | None) -> None:
         return
     payload = {
         "title": article["title"],
-        "content": build_content(article, image),
+        "content": content_without_cover(article) if card else build_content(article, image),
         "labels": [label for label in (article.get("labels") or []) if str(label).strip()],
     }
     url = f"{API_ROOT}/blogs/{urllib.parse.quote(creds['blog_id'])}/posts/?isDraft=false"
@@ -523,17 +546,20 @@ def handler(queue: dict, item: dict | None) -> None:
         "url": post_url,
         "labels": payload["labels"],
         "published_at": published_at,
-        "image_url": str(image.get("url") or ""),
-        "image_verified": False,
+        "image_url": "" if card else str(image.get("url") or ""),
+        "image_verified": bool(card),
     }
+    if card:
+        item["publication"]["cover_omitted"] = "title_card"
     common.save_queue(queue)
-    try:
-        verify_published_image(post_url, item["publication"]["image_url"])
-    except common.RobotError as exc:
-        common.record_event(item, "publisher", common.STATE_BLOCKED, str(exc))
-        common.save_queue(queue)
-        raise
-    item["publication"]["image_verified"] = True
+    if not card:
+        try:
+            verify_published_image(post_url, item["publication"]["image_url"])
+        except common.RobotError as exc:
+            common.record_event(item, "publisher", common.STATE_BLOCKED, str(exc))
+            common.save_queue(queue)
+            raise
+        item["publication"]["image_verified"] = True
     item["state"] = common.STATE_DONE
     item["stage"] = common.STAGE_DONE
     item["next_attempt_at"] = None
@@ -553,6 +579,7 @@ def handler(queue: dict, item: dict | None) -> None:
         "image_path": image.get("path"),
         "image_url": item["publication"]["image_url"],
         "image_verified": item["publication"]["image_verified"],
+        "cover_omitted": "title_card" if card else None,
     })
     # سجل المواضيع المشترك: بعد النشر بس، وبنفس الشكل المتفق عليه مع وكيل إكس.
     topic = item.get("topic") or {}
