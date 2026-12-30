@@ -8337,13 +8337,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T18:36:55Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261229-0007 على البلوجر.",
-      "request_id": "NR-20261229-0007"
-    },
-    {
       "at": "2026-12-29T18:36:58Z",
       "robot": "publisher",
       "status": "step_end",
@@ -9665,6 +9658,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-30T02:43:34Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
