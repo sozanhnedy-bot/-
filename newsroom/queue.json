@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:31:20Z",
+  "updated_at": "2026-12-30T04:31:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8808,12 +8808,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T22:56:40Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-29T22:58:33Z",
       "robot": "writer",
       "status": "step_start",
@@ -10164,6 +10158,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T04:31:23Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261230-0007 في 51 ثانية (كود 0).",
       "request_id": "NR-20261230-0007"
     }
   ]
