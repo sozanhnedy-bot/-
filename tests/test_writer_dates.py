@@ -37,7 +37,7 @@ class DateStaysArabicTests(unittest.TestCase):
 
     def test_a_number_outside_the_range_is_still_refused(self):
         # اللي التحويل ما يقدرش يوحّده (رقم أكبر من ٩٩) لسه بيترفض.
-        bad = REAL.replace("ألفين و6 و20", "ألفين و123")
+        bad = REAL.replace("ألفين و6 و20", "مليار و500")
         with self.assertRaises(common.RobotError) as caught:
             writer.validate({"title": "عنوان تجريبي طويل بما يكفي للفحص",
                              "html": "".join(f"<p>{bad}</p>" for _ in range(4)),

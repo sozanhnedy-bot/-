@@ -651,9 +651,13 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
     text = editor.join_number_words(text)
     split = editor.split_numbers(common.strip_tags(html))
     if split:
+        # الرسالة لازم تقول الشكل الصح، مش القاعدة بس: الكاتب بيتعلم من المثال.
+        example = split[0]
+        fixed = editor.join_number_words(example) or "2007"
         raise common.RobotError(
-            "عدد مخلوط: كلام عربي ورقم لاتيني في نفس التركيب («" + "»، «".join(split[:3]) +
-            "») — العدد أو التاريخ يتكتب بصيغة واحدة، فرجع للكاتب.",
+            "عدد مخلوط: «" + example + "» — اكتب العدد بصيغة واحدة، إما كله أرقام "
+            "أو كله حروف، مثال: «" + example + "» تُكتب «" + fixed + "». "
+            "اللي فاضل: «" + "»، «".join(split[:3]) + "».",
             target_stage=common.STAGE_WRITER)
     words = common.word_count(re.sub(r"(?s)<[^>]+>", " ", html))
     if words < MIN_WORDS:

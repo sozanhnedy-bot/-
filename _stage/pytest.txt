@@ -65,23 +65,23 @@ NR-20261228-0005 · blocked · writer ·
 [coordinator] رادار فاضي — جولة جديدة (1/6)
 [coordinator] طلب الجولة الجاية بعد 0 ثانية: تم
 ......................................[editor] تعذّر قراءة فيد المدونة: OSError
-.............................[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
+................................[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف
 .[illustrator] صورة كومنز مقبولة:  (سنة ؟)
 .....................[writer] الليبل «اقتصاد» مش مناسب لعنوان سياسي/عسكري، اتصحّح لـ«عرب» من قسم الطلب.
 ......Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
 ....Rendered 14 internal report pages and short aliases.
 Rendered 59 internal news pages.
-............................Wrote 26 blog news entries to /tmp/tmpj90fplxd/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpj90fplxd/site
-Wrote 26 blog news entries to /tmp/tmpdfb5cyer/site/blog-news-sitemap.xml
-Built read-only news site in /tmp/tmpdfb5cyer/site
+............................Wrote 26 blog news entries to /tmp/tmpj4b99vlc/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpj4b99vlc/site
+Wrote 26 blog news entries to /tmp/tmpa7ik52es/site/blog-news-sitemap.xml
+Built read-only news site in /tmp/tmpa7ik52es/site
 Rendered 1 internal news pages.
 Rendered 0 internal news pages.
 Social publisher is disabled; no external API calls were made.
 [illustrator] تعذّر وصف المشهد (Blocked)؛ نستخدم بديل الفئة
 {"request_id": "NR-20261230-0099", "image": null, "reason": "مفيش صورة حقيقية ولا مطابقة كومنز"}
-.....................[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
+...........................[publisher] قراءة فيد المدونة فشلت (OSError) — هنشر عادي
 ........[publisher] قراءة سجل النشر فشلت (FileNotFoundError) — هنشر عادي
 ....{"request_id": "NR-TEST-0012", "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_466.html", "already_published": true}
 .[publisher] قراءة المدونة: 2 بوست في 0.0ث — لقيت البوست المطابق
@@ -89,7 +89,7 @@ Social publisher is disabled; no external API calls were made.
 .[publisher] قراءة المدونة: 1 بوست في 0.0ث — مفيش عنوان مطابق، هننشر
 ...................[radar] ترندات: 1
 [radar] ترند من غير موضوع (أقل من كلمتين مميزتين): 7 يناير
-..........مفيش شغلانة بالكود NR-NOPE
+.......F..مفيش شغلانة بالكود NR-NOPE
 ......NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 [publisher] البوابة المشتركة رجّعت مخرجات مش مفهومة: هرجع للمحلية
@@ -103,9 +103,9 @@ NR-20261228-0008: dropped_insufficient_sources → queued (writer)
 ..{"request_id": "NR-20261228-0005", "dropped": true, "reason": "مصادر ناقصة (مادة خام): نصوص المصادر 0 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."}
 .....بلغ الحد اليومي لنشر الأخبار؛ ستُحفظ البيانات الحالية حتى اليوم التالي.
 ...........[RSS] FAILED | اختبار | error=TimeoutError
-.........................F...AI summarization is disabled; using safe RSS excerpts.
+..............................AI summarization is disabled; using safe RSS excerpts.
 [prune] stored 0 -> 0 items (dropped 0 with a non-Arabic title)
-[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:03:16.684075Z
+[RSS] OK | BBC عربي | entries=1 | newest_published_at=2026-12-30T16:18:58.052015Z
 [prune] feed candidates 1 -> 1 kept (dropped 0 with a non-Arabic title, resolved 0 aggregator link(s))
 [RSS] Cycle summary | enabled=1 | successful=1 | failed=0
 No new RSS items; the existing news data is unchanged.
@@ -205,15 +205,18 @@ No new RSS items; the existing news data is unchanged.
 {"request_id": "NR-TEST-0008", "title": "عنوان تجريبي طويل بما يكفي للفحص", "words": 501}
 ...............
 ======================================================================
-FAIL: test_a_split_date_is_refused (test_writer_dates.DateStaysArabicTests.test_a_split_date_is_refused)
+FAIL: test_same_reason_twice_goes_to_review (test_repeat_rejection.RepeatRejectionTests.test_same_reason_twice_goes_to_review)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/home/runner/work/-/-/tests/test_writer_dates.py", line 39, in test_a_split_date_is_refused
-    self.assertIn("عدد مخلوط", str(caught.exception))
-AssertionError: 'عدد مخلوط' not found in 'المقال 64 كلمة وأقل من الحد 450، فرجع للكاتب.'
+  File "/home/runner/work/-/-/tests/test_repeat_rejection.py", line 31, in test_same_reason_twice_goes_to_review
+    self.assertEqual(item["state"], common.STATE_REVIEW)
+AssertionError: 'queued' != 'needs_review'
+- queued
++ needs_review
+
 
 ----------------------------------------------------------------------
-Ran 464 tests in 24.078s
+Ran 474 tests in 14.956s
 
 FAILED (failures=1)
 

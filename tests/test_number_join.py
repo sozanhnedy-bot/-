@@ -29,10 +29,22 @@ class JoinNumberWordsTests(unittest.TestCase):
         for text in ("ألفين و7", "سبعة و20", "ألفين و6 و20", "ألفين و30"):
             self.assertEqual(editor.split_numbers(editor.join_number_words(text)), [], text)
 
-    def test_a_number_outside_the_range_is_left_for_the_check(self):
-        text = "ألفين و123"
+    def test_a_big_number_becomes_one_number(self):
+        # «ألفين و1500» مش شكل واحد؛ بنحوّل الكلمة لقيمتها ونجمعها: 3500.
+        self.assertEqual(editor.join_number_words("ألفين و1500"), "3500")
+        self.assertEqual(editor.join_number_words("ألفين و123"), "2123")
+
+    def test_a_word_with_no_known_value_is_still_flagged(self):
+        # اللي التحويل ما يعرفش قيمته («مليار») لسه بيترفض، والرسالة بتقول الصح.
+        text = "مليار و500"
         self.assertEqual(editor.join_number_words(text), text)
         self.assertTrue(editor.split_numbers(text))
+
+    def test_a_tens_word_that_contains_waw_is_converted(self):
+        # «عشرون» فيها واو في نصها، فماكانتش بتتحوّل قبل كده.
+        self.assertEqual(editor.join_number_words("عشرون و40"), "عشرون وأربعين")
+        self.assertEqual(editor.join_number_words("حضر عشرون و40 مدعوًا"),
+                         "حضر عشرون وأربعين مدعوًا")
 
     def test_plain_text_is_untouched(self):
         self.assertEqual(editor.join_number_words("وزارة الصحة أعلنت اليوم"),

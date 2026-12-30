@@ -326,6 +326,32 @@ def rejection_signature(reason_ar: object) -> str:
     return " ".join(text.split())[:90]
 
 
+# بوابات التنسيق: بترفض شكل الكتابة مش المعلومة. القاعدة (٣٠ ديسمبر): بوابة تنسيق
+# ما تقفلش بند أبدًا — تصلّح أو تعيد المحاولة، والمحتوى هو اللي بيوقف البند.
+FORMAT_GATES = {"mixed_number", "paragraphs", "headings", "format"}
+GATE_MARKERS = (
+    ("mixed_number", "عدد مخلوط"),
+    ("paragraphs", "أقل من أربع فقرات"),
+    ("headings", "الأقسام الإلزامية"),
+    ("format", "مش JSON صالح"),
+    ("similarity", "تشابه"),
+    ("length", "كلمة وأقل من الحد"),
+    ("length", "أطول من الحد"),
+    ("numbers", "رقم مش موجود"),
+    ("quotes", "اقتباس"),
+)
+GATE_LIMIT = 3
+
+
+def gate_of(reason_ar: object) -> str:
+    """اسم البوابة اللي رفضت — عشان المحاولات تتحسب لكل بوابة لوحدها."""
+    text = str(reason_ar or "")
+    for gate, marker in GATE_MARKERS:
+        if marker in text:
+            return gate
+    return "other"
+
+
 def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
                   target_stage: str | None = None, retryable: bool = True) -> None:
     """يسجّل فشل خطوة: إعادة محاولة ٣٠ ثم ١٢٠ ثانية، وبعدها blocked (مش failed) بسبب عربي."""
@@ -334,26 +360,32 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
     attempts = item.setdefault("attempts", {})
     attempts[robot] = int(attempts.get(robot, 0)) + 1
     count = attempts[robot]
+    gate = gate_of(reason_ar)
+    gates = item.setdefault("gates", {})
+    gates[gate] = int(gates.get(gate, 0)) + 1
     item["last_error_ar"] = reason_ar
+    if gate in FORMAT_GATES:
+        # بوابة تنسيق: البند مايتقفلش. بنعيد المحاولة بهدوء لحد ما الشكل يتصلّح.
+        wait = int(delays[min(gates[gate], len(delays)) - 1]) if delays else 30
+        item["state"] = STATE_QUEUED
+        item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+        if target_stage:
+            item["stage"] = target_stage
+        record_event(item, robot, STATE_QUEUED,
+                     f"{reason_ar} (بوابة تنسيق «{gate}»، محاولة {gates[gate]}: إعادة بعد {wait} ثانية)")
+        return
     signature = rejection_signature(reason_ar)
     previous = item.get("rejection") or {}
     same_twice = (str(previous.get("robot") or "") == robot
-                  and str(previous.get("signature") or "") == signature)
+                  and str(previous.get("signature") or "") == signature
+                  and gate not in FORMAT_GATES)
     item["rejection"] = {"robot": robot, "signature": signature,
                          "count": int(previous.get("count") or 0) + 1 if same_twice else 1}
-    if same_twice and retryable:
-        # نفس الرفض مرتين ورا بعض: إعادة المحاولة مش هتغيّر حاجة، والبند يخرج من السكة.
-        final_reason = (f"{reason_ar} — اترفض مرتين ورا بعض بنفس السبب في {robot}، "
-                        "فخرج من السكة ومحتاج مراجعة بشرية.")
-        item["state"] = STATE_REVIEW
-        item["last_error_ar"] = final_reason
-        item["next_attempt_at"] = None
-        if target_stage:
-            item["stage"] = target_stage
-        record_event(item, robot, STATE_REVIEW, final_reason)
-        return
-    if retryable and count <= len(delays):
-        wait = int(delays[count - 1])
+    # كان فيه هنا «نفس الرفض مرتين ورا بعض → مراجعة بشرية». اتشال (٣٠ ديسمبر): البند
+    # بيتقفل بعد ٣ مرات في نفس البوابة بس، مش بعد مرتين — وإلا أي شكل كتابة بيتكرر
+    # بيقتل البند قبل ما حد يصلّحه.
+    if retryable and gates[gate] < GATE_LIMIT:
+        wait = int(delays[min(count, len(delays)) - 1])
         item["state"] = STATE_QUEUED
         item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
         if target_stage:
@@ -365,7 +397,8 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
     # وبتظهر في التقرير اليومي؛ failed كان بيخلّي الشغلانة تختفي من غير ما حد ياخد باله.
     wait = int(policy.get("exhausted_retry_seconds")
                or DEFAULT_POLICY["exhausted_retry_seconds"])
-    final_reason = (f"{reason_ar} — توقفت بعد {count} محاولات فاشلة في {robot}، "
+    final_reason = (f"{reason_ar} — توقفت بعد {gates[gate]} محاولات فاشلة في نفس البوابة "
+                    f"({gate}) في {robot}، "
                     f"ومحتاجة مراجعة بشرية قبل ما تحاول تاني.")
     item["state"] = STATE_BLOCKED
     item["last_error_ar"] = final_reason

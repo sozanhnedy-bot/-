@@ -489,6 +489,10 @@ AR_NUMBER_WORDS = (
     "تسعين", "واحد", "واحدة", "اثنان", "اثنين", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة",
     "ثمانية", "تسعة", "الحادي", "الثاني", "الثالث", "الرابع", "الخامس", "السادس",
     "السابع", "الثامن", "التاسع", "العاشر", "والعشرين", "والثلاثين",
+    # صيغ المرفوع والمضاف والكبيرات: «عشرون و40» كانت بتعدّي من غير تحويل (٣٠ ديسمبر).
+    "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون",
+    "عشرين", "ثلاثين", "أربعين", "خمسين", "ستين", "سبعين", "ثمانين", "تسعين",
+    "مئة", "مائة", "مئتين", "مئتان", "ألف", "ألفين", "آلاف", "مليون", "مليونين",
 )
 
 SPLIT_NUMBER_RE = re.compile(
@@ -525,14 +529,30 @@ def split_numbers(text: str) -> list[str]:
     return [match.group(0).strip() for match in SPLIT_NUMBER_RE.finditer(str(text or ""))]
 
 
+MAGNITUDE_WORDS = {"ألف": 1000, "ألفين": 2000, "آلاف": 3000, "مليون": 1000000,
+                   "مليونين": 2000000, "مئة": 100, "مائة": 100, "مئتين": 200, "مئتان": 200}
+
+
+def word_value(word: str) -> int | None:
+    """قيمة كلمة عدد عربية (تقديري للكبيرات) — بتستخدم لما الرقم أكبر من ٩٩."""
+    if word in MAGNITUDE_WORDS:
+        return MAGNITUDE_WORDS[word]
+    for value, name in AR_SMALL_NUMBERS.items():
+        if name == word:
+            return value
+    return None
+
+
 def join_number_words(text: str) -> str:
     """بيحوّل «ألفين و7» لـ«ألفين وسبعة» و«سبعة و20» لـ«سبعة وعشرين».
 
     الحادثة (٣٠ ديسمبر): الكاتب كان بيكتب «ألفين و7» و«سبعة و20»، والحارس كان
     بيرمي المقال كله ويحرق محاولات البند (0013 اتبلوك، 0014 وقف) على شكل كتابة.
     القاعدة ما اتغيرتش — العدد يتكتب بصيغة واحدة؛ بس بقى بنوحّدها قبل الفحص بدل
-    ما نرفض. التحويل لفظي بحت: 7 → سبعة، 20 → عشرين، فمفيش رقم معناه بيتغير.
-    التمرير متكرر لأن «ألفين و6 و20» محتاجة تمرين: 6 → ستة، وبعدها «ستة و20» → وعشرين.
+    ما نرفض. التحويل لفظي بحت (7 → سبعة) فمفيش رقم معناه بيتغير.
+
+    التمرير متكرر لأن «ألفين و6 و20» محتاجة تمرين. ولو الرقم أكبر من ٩٩ («ألفين
+    و1500») بنحوّل الكلمة لقيمتها ونطبع الإجمالي بالأرقام (3500) — برضه صيغة واحدة.
     """
     result = str(text or "")
     for _ in range(4):
@@ -542,14 +562,27 @@ def join_number_words(text: str) -> str:
         for match in re.finditer(r"\s+و\s*(?P<digits>\d+)", result):
             head = result[:match.start()]
             previous = head.rstrip().split()[-1] if head.strip() else ""
-            word = previous.split("و")[-1] or previous
-            if word not in AR_NUMBER_WORDS:
+            # «عشرون» فيها واو في نصها، فممنوع نقسم على «و» — بنشيل الواو الملتصقة بس.
+            candidates = [previous, previous[1:]] if previous.startswith("و") else [previous]
+            word = next((candidate for candidate in candidates
+                         if candidate in AR_NUMBER_WORDS), "")
+            if not word:
                 continue
-            spelled = spell_number(int(match.group("digits")))
-            if spelled is None:
+            digits = int(match.group("digits"))
+            spelled = spell_number(digits)
+            if spelled is not None:
+                pieces.append(result[cursor:match.start()])
+                pieces.append(f" و{spelled}")
+                cursor = match.end()
+                changed = True
                 continue
-            pieces.append(result[cursor:match.start()])
-            pieces.append(f" و{spelled}")
+            value = word_value(word)
+            if value is None:
+                continue
+            # الكلمة الكبيرة بتتشال مع الرقم: «ألفين و1500» تبقى «3500» مش «ألفين 3500».
+            word_start = len(head.rstrip()) - len(previous)
+            pieces.append(result[cursor:word_start])
+            pieces.append(str(value + digits))
             cursor = match.end()
             changed = True
         if not changed:
