@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:11:46Z",
+  "updated_at": "2026-12-30T07:11:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9115,13 +9115,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T02:42:56Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261230-0005: الرادار طلب خبرًا من ترند «خوليان كينيونيس» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T00:40:00Z) من 3 مصادر.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T02:43:00Z",
       "robot": "radar",
       "status": "step_end",
@@ -10490,6 +10483,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261230-0005 (المرحلة illustrator).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:11:48Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261230-0005 في 8 ثانية (كود 0).",
       "request_id": "NR-20261230-0005"
     }
   ]
