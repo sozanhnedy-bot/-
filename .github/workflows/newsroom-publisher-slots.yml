@@ -8,6 +8,8 @@ name: Newsroom · ناشر
 # البنود الجاهزة، ولو ما نشرش، حارس التسليم (newsroom-handoff.yml) بيرجّع البند
 # للناشر ده بعد ٣ ساعات. الجدولة اتشالت عشان مايتنشرش حاجة لوحدها من غير مالك.
 on:
+  schedule:
+    - cron: "5 5,10,16,19 * * *"
   workflow_dispatch:
 
 permissions:
