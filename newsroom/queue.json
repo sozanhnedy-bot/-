@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T22:52:17Z",
+  "updated_at": "2026-12-30T22:52:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11142,17 +11142,30 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T22:52:25Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
+        "generated_at": "2026-12-30T22:52:25Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261230-0018",
-      "stage": "illustrator",
-      "started_at": "2026-12-30T22:52:17Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2026-12-30T22:52:19Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11193,17 +11206,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-30T22:52:17Z"
+      "updated_at": "2026-12-30T22:52:25Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T21:03:35Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0013 في 28 ثانية (كود 1).",
-      "request_id": "NR-20261230-0013"
-    },
     {
       "at": "2026-12-30T21:03:37Z",
       "robot": "writer",
@@ -12551,6 +12557,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261230-0018 (المرحلة illustrator).",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-30T22:52:27Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261230-0018 في 8 ثانية (كود 0).",
       "request_id": "NR-20261230-0018"
     }
   ]
