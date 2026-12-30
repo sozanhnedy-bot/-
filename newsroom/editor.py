@@ -392,6 +392,26 @@ def _date_context(tokens: list[str], cursor: int) -> int:
     return 0
 
 
+AR_SCALE_WORDS = {"ألف", "الف", "آلاف", "الاف", "ألوف", "مليون", "مليونين", "ملايين",
+                  "مليار", "مليارين", "مليارات", "مائة", "مئة", "مائتين", "مئتين"}
+
+
+def _number_part(token: str) -> int | None:
+    """قيمة جزء في تركيب عدد: «و20» = 20، «وعشرين» = 20، «واثنين» = 2. غير كده None."""
+    cleaned = _ar_clean(token)
+    if not cleaned.startswith("و") or len(cleaned) < 2:
+        return None
+    cleaned = _ar_clean(cleaned[1:])
+    if not cleaned:
+        return None
+    if cleaned.isdigit():
+        return int(cleaned)
+    values = written_numbers(cleaned)
+    if len(values) == 1:
+        return next(iter(values))
+    return None
+
+
 def written_numbers(text: str) -> dict[int, str]:
     """الأعداد المكتوبة بالحروف في نص: {القيمة: أول صيغة ظهرت بها}.
 
@@ -424,6 +444,22 @@ def written_numbers(text: str) -> dict[int, str]:
             total += nxt
             phrase += " " + tokens[cursor]
             cursor += 1
+        # التركيب مع ألف/مليون: «ألفين و20» = 2020، «ألفين واثنين و20» = 2022.
+        # الحادثة (٣٠ ديسمبر، NR-20261230-0005): الكاتب كتب «عام ألفين و20»، والفحص
+        # قراها 2000 والمصادر فيها 2020، فالمقال اترفض وهو سليم.
+        # بنقف لو اللي بعد التركيب كلمة مقياس، عشان «مليون و200 ألف» ما تبقاش 1200000 ألف.
+        if total >= 1000:
+            while cursor < len(tokens) and tokens[cursor].startswith("و"):
+                part = _number_part(tokens[cursor])
+                if part is None or part >= 1000:
+                    break
+                total += part
+                phrase += " " + tokens[cursor]
+                cursor += 1
+            if cursor < len(tokens) and _ar_clean(tokens[cursor]) in AR_SCALE_WORDS:
+                total = value
+                phrase = tokens[index]
+                cursor = index + 1
         if _ordinal_word(tokens[index]) and not _cardinal_context(tokens, index):
             # ترتيب: «السادسة عشرة» / «الحادية والعشرين» — ما يتحوّلش لرقم، و«عشر»
             # اللي بعدها جزء من التركيب مش عدد لوحده.
@@ -726,6 +762,13 @@ def handler(queue: dict, item: dict | None) -> None:
     check(queue, item)
     common.advance(item, "editor", common.STAGE_PUBLISHER,
                    "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.")
+    # التسليم: البند جاهز للنشر بس مش منشور. بيستنى مالك واحد — بوت الصبح في الحالة
+    # العادية، أو الناشر لو الـclaim انتهى أو محدش خده في ٣ ساعات.
+    item["state"] = common.STATE_HANDOFF
+    item["handoff_at"] = common.iso()
+    item["claim"] = None
+    common.record_event(item, "editor", common.STATE_HANDOFF,
+                        "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).")
     common.save_queue(queue)
     common.git_commit(["newsroom/queue.json"], f"newsroom: محرر قبل {item['request_id']}")
     print(json.dumps({"request_id": item["request_id"], "verdict": "accepted"}, ensure_ascii=False), flush=True)

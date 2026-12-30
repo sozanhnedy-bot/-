@@ -37,8 +37,14 @@ STATE_DROPPED = "dropped_insufficient_sources"
 # في الطابور ويحرق وقت السلسلة (حصل ٢٩ ديسمبر مع NR-20261229-0005: ٣ محاولات
 # على نفس سبب الرفض بالحرف).
 STATE_REVIEW = "needs_review"
+# البند الجاهز للنشر بيقف هنا مش في queued: المنسّق بيمشي على queued بس، فالحالة دي
+# هي اللي بتوقف السلسلة عند التسليم بدل ما الناشر ينشر من نفسه.
+STATE_HANDOFF = "ready_for_handoff"
 STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED,
-          STATE_DROPPED, STATE_REVIEW)
+          STATE_DROPPED, STATE_REVIEW, STATE_HANDOFF)
+# مالك واحد للبند في أي لحظة: الـclaim بينتهي لوحده لو العملية ماتت نص النشر،
+# والبند بيرجع للناشر بعد ٣ ساعات بدل ما يقعد معلّق للأبد.
+CLAIM_TTL_HOURS = 3
 
 STAGE_WRITER = "writer"
 STAGE_ILLUSTRATOR = "illustrator"
@@ -139,6 +145,43 @@ def empty_queue() -> dict:
         "items": [],
         "log": [],
     }
+
+
+def claim_item(item: dict, owner: str, hours: float | None = None) -> dict:
+    """مالك واحد للبند. الـclaim بينتهي لوحده، فمفيش بند بيقعد محجوز للأبد."""
+    ttl = CLAIM_TTL_HOURS if hours is None else hours
+    moment = now_utc()
+    item["claim"] = {"owner": str(owner), "at": iso(moment),
+                     "expires_at": iso(moment + timedelta(hours=ttl))}
+    item["updated_at"] = iso(moment)
+    return item["claim"]
+
+
+def release_claim(item: dict) -> None:
+    if item.get("claim") is not None:
+        item["claim"] = None
+        item["updated_at"] = iso()
+
+
+def claim_expired(item: dict, moment: datetime | None = None) -> bool:
+    moment = moment or now_utc()
+    expires = parse_ts((item.get("claim") or {}).get("expires_at"))
+    if expires is None:
+        return False
+    return expires <= moment
+
+
+def claim_holder(item: dict) -> str:
+    return str((item.get("claim") or {}).get("owner") or "")
+
+
+def handoff_age_hours(item: dict, moment: datetime | None = None) -> float:
+    """كام ساعة عدّت والبند جاهز للنشر من غير ما حد ياخده."""
+    moment = moment or now_utc()
+    since = parse_ts(item.get("handoff_at") or item.get("updated_at"))
+    if since is None:
+        return 0.0
+    return max(0.0, (moment - since).total_seconds() / 3600.0)
 
 
 def load_queue() -> dict:

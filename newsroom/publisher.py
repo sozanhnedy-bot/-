@@ -564,6 +564,10 @@ def handler(queue: dict, item: dict | None) -> None:
     item["stage"] = common.STAGE_DONE
     item["next_attempt_at"] = None
     item["last_error_ar"] = None
+    # النشر خلّص والرابط اتكتب في نفس الخطوة: الـclaim بيتشال هنا كمان، وإلا الحارس
+    # يفتكر البند معلّق وينشره تاني.
+    common.release_claim(item)
+    item["handoff_at"] = None
     common.record_event(item, "publisher", common.STATE_DONE, f"اتنشر على البلوجر: {post_url}")
     common.log_run(queue, "publisher", "done", f"نشر {item['request_id']} على البلوجر.", item["request_id"])
     common.save_queue(queue)
