@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:24:38Z",
+  "updated_at": "2026-12-30T03:24:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8408,13 +8408,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T19:38:00Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — english.ahram.org.eg: جلب 0 حرف ← متصفح 16 حرف (النهاية 82)، www.evertonfc.com: جلب 21 حرف ← متصفح 21 حرف (النهاية 75)",
-      "request_id": "NR-20261229-0008"
-    },
-    {
       "at": "2026-12-29T19:38:07Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -9740,6 +9733,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0006: الرادار طلب خبرًا من ترند «وكالة الأنباء السعودية» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T03:10:00Z) من 3 مصادر.",
       "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:24:42Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 7 ثانية (كود 0)."
     }
   ]
 }
