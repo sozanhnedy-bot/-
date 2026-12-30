@@ -9934,13 +9934,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:11:34Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T07:11:36Z",
       "robot": "writer",
       "status": "step_end",
@@ -11286,6 +11279,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2026-12-30T14:04:04Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
