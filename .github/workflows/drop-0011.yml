@@ -1,0 +1,41 @@
+name: Drop NR-20261229-0011
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: ارمي الطلب
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          from datetime import datetime, timezone
+          p = pathlib.Path('newsroom/queue.json')
+          q = json.loads(p.read_text(encoding='utf-8'))
+          note = 'قرار (٣٠ ديسمبر): ترند مشاهير ومصادره الثلاثة نسخ من خبر وكالة واحد — إعادة الزاوية مش هتضيف معلومة، والخبر مش مستاهل مقال. اترمى بدل ما ينشر خبر رقيق.'
+          hit = 0
+          for it in q.get('items', []):
+              if it.get('request_id') == 'NR-20261229-0011':
+                  it['state'] = 'dropped_insufficient_sources'
+                  it['stage'] = 'done'
+                  it['next_attempt_at'] = None
+                  it['last_error_ar'] = note
+                  hit += 1
+          q['updated_at'] = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+          p.write_text(json.dumps(q, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          print('patched', hit)
+          PY
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          git add newsroom/queue.json
+          git commit -m "queue: رمي NR-20261229-0011 (ترند مشاهير، ٣ نسخ من خبر وكالة)" || echo "nothing to commit"
+          git push
