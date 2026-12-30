@@ -46,6 +46,14 @@ GENERIC_TITLE_WORDS = {
 GENERIC_NORMALIZED = {common.normalize_ar(word) for word in GENERIC_TITLE_WORDS}
 # مصدر واحد مقروء كفاية لو الترند متأكد من أكتر من منفذ في جوجل نيوز.
 SINGLE_SOURCE_MIN_OUTLETS = 2
+# أولوية المصادر (قرار ٣٠ ديسمبر): الموضوع اللي عليه ٣ مصادر مقروءة أو أكتر ياخد
+# الأولوية على اللي عليه واحد أو اتنين، حتى لو التاني أحدث أو أعلى في البحث. السبب
+# مقاس: البنود اللي مصادتها رفيعة هي اللي بتدخل الطابور وتقعد تلف بين بوابة الطول
+# وبوابة تكرار الأقسام (0013 و0014 و0015 النهاردة).
+RICH_SOURCES = 3
+# كام ترند نقيّم في الجولة الواحدة قبل الاختيار. المقارنة محتاجة جلب مصادر لكل ترند،
+# فبنقف عند حد صغير بدل ما نلف على القائمة كلها، وبنقطع أول ما نلاقي موضوع غني.
+LOOKAHEAD_TRENDS = 6
 MATCH_MIN_SHARED = 3
 MATCH_MIN_JACCARD = 0.22
 TREND_FRESH_HOURS = 6
@@ -423,7 +431,10 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
     used_titles = {str((item.get("topic") or {}).get("trend", {}).get("title") or "")
                    for item in queue.get("items", [])}
     topics_log = common.load_topics_log()
+    candidates: list[dict] = []
     for trend in trends:
+        if len(candidates) >= LOOKAHEAD_TRENDS:
+            break
         if trend["title"] in used_titles:
             continue
         # ترند من غير موضوع: مفيش فيه ولا كلمة ≥٤ حروف مش عامة/شهر/رقم. «7 يناير» مش
@@ -491,7 +502,7 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
             common.save_queue(queue)
             continue
         matched = next((item for item in entries if trend["title"] in item["title"]), None)
-        return {
+        candidates.append({
             "title": (matched or {}).get("title") or trend["title"],
             "primary_url": urls[0],
             "primary_source": sources[0]["name"],
@@ -506,8 +517,35 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
                       "geo": trend["geo"], "traffic": trend.get("traffic"),
                       "appeared_at": trend.get("appeared_at")},
             "picked_at": common.iso(),
-        }
-    return None
+            # داخلي: عدد المضيفين المقروءين، بيتشال قبل ما الطلب يرجع.
+            "readable_sources": readable,
+        })
+        # موضوع غني: مفيش داعي نكمّل تقييم، هو الأول في أولويته.
+        if readable >= RICH_SOURCES:
+            break
+    if not candidates:
+        return None
+
+    def source_tier(candidate: dict) -> int:
+        """٠ = ٣ مصادر أو أكتر، ١ = مصدرين، ٢ = مصدر واحد بالاستثناء."""
+        readable_sources = int(candidate.get("readable_sources") or 0)
+        if readable_sources >= RICH_SOURCES:
+            return 0
+        if readable_sources >= MIN_SOURCES:
+            return 1
+        return 2
+
+    # min مستقرة: جوّه نفس الأولوية الترتيب الأصلي (الأحدث/الأعلى بحثًا) هو اللي يحكم.
+    chosen = min(candidates, key=source_tier)
+    first = candidates[0]
+    if chosen is not first:
+        message = (f"أولوية المصادر: «{chosen['title']}» عندها "
+                   f"{chosen['readable_sources']} مصادر مقروءة، و«{first['title']}» عندها "
+                   f"{first['readable_sources']} — الترتيب مش هو اللي اختار.")
+        print(f"[radar] {message}", flush=True)
+        common.log_run(queue, "radar", "source_priority", message)
+    chosen.pop("readable_sources", None)
+    return chosen
 
 
 # ----------------------------------------------------------------------------
