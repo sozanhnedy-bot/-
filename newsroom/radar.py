@@ -22,6 +22,15 @@ SOURCES_PATH = common.ROOT / "data" / "news_sources.json"
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 MAX_AGE_HOURS = 36
 MIN_SOURCES = 2
+# مطابقة الترند بقصة في خلاصاتنا: العتبة والشرط مقاسين على ١٢ ترند حي (٣٠ ديسمبر).
+# التشابه الحقيقي كان ٠٫١٨–٠٫٢٩، والأخطاء (ترند بكلمة واحدة) ٠٫١١–٠٫١٢.
+FEED_MATCH_MIN = 0.20
+# ٢ مش ٣: قِستها على ١٢ ترند، والمطابقتين الحقيقيتين («مصفاة جازان»، «الدفاع المدني»)
+# ترندات بكلمتين، فشرط الـ٣ كلمات كان بيقتلهم. والخطأين («7 يناير»، «فيروس») بيتشالوا
+# بعتبة ٠٫٢٠ نفسها (٠٫١٢ و٠٫١١) قبل ما شرط الطول يتشاور.
+FEED_MATCH_MIN_WORDS = 2
+# مصدر واحد مقروء كفاية لو الترند متأكد من أكتر من منفذ في جوجل نيوز.
+SINGLE_SOURCE_MIN_OUTLETS = 2
 MATCH_MIN_SHARED = 3
 MATCH_MIN_JACCARD = 0.22
 TREND_FRESH_HOURS = 6
@@ -253,6 +262,25 @@ def sensitive(text: str) -> bool:
     return any(common.normalize_ar(word) in plain for word in SENSITIVE_WORDS)
 
 
+def feed_match(trend_title: str, entry_title: str) -> bool:
+    """نفس القصة في خلاصة بنقراها؟ عتبة ٠٫٢٠ + الترند ≥٣ كلمات + الكلمة المميزة موجودة.
+
+    الحادثة (٣٠ ديسمبر): القاعدة القديمة (jaccard ≥ 0.5) ماكانتش بتطابق أي قصة حقيقية
+    (المطابقات الحقيقية ٠٫١٨–٠٫٢٩)، وشرط «كل كلمات الترند موجودة» كان بيطابق غلط على
+    الترندات القصيرة («7 يناير» ← خبر عن أسعار المنازل في بريطانيا).
+    """
+    trend_tokens = common.tokens_of(trend_title)
+    if len(trend_tokens) < FEED_MATCH_MIN_WORDS:
+        return False
+    entry_tokens = common.tokens_of(entry_title)
+    if not entry_tokens:
+        return False
+    distinctive = max(trend_tokens, key=len)
+    if distinctive not in entry_tokens:
+        return False
+    return common.jaccard(trend_tokens, entry_tokens) >= FEED_MATCH_MIN
+
+
 def trend_sources(trend: dict, entries: list[dict]) -> list[dict]:
     """مصادر الترند: أخبار الترند من جوجل أولًا، ثم خلاصات الموقع اللي بتغطيه."""
     tokens = common.tokens_of(trend["title"])
@@ -260,28 +288,28 @@ def trend_sources(trend: dict, entries: list[dict]) -> list[dict]:
         return []
     picked: list[dict] = []
     hosts: set[str] = set()
+    # خلاصاتنا الأول: مواقع بنقراها فعلاً. روابط الترند بقت البديل مش الأساس، لأن
+    # كل ترند بيجي بـ٣ روابط، فالحلقة التانية كانت عمرها ما بتشتغل.
+    for item in entries:
+        if not feed_match(trend["title"], item["title"]):
+            continue
+        host = host_of(item["url"])
+        if not host or host in hosts:
+            continue
+        hosts.add(host)
+        picked.append({"name": item["feed"], "url": item["url"],
+                       "summary": item["summary"], "published_at": item.get("published")})
+        if len(picked) >= 3:
+            break
     for item in trend.get("news") or []:
+        if len(picked) >= 3:
+            break
         host = host_of(item["url"])
         if not host or host in hosts:
             continue
         hosts.add(host)
         picked.append({"name": item["name"], "url": item["url"],
                        "summary": item.get("title") or "", "published_at": trend.get("appeared_at")})
-        if len(picked) >= 3:
-            break
-    for item in entries:
-        entry_tokens = common.tokens_of(item["title"])
-        if not entry_tokens:
-            continue
-        if tokens <= entry_tokens or common.jaccard(tokens, entry_tokens) >= 0.5:
-            host = host_of(item["url"])
-            if host in hosts:
-                continue
-            hosts.add(host)
-            picked.append({"name": item["feed"], "url": item["url"],
-                           "summary": item["summary"], "published_at": item.get("published")})
-            if len(picked) >= 3:
-                break
     return picked
 
 
@@ -393,9 +421,20 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
                       f"{trend['title']}", flush=True)
             sources = kept
         urls = [source["url"] for source in sources]
-        if len({host_of(url) for url in urls}) < MIN_SOURCES:
-            print(f"[radar] ترند بدون مصدرين: {trend['title']}", flush=True)
-            continue
+        readable = len({host_of(url) for url in urls})
+        outlets = len({str(item.get("name") or "") for item in (trend.get("news") or [])
+                       if item.get("name")})
+        single_source = False
+        if readable < MIN_SOURCES:
+            # استثناء مسجّل: مصدر واحد مقروء + الترند متأكد من منفذين في جوجل نيوز.
+            # من غير الاستثناء ده، ١٣ دومين محجوب و٨ من ١٢ ترند مش في خلاصاتنا = مدونة ساكتة.
+            if readable >= 1 and outlets >= SINGLE_SOURCE_MIN_OUTLETS:
+                single_source = True
+                print(f"[radar] مصدر واحد مقروء ({readable}) والترند من {outlets} منافذ — "
+                      f"هيتسجل single_source: {trend['title']}", flush=True)
+            else:
+                print(f"[radar] ترند بدون مصدرين: {trend['title']}", flush=True)
+                continue
         if any(url in seen for url in urls):
             print(f"[radar] ترند مكرر على خبر موجود: {trend['title']}", flush=True)
             continue
@@ -425,6 +464,8 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
             "published_at": trend.get("appeared_at"),
             "sources": sources[:3],
             "cluster_size": len(sources),
+            "single_source": single_source,
+            "source_outlets": outlets,
             "source_mode": "trend",
             "trend": {"title": trend["title"], "rank": trend["rank"], "source": trend["source"],
                       "geo": trend["geo"], "traffic": trend.get("traffic"),

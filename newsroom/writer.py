@@ -63,6 +63,9 @@ MAX_MATERIAL_WORDS = 550
 # ٤ مرمي): أقل بند كان ٥٧٧ كلمة، فالحد مايمسش أي بند حقيقي، وبيمنع إن مصدر رجع
 # ~١٠٠ كلمة يحرق تلات محاولات وينزل needs_review.
 MIN_SOURCE_WORDS = 450
+# مصدر واحد مقروء (البند متسجّل single_source من الرادار): الحد ١٥٠٠ حرف بدل ٤٥٠ كلمة،
+# لأن ١٣ دومين محجوب و٨ من ١٢ ترند مش في خلاصاتنا — قاعدة المصدرين كانت هتسكت المدونة.
+SINGLE_SOURCE_MIN_CHARS = 1500
 # حارس الحشو: الحشو مش بيجيب معلومة جديدة، بيعيد نفس الجملة بصياغة قريبة أو بيلف
 # حوالين العنوان. المقاس على آخر ١٢ مقال منشور: نسبة الخماسيات المكررة ٠–٢٪،
 # وصفر جمل بتعيد العنوان — فالحدود دي مابتلمسش أي مقال حقيقي.
@@ -107,9 +110,9 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من ورقة ال
    أعد كتابتها بتركيب مختلف قبل التسليم.
 2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.
 2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.
-2هـ. كل عدد تكتبه بالأرقام اللاتينية زي ما هو في ورقة الحقائق (18، مش «ثمانية عشر»)،
-   وممنوع كتابة أي عدد بالحروف مهما كان موقعه في الجملة — والسنوات كمان: «2020» مش
-   «ألفين و20» ولا «ألفين وعشرين».
+2هـ. التواريخ والأيام تفضل عربي زي المصدر («الإثنين الثامن من ديسمبر»)، وممنوع تخلط
+   كلام عربي برقم لاتيني في نفس التركيب («الثامن و20»). الأرقام العادية زي ما هي في
+   ورقة الحقائق.
 3. الهيكل إلزامي بهذا الترتيب:
    - مقدمة: ٣ إلى ٤ جمل من غير عنوان، تقول إيه اللي حصل ومين ومتى.
    - <h2 dir="rtl">الحقائق</h2> ثم ٢ إلى ٣ فقرات فيها الأرقام والأسماء والتفاصيل.
@@ -1064,10 +1067,20 @@ def handler(queue: dict, item: dict | None) -> None:
     if thin or tried:
         common.save_queue(queue)
     source_words = len(block.split())
-    if source_words < MIN_SOURCE_WORDS:
+    single_source = bool((item.get("topic") or {}).get("single_source"))
+    if single_source and len(block) >= SINGLE_SOURCE_MIN_CHARS:
+        common.log_run(queue, "writer", "single_source",
+                       f"مصدر واحد مقروء ({len(block)} حرف) والترند من "
+                       f"{(item.get('topic') or {}).get('source_outlets')} منافذ — "
+                       "البند بيتكتب ويتسجل single_source.", item["request_id"])
+        common.save_queue(queue)
+    elif source_words < MIN_SOURCE_WORDS:
         reason = (f"مصادر ناقصة (مادة خام): نصوص المصادر {source_words} كلمة وأقل من الحد "
                   f"{MIN_SOURCE_WORDS} بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات "
                   "على حشو، ومفيش كتابة من ملخص.")
+        if single_source:
+            reason += (f" (البند single_source: مصدر واحد مقروء بـ{len(block)} حرف، "
+                       f"والحد {SINGLE_SOURCE_MIN_CHARS} حرف.)")
         common.drop_item(queue, item, "writer", reason)
         common.save_queue(queue)
         common.log_run(queue, "writer", "dropped", reason, item["request_id"])
@@ -1215,7 +1228,8 @@ def handler(queue: dict, item: dict | None) -> None:
         common.save_queue(queue)
         payload = extended
         article = validate(payload, topic, min_headings)
-    check_material_ratio(article["word_count"], source_words)
+    if not single_source:
+        check_material_ratio(article["word_count"], source_words)
     check_padding(article["title"], article["text"])
     article = enforce_originality(article, item, queue, client, model, topic, allowed)
 
