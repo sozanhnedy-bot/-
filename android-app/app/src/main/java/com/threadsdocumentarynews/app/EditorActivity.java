@@ -2118,7 +2118,7 @@ public final class EditorActivity extends Activity {
         loadedSkillBody = body;
         android.util.Log.i("WorldNewsEditor", "skill loaded: " + loadedSkillName
                 + " chars=" + body.length());
-        if (say) chatAppend("استخدمت: " + loadedSkillName);
+        if (say) chatAppend("استخدمت قواعد «" + loadedSkillName + "» في الكتابة.");
         return true;
     }
 
@@ -2880,6 +2880,7 @@ public final class EditorActivity extends Activity {
                     return;
                 }
                 String line = result.getText() == null ? "" : result.getText().trim();
+                line = readableReply(line, result.getCalls().isEmpty());
                 if (!line.isEmpty()) {
                     chatAppend(line);
                     chatState.addDesk(line);
@@ -2907,6 +2908,33 @@ public final class EditorActivity extends Activity {
                 for (ChatAgent.Call call : calls) runTool(call);
             });
         }).start();
+    }
+
+    /**
+     * The desk's line as he should see it: no tool-call syntax, and no promise of work when no
+     * agent was called. «[writer.script(topic=...)]» is the machine showing its wiring, and
+     * «هبدأ أجهزه فوراً» with nothing running is a promise the app cannot keep.
+     */
+    private static String readableReply(String raw, boolean nothingRan) {
+        if (raw == null) return "";
+        String text = raw
+                .replaceAll("\\[[a-zA-Z_]+\\.[a-zA-Z_]+\\([^\\]]*\\)\\]", " ")
+                .replaceAll("\\[[a-zA-Z_]+\\.[a-zA-Z_]+\\]", " ")
+                .replaceAll("\\[\\s*[a-zA-Z_]+\\s*\\([^\\]]*\\)\\s*\\]", " ");
+        text = text.replaceAll("[ \\t]+", " ").replaceAll("\\n{3,}", "\\n\\n").trim();
+        if (nothingRan) {
+            String lowered = text;
+            String[] promises = {"هبدأ", "هجهز", "هعمل", "هكتب", "هبعت", "هجهّز", "بجهز",
+                    "بدأت", "جارٍ التنفيذ", "هبدأ فوراً", "هبدأ فورا"};
+            for (String promise : promises) {
+                if (lowered.contains(promise)) {
+                    android.util.Log.i("WorldNewsEditor",
+                            "agent turn: promise with nothing running, replaced");
+                    return "مفيش حاجة اتنفذت دلوقتي. قوللي أعمل إيه بالظبط وأنا أنفّذه.";
+                }
+            }
+        }
+        return text;
     }
 
     /** One agent call, run where the app can do it: the editor, the image service, the renderer. */
@@ -7347,7 +7375,10 @@ public final class EditorActivity extends Activity {
             try {
                 subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), lastOrderText);
                 for (String word : subjectEnglish.toLowerCase(java.util.Locale.ROOT).split("[^a-z]+")) {
-                    if (word.length() > 2 && !java.util.Arrays.asList("the", "and", "for", "with", "sea", "of").contains(word)) {
+                    // Only linking words are dropped: a subject word like «sea» is exactly what the
+                    // picture's title has to carry, so dropping it made «Red banner» pass as the sea.
+                    if (word.length() > 1 && !java.util.Arrays.asList("the", "and", "for", "with",
+                            "of", "in", "on", "a", "an", "at", "by", "to").contains(word)) {
                         subjectTokens.add(word);
                     }
                 }
@@ -7854,8 +7885,14 @@ public final class EditorActivity extends Activity {
                 if (picture.isEmpty()) continue;
                 // A montage of several pictures reads as a contact sheet, not as an archive print.
                 String title = page.optString("title", "").toLowerCase(java.util.Locale.US);
+                // A contact sheet, a map, a diagram or a crest is not a photograph of the subject:
+                // a topographic map of the Red Sea passed every other test and would have shipped.
                 if (title.contains("collage") || title.contains("montage") || title.contains("grid")
-                        || title.contains("comparison")) continue;
+                        || title.contains("comparison") || title.contains("map")
+                        || title.contains("topographic") || title.contains("diagram")
+                        || title.contains("chart") || title.contains("logo")
+                        || title.contains("seal") || title.contains("coat of arms")
+                        || title.contains("satellite image")) continue;
                 // The picture must be about the video's subject, and its own title has to say so:
                 // a street in New York passed every other test and landed in a video about the Red Sea.
                 if (!subjectTokens.isEmpty()) {
