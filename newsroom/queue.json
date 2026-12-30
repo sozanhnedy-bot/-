@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:42:56Z",
+  "updated_at": "2026-12-30T02:43:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8317,13 +8317,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T18:30:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261229-0007"
-    },
-    {
       "at": "2026-12-29T18:30:42Z",
       "robot": "writer",
       "status": "fact_sheet_thin",
@@ -9647,6 +9640,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0005: الرادار طلب خبرًا من ترند «خوليان كينيونيس» (ترتيب 1 في google_trends_eg، ظهر 2026-12-30T00:40:00Z) من 3 مصادر.",
       "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T02:43:00Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
