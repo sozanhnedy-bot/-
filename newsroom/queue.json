@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T11:22:50Z",
+  "updated_at": "2026-12-30T11:23:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9319,14 +9319,14 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-30T11:22:50Z",
-      "state": "running",
+      "updated_at": "2026-12-30T11:23:30Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
-      "next_attempt_at": "2026-12-30T10:59:40Z",
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-30T17:23:30Z",
+      "last_error_ar": "المقال 381 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "الشركة القابضة لكهرباء مصر",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D9%85%D8%B9-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%87%D8%A7/7672946",
@@ -9422,12 +9422,18 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T11:23:30Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "المقال 381 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-30T11:22:50Z",
+      "started_at": "2026-12-30T11:22:53Z",
       "rejection": {
         "robot": "writer",
-        "signature": "المقال اقل من اربع فقرات فالمقال اترفض قبل النشر",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
     },
@@ -9492,53 +9498,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T04:02:04Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261230-0002 (المرحلة illustrator).",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T04:02:12Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261230-0002 في 6 ثانية (كود 0).",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T04:02:16Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-30T04:02:19Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T04:03:20Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "43 كلمة مش في القاموس ولا في المصادر (مسموحة): تزامنا، صفوفها، مطبوعة، إماراتية، القاهري، غيابه",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T04:11:24Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261230-0002 على البلوجر.",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T04:13:42Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "54 كلمة مش في القاموس ولا في المصادر (مسموحة): مقترح، إضفاء، عدائية، وظيفية، الحراك، تفاعلات",
-      "request_id": "NR-20261230-0007"
-    },
     {
       "at": "2026-12-30T04:30:30Z",
       "robot": "writer",
@@ -10868,6 +10827,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:00Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:27Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:29Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:29Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:29Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:30Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي للوصول إلى 450 كلمة دون تكرار أو حشو غير مقبول.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-30T11:23:30Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0009 في 37 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
     }
   ]
