@@ -1,0 +1,86 @@
+name: Sheet layout numbers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-mute9.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Log the measured layout and run the gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Sheet layout: print the measured heights instead of guessing"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+          if "sheet layout:" in s:
+              print("already patched")
+          else:
+              a = "        sheetScrim.setVisibility(View.VISIBLE);\n    }"
+              b = ('        sheetScrim.setVisibility(View.VISIBLE);\n'
+                   '        // The measured numbers, not a guess: the last row of the audio section sat under the\n'
+                   '        // tool row and two layout attempts changed nothing visible.\n'
+                   '        sheetScrim.postDelayed(() -> android.util.Log.i("WorldNewsEditor", "sheet layout: tools="\n'
+                   '                + (toolRowWrap == null ? -1 : toolRowWrap.getHeight())\n'
+                   '                + " sheetBottom=" + (sheetBody == null ? -1 : sheetBody.getBottom())\n'
+                   '                + " sheetH=" + (sheetBody == null ? -1 : sheetBody.getHeight())\n'
+                   '                + " screenH=" + (screen == null ? -1 : screen.getHeight())), 700L);\n'
+                   '    }')
+              if a not in s:
+                  sys.exit("the openSheet tail anchor is missing")
+              s = s.replace(a, b, 1)
+              for attempt in range(6):
+                  try:
+                      info = api(ED)
+                      api(ED, "PUT", {"message": MSG,
+                                      "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                      "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", ED, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + ED)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          grep -q 'sheet layout:' /tmp/check.java || { echo "::error::the layout log did not land"; exit 1; }
+          gh api "repos/$REPO/contents/.github/scripts/capture_mute_gate.sh?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.sh
+          grep -q 'mute toggle' /tmp/check.sh || { echo "::error::the script lost the mute lines"; exit 1; }
+          gh workflow run mute-gate.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 20
+          gh run list -R sozanhnedy-bot/- --workflow=mute-gate.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
