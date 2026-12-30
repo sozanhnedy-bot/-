@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T00:51:13Z",
+  "updated_at": "2026-12-30T00:52:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7705,8 +7705,8 @@
     {
       "request_id": "NR-20261229-0011",
       "created_at": "2026-12-29T22:56:09Z",
-      "updated_at": "2026-12-29T23:02:02Z",
-      "state": "blocked",
+      "updated_at": "2026-12-30T00:52:44Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -7802,9 +7802,15 @@
           "robot": "coordinator",
           "state": "blocked",
           "reason_ar": "الشغلانة الواقفة اتقرّبت للجولة الجاية (كانت مستنية 359 دقيقة)."
+        },
+        {
+          "at": "2026-12-30T00:52:44Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-29T23:01:41Z",
+      "started_at": "2026-12-30T00:52:44Z",
       "rejection": {
         "robot": "writer",
         "signature": "الكاتب لسه قريب من صياغه مجله سيدتي تشابه # بعد # جولات تصحيح وعلي الصعيد المهني تتابع الف",
@@ -7872,13 +7878,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T11:05:07Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261229-0003 على البلوجر.",
-      "request_id": "NR-20261229-0003"
-    },
     {
       "at": "2026-12-29T11:05:12Z",
       "robot": "publisher",
@@ -9201,6 +9200,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0001: الرادار طلب خبرًا من ترند «بوسي» (ترتيب 5 في google_trends_eg، ظهر 2026-12-29T21:50:00Z) من 3 مصادر.",
       "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T00:52:44Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261229-0011 (المرحلة writer).",
+      "request_id": "NR-20261229-0011"
     }
   ]
 }
