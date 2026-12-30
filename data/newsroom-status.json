@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-30T01:37:44Z",
+  "generated_at": "2026-12-30T01:40:09Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 3 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0001 needs_review: المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة ب · 3 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-29T23:13:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html",
@@ -19,7 +19,7 @@
     "done": 30,
     "failed": 1,
     "dropped_insufficient_sources": 6,
-    "needs_review": 0
+    "needs_review": 1
   },
   "items": [
     {
@@ -676,7 +676,7 @@
     },
     {
       "request_id": "NR-20261230-0001",
-      "state": "queued",
+      "state": "needs_review",
       "stage": "writer",
       "title": "بوسي",
       "trend": {
@@ -690,7 +690,25 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 358 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
+    },
+    {
+      "request_id": "NR-20261230-0002",
+      "state": "queued",
+      "stage": "writer",
+      "title": "بيزيرا",
+      "trend": {
+        "title": "بيزيرا",
+        "rank": 6,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2026-12-29T21:20:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "المقال 460 كلمة وأقل من الحد 571 كلمة (25% من 2287 كلمة مادة خام) — المادة موجودة والكاتب سابها، فرجع للكاتب."
     }
   ]
 }
