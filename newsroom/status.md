@@ -1,13 +1,13 @@
 آخر نشر: 2026-12-29T23:13+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html
-تحتاج مراجعة: 3 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 3 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 27 من 30 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-30T01:59:52Z
+آخر تحديث: 2026-12-30T02:01:38Z
 
-queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 6 · needs_review: 2
-اترمى لنقص مصادر: 6
+queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 7 · needs_review: 2
+اترمى لنقص مصادر: 7
 محتاج مراجعة بشرية (رفض متكرر): 2
 إجمالي الشغلانات: 40 · منشورة: 30
 
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insuff
 | NR-20261229-0011 | dropped_insufficient_sources | done | مريم الخشت (#1) | مريم الخشت | — | — | قرار (٣٠ ديسمبر): ترند مشاهير ومصادره الثلاثة نسخ من خبر وكالة واحد —  |
 | NR-20261230-0001 | needs_review | writer | بوسي (#5) | بوسي | — | — | المقال 343 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
 | NR-20261230-0002 | needs_review | writer | بيزيرا (#6) | بيزيرا | — | — | المقال 382 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
-| NR-20261230-0003 | queued | writer | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | المقال 389 كلمة وأقل من الحد 450، فرجع للكاتب. |
+| NR-20261230-0003 | dropped_insufficient_sources | done | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد  |
 
 ## محتاج مراجعة
 
