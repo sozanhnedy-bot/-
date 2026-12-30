@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T16:12:00Z",
+  "updated_at": "2026-12-30T16:12:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10296,13 +10296,6 @@
     {
       "at": "2026-12-30T11:25:44Z",
       "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، الخلفية، ليه يهمك، اللي بعده، قراءة غرفة الأخبار",
-      "request_id": "NR-20261230-0010"
-    },
-    {
-      "at": "2026-12-30T11:25:44Z",
-      "robot": "writer",
       "status": "sections",
       "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
       "request_id": "NR-20261230-0010"
@@ -11605,6 +11598,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0015 في 36 ثانية (كود 1).",
       "request_id": "NR-20261230-0015"
+    },
+    {
+      "at": "2026-12-30T16:12:03Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
