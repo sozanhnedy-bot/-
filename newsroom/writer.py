@@ -54,6 +54,10 @@ MAX_WORDS = 1000
 # ٢٩ ديسمبر: ٣٤٣–٥١٩ كلمة من ٥٧٧–٣٢٨٨ كلمة مادة، يعني ١٤–٦٤٪. النسبة دي بتمنع
 # إن مادة ٢٥٠٠ كلمة تطلع منها ٣٥٦ كلمة وتنشر كخبر رقيق.
 MIN_MATERIAL_RATIO = 0.25
+# سقف المطلوب من النسبة: من غير سقف، مادة ٢٢٨٧ كلمة كانت بتطلب ٥٧١ كلمة، والرقم
+# بيكبر مع طول المصدر — وده مقلوب (٣٠ ديسمبر: NR-20261230-0002). الحد المطلوب
+# = min(٥٥٠، max(٤٥٠، ٢٥٪ من المادة)): النسبة تمنع الرقة، ومابتفرضش طول متزايد.
+MAX_MATERIAL_WORDS = 550
 # أقل مادة خام (كلمات نصوص المصادر بعد الجلب) تسمح بالكتابة: ٤٥٠ كلمة هي أقل مادة
 # تقدر تحمل مقال ٤٥٠ كلمة من غير حشو. المقاس على آخر ١٦ بند حقيقي (١٢ منشور +
 # ٤ مرمي): أقل بند كان ٥٧٧ كلمة، فالحد مايمسش أي بند حقيقي، وبيمنع إن مصدر رجع
@@ -389,20 +393,76 @@ def headline_echo(text: str, title: str) -> float:
     return echoed / len(sentences)
 
 
+def required_article_words(material_words: int) -> int:
+    """الحد المطلوب للمقال: ٢٥٪ من المادة، بس بين ٤٥٠ و٥٥٠ كلمة."""
+    if material_words <= 0:
+        return MIN_WORDS
+    share = int(material_words * MIN_MATERIAL_RATIO)
+    return min(MAX_MATERIAL_WORDS, max(MIN_WORDS, share))
+
+
 def check_material_ratio(words: int, material_words: int) -> None:
     """المقال مايقلّش عن ٢٥٪ من كلمة مادة المصادر.
 
     مقال ٣٥٠ كلمة من ٢٥٠٠ كلمة مادة معناه إن المادة موجودة والكاتب سابها، والنتيجة
     خبر رقيق على موقع بيقدّم لأدسنس. القياس على مقالات ٢٩ ديسمبر: ١٤٪–٦٤٪.
     """
-    if material_words <= 0:
-        return
-    floor = min(MAX_WORDS, int(material_words * MIN_MATERIAL_RATIO))
+    floor = required_article_words(material_words)
     if words < floor:
         raise common.RobotError(
             f"المقال {words} كلمة وأقل من الحد {floor} كلمة ({MIN_MATERIAL_RATIO:.0%} من "
             f"{material_words} كلمة مادة خام) — المادة موجودة والكاتب سابها، فرجع للكاتب.",
             target_stage=common.STAGE_WRITER)
+
+
+EXTEND_PROMPT = """المقال اللي تحت أقصر من الطول المطلوب. وسّعه ليوصل {target} كلمة على الأقل.
+
+قواعد صارمة:
+- استخدم الحقائق اللي تحت بس. ممنوع معلومة أو رقم أو اسم جديد من برة القائمة.
+- ممنوع تكرار نفس الجملة أو إعادة صياغة فكرة موجودة عشان تزوّد الطول.
+- لكل حقيقة تفصيل: رقم، سياق، أو معنى للمتابع. الحقائق اللي مش مستخدمة أولى بالإضافة.
+- حافظ على نفس الأقسام ({headings}) وعلى نفس ترتيبها.
+- لو الحقائق مش كفاية توصل {target} كلمة، ارجّع {{"insufficient": true, "reason": "سبب مختصر"}} بدل حشو.
+
+الحقائق:
+{facts}
+
+المقال الحالي:
+{html}
+
+أعد JSON بالمفاتيح: html (المقال الكامل بعد التوسيع)، text (نفس النص بدون وسوم)."""
+
+
+def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: dict,
+                   client, model: str) -> dict | None:
+    """ممر تمديد واحد: يوسّع المقال بالتفاصيل اللي في ورقة الحقائق بس.
+
+    الحادثة (٣٠ ديسمبر): الكاتب بيكتب ٣٤٣–٤٦٠ كلمة مهما اتطلب منه، والحد المطلوب
+    بقى ٤٥٠–٥٥٠. التمديد من ورقة الحقائق (مش من نص المصادر) عشان يفضل قدامه
+    حقائق يسند عليها، وحارس الحشو بيفحص الناتج زي أي مقال.
+    """
+    facts = [str(fact).strip() for fact in (fact_sheet or {}).get("facts") or [] if str(fact).strip()]
+    if not facts:
+        return None
+    prompt = EXTEND_PROMPT.format(target=MAX_MATERIAL_WORDS,
+                                  headings=" · ".join(REQUIRED_HEADINGS),
+                                  facts="\n".join(f"- {fact}" for fact in facts),
+                                  html=str(payload.get("html") or ""))
+    try:
+        reply = call_model_json(client, model, prompt, temperature=0.35, max_tokens=6000,
+                                queue=queue, item=item, label="التمديد")
+    except Exception as exc:  # noqa: BLE001 - التمديد مساعد: فشله مايوقفش الشغلانة
+        print(f"[writer] تعذّر التمديد ({type(exc).__name__})", flush=True)
+        return None
+    if not isinstance(reply, dict) or reply.get("insufficient"):
+        return None
+    html = reply.get("html")
+    if not isinstance(html, str) or not html.strip():
+        return None
+    merged = dict(payload)
+    merged["html"] = html
+    merged["text"] = str(reply.get("text") or "").strip() or common.strip_tags(html)
+    return merged
 
 
 def check_padding(title: str, text: str) -> None:
@@ -815,7 +875,29 @@ def handler(queue: dict, item: dict | None) -> None:
             common.log_run(queue, "writer", "digits",
                            "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.", item["request_id"])
             common.save_queue(queue)
-    article = validate(payload, topic)
+    required = required_article_words(source_words)
+    article = None
+    short_error = None
+    try:
+        article = validate(payload, topic)
+    except common.RobotError as exc:
+        if "أقل من الحد" not in str(exc):
+            raise
+        short_error = exc
+    if article is None or article["word_count"] < required:
+        # ممر تمديد واحد بس، وبيشتغل على القصور في الطول (سواء حد ٤٥٠ أو حد النسبة).
+        extended = extend_article(payload, fact_sheet, queue, item, client, model)
+        if extended is None:
+            raise short_error or common.RobotError(
+                f"المقال {article['word_count']} كلمة وأقل من الحد {required} كلمة المطلوبة "
+                f"من {source_words} كلمة مادة خام، وورقة الحقائق مش كافية للتمديد.",
+                target_stage=common.STAGE_WRITER)
+        common.log_run(queue, "writer", "extend",
+                       f"المقال كان أقصر من المطلوب ({required} كلمة) — ممر تمديد واحد "
+                       "من ورقة الحقائق.", item["request_id"])
+        common.save_queue(queue)
+        payload = extended
+        article = validate(payload, topic)
     check_material_ratio(article["word_count"], source_words)
     check_padding(article["title"], article["text"])
     article = enforce_originality(article, item, queue, client, model, topic, allowed)
