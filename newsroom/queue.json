@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:40:23Z",
+  "updated_at": "2026-12-30T07:41:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,14 +8521,14 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T07:40:23Z",
-      "state": "running",
+      "updated_at": "2026-12-30T07:41:28Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-30T07:14:44Z",
-      "last_error_ar": "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «ألفين» (= 2000) في «تعود جذور العلاقة بين مهاجم القادسية السعودي خوليان كينيونيس وزوجته الراحلة إلى الأراضي ال». الأعداد لازم تفضل زي المصدر.",
+      "next_attempt_at": "2026-12-30T13:41:28Z",
+      "last_error_ar": "المقال 401 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "خوليان كينيونيس",
         "primary_url": "https://www.alarabiya.net/sport/2026/12/29/%D9%85%D8%A7-%D8%B3%D8%A8%D8%A8-%D9%88%D9%81%D8%A7%D8%A9-%D8%A7%D9%86%D8%A7-%D8%BA%D8%A7%D8%A8%D8%B1%D9%8A%D9%8A%D9%84%D8%A7-%D8%AA%D8%B3%D8%B1%D9%8A%D8%A8-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1%D8%A9-%D9%84%D8%B2%D9%88%D8%AC%D8%A9-%D9%83%D9%8A%D9%86%D9%8A%D9%88%D9%86%D9%8A%D8%B3",
@@ -8702,12 +8702,18 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:41:28Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "المقال 401 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-30T07:40:23Z",
+      "started_at": "2026-12-30T07:40:25Z",
       "rejection": {
         "robot": "writer",
-        "signature": "عدد مكتوب بالحروف مش موجود في نصوص المصادر الفين # في تعود جذور العلاقه بين مهاجم القادسيه",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
     },
@@ -9148,61 +9154,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T02:45:15Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0005 (المرحلة writer).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:45:20Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 4996 حرف (النهاية 4996)",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:45:28Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:45:29Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:45:37Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 535 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:45:39Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: ورقة الحقائق مش كفاية أو الموديل رجّع insufficient.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:45:39Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0005 في 21 ثانية (كود 1).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
-      "at": "2026-12-30T02:55:43Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
-    },
     {
       "at": "2026-12-30T02:55:45Z",
       "robot": "coordinator",
@@ -10525,6 +10476,62 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0005 (المرحلة writer).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:40:27Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 346 حرف (النهاية 416)",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:40:30Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:40:48Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:41:27Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:41:27Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:41:27Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:41:28Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتوفرة قليلة ولا تكفي للوصول إلى حد 550 كلمة بشكل موضوعي دون تكرار أو ",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:41:28Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0005 في 63 ثانية (كود 1).",
       "request_id": "NR-20261230-0005"
     }
   ]
