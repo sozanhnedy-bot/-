@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:37:56Z",
+  "updated_at": "2026-12-30T21:37:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10331,6 +10331,12 @@
           "reason_ar": "الكاتب سلّم مقال «الحكومة تطلق البرنامج الوطني للتحول الاقتصادي لتوفير ثلاثة ملايين فرصة عمل ورفع الأجور» (416 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-30T21:37:58Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -10344,8 +10350,8 @@
       "rejection": null,
       "request_id": "NR-20261230-0013",
       "stage": "illustrator",
-      "started_at": "2026-12-30T21:37:29Z",
-      "state": "queued",
+      "started_at": "2026-12-30T21:37:58Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10380,7 +10386,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-30T21:37:52Z"
+      "updated_at": "2026-12-30T21:37:58Z"
     },
     {
       "article": null,
@@ -10993,12 +10999,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T19:12:10Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «man utd vs sunderland» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-30T19:12:10Z",
       "robot": "radar",
@@ -12331,6 +12331,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0013 في 26 ثانية (كود 0).",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:37:58Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0013 (المرحلة illustrator).",
       "request_id": "NR-20261230-0013"
     }
   ]
