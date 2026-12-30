@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:55:43Z",
+  "updated_at": "2026-12-30T03:24:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8345,22 +8345,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 2
       }
+    },
+    {
+      "request_id": "NR-20261230-0006",
+      "created_at": "2026-12-30T03:24:38Z",
+      "updated_at": "2026-12-30T03:24:38Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "وكالة الأنباء السعودية",
+        "primary_url": "https://www.okaz.com.sa/local/na/2283275",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-30T03:10:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/local/na/2283275",
+            "summary": "مجلس الوزراء: المملكة ستواصل بحزم مواجهة الاعتداءات الآثمة",
+            "published_at": "2026-12-30T03:10:00Z"
+          },
+          {
+            "name": "وكالة الأنباء السعودية",
+            "url": "https://www.spa.gov.sa/N2767320",
+            "summary": "سياسي / سمو ولي العهد يرأس جلسة مجلس الوزراء في الرياض",
+            "published_at": "2026-12-30T03:10:00Z"
+          },
+          {
+            "name": "العربية",
+            "url": "https://www.alarabiya.net/arab-and-world/gulf/2026/12/29/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%B3%D9%86%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A8%D9%83%D9%84-%D8%AD%D8%B2%D9%85-%D8%B9%D9%86-%D8%A7%D9%85%D9%86%D9%86%D8%A7-%D9%88%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AB%D9%85%D8%A9-",
+            "summary": "السعودية: سنواصل الدفاع بكل حزم عن أمننا ومواجهة الاعتداءات الآثمة",
+            "published_at": "2026-12-30T03:10:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "وكالة الأنباء السعودية",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "500+",
+          "appeared_at": "2026-12-30T03:10:00Z"
+        },
+        "picked_at": "2026-12-30T03:24:38Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T03:24:38Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «وكالة الأنباء السعودية» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T03:10:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T19:37:54Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-29T19:37:55Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0008 (المرحلة writer).",
-      "request_id": "NR-20261229-0008"
-    },
     {
       "at": "2026-12-29T19:38:00Z",
       "robot": "writer",
@@ -9681,6 +9727,19 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T03:24:34Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T03:24:38Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0006: الرادار طلب خبرًا من ترند «وكالة الأنباء السعودية» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T03:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0006"
     }
   ]
 }
