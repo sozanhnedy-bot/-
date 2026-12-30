@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:11:36Z",
+  "updated_at": "2026-12-30T07:11:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8509,8 +8509,8 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T07:11:34Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T07:11:38Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1
@@ -8641,9 +8641,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب سلّم مقال «نادي القادسية السعودي يعلن وفاة زوجة المهاجم خوليان كينيونيس» (539 كلمة، 3 مصادر)."
+        },
+        {
+          "at": "2026-12-30T07:11:38Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T07:10:59Z",
+      "started_at": "2026-12-30T07:11:38Z",
       "rejection": null
     },
     {
@@ -9083,12 +9089,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T02:42:54Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
     {
       "at": "2026-12-30T02:42:56Z",
       "robot": "radar",
@@ -10458,6 +10458,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0005 في 37 ثانية (كود 0).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T07:11:38Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0005 (المرحلة illustrator).",
       "request_id": "NR-20261230-0005"
     }
   ]
