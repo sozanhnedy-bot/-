@@ -1109,6 +1109,40 @@ def page_text(markup: str, limit: int = 6000) -> str:
     return strip_tags(markup)[:limit]
 
 
+# وسوم هيكل الصفحة: نافبار وقوائم وتذييل و«اقرأ أيضا» — مش متن الخبر.
+_CHROME_BLOCKS = r"(script|style|noscript|svg|form|nav|header|footer|aside|figure)"
+# أقل طول للفقرة اللي تتحسب متن: أقصر من كده غالبًا كابشن صورة أو سطر تحكم.
+_MIN_PARAGRAPH_CHARS = 40
+_BODY_MIN_CHARS = 400
+
+
+def article_text(markup: str, limit: int = 5000) -> str:
+    """متن الخبر من الصفحة، مش أول N حرف منها.
+
+    الحادثة (٣٠ ديسمبر): `page_text` كان بياخد أول ٥٠٠٠ حرف من نص الصفحة، وأولهم
+    نافبار وقوائم وتاريخ و«اقرأ أيضا» — فورقة الحقائق كانت بتتبني على هيكل الصفحة
+    بدل المتن، والمقال بيقف على ٢١٠–٣٣٥ كلمة والمادة موجودة على الصفحة.
+    الطريقة: شيل بلوكات الهيكل، وبعدين خد الفقرات جوه <article> (أو <main>، أو
+    الصفحة كلها لو مفيش)، ولو مفيش فقرات كفاية ارجع لسلوك page_text القديم.
+    """
+    cleaned = re.sub(rf"(?is)<{_CHROME_BLOCKS}[^>]*>.*?</\1>", " ", str(markup or ""))
+    candidates = re.findall(r"(?is)<article[^>]*>(.*?)</article>", cleaned)
+    candidates += re.findall(r"(?is)<main[^>]*>(.*?)</main>", cleaned)
+    if not candidates:
+        candidates = [cleaned]
+    best = ""
+    for chunk in candidates:
+        paragraphs = [strip_tags(paragraph).strip()
+                      for paragraph in re.findall(r"(?is)<p[^>]*>(.*?)</p>", chunk)]
+        text = "\n".join(paragraph for paragraph in paragraphs
+                         if len(paragraph) >= _MIN_PARAGRAPH_CHARS)
+        if len(text) > len(best):
+            best = text
+    if len(best) < _BODY_MIN_CHARS:
+        return page_text(markup, limit)
+    return best[:limit]
+
+
 def jpeg_bytes_ok(payload: bytes) -> bool:
     return len(payload) > 30000 and payload[:3] == b"\xff\xd8\xff"
 

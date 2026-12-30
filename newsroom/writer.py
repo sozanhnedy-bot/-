@@ -359,7 +359,7 @@ def fetch_source_text(source: dict) -> tuple[str, dict]:
     try:
         payload = common.http_get(url, timeout=25)
         markup = payload.decode("utf-8", "replace")
-        text = common.page_text(markup, 5000)
+        text = common.article_text(markup, 5000)
     except Exception as exc:  # noqa: BLE001 - الفشل هنا ليس فشلًا: نكمل بملخص الخلاصة
         print(f"[writer] تعذّر جلب {url}: {type(exc).__name__}", flush=True)
         text = ""
@@ -1274,6 +1274,12 @@ def handler(queue: dict, item: dict | None) -> None:
     common.save_queue(queue)
 
     block, thin, infos = build_sources_block(sources, item["request_id"])
+    # (ب) سجل القراءة بيتحفظ مع كل محاولة، مش بس لما الكاتب ينجح: من غيره بنفقد
+    # دليل «الكاتب قرأ إيه بالظبط» لأي بند اترفض (٣٠ ديسمبر: 0013 و0014 و0015).
+    source_path = f"newsroom/sources/{item['request_id']}.json"
+    if (common.SOURCES_DIR / f"{item['request_id']}.json").is_file():
+        common.git_commit([source_path],
+                          f"newsroom: نصوص مصادر {item['request_id']} (سجل القراءة)")
     for host in thin:
         count = common.note_thin_source(queue, host)
         print(f"[writer] {host} رجّع نص فاضي ({count}/{common.THIN_HOST_LIMIT})", flush=True)
