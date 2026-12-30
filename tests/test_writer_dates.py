@@ -25,14 +25,23 @@ class DateStaysArabicTests(unittest.TestCase):
         # «الثامن» جزء من تاريخ، مش عدد قائم بذاته.
         self.assertNotIn(8, editor.written_numbers("الإثنين الثامن من ديسمبر"))
 
-    def test_a_split_date_is_refused(self):
-        # القاعدة مش «أرقام لاتينية» ولا «عربي»: القاعدة إن العدد يتكتب بصيغة واحدة.
+    def test_a_split_date_is_normalised_not_refused(self):
+        # كان بيحمي: تاريخ مخلوط («ألفين و6 و20») ما يعدّيش للنشر. القاعدة لسه قايمة،
+        # بس الحماية بقت التوحيد بدل الرفض (٣٠ ديسمبر): الرسّام بيحوّله لصيغة واحدة
+        # قبل الفحص، فالبند ما يتحرقش على شكل كتابة. اللي اتحوّل مايقدرش يفضل مخلوط.
         split = editor.split_numbers(REAL)
         self.assertIn("ألفين و6", split)
+        joined = editor.join_number_words(REAL)
+        self.assertEqual(editor.split_numbers(joined), [], joined)
+        self.assertIn("ألفين وستة وعشرين", joined)
+
+    def test_a_number_outside_the_range_is_still_refused(self):
+        # اللي التحويل ما يقدرش يوحّده (رقم أكبر من ٩٩) لسه بيترفض.
+        bad = REAL.replace("ألفين و6 و20", "ألفين و123")
         with self.assertRaises(common.RobotError) as caught:
             writer.validate({"title": "عنوان تجريبي طويل بما يكفي للفحص",
-                             "html": "".join(f"<p>{REAL}</p>" for _ in range(4)),
-                             "text": REAL, "labels": ["عالم"],
+                             "html": "".join(f"<p>{bad}</p>" for _ in range(4)),
+                             "text": bad, "labels": ["عالم"],
                              "sources": [{"name": "أ", "url": "https://a.example/1"}]},
                             {"sources": [{"name": "أ", "url": "https://a.example/1"},
                                          {"name": "ب", "url": "https://b.example/2"}]})
