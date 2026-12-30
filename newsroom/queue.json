@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:19:28Z",
+  "updated_at": "2026-12-30T21:19:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10075,14 +10075,14 @@
     {
       "request_id": "NR-20261230-0013",
       "created_at": "2026-12-30T15:23:46Z",
-      "updated_at": "2026-12-30T21:19:28Z",
-      "state": "running",
+      "updated_at": "2026-12-30T21:19:57Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 5
+        "writer": 6
       },
-      "next_attempt_at": "2026-12-30T21:17:53Z",
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «ليه يهمك» و«اللي بعده» (تكرار ذكر هدف المواطن والأجور والبطالة.) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "next_attempt_at": "2026-12-30T21:20:27Z",
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
       "topic": {
         "title": "مصطفى مدبولي",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%89-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A9/7674173",
@@ -10276,9 +10276,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T21:19:57Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T21:19:28Z",
+      "started_at": "2026-12-30T21:19:31Z",
       "rejection": {
         "robot": "writer",
         "signature": "اقسام بتقول نفس الحكايه مرتين ليه يهمك و اللي بعده تكرار ذكر هدف المواطن والاجور والبطاله ",
@@ -10287,7 +10293,8 @@
       "gates": {
         "length": 2,
         "other": 2,
-        "quotes": 1
+        "quotes": 1,
+        "paragraphs": 1
       }
     },
     {
@@ -10730,33 +10737,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T17:56:53Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T18:06:04Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T18:06:21Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-30T18:06:42Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: المقدمة، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-30T18:06:43Z",
       "robot": "writer",
@@ -12048,6 +12028,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:19:41Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:19:54Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:19:57Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:19:58Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0013 في 26 ثانية (كود 1).",
       "request_id": "NR-20261230-0013"
     }
   ]
