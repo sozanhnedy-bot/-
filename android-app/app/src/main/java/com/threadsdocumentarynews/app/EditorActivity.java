@@ -2668,6 +2668,10 @@ public final class EditorActivity extends Activity {
         streamingBubble.setText(line);
     }
 
+    private void ensureChatMemory() {
+        loadChatMemory();
+    }
+
     private void chatAppend(String line) {
         if (line != null && !line.trim().isEmpty()) lastAnswerText = line.trim();
         rememberChat(line == null ? "" : "أنت: " + line);
@@ -2903,6 +2907,7 @@ public final class EditorActivity extends Activity {
             return;
         }
         android.util.Log.i("WorldNewsEditor", "chat order: " + text);
+        ensureChatMemory();
         chatAppendMine(text);
         // While a video script is on the table, the next line is either an approval or an edit of
         // that script - not a new order. A line that names a video starts over.
@@ -3031,10 +3036,58 @@ public final class EditorActivity extends Activity {
     }
 
     /** The chat as the desk reads it: the last lines, with who said them. */
+    private static final String CHAT_MEMORY_PREF = "chat_memory";
+    private static final int CHAT_MEMORY_LINES = 20;
+    private boolean chatMemoryLoaded;
+
+    /**
+     * The conversation is kept on the phone, not in the model's head: closing the app used to end
+     * the desk's memory of what was agreed. It is written on every turn and read back on open, so
+     * the next message still knows what the last one was about.
+     */
     private void rememberChat(String line) {
         if (line == null || line.trim().isEmpty()) return;
         chatHistory.add(line.trim());
-        while (chatHistory.size() > 20) chatHistory.remove(0);
+        while (chatHistory.size() > CHAT_MEMORY_LINES) chatHistory.remove(0);
+        saveChatMemory();
+    }
+
+    private void saveChatMemory() {
+        try {
+            StringBuilder joined = new StringBuilder();
+            for (String item : chatHistory) {
+                if (item == null || item.trim().isEmpty()) continue;
+                if (joined.length() > 0) joined.append('\u0001');
+                joined.append(item.replace('\u0001', ' ').replace('\n', ' ').trim());
+            }
+            getSharedPreferences("world_news", MODE_PRIVATE).edit()
+                    .putString(CHAT_MEMORY_PREF, joined.toString()).apply();
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "chat memory save failed: " + error);
+        }
+    }
+
+    /** Called once, when the chat is first built: the last conversation is on the phone. */
+    private void loadChatMemory() {
+        if (chatMemoryLoaded) return;
+        chatMemoryLoaded = true;
+        try {
+            String stored = getSharedPreferences("world_news", MODE_PRIVATE)
+                    .getString(CHAT_MEMORY_PREF, "");
+            if (stored == null || stored.isEmpty()) {
+                android.util.Log.i("WorldNewsEditor", "chat memory: nothing stored");
+                return;
+            }
+            for (String item : stored.split("\u0001")) {
+                if (item == null || item.trim().isEmpty()) continue;
+                chatHistory.add(item.trim());
+            }
+            while (chatHistory.size() > CHAT_MEMORY_LINES) chatHistory.remove(0);
+            android.util.Log.i("WorldNewsEditor", "chat memory: loaded " + chatHistory.size()
+                    + " lines from the phone");
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "chat memory load failed: " + error);
+        }
     }
 
     private java.util.List<String> chatHistorySnapshot() {
