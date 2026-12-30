@@ -1,0 +1,33 @@
+name: Restore app files take three
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skills-auto
+          fetch-depth: 0
+      - name: انسخ الملفات لمكانها
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          MAIN=android-app/app/src/main/java/com/threadsdocumentarynews/app
+          DEBUG=android-app/app/src/debug/java/com/threadsdocumentarynews/app
+          mkdir -p "$MAIN" "$DEBUG" .github/workflows
+          cp -f .upload/EditorActivity.java "$MAIN/EditorActivity.java"
+          cp -f .upload/HarnessDoor.java "$DEBUG/HarnessDoor.java"
+          cp -f .upload/chat-thread6.yml .github/workflows/chat-thread6.yml
+          rm -f "$MAIN/EditorActivity (2).java" "$MAIN/EditorActivity (3).java"
+          echo "harness1=$(grep -c harnessOpenChat "$MAIN/EditorActivity.java" || true)"
+          echo "harness2=$(grep -c harnessOpenChat "$DEBUG/HarnessDoor.java" || true)"
+          git add -A
+          git commit -m "app: استعادة EditorActivity وباب الهارنس ووركفلو الشات من .upload"
+          git push origin HEAD:skills-auto
