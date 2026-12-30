@@ -8441,12 +8441,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T20:44:27Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "لسه فاضي بعد الرادار: طلب جولة جديدة."
-    },
-    {
       "at": "2026-12-29T20:44:30Z",
       "robot": "coordinator",
       "status": "success",
@@ -9771,6 +9765,12 @@
     },
     {
       "at": "2026-12-30T03:28:02Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T03:29:56Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
