@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:02:02Z",
+  "updated_at": "2026-12-30T04:02:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8005,8 +8005,8 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T04:01:13Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T04:02:04Z",
+      "state": "running",
       "stage": "illustrator",
       "attempts": {
         "writer": 1,
@@ -8196,9 +8196,15 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الصورة مش من إنتاجنا (حقوق: ['ai_generated', 'generated_local']، المسار: assets/news-images/gen-nr-20261230-0002.jpg)، والبوست ما ينشرش بصورة مش بتاعتنا، فرجع للرسّام. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-30T04:02:04Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T04:01:13Z",
+      "started_at": "2026-12-30T04:02:04Z",
       "rejection": {
         "robot": "illustrator",
         "signature": "الصوره مش من انتاجنا حقوق ai_generated generated_local المسار assets news images gen nr # ",
@@ -8693,12 +8699,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:34:53Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 2 — الموضوع «بيزيرا» اترمى."
-    },
     {
       "at": "2026-12-29T22:34:57Z",
       "robot": "coordinator",
@@ -10045,6 +10045,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0007 في 44 ثانية (كود 0).",
       "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T04:02:04Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0002 (المرحلة illustrator).",
+      "request_id": "NR-20261230-0002"
     }
   ]
 }
