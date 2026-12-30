@@ -7431,7 +7431,7 @@ public final class EditorActivity extends Activity {
                     }
                 }
                 if (videoTopic.isEmpty()) videoTopic = planWords.toString();
-                android.util.Log.i("WorldNewsEditor", "video order: archive topic="" + videoTopic + """);
+                android.util.Log.i("WorldNewsEditor", "video order: archive topic=\"" + videoTopic + "\"");
                 subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), videoTopic);
                 for (String word : subjectEnglish.toLowerCase(java.util.Locale.ROOT).split("[^a-z]+")) {
                     // Only linking words are dropped: a subject word like «sea» is exactly what the
@@ -7504,7 +7504,7 @@ public final class EditorActivity extends Activity {
                     }
                     if (stock != null) {
                         android.util.Log.i("WorldNewsEditor", "video order: scene " + number
-                                + " archive picture accepted, credit="" + stock[1] + """);
+                                + " archive picture accepted, credit=\"" + stock[1] + "\"");
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
                         got = true;
