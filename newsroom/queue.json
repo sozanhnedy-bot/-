@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:43:01Z",
+  "updated_at": "2026-12-30T07:43:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9070,9 +9070,9 @@
     {
       "request_id": "NR-20261230-0008",
       "created_at": "2026-12-30T06:07:34Z",
-      "updated_at": "2026-12-30T07:43:01Z",
-      "state": "running",
-      "stage": "publisher",
+      "updated_at": "2026-12-30T07:43:04Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {
         "writer": 2
       },
@@ -9160,7 +9160,17 @@
         "has_burned_text": false,
         "generated_at": "2026-12-30T07:42:45Z"
       },
-      "publication": null,
+      "publication": {
+        "id": "6841842858059047290",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html",
+        "labels": [
+          "عرب"
+        ],
+        "published_at": "2026-12-30T09:43:03+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "events": [
         {
           "at": "2026-12-30T06:07:34Z",
@@ -9233,27 +9243,27 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:43:04Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html"
         }
       ],
-      "started_at": "2026-12-30T07:43:01Z",
-      "rejection": null
+      "started_at": "2026-12-30T07:43:03Z",
+      "rejection": null,
+      "blog_check": {
+        "checked_at": "2026-12-30T07:43:03Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.31,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:27:24Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.spa.gov.sa: جلب 54 حرف ← متصفح 54 حرف (النهاية 109)، www.alarabiya.net: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20261230-0006"
-    },
-    {
-      "at": "2026-12-30T03:27:27Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0006"
-    },
     {
       "at": "2026-12-30T03:27:42Z",
       "robot": "writer",
@@ -10623,6 +10633,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261230-0008 (المرحلة publisher).",
+      "request_id": "NR-20261230-0008"
+    },
+    {
+      "at": "2026-12-30T07:43:03Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف.",
+      "request_id": "NR-20261230-0008"
+    },
+    {
+      "at": "2026-12-30T07:43:04Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261230-0008 على البلوجر.",
       "request_id": "NR-20261230-0008"
     }
   ]
