@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:54:40Z",
+  "updated_at": "2026-12-30T13:02:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9898,13 +9898,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:09:56Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0005 (المرحلة writer).",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T07:09:59Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -11265,6 +11258,12 @@
       "status": "spelling_unknown",
       "reason_ar": "25 كلمة مش في القاموس ولا في المصادر (مسموحة): مصرفية، عملاءها، مهامهم، وتجدر، خدماتها، للجمهور",
       "request_id": "NR-20261230-0011"
+    },
+    {
+      "at": "2026-12-30T13:02:22Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «ريال سعودي» اترمى."
     }
   ]
 }
