@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T23:02:02Z",
+  "updated_at": "2026-12-30T00:51:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7810,16 +7810,68 @@
         "signature": "الكاتب لسه قريب من صياغه مجله سيدتي تشابه # بعد # جولات تصحيح وعلي الصعيد المهني تتابع الف",
         "count": 1
       }
+    },
+    {
+      "request_id": "NR-20261230-0001",
+      "created_at": "2026-12-30T00:51:13Z",
+      "updated_at": "2026-12-30T00:51:13Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "بوسي",
+        "primary_url": "https://www.okaz.com.sa/culture/art/2283302",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-29T21:50:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/culture/art/2283302",
+            "summary": "بسبب تجهيزات المسرح.. أحمد سعد يعتذر عن إحياء حفل رأس السنة",
+            "published_at": "2026-12-29T21:50:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%A8%D9%88%D8%B3%D9%8A-%D8%AA%D8%B9%D9%84%D9%86-%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%AD%D9%81%D9%84%D9%87%D8%A7-%D9%81%D9%8A-%D9%84%D9%8A%D9%84%D8%A9-%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A8%D8%B4%D9%83%D9%84-%D9%85%D9%81%D8%A7%D8%AC%D9%89%D8%A1/7673240",
+            "summary": "بوسي تعلن إلغاء حفلها في ليلة رأس السنة بشكل مفاجىء وتكشف الأسباب",
+            "published_at": "2026-12-29T21:50:00Z"
+          },
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4452137",
+            "summary": "إلغاء حفل رأس السنة في استاد 30 يونيو بعد انسحاب أحمد سعد وبوسي وليجي سي.. والشركة تعلن استرداد قيمة التذاكر",
+            "published_at": "2026-12-29T21:50:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "بوسي",
+          "rank": 5,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "100+",
+          "appeared_at": "2026-12-29T21:50:00Z"
+        },
+        "picked_at": "2026-12-30T00:51:13Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T00:51:13Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «بوسي» (ترتيب 5 في google_trends_eg، ظهر 2026-12-29T21:50:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T10:58:41Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261229-0003 (المرحلة publisher).",
-      "request_id": "NR-20261229-0003"
-    },
     {
       "at": "2026-12-29T11:05:07Z",
       "robot": "publisher",
@@ -9142,6 +9194,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T00:51:13Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0001: الرادار طلب خبرًا من ترند «بوسي» (ترتيب 5 في google_trends_eg، ظهر 2026-12-29T21:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0001"
     }
   ]
 }
