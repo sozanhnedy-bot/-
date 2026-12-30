@@ -1,0 +1,28 @@
+name: Cleanup duplicate-upload files (30 Dec)
+
+# رفع ثلاث ملفات في صفحة واحدة أعاد تسميتها إلى "name (2).py" بدل ما يستبدل الأصل.
+# الشغل ده بيمسح الثلاثة الزيادة بس، والأصول بتترفع تاني في كوميت لوحده.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: امسح الملفات المكررة
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          for f in "newsroom/illustrator (2).py" "newsroom/publisher (2).py" "newsroom/writer (2).py"; do
+            if [ -f "$f" ]; then git rm --quiet "$f" && echo "removed $f"; else echo "absent $f"; fi
+          done
+          git commit -m "cleanup: remove the duplicate-upload copies of the three modules" || echo "nothing to commit"
+          git push
