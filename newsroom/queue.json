@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T13:07:41Z",
+  "updated_at": "2026-12-30T13:15:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9934,13 +9934,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T07:10:06Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T07:10:16Z",
       "robot": "writer",
       "status": "extend_try",
@@ -11300,6 +11293,12 @@
       "status": "done",
       "reason_ar": "نشر NR-20261230-0011 على البلوجر.",
       "request_id": "NR-20261230-0011"
+    },
+    {
+      "at": "2026-12-30T13:15:33Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 46 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
