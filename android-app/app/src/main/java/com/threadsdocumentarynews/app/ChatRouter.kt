@@ -18,7 +18,7 @@ import kotlinx.coroutines.withContext
  */
 object ChatRouter {
 
-    private const val MODEL_NAME = "gemini-3.5-flash-lite"
+    private const val MODEL_NAME = "gemini-3.1-flash-lite"
 
     private const val HOUSE_RULES = """
 أنت محرر في تطبيق أخبار عربي. القواعد الثابتة:
