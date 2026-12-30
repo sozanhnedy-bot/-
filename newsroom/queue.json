@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T00:53:00Z",
+  "updated_at": "2026-12-30T00:53:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7832,8 +7832,8 @@
     {
       "request_id": "NR-20261230-0001",
       "created_at": "2026-12-30T00:51:13Z",
-      "updated_at": "2026-12-30T00:51:13Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T00:53:02Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -7885,17 +7885,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «بوسي» (ترتيب 5 في google_trends_eg، ظهر 2026-12-29T21:50:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-30T00:53:02Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-30T00:53:02Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T11:36:51Z",
-      "robot": "coordinator",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
     {
       "at": "2026-12-29T11:58:24Z",
       "robot": "coordinator",
@@ -9222,6 +9223,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261229-0011 في 12 ثانية (كود 1).",
       "request_id": "NR-20261229-0011"
+    },
+    {
+      "at": "2026-12-30T00:53:02Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0001 (المرحلة writer).",
+      "request_id": "NR-20261230-0001"
     }
   ]
 }
