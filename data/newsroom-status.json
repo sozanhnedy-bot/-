@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:17:34Z",
+  "generated_at": "2026-12-30T14:30:29Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0009 blocked: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 59%) بعد 3 جولات تصحيح: «عقد الدكتور مصطفى مدبولي، رئيس مجلس الوزراء، اجت · NR-20261230-0010 blocked: المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول  · 4 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 34,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 11,
+  "dropped_insufficient_sources": 12,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 2,
     "done": 34,
     "failed": 1,
-    "dropped_insufficient_sources": 11,
+    "dropped_insufficient_sources": 12,
     "needs_review": 0
   },
   "items": [
@@ -871,6 +871,24 @@
       "image_ours": true,
       "image_gate_ok": null,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261230-0012",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
+      "title": "النيابة العامة",
+      "trend": {
+        "title": "النيابة العامة",
+        "rank": 4,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "100+",
+        "appeared_at": "2026-12-30T13:30:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر لا تحتوي على معلومات كافية لكتابة تقرير خبري طويل يلتزم بالحد الأدنى المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص."
     }
   ]
 }
