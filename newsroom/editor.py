@@ -196,6 +196,15 @@ def check_similarity(item: dict) -> None:
             target_stage=common.STAGE_WRITER)
 
 
+def mask_outlet_names(text: str, names: list[str]) -> str:
+    """يشيل أسماء الجهات من الجملة قبل استخراج الأرقام (عربي21 → بلا رقم)."""
+    masked = str(text or "")
+    for name in sorted(names, key=len, reverse=True):
+        if name:
+            masked = masked.replace(name, " ")
+    return masked
+
+
 def check_numbers(item: dict) -> None:
     """الأرقام لازم تكون من المصدر: الصياغة حرة، لكن ممنوع رقم مخترع أو متغيّر.
 
@@ -212,8 +221,18 @@ def check_numbers(item: dict) -> None:
         # «seven» في المصدر = 7، فالمقال يقدر يقول «7». نفس الحكاية للعربي المكتوب بالحروف.
         for value in written_numbers(text):
             known.add(str(value))
+    # أسماء الجهات فيها أرقام (عربي21، 24.ae): الرقم جزء من الاسم مش معلومة، ومينفعش
+    # يترفض مقال علشان اسم مصدره. الحادثة (٣٠ ديسمبر): NR-20261230-0007 اترفض مرتين
+    # بـ«رقم مش موجود في نصوص المصادر: «21»» والرقم من «عربي21».
+    outlet_names = [str(source.get("name") or "") for source in sources]
+    outlet_names += [str(source.get("name") or "")
+                     for source in (item.get("topic") or {}).get("sources") or []]
+    outlet_names = [name.strip() for name in outlet_names if name and name.strip()]
     for sentence in all_sentences(article.get("html")):
-        for number in sorted(numbers_of(sentence)):
+        if sentence.strip().startswith("المصدر"):
+            # سطر الإسناد في آخر المقال مش متن: أسماء الجهات وروابطها بتتحط زي ما هي.
+            continue
+        for number in sorted(numbers_of(mask_outlet_names(sentence, outlet_names))):
             if number not in known:
                 raise common.Rejection(
                     f"رقم مش موجود في نصوص المصادر: «{number}» في «{sentence[:90]}». "
