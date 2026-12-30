@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T10:49:44Z",
+  "updated_at": "2026-12-30T11:20:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9406,16 +9406,68 @@
         "signature": "المقال اقل من اربع فقرات فالمقال اترفض قبل النشر",
         "count": 1
       }
+    },
+    {
+      "request_id": "NR-20261230-0010",
+      "created_at": "2026-12-30T11:20:37Z",
+      "updated_at": "2026-12-30T11:20:37Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "جنيه مصري",
+        "primary_url": "https://www.mubasher.info/news/21595661/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%81%D9%8A-11-%D8%A8%D9%86%D9%83%D8%A7-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1",
+        "primary_source": "مباشر",
+        "category": "arab",
+        "published_at": "2026-12-30T11:10:00Z",
+        "sources": [
+          {
+            "name": "مباشر",
+            "url": "https://www.mubasher.info/news/21595661/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%81%D9%8A-11-%D8%A8%D9%86%D9%83%D8%A7-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1",
+            "summary": "سعر الدولار مقابل الجنيه المصري في 11 بنكاً مع بداية تعاملات الأربعاء | مباشر",
+            "published_at": "2026-12-30T11:10:00Z"
+          },
+          {
+            "name": "alyaum",
+            "url": "https://www.alyaum.com/articles/6695769/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D9%85%D8%A7%D9%84-%D9%88%D8%A3%D8%B9%D9%85%D8%A7%D9%84/%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9",
+            "summary": "استقرار سعر الدولار مقابل الجنيه اليوم الثلاثاء في البنوك المصرية",
+            "published_at": "2026-12-30T11:10:00Z"
+          },
+          {
+            "name": "بوابة الشروق",
+            "url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=30122026&id=9cdc90ce-5d86-4185-859c-58bd0bb41d64",
+            "summary": "الدولار يستقر عند 53.93 جنيه للبيع في البنك الأهلي بمستهل التعاملات",
+            "published_at": "2026-12-30T11:10:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "جنيه مصري",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-30T11:10:00Z"
+        },
+        "picked_at": "2026-12-30T11:20:37Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T11:20:37Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «جنيه مصري» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T11:10:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T04:01:00Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261230-0002 في 28 ثانية (كود 0).",
-      "request_id": "NR-20261230-0002"
-    },
     {
       "at": "2026-12-30T04:01:02Z",
       "robot": "illustrator",
@@ -10786,6 +10838,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T11:20:37Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0010: الرادار طلب خبرًا من ترند «جنيه مصري» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T11:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0010"
     }
   ]
 }
