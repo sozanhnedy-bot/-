@@ -1196,6 +1196,13 @@ public final class EditorActivity extends Activity {
             sheetBody.addView(buildLibrary(section), new LinearLayout.LayoutParams(-1, -1));
         }
         sheetScrim.setVisibility(View.VISIBLE);
+        // The measured numbers, not a guess: the last row of the audio section sat under the
+        // tool row and two layout attempts changed nothing visible.
+        sheetScrim.postDelayed(() -> android.util.Log.i("WorldNewsEditor", "sheet layout: tools="
+                + (toolRowWrap == null ? -1 : toolRowWrap.getHeight())
+                + " sheetBottom=" + (sheetBody == null ? -1 : sheetBody.getBottom())
+                + " sheetH=" + (sheetBody == null ? -1 : sheetBody.getHeight())
+                + " screenH=" + (screen == null ? -1 : screen.getHeight())), 700L);
     }
 
     /**
