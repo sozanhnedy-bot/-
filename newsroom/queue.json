@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:07:29Z",
+  "updated_at": "2026-12-30T07:07:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7854,12 +7854,14 @@
     {
       "request_id": "NR-20261230-0001",
       "created_at": "2026-12-30T00:51:13Z",
-      "updated_at": "2026-12-30T07:07:29Z",
-      "state": "running",
+      "updated_at": "2026-12-30T07:07:47Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": "المقال 416 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-30T07:08:17Z",
+      "last_error_ar": "المقال 342 كلمة وأقل من الحد 450، فرجع للكاتب.",
       "topic": {
         "title": "بوسي",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283302",
@@ -8003,10 +8005,20 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:07:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 342 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T07:07:29Z",
-      "rejection": null
+      "started_at": "2026-12-30T07:07:32Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
+      }
     },
     {
       "request_id": "NR-20261230-0002",
@@ -8968,47 +8980,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T01:39:26Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261230-0002: الرادار طلب خبرًا من ترند «بيزيرا» (ترتيب 6 في google_trends_eg، ظهر 2026-12-29T21:20:00Z) من 3 مصادر.",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T01:39:29Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-30T01:39:31Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0002 (المرحلة writer).",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T01:39:58Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T01:39:58Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T01:40:07Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0002 في 34 ثانية (كود 1).",
-      "request_id": "NR-20261230-0002"
-    },
     {
       "at": "2026-12-30T01:40:10Z",
       "robot": "coordinator",
@@ -10328,6 +10299,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0001 (المرحلة writer).",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:36Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:37Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:46Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:46Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 522 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:47Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 550 كلمة بشكل موضوعي دون تكرار أو",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:07:47Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0001 في 15 ثانية (كود 1).",
       "request_id": "NR-20261230-0001"
     }
   ]
