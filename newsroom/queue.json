@@ -7959,13 +7959,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T16:33:27Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261229-0005"
-    },
-    {
       "at": "2026-12-29T16:33:43Z",
       "robot": "writer",
       "status": "digits",
@@ -9292,6 +9285,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-30T01:37:48Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
