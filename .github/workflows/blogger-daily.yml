@@ -1,21 +1,19 @@
 name: Daily Blogger post
 
-# One original Arabic news piece a day. This run writes and validates the piece and
-# commits data/pending-post.json; it is then published through the Blogger editor with
-# its image, its caption and one of the blog's Arabic section labels. Nothing is written
-# when the AI key is missing, when there is no fresh grounded topic, or when the draft
-# fails its grounding checks.
-
-# Publishing inside scripts/blogger_post.py stays switched off on purpose. The blog's
-# email-posting address cannot carry an image caption or a section label, so that route
-# is closed for good and the editor is the only publishing path.
-
-# 01:45 UTC = 03:45 Cairo in winter, 04:45 Cairo in summer: ahead of the other morning
-# news agent at 06:40, with time to spare if the provider or the image search is slow.
+# Stopped publishing to the blog on 30 December 2026. The newsroom's publisher is the only
+# thing that publishes there now (radar -> writer -> publisher slots), and this workflow no
+# longer calls scripts/blogger_api_publish.py. What is left is the writing step, by hand:
+# it prepares a piece and commits data/pending-post.json, and nothing here puts it on the blog.
+#
+# data/blogger-chain-state.json and data/pending-post.json stay exactly as they are: they are
+# the record of what this chain published, not a queue for anyone to drain.
+#
+# The schedule is gone on purpose: a daily run whose only consumer was the publish step would
+# spend the model quota writing a piece nobody publishes.
+#
+# Publishing inside scripts/blogger_post.py stays switched off: the blog's email-posting
+# address cannot carry an image caption or a section label.
 on:
-  schedule:
-    - cron: "45 1 * * *"
-
   workflow_dispatch:
     inputs:
       topic:
@@ -69,14 +67,10 @@ jobs:
       - name: Install project dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Write and publish today's piece
+      # Writes and checks the piece and commits data/pending-post.json. It does not publish:
+      # publishing this chain's piece to the blog stopped on 30 December 2026.
+      - name: Write today's piece (no publishing)
         run: python scripts/blogger_post.py
-
-      # Publishes exactly what the writing step prepared. Without the token the step is
-      # skipped and the run behaves as before, leaving the piece for the editor.
-      - name: Publish the prepared piece through the Blogger API
-        if: env.BLOGGER_REFRESH_TOKEN != ''
-        run: python scripts/blogger_api_publish.py
 
       # One small file any daily check can read in a second instead of opening Actions:
       # when the run finished, whether it succeeded, how many pieces it published, and the
