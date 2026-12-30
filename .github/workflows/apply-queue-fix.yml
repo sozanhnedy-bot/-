@@ -9,40 +9,46 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 env:
   PY: |
     aW1wb3J0IGpzb24KcCA9ICduZXdzcm9vbS9xdWV1ZS5qc29uJwpyYXcgPSBvcGVuKHAsIGVu
     Y29kaW5nPSd1dGYtOCcpLnJlYWQoKQpkID0ganNvbi5sb2FkcyhyYXcpCm5vdyA9ICcyMDI2
     LTEyLTMwVDAwOjU5OjIxWicKZFsndXBkYXRlZF9hdCddID0gbm93Cml0ZW1zID0ge3JbJ3Jl
-    cXVlc3RfaWQnXTogciBmb3IgciBpbiBkWydpdGVtcyddfQpkcm9wX3JlYXNvbiA9ICfZgtix
-    2KfYsSAo2aPZoCDYr9mK2LPZhdio2LEpOiDZhdi52KfZitmG2Kkg2YXYqNin2LHYp9ipIOKA
-    lCDZgdim2Kkg2YXYs9iq2KjYudiv2Kkg2KjYp9mE2KrYtdmF2YrZhSAo2YXZiNi52K8v2YLZ
-    htin2Kkv2KrYtNmD2YrZhCDZhdi0INiq2YLYsdmK2LEpLiDYpdi52KfYr9ipINiq2LTYutmK
-    2YTZh9inINio2KrYsdmB2LYg2KjZhtmB2LMg2KfZhNiz2KjYqNiMINmB2KfYqtix2YXYqiDY
-    qNiv2YQg2YXYpyDYqtit2LHZgiDZhdit2KfZiNmE2KfYqi4nCnIgPSBpdGVtc1snTlItMjAy
-    NjEyMjktMDAwNSddCnJbJ3VwZGF0ZWRfYXQnXSA9IG5vdwpyWydzdGF0ZSddID0gJ2Ryb3Bw
-    ZWRfaW5zdWZmaWNpZW50X3NvdXJjZXMnCnJbJ3N0YWdlJ10gPSAnZG9uZScKclsnbGFzdF9l
-    cnJvcl9hciddID0gZHJvcF9yZWFzb24KclsnZXZlbnRzJ10uYXBwZW5kKHsnYXQnOiBub3cs
-    ICdyb2JvdCc6ICdjb29yZGluYXRvcicsICdzdGF0ZSc6ICdkcm9wcGVkX2luc3VmZmljaWVu
-    dF9zb3VyY2VzJywgJ3JlYXNvbl9hcic6IGRyb3BfcmVhc29ufSkKcmVxdWV1ZV9yZWFzb24g
-    PSAn2KXYudin2K/YqSDYqti02LrZitmEINio2LnYryDYqtir2KjZitiqINmG2LfYp9mCINin
-    2YTYt9mI2YQg2YHZiiDYp9mE2KjYsdmI2YXYqNiqICjZpdmh2afigJPZptml2aIg2YPZhNmF
-    2KnYjCDZiNin2YTYrdivINin2YTYo9iv2YbZiSDYp9mE2YXZgtio2YjZhCDZpNml2aApLiDY
-    p9mE2YXYrdin2YjZhNin2Kog2YjYp9mE2LHZgdi2INin2YTZhdiq2YPYsdixINin2KrYtdmB
-    2ZHYsdmI2Kcg2LnYtNin2YYg2KfZhNit2KfYsdizINmF2KfZitio2YTZiNmD2YfZiNi0INmF
-    2YYg2KPZiNmEINix2YHYti4nCmZvciByaWQgaW4gKCdOUi0yMDI2MTIyOS0wMDEwJywgJ05S
-    LTIwMjYxMjMwLTAwMDEnKToKICAgIHggPSBpdGVtc1tyaWRdCiAgICB4Wyd1cGRhdGVkX2F0
-    J10gPSBub3cKICAgIHhbJ3N0YXRlJ10gPSAncXVldWVkJwogICAgeFsnYXR0ZW1wdHMnXSA9
-    IHt9CiAgICB4WydyZWplY3Rpb24nXSA9IE5vbmUKICAgIHhbJ2V2ZW50cyddLmFwcGVuZCh7
-    J2F0Jzogbm93LCAncm9ib3QnOiAnY29vcmRpbmF0b3InLCAnc3RhdGUnOiAncXVldWVkJywg
-    J3JlYXNvbl9hcic6IHJlcXVldWVfcmVhc29ufSkKb3BlbihwLCAndycsIGVuY29kaW5nPSd1
-    dGYtOCcpLndyaXRlKGpzb24uZHVtcHMoZCwgZW5zdXJlX2FzY2lpPUZhbHNlLCBpbmRlbnQ9
-    MikgKyAiXG4iKQpmb3IgcmlkIGluICgnTlItMjAyNjEyMjktMDAwNScsICdOUi0yMDI2MTIy
-    OS0wMDEwJywgJ05SLTIwMjYxMjMwLTAwMDEnKToKICAgIHggPSBpdGVtc1tyaWRdCiAgICBw
-    cmludChyaWQsIHhbJ3N0YXRlJ10sIHhbJ3N0YWdlJ10sIHguZ2V0KCduZXh0X2F0dGVtcHRf
-    YXQnKSwgJ2F0dGVtcHRzJywgeC5nZXQoJ2F0dGVtcHRzJyksICdyZWplY3Rpb24nLCB4Lmdl
-    dCgncmVqZWN0aW9uJyksICdldmVudHMnLCBsZW4oeFsnZXZlbnRzJ10pKQo=
+    cXVlc3RfaWQnXTogciBmb3IgciBpbiBkWydpdGVtcyddfQppZiAoaXRlbXNbJ05SLTIwMjYx
+    MjI5LTAwMDUnXS5nZXQoJ3N0YXRlJykgPT0gJ2Ryb3BwZWRfaW5zdWZmaWNpZW50X3NvdXJj
+    ZXMnCiAgICAgICAgYW5kIGl0ZW1zWydOUi0yMDI2MTIyOS0wMDEwJ10uZ2V0KCdzdGF0ZScp
+    ID09ICdxdWV1ZWQnCiAgICAgICAgYW5kIGl0ZW1zWydOUi0yMDI2MTIzMC0wMDAxJ10uZ2V0
+    KCdzdGF0ZScpID09ICdxdWV1ZWQnKToKICAgIHByaW50KCdhbHJlYWR5IGFwcGxpZWQ7IG5v
+    dGhpbmcgdG8gY2hhbmdlJykKICAgIHJhaXNlIFN5c3RlbUV4aXQoMCkKZHJvcF9yZWFzb24g
+    PSAn2YLYsdin2LEgKNmj2aAg2K/Zitiz2YXYqNixKTog2YXYudin2YrZhtipINmF2KjYp9ix
+    2KfYqSDigJQg2YHYptipINmF2LPYqtio2LnYr9ipINio2KfZhNiq2LXZhdmK2YUgKNmF2YjY
+    udivL9mC2YbYp9ipL9iq2LTZg9mK2YQg2YXYtCDYqtmC2LHZitixKS4g2KXYudin2K/YqSDY
+    qti02LrZitmE2YfYpyDYqNiq2LHZgdi2INio2YbZgdizINin2YTYs9io2KjYjCDZgdin2KrY
+    sdmF2Kog2KjYr9mEINmF2Kcg2KrYrdix2YIg2YXYrdin2YjZhNin2KouJwpyID0gaXRlbXNb
+    J05SLTIwMjYxMjI5LTAwMDUnXQpyWyd1cGRhdGVkX2F0J10gPSBub3cKclsnc3RhdGUnXSA9
+    ICdkcm9wcGVkX2luc3VmZmljaWVudF9zb3VyY2VzJwpyWydzdGFnZSddID0gJ2RvbmUnCnJb
+    J2xhc3RfZXJyb3JfYXInXSA9IGRyb3BfcmVhc29uCnJbJ2V2ZW50cyddLmFwcGVuZCh7J2F0
+    Jzogbm93LCAncm9ib3QnOiAnY29vcmRpbmF0b3InLCAnc3RhdGUnOiAnZHJvcHBlZF9pbnN1
+    ZmZpY2llbnRfc291cmNlcycsICdyZWFzb25fYXInOiBkcm9wX3JlYXNvbn0pCnJlcXVldWVf
+    cmVhc29uID0gJ9il2LnYp9iv2Kkg2KrYtNi62YrZhCDYqNi52K8g2KrYq9io2YrYqiDZhti3
+    2KfZgiDYp9mE2LfZiNmEINmB2Yog2KfZhNio2LHZiNmF2KjYqiAo2aXZodmn4oCT2abZpdmi
+    INmD2YTZhdip2Iwg2YjYp9mE2K3YryDYp9mE2KPYr9mG2Ykg2KfZhNmF2YLYqNmI2YQg2aTZ
+    pdmgKS4g2KfZhNmF2K3Yp9mI2YTYp9iqINmI2KfZhNix2YHYtiDYp9mE2YXYqtmD2LHYsSDY
+    p9iq2LXZgdmR2LHZiNinINi52LTYp9mGINin2YTYrdin2LHYsyDZhdin2YrYqNmE2YjZg9mH
+    2YjYtCDZhdmGINij2YjZhCDYsdmB2LYuJwpmb3IgcmlkIGluICgnTlItMjAyNjEyMjktMDAx
+    MCcsICdOUi0yMDI2MTIzMC0wMDAxJyk6CiAgICB4ID0gaXRlbXNbcmlkXQogICAgeFsndXBk
+    YXRlZF9hdCddID0gbm93CiAgICB4WydzdGF0ZSddID0gJ3F1ZXVlZCcKICAgIHhbJ2F0dGVt
+    cHRzJ10gPSB7fQogICAgeFsncmVqZWN0aW9uJ10gPSBOb25lCiAgICB4WydldmVudHMnXS5h
+    cHBlbmQoeydhdCc6IG5vdywgJ3JvYm90JzogJ2Nvb3JkaW5hdG9yJywgJ3N0YXRlJzogJ3F1
+    ZXVlZCcsICdyZWFzb25fYXInOiByZXF1ZXVlX3JlYXNvbn0pCm9wZW4ocCwgJ3cnLCBlbmNv
+    ZGluZz0ndXRmLTgnKS53cml0ZShqc29uLmR1bXBzKGQsIGVuc3VyZV9hc2NpaT1GYWxzZSwg
+    aW5kZW50PTIpICsgIlxuIikKZm9yIHJpZCBpbiAoJ05SLTIwMjYxMjI5LTAwMDUnLCAnTlIt
+    MjAyNjEyMjktMDAxMCcsICdOUi0yMDI2MTIzMC0wMDAxJyk6CiAgICB4ID0gaXRlbXNbcmlk
+    XQogICAgcHJpbnQocmlkLCB4WydzdGF0ZSddLCB4WydzdGFnZSddLCB4LmdldCgnbmV4dF9h
+    dHRlbXB0X2F0JyksICdhdHRlbXB0cycsIHguZ2V0KCdhdHRlbXB0cycpLCAncmVqZWN0aW9u
+    JywgeC5nZXQoJ3JlamVjdGlvbicpLCAnZXZlbnRzJywgbGVuKHhbJ2V2ZW50cyddKSkK
 
 jobs:
   fix:
@@ -59,9 +65,22 @@ jobs:
           git config user.name "sozanhnedy-bot"
           git config user.email "sozanhnedy-bot@users.noreply.github.com"
           printf '%s' "$PY" | tr -d ' \n' | base64 -d > /tmp/fix_queue.py
-          wc -c /tmp/fix_queue.py
           python3 /tmp/fix_queue.py
           git add newsroom/queue.json
-          git diff --cached --stat
-          git commit -m "queue: re-queue 0010 and 0001, drop 0005"
-          git push origin HEAD:main
+          if git diff --cached --quiet; then
+            echo "queue.json already in the target state"
+          else
+            git diff --cached --stat
+            git commit -m "queue: re-queue 0010 and 0001, drop 0005"
+            git push origin HEAD:main
+          fi
+      - name: Wake the newsroom chain
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/newsroom.yml/dispatches" \
+            -d '{"ref":"main"}' -w '\nHTTP %{http_code}\n'
