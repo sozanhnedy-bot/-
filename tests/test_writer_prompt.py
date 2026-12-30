@@ -24,7 +24,11 @@ class WriterPromptTests(unittest.TestCase):
             editor_note="",
             sources="[المصدر 1] الاسم: سكاي نيوز عربية\nالرابط: https://example.com\nالنص:\n...",
         )
-        self.assertIn("قراءة غرفة الأخبار", rendered)
+        # الهيكل المطلوب في الطلب هو نفسه REQUIRED_HEADINGS، و«قراءة غرفة الأخبار»
+        # اتشالت من الخطة (٣٠ ديسمبر) فمش لازم تظهر في الطلب.
+        for heading in ("الحقائق", "الخلفية", "ليه يهمك", "اللي بعده"):
+            self.assertIn(heading, rendered)
+        self.assertNotIn("قراءة غرفة الأخبار", rendered)
         self.assertIn("سكاي نيوز عربية", rendered)
 
     def test_insufficient_example_stays_literal_json(self):
