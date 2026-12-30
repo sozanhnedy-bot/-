@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:09:54Z",
+  "updated_at": "2026-12-30T07:09:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8509,8 +8509,8 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T07:03:51Z",
-      "state": "queued",
+      "updated_at": "2026-12-30T07:09:56Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -8592,9 +8592,15 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "إعادة تشغيل بعد ما الكاتب اتغيّر تلات مرات من وقت الرفض (أقسام + سقف النسبة + إصلاح اسم المصدر اللي فيه رقم): المحاولات والرفض المتصاعد اتصفّروا، والبند ياخد جولة واحدة على الكود الحالي."
+        },
+        {
+          "at": "2026-12-30T07:09:56Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-30T02:45:18Z",
+      "started_at": "2026-12-30T07:09:56Z",
       "rejection": null
     },
     {
@@ -9022,13 +9028,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T02:01:33Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0003"
-    },
     {
       "at": "2026-12-30T02:01:36Z",
       "robot": "writer",
@@ -10390,6 +10389,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0004 في 49 ثانية (كود 1).",
       "request_id": "NR-20261230-0004"
+    },
+    {
+      "at": "2026-12-30T07:09:56Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0005 (المرحلة writer).",
+      "request_id": "NR-20261230-0005"
     }
   ]
 }
