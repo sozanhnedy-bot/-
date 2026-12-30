@@ -10009,13 +10009,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T08:40:11Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 417)، www.youm7.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20261230-0005"
-    },
-    {
       "at": "2026-12-30T08:40:26Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -11331,6 +11324,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2026-12-30T14:55:34Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
