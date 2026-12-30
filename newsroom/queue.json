@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:37:19Z",
+  "updated_at": "2026-12-30T01:37:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7941,13 +7941,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-29T12:06:29Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261229-0004 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261229-0004"
-    },
-    {
       "at": "2026-12-29T12:06:31Z",
       "robot": "publisher",
       "status": "step_start",
@@ -9273,6 +9266,13 @@
       "robot": "writer",
       "status": "fact_sheet_thin",
       "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20261229-0010"
+    },
+    {
+      "at": "2026-12-30T01:37:21Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261229-0010 في 9 ثانية (كود 0).",
       "request_id": "NR-20261229-0010"
     }
   ]
