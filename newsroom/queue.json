@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:41:42Z",
+  "updated_at": "2026-12-30T21:41:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11009,12 +11009,6 @@
     {
       "at": "2026-12-30T19:37:39Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سد النهضة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-30T19:37:39Z",
-      "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 2 مواضيع رياضة النهاردة والحد 2 — الموضوع «newcastle vs nottm forest» اترمى."
     },
@@ -12352,6 +12346,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:41:46Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261230-0013 في 21 ثانية (كود 0).",
       "request_id": "NR-20261230-0013"
     }
   ]
