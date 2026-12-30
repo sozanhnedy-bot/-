@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:46:11Z",
+  "updated_at": "2026-12-30T21:49:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10601,6 +10601,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 157 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-30T21:49:37Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -10618,8 +10624,8 @@
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-30T21:45:42Z",
-      "state": "queued",
+      "started_at": "2026-12-30T21:49:37Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10654,7 +10660,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-30T21:46:07Z"
+      "updated_at": "2026-12-30T21:49:37Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -11063,13 +11069,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T20:34:01Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0016"
-    },
     {
       "at": "2026-12-30T20:34:11Z",
       "robot": "writer",
@@ -12430,6 +12429,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T21:49:37Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
