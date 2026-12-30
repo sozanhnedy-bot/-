@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:01:24Z",
+  "updated_at": "2026-12-30T02:01:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18,7 +18,7 @@
       "www.mubasher.info": 1,
       "english.ahram.org.eg": 1,
       "www.evertonfc.com": 1,
-      "www.reutersconnect.com": 1
+      "www.reutersconnect.com": 2
     }
   },
   "items": [
@@ -8075,14 +8075,14 @@
     {
       "request_id": "NR-20261230-0003",
       "created_at": "2026-12-30T01:59:31Z",
-      "updated_at": "2026-12-30T02:01:24Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2026-12-30T02:01:33Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {
         "writer": 1
       },
-      "next_attempt_at": "2026-12-30T02:00:20Z",
-      "last_error_ar": "المقال 389 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد الأدنى للطول المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص.",
       "topic": {
         "title": "hull city vs leeds united f.c. standings",
         "primary_url": "https://www.bbc.com/sport/football/live/ckreez4znq0jt",
@@ -8148,9 +8148,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T02:01:33Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد الأدنى للطول المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص."
         }
       ],
-      "started_at": "2026-12-30T02:01:24Z",
+      "started_at": "2026-12-30T02:01:26Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -8159,26 +8165,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T17:20:44Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-29T17:22:05Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261229-0006 (المرحلة writer).",
-      "request_id": "NR-20261229-0006"
-    },
-    {
-      "at": "2026-12-29T17:22:13Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261229-0006"
-    },
     {
       "at": "2026-12-29T17:22:20Z",
       "robot": "writer",
@@ -9489,6 +9475,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0003 (المرحلة writer).",
+      "request_id": "NR-20261230-0003"
+    },
+    {
+      "at": "2026-12-30T02:01:28Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.reutersconnect.com: جلب 0 حرف ← متصفح 0 حرف (النهاية 60)",
+      "request_id": "NR-20261230-0003"
+    },
+    {
+      "at": "2026-12-30T02:01:32Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 10 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0003"
+    },
+    {
+      "at": "2026-12-30T02:01:33Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
       "request_id": "NR-20261230-0003"
     }
   ]
