@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:45:21Z",
+  "updated_at": "2026-12-30T21:45:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10106,18 +10106,6 @@
       "created_at": "2026-12-30T15:23:46Z",
       "events": [
         {
-          "at": "2026-12-30T20:55:56Z",
-          "reason_ar": "أُعيد للطابور بأمر المشغّل: البند اتقفل على بوابة تنسيق (أعداد/فقرات) قبل ما إصلاح البوابات ينزل.",
-          "robot": "writer",
-          "state": "queued"
-        },
-        {
-          "at": "2026-12-30T21:02:03Z",
-          "reason_ar": "بدأ writer التنفيذ.",
-          "robot": "writer",
-          "state": "running"
-        },
-        {
           "at": "2026-12-30T21:02:22Z",
           "reason_ar": "المقال 329 كلمة وأقل من الحد 400، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
@@ -10344,6 +10332,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T21:45:23Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-30T21:45:23Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "gates": {
@@ -10362,9 +10362,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261230-0013",
-      "stage": "editor",
-      "started_at": "2026-12-30T21:45:21Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-30T21:45:23Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10399,7 +10399,9 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-30T21:45:21Z"
+      "updated_at": "2026-12-30T21:45:23Z",
+      "handoff_at": "2026-12-30T21:45:23Z",
+      "claim": null
     },
     {
       "article": null,
@@ -11030,12 +11032,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T20:20:02Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-30T20:31:48Z",
       "robot": "radar",
@@ -12393,6 +12389,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261230-0013 (المرحلة editor).",
+      "request_id": "NR-20261230-0013"
+    },
+    {
+      "at": "2026-12-30T21:45:23Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "4 كلمة مش في القاموس ولا في المصادر (مسموحة): ترأسه، ليخلف، المرصودة، المنشود",
       "request_id": "NR-20261230-0013"
     }
   ]
