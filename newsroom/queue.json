@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:31:34Z",
+  "updated_at": "2026-12-30T04:31:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,14 +8643,14 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:31:34Z",
-      "state": "running",
-      "stage": "editor",
+      "updated_at": "2026-12-30T04:31:36Z",
+      "state": "blocked",
+      "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-30T10:31:36Z",
+      "last_error_ar": "رقم مش موجود في نصوص المصادر: «21» في «المصدر: الجزيرة نت · Anadolu Ajansı · عربي21 .». الأرقام لازم تفضل زي المصدر. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "نفتالي بينيت",
         "primary_url": "https://www.aljazeera.net/news/2026/12/29/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D9%8A%D9%86%D9%8A%D8%AA-%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81-%D9%82%D8%B7%D8%B1-%D8%AF%D9%88%D9%84%D8%A9-%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9",
@@ -8818,26 +8818,23 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:31:36Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "رقم مش موجود في نصوص المصادر: «21» في «المصدر: الجزيرة نت · Anadolu Ajansı · عربي21 .». الأرقام لازم تفضل زي المصدر. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-30T04:31:34Z",
-      "rejection": null
+      "started_at": "2026-12-30T04:31:36Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "رقم مش موجود في نصوص المصادر # في المصدر الجزيره نت anadolu ajansı عربي# الارقام لازم تفضل",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:58:51Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261229-0011 في 15 ثانية (كود 1).",
-      "request_id": "NR-20261229-0011"
-    },
-    {
-      "at": "2026-12-29T22:58:54Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-29T22:58:57Z",
       "robot": "coordinator",
@@ -10183,6 +10180,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261230-0007 (المرحلة editor).",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T04:31:36Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "34 كلمة مش في القاموس ولا في المصادر (مسموحة): تشريعا، التاسع، معاديا، متضمنة، الضرورية، عرضها",
+      "request_id": "NR-20261230-0007"
+    },
+    {
+      "at": "2026-12-30T04:31:36Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261230-0007 في 0 ثانية (كود 1).",
       "request_id": "NR-20261230-0007"
     }
   ]
