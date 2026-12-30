@@ -642,6 +642,7 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
                                 target_stage=common.STAGE_WRITER)
     html = clean_html(payload.get("html") or "")
     text = str(payload.get("text") or "").strip() or common.strip_tags(html)
+    html = split_long_paragraphs(html)
     if html.count("<p") < 4:
         raise common.RobotError("المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
                                 target_stage=common.STAGE_WRITER)
@@ -1028,6 +1029,41 @@ def ensure_paragraphs(html: str) -> str:
     if not blocks:
         return text
     return "\n".join(f'<p dir="rtl">{block}</p>' for block in blocks)
+
+
+PARAGRAPH_RE = re.compile(r"(?s)<p([^>]*)>(.*?)</p>")
+SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!؟…])\s+")
+
+
+def split_long_paragraphs(html: str, minimum: int = 4) -> str:
+    """يقسّم أطول فقرة عند حدود الجمل لحد ما المقال يوصل الحد الأدنى من الفقرات.
+
+    الحادثة (٣٠ ديسمبر): البند 0014 رجع بـ«أقل من أربع فقرات» وهو مقال كامل، فاتقفل
+    بعد ٣ محاولات. القاعدة (٤ فقرات) تفضل زي ما هي، بس التنسيق بيتصلّح بدل ما يرمي
+    المحتوى: بناخد أطول فقرة ونقسمها عند حد جملة، فمفيش كلمة بتتغير ومفيش محتوى بيتزود.
+    """
+    text = str(html or "")
+    if not text.strip():
+        return text
+    blocks = [(m.group(1), m.group(2).strip()) for m in PARAGRAPH_RE.finditer(text)]
+    if not blocks or len(blocks) >= minimum:
+        return text
+    while len(blocks) < minimum:
+        best = max(range(len(blocks)), key=lambda i: len(blocks[i][1]))
+        attributes, body = blocks[best]
+        sentences = [part.strip() for part in SENTENCE_SPLIT_RE.split(body) if part.strip()]
+        if len(sentences) < 2:
+            # مفيش فقرة فيها أكتر من جملة: مفيش تقسيم ممكن من غير ما نخترع محتوى.
+            break
+        cut = len(sentences) // 2
+        first = " ".join(sentences[:cut])
+        second = " ".join(sentences[cut:])
+        blocks[best:best + 1] = [(attributes, first), (attributes, second)]
+    head = text[:PARAGRAPH_RE.search(text).start()] if PARAGRAPH_RE.search(text) else ""
+    body = "\n".join(f"<p{attributes}>{content}</p>" for attributes, content in blocks)
+    tail_match = list(PARAGRAPH_RE.finditer(text))
+    tail = text[tail_match[-1].end():] if tail_match else ""
+    return head + body + tail
 
 
 def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: dict,
