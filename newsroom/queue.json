@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:42:41Z",
+  "updated_at": "2026-12-30T07:42:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9070,9 +9070,9 @@
     {
       "request_id": "NR-20261230-0008",
       "created_at": "2026-12-30T06:07:34Z",
-      "updated_at": "2026-12-30T07:42:41Z",
-      "state": "running",
-      "stage": "illustrator",
+      "updated_at": "2026-12-30T07:42:45Z",
+      "state": "queued",
+      "stage": "editor",
       "attempts": {
         "writer": 2
       },
@@ -9140,7 +9140,26 @@
         "word_count": 546,
         "prepared_at": "2026-12-30T07:42:37Z"
       },
-      "image": null,
+      "image": {
+        "path": "assets/news-images/card-nr-20261230-0008.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/card-nr-20261230-0008.jpg",
+        "prompt": "Bright daytime sun illuminates a rescue helmet, a fire extinguisher, and green pine branches on stone ground.",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 67740,
+        "caption": "كارت عنوان من تصميم الموقع — العنوان الفعلي للخبر.",
+        "credit": "الصورة: تصميم الموقع",
+        "alt": "الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان",
+        "rights": "generated_local",
+        "licence": null,
+        "artist": null,
+        "source_page": null,
+        "source_image_url": null,
+        "source_name": null,
+        "has_burned_text": false,
+        "generated_at": "2026-12-30T07:42:45Z"
+      },
       "publication": null,
       "events": [
         {
@@ -9190,9 +9209,15 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:42:45Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: كارت عنوان (66 كيلوبايت، كادر 1200x675) بعنوان الخبر نفسه."
         }
       ],
-      "started_at": "2026-12-30T07:42:41Z",
+      "started_at": "2026-12-30T07:42:43Z",
       "rejection": null
     }
   ],
