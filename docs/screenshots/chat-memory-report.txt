@@ -4,16 +4,16 @@ stream 1 arrived on attempt 2
 sent: افتكر المشروع اللي اتكلمنا عنه؟ الموضوع والمدة.
 stream 2 arrived on attempt 2
 --- memory lines ---
-12-30 21:44:33.246  2937  2937 I WorldNewsEditor: chat memory: nothing stored
-12-30 21:44:57.524  4737  4737 I WorldNewsEditor: chat memory: loaded 2 lines from the phone
+12-30 21:47:47.942  2947  2947 I WorldNewsEditor: chat memory: nothing stored
+12-30 21:48:13.283  4555  4555 I WorldNewsEditor: chat memory: loaded 2 lines from the phone
 --- the two answers ---
-12-30 21:44:34.771  2937  4499 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
-12-30 21:44:34.771  2937  4499 I WorldNewsEditor: desk prompt: total=2932 house=1359 skills=85 state=89 history=2 order=63
-12-30 21:44:36.882  2937  2937 I WorldNewsEditor: chat stream: first=3443ms total=3471ms paints=0 chars=58 (log)
-12-30 21:44:36.882  2937  2937 I WorldNewsEditor: agent turn: calls=0 text=تمام، حفظت إن المشروع الجاي عن البحر الأحمر ومدته دقيقتين.
-12-30 21:44:36.882  2937  2937 I WorldNewsEditor: agent turn: words only, nothing runs (hint=video)
-12-30 21:44:57.668  4737  5096 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
-12-30 21:44:57.668  4737  5096 I WorldNewsEditor: desk prompt: total=2900 house=1359 skills=85 state=73 history=4 order=47
-12-30 21:45:00.336  4737  4737 I WorldNewsEditor: chat stream: first=2601ms total=2770ms paints=1 chars=75 (log)
-12-30 21:45:00.336  4737  4737 I WorldNewsEditor: agent turn: calls=0 text=يا ريت تفكرني بالموضوع والمدة اللي اتفقنا عليهم عشان أقدر أكمل الشغل فوراً.
-12-30 21:45:00.336  4737  4737 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
+12-30 21:47:48.359  2947  4232 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
+12-30 21:47:48.360  2947  4232 I WorldNewsEditor: desk prompt: total=3113 house=1359 skills=85 state=89 history=2 order=63
+12-30 21:47:51.882  2947  2947 I WorldNewsEditor: chat stream: first=3385ms total=3827ms paints=2 chars=64 (log)
+12-30 21:47:51.883  2947  2947 I WorldNewsEditor: agent turn: calls=0 text=خلاص، حفظت إن المشروع الجاي فيديو عن البحر الأحمر ومدته دقيقتين.
+12-30 21:47:51.883  2947  2947 I WorldNewsEditor: agent turn: words only, nothing runs (hint=video)
+12-30 21:48:13.497  4555  4868 I WorldNewsEditor: desk model: gemini-3.1-flash-lite
+12-30 21:48:13.498  4555  4868 I WorldNewsEditor: desk prompt: total=3191 house=1359 skills=85 state=73 history=4 order=47
+12-30 21:48:16.243  4555  4555 I WorldNewsEditor: chat stream: first=2616ms total=2913ms paints=2 chars=58 (log)
+12-30 21:48:16.243  4555  4555 I WorldNewsEditor: agent turn: calls=0 text=المشروع فيديو عن البحر الأحمر، ومدته دقيقتين زي ما اتفقنا.
+12-30 21:48:16.243  4555  4555 I WorldNewsEditor: agent turn: words only, nothing runs (hint=chat)
