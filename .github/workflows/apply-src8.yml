@@ -1,0 +1,126 @@
+name: Chat v10, a named order always produces
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src8.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Patch EditorActivity through the contents API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          DRY = os.environ.get("DRY") == "1"
+          TOKEN = os.environ.get("GH_TOKEN", "")
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Chat: a named order always produces, even when the desk only read a card"
+          ED = "android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          if DRY:
+              s = open(sys.argv[1], encoding="utf-8").read()
+          else:
+              s = base64.b64decode(api(ED)["content"]).decode("utf-8")
+
+          NEW = '''                java.util.List<ChatAgent.Call> work = new java.util.ArrayList<>();
+                          for (ChatAgent.Call c : result.getCalls()) {
+                              if (c.getName() != null && !"load_skill".equals(c.getName())) work.add(c);
+                          }
+                          boolean chainRan = false;
+                          if (work.isEmpty() && explicitOrder) {
+                              // The desk read a card and stopped: a named order still produces, so the chain
+                              // runs here instead of the chat promising work that never starts.
+                              String subject = order;
+                              if (chatState.topic != null && !chatState.topic.isEmpty()
+                                      && (order.split("\\\\s+").length < 4 || order.contains("اعملها")
+                                      || order.contains("اعمله") || order.contains("كمّلها"))) {
+                                  subject = chatState.topic;
+                              }
+                              work.add(new ChatAgent.Call("writer",
+                                      java.util.Collections.singletonMap("task", subject)));
+                              chainRan = true;
+                              android.util.Log.i("WorldNewsEditor",
+                                      "agent turn: order with no work call - the chain runs here");
+                          }
+                          line = readableReply(line, work.isEmpty());
+                          if (chainRan) line = "ماشي، بشتغل عليه دلوقتي.";'''
+
+          if "chainRan" in s:
+              print("already patched")
+          else:
+              a = '                line = readableReply(line, result.getCalls().isEmpty());'
+              if a not in s: sys.exit("anchor A missing")
+              s = s.replace(a, NEW, 1)
+              a2 = '                java.util.List<ChatAgent.Call> calls = result.getCalls();'
+              if a2 not in s: sys.exit("anchor B missing")
+              s = s.replace(a2, '                java.util.List<ChatAgent.Call> calls = work;', 1)
+              a3 = '                videoTurn = false;\n                for (ChatAgent.Call call : calls) {'
+              if a3 not in s: sys.exit("anchor C missing")
+              s = s.replace(a3, '                videoTurn = false;\n                if (chainRan && namesVideo(order)) videoTurn = true;\n                for (ChatAgent.Call call : calls) {', 1)
+              if DRY:
+                  open(sys.argv[2], "w", encoding="utf-8").write(s)
+                  print("dry ok, bytes", len(s))
+              else:
+                  for attempt in range(6):
+                      try:
+                          info = api(ED)
+                          api(ED, "PUT", {"message": MSG,
+                                          "content": base64.b64encode(s.encode("utf-8")).decode(),
+                                          "branch": BRANCH, "sha": info["sha"]})
+                          print("wrote", ED, "on attempt", attempt + 1)
+                          break
+                      except Exception as e:
+                          print("retry", e)
+                          time.sleep(4)
+                  else:
+                      sys.exit("could not write " + ED)
+          PYFIX
+
+      - name: Check what landed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.java
+          echo "chainRan: $(grep -c chainRan /tmp/check.java)"
+          grep -q 'the chain runs here' /tmp/check.java || { echo "::error::the chain fallback did not land"; exit 1; }
+          grep -q 'List<ChatAgent.Call> calls = work;' /tmp/check.java || { echo "::error::the call list was not rewired"; exit 1; }
+          grep -q 'if (chainRan && namesVideo(order)) videoTurn = true;' /tmp/check.java || { echo "::error::the video flag did not land"; exit 1; }
+          echo "all checks passed"
+
+      - name: Run the chat thread on the new build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run chat-thread6.yml --ref skills-auto
+          sleep 25
+          gh run list --workflow=chat-thread6.yml --limit 3 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
