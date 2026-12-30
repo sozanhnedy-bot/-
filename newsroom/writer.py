@@ -308,8 +308,26 @@ def call_model_json(client, model: str, prompt: str, *, temperature: float, max_
     raise error
 
 
+def blocked_hosts() -> set[str]:
+    """الدومينات المحجوبة من data/news_sources.json (قرار مسجّل بتاريخه)."""
+    try:
+        data = json.loads((common.ROOT / "data" / "news_sources.json").read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - القائمة مساعدة
+        return set()
+    return {str((entry or {}).get("domain") or "").strip().lower()
+            for entry in (data.get("blocked_domains") or []) if (entry or {}).get("domain")}
+
+
 def fetch_source_text(source: dict) -> tuple[str, dict]:
     url = str(source.get("url") or "")
+    # دومين محجوب بقرار (403 من عنوان داتا سنتر): مش بنضيّع ٥٠ ثانية على محاولتين
+    # فاشلتين، وبنمشي على الملخص اللي الرادار عنده. القياس: ٣٠ ديسمبر، ١٣ دومين.
+    host = host_of(url)
+    if host in blocked_hosts():
+        summary = str(source.get("summary") or "").strip()
+        print(f"[writer] {host} محجوب بقرار — بنكتب من الملخص", flush=True)
+        return summary[:5000], {"url": url, "plain": 0, "browser": None,
+                                "final": min(len(summary), 5000), "blocked": True}
     try:
         payload = common.http_get(url, timeout=25)
         markup = payload.decode("utf-8", "replace")

@@ -215,6 +215,30 @@ def all_trends() -> list[dict]:
     return unique
 
 
+def blocked_hosts() -> set[str]:
+    """الدومينات اللي بترجّع 403/401 من عنوان داتا سنتر — قرار مسجّل في data/news_sources.json.
+
+    القياس (٣٠ ديسمبر): ١٣ دومين بيرجّعوا 403 ثابت (منها alarabiya وmasrawy وalyaum
+    وmubasher)، وواحد بس منهم اتصلح لما جربنا UA متصفح، فالحجب على مستوى الـIP مش الـUA.
+    القاعدة: البند بيتحسب مغطّى لما مصدرين **يتقروا** يغطوه، والمحجوب مش تغطية.
+    """
+    try:
+        data = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - القائمة مساعدة، وفشل قراءتها ما يوقفش الرادار
+        return set()
+    hosts = set()
+    for entry in (data.get("blocked_domains") or []):
+        host = str((entry or {}).get("domain") or "").strip().lower()
+        if host:
+            hosts.add(host)
+    return hosts
+
+
+def unreadable_hosts(queue: dict) -> set[str]:
+    """كل المصادر اللي مش هتتقرا: المحجوبة بالقرار + اللي رجّعت فاضي مرات كفاية."""
+    return blocked_hosts() | common.thin_hosts(queue)
+
+
 def host_of(url: str) -> str:
     return urllib.parse.urlparse(str(url or "")).netloc.lower()
 
@@ -359,11 +383,13 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
             continue
         sources = trend_sources(trend, entries)
         # المواقع اللي بترجّع صفحة فاضية دايمًا بتتشال من المصادر بدل ما نحاول فيها كل مرة.
-        skip_hosts = common.thin_hosts(queue)
+        # التغطية بتتحسب على المصادر اللي بتتقرا: المحجوب (403) أو اللي بيرجّع فاضي
+        # مش تغطية. من غير كده البند يتحسب مغطّى مرتين وواحد منهم ما اتقراش أصلاً.
+        skip_hosts = unreadable_hosts(queue)
         if skip_hosts:
             kept = [source for source in sources if host_of(source["url"]) not in skip_hosts]
             if len(kept) != len(sources):
-                print(f"[radar] شيلنا {len(sources) - len(kept)} مصدر من مواقع بترجّع فاضي: "
+                print(f"[radar] شيلنا {len(sources) - len(kept)} مصدر مش مقروء (محجوب أو فاضي): "
                       f"{trend['title']}", flush=True)
             sources = kept
         urls = [source["url"] for source in sources]
