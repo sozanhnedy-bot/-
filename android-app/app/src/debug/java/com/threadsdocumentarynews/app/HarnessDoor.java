@@ -34,6 +34,7 @@ public final class HarnessDoor extends ContentProvider {
     private static final String ORDER_FILE = "harness-order.txt";
     private static final String CHAT_FILE = "harness-chat.txt";
     private static final String NARRATION_FILE = "harness-narration.txt";
+    private static final String TINYASR_FILE = "tinyasr-test.txt";
 
     private Handler handler;
     private EditorActivity screen;
@@ -97,6 +98,24 @@ public final class HarnessDoor extends ContentProvider {
         } catch (Throwable ignored) {
             return;
         }
+        // The recognizer gate: it runs the on-device model over whatever clips were pushed, and
+        // logs one line per clip, so the transcript is a log line and not an impression.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File flag = new File(external, TINYASR_FILE);
+                if (flag.isFile()) {
+                    flag.delete();
+                    final Context app = context;
+                    final File root = external;
+                    Thread worker = new Thread(() -> runTinyAsrProbe(app, root), "tinyasr-probe");
+                    worker.setDaemon(true);
+                    worker.start();
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
         // The narration gate first: it loads a track so the mute control has something to act on.
         try {
             File external = context.getExternalFilesDir(null);
@@ -157,6 +176,40 @@ public final class HarnessDoor extends ContentProvider {
         if (text.isEmpty()) return;
         android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
         target.runImageOrder(text);
+    }
+
+    /**
+     * The on-device recognizer over the pushed clips: one "tinyasr result:" line each, with the
+     * time it took, so the number in the report is read from the run and not estimated.
+     */
+    private static void runTinyAsrProbe(Context context, File root) {
+        android.util.Log.i("WorldNewsEditor", "tinyasr probe: starting");
+        long loadStarted = android.os.SystemClock.uptimeMillis();
+        boolean ok = TinyAsr.load(context);
+        long loadTook = android.os.SystemClock.uptimeMillis() - loadStarted;
+        android.util.Log.i("WorldNewsEditor", "tinyasr probe: load=" + ok + " in " + loadTook + "ms"
+                + " languages=" + TinyAsr.languages() + (ok ? "" : " error=" + TinyAsr.lastError()));
+        if (!ok) return;
+        File audio = new File(root, "tinyasr-audio");
+        File[] clips = audio.listFiles();
+        if (clips == null || clips.length == 0) {
+            android.util.Log.i("WorldNewsEditor", "tinyasr probe: no clips in " + audio.getAbsolutePath());
+            return;
+        }
+        java.util.Arrays.sort(clips);
+        for (File clip : clips) {
+            float[] pcm = AudioPcm.decode(clip);
+            if (pcm == null) {
+                android.util.Log.i("WorldNewsEditor", "tinyasr result: " + clip.getName() + " | undecodable | 0ms");
+                continue;
+            }
+            long started = android.os.SystemClock.uptimeMillis();
+            String text = TinyAsr.transcribe(pcm, "ar");
+            long took = android.os.SystemClock.uptimeMillis() - started;
+            android.util.Log.i("WorldNewsEditor", "tinyasr result: " + clip.getName() + " | "
+                    + (text == null ? "failed: " + TinyAsr.lastError() : text) + " | " + took + "ms");
+        }
+        android.util.Log.i("WorldNewsEditor", "tinyasr probe: done");
     }
 
     private static String readText(File file) {
