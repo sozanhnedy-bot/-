@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:47:44Z",
+  "updated_at": "2026-12-30T18:49:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10538,13 +10538,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T15:49:22Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 450 كلمة دون الوقوع في الحشو وتكر",
-      "request_id": "NR-20261230-0014"
-    },
-    {
       "at": "2026-12-30T15:49:23Z",
       "robot": "writer",
       "status": "step_failed",
@@ -11875,6 +11868,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T18:49:08Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
