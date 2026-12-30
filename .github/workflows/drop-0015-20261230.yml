@@ -1,0 +1,59 @@
+name: Drop 0015 (thin story, 30 Dec verdict)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: drop-0015
+  cancel-in-progress: false
+
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: ارمي 0015 نهائيًا
+        run: |
+          cat > /tmp/drop.py <<'PY'
+          import json, pathlib
+          from datetime import datetime, timezone
+          p = pathlib.Path('newsroom/queue.json')
+          q = json.loads(p.read_text(encoding='utf-8'))
+          reasons = {
+              'NR-20261230-0015': 'قرار المشغّل (٣٠ ديسمبر): الخبر رفيع — مصدرين ومادة مش كافية. جرّب ٥ محاولات: ٢٧٤ و٣٣٣ و٢٥٤ كلمة، وكل مرة قرب من الحد اتقال إنه بيكرر الأقسام. الحد ٤٠٠ مابينزلش لبند واحد. مش خبر يتكتب، والقرار نهائي.',
+          }
+          hit = 0
+          for it in q.get('items', []):
+              rid = it.get('request_id')
+              if rid in reasons:
+                  it['state'] = 'dropped_insufficient_sources'
+                  it['stage'] = 'done'
+                  it['next_attempt_at'] = None
+                  it['last_error_ar'] = reasons[rid]
+                  it['updated_at'] = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+                  it.setdefault('events', []).append({
+                      'at': it['updated_at'], 'robot': 'writer',
+                      'state': 'dropped_insufficient_sources', 'reason_ar': reasons[rid]})
+                  hit += 1
+          assert hit == 1, f'expected 1 item, patched {hit}'
+          q['updated_at'] = datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z')
+          p.write_text(json.dumps(q, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          print('patched', hit)
+          PY
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            python3 /tmp/drop.py
+            git add newsroom/queue.json
+            git commit -m "queue: رمي NR-20261230-0015 نهائيًا (خبر رفيع، قرار المشغّل)" || echo "nothing to commit"
+            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep 5
+          done
+          echo "push failed"; exit 1
