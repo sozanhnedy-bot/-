@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:33:53Z",
+  "updated_at": "2026-12-30T20:34:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10539,7 +10539,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2026-12-30T20:31:50Z",
       "events": [
@@ -10566,15 +10566,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T20:34:16Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 138 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 286 كلمة وأقل من الحد 450، فرجع للكاتب.",
-      "next_attempt_at": "2026-12-30T20:32:46Z",
+      "last_error_ar": "المقال 138 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-30T20:36:16Z",
       "publication": null,
       "request_id": "NR-20261230-0016",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -10615,66 +10621,19 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-30T20:33:53Z",
-      "started_at": "2026-12-30T20:33:53Z",
+      "updated_at": "2026-12-30T20:34:16Z",
+      "started_at": "2026-12-30T20:33:55Z",
       "gates": {
-        "length": 1
+        "length": 2
       },
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
+        "count": 2
       }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T17:02:47Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 6 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-30T17:02:50Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T17:16:21Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 13 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T17:16:30Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 0 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T17:16:35Z",
-      "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا تكفي لتوسيع المقال ليصل إلى 450 كلمة دون تكرار أو حشو غير مبر",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T17:24:26Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0015 (المرحلة writer).",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T17:24:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 12 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0015"
-    },
     {
       "at": "2026-12-30T17:24:52Z",
       "robot": "writer",
@@ -11943,6 +11902,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0016 (المرحلة writer).",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:01Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:11Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:15Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:15Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:15Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 137 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:16Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة لا توفر تفاصيل كافية للوصول إلى حد 450 كلمة دون خرق قاعدة منع ال",
+      "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T20:34:16Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0016 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
     }
   ]
