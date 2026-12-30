@@ -136,6 +136,11 @@ if [ "${TX:-0}" != "0" ]; then
   shot mute-0b-audio.png || true
 fi
 
+# The rows sit at the bottom of the panel: swipe the panel up so the control is fully on screen.
+adb shell input swipe 540 1700 540 1150 300 >/dev/null 2>&1 || true
+sleep 3
+dismiss_dialogs
+
 read -r CX CY <<< "$(find_center "كتم التعليق")"
 note "--- the mute control ---"
 if [ "${CX:-0}" = "0" ] || [ "${CY:-0}" = "0" ]; then
