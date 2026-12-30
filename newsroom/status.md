@@ -1,13 +1,13 @@
 آخر نشر: 2026-12-29T23:13+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 27 من 30 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-30T03:29:54Z
+آخر تحديث: 2026-12-30T03:37:14Z
 
-queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 7 · needs_review: 4
-اترمى لنقص مصادر: 7
+queued: 0 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insufficient_sources: 8 · needs_review: 4
+اترمى لنقص مصادر: 8
 محتاج مراجعة بشرية (رفض متكرر): 4
 إجمالي الشغلانات: 43 · منشورة: 30
 
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 0 · done: 30 · failed: 1 · dropped_insuff
 | NR-20261230-0003 | dropped_insufficient_sources | done | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد  |
 | NR-20261230-0004 | needs_review | writer | متى اذان الفجر (#1) | متى اذان الفجر | — | — | المقال 304 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
 | NR-20261230-0005 | needs_review | writer | خوليان كينيونيس (#1) | خوليان كينيونيس | — | — | المقال 335 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض ب |
-| NR-20261230-0006 | queued | writer | وكالة الأنباء السعودية (#1) | وكالة الأنباء السعودية | — | — | المقال 414 كلمة وأقل من الحد 450، فرجع للكاتب. |
+| NR-20261230-0006 | dropped_insufficient_sources | done | وكالة الأنباء السعودية (#1) | وكالة الأنباء السعودية | — | — | مصادر غير كافية للكتابة: المعلومات في نصوص المصادر غير كافية للوصول إل |
 
 ## محتاج مراجعة
 
