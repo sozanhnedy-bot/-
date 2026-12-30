@@ -25,6 +25,14 @@ object ChatAgent {
 
     private const val MODEL_NAME = "gemini-3.5-flash-lite"
 
+    /**
+     * The model this turn runs on. The harness sets it so two models can be measured on the same
+     * sentence in the same build; a normal run leaves it null and uses MODEL_NAME.
+     */
+    @Volatile
+    @JvmStatic
+    var modelOverride: String? = null
+
     /** One agent call: which agent, and what it was asked to do. */
     data class Call(val name: String, val args: Map<String, String>)
 
@@ -132,6 +140,7 @@ ${'$'}SKILLS
             val promptSkills = skillLines.length
             val promptState = state.length
             val promptOrder = order.length
+            android.util.Log.i("WorldNewsEditor", "desk model: " + (modelOverride ?: MODEL_NAME))
             android.util.Log.i("WorldNewsEditor", "desk prompt: total=" + promptTotal
                 + " house=" + promptHouse + " skills=" + promptSkills + " state=" + promptState
                 + " history=" + history.size + " order=" + promptOrder)
@@ -254,7 +263,8 @@ ${'$'}SKILLS
     fun agentPrompt(id: String): String = Agents.byId(id)?.prompt.orEmpty()
 
     private fun model() = Firebase.ai(backend = GenerativeBackend.googleAI())
-        .generativeModel(MODEL_NAME, tools = listOf(Tool.functionDeclarations(declarations())))
+        .generativeModel(modelOverride ?: MODEL_NAME,
+            tools = listOf(Tool.functionDeclarations(declarations())))
 
     private fun declarations(): List<FunctionDeclaration> {
         val list = ArrayList<FunctionDeclaration>()
