@@ -1177,6 +1177,44 @@ public final class EditorActivity extends Activity {
         libraryBody = savedBody;
     }
 
+    /**
+     * The panel's own geometry, logged after it has been laid out, so the next person reads numbers
+     * instead of measuring a screenshot. The section strip under the timeline fills libraryControls
+     * through showSection; the sheet with the close button is a different view and its numbers are
+     * not these.
+     */
+    private void logPanelLayout(String why) {
+        final android.view.View anchor = libraryControls != null ? libraryControls : libraryBody;
+        if (anchor == null) {
+            android.util.Log.i("WorldNewsEditor", "panel layout: no anchor (" + why + ")");
+            return;
+        }
+        anchor.postDelayed(() -> {
+            StringBuilder sb = new StringBuilder("panel layout: ").append(why)
+                    .append(" section=").append(currentSection)
+                    .append(" screenH=").append(screen == null ? -1 : screen.getHeight())
+                    .append(" navInset=").append(systemNavInset())
+                    .append(" toolsTop=").append(toolRowWrap == null ? -1 : toolRowWrap.getTop())
+                    .append(" toolsH=").append(toolRowWrap == null ? -1 : toolRowWrap.getHeight());
+            android.view.View v = anchor;
+            int depth = 0;
+            while (v != null && depth < 8) {
+                sb.append(" | ").append(depth).append(":").append(v.getClass().getSimpleName())
+                        .append(" top=").append(v.getTop()).append(" bottom=").append(v.getBottom())
+                        .append(" h=").append(v.getHeight());
+                if (v instanceof android.widget.ScrollView) {
+                    android.widget.ScrollView sv = (android.widget.ScrollView) v;
+                    sb.append(" scrollY=").append(sv.getScrollY());
+                    if (sv.getChildCount() > 0) sb.append(" contentH=").append(sv.getChildAt(0).getHeight());
+                }
+                if (!(v.getParent() instanceof android.view.View)) break;
+                v = (android.view.View) v.getParent();
+                depth++;
+            }
+            android.util.Log.i("WorldNewsEditor", sb.toString());
+        }, 800L);
+    }
+
     private void openSheet(String section) {
         if (sheetBody == null || sheetScrim == null) return;
         sheetBody.removeAllViews();
@@ -1586,6 +1624,7 @@ public final class EditorActivity extends Activity {
         // harness can read instead of an impression.
         android.util.Log.i("WorldNewsEditor", "sheet opened: " + section + " at "
                 + android.os.SystemClock.uptimeMillis());
+        logPanelLayout("open");
         currentSection = section;
         libraryControls.removeAllViews();
         libraryBody.setText("");
