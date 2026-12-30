@@ -10183,13 +10183,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T10:49:38Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0009 في 21 ثانية (كود 1).",
-      "request_id": "NR-20261230-0009"
-    },
-    {
       "at": "2026-12-30T10:49:44Z",
       "robot": "coordinator",
       "status": "restart",
@@ -11498,6 +11491,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-30T15:49:30Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
