@@ -61,6 +61,23 @@ if __name__ == "__main__":
 
 
 class RemoteQueueGuardTests(unittest.TestCase):
-    def test_no_remote_copy_means_no_block(self):
-        # في تستات أو بيئة من غير ريموت، الدالة بترجع "" والقفل ما بيشتغلش.
-        self.assertIn(common._remote_queue_updated_at(), ("", ) or ("",))
+    def test_a_newer_remote_copy_blocks_the_push(self):
+        # الريموت اتغيّر عن اللي بدأت منه، ومش هو اللي أنا كتبته = حد سبقني.
+        self.assertTrue(common.queue_moved_on_remote("2026-12-30T16:00:00Z",
+                                                     "2026-12-30T16:30:00Z",
+                                                     "2026-12-30T16:10:00Z"))
+
+    def test_an_unchanged_remote_does_not_block(self):
+        self.assertFalse(common.queue_moved_on_remote("2026-12-30T16:00:00Z",
+                                                      "2026-12-30T16:00:00Z",
+                                                      "2026-12-30T16:10:00Z"))
+
+    def test_my_own_push_is_not_a_conflict(self):
+        # بعد دفعي أنا، الريموت بقى نسختي — مش تعارض.
+        self.assertFalse(common.queue_moved_on_remote("2026-12-30T16:00:00Z",
+                                                      "2026-12-30T16:10:00Z",
+                                                      "2026-12-30T16:10:00Z"))
+
+    def test_no_remote_or_no_baseline_means_no_block(self):
+        self.assertFalse(common.queue_moved_on_remote("", "2026-12-30T16:30:00Z", "x"))
+        self.assertFalse(common.queue_moved_on_remote("2026-12-30T16:00:00Z", "", "x"))

@@ -552,6 +552,11 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
 # ----------------------------------------------------------------------------
 # Git: الطابور ملف في الريبو، فالتغيير يتدفع بعد كل خطوة
 # ----------------------------------------------------------------------------
+def queue_moved_on_remote(baseline: str, remote: str, current: str) -> bool:
+    """قرار الدفع: هل الريموت اتغيّر عن اللي بدأت منه؟ (دالة نقية عشان تتست)."""
+    return bool(baseline and remote and remote != baseline and remote != current)
+
+
 def _remote_queue_updated_at() -> str:
     """نسخة الطابور على origin/main — للمقارنة قبل الدفع."""
     try:
@@ -590,7 +595,7 @@ def git_commit(paths: list[str], message: str) -> bool:
     subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=str(ROOT), check=False)
     baseline = _QUEUE_BASELINE.get(str(QUEUE_PATH))
     remote = _remote_queue_updated_at()
-    if baseline and remote and remote != baseline and remote != _QUEUE_STAMP.get(str(QUEUE_PATH)):
+    if queue_moved_on_remote(baseline or "", remote, _QUEUE_STAMP.get(str(QUEUE_PATH)) or ""):
         raise Fatal(
             "الطابور على origin/main اتغيّر بعد ما بدأت (" + baseline + " → " + remote +
             "): الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة.")
