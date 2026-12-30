@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:08:21Z",
+  "updated_at": "2026-12-30T07:09:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7854,14 +7854,14 @@
     {
       "request_id": "NR-20261230-0001",
       "created_at": "2026-12-30T00:51:13Z",
-      "updated_at": "2026-12-30T07:08:21Z",
-      "state": "running",
+      "updated_at": "2026-12-30T07:09:01Z",
+      "state": "needs_review",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2026-12-30T07:08:17Z",
-      "last_error_ar": "المقال 342 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "المقال 434 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية.",
       "topic": {
         "title": "بوسي",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283302",
@@ -8017,13 +8017,19 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T07:09:01Z",
+          "robot": "writer",
+          "state": "needs_review",
+          "reason_ar": "المقال 434 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
         }
       ],
-      "started_at": "2026-12-30T07:08:21Z",
+      "started_at": "2026-12-30T07:08:22Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
+        "count": 2
       }
     },
     {
@@ -9004,54 +9010,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T01:43:34Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T01:51:36Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T01:51:37Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20261230-0002"
-    },
-    {
-      "at": "2026-12-30T01:59:31Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261230-0003: الرادار طلب خبرًا من ترند «hull city vs leeds united f.c. standings» (ترتيب 4 في google_trends_sa، ظهر 2026-12-29T21:50:00Z) من 3 مصادر.",
-      "request_id": "NR-20261230-0003"
-    },
-    {
-      "at": "2026-12-30T01:59:34Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0003 (المرحلة writer).",
-      "request_id": "NR-20261230-0003"
-    },
-    {
-      "at": "2026-12-30T01:59:38Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.reutersconnect.com: جلب 0 حرف ← متصفح 0 حرف (النهاية 60)",
-      "request_id": "NR-20261230-0003"
-    },
-    {
-      "at": "2026-12-30T01:59:42Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 9 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0003"
-    },
     {
       "at": "2026-12-30T01:59:44Z",
       "robot": "writer",
@@ -10369,6 +10327,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0001 (المرحلة writer).",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:08:31Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:08:51Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده، قراءة غرفة الأخبار",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:09:00Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:09:00Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:09:00Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "المقال 0 كلمة والمطلوب 522 — محاولة تمديد واحدة من ورقة الحقائق.",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:09:01Z",
+      "robot": "writer",
+      "status": "extend_failed",
+      "reason_ar": "التمديد ما نفعش: الموديل رجّع insufficient: الحقائق المتاحة محدودة للغاية ولا تكفي للوصول إلى 550 كلمة بدون تكرار الحشو أو م",
+      "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T07:09:01Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0001 في 38 ثانية (كود 1).",
       "request_id": "NR-20261230-0001"
     }
   ]
