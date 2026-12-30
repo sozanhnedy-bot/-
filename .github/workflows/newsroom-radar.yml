@@ -13,8 +13,10 @@ permissions:
   contents: write
   actions: write
 
+# مجموعة خاصة بالرادار: لما شارك مجموعة المنسّق، كل جولة منسّق (كل ٢٠ دقيقة من الـheartbeat)
+# كانت بتلغي تشغيل الرادار المستنّي — ٣٠ ديسمبر: تشغيلان يدويان اتلغوا قبل ما يبدأوا.
 concurrency:
-  group: newsroom
+  group: newsroom-radar
   cancel-in-progress: false
 
 jobs:
@@ -30,8 +32,8 @@ jobs:
         with:
           ref: main
           persist-credentials: true
-        # خطوة السحب بتعلّق أحيانًا على GitHub؛ بعد ٥ دقايق تتقفل بدل ما تقفل الغرفة كلها
-        timeout-minutes: 5
+        # خطوة السحب بتعلّق أحيانًا على GitHub؛ بعد ١٠ دقايق تتقفل بدل ما تقفل الغرفة كلها
+        timeout-minutes: 10
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
