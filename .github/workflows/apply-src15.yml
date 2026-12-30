@@ -1,0 +1,83 @@
+name: Illustrator first
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - '.github/workflows/apply-src15.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Drop the archive flag and run the chat thread
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PYFIX'
+          import os, sys, json, time, base64, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = "sozanhnedy-bot/-"
+          BRANCH = "skills-auto"
+          MSG = "Harness: the illustrator is the picture source again"
+          SH = ".github/scripts/capture_chat_thread.sh"
+
+          def api(path, method="GET", payload=None):
+              url = "https://api.github.com/repos/%s/contents/%s" % (REPO, path)
+              if method == "GET":
+                  url += "?ref=" + BRANCH
+              req = urllib.request.Request(url, method=method)
+              req.add_header("Authorization", "Bearer " + TOKEN)
+              req.add_header("Accept", "application/vnd.github+json")
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  req.add_header("Content-Type", "application/json")
+              with urllib.request.urlopen(req, data=data, timeout=90) as r:
+                  return json.loads(r.read().decode())
+
+          t = base64.b64decode(api(SH)["content"]).decode("utf-8")
+          if "harness-archive.txt" not in t:
+              print("already clean")
+          else:
+              kept = []
+              for line in t.split("\n"):
+                  if "harness-archive.txt" in line:
+                      continue
+                  if line.strip() == "printf 1 > /tmp/one.txt":
+                      continue
+                  if line.startswith("# The video order runs against the archive on purpose"):
+                      continue
+                  if line.startswith("# accepted and refused titles, and the corner gate are proved"):
+                      continue
+                  kept.append(line)
+              t = "\n".join(kept)
+              content = base64.b64encode(t.encode("utf-8")).decode()
+              for attempt in range(6):
+                  try:
+                      info = api(SH)
+                      api(SH, "PUT", {"message": MSG, "content": content, "branch": BRANCH, "sha": info["sha"]})
+                      print("wrote", SH, "on attempt", attempt + 1)
+                      break
+                  except Exception as e:
+                      print("retry", e)
+                      time.sleep(4)
+              else:
+                  sys.exit("could not write " + SH)
+          print("done")
+          PYFIX
+          REPO=sozanhnedy-bot/-
+          BRANCH=skills-auto
+          gh api "repos/$REPO/contents/.github/scripts/capture_chat_thread.sh?ref=$BRANCH" --jq '.content' | base64 -d > /tmp/check.sh
+          if grep -q 'harness-archive.txt' /tmp/check.sh; then echo "::error::the archive flag is still pushed"; exit 1; fi
+          grep -q 'archive picture accepted' /tmp/check.sh || { echo "::error::the titles are not printed"; exit 1; }
+          gh workflow run chat-thread6.yml --ref skills-auto -R sozanhnedy-bot/-
+          sleep 25
+          gh run list -R sozanhnedy-bot/- --workflow=chat-thread6.yml --limit 2 --json databaseId,headSha,status,createdAt --jq '.[] | "\(.databaseId) \(.headSha[0:7]) \(.status) \(.createdAt)"'
