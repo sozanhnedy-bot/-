@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T07:43:04Z",
+  "updated_at": "2026-12-30T07:43:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9265,13 +9265,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T03:27:42Z",
-      "robot": "writer",
-      "status": "section_failed",
-      "reason_ar": "قسم «ليه يهمك» ما اتكتبش: الحقائق مش كفاية لل قسم أو طلع حشو.",
-      "request_id": "NR-20261230-0006"
-    },
-    {
       "at": "2026-12-30T03:27:54Z",
       "robot": "writer",
       "status": "extend_try",
@@ -10647,6 +10640,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261230-0008 على البلوجر.",
+      "request_id": "NR-20261230-0008"
+    },
+    {
+      "at": "2026-12-30T07:43:07Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261230-0008 في 3 ثانية (كود 0).",
       "request_id": "NR-20261230-0008"
     }
   ]
