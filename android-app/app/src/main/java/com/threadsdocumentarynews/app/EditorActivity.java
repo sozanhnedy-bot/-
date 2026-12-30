@@ -7502,8 +7502,13 @@ public final class EditorActivity extends Activity {
                     // pictures), so the stock library answers next, with the scene's own words as
                     // the query and its credit line kept on the clip.
                     String sceneWords = i < archiveQueries.size() ? archiveQueries.get(i) : "";
-                    String query = subjectEnglish.isEmpty() ? sceneStockQuery(scenes.get(i), culturalOrder)
-                            : (subjectEnglish + (sceneWords.isEmpty() ? "" : " " + sceneWords));
+                    // The archive is searched with the scene's own words: a poetic English subject
+                    // ("Underwater magic") matches nothing in a captions index, while the subject
+                    // stays the filter that refuses a picture whose title is about something else.
+                    String query = sceneWords.isEmpty()
+                            ? (subjectEnglish.isEmpty()
+                                    ? sceneStockQuery(scenes.get(i), culturalOrder) : subjectEnglish)
+                            : sceneWords;
                     // Wikimedia Commons first: a documentary needs a real archive picture with a
                     // licence, and the stock library kept returning pictures that did not match.
                     // Only a licensed archive picture is used. The stock library kept returning
