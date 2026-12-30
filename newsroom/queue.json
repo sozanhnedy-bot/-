@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T01:39:21Z",
+  "updated_at": "2026-12-30T01:39:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -7967,23 +7967,68 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 2
       }
+    },
+    {
+      "request_id": "NR-20261230-0002",
+      "created_at": "2026-12-30T01:39:26Z",
+      "updated_at": "2026-12-30T01:39:26Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "بيزيرا",
+        "primary_url": "https://www.filgoal.com/articles/545214",
+        "primary_source": "FilGoal",
+        "category": "arab",
+        "published_at": "2026-12-29T21:20:00Z",
+        "sources": [
+          {
+            "name": "FilGoal",
+            "url": "https://www.filgoal.com/articles/545214",
+            "summary": "مصدر من الأهلي يكشف لـ في الجول حقيقة التقدم بعرض لضم بيزيرا",
+            "published_at": "2026-12-29T21:20:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%8A%D8%AA%D8%AD%D8%B1%D9%83-%D9%84%D8%B6%D9%85-%D8%AE%D9%88%D8%A7%D9%86-%D8%A8%D9%8A%D8%B2%D9%8A%D8%B1%D8%A7-%D9%85%D9%86-%D8%B4%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%81%D9%8A-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1/7673674",
+            "summary": "الأهلي يتحرك لضم خوان بيزيرا من شباب الأهلي في يناير",
+            "published_at": "2026-12-29T21:20:00Z"
+          },
+          {
+            "name": "Kooora",
+            "url": "https://www.kooora.com/%D9%83%D8%B1%D8%A9-%D9%82%D8%AF%D9%85/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A8%D8%B9%D8%AF-%D8%AA%D9%85%D8%B1%D8%AF%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B2%D9%85%D8%A7%D9%84%D9%83--%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%95%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A-%D8%A7%D9%84%D8%A7%D9%94%D9%87%D9%84%D9%8A-%D9%8A%D8%B7%D9%84%D8%A8-%D8%B6%D9%85-%D8%AE%D9%88%D8%A7%D9%86-%D8%A8%D9%8A%D8%B2%D9%8A%D8%B1%D8%A7/blt07ad4d8ce1330293",
+            "summary": "بعد تمرده على الزمالك.. تقرير إماراتي: الأهلي يطلب ضم خوان بيزيرا",
+            "published_at": "2026-12-29T21:20:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "بيزيرا",
+          "rank": 6,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2026-12-29T21:20:00Z"
+        },
+        "picked_at": "2026-12-30T01:39:26Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-30T01:39:26Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «بيزيرا» (ترتيب 6 في google_trends_eg، ظهر 2026-12-29T21:20:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T16:47:51Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261229-0005"
-    },
-    {
-      "at": "2026-12-29T16:50:02Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "27 كلمة مش في القاموس ولا في المصادر (مسموحة): لاحتضان، كروية، فريقي، متسلحا، جعبته، مباراته",
-      "request_id": "NR-20261229-0005"
-    },
     {
       "at": "2026-12-29T17:01:59Z",
       "robot": "writer",
@@ -9303,6 +9348,19 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0001 في 10 ثانية (كود 1).",
       "request_id": "NR-20261230-0001"
+    },
+    {
+      "at": "2026-12-30T01:39:23Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-30T01:39:26Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261230-0002: الرادار طلب خبرًا من ترند «بيزيرا» (ترتيب 6 في google_trends_eg، ظهر 2026-12-29T21:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261230-0002"
     }
   ]
 }
