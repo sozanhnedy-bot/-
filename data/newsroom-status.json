@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-30T07:11:50Z",
+  "generated_at": "2026-12-30T07:43:08Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0001 needs_review: المقال 434 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة ب · 4 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0001 needs_review: المقال 434 كلمة وأقل من الحد 450، فرجع للكاتب. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة ب · NR-20261230-0004 needs_review: المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراج · NR-20261230-0005 blocked: المقال 401 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول  · 4 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-30T06:11:23+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_481.html",
-    "request_id": "NR-20261230-0002",
-    "title": "الأهلي المصري ينفي مفاوضات التعاقد مع البرازيلي جوان بيزيرا"
+    "published_at": "2026-12-30T09:43:03+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html",
+    "request_id": "NR-20261230-0008",
+    "title": "الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان"
   },
-  "images_ours": 27,
-  "published_total": 31,
+  "images_ours": 28,
+  "published_total": 32,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 9,
   "counts": {
-    "queued": 3,
+    "queued": 0,
     "running": 0,
-    "blocked": 0,
-    "done": 31,
+    "blocked": 1,
+    "done": 32,
     "failed": 1,
     "dropped_insufficient_sources": 9,
-    "needs_review": 1
+    "needs_review": 2
   },
   "items": [
     {
@@ -730,7 +730,7 @@
     },
     {
       "request_id": "NR-20261230-0004",
-      "state": "queued",
+      "state": "needs_review",
       "stage": "writer",
       "title": "متى اذان الفجر",
       "trend": {
@@ -744,12 +744,12 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر."
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — اترفض مرتين ورا بعض بنفس السبب في writer، فخرج من السكة ومحتاج مراجعة بشرية."
     },
     {
       "request_id": "NR-20261230-0005",
-      "state": "queued",
-      "stage": "editor",
+      "state": "blocked",
+      "stage": "writer",
       "title": "نادي القادسية السعودي يعلن وفاة زوجة المهاجم خوليان كينيونيس",
       "trend": {
         "title": "خوليان كينيونيس",
@@ -762,7 +762,7 @@
       "url": null,
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 401 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20261230-0006",
@@ -802,9 +802,9 @@
     },
     {
       "request_id": "NR-20261230-0008",
-      "state": "queued",
-      "stage": "writer",
-      "title": "دفاع مدني",
+      "state": "done",
+      "stage": "done",
+      "title": "الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان",
       "trend": {
         "title": "دفاع مدني",
         "rank": 1,
@@ -813,10 +813,10 @@
         "traffic": "200+",
         "appeared_at": "2026-12-30T05:40:00Z"
       },
-      "url": null,
-      "image_ours": false,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html",
+      "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 449 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": null
     }
   ]
 }
