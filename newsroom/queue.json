@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T08:39:41Z",
+  "updated_at": "2026-12-30T08:41:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8521,14 +8521,14 @@
     {
       "request_id": "NR-20261230-0005",
       "created_at": "2026-12-30T02:42:56Z",
-      "updated_at": "2026-12-30T08:39:41Z",
-      "state": "running",
+      "updated_at": "2026-12-30T08:41:28Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
-      "next_attempt_at": "2026-12-30T07:51:30Z",
-      "last_error_ar": "المقال 401 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-30T14:41:28Z",
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "خوليان كينيونيس",
         "primary_url": "https://www.alarabiya.net/sport/2026/12/29/%D9%85%D8%A7-%D8%B3%D8%A8%D8%A8-%D9%88%D9%81%D8%A7%D8%A9-%D8%A7%D9%86%D8%A7-%D8%BA%D8%A7%D8%A8%D8%B1%D9%8A%D9%8A%D9%84%D8%A7-%D8%AA%D8%B3%D8%B1%D9%8A%D8%A8-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D9%8A%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D8%AE%D9%8A%D8%B1%D8%A9-%D9%84%D8%B2%D9%88%D8%AC%D8%A9-%D9%83%D9%8A%D9%86%D9%8A%D9%88%D9%86%D9%8A%D8%B3",
@@ -8720,12 +8720,18 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T08:41:28Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-30T08:39:41Z",
+      "started_at": "2026-12-30T08:39:44Z",
       "rejection": {
         "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "signature": "المقال اقل من اربع فقرات فالمقال اترفض قبل النشر",
         "count": 1
       }
     },
@@ -9270,45 +9276,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T03:27:55Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0006 في 36 ثانية (كود 1).",
-      "request_id": "NR-20261230-0006"
-    },
-    {
-      "at": "2026-12-30T03:27:59Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-30T03:28:02Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T03:29:56Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T03:36:34Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0006 (المرحلة writer).",
-      "request_id": "NR-20261230-0006"
-    },
-    {
-      "at": "2026-12-30T03:36:40Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.spa.gov.sa: جلب 54 حرف ← متصفح 54 حرف (النهاية 109)، www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 414)",
-      "request_id": "NR-20261230-0006"
-    },
     {
       "at": "2026-12-30T03:36:46Z",
       "robot": "writer",
@@ -10652,6 +10619,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0005 (المرحلة writer).",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:40:11Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 417)، www.youm7.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:40:26Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:41:20Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:41:28Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 6 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:41:28Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0005"
+    },
+    {
+      "at": "2026-12-30T08:41:29Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0005 في 105 ثانية (كود 1).",
       "request_id": "NR-20261230-0005"
     }
   ]
