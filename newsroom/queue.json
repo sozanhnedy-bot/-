@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:34:21Z",
+  "updated_at": "2026-12-30T20:55:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10075,14 +10075,12 @@
     {
       "request_id": "NR-20261230-0013",
       "created_at": "2026-12-30T15:23:46Z",
-      "updated_at": "2026-12-30T18:07:32Z",
-      "state": "blocked",
+      "updated_at": "2026-12-30T20:55:56Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
-      "next_attempt_at": "2026-12-31T00:07:32Z",
-      "last_error_ar": "المقال 336 كلمة وأقل من الحد 400، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "مصطفى مدبولي",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%84-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%89-%D9%86%D9%82%D9%84%D8%A9-%D9%86%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%A3%D8%B3%D9%84%D9%88%D8%A8-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%84%D9%85%D9%88%D8%A7%D8%B5%D9%84%D8%A9/7674173",
@@ -10204,29 +10202,27 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "المقال 336 كلمة وأقل من الحد 400، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-30T20:55:56Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "أُعيد للطابور بأمر المشغّل: البند اتقفل على بوابة تنسيق (أعداد/فقرات) قبل ما إصلاح البوابات ينزل."
         }
       ],
       "started_at": "2026-12-30T18:06:49Z",
-      "rejection": {
-        "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 3
-      },
-      "gates": {
-        "length": 3
-      }
+      "rejection": null,
+      "gates": {}
     },
     {
       "request_id": "NR-20261230-0014",
       "created_at": "2026-12-30T15:48:36Z",
-      "updated_at": "2026-12-30T18:11:48Z",
-      "state": "blocked",
+      "updated_at": "2026-12-30T20:55:56Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {
-        "writer": 3
-      },
-      "next_attempt_at": "2026-12-31T00:11:48Z",
-      "last_error_ar": "المقال 308 كلمة وأقل من الحد 400، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
       "topic": {
         "title": "نقابة الموسيقيين",
         "primary_url": "https://www.okaz.com.sa/culture/art/2283514",
@@ -10348,17 +10344,17 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "المقال 308 كلمة وأقل من الحد 400، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-30T20:55:56Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "أُعيد للطابور بأمر المشغّل: البند اتقفل على بوابة تنسيق (أعداد/فقرات) قبل ما إصلاح البوابات ينزل."
         }
       ],
       "started_at": "2026-12-30T18:10:48Z",
-      "rejection": {
-        "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 3
-      },
-      "gates": {
-        "length": 3
-      }
+      "rejection": null,
+      "gates": {}
     },
     {
       "request_id": "NR-20261230-0015",
