@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T03:36:34Z",
+  "updated_at": "2026-12-30T03:37:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20,7 +20,7 @@
       "www.evertonfc.com": 1,
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 2,
-      "www.spa.gov.sa": 2
+      "www.spa.gov.sa": 3
     }
   },
   "items": [
@@ -8350,14 +8350,14 @@
     {
       "request_id": "NR-20261230-0006",
       "created_at": "2026-12-30T03:24:38Z",
-      "updated_at": "2026-12-30T03:36:34Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2026-12-30T03:37:11Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {
         "writer": 2
       },
-      "next_attempt_at": "2026-12-30T03:29:55Z",
-      "last_error_ar": "المقال 414 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
+      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات في نصوص المصادر غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (450 كلمة)، حيث اقتصرت على تفاصيل محدودة لجلسة مجلس الوزراء السعودي دون تفاصيل كافية للتوسع. — الخبر اترمى، ومفيش كتابة من ملخص.",
       "topic": {
         "title": "وكالة الأنباء السعودية",
         "primary_url": "https://www.okaz.com.sa/local/na/2283275",
@@ -8435,9 +8435,15 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-30T03:37:11Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مصادر غير كافية للكتابة: المعلومات في نصوص المصادر غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (450 كلمة)، حيث اقتصرت على تفاصيل محدودة لجلسة مجلس الوزراء السعودي دون تفاصيل كافية للتوسع. — الخبر اترمى، ومفيش كتابة من ملخص."
         }
       ],
-      "started_at": "2026-12-30T03:36:34Z",
+      "started_at": "2026-12-30T03:36:36Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -8446,37 +8452,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T20:56:06Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 8 دقيقة."
-    },
-    {
-      "at": "2026-12-29T20:56:12Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-29T21:05:47Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
-      "at": "2026-12-29T21:05:49Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261229-0009: الرادار طلب خبرًا من ترند «مطار القاهرة الدولي» (ترتيب 2 في google_trends_eg، ظهر 2026-12-29T20:10:00Z) من 2 مصادر.",
-      "request_id": "NR-20261229-0009"
-    },
-    {
-      "at": "2026-12-29T21:05:52Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
-    },
     {
       "at": "2026-12-29T21:05:54Z",
       "robot": "writer",
@@ -9780,6 +9755,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0006 (المرحلة writer).",
+      "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:36:40Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.spa.gov.sa: جلب 54 حرف ← متصفح 54 حرف (النهاية 109)، www.alarabiya.net: جلب 0 حرف ← متصفح 347 حرف (النهاية 414)",
+      "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:36:46Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 22 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:36:57Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:37:00Z",
+      "robot": "writer",
+      "status": "section_failed",
+      "reason_ar": "قسم «الخلفية» ما اتكتبش: الحقائق مش كفاية لل قسم أو طلع حشو.",
+      "request_id": "NR-20261230-0006"
+    },
+    {
+      "at": "2026-12-30T03:37:05Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
       "request_id": "NR-20261230-0006"
     }
   ]
