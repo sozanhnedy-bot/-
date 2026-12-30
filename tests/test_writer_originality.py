@@ -41,7 +41,7 @@ FACTS = {
 
 def article_payload(extra_sentence=""):
     body = "".join(f'<h2 dir="rtl">{heading}</h2>' for heading in writer.REQUIRED_HEADINGS)
-    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(10))
+    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(13))
     if extra_sentence:
         body += f'<p dir="rtl">{extra_sentence}</p>'
     return {"title": "عنوان تجريبي طويل بما يكفي للفحص", "labels": ["عالم"],
@@ -68,7 +68,7 @@ class WriterOriginalityTests(unittest.TestCase):
         queue = {"items": [item], "policy": {}}
         script = Script(replies)
         with mock.patch.object(writer, "build_sources_block",
-                               lambda src, rid="": ("[المصدر 1] النص:\n" + SOURCE_TEXT + "\n" + ("حشو " * 200), [], [])), \
+                               lambda src, rid="": ("[المصدر 1] النص:\n" + SOURCE_TEXT + "\n" + ("حشو " * 500), [], [])), \
              mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
              mock.patch.object(common, "ai_text", script), \
              mock.patch.object(common, "save_queue", lambda q: None), \

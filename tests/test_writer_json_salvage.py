@@ -27,9 +27,17 @@ FACTS = {"facts": ["النيابة أحالت المتهمين إلى المحا
 GARBAGE = "عذراً، لا أستطيع كتابة هذا المقال الآن."
 
 
+def filler(index: int) -> str:
+    """نص متنوع (٣٠ كلمة) مش حشو مكرر: حارس الحشو في الكاتب بيمنع تكرار نفس الجملة."""
+    words = []
+    for number in range(6):
+        words += [f"تفصيل{index}{number}", "عن", "الخبر", "ومعلومة", "إضافية"]
+    return " ".join(words)
+
+
 def article_json():
     body = "".join(f'<h2 dir="rtl">{heading}</h2>' for heading in writer.REQUIRED_HEADINGS)
-    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(10))
+    body += "".join(f'<p dir="rtl">{filler(index)}</p>' for index in range(16))
     return json.dumps({"title": "عنوان تجريبي طويل بما يكفي للفحص", "labels": ["عالم"],
                        "html": body, "text": "نص", "sources": SOURCES}, ensure_ascii=False)
 
@@ -38,7 +46,8 @@ def markdown_article():
     lines = ["# عنوان تجريبي طويل بما يكفي للفحص"]
     for heading in writer.REQUIRED_HEADINGS:
         lines += ["", f"## {heading}", ""]
-        lines += ["كلمة " * 40, "", "كلمة " * 40, ""]
+        for _ in range(4):
+            lines += [filler(len(lines)), ""]
     return "\n".join(lines)
 
 
@@ -60,7 +69,7 @@ class JsonSalvageTests(unittest.TestCase):
         queue = {"items": [item], "policy": {}}
         script = Script(replies)
         with mock.patch.object(writer, "build_sources_block",
-                               lambda src, rid="": ("[المصدر 1] النص:\n" + ("حشو " * 300), [], [])), \
+                               lambda src, rid="": ("[المصدر 1] النص:\n" + ("حشو " * 500), [], [])), \
              mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
              mock.patch.object(common, "ai_text", script), \
              mock.patch.object(common, "save_queue", lambda q: None), \

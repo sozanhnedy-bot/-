@@ -10,7 +10,7 @@ from newsroom import common, writer
 
 def payload(headings):
     body = "".join(f'<h2 dir="rtl">{h}</h2>' for h in headings)
-    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(12))
+    body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(13))
     html = body
     return {"title": "عنوان تجريبي طويل بما يكفي للفحص", "labels": ["تقارير"],
             "html": html, "text": "نص",

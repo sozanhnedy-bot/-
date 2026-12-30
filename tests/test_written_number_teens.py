@@ -53,6 +53,14 @@ class WrittenNumberTeensTests(unittest.TestCase):
             editor.check_written_numbers(item, sources)
 
 
+def filler(index: int) -> str:
+    """نص متنوع (٣٠ كلمة) مش حشو مكرر: حارس الحشو في الكاتب بيمنع تكرار نفس الجملة."""
+    words = []
+    for number in range(6):
+        words += [f"تفصيل{index}{number}", "عن", "الخبر", "ومعلومة", "إضافية"]
+    return " ".join(words)
+
+
 class WriterDigitsTests(unittest.TestCase):
     def test_allowed_numbers_become_digits(self):
         html = "<p>تضم ثمانية عشر متهماً وستة أشخاص و14 آخرين، وفي الدائرة الرابعة</p>"
@@ -69,7 +77,7 @@ class WriterDigitsTests(unittest.TestCase):
     def test_handler_writes_digits_not_words(self):
         body = ("<h2 dir=\"rtl\">الحقائق</h2><p dir=\"rtl\">وحسب القرار، سيُحاكم ثمانية عشر "
                 "متهماً، بينما حُدد السابع من فبراير موعداً للجلسة القادمة.</p>")
-        body += "".join('<p dir="rtl">' + ("كلمة " * 40) + "</p>" for _ in range(10))
+        body += "".join(f'<p dir="rtl">{filler(index)}</p>' for index in range(16))
         body += "".join(f'<h2 dir="rtl">{heading}</h2>' for heading in writer.REQUIRED_HEADINGS)
         payload = {"title": "عنوان تجريبي طويل بما يكفي للفحص", "labels": ["سياسة"],
                    "html": body, "text": "نص", "sources": SOURCES}
@@ -79,7 +87,7 @@ class WriterDigitsTests(unittest.TestCase):
         queue = {"items": [item], "policy": {}}
         replies = [json.dumps(FACTS, ensure_ascii=False), json.dumps(payload, ensure_ascii=False)]
         with mock.patch.object(writer, "build_sources_block",
-                               lambda src, rid="": ("[المصدر 1] " + SOURCE_TEXT + " " + ("حشو " * 200), [], [])), \
+                               lambda src, rid="": ("[المصدر 1] " + SOURCE_TEXT + " " + ("حشو " * 500), [], [])), \
              mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
              mock.patch.object(common, "ai_text", lambda *a, **k: replies.pop(0)), \
              mock.patch.object(common, "save_queue", lambda q: None), \

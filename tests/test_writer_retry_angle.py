@@ -27,7 +27,7 @@ class RetryAngleTests(unittest.TestCase):
             return '{"insufficient": true, "reason": "اختبار"}'
 
         with mock.patch.object(writer, "build_sources_block",
-                               lambda src, rid="": ("نص " * 400, [], [])), \
+                               lambda src, rid="": ("نص " * 500, [], [])), \
              mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
              mock.patch.object(common, "ai_text", fake_ai), \
              mock.patch.object(common, "save_queue", lambda q: None), \
