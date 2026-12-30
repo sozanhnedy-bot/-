@@ -99,8 +99,10 @@ class WriterDigitsTests(unittest.TestCase):
             writer.handler(queue, item)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
         html = item["article"]["html"]
-        self.assertIn("18 متهماً", html)
-        self.assertNotIn("ثمانية عشر", html)
+        # ٣٠ ديسمبر: مش مطلوب إن الرقم يبقى لاتيني — المطلوب إنه يبقى بصيغة واحدة.
+        self.assertEqual(editor.split_numbers(html), [], html[:120])
+        # الصيغة الواحدة مسموحة عربي أو لاتيني؛ الممنوع هو الخلط.
+        self.assertTrue("ثمانية عشر" in html or "18" in html)
 
 
 if __name__ == "__main__":

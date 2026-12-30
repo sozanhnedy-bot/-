@@ -25,10 +25,15 @@ MIN_SOURCES = 2
 # مطابقة الترند بقصة في خلاصاتنا: العتبة والشرط مقاسين على ١٢ ترند حي (٣٠ ديسمبر).
 # التشابه الحقيقي كان ٠٫١٨–٠٫٢٩، والأخطاء (ترند بكلمة واحدة) ٠٫١١–٠٫١٢.
 FEED_MATCH_MIN = 0.20
-# ٢ مش ٣: قِستها على ١٢ ترند، والمطابقتين الحقيقيتين («مصفاة جازان»، «الدفاع المدني»)
-# ترندات بكلمتين، فشرط الـ٣ كلمات كان بيقتلهم. والخطأين («7 يناير»، «فيروس») بيتشالوا
-# بعتبة ٠٫٢٠ نفسها (٠٫١٢ و٠٫١١) قبل ما شرط الطول يتشاور.
-FEED_MATCH_MIN_WORDS = 2
+FEED_MATCH_MIN_WORDS = 3
+# الكلمة المميزة: أي كلمة ٤ حروف أو أكتر مش من القايمة العامة دي. «أطول كلمة» لوحدها
+# كانت بتقع على «السعودي» و«المدني» بدل الاسم أو المكان، فالقصة اللي عندنا كانت بتفشل
+# وترجع لروابط الترند المحجوبة.
+GENERIC_TITLE_WORDS = {
+    "السعودي", "السعودية", "المصري", "المصرية", "المدني", "اليوم", "أسعار", "بعد",
+    "قبل", "جديد", "جديدة", "عاجل", "الخبر", "خبر", "مصادر", "تفاصيل", "الأول",
+    "الأخير", "الحالي", "المقبل", "العام", "عام", "شهر", "أسبوع", "ساعة", "دقيقة",
+}
 # مصدر واحد مقروء كفاية لو الترند متأكد من أكتر من منفذ في جوجل نيوز.
 SINGLE_SOURCE_MIN_OUTLETS = 2
 MATCH_MIN_SHARED = 3
@@ -275,8 +280,9 @@ def feed_match(trend_title: str, entry_title: str) -> bool:
     entry_tokens = common.tokens_of(entry_title)
     if not entry_tokens:
         return False
-    distinctive = max(trend_tokens, key=len)
-    if distinctive not in entry_tokens:
+    distinctive = {token for token in trend_tokens
+                   if len(token) >= 4 and token not in GENERIC_TITLE_WORDS}
+    if not distinctive or not (distinctive & entry_tokens):
         return False
     return common.jaccard(trend_tokens, entry_tokens) >= FEED_MATCH_MIN
 

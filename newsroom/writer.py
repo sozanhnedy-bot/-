@@ -10,7 +10,7 @@ import re
 import sys
 import urllib.parse
 
-from . import common, spelling
+from . import common, editor, spelling
 
 # أقسام الموقع الخمسة، بالمفرد زي ما هي على المدونة: سياسة · عالم · اقتصاد · رياضة · عرب.
 # أي صيغة تانية («العالم»، «العالم العربي»، …) بتعمل ليبل جديد مقطوع عن قسمه.
@@ -646,6 +646,12 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
     if html.count("<p") < 4:
         raise common.RobotError("المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
                                 target_stage=common.STAGE_WRITER)
+    split = editor.split_numbers(common.strip_tags(html))
+    if split:
+        raise common.RobotError(
+            "عدد مخلوط: كلام عربي ورقم لاتيني في نفس التركيب («" + "»، «".join(split[:3]) +
+            "») — العدد أو التاريخ يتكتب بصيغة واحدة، فرجع للكاتب.",
+            target_stage=common.STAGE_WRITER)
     words = common.word_count(re.sub(r"(?s)<[^>]+>", " ", html))
     if words < MIN_WORDS:
         raise common.RobotError(f"المقال {words} كلمة وأقل من الحد {MIN_WORDS}، فرجع للكاتب.",

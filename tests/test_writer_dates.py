@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from newsroom import editor, writer  # noqa: E402
+from newsroom import common, editor, writer  # noqa: E402
 
 REAL = "أعلن نادي القادسية يوم الإثنين الثامن من ديسمبر لعام ألفين و6 و20 عن وفاة زوجة مهاجمه."
 
@@ -25,14 +25,24 @@ class DateStaysArabicTests(unittest.TestCase):
         # «الثامن» جزء من تاريخ، مش عدد قائم بذاته.
         self.assertNotIn(8, editor.written_numbers("الإثنين الثامن من ديسمبر"))
 
-    def test_the_year_is_normalised_and_the_date_stays(self):
-        fixed = writer.use_digits(REAL, {8, 6, 20, 2026})
-        self.assertIn("الثامن من ديسمبر", fixed)
-        self.assertIn("2026", fixed)
-        self.assertNotIn("ألفين و6 و20", fixed)
+    def test_a_split_date_is_refused(self):
+        # القاعدة مش «أرقام لاتينية» ولا «عربي»: القاعدة إن العدد يتكتب بصيغة واحدة.
+        split = editor.split_numbers(REAL)
+        self.assertIn("ألفين و6", split)
+        with self.assertRaises(common.RobotError) as caught:
+            writer.validate({"title": "عنوان تجريبي طويل بما يكفي للفحص",
+                             "html": "".join(f"<p>{REAL}</p>" for _ in range(4)),
+                             "text": REAL, "labels": ["عالم"],
+                             "sources": [{"name": "أ", "url": "https://a.example/1"}]},
+                            {"sources": [{"name": "أ", "url": "https://a.example/1"},
+                                         {"name": "ب", "url": "https://b.example/2"}]})
+        self.assertIn("عدد مخلوط", str(caught.exception))
 
-    def test_a_mixed_phrase_is_not_left_as_it_is(self):
-        # «ألفين و6 و20» = 2026: التركيب بيتقرا صح بدل ما يفضل مخلوط.
+    def test_both_consistent_forms_pass(self):
+        for text in ("لعام ألفين وستة وعشرين", "لعام 2026"):
+            self.assertEqual(editor.split_numbers(text), [], text)
+
+    def test_the_year_still_parses_when_it_is_written_in_words(self):
         self.assertEqual(editor.written_numbers("لعام ألفين و6 و20"), {2026: "ألفين و6 و20"})
 
 

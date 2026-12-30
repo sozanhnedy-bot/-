@@ -1,0 +1,71 @@
+"""ترتيب اختيار المصادر: خلاصاتنا الأول، والترند بديل — والاستثناء المسجّل لمصدر واحد.
+
+القياس (٣٠ ديسمبر): كل ترند في جوجل نيوز بيجي بـ٣ روابط، فحلقة الخلاصات في
+trend_sources كانت عمرها ما بتشتغل. والمطابقة الحقيقية بتطلع ٠٫١٨–٠٫٢٩، والأخطاء
+(ترند بكلمة) ٠٫١١–٠٫١٢ — فعتبة ٠٫٢٠ هي اللي بتفرق، مش شرط الطول.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from newsroom import radar  # noqa: E402
+
+
+def entry(title, url, feed="الجزيرة نت"):
+    return {"title": title, "url": url, "feed": feed, "summary": "ملخص", "region": "arab"}
+
+
+class FeedMatchTests(unittest.TestCase):
+    def test_a_real_match_fires(self):
+        self.assertTrue(radar.feed_match(
+            "مصفاة جازان السعودية", "مقذوف مجهول يصيب ناقلة في مصفاة جازان السعودية"))
+
+    def test_a_two_word_trend_is_below_the_word_floor(self):
+        # قرار ٣٠ ديسمبر: شرط الـ٣ كلمات باقي زي ما هو، وتكلفته إن ترند بكلمتين
+        # زي «مصفاة جازان» مايتطابقش حتى لو القصة عندنا.
+        self.assertEqual(radar.FEED_MATCH_MIN_WORDS, 3)
+        self.assertFalse(radar.feed_match(
+            "مصفاة جازان", "مقذوف مجهول يصيب ناقلة في مصفاة جازان السعودية"))
+
+    def test_a_one_word_trend_never_matches(self):
+        self.assertFalse(radar.feed_match("فيروس", "فيروس غامض ينتقل من الأبقار إلى البشر"))
+
+    def test_a_short_trend_with_a_common_word_does_not_match(self):
+        self.assertFalse(radar.feed_match(
+            "7 يناير", "أسعار المنازل في بريطانيا تسجل أول تراجع سنوي"))
+
+    def test_an_unrelated_story_does_not_match(self):
+        self.assertFalse(radar.feed_match(
+            "الشركة القابضة لكهرباء مصر", "مصر لتأهيل عمال الدليفري"))
+
+
+class OrderTests(unittest.TestCase):
+    def test_readable_feeds_are_taken_before_the_trend_links(self):
+        trend = {"title": "مصفاة جازان السعودية", "news": [
+            {"name": "مباشر", "url": "https://www.mubasher.info/1", "title": "خبر"},
+            {"name": "عكاظ", "url": "https://www.okaz.com.sa/1", "title": "خبر"},
+            {"name": "العربية", "url": "https://www.alarabiya.net/1", "title": "خبر"}]}
+        entries = [entry("مقذوف مجهول يصيب ناقلة في مصفاة جازان السعودية",
+                         "https://www.aljazeera.net/news/1")]
+        picked = radar.trend_sources(trend, entries)
+        self.assertEqual(picked[0]["url"], "https://www.aljazeera.net/news/1")
+        self.assertEqual(len(picked), 3)
+
+    def test_the_trend_links_still_fill_the_rest(self):
+        trend = {"title": "مصفاة جازان السعودية", "news": [
+            {"name": "عكاظ", "url": "https://www.okaz.com.sa/1", "title": "خبر"}]}
+        picked = radar.trend_sources(trend, [])
+        self.assertEqual([p["url"] for p in picked], ["https://www.okaz.com.sa/1"])
+
+
+class SingleSourceTests(unittest.TestCase):
+    def test_the_exception_needs_two_google_outlets(self):
+        self.assertEqual(radar.SINGLE_SOURCE_MIN_OUTLETS, 2)
+        self.assertEqual(radar.MIN_SOURCES, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
