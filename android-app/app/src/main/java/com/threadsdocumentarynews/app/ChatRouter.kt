@@ -72,6 +72,24 @@ object ChatRouter {
 
 
     /**
+     * The video's subject in English, once per order. The archive is searched by the subject he
+     * asked for, not by words the model invented for a scene: a video about the Red Sea came back
+     * with a street in New York because the query was built from a scene description.
+     */
+    @JvmStatic
+    fun englishSubject(context: Context, arabicSubject: String): String = runBlocking {
+        withContext(Dispatchers.IO) {
+            val subject = arabicSubject.trim()
+            if (subject.isEmpty()) return@withContext ""
+            requireReady(context)
+            val prompt = """Give the English name of the subject of this Arabic request in two to five words. If it is a place, a thing or an event, name it; do not describe it and do not add any other word. Answer with the English words only.
+$subject"""
+            model().generateContent(prompt).text?.trim().orEmpty()
+                .lines().firstOrNull()?.trim().orEmpty()
+        }
+    }
+
+    /**
      * English search words for each scene, so the archive is searched in the language its captions
      * are written in. The free picture service runs out every day; when it does, a real licensed
      * photograph from Commons is the difference between a video with pictures and a video of cards.

@@ -23,10 +23,10 @@ import java.util.Random;
 
 /**
  * The documentary collage scene: archival prints torn out by hand, taped to a black wall, with a
- * yellow marker strip for the title and a red annotation that draws itself.
+ * yellow marker strip for the title.
  *
  * Every piece moves on its own: the print settles into its tilt, the strip lands after it, the year
- * scales in, the tape appears with the print, and the annotation is drawn stroke by stroke. The
+ * scales in and the tape appears with the print. The
  * whole frame drifts in slightly, so nothing is ever perfectly still.
  */
 public final class CollageRenderer {
@@ -221,13 +221,9 @@ public final class CollageRenderer {
                     rng, cardIn);
         }
 
-        // The red annotation draws itself stroke by stroke.
-        float drawStart = 0.80f, drawEnd = 1.55f;
-        float drawn = clamp((t - drawStart) / (drawEnd - drawStart));
-        if (drawn > 0f) {
-            float drift = (float) Math.sin(t * (2 * Math.PI / 1.5f)) * print.height() * 0.012f;
-            drawAnnotation(canvas, print, printTilt, drift, drawn, scene.seed);
-        }
+        // The red circle that used to draw itself here marked nothing: in every frame it landed on
+        // empty pavement or a bare desk. A mark that points at nothing reads as a mistake, so it is
+        // gone until there is something to point at.
 
         canvas.restore();
 
@@ -412,47 +408,6 @@ public final class CollageRenderer {
         edge.setStyle(Paint.Style.STROKE);
         edge.setStrokeWidth(1.5f);
         canvas.drawRect(x, y, x + tw, y + th, edge);
-        canvas.restore();
-    }
-
-    /** A red circle drawn by hand, stroke by stroke: at half progress it is a half circle. */
-    private static void drawAnnotation(Canvas canvas, RectF print, float tilt, float drift,
-            float progress, int seed) {
-        Random rng = new Random(seed * 104729L);
-        // Drawn on the picture itself, in the paper's own tilted space: a mark floating on the
-        // wall beside the print reads as a bug, and an untilted circle spilled off a tilted edge.
-        float border = print.width() * 0.022f;
-        float stroke = Math.max(3f, print.width() * 0.0055f);
-        float margin = stroke * 2.2f;
-        float left = print.left + border, top = print.top + border;
-        float right = print.right - border, bottom = print.bottom - border;
-        float halfW = (right - left) / 2f, halfH = (bottom - top) / 2f;
-        float rx = Math.max(1f, Math.min((right - left) * 0.32f, halfW - margin));
-        float ry = Math.max(1f, Math.min((bottom - top) * 0.15f, halfH - margin));
-        float cx = (left + right) / 2f + (right - left) * 0.03f;
-        float cy = (top + bottom) / 2f + (bottom - top) * 0.14f;
-        cx = Math.max(left + rx + margin, Math.min(right - rx - margin, cx));
-        cy = Math.max(top + ry + margin, Math.min(bottom - ry - margin, cy));
-        int total = 96;
-        int upto = Math.max(2, (int) (total * progress));
-        Path path = new Path();
-        for (int i = 0; i < upto; i++) {
-            double a = Math.toRadians(-30 + i * (403.0 / total));
-            float jitter = 1f + (rng.nextFloat() - 0.5f) * 0.05f;
-            float px = cx + (float) Math.cos(a) * rx * jitter;
-            float py = cy + (float) Math.sin(a) * ry * jitter;
-            if (i == 0) path.moveTo(px, py); else path.lineTo(px, py);
-        }
-        Paint red = new Paint(Paint.ANTI_ALIAS_FLAG);
-        red.setColor(RED);
-        red.setStyle(Paint.Style.STROKE);
-        red.setStrokeWidth(stroke);
-        red.setStrokeCap(Paint.Cap.ROUND);
-        red.setStrokeJoin(Paint.Join.ROUND);
-        canvas.save();
-        canvas.rotate(tilt, print.centerX(), print.centerY());
-        canvas.translate(0, drift);
-        canvas.drawPath(path, red);
         canvas.restore();
     }
 

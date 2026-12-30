@@ -7329,6 +7329,23 @@ public final class EditorActivity extends Activity {
                 android.util.Log.i("WorldNewsEditor", "video order: archive queries unavailable: "
                         + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
             }
+            // The subject he asked for, in English, once: the archive is searched by the subject
+            // and a picture whose own title does not mention it is refused.
+            String subjectEnglish = "";
+            java.util.List<String> subjectTokens = new java.util.ArrayList<>();
+            try {
+                subjectEnglish = ChatRouter.englishSubject(getApplicationContext(), lastOrderText);
+                for (String word : subjectEnglish.toLowerCase(java.util.Locale.ROOT).split("[^a-z]+")) {
+                    if (word.length() > 2 && !java.util.Arrays.asList("the", "and", "for", "with", "sea", "of").contains(word)) {
+                        subjectTokens.add(word);
+                    }
+                }
+                android.util.Log.i("WorldNewsEditor", "video order: subject in English=\"" + subjectEnglish
+                        + "\" tokens=" + subjectTokens);
+            } catch (Throwable error) {
+                android.util.Log.i("WorldNewsEditor", "video order: subject translation failed: "
+                        + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+            }
             int realPhotos = 0;
             for (int i = 0; i < scenes.size(); i++) {
                 final int number = i + 1;
@@ -7357,14 +7374,15 @@ public final class EditorActivity extends Activity {
                     // Generation refused (the free allowance is per day and a video is six
                     // pictures), so the stock library answers next, with the scene's own words as
                     // the query and its credit line kept on the clip.
-                    String query = i < archiveQueries.size() && !archiveQueries.get(i).isEmpty()
-                            ? archiveQueries.get(i) : sceneStockQuery(scenes.get(i), culturalOrder);
+                    String sceneWords = i < archiveQueries.size() ? archiveQueries.get(i) : "";
+                    String query = subjectEnglish.isEmpty() ? sceneStockQuery(scenes.get(i), culturalOrder)
+                            : (subjectEnglish + (sceneWords.isEmpty() ? "" : " " + sceneWords));
                     // Wikimedia Commons first: a documentary needs a real archive picture with a
                     // licence, and the stock library kept returning pictures that did not match.
                     // Only a licensed archive picture is used. The stock library kept returning
                     // pictures that did not match the scene, and a wrong picture is worse than a
                     // drawn clipping: when Commons has nothing, the scene is drawn, not filled.
-                    String[] stock = fetchCommonsImage(query);
+                    String[] stock = fetchCommonsImage(query, subjectTokens);
                     if (stock != null) {
                         images.add(Uri.fromFile(new File(stock[0])));
                         pendingSceneCredits.set(pendingSceneCredits.size() - 1, stock[1]);
@@ -7743,13 +7761,22 @@ public final class EditorActivity extends Activity {
      * Returns {path, credit} or null.
      */
     private String[] fetchCommonsImage(String rawQuery) {
+        return fetchCommonsImage(rawQuery, java.util.Collections.<String>emptyList());
+    }
+
+    /**
+     * An archive picture that must mention the video's subject in its own title. A street in New
+     * York in a video about the Red Sea is worse than no picture at all, so a candidate whose title
+     * carries none of the subject's words is refused and the scene is drawn instead.
+     */
+    private String[] fetchCommonsImage(String rawQuery, java.util.List<String> subjectTokens) {
         if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
         // A picture already fetched for this query is reused: a repeat run (or a second video on the
         // same subject) must not depend on the archive answering again.
         String key = Integer.toHexString(rawQuery.trim().toLowerCase(java.util.Locale.US).hashCode());
         File cached = new File(getCacheDir(), "archive-" + key + ".jpg");
         File cachedCredit = new File(getCacheDir(), "archive-" + key + ".txt");
-        if (cached.isFile() && cached.length() > 4000) {
+        if (subjectTokens.isEmpty() && cached.isFile() && cached.length() > 4000) {
             String credit = "";
             try (java.io.FileInputStream creditIn = new java.io.FileInputStream(cachedCredit)) {
                 java.io.ByteArrayOutputStream creditBuffer = new java.io.ByteArrayOutputStream();
@@ -7765,7 +7792,7 @@ public final class EditorActivity extends Activity {
                     ? "الصورة: أرشيف" : credit};
         }
         for (int attempt = 1; attempt <= 3; attempt++) {
-            String[] found = fetchCommonsOnce(rawQuery, key, cached, cachedCredit);
+            String[] found = fetchCommonsOnce(rawQuery, key, cached, cachedCredit, subjectTokens);
             if (found != null) return found;
             android.util.Log.i("WorldNewsEditor", "archive attempt " + attempt + " found nothing for \""
                     + rawQuery + "\"");
@@ -7776,11 +7803,12 @@ public final class EditorActivity extends Activity {
                 break;
             }
         }
-        return fetchOpenverseImage(rawQuery, key, cached, cachedCredit);
+        return subjectTokens.isEmpty() ? fetchOpenverseImage(rawQuery, key, cached, cachedCredit) : null;
     }
 
     /** One Wikimedia Commons search, saved under the query's cache name. */
-    private String[] fetchCommonsOnce(String rawQuery, String key, File cached, File cachedCredit) {
+    private String[] fetchCommonsOnce(String rawQuery, String key, File cached, File cachedCredit,
+            java.util.List<String> subjectTokens) {
         if (rawQuery == null || rawQuery.trim().isEmpty()) return null;
         try {
             String search = java.net.URLEncoder.encode(rawQuery.trim() + " filetype:bitmap", "UTF-8");
@@ -7817,6 +7845,17 @@ public final class EditorActivity extends Activity {
                 String title = page.optString("title", "").toLowerCase(java.util.Locale.US);
                 if (title.contains("collage") || title.contains("montage") || title.contains("grid")
                         || title.contains("comparison")) continue;
+                // The picture must be about the video's subject, and its own title has to say so:
+                // a street in New York passed every other test and landed in a video about the Red Sea.
+                if (!subjectTokens.isEmpty()) {
+                    boolean matches = false;
+                    for (String token : subjectTokens) if (title.contains(token)) { matches = true; break; }
+                    if (!matches) {
+                        android.util.Log.i("WorldNewsEditor", "archive picture refused, not about the subject: "
+                                + title);
+                        continue;
+                    }
+                }
                 int width = first.optInt("width", 0), height = first.optInt("height", 0);
                 if (width > 0 && height > 0) {
                     float ratio = width / (float) height;
