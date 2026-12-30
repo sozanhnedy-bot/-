@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:02:16Z",
+  "updated_at": "2026-12-30T04:03:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8005,9 +8005,9 @@
     {
       "request_id": "NR-20261230-0002",
       "created_at": "2026-12-30T01:39:26Z",
-      "updated_at": "2026-12-30T04:02:09Z",
+      "updated_at": "2026-12-30T04:03:20Z",
       "state": "queued",
-      "stage": "editor",
+      "stage": "publisher",
       "attempts": {
         "writer": 1,
         "illustrator": 1
@@ -8205,9 +8205,21 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675)."
+        },
+        {
+          "at": "2026-12-30T04:03:20Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:03:20Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
         }
       ],
-      "started_at": "2026-12-30T04:02:06Z",
+      "started_at": "2026-12-30T04:03:20Z",
       "rejection": null
     },
     {
@@ -8698,12 +8710,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:46:23Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-29T22:56:07Z",
       "robot": "radar",
@@ -10052,6 +10058,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-30T04:03:20Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "43 كلمة مش في القاموس ولا في المصادر (مسموحة): تزامنا، صفوفها، مطبوعة، إماراتية، القاهري، غيابه",
+      "request_id": "NR-20261230-0002"
     }
   ]
 }
