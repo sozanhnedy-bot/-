@@ -86,13 +86,16 @@ ${'$'}SKILLS
             val selected = preferredSkillId?.let { SkillIndex.byId(context, it) }
             val closest = ArrayList<SkillIndex.Entry>()
             if (selected != null) closest.add(selected)
-            for (entry in SkillIndex.search(context, order, 8)) {
-                if (closest.none { it.id == entry.id } && closest.size < 8) closest.add(entry)
+            for (entry in SkillIndex.search(context, order, 4)) {
+                if (closest.none { it.id == entry.id } && closest.size < 4) closest.add(entry)
             }
             val skillLines = buildString {
                 val local = Skills.index(context)
-                if (local.isNotEmpty()) {
-                    append("مهارات التطبيق:\n").append(local)
+                // The whole local index used to ride along with every line, and the model reads all
+                // of it before it writes a word: the first token paid for it. Only the part that can
+                // matter for this sentence goes now, and it is capped.
+                if (local.isNotEmpty() && closest.isNotEmpty()) {
+                    append("مهارات التطبيق:\n").append(local.take(600))
                 }
                 if (selected != null) append("\nالمستخدم اختار هذه البطاقة بعينها؛ استخدم معرّفها عند طلب load_skill: ")
                     .append(selected.id).append('\n')
@@ -123,6 +126,10 @@ ${'$'}SKILLS
             }
             // Load at most a few matching local instructions or catalog cards; never pass the
             // complete library to the model. Catalog entries contain metadata, not Skill bodies.
+            // Every part of what is sent with each line, so the next trim is aimed at the big one.
+            android.util.Log.i("WorldNewsEditor", "desk prompt: total=" + base.length()
+                + " house=" + HOUSE_RULES.length + " skills=" + skillLines.length
+                + " state=" + state.length + " history=" + history.size + " order=" + order.length)
             val loaded = LinkedHashMap<String, String>()
             var turn = ask(base)
             var rounds = 0
