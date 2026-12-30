@@ -402,24 +402,26 @@ def headline_echo(text: str, title: str) -> float:
 
 
 def required_article_words(material_words: int) -> int:
-    """الحد المطلوب للمقال: ٢٥٪ من المادة، بس بين ٤٥٠ و٥٥٠ كلمة."""
-    if material_words <= 0:
-        return MIN_WORDS
-    share = int(material_words * MIN_MATERIAL_RATIO)
-    return min(MAX_MATERIAL_WORDS, max(MIN_WORDS, share))
+    """الحد المطلوب للمقال: ٤٥٠ كلمة دايمًا، مهما كانت المادة.
+
+    القرار (٣٠ ديسمبر): كان ٢٥٪ من المادة بسقف ٥٥٠، والبند NR-20261230-0009 مادته
+    ٢٢٩٣ كلمة خام طلب ٥٥٠ والكاتب جاب ٥١٢ — يعني كل ما المادة تتحسن البند يصعب.
+    الطول بقى ثابت، والمادة بتتحاكم لوحدها في check_material_ratio.
+    """
+    return MIN_WORDS
 
 
 def check_material_ratio(words: int, material_words: int) -> None:
-    """المقال مايقلّش عن ٢٥٪ من كلمة مادة المصادر.
+    """المادة الرقيقة تترفض لرقتها، مش تتحول لطول أعلى مطلوب.
 
-    مقال ٣٥٠ كلمة من ٢٥٠٠ كلمة مادة معناه إن المادة موجودة والكاتب سابها، والنتيجة
-    خبر رقيق على موقع بيقدّم لأدسنس. القياس على مقالات ٢٩ ديسمبر: ١٤٪–٦٤٪.
+    النسبة ٢٥٪ بقت فحص على مادة المصادر نفسها، مش مضاعف يرفع المطلوب: مادة أقل من
+    ٤٥٠ كلمة خام معناها مفيش خبر يتكتب. طول المقال نفسه بيتقاس على الحد الثابت
+    ٤٥٠ في validate().
     """
-    floor = required_article_words(material_words)
-    if words < floor:
+    if material_words and material_words < MIN_SOURCE_WORDS:
         raise common.RobotError(
-            f"المقال {words} كلمة وأقل من الحد {floor} كلمة ({MIN_MATERIAL_RATIO:.0%} من "
-            f"{material_words} كلمة مادة خام) — المادة موجودة والكاتب سابها، فرجع للكاتب.",
+            f"مادة المصادر {material_words} كلمة خام وأقل من {MIN_SOURCE_WORDS} — "
+            "المصادر رقيقة، فالبند اترمى بدل ما يتطلب طول مش موجود.",
             target_stage=common.STAGE_WRITER)
 
 
@@ -454,7 +456,8 @@ def extend_article(payload: dict, fact_sheet: dict | None, queue: dict, item: di
         if why is not None:
             why["reason"] = "مفيش حقائق في الورقة"
         return None
-    prompt = EXTEND_PROMPT.format(target=MAX_MATERIAL_WORDS,
+    # الهدف ٤٥٠ زي الحد نفسه، مش ٥٥٠: تمديد لبند مستحيل الطول هو اللي عمل ٥ محاولات على بند واحد.
+    prompt = EXTEND_PROMPT.format(target=MIN_WORDS,
                                   headings=" · ".join(REQUIRED_HEADINGS),
                                   facts="\n".join(f"- {fact}" for fact in facts),
                                   html=str(payload.get("html") or ""))

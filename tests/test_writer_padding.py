@@ -70,11 +70,18 @@ class CheckPaddingTests(unittest.TestCase):
 
 
 class MaterialRatioTests(unittest.TestCase):
-    def test_a_thin_article_from_a_long_source_is_rejected(self):
-        # الحادثة: ٣٥٦ كلمة من ٢٥٠٠ كلمة مادة.
+    def test_a_thin_source_is_rejected_for_being_thin(self):
+        # النسبة بقت فحص على المادة نفسها، مش مضاعف يرفع المطلوب (قرار ٣٠ ديسمبر).
         with self.assertRaises(common.RobotError) as caught:
+            writer.check_material_ratio(450, 300)
+        self.assertIn("رقيقة", str(caught.exception))
+
+    def test_a_short_article_from_a_rich_source_is_not_a_ratio_failure(self):
+        # ٣٥٦ كلمة من ٢٥٠٠ كانت بتترفض بالنسبة؛ دلوقتي الطول بيتقاس على ٤٥٠ في validate.
+        try:
             writer.check_material_ratio(356, 2500)
-        self.assertIn("أقل من الحد", str(caught.exception))
+        except common.RobotError as exc:
+            self.fail(f"مقال من مادة غنية اترفض بالنسبة: {exc}")
 
     def test_an_article_that_uses_the_material_passes(self):
         try:
@@ -82,9 +89,7 @@ class MaterialRatioTests(unittest.TestCase):
         except common.RobotError as exc:
             self.fail(f"مقال بيستخدم المادة اترفض: {exc}")
 
-    def test_floor_is_capped_so_a_huge_source_stays_writable(self):
-        # مادة ضخمة مايطلعش منها سقف أكبر من أقصى طول مسموح.
-        self.assertLessEqual(writer.check_material_ratio.__defaults__ or (), ())
+    def test_a_huge_source_is_still_writable(self):
         writer.check_material_ratio(writer.MAX_WORDS, 40000)
 
 

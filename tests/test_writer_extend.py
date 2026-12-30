@@ -54,15 +54,10 @@ class Script:
 
 
 class RequiredWordsTests(unittest.TestCase):
-    def test_short_material_asks_for_the_floor_only(self):
-        self.assertEqual(writer.required_article_words(1417), writer.MIN_WORDS)
-
-    def test_long_material_is_capped(self):
-        self.assertEqual(writer.required_article_words(2287), writer.MAX_MATERIAL_WORDS)
-        self.assertEqual(writer.required_article_words(5000), writer.MAX_MATERIAL_WORDS)
-
-    def test_cap_never_drops_below_the_floor(self):
-        self.assertGreaterEqual(writer.required_article_words(10), writer.MIN_WORDS)
+    def test_the_floor_is_flat_whatever_the_material(self):
+        # ٣٠ ديسمبر: ٢٢٩٣ كلمة مادة طلبت ٥٥٠ والكاتب جاب ٥١٢ — المادة الأغنى بقت أصعب.
+        for material in (10, 1417, 2287, 5000, 40000):
+            self.assertEqual(writer.required_article_words(material), writer.MIN_WORDS)
 
 
 class ExtendArticleTests(unittest.TestCase):
