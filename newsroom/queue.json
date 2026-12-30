@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:04:05Z",
+  "updated_at": "2026-12-30T21:04:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10689,13 +10689,6 @@
     {
       "at": "2026-12-30T17:50:21Z",
       "robot": "writer",
-      "status": "extend_failed",
-      "reason_ar": "التمديد ما نفعش: مفيش حقائق في الورقة",
-      "request_id": "NR-20261230-0015"
-    },
-    {
-      "at": "2026-12-30T17:50:21Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0015 في 19 ثانية (كود 1).",
       "request_id": "NR-20261230-0015"
@@ -12009,6 +12002,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0016 في 25 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-30T21:04:09Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
