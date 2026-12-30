@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-30T04:12:21Z",
+  "updated_at": "2026-12-30T04:13:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -8643,14 +8643,14 @@
     {
       "request_id": "NR-20261230-0007",
       "created_at": "2026-12-30T03:44:46Z",
-      "updated_at": "2026-12-30T04:12:21Z",
+      "updated_at": "2026-12-30T04:13:42Z",
       "state": "queued",
-      "stage": "editor",
+      "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2026-12-30T04:15:42Z",
+      "last_error_ar": "رقم مش موجود في نصوص المصادر: «21» في «المصدر: الجزيرة نت · Anadolu Ajansı · عربي21 .». الأرقام لازم تفضل زي المصدر.",
       "topic": {
         "title": "نفتالي بينيت",
         "primary_url": "https://www.aljazeera.net/news/2026/12/29/%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A8%D9%8A%D9%86%D9%8A%D8%AA-%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81-%D9%82%D8%B7%D8%B1-%D8%AF%D9%88%D9%84%D8%A9-%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9",
@@ -8776,20 +8776,29 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675)."
+        },
+        {
+          "at": "2026-12-30T04:13:42Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-30T04:13:42Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "رقم مش موجود في نصوص المصادر: «21» في «المصدر: الجزيرة نت · Anadolu Ajansı · عربي21 .». الأرقام لازم تفضل زي المصدر. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-30T04:12:15Z",
-      "rejection": null
+      "started_at": "2026-12-30T04:13:42Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "رقم مش موجود في نصوص المصادر # في المصدر الجزيره نت anadolu ajansı عربي# الارقام لازم تفضل",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-29T22:56:09Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261229-0011: الرادار طلب خبرًا من ترند «مريم الخشت» (ترتيب 1 في google_trends_sa، ظهر 2026-12-29T21:40:00Z) من 3 مصادر.",
-      "request_id": "NR-20261229-0011"
-    },
     {
       "at": "2026-12-29T22:56:12Z",
       "robot": "radar",
@@ -10139,6 +10148,13 @@
       "status": "done",
       "reason_ar": "نشر NR-20261230-0002 على البلوجر.",
       "request_id": "NR-20261230-0002"
+    },
+    {
+      "at": "2026-12-30T04:13:42Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "54 كلمة مش في القاموس ولا في المصادر (مسموحة): مقترح، إضفاء، عدائية، وظيفية، الحراك، تفاعلات",
+      "request_id": "NR-20261230-0007"
     }
   ]
 }
