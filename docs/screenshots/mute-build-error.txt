@@ -1,0 +1,12 @@
+Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
+Unable to strip the following libraries, packaging them as they are: libavcodec.so, libavdevice.so, libavfilter.so, libavformat.so, libavutil.so, libdatastore_shared_counter.so, libffmpegkit.so, libffmpegkit_abidetect.so, libswresample.so, libswscale.so.
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:1205: error: cannot find symbol
+/home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:1205: error: cannot find symbol
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+FAILURE: Build failed with an exception.
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: Some input files use or override a deprecated API.
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:1205: error: cannot find symbol
+  /home/runner/work/-/-/android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java:1205: error: cannot find symbol
