@@ -900,6 +900,13 @@ def use_digits(html: str, allowed: set[int]) -> str:
     return text
 
 
+def _block_hash(text: str) -> str:
+    """بصمة نص المصادر: بنعرف بيها لو الكاش لسه صالح."""
+    import hashlib
+
+    return hashlib.sha256(str(text or "").encode("utf-8")).hexdigest()[:16]
+
+
 def build_fact_sheet(client, model: str, sources_block: str, queue: dict | None = None,
                      item: dict | None = None) -> dict:
     """يفكّك المصادر لحقائق جافة. لو فشل أو الحقائق قليلة نرجع {} ونكتب من المصادر مباشرة."""
@@ -1432,7 +1439,20 @@ def handler(queue: dict, item: dict | None) -> None:
             "  مش نفس المحتوى بصياغة تانية.\n"
             "- ممنوع نسخ قائمة أسماء أو فريق عمل أو أماكن زي ما هي: اذكر اسمين أو تلاتة بالحد الأقصى\n"
             "  جوه جملة من تأليفك، وسيب الباقي.")
-    fact_sheet = build_fact_sheet(client, model, block, queue, item)
+    # كاش ورقة الحقائق (قرار ١ يناير): كانت بتتعاد كل محاولة من الأول = نداء موديل
+    # مهدور لكل إعادة. بنخزنها مع البند ونعيد استخدامها لو المصادر هي هي.
+    cached = item.get("fact_sheet") or {}
+    if (cached.get("block_hash") == _block_hash(block)
+            and (cached.get("sheet") or {}).get("facts")):
+        fact_sheet = cached.get("sheet") or {}
+        common.log_run(queue, "writer", "fact_sheet_cached",
+                       f"ورقة الحقائق من الكاش ({len(fact_sheet.get('facts') or [])} حقيقة) — "
+                       "مفيش نداء موديل جديد.", item["request_id"])
+    else:
+        fact_sheet = build_fact_sheet(client, model, block, queue, item)
+        if fact_sheet:
+            item["fact_sheet"] = {"block_hash": _block_hash(block), "sheet": fact_sheet}
+            common.save_queue(queue)
     if fact_sheet:
         # الكتابة من الحقائق بس: نص المصدر مابيعديش للكاتب في مرحلة الكتابة، فمفيش
         # جملة يتنقلها. لو التفكيك فشل نرجع للنص الخام زي الأول.
@@ -1448,7 +1468,9 @@ def handler(queue: dict, item: dict | None) -> None:
     # المقال على أقسام: ٦ نداءات، كل واحد على حقائق الورقة. كده البند اللي بيفشل
     # بيدفع التكلفة، والبند اللي بينجح من أول مرة مايدفعهاش.
     previous_attempts = int((item.get("attempts") or {}).get("writer", 0) or 0)
-    if fact_sheet and previous_attempts >= 1:
+    # الوضع المقسم (٤ نداءات) بقى للمحاولة التالتة بدل التانية: أول إعادة كانت بتحوّل
+    # البند من نداء واحد لـ٤ نداءات وبتاكل الحصة (قرار ١ يناير).
+    if fact_sheet and previous_attempts >= 2:
         payload = write_in_sections(client, model, fact_sheet, topic, queue, item, block)
         if payload is not None:
             common.log_run(queue, "writer", "sections",

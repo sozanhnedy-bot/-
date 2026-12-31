@@ -33,6 +33,12 @@ from . import common
 
 WIDTH = 1200
 HEIGHT = 675
+# قرار ١ يناير: صور المقالات كانت بتتبعت ١٢٠٠–١٢٨٠ بكسل وتتعرض على الشاشة في
+# ٣٤٢–٦٠٠ بكسل — ٣ أضعاف الحجم المطلوب. الحد بقى ٨٠٠ بكسل عرض (مش ٦٤٠: بوابة
+# الميديا scripts/media_gate2.py بترفض أي صورة أقل من ٨٠٠) وWebP بجودة ٨٢،
+# وبـJPEG لو ترميز WebP مش متاح.
+WEB_MAX_WIDTH = 800
+WEB_QUALITY = 82
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 COMMONS_MIN_WIDTH = 900
 # تراخيص مقبولة للنشر مع نسبة المصوّر
@@ -48,8 +54,13 @@ PORTRAIT_PATTERN = re.compile(r"\b(portrait|portraits|headshot|official photo)\b
 # الصور الفوتوغرافية في كومنز بتيجي JPG. الـPNG والـSVG والـGIF في الغالب خرايط
 # ورسوم وشعارات — وواحدة منهم عدّت الفلتر (خريطة وجهات مطار القاهرة) فأضفنا الامتداد.
 PHOTO_EXTENSIONS = (".jpg", ".jpeg")
-MAX_IMAGE_AGE_YEARS = 3
+# قرار ١ يناير: صور الموضوع (نادي/ملعب/شخص/منشأة/سلاح) مسموحة لحد ١٠ سنين، بشرط
+# إنها تتحط معلّمة «صورة تعبيرية» مع كريديت المصوّر والترخيص. الصورة الطازة (٣ سنين
+# أو أقل) تفضل من غير العلامة. السبب: حد الـ٣ سنين كان بيرمي صور الموضوع الحقيقية
+# (صور النادي ٢٠١٠، منظومة S-400 ٢٠١٩) والبوست ينزل بدون غلاف خالص.
+MAX_IMAGE_AGE_YEARS = 10
 MAX_PORTRAIT_AGE_YEARS = 12
+FRESH_IMAGE_YEARS = 3
 
 
 def _meta_text(meta: dict, key: str) -> str:
@@ -154,6 +165,113 @@ def image_kind(payload: bytes) -> str:
     return ""
 
 
+# قاموس عربي→إنجليزي للكيانات المتكررة في أخبارنا. كومنز بيتكلم إنجليزي، والعنوان
+# العربي بالكامل كان بيرجع صفر كلمات بحث — يعني صفر غلاف (١١ من آخر ١٢ بوست).
+# القاموس ده بيشتغل بكود بدون أي نداء موديل، فمش بيزوّد استهلاك الحصة.
+EN_GLOSSARY = {
+    # دول ومناطق
+    "مصر": "Egypt", "السعودية": "Saudi Arabia", "تركيا": "Turkey", "ايران": "Iran",
+    "إيران": "Iran", "اسرائيل": "Israel", "إسرائيل": "Israel", "امريكا": "United States",
+    "أمريكا": "United States", "روسيا": "Russia", "اوكرانيا": "Ukraine",
+    "أوكرانيا": "Ukraine", "غزة": "Gaza", "لبنان": "Lebanon", "سوريا": "Syria",
+    "العراق": "Iraq", "اليمن": "Yemen", "قطر": "Qatar", "الكويت": "Kuwait",
+    "الامارات": "UAE", "الإمارات": "UAE", "الاردن": "Jordan", "المغرب": "Morocco",
+    "تونس": "Tunisia", "الجزائر": "Algeria", "ليبيا": "Libya", "السودان": "Sudan",
+    "الصين": "China", "اليابان": "Japan", "الهند": "India", "باكستان": "Pakistan",
+    "افغانستان": "Afghanistan", "المانيا": "Germany", "فرنسا": "France",
+    "بريطانيا": "Britain", "ايطاليا": "Italy", "اسبانيا": "Spain", "اليونان": "Greece",
+    # أشخاص
+    "ترامب": "Trump", "بايدن": "Biden", "نتنياهو": "Netanyahu", "بوتين": "Putin",
+    "السيسي": "Sisi", "مدبولي": "Madbouly", "خامنئي": "Khamenei", "اردوغان": "Erdogan",
+    "ماسك": "Musk", "زيلينسكي": "Zelensky", "بن سلمان": "bin Salman", "ملك": "king",
+    # مؤسسات وأندية وشركات
+    "الاهلي": "Al Ahly", "الزمالك": "Zamalek", "ليفربول": "Liverpool",
+    "ريال": "Real Madrid", "برشلونة": "Barcelona", "مانشستر": "Manchester",
+    "ارسنال": "Arsenal", "تشيلسي": "Chelsea", "يوفنتوس": "Juventus", "بايرن": "Bayern",
+    "الهلال": "Al Hilal", "النصر": "Al Nassr", "الاتحاد": "Al Ittihad",
+    "النجمة": "Al Najma", "بيراميدز": "Pyramids", "ارامكو": "Aramco", "اوبك": "OPEC",
+    "الناتو": "NATO", "الفيفا": "FIFA", "حماس": "Hamas", "حزب الله": "Hezbollah",
+    "الحوثي": "Houthi", "الاخوان": "Muslim Brotherhood", "البرلمان": "parliament",
+    "الكونجرس": "Congress", "البنك المركزي": "central bank",
+    # موضوعات
+    "نفط": "oil", "غاز": "gas", "بنزين": "petrol", "ذهب": "gold", "دولار": "dollar",
+    "اسهم": "stocks", "بورصة": "stock exchange", "تضخم": "inflation",
+    "ميزانية": "budget", "رسوم": "fees", "ضرائب": "taxes", "جمارك": "customs",
+    "مطار": "airport", "ميناء": "port", "سد": "dam", "كهرباء": "electricity",
+    "زلزال": "earthquake", "فيضان": "flood", "حريق": "fire", "سيول": "flood",
+    "انتخابات": "election", "قانون": "law", "قرار": "decision", "غرامة": "fine",
+    "صفقة": "deal", "اتفاق": "agreement", "هدنة": "truce", "عقوبات": "sanctions",
+    "اسلحة": "weapons", "صواريخ": "missiles", "طائرة": "aircraft", "مقاتلة": "fighter jet",
+    "دبابة": "tank", "سفينة": "ship", "مستشفى": "hospital", "جامعة": "university",
+    "مدرسة": "school", "ملعب": "stadium", "مباراة": "football match",
+    "منتخب": "national team", "مدرب": "coach", "لاعب": "player", "انتقالات": "transfer",
+    "بناء": "building", "اسكان": "housing", "مخالفات": "violations",
+    "سياحة": "tourism", "اثار": "antiquities", "زراعة": "agriculture",
+    "تعليم": "education", "صحة": "health", "دواء": "medicine", "لقاح": "vaccine",
+}
+EN_GLOSSARY_NORMALIZED = {common.normalize_ar(key): value for key, value in EN_GLOSSARY.items()}
+# الكيانات (أسماء أعلام) هي اللي تصلح تحدد مطابقة الصورة. الكلمات العامة زي law وbuilding
+# بتطابق أي حاجة: «law» جابت غلاف كتاب عن القانون السوفيتي على خبر قانون التصالح.
+ENTITY_KEYS = (
+    "مصر", "السعودية", "تركيا", "ايران", "إيران", "اسرائيل", "إسرائيل", "امريكا",
+    "أمريكا", "روسيا", "اوكرانيا", "أوكرانيا", "غزة", "لبنان", "سوريا", "العراق",
+    "اليمن", "قطر", "الكويت", "الامارات", "الإمارات", "الاردن", "المغرب", "تونس",
+    "الجزائر", "ليبيا", "السودان", "الصين", "اليابان", "الهند", "باكستان",
+    "افغانستان", "المانيا", "فرنسا", "بريطانيا", "ايطاليا", "اسبانيا", "اليونان",
+    "ترامب", "بايدن", "نتنياهو", "بوتين", "السيسي", "مدبولي", "خامنئي", "اردوغان",
+    "ماسك", "زيلينسكي", "الاهلي", "الزمالك", "ليفربول", "ريال", "برشلونة",
+    "مانشستر", "ارسنال", "تشيلسي", "يوفنتوس", "بايرن", "الهلال", "النصر",
+    "الاتحاد", "النجمة", "بيراميدز", "ارامكو", "اوبك", "الناتو", "الفيفا", "حماس",
+    "حزب الله", "الحوثي", "الاخوان", "الكونجرس",
+)
+ENTITY_TERMS = {EN_GLOSSARY[key] for key in ENTITY_KEYS if key in EN_GLOSSARY}
+# كلمات عامة في روابط المواقع مش موضوع: مش بناخدها كلمات بحث.
+URL_STOPWORDS = {
+    "https", "http", "www", "com", "net", "org", "html", "htm", "php", "aspx", "story",
+    "stories", "article", "articles", "news", "world", "sport", "sports", "story",
+    "details", "detail", "index", "default", "amp", "arabic", "ar", "en", "the", "and",
+    "for", "with", "from", "into", "that", "this", "sport", "na", "node", "live",
+}
+# أسماء منافذ إخبارية بتظهر في السلَج: مش موضوع بحث.
+OUTLET_WORDS = {
+    "youm7", "almasryalyoum", "elbalad", "skynewsarabia", "france24", "aawsat",
+    "yallakora", "filgoal", "okaz", "annahar", "aljazeera", "alquds", "arabi21",
+    "bbc", "reuters", "cnn", "rt", "arabic", "masrawy", "shorouk", "watan", "dostor",
+    "mubasher", "cnnbalad", "extra", "goals", "kooora", "espn", "beinsports",
+}
+
+
+def english_keywords(title: str, sources: list[dict] | None = None) -> list[str]:
+    """كلمات بحث إنجليزية للموضوع: قاموس الكيانات ← كلمات إنجليزية في العنوان ← سلَج الروابط.
+
+    القاموس الأول عشان الكيان هو اللي بيحدد مطابقة الصورة، والسلَج آخر خيار لأنه أضعف
+    دلالة (وفيه كلمات زي story وnews اتشالت).
+    """
+    terms: list[str] = []
+    normalized_title = common.normalize_ar(title or "")
+    for word in normalized_title.split():
+        english = EN_GLOSSARY_NORMALIZED.get(word)
+        if english and english not in terms:
+            terms.append(english)
+    for word in re.findall(r"[A-Za-z][A-Za-z0-9&.\-]{2,}", title or ""):
+        if word.lower() not in URL_STOPWORDS and word not in terms:
+            terms.append(word)
+    if not terms:
+        # سلَج الروابط آخر حل، ومن المسار بس: اسم الموقع نفسه (youm7, skynewsarabia)
+        # مش موضوع، وكان بيطلع كلمة بحث في كومنز ويرجّع صور مالهاش علاقة.
+        for source in sources or []:
+            parsed = urllib.parse.urlparse(str(source.get("url") or ""))
+            host = parsed.netloc.lower()
+            host_words = {part for part in re.split(r"[.\-]", host) if part}
+            for word in re.findall(r"[A-Za-z][A-Za-z0-9\-]{3,}", parsed.path):
+                lowered = word.lower()
+                if (lowered in URL_STOPWORDS or lowered in terms
+                        or lowered in host_words or lowered in OUTLET_WORDS):
+                    continue
+                terms.append(word)
+    return terms[:6]
+
+
 def commons_search_terms(title: str, category: str,
                          keywords: list[str] | None = None) -> str:
     """كلمات البحث في كومنز: كلمات العنوان العربي مش مفيدة هناك، فبنستخدم الإنجليزي منه.
@@ -167,10 +285,49 @@ def commons_search_terms(title: str, category: str,
     if words:
         return " ".join(words)[:120]
     ascii_words = " ".join(re.findall(r"[A-Za-z]{3,}", title or ""))[:120]
-    return ascii_words
+    if ascii_words:
+        return ascii_words
+    # عنوان عربي بالكامل: قاموس الكيانات هو اللي بينقذ البحث (قرار ١ يناير).
+    return " ".join(english_keywords(title))[:120]
 
 
-def pick_commons_image(payload: dict) -> dict | None:
+def image_matches_subject(page: dict, terms: list[str], entities: list[str] | None = None) -> bool:
+    """الصورة عن الموضوع فعلاً؟ الكلمة الأولى (الكيان الأساسي) لازم تكون في عنوان الملف.
+
+    الحادثة (١ يناير): «Egypt building» رجّع «Library building at the Egyptian
+    Agricultural Museum» على خبر قانون التصالح — مطابقة شكلية وصورة مالهاش علاقة.
+    القاعدة: الكيان الأساسي بكلمة كاملة، وإلا الصورة تترفض.
+    """
+    if not terms:
+        return True
+    info = (page.get("imageinfo") or [{}])[0]
+    meta = info.get("extmetadata") or {}
+    # عنوان الملف بس: الوصف فيه أسماء مصوّرين ومنظمات، وواحدة منهم خلّت صورة فندق في
+    # كيبيك تعدّي على «Al Najma».
+    blob = str(page.get("title") or "").lower()
+    # الشُرَط والشرطات السفلية بتتحول مسافات: «Al-Najma» في اسم الملف و«Al Najma» في
+    # البحث هما نفس الكيان، ومطابقة حرفية كانت هترفضه.
+    blob = re.sub(r"[-_]+", " ", blob)
+    entity_pool = [term for term in (entities or []) if len(term.strip()) >= 3]
+    if entity_pool:
+        # كيان معروف: لازم يظهر في عنوان الملف.
+        return any(
+            re.search(r"(?<![a-z0-9])" + re.escape(re.sub(r"[-_]+", " ", term.lower()).strip())
+                      + r"(?![a-z0-9])", blob) is not None
+            for term in entity_pool)
+    # مفيش كيان: كلمة عامة واحدة مش دليل مطابقة — لازم كلمتين على الأقل.
+    general = [term for term in terms if len(term.strip()) >= 3]
+    if len(general) < 2:
+        return False
+    hits = sum(1 for term in general
+               if re.search(r"(?<![a-z0-9])" + re.escape(re.sub(r"[-_]+", " ", term.lower()).strip())
+                            + r"(?![a-z0-9])", blob))
+    return hits >= 2
+    return re.search(r"(?<![a-z0-9])" + re.escape(primary) + r"(?![a-z0-9])", blob) is not None
+
+
+def pick_commons_image(payload: dict, terms: list[str] | None = None,
+                       entities: list[str] | None = None) -> dict | None:
     """أفضل ملف في نتيجة كومنز: ترخيص حر، مقاس كافي، ومش صورة ضعيفة.
 
     بنفحص كل النتايج مش أول واحدة بس: اللي بيعدّي فلتر الضعف بيفضل بترتيب صلة كومنز.
@@ -199,17 +356,25 @@ def pick_commons_image(payload: dict) -> dict | None:
             print(f"[illustrator] صورة مرفوضة: {str(page.get('title') or '')[:70]} — {weak}",
                   flush=True)
             continue
+        if not image_matches_subject(page, terms or [], entities or []):
+            print(f"[illustrator] صورة مرفوضة: {str(page.get('title') or '')[:70]} — "
+                  "مش مطابقة للموضوع", flush=True)
+            continue
         artist_html = str((meta.get("Artist") or {}).get("value") or "")
         artist = re.sub(r"<[^>]+>", "", artist_html).strip() or "غير معروف"
         year = _image_year(meta)
+        # صورة أقدم من ٣ سنين بتتحط معلّمة «صورة تعبيرية» — القرار ده بيمنع الغلاف
+        # المزيف (صورة من زمن تاني على خبر النهاردة) من غير ما نسيب البوست بدون صورة.
+        illustrative = bool(year) and (datetime.datetime.now().year - year) > FRESH_IMAGE_YEARS
         print(f"[illustrator] صورة كومنز مقبولة: {str(page.get('title') or '')[:70]} "
-              f"(سنة {year or '؟'})", flush=True)
+              f"(سنة {year or '؟'}{' — تعبيرية' if illustrative else ''})", flush=True)
         return {
             "url": url,
             "page": str(info.get("descriptionurl") or ""),
             "artist": artist[:120],
             "licence": licence[:60],
             "year": year,
+            "illustrative": illustrative,
         }
     return None
 
@@ -217,7 +382,12 @@ def pick_commons_image(payload: dict) -> dict | None:
 def find_commons_image(title: str, category: str,
                        keywords: list[str] | None = None) -> dict | None:
     """صورة مرخّصة موثّقة من ويكيميديا كومنز — أول خيار في الترتيب."""
-    terms = commons_search_terms(title, category, keywords)
+    # قايمة الكلمات الأصلية بتتبعت للمطابقة زي ما هي: تقسيم نص البحث كان بيخلّي
+    # الكلمة الأولى «Al» (من «Al Najma») فالمطابقة تعدّي أي حاجة.
+    term_list = [str(word).strip() for word in (keywords or []) if str(word).strip()]
+    if not term_list:
+        term_list = english_keywords(title)
+    terms = commons_search_terms(title, category, term_list)
     if not terms:
         print("[illustrator] العنوان مفيهوش كلمة إنجليزية تدوّر بيها في كومنز: مفيش غلاف",
               flush=True)
@@ -234,7 +404,8 @@ def find_commons_image(title: str, category: str,
     except Exception as exc:  # noqa: BLE001 - كومنز مش متاح؟ نكمل بالبديل
         print(f"[illustrator] كومنز مش متاح ({type(exc).__name__})", flush=True)
         return None
-    return pick_commons_image(payload)
+    entities = [term for term in term_list if term in ENTITY_TERMS]
+    return pick_commons_image(payload, term_list, entities)
 
 
 def download_commons(candidate: dict) -> tuple[bytes, str] | None:
@@ -284,6 +455,34 @@ def draw_gemini(prompt: str) -> tuple[bytes, str]:
     raise common.RobotError("نموذج الصور في Gemini رد بدون صورة صالحة.")
 
 
+def shrink_for_web(payload: bytes) -> bytes:
+    """تصغير صورة المقال للنشر: ٨٠٠ بكسل عرض بحد أقصى، WebP جودة ٨٢، وJPEG بديل.
+
+    بترجع WebP بس لو الملف الناتج اتفتح تاني بـPIL (نفس المكتبة اللي بوابة الميديا
+    بتستخدمها) — يعني الصورة صالحة، مش ملف تالف.
+    """
+    import io
+
+    from PIL import Image
+
+    with Image.open(io.BytesIO(payload)) as source:
+        image = source.convert("RGB")
+    if image.width > WEB_MAX_WIDTH:
+        height = max(1, round(image.height * WEB_MAX_WIDTH / image.width))
+        image = image.resize((WEB_MAX_WIDTH, height), Image.LANCZOS)
+    buffer = io.BytesIO()
+    try:
+        image.save(buffer, "WEBP", quality=WEB_QUALITY, method=6)
+        candidate = buffer.getvalue()
+        with Image.open(io.BytesIO(candidate)) as probe:
+            probe.load()
+        return candidate
+    except Exception:  # noqa: BLE001 - WebP مش متاح؟ نكمل JPEG
+        buffer = io.BytesIO()
+        image.save(buffer, "JPEG", quality=WEB_QUALITY, optimize=True)
+        return buffer.getvalue()
+
+
 def tidy_image(payload: bytes) -> bytes:
     """تجهيز الصورة للنشر: تفتيح وتباين، وقص الحواف والعلامة، وختم الملف.
 
@@ -311,7 +510,7 @@ def tidy_image(payload: bytes) -> bytes:
             subprocess.run([sys.executable, str(script), "--input", str(raw_path),
                             "--output", str(out_path)],
                            cwd=str(common.ROOT), check=True, timeout=120)
-            return out_path.read_bytes()
+            return shrink_for_web(out_path.read_bytes())
         # احتياطي: نفس القص والختم لو السكربت مش موجود
         width, height = bright.size
         box = (int(width * 0.03), int(height * 0.045),
@@ -321,7 +520,7 @@ def tidy_image(payload: bytes) -> bytes:
         exif[0x0131] = "WorldNewsIllustration/1.0 cropped"
         buffer = io.BytesIO()
         prepared.save(buffer, "JPEG", quality=92, exif=exif)
-        return buffer.getvalue()
+        return shrink_for_web(buffer.getvalue())
 
 
 # ألوان الأقسام: لون لكل قسم عشان الكارت يبان مختلف حسب نوع الخبر.
@@ -553,12 +752,16 @@ def draw(prompt: str, seed: int, title: str = "", category: str = "",
             print(f"[illustrator] صورة الخبر من {meta.get('source_name')} "
                   f"({meta.get('width') or '؟'}px)", flush=True)
             return payload, "jpg", meta
+    if not keywords:
+        keywords = english_keywords(title or prompt, sources)
     candidate = find_commons_image(title or prompt, category, keywords)
     if candidate:
         downloaded = download_commons(candidate)
         if downloaded:
             payload, kind = downloaded
             credit = (f"صورة: {candidate['artist']} — {candidate['licence']} — ويكيميديا كومنز")
+            if candidate.get("illustrative"):
+                credit = "صورة تعبيرية — " + credit
             return payload, kind, {
                 "caption": credit, "credit": credit, "rights": "commons",
                 "page": candidate["page"], "licence": candidate["licence"],
@@ -582,7 +785,9 @@ def handler(queue: dict, item: dict | None) -> None:
     common.save_queue(queue)
 
     topic = item.get("topic") or {}
-    prompt = scene_prompt(article["title"], topic.get("category"))
+    # نداء الموديل في scene_prompt كان بيتعمل لكل بند ومخرجاته مش مستخدمة في مسار
+    # الغلاف الحالي (كومنز/صورة مصدر) — حرق حصة مجانًا (قرار ١ يناير: أقل استهلاك).
+    prompt = article["title"]
     attempt = int((item.get("attempts") or {}).get("illustrator", 0))
     seed = (int(hashlib.sha256(item["request_id"].encode()).hexdigest()[:8], 16)
             + attempt * 7919) % 1000000

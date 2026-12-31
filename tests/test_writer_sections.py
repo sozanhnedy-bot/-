@@ -100,12 +100,12 @@ class HandlerSectionTests(unittest.TestCase):
             writer.handler(queue, item)
         return item, script
 
-    def test_second_attempt_uses_sections(self):
+    def test_the_third_attempt_uses_sections(self):
         replies = [json.dumps(FACTS, ensure_ascii=False)]
         replies += [json.dumps(section_payload(index), ensure_ascii=False)
                     for index in range(len(writer.SECTION_PLAN))]
         replies.append(json.dumps(title_payload(), ensure_ascii=False))
-        item, script = self.run_handler(replies, {"writer": 1})
+        item, script = self.run_handler(replies, {"writer": 2})
         # +1: نداء فحص تكرار الأقسام بعد ما المقال يتجمّع.
         self.assertEqual(len(script.prompts), 1 + len(writer.SECTION_PLAN) + 2)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
@@ -148,3 +148,38 @@ class Script:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FactSheetCacheTests(unittest.TestCase):
+    """كاش ورقة الحقائق (قرار ١ يناير): المحاولة التانية ماتدفعش نداء الورقة تاني."""
+
+    def test_the_second_attempt_reuses_the_cached_fact_sheet(self):
+        block = "[المصدر 1] النص:\n" + ("حشو " * 500)
+        item = {"request_id": "NR-TEST-CACHE", "state": "queued", "stage": "writer",
+                "attempts": {"writer": 1}, "events": [], "last_error_ar": None,
+                "topic": {"sources": SOURCES, "category": "arab"}}
+        queue = {"items": [item], "policy": {}}
+        replies = [json.dumps(FACTS, ensure_ascii=False),
+                   '{"insufficient": true, "reason": "قصير"}']
+        script = Script(replies)
+        calls = {"sheet": 0}
+        original = writer.build_fact_sheet
+
+        def counting(*args, **kwargs):
+            calls["sheet"] += 1
+            return original(*args, **kwargs)
+
+        with mock.patch.object(writer, "build_sources_block",
+                               lambda src, rid="": (block, [], [])), \
+             mock.patch.object(writer, "build_fact_sheet", side_effect=counting), \
+             mock.patch.object(common, "ai_client", lambda: (object(), "m")), \
+             mock.patch.object(common, "ai_text", script), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "git_commit", lambda p, m: True), \
+             mock.patch.object(common, "log_run", lambda *a, **k: None):
+            for _ in range(2):
+                try:
+                    writer.handler(queue, item)
+                except Exception:  # noqa: BLE001 - المهم عدد نداءات الورقة
+                    pass
+        self.assertEqual(calls["sheet"], 1)

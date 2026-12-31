@@ -606,6 +606,73 @@ def has_event(text: str) -> bool:
     return False
 
 
+# قرار ١ يناير (علاء): «هتشتغل الأخبار المهمة بس… مش أي خبر ملوش لازمة». الجودة فوق
+# الكمية: ٢–٤ أخبار مهمة في اليوم، ولو مفيش غير خبر واحد ينزل واحد. البوابة دي
+# بتقيس الأثر: قرار رسمي، أمن، حرب، اقتصاد كلي، كارثة، صحة عامة. ولو مش متأكد،
+# يبقى مش مهم.
+def _bare(word: str) -> str:
+    """الكلمة من غير «ال» التعريف: «الفائدة» و«فائدة» نفس الكلمة في بوابة الأهمية."""
+    return word[2:] if word.startswith("ال") and len(word) > 3 else word
+
+
+IMPORTANCE_WORDS = {
+    # أمن وحرب وسياسة خارجية
+    "حرب", "هجوم", "ضربة", "غارات", "غارة", "قصف", "اشتباك", "اشتباكات", "تصعيد",
+    "هدنة", "اتفاق", "اتفاقية", "مفاوضات", "عقوبات", "انسحاب", "اغتيال", "اعتقال",
+    "إدانة", "ادانة", "ترحيل", "حدود", "سيادة", "معاهدة", "تحالف", "انقلاب",
+    "احتجاجات", "مظاهرات", "إضراب", "اضراب", "تسوية", "وساطة", "قمة", "مجلس الأمن",
+    "الأمم المتحدة", "الناتو", "الاتحاد الأوروبي", "تجنيد", "تعبئة", "صاروخ",
+    "صواريخ", "مسيّرة", "مسيرة", "دبابات", "أسطول", "قاعدة عسكرية",
+    # اقتصاد كلي
+    "تضخم", "فائدة", "تعويم", "موازنة", "عجز", "دين", "قرض", "صندوق النقد",
+    "نمو", "ركود", "بطالة", "ضريبة", "ضرائب", "جمارك", "رسوم", "تصدير", "استيراد",
+    "نفط", "غاز", "شح", "أزمة طاقة", "استثمار", "خصخصة", "إفلاس", "افلاس",
+    "استحواذ", "بورصة", "الذهب", "الدولار", "الجنيه", "احتياطي", "تحويلات",
+    # قرارات رسمية
+    "قانون", "مرسوم", "قرار", "قرارات", "قرار جمهوري", "قرار وزاري", "تعيين", "إقالة", "اقالة",
+    "استقالة", "حكومة", "برلمان", "انتخابات", "استفتاء", "لائحة", "ترخيص",
+    # كوارث وصحة عامة
+    "زلزال", "فيضان", "سيول", "انفجار", "حريق", "انهيار", "غرق", "وفيات",
+    "قتلى", "إصابات", "اصابات", "وباء", "صحة عامة", "تلوث", "إخلاء", "اخلاء",
+    # تصعيد عسكري وتسلّح: «ضرب إيران» و«منظومة إس-400» أخبار مهمة حتى لو مفيش
+    # كلمة «حرب» حرفياً.
+    "ضرب", "ضربات", "حسم", "منظومة", "منظومات", "تسليح", "سلاح", "أسلحة", "اسلحة",
+    "مقاتلات", "طائرات", "نووي", "تخصيب", "منشآت", "منشات", "قواعد", "تمدد",
+    "توجه", "تحشيد", "استنفار", "أمني", "امني", "إرهابي", "ارهابي", "تفجير",
+}
+# دول ومناطق بتخلي الحدث مهم لما يبقى معاه فعل حدث (قرار ١ يناير).
+COUNTRY_WORDS = {
+    "مصر", "السعودية", "تركيا", "ايران", "إيران", "اسرائيل", "إسرائيل", "امريكا",
+    "أمريكا", "روسيا", "اوكرانيا", "أوكرانيا", "غزة", "لبنان", "سوريا", "العراق",
+    "اليمن", "قطر", "الكويت", "الامارات", "الإمارات", "الاردن", "المغرب", "تونس",
+    "الجزائر", "ليبيا", "السودان", "الصين", "اليابان", "الهند", "باكستان",
+    "افغانستان", "المانيا", "فرنسا", "بريطانيا", "ايطاليا", "اسبانيا", "اليونان",
+}
+COUNTRY_NORMALIZED = {_bare(common.normalize_ar(word)) for word in COUNTRY_WORDS}
+# الرياضة العادية مش خبر مهم. بس الأحداث الكبيرة لأ.
+SPORTS_MAJOR_WORDS = {
+    "كأس العالم", "كاس العالم", "كأس الأمم", "كاس الامم", "أولمبياد", "اولمبياد",
+    "نهائي دوري أبطال", "تأهل", "تصفيات", "منتخب مصر", "المونديال", "بطولة أفريقيا",
+}
+IMPORTANCE_NORMALIZED = {_bare(common.normalize_ar(word)) for word in IMPORTANCE_WORDS}
+SPORTS_MAJOR_NORMALIZED = {common.normalize_ar(word) for word in SPORTS_MAJOR_WORDS}
+
+
+def importance(text: str) -> tuple[bool, str]:
+    """الخبر مهم؟ (قرار ١ يناير) — بيرجّع (مهم؟، السبب)."""
+    plain = common.normalize_ar(text)
+    words = {_bare(word) for word in plain.split()}
+    if any(common.normalize_ar(phrase) in plain for phrase in SPORTS_MAJOR_WORDS):
+        return True, "حدث رياضي كبير"
+    if words & IMPORTANCE_NORMALIZED:
+        hit = sorted(words & IMPORTANCE_NORMALIZED)[:3]
+        return True, "فيه أثر: " + "، ".join(hit)
+    # بلد/منطقة معروفة + فعل حدث = خبر مهم (الحرب في لبنان، التصعيد مع إيران…).
+    if (words & COUNTRY_NORMALIZED) and (words & EVENT_SIGNAL_NORMALIZED):
+        return True, "بلد أو منطقة معروفة + حدث"
+    return False, "مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)"
+
+
 def strong_subject(text: str) -> bool:
     """الترند ده موضوع بنفسه حتى لو مالوش كلمتين مميزتين؟"""
     words = set(common.normalize_ar(text).split())
@@ -671,6 +738,20 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
             common.log_run(queue, "radar", "no_event",
                            f"ترند «{trend['title']}» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير "
                            "رسمي) في عنوانه ولا في عناوين أخباره — اتخطى.", None)
+            continue
+        # بوابة الأهمية (قرار ١ يناير): الرياضة العادية والروتين المحلي مايدخلوش.
+        if sports_topic({"title": trend["title"], "trend": trend}) and not any(
+                common.normalize_ar(phrase) in common.normalize_ar(
+                    " ".join([trend["title"], *news_titles]))
+                for phrase in SPORTS_MAJOR_WORDS):
+            common.log_run(queue, "radar", "not_important",
+                           f"ترند «{trend['title']}» رياضة عادية — مش خبر مهم.", None)
+            continue
+        important, why = importance(" ".join([trend["title"], *news_titles]))
+        if not important:
+            print(f"[radar] مش مهم: {trend['title']}", flush=True)
+            common.log_run(queue, "radar", "not_important",
+                           f"ترند «{trend['title']}» — {why}.", None)
             continue
         # سجل المواضيع المشترك: لو الموضوع نزل على الموقع أو إكس أو الصفحة في آخر
         # ١٤ يوم، الرادار يسيبه ويروح لترند تاني.
@@ -862,6 +943,23 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
         return (material(story), len(story["sources"]), common.iso(newest))
 
     stories.sort(key=score, reverse=True)
+    # بوابة الأهمية (قرار ١ يناير) على مسار الخلاصات كمان: نفس المعيار، مش مسارين.
+    important_stories = []
+    for story in stories:
+        headline = " ".join(str(source.get("title") or "") for source in story["sources"][:3])
+        if sports_topic({"title": headline}) and not any(
+                common.normalize_ar(phrase) in common.normalize_ar(headline)
+                for phrase in SPORTS_MAJOR_WORDS):
+            print(f"[radar] رياضة عادية — اتخطّى: {story['sources'][0]['title'][:60]}", flush=True)
+            continue
+        important, why = importance(headline)
+        if not important:
+            print(f"[radar] مش مهم ({why}) — اتخطّى: {story['sources'][0]['title'][:60]}", flush=True)
+            continue
+        important_stories.append(story)
+    stories = important_stories
+    if not stories:
+        return None
     topics_log = common.load_topics_log()
     fresh_stories = [story for story in stories
                      if not common.topic_used_recently(story["sources"][0]["title"], log=topics_log)]
