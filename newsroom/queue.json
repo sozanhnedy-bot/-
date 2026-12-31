@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:48:10Z",
+  "updated_at": "2026-12-31T10:49:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12098,6 +12098,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 38%) بعد 3 جولات تصحيح: «يحمل عام 2027 في علم الفلك موضوعات متعددة تتعلق بالمال والعمل والرغبة في الاستقر». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 8: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:49:42Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -12123,8 +12129,8 @@
       },
       "request_id": "NR-20261231-0002",
       "stage": "writer",
-      "started_at": "2026-12-31T10:46:54Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:49:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12159,7 +12165,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:47:15Z"
+      "updated_at": "2026-12-31T10:49:42Z"
     },
     {
       "article": null,
@@ -12531,13 +12537,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:35:57Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0001"
-    },
     {
       "at": "2026-12-31T09:36:01Z",
       "robot": "writer",
@@ -13913,6 +13912,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T10:49:42Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
+      "request_id": "NR-20261231-0002"
     }
   ]
 }
