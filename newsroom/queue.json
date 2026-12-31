@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:51:03Z",
+  "updated_at": "2026-12-31T20:55:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14575,51 +14575,70 @@
         }
       },
       "updated_at": "2026-12-31T20:40:57Z"
+    },
+    {
+      "request_id": "NR-20261231-0020",
+      "created_at": "2026-12-31T20:55:15Z",
+      "updated_at": "2026-12-31T20:55:15Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": null,
+      "last_error_ar": null,
+      "topic": {
+        "title": "نادي النجمة",
+        "primary_url": "https://www.okaz.com.sa/sport/na/2283633",
+        "primary_source": "عكاظ",
+        "category": "arab",
+        "published_at": "2026-12-31T18:00:00Z",
+        "sources": [
+          {
+            "name": "عكاظ",
+            "url": "https://www.okaz.com.sa/sport/na/2283633",
+            "summary": "«دونغا» يعلن رحيله عن النجمة",
+            "published_at": "2026-12-31T18:00:00Z"
+          },
+          {
+            "name": "FilGoal",
+            "url": "https://www.filgoal.com/articles/545343",
+            "summary": "نبيل عماد لـ في الجول: أدرس عروضا مصرية وخليجية بعد فسخ عقدي مع النجمة",
+            "published_at": "2026-12-31T18:00:00Z"
+          },
+          {
+            "name": "اليوم السابع",
+            "url": "https://www.youm7.com/story/2026/12/31/%D8%A7%D9%84%D9%86%D8%AC%D9%85%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-%D9%8A%D8%B9%D9%84%D9%86-%D8%B1%D8%AD%D9%8A%D9%84-%D9%86%D8%A8%D9%8A%D9%84-%D8%B9%D9%85%D8%A7%D8%AF-%D8%AF%D9%88%D9%86%D8%AC%D8%A7-%D8%A8%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%B6%D9%8A/7675551",
+            "summary": "النجمة السعودي يعلن رحيل نبيل عماد دونجا بالتراضي",
+            "published_at": "2026-12-31T18:00:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "single_source": false,
+        "source_outlets": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "نادي النجمة",
+          "rank": 7,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "100+",
+          "appeared_at": "2026-12-31T18:00:00Z"
+        },
+        "picked_at": "2026-12-31T20:55:15Z"
+      },
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2026-12-31T20:55:15Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «نادي النجمة» (ترتيب 7 في google_trends_sa، ظهر 2026-12-31T18:00:00Z) من 3 مصادر."
+        }
+      ]
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "skipped_preview",
-      "reason_ar": "معاينة مباراة («ديربي») اتخطّت: جدول مباريات الدوري السعودي"
-    },
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «إبراهيما ديابي» عندها 3 مصادر مقروءة، و«فيلم ممسوس» عندها 2 — الترتيب مش هو اللي اختار."
-    },
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «إبراهيما ديابي» اترمى."
-    },
     {
       "at": "2026-12-31T18:10:38Z",
       "robot": "coordinator",
@@ -15786,6 +15805,49 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («مشاهده») اتخطّى: عد تنازلي 2027"
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اسعار النفط» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «সৌদি আরব» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «district 5» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «കാലാവസ്ഥ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «نادي النجمة» عندها 3 مصادر مقروءة، و«هيفاء وهبي تودّع عام 2026 بإطلالتين من توقيع شربل زوي» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T20:55:15Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0020: الرادار طلب خبرًا من ترند «نادي النجمة» (ترتيب 7 في google_trends_sa، ظهر 2026-12-31T18:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0020"
     }
   ]
 }
