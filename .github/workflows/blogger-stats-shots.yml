@@ -3,6 +3,8 @@ name: Blogger visits card
 # Builds the app, installs it on an emulator, opens the control panel's status tab and photographs
 # the visits card. A green build proves nothing about whether the card draws with real numbers, so
 # this run fails unless the card's own label is on screen and the log carries the fetched numbers.
+# The capture lives in .github/scripts/capture_visits_card.sh so a failed install still leaves
+# a report behind; this file only wires it to the emulator.
 on:
   workflow_dispatch:
   push:
