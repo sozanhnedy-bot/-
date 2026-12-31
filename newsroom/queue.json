@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:44:28Z",
+  "updated_at": "2026-12-31T17:44:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14366,6 +14366,12 @@
           "reason_ar": "الكاتب سلّم مقال «عقوبات صارمة من رابطة الأندية المصرية بعد ختام منافسات الجولة الثالثة عشرة» (395 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T17:44:30Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -14375,8 +14381,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0018",
       "stage": "illustrator",
-      "started_at": "2026-12-31T17:44:10Z",
-      "state": "queued",
+      "started_at": "2026-12-31T17:44:30Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14417,17 +14423,10 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T17:44:24Z"
+      "updated_at": "2026-12-31T17:44:30Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:42:37Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0009 في 10 ثانية (كود 1).",
-      "request_id": "NR-20261231-0009"
-    },
     {
       "at": "2026-12-31T14:42:41Z",
       "robot": "coordinator",
@@ -15748,6 +15747,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0018 في 18 ثانية (كود 0).",
+      "request_id": "NR-20261231-0018"
+    },
+    {
+      "at": "2026-12-31T17:44:30Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0018 (المرحلة illustrator).",
       "request_id": "NR-20261231-0018"
     }
   ]
