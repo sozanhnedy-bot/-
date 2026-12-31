@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:47:06Z",
+  "updated_at": "2026-12-31T17:48:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14481,55 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:45:48Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261231-0011 في 20 ثانية (كود 0).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T14:45:50Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261231-0011 (المرحلة illustrator).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T14:45:55Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261231-0011 في 2 ثانية (كود 0).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T14:45:58Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0010 (المرحلة writer).",
-      "request_id": "NR-20261231-0010"
-    },
-    {
-      "at": "2026-12-31T14:46:08Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0010"
-    },
-    {
-      "at": "2026-12-31T14:46:13Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0010"
-    },
-    {
-      "at": "2026-12-31T14:46:20Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الجزيرة نت 41%",
-      "request_id": "NR-20261231-0010"
-    },
-    {
       "at": "2026-12-31T14:46:25Z",
       "robot": "writer",
       "status": "step_failed",
@@ -15795,6 +15746,48 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T17:48:17Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2026-12-31T17:48:23Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:48:23Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:48:23Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:48:23Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
+    },
+    {
+      "at": "2026-12-31T17:48:23Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«فيلم ممسوس» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T17:48:23Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
     }
   ]
 }
