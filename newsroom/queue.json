@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:28:28Z",
+  "updated_at": "2026-12-31T07:32:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11744,6 +11744,61 @@
         "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
         "count": 3
       }
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T07:32:46Z",
+      "events": [
+        {
+          "at": "2026-12-31T07:32:46Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «قرارات مجلس الوزراء اليوم» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T07:20:00Z) من 2 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0004",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2026-12-31T07:32:46Z",
+        "primary_source": "اليوم السابع",
+        "primary_url": "https://www.youm7.com/story/2026/12/30/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-7-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%AD%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%A8%D9%84%D8%BA-%D8%AD%D9%88%D8%A7%D9%84%D9%8A/7674351",
+        "published_at": "2026-12-31T07:20:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "published_at": "2026-12-31T07:20:00Z",
+            "summary": "مجلس الوزراء: 7 مناطق حرة عامة جديدة باستثمارات تبلغ حوالي 7.2 مليار دولار",
+            "url": "https://www.youm7.com/story/2026/12/30/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-7-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%AD%D8%B1%D8%A9-%D8%B9%D8%A7%D9%85%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%A8%D9%84%D8%BA-%D8%AD%D9%88%D8%A7%D9%84%D9%8A/7674351"
+          },
+          {
+            "name": "بوابة أخبار اليوم الإلكترونية",
+            "published_at": "2026-12-31T07:20:00Z",
+            "summary": "مدبولى: توطين الصناعة وزيادة التصدير جوهر التحوّل الاقتصادى",
+            "url": "https://akhbarelyom.com/news/newdetails/4931160/1/%D9%85%D8%AF%D8%A8%D9%88%D9%84%D9%89-%D8%AA%D9%88%D8%B7%D9%8A%D9%86-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D9%88%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1-%D8%AC%D9%88%D9%87%D8%B1"
+          }
+        ],
+        "title": "قرارات مجلس الوزراء اليوم",
+        "trend": {
+          "appeared_at": "2026-12-31T07:20:00Z",
+          "geo": "EG",
+          "rank": 2,
+          "source": "google_trends_eg",
+          "title": "قرارات مجلس الوزراء اليوم",
+          "traffic": "500+"
+        }
+      },
+      "updated_at": "2026-12-31T07:32:46Z"
     }
   ],
   "log": [
@@ -12241,6 +12296,97 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T07:32:41Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «فتوى» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «honor» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «السعودية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «lottery» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «meteo» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «مايكروسوفت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «موت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «مدرستي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قوقل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «صابرين» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طائرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T07:32:46Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0004: الرادار طلب خبرًا من ترند «قرارات مجلس الوزراء اليوم» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T07:20:00Z) من 2 مصادر.",
+      "request_id": "NR-20261231-0004"
     }
   ]
 }
