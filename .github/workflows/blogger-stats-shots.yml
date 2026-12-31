@@ -53,7 +53,9 @@ jobs:
 
       - name: Build the debug APK
         working-directory: android-app
-        run: ./gradlew --no-daemon assembleDebug
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee ../build.log
 
       - name: Enable KVM for the emulator
         run: |
@@ -115,6 +117,7 @@ jobs:
           mkdir -p docs/screenshots
           cp shot-visits.png docs/screenshots/control-panel-visits.png 2>/dev/null || true
           cp visits-report.txt docs/screenshots/control-panel-visits.txt 2>/dev/null || true
+          cp build.log docs/screenshots/visits-build.log 2>/dev/null || true
           git config user.name blogger-stats-bot
           git config user.email blogger-stats-bot@users.noreply.github.com
           git add docs/screenshots
