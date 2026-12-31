@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:45:46Z",
+  "updated_at": "2026-12-31T13:46:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12972,6 +12972,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 79%) بعد 3 جولات تصحيح: «وقال محمد سامي موضحًا ما حدث: «أنا معرفش الشخص ده، شفته مرة واحدة في فرح، جه اتص». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T13:46:58Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -12980,7 +12986,7 @@
       "publication": null,
       "request_id": "NR-20261231-0007",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13015,8 +13021,8 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T13:45:41Z",
-      "started_at": "2026-12-31T13:45:30Z",
+      "updated_at": "2026-12-31T13:46:58Z",
+      "started_at": "2026-12-31T13:46:58Z",
       "gates": {
         "similarity": 1
       },
@@ -13028,13 +13034,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:35:15Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0009 في 21 ثانية (كود 1).",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-31T10:35:17Z",
       "robot": "writer",
@@ -14383,6 +14382,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T13:46:58Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0007 (المرحلة writer).",
+      "request_id": "NR-20261231-0007"
     }
   ]
 }
