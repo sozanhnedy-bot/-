@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:36:44Z",
+  "updated_at": "2026-12-31T12:36:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12716,6 +12716,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2026-12-31T12:36:46Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -12732,8 +12738,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0005",
       "stage": "editor",
-      "started_at": "2026-12-31T12:36:41Z",
-      "state": "queued",
+      "started_at": "2026-12-31T12:36:46Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12774,17 +12780,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T12:36:43Z"
+      "updated_at": "2026-12-31T12:36:46Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:29:23Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-31T10:29:27Z",
       "robot": "writer",
@@ -14151,6 +14150,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261231-0005 في 2 ثانية (كود 0).",
+      "request_id": "NR-20261231-0005"
+    },
+    {
+      "at": "2026-12-31T12:36:46Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261231-0005 (المرحلة editor).",
       "request_id": "NR-20261231-0005"
     }
   ]
