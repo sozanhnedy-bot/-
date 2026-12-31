@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:44:46Z",
+  "updated_at": "2026-12-31T17:44:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14403,6 +14403,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T17:44:49Z",
+          "robot": "publisher",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مصدر الخبر اتنشر قبل كده: shorouknews.com/mobile/news/view.aspx — البند اترمى قبل النشر بدل ما ينشر نفس المادة مرتين."
         }
       ],
       "handoff_at": "2026-12-31T17:44:42Z",
@@ -14414,14 +14420,14 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": null,
+      "last_error_ar": "مصدر الخبر اتنشر قبل كده: shorouknews.com/mobile/news/view.aspx — البند اترمى قبل النشر بدل ما ينشر نفس المادة مرتين.",
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0018",
-      "stage": "publisher",
-      "started_at": "2026-12-31T17:44:46Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T17:44:48Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14462,16 +14468,18 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T17:44:46Z"
+      "updated_at": "2026-12-31T17:44:49Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T17:44:49Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.24,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:44:21Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «نوة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T14:44:21Z",
       "robot": "radar",
@@ -15798,6 +15806,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0018 (المرحلة publisher).",
+      "request_id": "NR-20261231-0018"
+    },
+    {
+      "at": "2026-12-31T17:44:48Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
       "request_id": "NR-20261231-0018"
     }
   ]
