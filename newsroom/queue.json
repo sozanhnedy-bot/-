@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:44:44Z",
+  "updated_at": "2026-12-31T17:44:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14397,6 +14397,12 @@
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T17:44:46Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "handoff_at": "2026-12-31T17:44:42Z",
@@ -14414,8 +14420,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0018",
       "stage": "publisher",
-      "started_at": "2026-12-31T17:44:41Z",
-      "state": "queued",
+      "started_at": "2026-12-31T17:44:46Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14456,16 +14462,10 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T17:44:42Z"
+      "updated_at": "2026-12-31T17:44:46Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:44:21Z",
-      "robot": "radar",
-      "status": "skipped_preview",
-      "reason_ar": "معاينة مباراة («ديربي») اتخطّت: الخلود ضد الحزم"
-    },
     {
       "at": "2026-12-31T14:44:21Z",
       "robot": "radar",
@@ -15791,6 +15791,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261231-0018 في 2 ثانية (كود 0).",
+      "request_id": "NR-20261231-0018"
+    },
+    {
+      "at": "2026-12-31T17:44:46Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261231-0018 (المرحلة publisher).",
       "request_id": "NR-20261231-0018"
     }
   ]
