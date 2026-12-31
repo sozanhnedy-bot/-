@@ -730,15 +730,25 @@ def wait_after_last_post(queue: dict) -> float | None:
     return age if age < hours else None
 
 
+MAX_QUEUE_DEPTH = 6     # بنود صالحة في الطابور قبل ما الرادار يبطل يضيف
+
+
+def queued_depth(queue: dict) -> int:
+    return sum(1 for item in queue.get("items", [])
+               if str(item.get("state")) in {common.STATE_QUEUED, common.STATE_RUNNING,
+                                             common.STATE_BLOCKED}
+               and str(item.get("stage")) != common.STATE_DONE)
+
+
 def handler(queue: dict, item: dict | None) -> None:
-    wait = wait_after_last_post(queue)
-    if wait is not None:
-        hours = float((queue.get("policy") or {}).get("min_hours_between_posts") or 4)
-        reason = (f"آخر نشر قبل {wait:.1f} ساعة والحد الأدنى {hours:g} ساعات، "
-                  "فالرادار ما بيضيفش طلب جديد دلوقتي.")
+    # قرار ٣١ ديسمبر: تباعد النشر بيتحكم فيه المنسّق عند مرحلة النشر، مش هنا.
+    # الرادار بيغذّي الطابور لحد عمق معيّن طول اليوم؛ الحادثة: الطابور كان بيفضل صفر
+    # لأن الرادار كان بيقف ساعة بعد كل نشر، فلو النشر اتأخر مفيش بند جاهز بعده.
+    depth = queued_depth(queue)
+    if depth >= MAX_QUEUE_DEPTH:
+        reason = f"الطابور فيه {depth} بنود صالحة والحد {MAX_QUEUE_DEPTH} — مفيش طلب جديد دلوقتي."
         common.log_run(queue, "radar", "empty", reason)
         common.save_queue(queue)
-        common.git_commit(["newsroom/queue.json"], "newsroom: الرادار استنى حد النشر")
         print(f"[radar] {reason}", flush=True)
         return
 
