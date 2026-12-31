@@ -35,10 +35,47 @@ jobs:
           cache: gradle
           cache-dependency-path: android-app/**/*.gradle*
 
-      - name: Set up Android SDK
+      - name: Set up Android SDK, NDK and CMake
         uses: android-actions/setup-android@v4
         with:
-          packages: "platforms;android-35 build-tools;35.0.0"
+          packages: 'platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1'
+
+      - name: Build libtinyasr for arm64 and x86_64
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          TC="$ANDROID_HOME/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          git clone --depth 1 https://github.com/dkaraush/tinyasr /tmp/tinyasr-src
+          cd /tmp/tinyasr-src
+          echo "tinyasr commit: $(git rev-parse HEAD)"
+          export CC_aarch64_linux_android="$TC/aarch64-linux-android24-clang"
+          export AR_aarch64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android24-clang"
+          export CC_x86_64_linux_android="$TC/x86_64-linux-android24-clang"
+          export AR_x86_64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TC/x86_64-linux-android24-clang"
+          cargo build --release --features c-api --target aarch64-linux-android
+          cargo build --release --features c-api --target x86_64-linux-android
+          LIBS="$GITHUB_WORKSPACE/android-app/app/src/main/cpp/libs"
+          mkdir -p "$LIBS/arm64-v8a" "$LIBS/x86_64"
+          cp target/aarch64-linux-android/release/libtinyasr.a "$LIBS/arm64-v8a/"
+          cp target/x86_64-linux-android/release/libtinyasr.a "$LIBS/x86_64/"
+          # The header comes from the same commit as the library, so the two can never disagree.
+          cp /tmp/tinyasr-src/include/tinyasr.h "$GITHUB_WORKSPACE/android-app/app/src/main/cpp/"
+          ls -l "$LIBS/arm64-v8a" "$LIBS/x86_64"
+
+      - name: Put the Arabic pack in the APK
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/src/main/assets/tinyasr
+          curl -fL -o /tmp/ar.tzf.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz"
+          curl -fL -o /tmp/silero_vad.onnx.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+          gunzip -c /tmp/ar.tzf.gz > android-app/app/src/main/assets/tinyasr/ar.tzf
+          gunzip -c /tmp/silero_vad.onnx.gz > android-app/app/src/main/assets/tinyasr/silero_vad.onnx
+          ls -l android-app/app/src/main/assets/tinyasr
+
 
       - name: Restore FFmpegKitNext Maven repository
         uses: dawidd6/action-download-artifact@v6
