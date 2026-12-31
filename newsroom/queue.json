@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T05:30:26Z",
+  "updated_at": "2026-12-31T05:30:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11053,7 +11053,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 5
+        "writer": 6
       },
       "created_at": "2026-12-30T21:22:16Z",
       "events": [
@@ -11128,15 +11128,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T05:30:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 6: إعادة بعد 120 ثانية)"
         }
       ],
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T04:31:11Z",
+      "next_attempt_at": "2026-12-31T05:32:47Z",
       "publication": null,
       "request_id": "NR-20261230-0017",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11177,17 +11183,17 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T05:30:26Z",
-      "started_at": "2026-12-31T05:30:26Z",
+      "updated_at": "2026-12-31T05:30:47Z",
+      "started_at": "2026-12-31T05:30:29Z",
       "gates": {
         "length": 3,
         "headings": 1,
-        "other": 1
+        "other": 2
       },
       "rejection": {
         "robot": "writer",
         "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 1
+        "count": 2
       }
     },
     {
@@ -11806,6 +11812,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T05:30:39Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T05:30:45Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T05:30:47Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0017 في 18 ثانية (كود 1).",
       "request_id": "NR-20261230-0017"
     }
   ]
