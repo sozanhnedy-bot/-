@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:14Z",
+  "updated_at": "2026-12-31T20:58:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13631,6 +13631,14 @@
       "attempts": {
         "writer": 3
       },
+      "blog_check": {
+        "checked_at": "2026-12-31T20:58:14Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.25
+      },
       "claim": null,
       "created_at": "2026-12-31T14:44:39Z",
       "events": [
@@ -13720,15 +13728,15 @@
         },
         {
           "at": "2026-12-31T20:58:11Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T20:58:14Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html"
+          "state": "done"
         }
       ],
       "gates": {
@@ -13746,15 +13754,15 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "4847650311623081656",
-        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2026-12-31T22:58:14+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html"
       },
       "rejection": null,
       "request_id": "NR-20261231-0012",
@@ -13791,15 +13799,7 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T20:58:14Z",
-      "blog_check": {
-        "checked_at": "2026-12-31T20:58:14Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.25,
-        "matched": false,
-        "matched_url": null
-      }
+      "updated_at": "2026-12-31T20:58:14Z"
     },
     {
       "article": null,
@@ -14756,12 +14756,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:30Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:30Z",
       "robot": "radar",
@@ -15977,6 +15971,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261231-0012 على البلوجر.",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T20:58:19Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261231-0012 في 5 ثانية (كود 0).",
       "request_id": "NR-20261231-0012"
     }
   ]
