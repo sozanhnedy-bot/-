@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:40:40Z",
+  "updated_at": "2026-12-31T14:40:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13151,6 +13151,12 @@
           "reason_ar": "الكاتب سلّم مقال «محافظ القاهرة يعلن التصديق على «شارع الفن 2» بجوار سور مجرى العيون وإحياء ليالي رمضان» (321 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:40:42Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -13172,8 +13178,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0008",
       "stage": "illustrator",
-      "started_at": "2026-12-31T14:40:20Z",
-      "state": "queued",
+      "started_at": "2026-12-31T14:40:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13214,7 +13220,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:40:37Z"
+      "updated_at": "2026-12-31T14:40:42Z"
     },
     {
       "request_id": "NR-20261231-0009",
@@ -13279,13 +13285,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:40:32Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T10:40:33Z",
       "robot": "writer",
@@ -14617,6 +14616,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0008 في 20 ثانية (كود 0).",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:40:42Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0008 (المرحلة illustrator).",
       "request_id": "NR-20261231-0008"
     }
   ]
