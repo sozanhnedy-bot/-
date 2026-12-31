@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:35:41Z",
+  "updated_at": "2026-12-31T10:35:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10491,12 +10491,6 @@
       "created_at": "2026-12-30T15:48:36Z",
       "events": [
         {
-          "at": "2026-12-30T16:08:21Z",
-          "reason_ar": "بدأ writer التنفيذ.",
-          "robot": "writer",
-          "state": "running"
-        },
-        {
           "at": "2026-12-30T16:09:02Z",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. — توقفت بعد 3 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
@@ -10729,6 +10723,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 50%) بعد 3 جولات تصحيح: «وأشارت الأسرة إلى أن «منذ لحظة رحيل محمد منير وحتى اليوم، غمرتنا محبة استثنائية ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 10: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:35:42Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -10746,8 +10746,8 @@
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-31T10:33:08Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:35:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10782,7 +10782,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T10:33:32Z"
+      "updated_at": "2026-12-31T10:35:42Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -12273,13 +12273,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T08:56:19Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0014"
-    },
-    {
       "at": "2026-12-31T08:56:20Z",
       "robot": "writer",
       "status": "sections",
@@ -13655,6 +13648,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0016 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-31T10:35:42Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
