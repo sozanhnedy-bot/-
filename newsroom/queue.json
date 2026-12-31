@@ -14481,13 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T17:39:22Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261231-0016 في 4 ثانية (كود 0).",
-      "request_id": "NR-20261231-0016"
-    },
-    {
       "at": "2026-12-31T17:39:24Z",
       "robot": "editor",
       "status": "step_start",
@@ -15713,6 +15706,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "السلسلة وصلت حدها — جولة أبطأ."
+    },
+    {
+      "at": "2026-12-31T17:54:13Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
