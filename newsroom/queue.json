@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:31:17Z",
+  "updated_at": "2026-12-31T10:31:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9401,8 +9401,8 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-31T10:29:01Z",
-      "state": "queued",
+      "updated_at": "2026-12-31T10:31:19Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 14
@@ -9500,12 +9500,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-30T10:49:15Z",
-          "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
         {
           "at": "2026-12-30T10:49:38Z",
           "robot": "writer",
@@ -9739,9 +9733,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «صدى البلد» (تشابه 42%) بعد 3 جولات تصحيح: «وأكد إبراهيم عبد النظير عضو لجنة الطاقة والبيئة بمجلس النواب أن «إن إقامة المشرو». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 14: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:31:19Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-31T10:28:21Z",
+      "started_at": "2026-12-31T10:31:19Z",
       "rejection": {
         "robot": "writer",
         "signature": "الكاتب لسه قريب من صياغه صدي البلد تشابه # بعد # جولات تصحيح واكد ابراهيم عبد النظير عضو ل",
@@ -12257,12 +12257,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T07:48:59Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
-    },
-    {
       "at": "2026-12-31T07:49:02Z",
       "robot": "coordinator",
       "status": "success",
@@ -13630,6 +13624,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0002 في 25 ثانية (كود 0).",
       "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:31:19Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
     }
   ]
 }
