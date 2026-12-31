@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-31T02:35:17Z",
-  "attempted_at": "2026-12-31T02:35:17Z",
-  "run_id": "52887262064",
-  "run_number": "210",
+  "run_at": "2026-12-31T02:45:29Z",
+  "attempted_at": "2026-12-31T02:45:29Z",
+  "run_id": "52888565216",
+  "run_number": "211",
   "event": "workflow_run",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
@@ -55,19 +55,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-29T17:16:22Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-29T17:45:44Z",
       "topic_id": null,
@@ -200,6 +187,19 @@
     },
     {
       "at": "2026-12-31T02:35:17Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2026-12-31T02:45:29Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
