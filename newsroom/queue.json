@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:42:41Z",
+  "updated_at": "2026-12-31T14:44:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13336,51 +13336,64 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T14:44:21Z",
+      "events": [
+        {
+          "at": "2026-12-31T14:44:21Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «صحيفة سبق الإلكترونية» (ترتيب 7 في google_trends_sa، ظهر 2026-12-31T12:50:00Z) من 2 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0010",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2026-12-31T14:44:21Z",
+        "primary_source": "الجزيرة نت",
+        "primary_url": "https://www.aljazeera.net/politics/2026/12/30/%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA-%D8%B5%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D8%A3%D8%AD%D8%AF-%D9%85%D9%86%D9%81%D8%B0%D9%8A-2",
+        "published_at": "2026-12-31T12:50:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "published_at": "2026-12-31T12:50:00Z",
+            "summary": "ساعات صدام الأخيرة.. لأول مرة أحد منفذي الإعدام يكشف أسرار ليلة التنفيذ",
+            "url": "https://www.aljazeera.net/politics/2026/12/30/%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA-%D8%B5%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D8%A3%D8%AD%D8%AF-%D9%85%D9%86%D9%81%D8%B0%D9%8A-2"
+          },
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2026-12-31T12:50:00Z",
+            "summary": "العراق بعد 20 عاماً.. مواجهة مفتوحة مع السلاح والفساد",
+            "url": "https://www.skynewsarabia.com/program/altasiea/1914724-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-20-%D8%B9%D8%A7%D9%85%D8%A7-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D8%AD-%D9%88%D8%A7%D9%84%D9%81%D8%B3%D8%A7%D8%AF"
+          }
+        ],
+        "title": "صحيفة سبق الإلكترونية",
+        "trend": {
+          "appeared_at": "2026-12-31T12:50:00Z",
+          "geo": "SA",
+          "rank": 7,
+          "source": "google_trends_sa",
+          "title": "صحيفة سبق الإلكترونية",
+          "traffic": "200+"
+        }
+      },
+      "updated_at": "2026-12-31T14:44:21Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:44:32Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T10:44:40Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — عكاظ 100%، عكاظ 26%",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T10:44:43Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0003 في 31 ثانية (كود 1).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T10:44:45Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
-      "request_id": "NR-20261231-0004"
-    },
-    {
-      "at": "2026-12-31T10:44:59Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 24 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0004"
-    },
-    {
-      "at": "2026-12-31T10:45:13Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T10:45:19Z",
       "robot": "writer",
@@ -14676,6 +14689,43 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T14:44:11Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 1 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2026-12-31T14:44:21Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الزمالك» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T14:44:21Z",
+      "robot": "radar",
+      "status": "skipped_preview",
+      "reason_ar": "معاينة مباراة («ديربي») اتخطّت: الخلود ضد الحزم"
+    },
+    {
+      "at": "2026-12-31T14:44:21Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نوة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T14:44:21Z",
+      "robot": "radar",
+      "status": "skipped_preview",
+      "reason_ar": "معاينة مباراة («ناديان + إشارة مباراة») اتخطّت: الأهرام ضد البنك الاهلي"
+    },
+    {
+      "at": "2026-12-31T14:44:21Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0010: الرادار طلب خبرًا من ترند «صحيفة سبق الإلكترونية» (ترتيب 7 في google_trends_sa، ظهر 2026-12-31T12:50:00Z) من 2 مصادر.",
+      "request_id": "NR-20261231-0010"
     }
   ]
 }
