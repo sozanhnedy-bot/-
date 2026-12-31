@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:36:08Z",
+  "updated_at": "2026-12-31T10:36:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11248,6 +11248,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 89%) بعد 3 جولات تصحيح: «قتل 11 شخصا على الأقل وأصيب العشرات، الأربعاء، جراء هجمات متبادلة بين روسيا وأوك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 10: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:36:10Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -11256,7 +11262,7 @@
       "publication": null,
       "request_id": "NR-20261230-0017",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11297,8 +11303,8 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:30:11Z",
-      "started_at": "2026-12-31T10:29:50Z",
+      "updated_at": "2026-12-31T10:36:10Z",
+      "started_at": "2026-12-31T10:36:10Z",
       "gates": {
         "similarity": 1
       },
@@ -12272,13 +12278,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:56:58Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T08:56:58Z",
       "robot": "writer",
@@ -13655,6 +13654,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 23 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T10:36:10Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
+      "request_id": "NR-20261230-0017"
     }
   ]
 }
