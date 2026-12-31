@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:57:26Z",
+  "updated_at": "2026-12-31T14:06:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13037,58 +13037,70 @@
         "signature": "الكاتب لسه قريب من صياغه المصري اليوم تشابه # بعد # جولات تصحيح وقال محمد سامي موضحا ما حد",
         "count": 1
       }
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T14:06:41Z",
+      "events": [
+        {
+          "at": "2026-12-31T14:06:41Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «محافظة القاهرة» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T11:20:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0008",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T14:06:41Z",
+        "primary_source": "بوابة الشروق",
+        "primary_url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=31122026&id=a3362e67-0e4e-46a8-9cf5-5b36954ff89d",
+        "published_at": "2026-12-31T11:20:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "بوابة الشروق",
+            "published_at": "2026-12-31T11:20:00Z",
+            "summary": "محافظ القاهرة: التصديق على إنشاء «شارع الفن 2» بجوار سور مجرى العيون.. وإحياء ليالي رمضان فيها",
+            "url": "https://www.shorouknews.com/mobile/news/view.aspx?cdate=31122026&id=a3362e67-0e4e-46a8-9cf5-5b36954ff89d"
+          },
+          {
+            "name": "المصري اليوم",
+            "published_at": "2026-12-31T11:20:00Z",
+            "summary": "محافظ القاهرة: جاري تطوير المحافظة لإعادة الريادة السياحية لها",
+            "url": "https://www.almasryalyoum.com/news/details/4453175"
+          },
+          {
+            "name": "اليوم السابع",
+            "published_at": "2026-12-31T11:20:00Z",
+            "summary": "محافظ القاهرة: فخامة الرئيس السيسى يولى اهتماما ودعما كبيرا لتطوير العاصمة",
+            "url": "https://www.youm7.com/story/2026/12/29/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%81%D8%AE%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%B3%D9%8A%D8%B3%D9%89-%D9%8A%D9%88%D9%84%D9%89-%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%D8%A7-%D9%88%D8%AF%D8%B9%D9%85%D8%A7-%D9%83%D8%A8%D9%8A%D8%B1%D8%A7-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1/7673105"
+          }
+        ],
+        "title": "محافظة القاهرة",
+        "trend": {
+          "appeared_at": "2026-12-31T11:20:00Z",
+          "geo": "EG",
+          "rank": 9,
+          "source": "google_trends_eg",
+          "title": "محافظة القاهرة",
+          "traffic": "500+"
+        }
+      },
+      "updated_at": "2026-12-31T14:06:41Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:35:52Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-31T10:36:06Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-31T10:36:08Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-31T10:36:08Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 245 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-31T10:36:08Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0014 في 23 ثانية (كود 1).",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-31T10:36:10Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:36:23Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T10:36:35Z",
       "robot": "writer",
@@ -14393,6 +14405,49 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T14:06:34Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-31T14:06:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سعر» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T14:06:41Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («فيديو») اتخطّى: صحيفة سبق الإلكترونية"
+    },
+    {
+      "at": "2026-12-31T14:06:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نوة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T14:06:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «راتب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T14:06:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سائق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T14:06:41Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0008: الرادار طلب خبرًا من ترند «محافظة القاهرة» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T11:20:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0008"
     }
   ]
 }
