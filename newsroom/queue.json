@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:43:28Z",
+  "updated_at": "2026-12-31T15:43:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
-      "rtarabic.com": 1
+      "rtarabic.com": 2
     },
     "idle_chain": 0
   },
@@ -13814,41 +13814,41 @@
         },
         {
           "at": "2026-12-31T14:59:15Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:59:37Z",
+          "reason_ar": "المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T15:42:36Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T15:42:51Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         }
       ],
       "gates": {
-        "other": 2,
-        "length": 1
+        "length": 1,
+        "other": 2
       },
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
       "next_attempt_at": "2026-12-31T16:42:51Z",
       "publication": null,
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب"
       },
       "request_id": "NR-20261231-0014",
       "stage": "writer",
@@ -13895,23 +13895,32 @@
         },
         {
           "at": "2026-12-31T15:42:53Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T15:43:23Z",
+          "reason_ar": "الكاتب لسه قريب من صياغة «فيتو» (تشابه 47%) بعد 3 جولات تصحيح: «وقد ورد في الأثر عن عبد الله بن مسعود رضي الله عنه حين «سَأَلْتُ النبيَّ صَلَّى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب لسه قريب من صياغة «فيتو» (تشابه 47%) بعد 3 جولات تصحيح: «وقد ورد في الأثر عن عبد الله بن مسعود رضي الله عنه حين «سَأَلْتُ النبيَّ صَلَّى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         }
       ],
+      "gates": {
+        "similarity": 1
+      },
       "image": null,
       "last_error_ar": "الكاتب لسه قريب من صياغة «فيتو» (تشابه 47%) بعد 3 جولات تصحيح: «وقد ورد في الأثر عن عبد الله بن مسعود رضي الله عنه حين «سَأَلْتُ النبيَّ صَلَّى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "next_attempt_at": "2026-12-31T15:43:53Z",
       "publication": null,
+      "rejection": {
+        "count": 1,
+        "robot": "writer",
+        "signature": "الكاتب لسه قريب من صياغه فيتو تشابه # بعد # جولات تصحيح وقد ورد في الاثر عن عبد الله بن مس"
+      },
       "request_id": "NR-20261231-0015",
       "stage": "writer",
+      "started_at": "2026-12-31T15:42:55Z",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -13953,19 +13962,41 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T15:43:23Z",
-      "started_at": "2026-12-31T15:42:55Z",
-      "gates": {
-        "similarity": 1
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه فيتو تشابه # بعد # جولات تصحيح وقد ورد في الاثر عن عبد الله بن مس",
-        "count": 1
-      }
+      "updated_at": "2026-12-31T15:43:23Z"
     }
   ],
   "log": [
+    {
+      "at": "2026-12-31T13:45:23Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نوة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T13:45:23Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «راتب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T13:45:23Z",
+      "robot": "radar",
+      "status": "skipped_preview",
+      "reason_ar": "معاينة مباراة («ناديان + إشارة مباراة») اتخطّت: الأهرام ضد البنك الاهلي"
+    },
+    {
+      "at": "2026-12-31T13:45:23Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0007: الرادار طلب خبرًا من ترند «محمد سامي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-31T13:30:00Z) من 2 مصادر.",
+      "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:45:26Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 20 ثانية (كود 0)."
+    },
     {
       "at": "2026-12-31T13:45:28Z",
       "robot": "writer",
@@ -15261,44 +15292,11 @@
       "request_id": "NR-20261231-0015"
     },
     {
-      "at": "2026-12-31T15:43:06Z",
+      "at": "2026-12-31T15:43:21Z",
       "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0015"
-    },
-    {
-      "at": "2026-12-31T15:43:16Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0015"
-    },
-    {
-      "at": "2026-12-31T15:43:17Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 4 جملة قريبة من المصدر — فيتو 47%، فيتو 100%، فيتو 19%",
-      "request_id": "NR-20261231-0015"
-    },
-    {
-      "at": "2026-12-31T15:43:24Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0015 في 28 ثانية (كود 1).",
-      "request_id": "NR-20261231-0015"
-    },
-    {
-      "at": "2026-12-31T15:43:28Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-31T15:43:31Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 298)، www.annahar.com: جلب 0 حرف ← متصفح 4189 حرف (النهاية 4189)",
+      "request_id": "NR-20261231-0014"
     }
   ]
 }
