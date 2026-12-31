@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:40:50Z",
+  "updated_at": "2026-12-31T14:40:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13070,7 +13070,7 @@
         "word_count": 321
       },
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
       "created_at": "2026-12-31T14:06:41Z",
       "events": [
@@ -13169,10 +13169,16 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:40:52Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «شارع الفن 2»، فرجع للكاتب."
         }
       ],
       "gates": {
-        "quotes": 1,
+        "quotes": 2,
         "repetition": 1,
         "similarity": 1
       },
@@ -13184,14 +13190,14 @@
         "alt": "محافظ القاهرة يعلن التصديق على «شارع الفن 2» بجوار سور مجرى العيون وإحياء ليالي رمضان",
         "generated_at": "2026-12-31T14:40:46Z"
       },
-      "last_error_ar": null,
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «شارع الفن 2»، فرجع للكاتب.",
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0008",
-      "stage": "editor",
-      "started_at": "2026-12-31T14:40:50Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T14:40:52Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13232,7 +13238,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:40:50Z"
+      "updated_at": "2026-12-31T14:40:52Z"
     },
     {
       "request_id": "NR-20261231-0009",
@@ -13297,20 +13303,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:40:33Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0003 في 21 ثانية (كود 1).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T10:40:35Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T10:40:47Z",
       "robot": "writer",
@@ -14635,6 +14627,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0008 (المرحلة editor).",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:40:52Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): جهودا، مكانتها، والبيية، تاريخا، ويقطنها، يقصدها",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:40:52Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261231-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20261231-0008"
     }
   ]
