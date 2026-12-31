@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:33:13Z",
+  "updated_at": "2026-12-31T11:33:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11970,6 +11970,7 @@
       "attempts": {
         "writer": 10
       },
+      "claim": null,
       "created_at": "2026-12-31T02:35:35Z",
       "events": [
         {
@@ -12172,21 +12173,21 @@
         },
         {
           "at": "2026-12-31T11:33:10Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T11:33:13Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T11:33:13Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "gates": {
@@ -12195,6 +12196,7 @@
         "repetition": 1,
         "similarity": 1
       },
+      "handoff_at": "2026-12-31T11:33:13Z",
       "image": {
         "alt": "توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة",
         "generated_at": "2026-12-31T11:33:07Z",
@@ -12245,9 +12247,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T11:33:13Z",
-      "handoff_at": "2026-12-31T11:33:13Z",
-      "claim": null
+      "updated_at": "2026-12-31T11:33:13Z"
     },
     {
       "article": null,
@@ -12619,13 +12619,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:39:38Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، اللي بعده",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T09:39:43Z",
       "robot": "writer",
@@ -13997,6 +13990,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "27 كلمة مش في القاموس ولا في المصادر (مسموحة): مساراتهم، اهتمامات، الموارد، الحياتية، تخبئه، محسوبة",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T11:33:15Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261231-0002 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0002"
     }
   ]
