@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:04:43Z",
+  "updated_at": "2026-12-31T22:04:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15256,6 +15256,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «مايا دياب» (ترتيب 7 في google_trends_eg، ظهر 2026-12-31T20:10:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T22:04:44Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -15264,7 +15270,7 @@
       "publication": null,
       "request_id": "NR-20261231-0024",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15299,16 +15305,11 @@
           "traffic": "5000+"
         }
       },
-      "updated_at": "2026-12-31T22:04:39Z"
+      "updated_at": "2026-12-31T22:04:44Z",
+      "started_at": "2026-12-31T22:04:44Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:16:32Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:16:32Z",
       "robot": "radar",
@@ -16575,6 +16576,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T22:04:44Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0024 (المرحلة writer).",
+      "request_id": "NR-20261231-0024"
     }
   ]
 }
