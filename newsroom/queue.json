@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:00:40Z",
+  "updated_at": "2026-12-31T21:00:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14788,6 +14788,12 @@
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T21:00:42Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "handoff_at": "2026-12-31T20:58:52Z",
@@ -14805,8 +14811,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0020",
       "stage": "publisher",
-      "started_at": "2026-12-31T20:58:52Z",
-      "state": "queued",
+      "started_at": "2026-12-31T21:00:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14847,16 +14853,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T20:58:52Z"
+      "updated_at": "2026-12-31T21:00:42Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:40Z",
-      "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
-    },
     {
       "at": "2026-12-31T18:12:40Z",
       "robot": "radar",
@@ -16084,6 +16084,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0013 في 17 ثانية (كود 0).",
       "request_id": "NR-20261231-0013"
+    },
+    {
+      "at": "2026-12-31T21:00:42Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261231-0020 (المرحلة publisher).",
+      "request_id": "NR-20261231-0020"
     }
   ]
 }
