@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:42:06Z",
+  "updated_at": "2026-12-31T21:42:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 2
+    "idle_chain": 0
   },
   "items": [
     {
@@ -15126,12 +15126,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:14:26Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
-    },
-    {
       "at": "2026-12-31T18:14:28Z",
       "robot": "radar",
       "status": "step_start",
@@ -16374,6 +16368,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0019 في 6 ثانية (كود 1).",
       "request_id": "NR-20261231-0019"
+    },
+    {
+      "at": "2026-12-31T21:42:09Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
