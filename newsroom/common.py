@@ -503,11 +503,31 @@ def gate_of(reason_ar: object) -> str:
     return "other"
 
 
+def is_rate_limit_reason(reason_ar: object) -> bool:
+    """السبب نص بيتكلم عن حصة الموديل؟ (429/quota)"""
+    text = str(reason_ar or "")
+    lowered = text.lower()
+    return ("حصة الموديل" in text
+            or any(marker in lowered for marker in RATE_LIMIT_MARKERS))
+
+
 def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
                   target_stage: str | None = None, retryable: bool = True) -> None:
     """يسجّل فشل خطوة: إعادة محاولة ٣٠ ثم ١٢٠ ثانية، وبعدها blocked (مش failed) بسبب عربي."""
     policy = queue.get("policy") or DEFAULT_POLICY
     delays = list(policy.get("retry_delays_seconds") or DEFAULT_POLICY["retry_delays_seconds"])
+    if is_rate_limit_reason(reason_ar):
+        # قرار ٣١ ديسمبر: 429 مش فشل الشغلانة. البند بيتوقف ساعة من غير ما يحرق
+        # محاولة ولا بوابة، وإلا ثلاث 429 ورا بعض بتقفل بند سليم ٦ ساعات.
+        wait = RATE_LIMIT_COOLDOWN_SECONDS
+        item["state"] = STATE_BLOCKED
+        item["last_error_ar"] = reason_ar
+        item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+        if target_stage:
+            item["stage"] = target_stage
+        record_event(item, robot, STATE_BLOCKED,
+                     f"{reason_ar} (حصة الموديل: إعادة بعد {wait // 60} دقيقة من غير احتساب محاولة)")
+        return
     attempts = item.setdefault("attempts", {})
     attempts[robot] = int(attempts.get(robot, 0)) + 1
     count = attempts[robot]
