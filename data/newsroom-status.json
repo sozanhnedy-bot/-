@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T08:59:40Z",
+  "generated_at": "2026-12-31T09:02:51Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261230-0018 blocked: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار قانون 148 لسنة 2019)، «الحقائق» و«اللي بعده» (تكرار موعد صرف  · NR-20261231-0001 blocked: أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الخلفية» (إنهاء ليفربول عام 2026 بالمربع الذهبي)، «المقدمة» و«الخلفية» (إنهاء · NR-20261231-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0004 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 5 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2026-12-31T02:38:58Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الدفع فشل بعد ٦ محاولات (newsroom: writer خلّص NR-20261231-0002): الشغ",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0014 blocked: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر فيديو 14 عاماً)، «الحقائق» و«الخلفية» (تكرار وقف أصالة وج · NR-20261230-0017 blocked: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر الاحتفالات الإسكتلندية والاستنفار الأمني) — البند رجع للك · NR-20261230-0018 blocked: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار قانون 148 لسنة 2019)، «الحقائق» و«اللي بعده» (تكرار موعد صرف  · NR-20261231-0001 blocked: أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الخلفية» (إنهاء ليفربول عام 2026 بالمربع الذهبي)، «المقدمة» و«الخلفية» (إنهاء · 5 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-30T23:45:31+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 16,
   "counts": {
-    "queued": 0,
+    "queued": 3,
     "running": 0,
-    "blocked": 7,
+    "blocked": 4,
     "done": 35,
     "failed": 1,
     "dropped_insufficient_sources": 16,
@@ -1018,7 +1018,7 @@
     },
     {
       "request_id": "NR-20261231-0002",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "برج العقرب 2027",
       "trend": {
@@ -1032,11 +1032,11 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات عام 2027 ووفاء حامد)، «الحقائق» و«اللي بعده» (تكرار حظ الجوزاء والدلو والميزان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
     },
     {
       "request_id": "NR-20261231-0003",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "عمرو سعد",
       "trend": {
@@ -1050,11 +1050,11 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
     },
     {
       "request_id": "NR-20261231-0004",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "قرارات مجلس الوزراء اليوم",
       "trend": {
@@ -1068,7 +1068,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
     }
   ]
 }
