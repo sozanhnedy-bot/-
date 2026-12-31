@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-31T20:58:57Z",
+  "generated_at": "2026-12-31T21:01:11Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 11 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 12 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-31T22:58:14+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html",
-    "request_id": "NR-20261231-0012",
-    "title": "تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35"
+    "published_at": "2026-12-31T23:00:44+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
+    "request_id": "NR-20261231-0020",
+    "title": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي"
   },
   "images_ours": 30,
-  "published_total": 41,
+  "published_total": 42,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 30,
+  "dropped_insufficient_sources": 31,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 3,
-    "done": 40,
+    "done": 41,
     "failed": 1,
-    "dropped_insufficient_sources": 30,
+    "dropped_insufficient_sources": 31,
     "needs_review": 0
   },
   "items": [
@@ -1202,14 +1202,14 @@
     },
     {
       "request_id": "NR-20261231-0013",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "مصادر غير كافية للكتابة: النص مقتطع ولا يوفر حقائق كافية لتغطية هيكل التقرير الإخباري المطلوب بالكامل. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20261231-0014",
@@ -1314,8 +1314,8 @@
     },
     {
       "request_id": "NR-20261231-0020",
-      "state": "queued",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي",
       "trend": {
         "appeared_at": "2026-12-31T18:00:00Z",
@@ -1325,10 +1325,28 @@
         "title": "نادي النجمة",
         "traffic": "100+"
       },
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261231-0021",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "كلام جميل عن بداية سنة جديدة 2027",
+      "trend": {
+        "appeared_at": "2026-12-31T20:50:00Z",
+        "geo": "SA",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "title": "كلام جميل عن بداية سنة جديدة 2027",
+        "traffic": "100+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     }
   ]
 }
