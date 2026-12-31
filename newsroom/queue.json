@@ -14066,13 +14066,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T13:47:18Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0007"
-    },
-    {
       "at": "2026-12-31T13:47:19Z",
       "robot": "writer",
       "status": "sections",
@@ -15396,6 +15389,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 44 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2026-12-31T16:01:27Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
