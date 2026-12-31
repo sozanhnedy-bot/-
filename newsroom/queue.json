@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T06:30:13Z",
+  "updated_at": "2026-12-31T06:30:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11240,7 +11240,7 @@
         "word_count": 374
       },
       "attempts": {
-        "writer": 6
+        "writer": 7
       },
       "created_at": "2026-12-30T22:51:48Z",
       "events": [
@@ -11351,6 +11351,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T06:30:21Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "image": {
@@ -11361,18 +11367,18 @@
         "alt": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
         "generated_at": "2026-12-30T22:52:25Z"
       },
-      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2026-12-31T06:14:23Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-31T12:30:21Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
-        "signature": "عطل غير متوقع في writer ratelimiterror error code # error code # message you exceeded your",
-        "count": 2
+        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
+        "count": 1
       },
       "request_id": "NR-20261230-0018",
       "stage": "writer",
-      "started_at": "2026-12-31T06:30:13Z",
-      "state": "running",
+      "started_at": "2026-12-31T06:30:15Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11413,10 +11419,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T06:30:13Z",
+      "updated_at": "2026-12-31T06:30:21Z",
       "gates": {
         "numbers": 1,
-        "other": 3,
+        "other": 4,
         "length": 1,
         "paragraphs": 1
       }
@@ -11890,6 +11896,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T06:30:22Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0018 في 6 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
     }
   ]
