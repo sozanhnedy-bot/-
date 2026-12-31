@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:59:01Z",
+  "updated_at": "2026-12-31T14:59:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13685,7 +13685,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "created_at": "2026-12-31T14:48:36Z",
       "events": [
@@ -13724,24 +13724,30 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:59:13Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "gates": {
-        "other": 2
+        "other": 3
       },
       "image": null,
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
-      "next_attempt_at": "2026-12-31T14:53:49Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-31T20:59:13Z",
       "publication": null,
       "rejection": {
-        "count": 1,
         "robot": "writer",
-        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i"
+        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
+        "count": 1
       },
       "request_id": "NR-20261231-0013",
       "stage": "writer",
-      "started_at": "2026-12-31T14:59:01Z",
-      "state": "running",
+      "started_at": "2026-12-31T14:59:04Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13766,7 +13772,7 @@
         ],
         "title": "3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»"
       },
-      "updated_at": "2026-12-31T14:59:01Z"
+      "updated_at": "2026-12-31T14:59:13Z"
     },
     {
       "article": null,
@@ -13850,19 +13856,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:38:45Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0006 في 15 ثانية (كود 1).",
-      "request_id": "NR-20261231-0006"
-    },
-    {
-      "at": "2026-12-31T13:38:50Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2026-12-31T13:38:53Z",
       "robot": "coordinator",
@@ -15177,6 +15170,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0013 (المرحلة writer).",
+      "request_id": "NR-20261231-0013"
+    },
+    {
+      "at": "2026-12-31T14:59:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4154 حرف (النهاية 4154)",
+      "request_id": "NR-20261231-0013"
+    },
+    {
+      "at": "2026-12-31T14:59:13Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0013 في 9 ثانية (كود 1).",
       "request_id": "NR-20261231-0013"
     }
   ]
