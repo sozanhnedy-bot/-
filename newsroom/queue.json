@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:36:59Z",
+  "updated_at": "2026-12-31T02:37:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11357,7 +11357,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 3
+        "writer": 2
       },
       "created_at": "2026-12-31T02:27:50Z",
       "events": [
@@ -11369,48 +11369,51 @@
         },
         {
           "at": "2026-12-31T02:27:55Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T02:28:04Z",
+          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T02:29:20Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T02:29:29Z",
+          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
-          "at": "2026-12-31T02:36:45Z",
+          "at": "2026-12-31T02:37:08Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
-        {
-          "at": "2026-12-31T02:36:57Z",
-          "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "running"
         }
       ],
+      "gates": {
+        "other": 2
+      },
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2026-12-31T08:36:57Z",
+      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi",
+      "next_attempt_at": "2026-12-31T02:31:29Z",
       "publication": null,
+      "rejection": {
+        "count": 2,
+        "robot": "writer",
+        "signature": "عطل غير متوقع في writer ratelimiterror error code # error code # message you exceeded your"
+      },
       "request_id": "NR-20261231-0001",
       "stage": "writer",
-      "state": "blocked",
+      "started_at": "2026-12-31T02:37:08Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11451,16 +11454,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T02:36:57Z",
-      "started_at": "2026-12-31T02:36:48Z",
-      "gates": {
-        "other": 3
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 1
-      }
+      "updated_at": "2026-12-31T02:37:08Z"
     },
     {
       "request_id": "NR-20261231-0002",
