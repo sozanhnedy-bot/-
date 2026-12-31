@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:37:13Z",
+  "updated_at": "2026-12-31T10:37:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9402,8 +9402,8 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-31T10:35:15Z",
-      "state": "queued",
+      "updated_at": "2026-12-31T10:37:15Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 16
@@ -9501,12 +9501,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-30T11:23:30Z",
-          "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "المقال 381 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
-        },
         {
           "at": "2026-12-30T11:23:32Z",
           "robot": "coordinator",
@@ -9740,9 +9734,15 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 194 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 16: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:37:15Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-31T10:34:54Z",
+      "started_at": "2026-12-31T10:37:15Z",
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -12379,13 +12379,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T08:58:18Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
-      "request_id": "NR-20261231-0001"
-    },
-    {
       "at": "2026-12-31T08:58:29Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -13761,6 +13754,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261230-0017 في 5 ثانية (كود 0).",
       "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:37:15Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
     }
   ]
 }
