@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:00:42Z",
+  "updated_at": "2026-12-31T21:00:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14794,9 +14794,15 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T21:00:45Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html"
         }
       ],
-      "handoff_at": "2026-12-31T20:58:52Z",
+      "handoff_at": null,
       "image": {
         "alt": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي",
         "generated_at": "2026-12-31T20:58:47Z",
@@ -14807,12 +14813,22 @@
       },
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "3335938473187267890",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-31T23:00:44+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20261231-0020",
-      "stage": "publisher",
-      "started_at": "2026-12-31T21:00:42Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T21:00:44Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14853,22 +14869,18 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T21:00:42Z"
+      "updated_at": "2026-12-31T21:00:45Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T21:00:44Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.31,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:40Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
-    },
-    {
-      "at": "2026-12-31T18:12:42Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (3)."
-    },
     {
       "at": "2026-12-31T18:12:46Z",
       "robot": "radar",
@@ -16090,6 +16102,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0020 (المرحلة publisher).",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T21:00:44Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T21:00:45Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261231-0020 على البلوجر.",
       "request_id": "NR-20261231-0020"
     }
   ]
