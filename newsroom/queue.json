@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:06:44Z",
+  "updated_at": "2026-12-31T14:06:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13048,6 +13048,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «محافظة القاهرة» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T11:20:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:06:46Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13056,7 +13062,7 @@
       "publication": null,
       "request_id": "NR-20261231-0008",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13097,17 +13103,11 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:06:41Z"
+      "updated_at": "2026-12-31T14:06:46Z",
+      "started_at": "2026-12-31T14:06:46Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:36:41Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T10:36:47Z",
       "robot": "writer",
@@ -14447,6 +14447,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T14:06:46Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
+      "request_id": "NR-20261231-0008"
     }
   ]
 }
