@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:36:37Z",
+  "updated_at": "2026-12-31T12:36:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12704,6 +12704,12 @@
           "reason_ar": "الكاتب سلّم مقال «الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديدة للجان المختصة» (301 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T12:36:39Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -12713,8 +12719,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0005",
       "stage": "illustrator",
-      "started_at": "2026-12-31T12:36:20Z",
-      "state": "queued",
+      "started_at": "2026-12-31T12:36:39Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12755,17 +12761,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T12:36:34Z"
+      "updated_at": "2026-12-31T12:36:39Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:29:03Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-31T10:29:16Z",
       "robot": "writer",
@@ -14132,6 +14131,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0005 في 17 ثانية (كود 0).",
+      "request_id": "NR-20261231-0005"
+    },
+    {
+      "at": "2026-12-31T12:36:39Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0005 (المرحلة illustrator).",
       "request_id": "NR-20261231-0005"
     }
   ]
