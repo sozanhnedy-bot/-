@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:41:36Z",
+  "updated_at": "2026-12-31T17:41:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14132,6 +14132,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T17:41:39Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-31T17:41:39Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "gates": {
@@ -14150,9 +14162,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0016",
-      "stage": "editor",
-      "started_at": "2026-12-31T17:41:36Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-31T17:41:39Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14193,16 +14205,12 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T17:41:36Z"
+      "updated_at": "2026-12-31T17:41:39Z",
+      "handoff_at": "2026-12-31T17:41:39Z",
+      "claim": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:11:26Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T14:13:18Z",
       "robot": "coordinator",
@@ -15531,6 +15539,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0016 (المرحلة editor).",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:41:39Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "8 كلمة مش في القاموس ولا في المصادر (مسموحة): المبرمة، للمقاولون، تزامنا، يوازن، الاستفادة، تكتسب",
       "request_id": "NR-20261231-0016"
     }
   ]
