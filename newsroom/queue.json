@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:38:45Z",
+  "updated_at": "2026-12-31T13:38:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12926,13 +12926,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:30:45Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0018"
-    },
-    {
       "at": "2026-12-31T10:30:46Z",
       "robot": "writer",
       "status": "sections",
@@ -14291,6 +14284,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0006 في 15 ثانية (كود 1).",
       "request_id": "NR-20261231-0006"
+    },
+    {
+      "at": "2026-12-31T13:38:50Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
