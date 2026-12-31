@@ -1,4 +1,4 @@
-"""سقف الرياضة للتنويع مش للفرملة: ٤ في اليوم بدل ٢.
+"""سقف الرياضة للتنويع مش للفرملة: ٦ في اليوم بدل ٢، والتنويع بقاعدة الفريق.
 
 القرار (٣٠ ديسمبر): السقف ٢ رمى ٣ مواضيع كورة حقيقية في ليلة واحدة، والسكة فضلت
 فاضية ٦ ساعات. القاعدة: أي سقف بيمنع مادة حقيقية إنها تنشر يترفع.
@@ -14,8 +14,17 @@ from newsroom import radar  # noqa: E402
 
 
 class SportsCapTests(unittest.TestCase):
-    def test_the_cap_is_four(self):
-        self.assertEqual(radar.SPORTS_DAILY_CAP, 4)
+    def test_the_cap_is_six(self):
+        self.assertEqual(radar.SPORTS_DAILY_CAP, 6)
+
+    def test_the_same_club_twice_in_a_day_is_blocked(self):
+        """قرار ٣١ ديسمبر: رفع السقف لـ٦ مع منع موضوعين عن نفس الفريق/المباراة."""
+        queue = {"items": [{"created_at": radar.common.iso()[:10] + "T00:00:00Z",
+                            "topic": {"title": "الأهلي يهزم الزمالك في الدوري"}}]}
+        same = radar.sports_signature({"title": "الأهلي يتعاقد مع مدرب جديد"})
+        self.assertTrue(same & radar.sports_signatures_today(queue))
+        other = radar.sports_signature({"title": "ليفربول يهزم أرسنال"})
+        self.assertFalse(other & radar.sports_signatures_today(queue))
 
     def test_the_cap_still_exists_for_variety(self):
         self.assertLessEqual(radar.SPORTS_DAILY_CAP, 6)

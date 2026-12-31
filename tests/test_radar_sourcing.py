@@ -93,6 +93,24 @@ class NoSubjectTests(unittest.TestCase):
         self.assertLess(len(radar.distinctive_tokens("فيروس")), radar.MIN_DISTINCTIVE_TOKENS)
         self.assertLess(len(radar.distinctive_tokens("سبيكة")), radar.MIN_DISTINCTIVE_TOKENS)
 
+    def test_a_known_company_is_a_subject(self):
+        """قرار ٣١ ديسمبر: أرامكو وواتساب موضوع حتى بكلمة واحدة."""
+        self.assertTrue(radar.strong_subject("ارامكو"))
+        self.assertTrue(radar.strong_subject("واتساب"))
+        self.assertTrue(radar.strong_subject("جوجل"))
+
+    def test_a_region_trend_is_a_subject_unless_it_is_gossip(self):
+        self.assertTrue(radar.strong_subject("السعودية"))
+        self.assertTrue(radar.strong_subject("مصر"))
+        self.assertFalse(radar.strong_subject("حبيبة محمد رمضان"))
+
+    def test_a_disaster_is_a_subject(self):
+        self.assertTrue(radar.strong_subject("زلزال"))
+        self.assertTrue(radar.strong_subject("حريق مصنع"))
+
+    def test_an_empty_date_is_still_not_a_subject(self):
+        self.assertFalse(radar.strong_subject("7 يناير"))
+
     def test_the_guard_runs_before_any_sourcing(self):
         """ترند بلا موضوع بيتخطى قبل ما نشوف مصادره أصلاً."""
         trend = {"title": "7 يناير", "rank": 2, "news": [

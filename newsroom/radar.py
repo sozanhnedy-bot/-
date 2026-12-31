@@ -424,7 +424,9 @@ def match_preview(*titles: object) -> str | None:
 # سقف الرياضة: للتنويع مش للفرملة. القرار (٣٠ ديسمبر): أي سقف بيمنع مادة حقيقية إنها
 # تنشر يترفع — السقف كان ٢، ورمى ٣ مواضيع كورة حقيقية في ليلة واحدة (نيوكاسل ضد
 # نوتينغهام، فولهام ضد أرسنال، مان يونايتد ضد سندرلاند) والسكة فضلت فاضية ٦ ساعات.
-SPORTS_DAILY_CAP = 4
+# قرار ٣١ ديسمبر: السقف بقى ٦ (كان ٤) — والتنويع بيتحقق بقاعدة تانية: ممنوع موضوعين
+# عن نفس الفريق أو نفس المباراة في نفس اليوم (SPORTS_SAME_SUBJECT).
+SPORTS_DAILY_CAP = 6
 SPORTS_WORDS = ("مباراة", "مباريات", "الدوري", "كأس", "الكأس", "فريق", "الفريق", "تشكيل",
                 "تشكيلة", "مدرب", "لاعب", "لاعبين", "هدف", "أهداف", "ملعب", "ديربي",
                 "انتقالات", "منتخب", "الفيفا", "يويفا", "الزمالك", "الأهلي", "بيراميدز",
@@ -437,6 +439,38 @@ SPORTS_EN = (" vs ", " fc", "match", "league", "cup", "premier", "laliga", "seri
 # مواقع رياضية متخصصة: الموضوع رياضة حتى لو العنوان مش فيه كلمة رياضة.
 SPORTS_HOSTS = ("yallakora.com", "filgoal.com", "kooora.com", "espn", "skysports",
                 "goal.com", "365scores", "beinsports", "alkass.net")
+
+
+# أسماء الأندية (مش أسماء البلاد): الموضوعين اللي بيتقفلوا على نفس النادي أو نفس
+# المباراة بيمنعوا بعض في نفس اليوم — ده التنويع اللي قرار ٣١ ديسمبر طلبه مع رفع السقف.
+CLUB_WORDS = ("الزمالك", "الأهلي", "الاهلي", "بيراميدز", "سيراميكا", "طلائع", "المصري",
+              "الإسماعيلي", "الاسماعيلي", "إنبي", "انبي", "الهلال", "النصر", "الاتحاد",
+              "الشباب", "الأهلي السعودي", "ريال", "برشلونة", "مانشستر", "ليفربول",
+              "أرسنال", "ارسنال", "تشيلسي", "توتنهام", "يوفنتوس", "بايرن", "ميلان",
+              "إنتر", "انتر", "روما", "نابولي", "أتلتيكو", "اتلتيكو", "دورتموند",
+              "أياكس", "اياكس", "بنفيكا", "بورتو", "ليون", "مارسيليا", "إيفرتون",
+              "ايفرتون", "نيوكاسل", "فولهام", "أستون", "استون", "وستهام", "ليستر")
+CLUB_NORMALIZED = {common.normalize_ar(word) for word in CLUB_WORDS}
+
+
+def sports_signature(topic: dict) -> set[str]:
+    """مين بيتكلم عنه الموضوع ده: أسماء الأندية اللي في العنوان أو الترند."""
+    text = " ".join([str(topic.get("title") or ""),
+                     str((topic.get("trend") or {}).get("title") or "")])
+    words = set(common.normalize_ar(text).split())
+    return words & CLUB_NORMALIZED
+
+
+def sports_signatures_today(queue: dict) -> set[str]:
+    today = common.iso()[:10]
+    keys: set[str] = set()
+    for item in queue.get("items", []):
+        if not str(item.get("created_at") or "").startswith(today):
+            continue
+        topic = item.get("topic") or {}
+        if sports_topic(topic):
+            keys |= sports_signature(topic)
+    return keys
 
 
 def sports_topic(topic: dict) -> bool:
@@ -452,6 +486,68 @@ def sports_topic(topic: dict) -> bool:
         url = str(source.get("url") or "").lower()
         if any(host in url for host in SPORTS_HOSTS):
             return True
+    return False
+
+
+# قرار ٣١ ديسمبر: الترند اللي بيتخطى بـ«مافيهوش كلمة موضوع» لازم يبقى استثناء نادر،
+# مش القاعدة — ١٥ ترند في ٣ جولات اتخطوا وكلهم شركات/أحداث حقيقية. الكلمات دي بتخلي
+# الترند موضوع من غير ما يحتاج كلمتين مميزتين.
+KNOWN_SUBJECT_WORDS = {
+    "ارامكو", "أرامكو", "واتساب", "جوجل", "ابل", "أبل", "مايكروسوفت", "تليجرام",
+    "ميتا", "انستجرام", "إنستجرام", "فيسبوك", "تيك", "توك", "يوتيوب", "امازون",
+    "أمازون", "نتفليكس", "تسلا", "سامسونج", "هواوي", "اوبن", "شات", "جي", "بي", "تي",
+    "اوبن ايه اي", "كوبايلوت", "انفيديا", "انتل", "اوبو", "شاومي", "لينوفو", "ديل",
+    "ستارلينك", "سبيس اكس", "بوينج", "ايرباص", "تويوتا", "نيسان", "هيونداي", "فولكسفاجن",
+    "مرسيدس", "بي ام دبليو", "فيات", "رينو", "بيجو", "كيا", "شيفروليه", "فورد",
+}
+# أحداث عامة: لو معاها كلمة مميزة واحدة على الأقل، الترند موضوع.
+EVENT_WORDS = {
+    "اطلاق", "إطلاق", "انقطاع", "غلق", "إغلاق", "اغلاق", "قرار", "غرامة", "غرامات",
+    "تسريح", "استقالة", "انسحاب", "إضراب", "اضراب", "إلغاء", "الغاء", "توقف", "تعويم",
+    "رفع", "خفض", "زيادة", "رسوم", "ضريبة", "تعريفة", "منح", "حظر", "ترخيص", "إيقاف",
+    "ايقاف", "توقيف", "حبس", "حكم", "قضية", "تحقيق", "اتهام", "تسريب", "اختراق",
+    "اندماج", "استحواذ", "بيع", "طرح", "اكتتاب", "إفلاس", "افلاس", "تصفية",
+}
+# كوارث وحوادث كبيرة: موضوع لوحدها.
+DISASTER_WORDS = {
+    "زلزال", "بركان", "فيضان", "فيضانات", "سيول", "سيل", "عاصفة", "اعصار", "إعصار",
+    "تسونامي", "انهيار", "انفجار", "حريق", "حرائق", "حادث", "تصادم", "غرق", "وفاة",
+    "وفيات", "قتلى", "إصابات", "اصابات", "جفاف", "موجة", "حر", "برد", "ثلوج",
+}
+# المناطق اللي أي ترند عنها يبقى موضوع (قرار ٣١ ديسمبر) — إلا لو تافه/كلام مشاهير.
+REGION_WORDS = {
+    "مصر", "السعودية", "الامارات", "الإمارات", "الرياض", "جدة", "القاهرة", "الاسكندرية",
+    "الإسكندرية", "دبي", "ابوظبي", "أبوظبي", "مكة", "المدينة", "الدمام", "الخبر",
+    "الشارقة", "عجمان", "الجيزة", "الاقصر", "الأقصر", "اسوان", "أسوان", "بورسعيد",
+    "السويس", "الاسماعيلية", "الإسماعيلية", "طنطا", "المنصورة", "اسيوط", "أسيوط",
+    "السعودي", "الإماراتي", "الاماراتي",
+}
+# قايمة المشاهير مقصورة على الكلام التافه الصريح: كلمات زي «صورة» و«فيديو» و«رد»
+# موجودة في عناوين أخبار حقيقية، فمش مسموح تدخل هنا.
+GOSSIP_WORDS = {
+    "حبيبة", "خطوبة", "طلاق", "انفصال", "إطلالة", "اطلالة", "فستان", "مشاهير",
+    "فنانة", "رومانسي", "رقصة", "سخرية", "يسخر", "عيد ميلاد",
+}
+KNOWN_SUBJECT_NORMALIZED = {common.normalize_ar(word) for word in KNOWN_SUBJECT_WORDS}
+EVENT_NORMALIZED = {common.normalize_ar(word) for word in EVENT_WORDS}
+DISASTER_NORMALIZED = {common.normalize_ar(word) for word in DISASTER_WORDS}
+REGION_NORMALIZED = {common.normalize_ar(word) for word in REGION_WORDS}
+GOSSIP_NORMALIZED = {common.normalize_ar(word) for word in GOSSIP_WORDS}
+
+
+def strong_subject(text: str) -> bool:
+    """الترند ده موضوع بنفسه حتى لو مالوش كلمتين مميزتين؟"""
+    words = set(common.normalize_ar(text).split())
+    if words & GOSSIP_NORMALIZED:
+        return False
+    if words & KNOWN_SUBJECT_NORMALIZED:
+        return True
+    if words & DISASTER_NORMALIZED:
+        return True
+    if words & REGION_NORMALIZED:
+        return True
+    if (words & EVENT_NORMALIZED) and distinctive_tokens(text):
+        return True
     return False
 
 
@@ -483,11 +579,12 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
         # الشكلين اللي شفناهم: التاريخ بلا موضوع، والعبارة العامة اللي طابقت خبر إسكان.
         # كلمة واحدة مش موضوع: «فيروس» و«سبيكة» بلا حدث، والكاتب بيملأ الفراغ
         # بأقسام مالهاش معلومة. الموضوع محتاج كلمتين مميزتين على الأقل (٣٠ ديسمبر).
-        if len(distinctive_tokens(trend["title"])) < MIN_DISTINCTIVE_TOKENS:
+        tokens = distinctive_tokens(trend["title"])
+        if len(tokens) < MIN_DISTINCTIVE_TOKENS and not strong_subject(trend["title"]):
             print(f"[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): {trend['title']}", flush=True)
             common.log_run(queue, "radar", "no_subject",
-                           f"ترند «{trend['title']}» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر.",
-                           None)
+                           f"ترند «{trend['title']}» مافيهوش كلمة موضوع — اتخطى قبل اختيار "
+                           f"المصادر (كلمات مميزة: {len(tokens)}).", None)
             continue
         # سجل المواضيع المشترك: لو الموضوع نزل على الموقع أو إكس أو الصفحة في آخر
         # ١٤ يوم، الرادار يسيبه ويروح لترند تاني.
@@ -772,6 +869,16 @@ def handler(queue: dict, item: dict | None) -> None:
 
     if sports_topic(topic):
         used = sports_today(queue)
+        same = sports_signature(topic) & sports_signatures_today(queue)
+        if same:
+            reason = (f"تنويع الرياضة: «{str(topic.get('title') or '')[:90]}» عن نفس الفريق "
+                      f"({('، '.join(sorted(same)))[:60]}) اللي نزل النهاردة — اترمى.")
+            common.log_run(queue, "radar", "sports_same_subject", reason)
+            common.save_queue(queue)
+            common.git_commit(["newsroom/queue.json"],
+                              "newsroom: الرادار رمى موضوع رياضي مكرر الفريق")
+            print(f"[radar] {reason}", flush=True)
+            return
         if used >= SPORTS_DAILY_CAP:
             reason = (f"سقف الرياضة: {used} مواضيع رياضة النهاردة والحد {SPORTS_DAILY_CAP} — "
                       f"الموضوع «{str(topic.get('title') or '')[:90]}» اترمى.")
