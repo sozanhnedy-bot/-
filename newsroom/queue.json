@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:45:48Z",
+  "updated_at": "2026-12-31T14:45:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13470,6 +13470,12 @@
           "reason_ar": "الكاتب سلّم مقال «ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة» (328 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:45:50Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -13479,8 +13485,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0011",
       "stage": "illustrator",
-      "started_at": "2026-12-31T14:45:27Z",
-      "state": "queued",
+      "started_at": "2026-12-31T14:45:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13505,7 +13511,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T14:45:44Z"
+      "updated_at": "2026-12-31T14:45:50Z"
     },
     {
       "article": null,
@@ -13560,12 +13566,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:50:13Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T10:52:00Z",
       "robot": "writer",
@@ -14884,6 +14884,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0011 في 20 ثانية (كود 0).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T14:45:50Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0011 (المرحلة illustrator).",
       "request_id": "NR-20261231-0011"
     }
   ]
