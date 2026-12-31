@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T06:51:13Z",
+  "updated_at": "2026-12-31T06:51:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11640,7 +11640,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "created_at": "2026-12-31T06:30:28Z",
       "events": [
@@ -11679,15 +11679,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T06:51:25Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T06:35:10Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-31T12:51:25Z",
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11728,15 +11734,15 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T06:51:13Z",
-      "started_at": "2026-12-31T06:51:13Z",
+      "updated_at": "2026-12-31T06:51:25Z",
+      "started_at": "2026-12-31T06:51:15Z",
       "gates": {
-        "other": 2
+        "other": 3
       },
       "rejection": {
         "robot": "writer",
         "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 2
+        "count": 3
       }
     }
   ],
@@ -12179,6 +12185,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T06:51:25Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0003 في 10 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
     }
   ]
