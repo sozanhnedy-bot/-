@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:42:18Z",
+  "updated_at": "2026-12-31T17:42:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14317,13 +14317,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:40:52Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20261231-0008 في 0 ثانية (كود 1).",
-      "request_id": "NR-20261231-0008"
-    },
-    {
       "at": "2026-12-31T14:40:54Z",
       "robot": "writer",
       "status": "step_start",
@@ -15649,6 +15642,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — daralmaref.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 73)",
+      "request_id": "NR-20261231-0017"
+    },
+    {
+      "at": "2026-12-31T17:42:20Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0017 في 7 ثانية (كود 0).",
       "request_id": "NR-20261231-0017"
     }
   ]
