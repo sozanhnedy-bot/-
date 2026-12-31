@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:38:46Z",
+  "updated_at": "2026-12-31T17:38:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14035,6 +14035,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2026-12-31T17:38:48Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -14043,7 +14049,7 @@
       "publication": null,
       "request_id": "NR-20261231-0016",
       "stage": "writer",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14084,18 +14090,11 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T15:48:48Z",
-      "started_at": "2026-12-31T15:48:40Z"
+      "updated_at": "2026-12-31T17:38:48Z",
+      "started_at": "2026-12-31T17:38:48Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:08:20Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
-      "request_id": "NR-20261231-0008"
-    },
     {
       "at": "2026-12-31T14:08:37Z",
       "robot": "writer",
@@ -15423,6 +15422,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0015 في 19 ثانية (كود 1).",
       "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T17:38:48Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0016 (المرحلة writer).",
+      "request_id": "NR-20261231-0016"
     }
   ]
 }
