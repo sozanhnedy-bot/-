@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:41:45Z",
+  "updated_at": "2026-12-31T17:41:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14151,12 +14151,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T17:41:50Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html"
         }
       ],
       "gates": {
         "quotes": 1
       },
-      "handoff_at": "2026-12-31T17:41:39Z",
+      "handoff_at": null,
       "image": {
         "alt": "الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد",
         "generated_at": "2026-12-31T17:41:33Z",
@@ -14167,12 +14173,22 @@
       },
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "4846849198511198713",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-31T19:41:49+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20261231-0016",
-      "stage": "publisher",
-      "started_at": "2026-12-31T17:41:45Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T17:41:47Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14213,23 +14229,18 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T17:41:45Z"
+      "updated_at": "2026-12-31T17:41:50Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T17:41:48Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.57,
+        "matched": false,
+        "matched_url": null
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:38:51Z",
-      "robot": "radar",
-      "status": "skipped_preview",
-      "reason_ar": "معاينة مباراة («ديربي») اتخطّت: الخلود ضد الحزم"
-    },
-    {
-      "at": "2026-12-31T14:38:51Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261231-0009: الرادار طلب خبرًا من ترند «تردد قناه ام بي سي مصر كوميدي» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T13:00:00Z) من 3 مصادر.",
-      "request_id": "NR-20261231-0009"
-    },
     {
       "at": "2026-12-31T14:40:17Z",
       "robot": "writer",
@@ -15554,6 +15565,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0016 (المرحلة publisher).",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:41:48Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:41:50Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261231-0016 على البلوجر.",
       "request_id": "NR-20261231-0016"
     }
   ]
