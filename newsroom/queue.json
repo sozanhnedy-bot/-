@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T18:43:16Z",
+  "updated_at": "2026-12-31T18:43:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -14557,12 +14557,6 @@
     {
       "at": "2026-12-31T18:08:24Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:08:24Z",
-      "robot": "radar",
       "status": "skipped_preview",
       "reason_ar": "معاينة مباراة («ديربي») اتخطّت: جدول مباريات الدوري السعودي"
     },
@@ -15757,6 +15751,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 10 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T18:43:19Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
