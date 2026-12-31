@@ -1,0 +1,29 @@
+name: Blogger stats probe
+
+# Measures one thing and nothing else: whether the repository's existing Blogger
+# refresh token can read page views through the Blogger API, and which ranges the
+# API returns. It prints no token and no page-view number.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/blogger-stats-probe.yml"
+      - ".github/scripts/blogger_stats_probe.py"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+      - name: Probe page views
+        run: python3 .github/scripts/blogger_stats_probe.py
