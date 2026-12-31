@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:32:00Z",
+  "updated_at": "2026-12-31T23:32:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15128,16 +15128,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T23:32:11Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T23:04:31Z",
+      "next_attempt_at": "2027-01-01T00:32:11Z",
       "publication": null,
       "request_id": "NR-20261231-0022",
       "stage": "writer",
-      "started_at": "2026-12-31T23:32:00Z",
-      "state": "running",
+      "started_at": "2026-12-31T23:32:03Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15178,7 +15184,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T23:32:00Z"
+      "updated_at": "2026-12-31T23:32:11Z"
     },
     {
       "article": null,
@@ -15404,19 +15410,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T19:19:30Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T19:39:40Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0019 (المرحلة writer).",
-      "request_id": "NR-20261231-0019"
-    },
     {
       "at": "2026-12-31T19:39:51Z",
       "robot": "writer",
@@ -16682,6 +16675,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0022 (المرحلة writer).",
+      "request_id": "NR-20261231-0022"
+    },
+    {
+      "at": "2026-12-31T23:32:07Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20261231-0022"
+    },
+    {
+      "at": "2026-12-31T23:32:11Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0022 في 8 ثانية (كود 1).",
       "request_id": "NR-20261231-0022"
     }
   ]
