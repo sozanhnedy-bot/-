@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:28:04Z",
+  "updated_at": "2026-12-31T02:28:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -11443,13 +11443,6 @@
     {
       "at": "2026-12-30T21:33:01Z",
       "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 309 كلمة والمطلوب 380 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-30T21:33:01Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 12 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
@@ -12786,6 +12779,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0001 في 7 ثانية (كود 1).",
       "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T02:28:07Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
