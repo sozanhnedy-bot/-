@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:00:49Z",
+  "updated_at": "2026-12-31T21:00:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14878,21 +14878,70 @@
         }
       },
       "updated_at": "2026-12-31T21:00:45Z"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T21:00:56Z",
+      "events": [
+        {
+          "at": "2026-12-31T21:00:56Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «كلام جميل عن بداية سنة جديدة 2027» (ترتيب 1 في google_trends_sa، ظهر 2026-12-31T20:50:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0021",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T21:00:56Z",
+        "primary_source": "الشرق الأوسط",
+        "primary_url": "https://aawsat.com/node/5358793",
+        "published_at": "2026-12-31T20:50:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2026-12-31T09:53:07Z",
+            "summary": "مع اقتراب العام الجديد، يتجدّد الأمل في أن تكون السنة المقبلة أفضل، ويبدأ كثيرون في وضع قائمة بالقرارات التي يتطلّعون من خلالها إلى تحسين حياتهم.",
+            "url": "https://aawsat.com/node/5358793"
+          },
+          {
+            "name": "Euronews.com",
+            "published_at": "2026-12-31T20:50:00Z",
+            "summary": "يورونيوز تقدّم 69 رسالة تهنئة بالعام الجديد 2027 لمختلف الأصدقاء والمعارف",
+            "url": "https://arabic.euronews.com/2026/12/30/the-69-best-whatsapp-messages-to-wish-a-happy-new-year-2027"
+          },
+          {
+            "name": "مجلة سيدتي",
+            "published_at": "2026-12-31T20:50:00Z",
+            "summary": "تهنئة لحماتي وأمي الثانية بالعام الجديد",
+            "url": "https://www.sayidaty.net/%D8%A8%D9%84%D8%B3/%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA-%D8%B2%D9%88%D8%AC%D9%8A%D8%A9/1844123-%D8%AA%D9%87%D9%86%D8%A6%D8%A9-%D9%84%D8%AD%D9%85%D8%A7%D8%AA%D9%8A-%D9%88%D8%A3%D9%85%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF"
+          }
+        ],
+        "title": "كلام جميل عن بداية سنة جديدة 2027",
+        "trend": {
+          "appeared_at": "2026-12-31T20:50:00Z",
+          "geo": "SA",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "title": "كلام جميل عن بداية سنة جديدة 2027",
+          "traffic": "100+"
+        }
+      },
+      "updated_at": "2026-12-31T21:00:56Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:46Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «لجنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:12:46Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:46Z",
       "robot": "radar",
@@ -16118,6 +16167,19 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261231-0020 في 5 ثانية (كود 0).",
       "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T21:00:50Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-31T21:00:56Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0021: الرادار طلب خبرًا من ترند «كلام جميل عن بداية سنة جديدة 2027» (ترتيب 1 في google_trends_sa، ظهر 2026-12-31T20:50:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0021"
     }
   ]
 }
