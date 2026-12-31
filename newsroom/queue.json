@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:34:24Z",
+  "updated_at": "2026-12-31T09:34:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10486,16 +10486,10 @@
     {
       "article": null,
       "attempts": {
-        "writer": 7
+        "writer": 8
       },
       "created_at": "2026-12-30T15:48:36Z",
       "events": [
-        {
-          "at": "2026-12-30T15:48:36Z",
-          "reason_ar": "الرادار طلب خبرًا من ترند «نقابة الموسيقيين» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T15:30:00Z) من 2 مصادر.",
-          "robot": "radar",
-          "state": "queued"
-        },
         {
           "at": "2026-12-30T15:48:41Z",
           "reason_ar": "بدأ writer التنفيذ.",
@@ -10729,16 +10723,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:34:48Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 230 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "gates": {
-        "length": 1,
+        "length": 2,
         "other": 5,
         "headings": 1
       },
       "image": null,
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر فيديو 14 عاماً)، «الحقائق» و«الخلفية» (تكرار وقف أصالة وجنات بالنقابة)، «الحقائق» و«الخلفية» (تكرار تاريخ وفاة محمد منير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2026-12-31T09:27:47Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 230 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -10746,9 +10746,9 @@
         "count": 1
       },
       "request_id": "NR-20261230-0014",
-      "stage": "writer",
-      "started_at": "2026-12-31T09:34:24Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T09:34:27Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10783,7 +10783,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T09:34:24Z"
+      "updated_at": "2026-12-31T09:34:48Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -12043,33 +12043,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T04:31:13Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T05:30:26Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T05:30:39Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T05:30:45Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T05:30:47Z",
       "robot": "writer",
@@ -13352,6 +13325,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T09:34:34Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 21 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T09:34:42Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T09:34:48Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 230 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T09:34:48Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0014 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
     }
   ]
