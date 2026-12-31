@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:39:56Z",
+  "updated_at": "2026-12-31T10:39:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12050,6 +12050,12 @@
           "reason_ar": "الكاتب سلّم مقال «توقعات الأبراج لعام 2027: تطلع للاستقرار المادي ورهان على الطاقة الإيجابية في ليلة رأس السنة» (242 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T10:39:58Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {},
@@ -12060,8 +12066,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0002",
       "stage": "illustrator",
-      "started_at": "2026-12-31T10:30:51Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:39:58Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12096,7 +12102,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:31:14Z"
+      "updated_at": "2026-12-31T10:39:58Z"
     },
     {
       "article": null,
@@ -12390,13 +12396,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:59:37Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T08:59:38Z",
       "robot": "writer",
@@ -13771,6 +13770,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0018 في 29 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:58Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0002 (المرحلة illustrator).",
+      "request_id": "NR-20261231-0002"
     }
   ]
 }
