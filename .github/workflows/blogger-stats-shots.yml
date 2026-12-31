@@ -1,0 +1,146 @@
+name: Blogger visits card
+
+# Builds the app, installs it on an emulator, opens the control panel's status tab and photographs
+# the visits card. A green build proves nothing about whether the card draws with real numbers, so
+# this run fails unless the card's own label is on screen and the log carries the fetched numbers.
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - "android-app/app/src/main/java/com/threadsdocumentarynews/app/ControlPanelActivity.java"
+      - ".github/workflows/blogger-stats-shots.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0"
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK
+        working-directory: android-app
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Boot the emulator and photograph the visits card
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: |
+            APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+            adb install -r "$APK" || { echo "::error::adb install failed"; exit 1; }
+            adb shell am start -S -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity --ez panel true --ei tab 0
+            sleep 16
+            adb exec-out screencap -p > shot-visits.png
+            echo "shot-visits.png: $(wc -c < shot-visits.png) bytes"
+            adb shell uiautomator dump /sdcard/ui.xml > /tmp/dump.txt 2>&1
+            cat /tmp/dump.txt
+            adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+            found=0
+            attempt=1
+            while [ "$attempt" -le 4 ]; do
+              if grep -q "آخر ٧ أيام" /tmp/ui.xml; then found=1; break; fi
+              echo "the visits card is not on screen yet (attempt $attempt of 4), waiting 10s"
+              sleep 10
+              adb exec-out screencap -p > shot-visits.png
+              adb shell uiautomator dump /sdcard/ui.xml > /tmp/dump.txt 2>&1
+              adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+              attempt=$((attempt + 1))
+            done
+            adb logcat -d -t 600 | grep -E "control panel visits" | tail -5 > visits-log.txt || true
+            cat visits-log.txt
+            {
+              echo "== visits card on the control panel =="
+              echo "apk bytes: $(wc -c < "$APK")"
+              echo "screenshot bytes: $(wc -c < shot-visits.png)"
+              echo "card label on screen: $found"
+              echo "--- panel log ---"
+              cat visits-log.txt
+            } > visits-report.txt
+            cat visits-report.txt
+            if [ "$found" -ne 1 ]; then echo "::error::the visits card did not appear on the control panel"; exit 1; fi
+            if ! grep -q "control panel visits: 7d=" visits-log.txt; then echo "::error::the panel never logged the fetched visit numbers"; exit 1; fi
+            if [ "$(wc -c < shot-visits.png)" -lt 15000 ]; then echo "::error::the shot looks blank"; exit 1; fi
+
+      - name: Keep the shot and the report in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          cp shot-visits.png docs/screenshots/control-panel-visits.png 2>/dev/null || true
+          cp visits-report.txt docs/screenshots/control-panel-visits.txt 2>/dev/null || true
+          git config user.name blogger-stats-bot
+          git config user.email blogger-stats-bot@users.noreply.github.com
+          git add docs/screenshots
+          git commit -m "Update control panel visits shot" || exit 0
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Update control panel visits shot" || exit 0
+            if git push; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push the shot"
+          exit 1
+
+      - name: Upload the shot as an artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: control-panel-visits
+          path: |
+            shot-visits.png
+            visits-report.txt
+          if-no-files-found: warn
+          retention-days: 30
