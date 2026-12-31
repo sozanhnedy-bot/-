@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:39:26Z",
+  "updated_at": "2026-12-31T17:39:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14172,12 +14172,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:08:52Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2026-12-31T14:08:55Z",
       "robot": "coordinator",
       "status": "success",
@@ -15505,6 +15499,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261231-0016 في 0 ثانية (كود 1).",
       "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:39:31Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
