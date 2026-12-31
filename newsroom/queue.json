@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:01:32Z",
+  "updated_at": "2026-12-31T09:02:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11643,14 +11643,14 @@
     {
       "request_id": "NR-20261231-0002",
       "created_at": "2026-12-31T02:35:35Z",
-      "updated_at": "2026-12-31T09:01:32Z",
-      "state": "running",
+      "updated_at": "2026-12-31T09:02:01Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
-      "next_attempt_at": "2026-12-31T08:49:48Z",
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-31T09:04:01Z",
+      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات عام 2027 ووفاء حامد)، «الحقائق» و«اللي بعده» (تكرار حظ الجوزاء والدلو والميزان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
       "topic": {
         "title": "برج العقرب 2027",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%A7%D9%84%D9%85%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%81%D9%89-2027-%D8%A3%D8%A8%D8%B1%D8%A7%D8%AC-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%88%D8%A3%D8%AE%D8%B1%D9%89-%D8%A3%D9%85%D8%A7%D9%85/7673607",
@@ -11736,16 +11736,23 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:02:01Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات عام 2027 ووفاء حامد)، «الحقائق» و«اللي بعده» (تكرار حظ الجوزاء والدلو والميزان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 4: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-31T09:01:32Z",
+      "started_at": "2026-12-31T09:01:35Z",
       "gates": {
-        "other": 3
+        "other": 3,
+        "repetition": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 2
+        "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار توقعات عام # ووفاء حامد الحقايق و ال",
+        "count": 1
       }
     },
     {
@@ -13180,6 +13187,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T09:01:42Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T09:02:00Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T09:02:01Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات عام 2027 ووفاء حامد)، «الحقائق» و«اللي بعده» (تكرار حظ الجوزاء والدلو والميزان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T09:02:02Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0002 في 27 ثانية (كود 1).",
       "request_id": "NR-20261231-0002"
     }
   ]
