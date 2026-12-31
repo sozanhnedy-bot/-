@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:07:08Z",
+  "updated_at": "2026-12-31T14:08:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13062,6 +13062,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «بوابة الشروق» (تشابه 14%) بعد 3 جولات تصحيح: «أكد محافظ القاهرة أن الدولة تعمل بتنسيق مشترك بين عدة قطاعات لتطوير واجهات المدن». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T14:08:20Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13070,7 +13076,7 @@
       "publication": null,
       "request_id": "NR-20261231-0008",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13111,8 +13117,8 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:07:05Z",
-      "started_at": "2026-12-31T14:06:48Z",
+      "updated_at": "2026-12-31T14:08:20Z",
+      "started_at": "2026-12-31T14:08:20Z",
       "gates": {
         "similarity": 1
       },
@@ -13124,13 +13130,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:37:06Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261230-0017 (المرحلة publisher).",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T10:37:07Z",
       "robot": "publisher",
@@ -14468,6 +14467,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T14:08:20Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
+      "request_id": "NR-20261231-0008"
     }
   ]
 }
