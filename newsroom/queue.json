@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:31:28Z",
+  "updated_at": "2026-12-31T11:32:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12157,6 +12157,18 @@
           "reason_ar": "الكاتب سلّم مقال «توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة» (286 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T11:32:10Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-31T11:32:12Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "gates": {
@@ -12166,20 +12178,20 @@
         "similarity": 1
       },
       "image": {
-        "alt": "توجهات الأبراج الفلكية للاستقرار المالي والتطور المهني في عام 2027",
-        "generated_at": "2026-12-31T10:52:22Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة",
+        "generated_at": "2026-12-31T11:32:12Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0002",
-      "stage": "illustrator",
-      "started_at": "2026-12-31T11:30:58Z",
+      "stage": "editor",
+      "started_at": "2026-12-31T11:32:10Z",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -12215,7 +12227,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T11:31:28Z"
+      "updated_at": "2026-12-31T11:32:12Z"
     },
     {
       "article": null,
