@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T21:42:08Z",
+  "generated_at": "2026-12-31T21:43:38Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 12 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 12 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-31T23:00:44+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 31,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 4,
+    "blocked": 5,
     "done": 41,
     "failed": 1,
     "dropped_insufficient_sources": 31,
@@ -1368,7 +1368,7 @@
     },
     {
       "request_id": "NR-20261231-0023",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "فيلم حدوته",
       "trend": {
@@ -1382,7 +1382,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     }
   ]
 }

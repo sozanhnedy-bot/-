@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-31T23:00+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 42 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T21:42:08Z
+آخر تحديث: 2026-12-31T21:43:38Z
 
-queued: 1 · running: 0 · blocked: 4 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
+queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
 اترمى لنقص مصادر: 31
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 78 · منشورة: 42
@@ -44,13 +44,13 @@ queued: 1 · running: 0 · blocked: 4 · done: 41 · failed: 1 · dropped_insuff
 | NR-20261231-0020 | done | done | نادي النجمة (#7) | رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html | — | — |
 | NR-20261231-0021 | blocked | writer | كلام جميل عن بداية سنة جديدة 2027 (#1) | كلام جميل عن بداية سنة جديدة 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0022 | blocked | writer | عد تنازلي 2027 (#2) | عد تنازلي 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0023 | queued | writer | فيلم حدوته (#2) | فيلم حدوته | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. |
+| NR-20261231-0023 | blocked | writer | فيلم حدوته (#2) | فيلم حدوته | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
-- NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 12 خبر منشور بغير صورة من إنتاجنا.
