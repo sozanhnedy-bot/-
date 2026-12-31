@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:44:37Z",
+  "updated_at": "2026-12-31T17:44:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14378,6 +14378,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2026-12-31T17:44:39Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -14394,8 +14400,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0018",
       "stage": "editor",
-      "started_at": "2026-12-31T17:44:33Z",
-      "state": "queued",
+      "started_at": "2026-12-31T17:44:39Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14436,16 +14442,10 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T17:44:36Z"
+      "updated_at": "2026-12-31T17:44:39Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:42:43Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T14:44:11Z",
       "robot": "radar",
@@ -15768,6 +15768,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261231-0018 في 4 ثانية (كود 0).",
+      "request_id": "NR-20261231-0018"
+    },
+    {
+      "at": "2026-12-31T17:44:39Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261231-0018 (المرحلة editor).",
       "request_id": "NR-20261231-0018"
     }
   ]
