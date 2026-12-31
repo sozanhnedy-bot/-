@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:45:58Z",
+  "updated_at": "2026-12-31T14:46:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13352,7 +13352,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2026-12-31T14:44:21Z",
       "events": [
@@ -13379,14 +13379,20 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:46:25Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 41%) بعد 3 جولات تصحيح: «تضمنت شهادة أحد الملثمين المشاركين في الإعدام إقراره بحالة التردد التي انتابته، ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "gates": {
-        "similarity": 1
+        "similarity": 2
       },
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 35%) بعد 3 جولات تصحيح: «وأكد أحد الملثمين الذين شاركوا في المهمة أنه التحق بوزارة العدل عقب سقوط النظام،». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2026-12-31T14:45:52Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 41%) بعد 3 جولات تصحيح: «تضمنت شهادة أحد الملثمين المشاركين في الإعدام إقراره بحالة التردد التي انتابته، ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "count": 1,
@@ -13394,9 +13400,9 @@
         "signature": "الكاتب لسه قريب من صياغه الجزيره نت تشابه # بعد # جولات تصحيح واكد احد الملثمين الذين شارك"
       },
       "request_id": "NR-20261231-0010",
-      "stage": "writer",
-      "started_at": "2026-12-31T14:45:58Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T14:46:01Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13431,7 +13437,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T14:45:58Z"
+      "updated_at": "2026-12-31T14:46:25Z"
     },
     {
       "article": {
@@ -13585,34 +13591,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:52:13Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T10:52:13Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T10:52:16Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261231-0002 في 13 ثانية (كود 0).",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T10:52:18Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261231-0002 (المرحلة illustrator).",
-      "request_id": "NR-20261231-0002"
-    },
     {
       "at": "2026-12-31T10:52:23Z",
       "robot": "illustrator",
@@ -14910,6 +14888,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0010 (المرحلة writer).",
+      "request_id": "NR-20261231-0010"
+    },
+    {
+      "at": "2026-12-31T14:46:08Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0010"
+    },
+    {
+      "at": "2026-12-31T14:46:13Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0010"
+    },
+    {
+      "at": "2026-12-31T14:46:20Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الجزيرة نت 41%",
+      "request_id": "NR-20261231-0010"
+    },
+    {
+      "at": "2026-12-31T14:46:25Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0010 في 24 ثانية (كود 1).",
       "request_id": "NR-20261231-0010"
     }
   ]
