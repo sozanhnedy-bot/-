@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:47:47Z",
+  "updated_at": "2026-12-31T10:48:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12357,7 +12357,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 8
+        "writer": 9
       },
       "created_at": "2026-12-31T07:32:46Z",
       "events": [
@@ -12468,15 +12468,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:48:06Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 42%) بعد 3 جولات تصحيح: «وناقش الاجتماع الحكومي تفاصيل إنشاء سبع مناطق حرة عامة جديدة تشمل العلمين الجديد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "gates": {
         "length": 1,
-        "similarity": 1
+        "similarity": 2
       },
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 69%) بعد 3 جولات تصحيح: «وتتوزع هذه المناطق على مدن العلمين الجديدة وبرج العرب الجديدة وأكتوبر الجديدة وس». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2026-12-31T10:47:24Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 42%) بعد 3 جولات تصحيح: «وناقش الاجتماع الحكومي تفاصيل إنشاء سبع مناطق حرة عامة جديدة تشمل العلمين الجديد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -12484,9 +12490,9 @@
         "count": 1
       },
       "request_id": "NR-20261231-0004",
-      "stage": "writer",
-      "started_at": "2026-12-31T10:47:47Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T10:47:50Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12521,52 +12527,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T10:47:47Z"
+      "updated_at": "2026-12-31T10:48:06Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:35:00Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T09:35:11Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T09:35:18Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T09:35:18Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — اليوم السابع 33%، المصري اليوم 21%",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T09:35:23Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0018 في 30 ثانية (كود 1).",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T09:35:26Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
-      "request_id": "NR-20261231-0001"
-    },
     {
       "at": "2026-12-31T09:35:42Z",
       "robot": "writer",
@@ -13908,6 +13872,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T10:47:56Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 31 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T10:48:03Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T10:48:03Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T10:48:03Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T10:48:04Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — اليوم السابع 42%",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T10:48:07Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0004 في 17 ثانية (كود 1).",
       "request_id": "NR-20261231-0004"
     }
   ]
