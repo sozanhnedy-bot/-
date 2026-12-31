@@ -11321,13 +11321,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T21:22:16Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261230-0017: الرادار طلب خبرًا من ترند «ليلة رأس السنة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T21:10:00Z) من 3 مصادر.",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-30T21:22:20Z",
       "robot": "radar",
       "status": "step_end",
@@ -12672,6 +12665,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-31T00:28:23Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
