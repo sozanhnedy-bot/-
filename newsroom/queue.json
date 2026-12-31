@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:42:24Z",
+  "updated_at": "2026-12-31T17:43:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28,7 +28,7 @@
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
       "rtarabic.com": 2,
-      "daralmaref.com": 1
+      "daralmaref.com": 2
     },
     "idle_chain": 1
   },
@@ -14319,13 +14319,6 @@
     {
       "at": "2026-12-31T14:41:11Z",
       "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0009"
-    },
-    {
-      "at": "2026-12-31T14:41:11Z",
-      "robot": "writer",
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — www.hiamag.com 25%، المصري اليوم 61%",
       "request_id": "NR-20261231-0009"
@@ -15648,6 +15641,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T17:43:11Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — daralmaref.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 73)",
+      "request_id": "NR-20261231-0017"
     }
   ]
 }
