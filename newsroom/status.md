@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T13:47:24Z
+آخر تحديث: 2026-12-31T14:07:07Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 23 · needs_review: 0
+queued: 1 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 23 · needs_review: 0
 اترمى لنقص مصادر: 23
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 62 · منشورة: 39
+إجمالي الشغلانات: 63 · منشورة: 39
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261229-0007 | done | done | modern sport vs al masry (#1) | تشكيلات الفرق ومواجهات الدوري المصري الممتاز | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html | مقبولة | — |
 | NR-20261229-0008 | done | done | everton vs man city (#2) | مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html | مقبولة | — |
 | NR-20261229-0009 | done | done | مطار القاهرة الدولي (#2) | تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html | مقبولة | — |
 | NR-20261229-0010 | dropped_insufficient_sources | done | اعراض متحور كورونا الجديد (#1) | اعراض متحور كورونا الجديد | — | — | مصادر غير كافية للكتابة: المحتوى المتاح في المصادر لا يكفي لتوليد تقري |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0005 | done | done | قانون التصالح (#3) | الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html | — | — |
 | NR-20261231-0006 | dropped_insufficient_sources | done | منتخب السويس بتروجيت (#5) | منتخب السويس بتروجيت | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ي |
 | NR-20261231-0007 | dropped_insufficient_sources | done | محمد سامي (#1) | محمد سامي | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
+| NR-20261231-0008 | queued | writer | محافظة القاهرة (#9) | محافظة القاهرة | — | — | الكاتب لسه قريب من صياغة «بوابة الشروق» (تشابه 14%) بعد 3 جولات تصحيح: |
 
 ## محتاج مراجعة
 
