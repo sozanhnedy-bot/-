@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:44:09Z",
+  "updated_at": "2026-12-31T10:44:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12151,7 +12151,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 8
+        "writer": 9
       },
       "created_at": "2026-12-31T06:30:28Z",
       "events": [
@@ -12262,15 +12262,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:44:43Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 100%) بعد 3 جولات تصحيح: «خصومه بيحسوا بهيبته من غير ما ينطق بكلمة»..». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 9: إعادة بعد 120 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 137 كلمة وأقل من الحد 200، فرجع للكاتب.",
-      "next_attempt_at": "2026-12-31T10:42:33Z",
+      "last_error_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 100%) بعد 3 جولات تصحيح: «خصومه بيحسوا بهيبته من غير ما ينطق بكلمة»..». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": "2026-12-31T10:46:43Z",
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12311,14 +12317,15 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T10:44:09Z",
-      "started_at": "2026-12-31T10:44:09Z",
+      "updated_at": "2026-12-31T10:44:43Z",
+      "started_at": "2026-12-31T10:44:11Z",
       "gates": {
-        "length": 1
+        "length": 1,
+        "similarity": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "signature": "الكاتب لسه قريب من صياغه عكاظ تشابه # بعد # جولات تصحيح خصومه بيحسوا بهيبته من غير ما ينطق",
         "count": 1
       }
     },
@@ -12474,34 +12481,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:05:23Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:05:24Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات الباحثة وفاء حامد)، «الحقائق» و«اللي بعده» (تكرار تفاصيل الأبراج لعام 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:05:24Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0002 في 17 ثانية (كود 1).",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:05:26Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T09:05:36Z",
       "robot": "writer",
@@ -13856,6 +13835,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:44:21Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:44:32Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:44:40Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — عكاظ 100%، عكاظ 26%",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:44:43Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0003 في 31 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
     }
   ]
