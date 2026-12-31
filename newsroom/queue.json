@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:30:13Z",
+  "updated_at": "2026-12-31T10:30:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11324,7 +11324,7 @@
         "word_count": 374
       },
       "attempts": {
-        "writer": 11
+        "writer": 12
       },
       "created_at": "2026-12-30T22:51:48Z",
       "events": [
@@ -11495,9 +11495,17 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:30:46Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 121 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 12: إعادة بعد 120 ثانية)"
         }
       ],
-      "gates": {},
+      "gates": {
+        "length": 1
+      },
       "image": {
         "alt": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
         "generated_at": "2026-12-30T22:52:25Z",
@@ -11506,18 +11514,18 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": "2026-12-31T10:21:41Z",
+      "last_error_ar": "المقال 121 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T10:32:46Z",
       "publication": null,
       "rejection": {
-        "count": 1,
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه اليوم السابع تشابه # بعد # جولات تصحيح وفي السياق ذاته اعلنت الهي"
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
       },
       "request_id": "NR-20261230-0018",
       "stage": "writer",
-      "started_at": "2026-12-31T10:30:13Z",
-      "state": "running",
+      "started_at": "2026-12-31T10:30:16Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11558,7 +11566,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T10:30:13Z"
+      "updated_at": "2026-12-31T10:30:46Z"
     },
     {
       "article": {
@@ -12215,42 +12223,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T07:41:35Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
-    },
-    {
-      "at": "2026-12-31T07:41:38Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T07:43:08Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
-    },
-    {
-      "at": "2026-12-31T07:43:11Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T07:44:34Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
-    },
-    {
-      "at": "2026-12-31T07:44:37Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T07:46:06Z",
       "robot": "coordinator",
@@ -13578,6 +13550,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:30:32Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:30:45Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:30:46Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:30:46Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:30:46Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 120 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:30:46Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0018 في 30 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
     }
   ]
