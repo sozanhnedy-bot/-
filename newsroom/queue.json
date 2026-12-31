@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:33:28Z",
+  "updated_at": "2026-12-31T11:40:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12208,6 +12208,12 @@
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html",
           "robot": "publisher",
           "state": "done"
+        },
+        {
+          "at": "2026-12-31T11:40:28Z",
+          "robot": "publisher",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة."
         }
       ],
       "gates": {
@@ -12225,7 +12231,7 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": null,
+      "last_error_ar": "قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة.",
       "next_attempt_at": null,
       "publication": {
         "cover_omitted": "title_card",
@@ -12242,7 +12248,7 @@
       "request_id": "NR-20261231-0002",
       "stage": "done",
       "started_at": "2026-12-31T11:33:21Z",
-      "state": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12277,7 +12283,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T11:33:23Z"
+      "updated_at": "2026-12-31T11:40:28Z"
     },
     {
       "article": null,
