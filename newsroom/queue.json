@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:34:02Z",
+  "updated_at": "2026-12-31T22:34:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15330,16 +15330,22 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2026-12-31T22:34:12Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2026-12-31T23:34:12Z",
       "publication": null,
       "request_id": "NR-20261231-0025",
       "stage": "writer",
-      "started_at": "2026-12-31T22:34:02Z",
-      "state": "running",
+      "started_at": "2026-12-31T22:34:05Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15364,22 +15370,10 @@
         ],
         "title": "الرئيس الكوبي يتعهد بأن بلاده لن \"تخضع لإمبراطورية\" الولايات المتحدة"
       },
-      "updated_at": "2026-12-31T22:34:02Z"
+      "updated_at": "2026-12-31T22:34:12Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:43:13Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «تيبو كورتوا» اترمى."
-    },
-    {
-      "at": "2026-12-31T18:43:16Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 10 ثانية (كود 0)."
-    },
     {
       "at": "2026-12-31T18:43:19Z",
       "robot": "coordinator",
@@ -16639,6 +16633,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0025 (المرحلة writer).",
+      "request_id": "NR-20261231-0025"
+    },
+    {
+      "at": "2026-12-31T22:34:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4493 حرف (النهاية 4493)",
+      "request_id": "NR-20261231-0025"
+    },
+    {
+      "at": "2026-12-31T22:34:13Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0025 في 7 ثانية (كود 1).",
       "request_id": "NR-20261231-0025"
     }
   ]
