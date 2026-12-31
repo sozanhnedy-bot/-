@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:34:51Z",
+  "updated_at": "2026-12-31T10:35:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22,7 +22,7 @@
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
       "arabi21.com": 6,
-      "www.masrawy.com": 13,
+      "www.masrawy.com": 14,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
@@ -9402,14 +9402,14 @@
     {
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
-      "updated_at": "2026-12-31T10:34:51Z",
-      "state": "running",
+      "updated_at": "2026-12-31T10:35:15Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 15
+        "writer": 16
       },
-      "next_attempt_at": "2026-12-31T10:33:34Z",
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
+      "next_attempt_at": "2026-12-31T10:37:15Z",
+      "last_error_ar": "المقال 194 كلمة وأقل من الحد 200، فرجع للكاتب.",
       "topic": {
         "title": "الشركة القابضة لكهرباء مصر",
         "primary_url": "https://www.youm7.com/story/2026/12/29/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D9%85%D8%B9-%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A-%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%87%D8%A7/7672946",
@@ -9501,12 +9501,6 @@
       },
       "publication": null,
       "events": [
-        {
-          "at": "2026-12-30T11:22:50Z",
-          "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
         {
           "at": "2026-12-30T11:23:30Z",
           "robot": "writer",
@@ -9740,17 +9734,24 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:35:15Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 194 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 16: إعادة بعد 120 ثانية)"
         }
       ],
-      "started_at": "2026-12-31T10:34:51Z",
+      "started_at": "2026-12-31T10:34:54Z",
       "rejection": {
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه صدي البلد تشابه # بعد # جولات تصحيح واكد ابراهيم عبد النظير عضو ل",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       },
       "gates": {
         "similarity": 1,
-        "paragraphs": 1
+        "paragraphs": 1,
+        "length": 1
       }
     },
     {
@@ -12260,46 +12261,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T08:34:09Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تخصيص أكثر من 46.5 ألف كم)، «الحقائق» و«الخلفية» (حزمة حوافز وعقود طويلة الأجل)، «الحقائق» و«اللي بعده» (الخطط المخططة للفترة 2026 و2029) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-31T08:34:10Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0009 في 15 ثانية (كود 1).",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-31T08:44:15Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 9 دقيقة."
-    },
-    {
-      "at": "2026-12-31T08:44:18Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T08:55:07Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
-      "request_id": "NR-20261231-0001"
-    },
-    {
-      "at": "2026-12-31T08:55:26Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0001"
-    },
-    {
       "at": "2026-12-31T08:55:42Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -13639,6 +13600,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T10:35:02Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T10:35:14Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، اللي بعده",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T10:35:15Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T10:35:15Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T10:35:15Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 193 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T10:35:15Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0009 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
     }
   ]
