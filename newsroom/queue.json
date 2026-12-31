@@ -13517,21 +13517,21 @@
         },
         {
           "at": "2026-12-31T14:49:04Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:51:09Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:51:19Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
         }
       ],
       "gates": {
@@ -13550,9 +13550,9 @@
       "next_attempt_at": "2026-12-31T20:51:19Z",
       "publication": null,
       "rejection": {
+        "count": 2,
         "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 2
+        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren"
       },
       "request_id": "NR-20261231-0011",
       "stage": "writer",
@@ -13599,47 +13599,56 @@
         },
         {
           "at": "2026-12-31T14:46:34Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:46:46Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:49:07Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:49:19Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:51:22Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:51:34Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
         }
       ],
+      "gates": {
+        "other": 3
+      },
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "next_attempt_at": "2026-12-31T20:51:34Z",
       "publication": null,
+      "rejection": {
+        "count": 3,
+        "robot": "writer",
+        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren"
+      },
       "request_id": "NR-20261231-0012",
       "stage": "writer",
+      "started_at": "2026-12-31T14:51:25Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -13671,16 +13680,7 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T14:51:34Z",
-      "started_at": "2026-12-31T14:51:25Z",
-      "gates": {
-        "other": 3
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 3
-      }
+      "updated_at": "2026-12-31T14:51:34Z"
     },
     {
       "article": null,
@@ -13697,35 +13697,44 @@
         },
         {
           "at": "2026-12-31T14:49:22Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:49:38Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:51:37Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:51:49Z",
+          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         }
       ],
+      "gates": {
+        "other": 2
+      },
       "image": null,
       "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
       "next_attempt_at": "2026-12-31T14:53:49Z",
       "publication": null,
+      "rejection": {
+        "count": 1,
+        "robot": "writer",
+        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i"
+      },
       "request_id": "NR-20261231-0013",
       "stage": "writer",
+      "started_at": "2026-12-31T14:51:39Z",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -13751,16 +13760,7 @@
         ],
         "title": "3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»"
       },
-      "updated_at": "2026-12-31T14:51:49Z",
-      "started_at": "2026-12-31T14:51:39Z",
-      "gates": {
-        "other": 2
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i",
-        "count": 1
-      }
+      "updated_at": "2026-12-31T14:51:49Z"
     },
     {
       "article": null,
@@ -13838,6 +13838,36 @@
     }
   ],
   "log": [
+    {
+      "at": "2026-12-31T12:47:05Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 50 دقيقة."
+    },
+    {
+      "at": "2026-12-31T12:47:09Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T12:53:46Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.3 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
+    },
+    {
+      "at": "2026-12-31T13:09:04Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 28 دقيقة."
+    },
+    {
+      "at": "2026-12-31T13:09:07Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار · [coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 28 دقيقة. · [main a5ce38f] newsroom: طلب جولة جديدة · 1 file changed, 7 insertions(+), 8 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
     {
       "at": "2026-12-31T13:13:27Z",
       "robot": "radar",
@@ -15126,46 +15156,11 @@
       "request_id": "NR-20261231-0012"
     },
     {
-      "at": "2026-12-31T14:51:30Z",
+      "at": "2026-12-31T14:51:27Z",
       "robot": "writer",
       "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3883 حرف (النهاية 3883)",
-      "request_id": "NR-20261231-0012"
-    },
-    {
-      "at": "2026-12-31T14:51:34Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0012 في 9 ثانية (كود 1).",
-      "request_id": "NR-20261231-0012"
-    },
-    {
-      "at": "2026-12-31T14:51:37Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0013 (المرحلة writer).",
-      "request_id": "NR-20261231-0013"
-    },
-    {
-      "at": "2026-12-31T14:51:44Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4151 حرف (النهاية 4151)",
-      "request_id": "NR-20261231-0013"
-    },
-    {
-      "at": "2026-12-31T14:51:49Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0013 في 10 ثانية (كود 1).",
-      "request_id": "NR-20261231-0013"
-    },
-    {
-      "at": "2026-12-31T14:51:51Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0014 (المرحلة writer).",
-      "request_id": "NR-20261231-0014"
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20261231-0011"
     }
   ]
 }
