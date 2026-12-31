@@ -54,6 +54,11 @@ ALLOWED_FEED_HOSTS = {
     "rss.dw.com",
     "arabic.cnn.com",
     "alroeya-news.com",
+    # ٣١ ديسمبر: خلاصات عربية إضافية عشان طابور غرفة الأخبار ما يفضاش.
+    "arabic.rt.com",
+    "www.alquds.co.uk",
+    "arabi21.com",
+    "www.annahar.com",
 }
 GENERIC_IMAGE_PATH_MARKERS = ("logo", "social-preview", "primary-color", "newsgroup-logos", "news-slate-stream", "/seo/", "business_standard_1_685x385.jpg", "default.jpg", "poster-image-")
 RSS_NO_DETAILS = "لا تتوفر تفاصيل كافية بعد لإعداد تقرير موثق داخل الموقع؛ سيظل الخبر ضمن قائمة الرصد فقط."
