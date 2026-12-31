@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:21Z",
+  "updated_at": "2026-12-31T21:59:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13597,15 +13597,15 @@
         },
         {
           "at": "2026-12-31T21:59:19Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T21:59:21Z",
+          "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "gates": {
@@ -15198,12 +15198,6 @@
       "at": "2026-12-31T18:14:41Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:14:41Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -16453,6 +16447,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0011 (المرحلة publisher).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T21:59:23Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261231-0011 في 1 ثانية (كود 0).",
       "request_id": "NR-20261231-0011"
     }
   ]
