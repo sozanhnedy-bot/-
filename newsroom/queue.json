@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:08:52Z",
+  "updated_at": "2026-12-31T14:11:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13126,6 +13126,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اقتباس بدون اسم مصدره: «شارع الفن 2»، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T14:11:00Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -13150,8 +13156,8 @@
       },
       "request_id": "NR-20261231-0008",
       "stage": "writer",
-      "started_at": "2026-12-31T14:08:48Z",
-      "state": "queued",
+      "started_at": "2026-12-31T14:11:00Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13192,17 +13198,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:08:48Z"
+      "updated_at": "2026-12-31T14:11:00Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:37:37Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 115 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-31T10:37:38Z",
       "robot": "writer",
@@ -14538,6 +14537,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T14:11:00Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
+      "request_id": "NR-20261231-0008"
     }
   ]
 }
