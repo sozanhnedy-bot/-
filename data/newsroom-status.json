@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T22:03:01Z",
+  "generated_at": "2026-12-31T22:04:54Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 13 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 43,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 31,
+  "dropped_insufficient_sources": 32,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 4,
     "done": 42,
     "failed": 1,
-    "dropped_insufficient_sources": 31,
+    "dropped_insufficient_sources": 32,
     "needs_review": 0
   },
   "items": [
@@ -1383,6 +1383,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20261231-0024",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
+      "title": "مايا دياب",
+      "trend": {
+        "appeared_at": "2026-12-31T20:10:00Z",
+        "geo": "EG",
+        "rank": 7,
+        "source": "google_trends_eg",
+        "title": "مايا دياب",
+        "traffic": "5000+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.almasryalyoum.com، www.khabrabyad.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     }
   ]
 }
