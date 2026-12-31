@@ -474,6 +474,7 @@ def rejection_signature(reason_ar: object) -> str:
 # ما تقفلش بند أبدًا — تصلّح أو تعيد المحاولة، والمحتوى هو اللي بيوقف البند.
 FORMAT_GATES = {"mixed_number", "paragraphs", "headings", "format"}
 GATE_MARKERS = (
+    ("repetition", "نفس الحكاية"),
     ("mixed_number", "عدد مخلوط"),
     ("paragraphs", "أقل من أربع فقرات"),
     ("headings", "الأقسام الإلزامية"),
@@ -486,6 +487,11 @@ GATE_MARKERS = (
     ("quotes", "اقتباس"),
 )
 GATE_LIMIT = 3
+# قرار ٣١ ديسمبر: بند بيترفض من بوابة جودة مرتين يتقفل ويتشال من الطابور، والسلسلة
+# تكمّل على اللي بعده. الحادثة: NR-20261230-0009 خد ١٣ محاولة على نفس المحتوى، وكل
+# مرة كان بيرجع بعد ٦ ساعات — لفّ مش مثابرة، والغرفة قعدت عاطلة والموقع ما نشرش.
+QUALITY_GATES = {"repetition", "similarity", "length", "numbers", "quotes"}
+GATE_ATTEMPT_LIMIT = 2
 
 
 def gate_of(reason_ar: object) -> str:
@@ -518,6 +524,12 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
             item["stage"] = target_stage
         record_event(item, robot, STATE_QUEUED,
                      f"{reason_ar} (بوابة تنسيق «{gate}»، محاولة {gates[gate]}: إعادة بعد {wait} ثانية)")
+        return
+    if retryable and gate in QUALITY_GATES and gates[gate] >= GATE_ATTEMPT_LIMIT:
+        # المحاولات خلصت على بوابة محتوى: البند يتشال من الطابور بسبب مسجّل،
+        # والمنسّق يكمّل على البند اللي بعده في نفس الجولة.
+        drop_item(queue, item, robot,
+                  f"أُغلق بعد محاولتين على بوابة «{gate}»: {reason_ar}")
         return
     signature = rejection_signature(reason_ar)
     previous = item.get("rejection") or {}

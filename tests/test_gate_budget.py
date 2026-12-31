@@ -31,25 +31,52 @@ class GateBudgetTests(unittest.TestCase):
             self.assertEqual(item["state"], common.STATE_QUEUED)
         self.assertEqual(item["gates"]["mixed_number"], 6)
 
-    def test_a_content_gate_closes_after_three_in_the_same_gate(self):
+    def test_a_content_gate_closes_after_two_in_the_same_gate(self):
+        # قرار ٣١ ديسمبر: بوابة المحتوى بتقفل البند بعد محاولتين وتشيله من الطابور،
+        # مش بعد ٣ وترجّعه بعد ٦ ساعات.
         item = fresh_item()
         queue = {"schema_version": 1, "items": [item], "policy": {}}
-        for _ in range(3):
+        for _ in range(2):
             common.apply_failure(queue, item, "writer",
                                  "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 59%).",
                                  target_stage=common.STAGE_WRITER)
-        self.assertEqual(item["state"], common.STATE_BLOCKED)
-        self.assertEqual(item["gates"]["similarity"], 3)
+        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["stage"], common.STATE_DONE)
+        self.assertIsNone(item["next_attempt_at"])
+        self.assertIn("بوابة «similarity»", item["last_error_ar"])
+        self.assertEqual(item["gates"]["similarity"], 2)
+
+    def test_repetition_is_a_content_gate_of_its_own(self):
+        item = fresh_item()
+        queue = {"schema_version": 1, "items": [item], "policy": {}}
+        reason = ("أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» — البند رجع "
+                  "للكاتب يكتب كل قسم بمعلومة جديدة.")
+        common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
+        self.assertEqual(item["state"], common.STATE_QUEUED)
+        self.assertEqual(item["gates"]["repetition"], 1)
+        common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
+        self.assertEqual(item["state"], common.STATE_DROPPED)
+
+    def test_an_unexpected_error_does_not_close_the_item(self):
+        item = fresh_item()
+        queue = {"schema_version": 1, "items": [item], "policy": {}}
+        for _ in range(2):
+            common.apply_failure(queue, item, "writer", "عطل غير متوقع في writer: KeyError",
+                                 target_stage=common.STAGE_WRITER)
+        self.assertEqual(item["state"], common.STATE_QUEUED)
+        self.assertEqual(item["gates"]["other"], 2)
 
     def test_each_gate_has_its_own_budget(self):
         item = fresh_item()
         queue = {"schema_version": 1, "items": [item], "policy": {}}
         common.apply_failure(queue, item, "writer", "تشابه مع المصدر 59%.")
         common.apply_failure(queue, item, "writer", "عدد مخلوط: «ألفين و7».")
-        common.apply_failure(queue, item, "writer", "تشابه مع المصدر 61%.")
         self.assertEqual(item["state"], common.STATE_QUEUED)
-        self.assertEqual(item["gates"]["similarity"], 2)
+        self.assertEqual(item["gates"]["similarity"], 1)
         self.assertEqual(item["gates"]["mixed_number"], 1)
+        common.apply_failure(queue, item, "writer", "تشابه مع المصدر 61%.")
+        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["gates"]["similarity"], 2)
 
 
 if __name__ == "__main__":

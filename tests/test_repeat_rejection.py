@@ -21,25 +21,22 @@ class RepeatRejectionTests(unittest.TestCase):
         self.assertEqual(item["state"], common.STATE_QUEUED)
         self.assertIsNotNone(item["next_attempt_at"])
 
-    def test_the_same_reason_twice_still_retries(self):
-        # كان بيحمي: البند ما يلفّ في الطابور على نفس السبب للأبد. الحماية دي بقت
-        # «٣ مرات في نفس البوابة» (٣٠ ديسمبر): مرتين مش كفاية عشان نقتل بند — ده كان
-        # بيقفل بنود على شكل كتابة قبل ما حد يصلّحه.
+    def test_one_rejection_still_retries(self):
+        # محاولة واحدة على بوابة محتوى = إعادة. التانية بتقفل البند (قرار ٣١ ديسمبر).
         item = fresh_item()
         reason = "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «السادسة عشرة» (= 16)"
         common.apply_failure({}, item, "writer", reason, target_stage="writer")
-        common.apply_failure({}, item, "writer", reason.replace("16", "17"),
-                             target_stage="writer")
         self.assertEqual(item["state"], common.STATE_QUEUED)
-        self.assertEqual(item["gates"]["numbers"], 2)
+        self.assertEqual(item["gates"]["numbers"], 1)
 
-    def test_the_same_gate_three_times_blocks(self):
+    def test_the_same_gate_twice_drops_the_item(self):
+        # ٣١ ديسمبر: بوابة المحتوى بتقفل بعد محاولتين وتشيل البند من الطابور.
         item = fresh_item()
         reason = "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «السادسة عشرة» (= 16)"
-        for _ in range(3):
+        for _ in range(2):
             common.apply_failure({}, item, "writer", reason, target_stage="writer")
-        self.assertEqual(item["state"], common.STATE_BLOCKED)
-        self.assertIn("نفس البوابة", item["last_error_ar"])
+        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertIn("بوابة «numbers»", item["last_error_ar"])
 
     def test_different_reasons_keep_retrying(self):
         item = fresh_item()
