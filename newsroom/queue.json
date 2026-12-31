@@ -15375,12 +15375,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:43:19Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
-    {
       "at": "2026-12-31T18:43:22Z",
       "robot": "coordinator",
       "status": "success",
@@ -16648,6 +16642,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0025 في 7 ثانية (كود 1).",
       "request_id": "NR-20261231-0025"
+    },
+    {
+      "at": "2026-12-31T22:42:07Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
