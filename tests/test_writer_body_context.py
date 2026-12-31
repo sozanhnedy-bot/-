@@ -41,8 +41,10 @@ class BodyContextTests(unittest.TestCase):
     def test_sections_are_written_with_the_body(self):
         seen = {}
 
-        def fake_write_section(client, model, facts_block, brief, queue, item):
+        def fake_write_section(client, model, facts_block, brief, queue, item,
+                               written=None):
             seen["block"] = facts_block
+            seen.setdefault("written", []).append(list(written or []))
             return "<p>فقرة من تأليفي عن الاجتماع الأسبوعي للحكومة وما دار فيه من ملفات.</p>"
 
         original = writer.write_section
@@ -56,6 +58,9 @@ class BodyContextTests(unittest.TestCase):
             writer.write_section = original
         self.assertIn("متن المصادر", seen["block"])
         self.assertIn("الاجتماع الأسبوعي", seen["block"])
+        # قرار ٣١ ديسمبر: كل قسم بيشوف اللي اتكتب قبله عشان ما يكررش نفس المعلومة.
+        self.assertEqual(seen["written"][0], [])
+        self.assertTrue(seen["written"][-1])
 
 
 if __name__ == "__main__":

@@ -523,10 +523,15 @@ def english_keywords(payload: dict) -> list[str]:
     return words
 
 
-SECTIONS_REPEAT_PROMPT = """اقرا أقسام المقال دي، وحدد الأزواج اللي بتقول نفس المعلومة مرتين.
+SECTIONS_REPEAT_PROMPT = """اقرا أقسام المقال دي، وحدد الأزواج اللي فيها نفس الجملة أو نفس الرقم في نفس السياق.
 
-المطلوب مش تشابه لفظي: لو نفس الخبر أو نفس البيان أو نفس التعزية أو نفس الرقم اتكرر في
-قسمين بصياغة مختلفة، ده تكرار. قسم بيقول حاجة جديدة = مش تكرار.
+التكرار الحقيقي واحد من اتنين بس:
+- نفس الجملة أو شبه نفس الجملة: ٦ كلمات متتالية أو أكتر متطابقة بين قسمين.
+- نفس الرقم أو نفس الاسم بيتكرر بنفس المعنى والسياق في قسمين.
+
+مش تكرار (قرار ٣١ ديسمبر): القسمين بيتكلموا عن نفس الخبر أو نفس الموضوع، لكن كل واحد
+بيضيف معلومة أو تفصيلة مختلفة. «الحقائق» بتحكي اللي حصل و«الخلفية» بتحكي السياق
+و«اللي بعده» بتحكي المتوقع — ده مش تكرار. لو مش متأكد، اعتبره مش تكرار.
 
 الأقسام:
 {sections}
@@ -992,6 +997,8 @@ SECTION_PROMPT = """تكتب قسمًا واحدًا من تقرير خبري ع
 قواعد ملزمة:
 - من ورقة الحقائق اللي تحت بس. ممنوع رقم أو اسم أو اقتباس أو تاريخ مش موجود فيها.
 - ممنوع تكرار فكرة أو جملة، وممنوع إعادة صياغة العنوان.
+- خد حقائق جديدة ما اتقالتش في الأقسام اللي قبل كده؛ لو مفيش حقائق جديدة كفاية للقسم ده،
+  ارجّع {{"insufficient": true, "reason": "سبب مختصر"}} بدل ما تعيد اللي اتقال.
 - لو الحقائق المتاحة مش كفاية للقسم ده، ارجّع {{"insufficient": true, "reason": "سبب مختصر"}}
   بدل ما تتمطّ.
 - اكتب فقرات HTML بصيغة <p dir="rtl">…</p> بدون أي عنوان جوه الرد.
@@ -999,7 +1006,7 @@ SECTION_PROMPT = """تكتب قسمًا واحدًا من تقرير خبري ع
 
 ورقة الحقائق:
 {facts}
-
+{avoid}
 أعد JSON بالمفاتيح: html (فقرات القسم)، text (نفس النص بدون وسوم)."""
 
 TITLE_PROMPT = """اكتب عنوان تقرير خبري عربي من ورقة الحقائق دي، واختار الليبل.
@@ -1016,10 +1023,21 @@ TITLE_PROMPT = """اكتب عنوان تقرير خبري عربي من ورقة
 
 
 def write_section(client, model: str, facts_block: str, brief: str, queue: dict,
-                  item: dict) -> str | None:
-    """قسم واحد. None معناها إن القسم مش مسنود بحقائق كفاية أو طلع حشو."""
+                  item: dict, written: list[str] | None = None) -> str | None:
+    """قسم واحد. None معناها إن القسم مش مسنود بحقائق كفاية أو طلع حشو.
+
+    قرار ٣١ ديسمبر: كل قسم بياخد حقائق ما اتقالتش في الأقسام اللي قبله. من غير كده
+    الكاتب بيكتب نفس المعلومة بصياغتين، وبوابة التكرار بترفض المقال — ١١ رفض في
+    ٧ بنود في ساعة.
+    """
+    avoid = ""
+    if written:
+        avoid = ("\nأقسام اتكتبت قبل كده في نفس المقال — ممنوع تعيد أي معلومة أو رقم "
+                 "فيها، وكل قسم ياخد حقائق جديدة:\n"
+                 + "\n".join(f"- {text[:400]}" for text in written[-3:]) + "\n")
     prompt = SECTION_PROMPT.format(brief=brief, target=SECTION_TARGET_WORDS,
-                                   low=SECTION_TARGET_WORDS - 20, facts=facts_block)
+                                   low=SECTION_TARGET_WORDS - 20, facts=facts_block,
+                                   avoid=avoid)
     try:
         reply = call_model_json(client, model, prompt, temperature=0.45, max_tokens=2000,
                                 queue=queue, item=item, label="قسم")
@@ -1132,13 +1150,16 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
     facts_block = writing_sources(fact_sheet, topic.get("sources") or [], body)
     parts = []
     dropped = []
+    written: list[str] = []
     for heading, brief in SECTION_PLAN:
-        body_html = write_section(client, model, facts_block, brief, queue, item)
+        body_html = write_section(client, model, facts_block, brief, queue, item,
+                                  written=written)
         if body_html is None:
             # القسم اللي مش مسنود بحقائق بيتشال، مش يتمطّ — والمجموع هو اللي بيحكم.
             dropped.append(heading or "المقدمة")
             continue
         body_html = ensure_paragraphs(body_html)
+        written.append(common.strip_tags(body_html)[:600])
         parts.append(f'<h2 dir="rtl">{heading}</h2>\n{body_html}' if heading else body_html)
     if dropped:
         common.log_run(queue, "writer", "sections_partial",
