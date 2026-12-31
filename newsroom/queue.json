@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:57Z",
+  "updated_at": "2026-12-31T09:37:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12117,6 +12117,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار بيانات المناطق الحرة العامة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 5: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T09:37:00Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -12135,8 +12141,8 @@
       },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
-      "started_at": "2026-12-31T09:05:54Z",
-      "state": "queued",
+      "started_at": "2026-12-31T09:37:00Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12171,16 +12177,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T09:06:12Z"
+      "updated_at": "2026-12-31T09:37:00Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:31Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في جولة الانتظار في 5 ثانية (كود 0)."
-    },
     {
       "at": "2026-12-31T06:30:33Z",
       "robot": "writer",
@@ -13505,6 +13505,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0003 في 22 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:37:00Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
     }
   ]
 }
