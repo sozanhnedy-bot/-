@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:45:22Z",
+  "updated_at": "2026-12-31T14:45:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13437,6 +13437,12 @@
           "reason_ar": "الرادار طلب الخبر «مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:45:25Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13445,7 +13451,7 @@
       "publication": null,
       "request_id": "NR-20261231-0011",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13470,7 +13476,8 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T14:44:29Z"
+      "updated_at": "2026-12-31T14:45:25Z",
+      "started_at": "2026-12-31T14:45:25Z"
     },
     {
       "article": null,
@@ -13525,13 +13532,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:49:42Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
-      "request_id": "NR-20261231-0002"
-    },
     {
       "at": "2026-12-31T10:49:53Z",
       "robot": "writer",
@@ -14849,6 +14849,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0010 في 18 ثانية (كود 1).",
       "request_id": "NR-20261231-0010"
+    },
+    {
+      "at": "2026-12-31T14:45:25Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0011 (المرحلة writer).",
+      "request_id": "NR-20261231-0011"
     }
   ]
 }
