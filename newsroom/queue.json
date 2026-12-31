@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:12Z",
+  "updated_at": "2026-12-31T21:59:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13581,6 +13581,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T21:59:15Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-31T21:59:15Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "gates": {
@@ -13600,9 +13612,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0011",
-      "stage": "editor",
-      "started_at": "2026-12-31T21:59:12Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-31T21:59:14Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13627,7 +13639,9 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T21:59:12Z"
+      "updated_at": "2026-12-31T21:59:15Z",
+      "handoff_at": "2026-12-31T21:59:15Z",
+      "claim": null
     },
     {
       "article": {
@@ -15172,12 +15186,6 @@
       "at": "2026-12-31T18:14:40Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:14:40Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «لجنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -16424,6 +16432,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0011 (المرحلة editor).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T21:59:15Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "11 كلمة مش في القاموس ولا في المصادر (مسموحة): أمريكيون، اجتماعا، دفاعية، إحاطات، وتجدر، تشكيك",
       "request_id": "NR-20261231-0011"
     }
   ]
