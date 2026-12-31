@@ -230,8 +230,28 @@ def request_next_round(queue: dict, reason: str, delay_seconds: int | None = Non
     return pushed
 
 
+def publish_allowed(queue: dict) -> bool:
+    """فاضل وقت كفاية من آخر نشر؟ (قرار ٣١ ديسمبر)
+
+    التباعد انتقل من الرادار للمنسّق: الرادار بيغذّي الطابور طول اليوم، والنشر نفسه
+    هو اللي بيتحكم فيه الحد الأدنى بين بوست وبوست.
+    """
+    hours = float((queue.get("policy") or {}).get("min_hours_between_posts") or 1)
+    newest = None
+    for entry in queue.get("items", []):
+        moment = common.parse_ts((entry.get("publication") or {}).get("published_at"))
+        if moment and (newest is None or moment > newest):
+            newest = moment
+    if newest is None:
+        return True
+    age = (common.now_utc() - newest).total_seconds() / 3600
+    return age >= hours
+
+
 def publisher_items(queue: dict) -> list[dict]:
     """الشغلانات المستحقة على مرحلة النشر."""
+    if not publish_allowed(queue):
+        return []
     ready = []
     for item in queue.get("items", []):
         if item.get("stage") != common.STAGE_PUBLISHER:
@@ -284,8 +304,10 @@ def run_pass(queue: dict, max_steps: int) -> dict:
             if paused:
                 print("[coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة", flush=True)
                 break
-            if (not active_soon(queue) and not radar_recent(queue)
-                    and not recently_published(queue)):
+            # قرار ٣١ ديسمبر: التباعد بين النشرين مابقاش يمنع الرادار من تغذية
+            # الطابور — المنسّق بيمنع النشر نفسه (publish_allowed)، والرادار بيقف
+            # على عمق الطابور (MAX_QUEUE_DEPTH) مش على آخر نشر.
+            if not active_soon(queue) and not radar_recent(queue):
                 print("[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار", flush=True)
                 common.log_run(queue, "radar", "step_start",
                                "الرادار بدأ يقرا الترند والخلاصات.")
