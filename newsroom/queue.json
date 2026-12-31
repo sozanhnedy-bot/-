@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:37:03Z",
+  "updated_at": "2026-12-31T10:37:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11320,6 +11320,12 @@
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T10:37:06Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "gates": {
@@ -11340,8 +11346,8 @@
       "rejection": null,
       "request_id": "NR-20261230-0017",
       "stage": "publisher",
-      "started_at": "2026-12-31T10:37:01Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:37:06Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11382,7 +11388,7 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:37:01Z"
+      "updated_at": "2026-12-31T10:37:06Z"
     },
     {
       "article": {
@@ -12348,13 +12354,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:58:12Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T08:58:15Z",
       "robot": "writer",
@@ -13730,6 +13729,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261230-0017 في 2 ثانية (كود 0).",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:37:06Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261230-0017 (المرحلة publisher).",
       "request_id": "NR-20261230-0017"
     }
   ]
