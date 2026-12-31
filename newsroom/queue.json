@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:19Z",
+  "updated_at": "2026-12-31T20:58:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14696,8 +14696,8 @@
     {
       "request_id": "NR-20261231-0020",
       "created_at": "2026-12-31T20:55:15Z",
-      "updated_at": "2026-12-31T20:55:15Z",
-      "state": "queued",
+      "updated_at": "2026-12-31T20:58:21Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -14751,17 +14751,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «نادي النجمة» (ترتيب 7 في google_trends_sa، ظهر 2026-12-31T18:00:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-31T20:58:21Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-31T20:58:21Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:30Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:30Z",
       "robot": "radar",
@@ -15979,6 +15980,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261231-0012 في 5 ثانية (كود 0).",
       "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T20:58:21Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0020 (المرحلة writer).",
+      "request_id": "NR-20261231-0020"
     }
   ]
 }
