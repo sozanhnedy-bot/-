@@ -1,21 +1,20 @@
-آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
-صور من إنتاجنا: 30 من 39 خبر منشور
+آخر نشر: 2026-12-31T19:41+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html
+تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 30 من 40 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T17:39:28Z
+آخر تحديث: 2026-12-31T17:42:22Z
 
-queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insufficient_sources: 28 · needs_review: 0
-اترمى لنقص مصادر: 28
+queued: 0 · running: 0 · blocked: 3 · done: 39 · failed: 1 · dropped_insufficient_sources: 29 · needs_review: 0
+اترمى لنقص مصادر: 29
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 71 · منشورة: 39
+إجمالي الشغلانات: 72 · منشورة: 40
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0005 | done | done | خوليان كينيونيس (#1) | نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html | — | — |
 | NR-20261230-0006 | dropped_insufficient_sources | done | وكالة الأنباء السعودية (#1) | وكالة الأنباء السعودية | — | — | مصادر غير كافية للكتابة: المعلومات في نصوص المصادر غير كافية للوصول إل |
 | NR-20261230-0007 | dropped_insufficient_sources | done | نفتالي بينيت (#6) | نفتالي بينيت يقدم مشروع قانون لتصنيف قطر دولة معادية لإسرائيل | — | — | قرار (٣٠ ديسمبر): المصادر مش كافية — ثلاث نسخ من خبر وكالة واحد. القرا |
 | NR-20261230-0008 | done | done | دفاع مدني (#1) | الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html | — | — |
@@ -44,7 +43,8 @@ queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0013 | blocked | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0014 | dropped_insufficient_sources | done | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 25 |
 | NR-20261231-0015 | dropped_insufficient_sources | done | موعد أذان المغرب (#2) | موعد أذان المغرب | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ف |
-| NR-20261231-0016 | queued | writer | محمد عبد الناصر (#4) | الأهلي يعلن ضم محمد عبد الناصر لـ5 مواسم | — | — | اقتباس بدون اسم مصدره: «نسر جديد في الجزيرة.. محمد عبد الناصر أهلاوي»، |
+| NR-20261231-0016 | done | done | محمد عبد الناصر (#4) | الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html | — | — |
+| NR-20261231-0017 | dropped_insufficient_sources | done | مترو الإسكندرية (#5) | مترو الإسكندرية | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محا |
 
 ## محتاج مراجعة
 
@@ -52,4 +52,4 @@ queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insuff
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- 9 خبر منشور بغير صورة من إنتاجنا.
+- 10 خبر منشور بغير صورة من إنتاجنا.

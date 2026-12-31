@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-31T17:39:28Z",
+  "generated_at": "2026-12-31T17:42:22Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 9 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 10 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-31T14:36:57+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
-    "request_id": "NR-20261231-0005",
-    "title": "الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديدة للجان المختصة"
+    "published_at": "2026-12-31T19:41:49+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html",
+    "request_id": "NR-20261231-0016",
+    "title": "الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد"
   },
   "images_ours": 30,
-  "published_total": 39,
+  "published_total": 40,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 28,
+  "dropped_insufficient_sources": 29,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 3,
-    "done": 38,
+    "done": 39,
     "failed": 1,
-    "dropped_insufficient_sources": 28,
+    "dropped_insufficient_sources": 29,
     "needs_review": 0
   },
   "items": [
@@ -1242,9 +1242,9 @@
     },
     {
       "request_id": "NR-20261231-0016",
-      "state": "queued",
-      "stage": "writer",
-      "title": "الأهلي يعلن ضم محمد عبد الناصر لـ5 مواسم",
+      "state": "done",
+      "stage": "done",
+      "title": "الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد",
       "trend": {
         "appeared_at": "2026-12-31T15:10:00Z",
         "geo": "EG",
@@ -1253,10 +1253,28 @@
         "title": "محمد عبد الناصر",
         "traffic": "1000+"
       },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html",
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261231-0017",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
+      "title": "مترو الإسكندرية",
+      "trend": {
+        "appeared_at": "2026-12-31T16:30:00Z",
+        "geo": "EG",
+        "rank": 5,
+        "source": "google_trends_eg",
+        "title": "مترو الإسكندرية",
+        "traffic": "100+"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «نسر جديد في الجزيرة.. محمد عبد الناصر أهلاوي»، فرجع للكاتب."
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."
     }
   ]
 }
