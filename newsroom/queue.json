@@ -13041,13 +13041,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:35:42Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
-      "request_id": "NR-20261230-0014"
-    },
-    {
       "at": "2026-12-31T10:35:52Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -14394,6 +14387,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 8 دقيقة."
+    },
+    {
+      "at": "2026-12-31T13:57:29Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
