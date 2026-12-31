@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:31:12Z",
+  "updated_at": "2026-12-31T13:38:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12850,6 +12850,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار ذكر محمد هاني وأحمد سيد زيزو) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T13:38:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -12858,7 +12864,7 @@
       "publication": null,
       "request_id": "NR-20261231-0006",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12899,8 +12905,8 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T13:23:45Z",
-      "started_at": "2026-12-31T13:23:26Z",
+      "updated_at": "2026-12-31T13:38:27Z",
+      "started_at": "2026-12-31T13:38:27Z",
       "gates": {
         "repetition": 1
       },
@@ -12912,13 +12918,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:30:07Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T10:30:07Z",
       "robot": "writer",
@@ -14278,6 +14277,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [main dcb766b] newsroom: طلب جولة جديدة · 1 file changed, 47 insertions(+), 44 deletions(-) · To https://github.com/sozanhnedy-bot/- · b18b50c..dcb766b  HEAD -> main · [git] pushed after merge (attempt 1): newsroom: طلب جولة جديدة · [coordinator] طلب الجولة الجاية بعد 344 ثانية: تم"
+    },
+    {
+      "at": "2026-12-31T13:38:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0006 (المرحلة writer).",
+      "request_id": "NR-20261231-0006"
     }
   ]
 }
