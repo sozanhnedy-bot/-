@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:53:52Z",
+  "updated_at": "2026-12-31T17:53:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14481,52 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T16:45:09Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T16:45:09Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 176 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T16:45:09Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0014 في 30 ثانية (كود 1).",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T16:45:13Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-31T16:45:16Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T16:48:37Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T17:38:23Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0015 (المرحلة writer).",
-      "request_id": "NR-20261231-0015"
-    },
-    {
       "at": "2026-12-31T17:38:33Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -15722,6 +15676,48 @@
     },
     {
       "at": "2026-12-31T17:53:52Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
+    },
+    {
+      "at": "2026-12-31T17:53:54Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (3)."
+    },
+    {
+      "at": "2026-12-31T17:53:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:53:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:53:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:53:58Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
+    },
+    {
+      "at": "2026-12-31T17:53:58Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«فيلم ممسوس» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T17:53:58Z",
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
