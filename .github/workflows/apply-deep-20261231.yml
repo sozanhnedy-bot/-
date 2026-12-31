@@ -1,0 +1,51 @@
+name: Deep source 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-deep
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Write the deep source files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_deep.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Commit
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['newsroom/common.py', 'newsroom/writer.py', 'tests/test_deep_source.py'],
+              "newsroom: مادة المصدر القليلة بتتقري أعمق من نفس المصدر قبل الملخص")
+          print('pushed' if ok else 'nothing to push')
+          PY
+      - name: Continue the chain
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          print('dispatch', common.dispatch_workflow('newsroom.yml'))
+          PY
