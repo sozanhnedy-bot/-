@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:27Z",
+  "updated_at": "2026-12-31T22:01:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13606,6 +13606,12 @@
           "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2026-12-31T22:01:15Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "gates": {
@@ -13627,8 +13633,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0011",
       "stage": "publisher",
-      "started_at": "2026-12-31T21:59:21Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T22:01:15Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13653,7 +13659,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T21:59:21Z"
+      "updated_at": "2026-12-31T22:01:15Z"
     },
     {
       "article": {
@@ -15197,12 +15203,6 @@
     {
       "at": "2026-12-31T18:14:41Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:14:41Z",
-      "robot": "radar",
       "status": "source_priority",
       "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
     },
@@ -16455,6 +16455,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T22:01:15Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261231-0011 (المرحلة publisher).",
+      "request_id": "NR-20261231-0011"
     }
   ]
 }
