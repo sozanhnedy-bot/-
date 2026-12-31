@@ -1,0 +1,55 @@
+name: Blogger page views
+
+# Writes data/blogger-stats.json on main: the blog's total page views for the last 7 days, the last
+# 30 days and all time, straight from the Blogger API with the publishing token. That is everything
+# the API returns for a blog - per-day, referrer and country numbers are not exposed there - and the
+# file says so, so the app cannot show a number that was never returned.
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/blogger_stats_fetch.py"
+      - ".github/workflows/blogger-stats.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blogger-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the page views
+        run: python3 scripts/blogger_stats_fetch.py
+
+      - name: Commit the numbers
+        run: |
+          set -euo pipefail
+          git config user.name blogger-stats-bot
+          git config user.email blogger-stats-bot@users.noreply.github.com
+          git add data/blogger-stats.json
+          if git diff --staged --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Update blogger-stats.json"
+          git push origin main
