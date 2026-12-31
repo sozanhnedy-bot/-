@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 3 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0
+تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T14:53:48Z
+آخر تحديث: 2026-12-31T14:59:39Z
 
-queued: 2 · running: 0 · blocked: 2 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
+queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
 اترمى لنقص مصادر: 26
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 69 · منشورة: 39
@@ -43,12 +43,13 @@ queued: 2 · running: 0 · blocked: 2 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0010 | dropped_insufficient_sources | done | صحيفة سبق الإلكترونية (#7) | صحيفة سبق الإلكترونية | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 | NR-20261231-0011 | blocked | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0012 | blocked | writer | — | تركيا تبقي وجهة منظومة "إس 400" غامضة.. وتوجه طلبا لواشنطن | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0013 | queued | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'err |
-| NR-20261231-0014 | queued | writer | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0013 | blocked | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0014 | queued | writer | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب. |
 
 ## محتاج مراجعة
 
 - NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 9 خبر منشور بغير صورة من إنتاجنا.
