@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:32:11Z",
+  "updated_at": "2026-12-31T23:32:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15222,6 +15222,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2026-12-31T23:32:13Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -15230,7 +15236,7 @@
       "publication": null,
       "request_id": "NR-20261231-0023",
       "stage": "writer",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15271,8 +15277,8 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T21:43:35Z",
-      "started_at": "2026-12-31T21:43:28Z",
+      "updated_at": "2026-12-31T23:32:13Z",
+      "started_at": "2026-12-31T23:32:13Z",
       "gates": {
         "other": 1
       },
@@ -15410,13 +15416,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T19:39:51Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0019"
-    },
     {
       "at": "2026-12-31T19:39:52Z",
       "robot": "writer",
@@ -16690,6 +16689,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0022 في 8 ثانية (كود 1).",
       "request_id": "NR-20261231-0022"
+    },
+    {
+      "at": "2026-12-31T23:32:13Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0023 (المرحلة writer).",
+      "request_id": "NR-20261231-0023"
     }
   ]
 }
