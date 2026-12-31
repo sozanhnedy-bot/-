@@ -280,7 +280,8 @@ def dispatch_publisher(queue: dict) -> bool:
     return pushed
 
 
-QUEUE_FLOOR = 3     # أقل عدد بنود صالحة بنحاول نحافظ عليه في الطابور
+QUEUE_FLOOR = 4     # أقل عدد بنود صالحة بنحاول نحافظ عليه في الطابور
+TOP_UP_PASSES = 4   # أقصى عدد جولات رادار في نفس الجولة عشان نوصل للأرضية
 
 
 def top_up_queue(queue: dict) -> dict:
@@ -294,14 +295,17 @@ def top_up_queue(queue: dict) -> dict:
         depth = radar.queued_depth(queue)
     except Exception:  # noqa: BLE001 - الرادار مساعد، مش شرط لنجاح الجولة
         return queue
-    if depth >= QUEUE_FLOOR or radar_recent(queue):
-        return queue
-    common.log_run(queue, "radar", "step_start",
-                   f"الطابور فيه {depth} بنود صالحة — الرادار بيضيف بند.")
-    common.save_queue(queue)
-    print(f"[coordinator] الطابور فيه {depth} بنود — طلب بند جديد من الرادار", flush=True)
-    common.run_robot("radar")
-    return common.load_queue()
+    passes = 0
+    while depth < QUEUE_FLOOR and passes < TOP_UP_PASSES:
+        passes += 1
+        common.log_run(queue, "radar", "step_start",
+                       f"الطابور فيه {depth} بنود صالحة — الرادار بيضيف بند ({passes}).")
+        common.save_queue(queue)
+        print(f"[coordinator] الطابور فيه {depth} بنود — طلب بند جديد من الرادار", flush=True)
+        common.run_robot("radar")
+        queue = common.load_queue()
+        depth = radar.queued_depth(queue)
+    return queue
 
 
 def run_pass(queue: dict, max_steps: int) -> dict:
