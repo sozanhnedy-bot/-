@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:45:23Z",
+  "updated_at": "2026-12-31T13:45:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13006,12 +13006,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:33:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-31T10:34:51Z",
       "robot": "writer",
       "status": "step_start",
@@ -14362,6 +14356,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0007: الرادار طلب خبرًا من ترند «محمد سامي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-31T13:30:00Z) من 2 مصادر.",
       "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:45:26Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 20 ثانية (كود 0)."
     }
   ]
 }
