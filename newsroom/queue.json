@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T06:51:25Z",
+  "updated_at": "2026-12-31T06:51:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12193,6 +12193,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0003 في 10 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T06:51:29Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 39 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
