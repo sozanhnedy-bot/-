@@ -620,9 +620,18 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
     if not stories:
         return None
 
-    def score(story: dict) -> tuple[int, str]:
+    def material(story: dict) -> int:
+        """حجم مادة الخبر: مجموع حروف الخلاصات (قرار ٣١ ديسمبر).
+
+        الحادثة: الرادار كان بيرتّب بعدد المصادر وتاريخ النشر بس، فبند مصادره خلاصات
+        من سطرين بياخد الأولوية، والكاتب يطلع منه ١٢٠ كلمة ويترفض. الخبر اللي فيه
+        تفاصيل (خلاصة طويلة) بيتقدّم.
+        """
+        return sum(len(str(source.get("summary") or "")) for source in story["sources"])
+
+    def score(story: dict) -> tuple[int, int, str]:
         newest = max((common.parse_ts(source.get("published")) or now) for source in story["sources"])
-        return (len(story["sources"]), common.iso(newest))
+        return (material(story), len(story["sources"]), common.iso(newest))
 
     stories.sort(key=score, reverse=True)
     topics_log = common.load_topics_log()

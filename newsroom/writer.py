@@ -1023,6 +1023,7 @@ def enforce_originality(article: dict, item: dict, queue: dict | None, client, m
 # ١٥٠ مش ١٢٠: الأقسام بقت أربعة بعد دمج المقدمة في الحقائق، فالمجموع المطلوب
 # يفضل حوالی ٦٠٠ زي ما كان (٤ × ١٥٠).
 SECTION_TARGET_WORDS = 150
+SECTION_MIN_WORDS = 120     # أقل من كده القسم بيتشال (قرار ٣١ ديسمبر)
 # أقل عدد أقسام لازم تفضل في المقال المبني على أقسام: ٣ من ٥ (+ المقدمة).
 SECTION_MIN_HEADINGS = 3
 SECTION_PLAN = (
@@ -1058,7 +1059,8 @@ def required_sections(fact_sheet: dict) -> int:
 SECTION_PROMPT = """تكتب قسمًا واحدًا من تقرير خبري عربي.
 
 القسم المطلوب: {brief}
-الطول المطلوب: {target} كلمة (مايقلّش عن {low}).
+الطول المطلوب: {target} كلمة (مايقلّش عن {low}). القسم القصير بيرجع للكاتب ومايتنشرش،
+فاكتب {target} كلمة فعلاً — فقرتين أو تلاتة، كل واحدة معلومة من الورقة.
 قواعد ملزمة:
 - من ورقة الحقائق اللي تحت بس. ممنوع رقم أو اسم أو اقتباس أو تاريخ مش موجود فيها.
 - ممنوع تكرار فكرة أو جملة، وممنوع إعادة صياغة العنوان.
@@ -1110,6 +1112,12 @@ def write_section(client, model: str, facts_block: str, brief: str, queue: dict,
         print(f"[writer] تعذّر كتابة قسم ({type(exc).__name__})", flush=True)
         return None
     if not isinstance(reply, dict) or reply.get("insufficient"):
+        return None
+    section_words = common.word_count(common.strip_tags(str(reply.get("html") or "")))
+    if section_words < SECTION_MIN_WORDS:
+        # قسم قصير (٦٠ كلمة) بيخلّي المقال ١٢٠ كلمة، والموقع مش بينشر كده (قرار
+        # ٣١ ديسمبر). القسم القصير بيتشال زي القسم غير المسنود، والمجموع هو اللي بيحكم.
+        print(f"[writer] قسم «{brief[:20]}» رجع {section_words} كلمة — اتشال", flush=True)
         return None
     html = reply.get("html")
     if not isinstance(html, str) or not html.strip():
