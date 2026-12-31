@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:49:42Z",
+  "updated_at": "2026-12-31T10:50:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11969,7 +11969,7 @@
         "word_count": 242
       },
       "attempts": {
-        "writer": 8
+        "writer": 9
       },
       "created_at": "2026-12-31T02:35:35Z",
       "events": [
@@ -12104,12 +12104,19 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:50:06Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "gates": {
         "other": 1,
         "repetition": 1,
-        "similarity": 1
+        "similarity": 1,
+        "paragraphs": 1
       },
       "image": {
         "path": null,
@@ -12119,8 +12126,8 @@
         "alt": "توقعات الأبراج لعام 2027: تطلع للاستقرار المادي ورهان على الطاقة الإيجابية في ليلة رأس السنة",
         "generated_at": "2026-12-31T10:40:04Z"
       },
-      "last_error_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 38%) بعد 3 جولات تصحيح: «يحمل عام 2027 في علم الفلك موضوعات متعددة تتعلق بالمال والعمل والرغبة في الاستقر». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2026-12-31T10:49:15Z",
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
+      "next_attempt_at": "2026-12-31T10:50:36Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -12129,8 +12136,8 @@
       },
       "request_id": "NR-20261231-0002",
       "stage": "writer",
-      "started_at": "2026-12-31T10:49:42Z",
-      "state": "running",
+      "started_at": "2026-12-31T10:49:45Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12165,7 +12172,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:49:42Z"
+      "updated_at": "2026-12-31T10:50:06Z"
     },
     {
       "article": null,
@@ -12537,34 +12544,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:36:01Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261231-0001 في 33 ثانية (كود 0).",
-      "request_id": "NR-20261231-0001"
-    },
-    {
-      "at": "2026-12-31T09:36:04Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261231-0001 (المرحلة illustrator).",
-      "request_id": "NR-20261231-0001"
-    },
-    {
-      "at": "2026-12-31T09:36:09Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261231-0001 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261231-0001"
-    },
-    {
-      "at": "2026-12-31T09:36:11Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261231-0001 (المرحلة editor).",
-      "request_id": "NR-20261231-0001"
-    },
     {
       "at": "2026-12-31T09:36:14Z",
       "robot": "editor",
@@ -13918,6 +13897,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:49:53Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:50:02Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:50:06Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:50:06Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0002 في 21 ثانية (كود 1).",
       "request_id": "NR-20261231-0002"
     }
   ]
