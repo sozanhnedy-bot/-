@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T09:37:22Z",
+  "generated_at": "2026-12-31T09:40:13Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 6 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 36,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 20,
+  "dropped_insufficient_sources": 22,
   "counts": {
-    "queued": 2,
+    "queued": 0,
     "running": 0,
     "blocked": 0,
     "done": 36,
     "failed": 1,
-    "dropped_insufficient_sources": 20,
+    "dropped_insufficient_sources": 22,
     "needs_review": 0
   },
   "items": [
@@ -982,8 +982,8 @@
     },
     {
       "request_id": "NR-20261230-0018",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
       "trend": {
         "appeared_at": "2026-12-30T22:00:00Z",
@@ -996,7 +996,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أعلنت الهيئة القومية للتأمين الاجتماعي رفع إجمالي نسبة الاشتراك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261231-0001",
@@ -1036,8 +1036,8 @@
     },
     {
       "request_id": "NR-20261231-0003",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "عمرو سعد",
       "trend": {
         "appeared_at": "2026-12-30T23:10:00Z",
@@ -1050,7 +1050,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «headings»: المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
     },
     {
       "request_id": "NR-20261231-0004",
