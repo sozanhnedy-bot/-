@@ -12656,12 +12656,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:11:35Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 25 دقيقة."
-    },
-    {
       "at": "2026-12-31T10:11:38Z",
       "robot": "coordinator",
       "status": "success",
@@ -14030,6 +14024,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
+    },
+    {
+      "at": "2026-12-31T12:26:46Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار · [coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة. · [main dda1bbd] newsroom: طلب جولة جديدة · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
