@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:45:09Z",
+  "updated_at": "2026-12-31T16:45:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14078,13 +14078,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:06:41Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261231-0008: الرادار طلب خبرًا من ترند «محافظة القاهرة» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T11:20:00Z) من 3 مصادر.",
-      "request_id": "NR-20261231-0008"
-    },
-    {
       "at": "2026-12-31T14:06:44Z",
       "robot": "radar",
       "status": "step_end",
@@ -15411,6 +15404,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0014 في 30 ثانية (كود 1).",
       "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:45:13Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
