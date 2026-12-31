@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:39:31Z",
+  "updated_at": "2026-12-31T17:40:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14102,6 +14102,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اقتباس بدون اسم مصدره: «نسر جديد في الجزيرة.. محمد عبد الناصر أهلاوي»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T17:40:50Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -14122,8 +14128,8 @@
       },
       "request_id": "NR-20261231-0016",
       "stage": "writer",
-      "started_at": "2026-12-31T17:39:26Z",
-      "state": "queued",
+      "started_at": "2026-12-31T17:40:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14164,20 +14170,13 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T17:39:26Z",
+      "updated_at": "2026-12-31T17:40:50Z",
       "gates": {
         "quotes": 1
       }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:11:00Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
-      "request_id": "NR-20261231-0008"
-    },
     {
       "at": "2026-12-31T14:11:11Z",
       "robot": "writer",
@@ -15505,6 +15504,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T17:40:50Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0016 (المرحلة writer).",
+      "request_id": "NR-20261231-0016"
     }
   ]
 }
