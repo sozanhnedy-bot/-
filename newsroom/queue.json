@@ -14066,12 +14066,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T13:57:26Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 8 دقيقة."
-    },
-    {
       "at": "2026-12-31T13:57:29Z",
       "robot": "coordinator",
       "status": "success",
@@ -15392,6 +15386,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 9 دقيقة."
+    },
+    {
+      "at": "2026-12-31T16:34:05Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة · [main e29023a] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
