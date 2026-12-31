@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:47:02Z",
+  "updated_at": "2026-12-31T17:47:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 2
+    "idle_chain": 3
   },
   "items": [
     {
@@ -14483,13 +14483,6 @@
     {
       "at": "2026-12-31T14:45:40Z",
       "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T14:45:40Z",
-      "robot": "writer",
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — سكاي نيوز عربية 52%",
       "request_id": "NR-20261231-0011"
@@ -15797,6 +15790,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
+    },
+    {
+      "at": "2026-12-31T17:47:06Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
