@@ -13212,13 +13212,6 @@
     {
       "at": "2026-12-31T10:39:56Z",
       "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 220 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T10:39:56Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0018 في 29 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
@@ -14548,6 +14541,12 @@
     },
     {
       "at": "2026-12-31T14:11:26Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T14:13:18Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
