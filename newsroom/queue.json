@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:37Z",
+  "updated_at": "2026-12-31T20:58:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14803,12 +14803,6 @@
     {
       "at": "2026-12-31T18:12:30Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:12:30Z",
-      "robot": "radar",
       "status": "source_priority",
       "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
     },
@@ -16023,6 +16017,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0020 (المرحلة writer).",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T20:58:40Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0020 في 17 ثانية (كود 0).",
       "request_id": "NR-20261231-0020"
     }
   ]
