@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:21Z",
+  "updated_at": "2026-12-31T09:36:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11682,13 +11682,19 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:36:26Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html"
         }
       ],
       "gates": {
         "headings": 1,
         "other": 4
       },
-      "handoff_at": "2026-12-31T09:36:14Z",
+      "handoff_at": null,
       "image": {
         "alt": "ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذهبي",
         "generated_at": "2026-12-31T09:36:07Z",
@@ -11699,12 +11705,22 @@
       },
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "4979901385749575622",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html",
+        "labels": [
+          "رياضة"
+        ],
+        "published_at": "2026-12-31T11:36:25+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20261231-0001",
-      "stage": "publisher",
-      "started_at": "2026-12-31T09:36:21Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T09:36:23Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11745,7 +11761,15 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T09:36:21Z"
+      "updated_at": "2026-12-31T09:36:26Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T09:36:24Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.54,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12138,18 +12162,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «موت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «فارس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T06:30:28Z",
       "robot": "radar",
@@ -13460,6 +13472,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0001 (المرحلة publisher).",
+      "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:23Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:26Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261231-0001 على البلوجر.",
       "request_id": "NR-20261231-0001"
     }
   ]
