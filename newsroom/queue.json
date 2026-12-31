@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:50:14Z",
+  "updated_at": "2026-12-31T17:50:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14481,54 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:49:34Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20261231-0013"
-    },
-    {
-      "at": "2026-12-31T14:49:38Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0013 في 13 ثانية (كود 1).",
-      "request_id": "NR-20261231-0013"
-    },
-    {
-      "at": "2026-12-31T14:49:40Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0014 (المرحلة writer).",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T14:49:48Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4131 حرف (النهاية 4131)",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T14:49:52Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T14:49:53Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0014 في 11 ثانية (كود 1).",
-      "request_id": "NR-20261231-0014"
-    },
-    {
-      "at": "2026-12-31T14:49:58Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2026-12-31T14:50:01Z",
       "robot": "coordinator",
       "status": "success",
@@ -15769,6 +15721,48 @@
     },
     {
       "at": "2026-12-31T17:50:14Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
+    },
+    {
+      "at": "2026-12-31T17:50:17Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
+    },
+    {
+      "at": "2026-12-31T17:50:22Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:50:22Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:50:22Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:50:22Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
+    },
+    {
+      "at": "2026-12-31T17:50:22Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«فيلم ممسوس» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T17:50:22Z",
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
