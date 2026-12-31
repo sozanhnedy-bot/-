@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:23:44Z",
+  "generated_at": "2026-12-31T10:33:34Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 6 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 36,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 22,
+  "dropped_insufficient_sources": 14,
   "counts": {
-    "queued": 0,
+    "queued": 8,
     "running": 0,
     "blocked": 0,
     "done": 36,
     "failed": 1,
-    "dropped_insufficient_sources": 22,
+    "dropped_insufficient_sources": 14,
     "needs_review": 0
   },
   "items": [
@@ -820,8 +820,8 @@
     },
     {
       "request_id": "NR-20261230-0009",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "مباحثات حكومية لمتابعة مشروعات قطاع الكهرباء وزيادة الطاقات المتجددة",
       "trend": {
         "title": "الشركة القابضة لكهرباء مصر",
@@ -834,7 +834,7 @@
       "url": null,
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تخصيص أكثر من 46.5 ألف كم)، «الحقائق» و«الخلفية» (حزمة حوافز وعقود طويلة الأجل)، «الحقائق» و«اللي بعده» (الخطط المخططة للفترة 2026 و2029) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر."
     },
     {
       "request_id": "NR-20261230-0010",
@@ -910,8 +910,8 @@
     },
     {
       "request_id": "NR-20261230-0014",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "نقابة الموسيقيين",
       "trend": {
         "appeared_at": "2026-12-30T15:30:00Z",
@@ -924,7 +924,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 230 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 50%) بعد 3 جولات تصحيح: «وأشارت الأسرة إلى أن «منذ لحظة رحيل محمد منير وحتى اليوم، غمرتنا محبة استثنائية ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20261230-0015",
@@ -946,8 +946,8 @@
     },
     {
       "request_id": "NR-20261230-0016",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "دندي يونايتد ضد سيلتك",
       "trend": {
         "appeared_at": "2026-12-30T20:00:00Z",
@@ -960,12 +960,12 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "المقال 132 كلمة وأقل من الحد 200، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261230-0017",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "ليلة رأس السنة",
       "trend": {
         "appeared_at": "2026-12-30T21:10:00Z",
@@ -978,12 +978,12 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر الاحتفالات الإسكتلندية والاستنفار الأمني) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 89%) بعد 3 جولات تصحيح: «قتل 11 شخصا على الأقل وأصيب العشرات، الأربعاء، جراء هجمات متبادلة بين روسيا وأوك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20261230-0018",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
       "trend": {
         "appeared_at": "2026-12-30T22:00:00Z",
@@ -996,7 +996,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "المقال 121 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261231-0001",
@@ -1018,26 +1018,26 @@
     },
     {
       "request_id": "NR-20261231-0002",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "برج العقرب 2027",
+      "state": "queued",
+      "stage": "illustrator",
+      "title": "توقعات الأبراج لعام 2027: تطلع للاستقرار المادي ورهان على الطاقة الإيجابية في ليلة رأس السنة",
       "trend": {
-        "title": "برج العقرب 2027",
+        "appeared_at": "2026-12-30T21:50:00Z",
+        "geo": "EG",
         "rank": 6,
         "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-30T21:50:00Z"
+        "title": "برج العقرب 2027",
+        "traffic": "200+"
       },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات الباحثة وفاء حامد)، «الحقائق» و«اللي بعده» (تكرار تفاصيل الأبراج لعام 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261231-0003",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "عمرو سعد",
       "trend": {
         "appeared_at": "2026-12-30T23:10:00Z",
@@ -1054,8 +1054,8 @@
     },
     {
       "request_id": "NR-20261231-0004",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "قرارات مجلس الوزراء اليوم",
       "trend": {
         "appeared_at": "2026-12-31T07:20:00Z",
