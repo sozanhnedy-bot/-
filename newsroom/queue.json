@@ -14317,13 +14317,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:41:05Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0009"
-    },
-    {
       "at": "2026-12-31T14:41:11Z",
       "robot": "writer",
       "status": "digits",
@@ -15649,6 +15642,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2026-12-31T17:42:28Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
