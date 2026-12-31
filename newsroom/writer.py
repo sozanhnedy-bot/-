@@ -970,6 +970,21 @@ SECTION_PLAN = (
 # زي «تعكس استمرارية العمل انتظام الدورة الاقتصادية» — كلام مفيهوش معلومة. خمس أقسام
 # كل واحد بيحمل حاجة أحسن من ستة آخرهم فاضي.
 
+def required_sections(fact_sheet: dict) -> int:
+    """عدد الأقسام اللي المادة بتسندها فعلاً (قرار ٣١ ديسمبر).
+
+    أربع أقسام ثابتة على ورقة حقائق فيها ٦ حقائق = البند يرجع «الأقسام الإلزامية» كل
+    مرة، لأن الكاتب بيلاقي ٣ أقسام مش مسنودة فيشيلهم. العدد بيتكيَّف مع المادة:
+    أقل من ٦ حقائق → قسمين، ٦ إلى ٩ → ٣، ١٠ وأكتر → ٤.
+    """
+    facts = [str(fact).strip() for fact in (fact_sheet.get("facts") or []) if str(fact).strip()]
+    if len(facts) >= 10:
+        return len(SECTION_PLAN)
+    if len(facts) >= 6:
+        return 3
+    return 2
+
+
 SECTION_PROMPT = """تكتب قسمًا واحدًا من تقرير خبري عربي.
 
 القسم المطلوب: {brief}
@@ -1397,7 +1412,7 @@ def handler(queue: dict, item: dict | None) -> None:
     required = required_article_words(source_words, topic)
     article = None
     short_error = None
-    min_headings = SECTION_MIN_HEADINGS if isinstance(payload, dict) and payload.get("sections") else None
+    min_headings = required_sections(fact_sheet) if isinstance(payload, dict) and payload.get("sections") else None
     try:
         article = validate(payload, topic, min_headings)
     except common.RobotError as exc:

@@ -472,7 +472,7 @@ def rejection_signature(reason_ar: object) -> str:
 
 # بوابات التنسيق: بترفض شكل الكتابة مش المعلومة. القاعدة (٣٠ ديسمبر): بوابة تنسيق
 # ما تقفلش بند أبدًا — تصلّح أو تعيد المحاولة، والمحتوى هو اللي بيوقف البند.
-FORMAT_GATES = {"mixed_number", "paragraphs", "headings", "format"}
+FORMAT_GATES = {"mixed_number", "paragraphs", "format"}
 GATE_MARKERS = (
     ("repetition", "نفس الحكاية"),
     ("mixed_number", "عدد مخلوط"),
@@ -490,7 +490,7 @@ GATE_LIMIT = 3
 # قرار ٣١ ديسمبر: بند بيترفض من بوابة جودة مرتين يتقفل ويتشال من الطابور، والسلسلة
 # تكمّل على اللي بعده. الحادثة: NR-20261230-0009 خد ١٣ محاولة على نفس المحتوى، وكل
 # مرة كان بيرجع بعد ٦ ساعات — لفّ مش مثابرة، والغرفة قعدت عاطلة والموقع ما نشرش.
-QUALITY_GATES = {"repetition", "similarity", "length", "numbers", "quotes"}
+QUALITY_GATES = {"repetition", "similarity", "length", "numbers", "quotes", "headings"}
 GATE_ATTEMPT_LIMIT = 2
 
 

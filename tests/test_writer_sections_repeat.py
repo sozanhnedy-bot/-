@@ -73,5 +73,14 @@ class RejectionWiringTests(unittest.TestCase):
         self.assertIn("المقدمة", str(exc))
 
 
+
+class AdaptiveSectionsTests(unittest.TestCase):
+    def test_the_required_section_count_follows_the_material(self):
+        # قرار ٣١ ديسمبر: أربع أقسام ثابتة على ورقة حقائق صغيرة = البند يرجع دايمًا.
+        self.assertEqual(writer.required_sections({"facts": ["ح"] * 4}), 2)
+        self.assertEqual(writer.required_sections({"facts": ["ح"] * 6}), 3)
+        self.assertEqual(writer.required_sections({"facts": ["ح"] * 10}), 4)
+        self.assertEqual(writer.required_sections({}), 2)
+
 if __name__ == "__main__":
     unittest.main()

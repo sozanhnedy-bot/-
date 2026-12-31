@@ -79,5 +79,18 @@ class GateBudgetTests(unittest.TestCase):
         self.assertEqual(item["gates"]["similarity"], 2)
 
 
+    def test_missing_sections_is_a_content_gate_now(self):
+        # قرار ٣١ ديسمبر: «الأقسام الإلزامية» بوابة محتوى — تقفل البند بعد محاولتين
+        # بدل ما تلفّه للأبد على إعادة تنسيق.
+        item = fresh_item()
+        queue = {"schema_version": 1, "items": [item], "policy": {}}
+        reason = ("المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — "
+                  "الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده.")
+        common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
+        self.assertEqual(item["state"], common.STATE_QUEUED)
+        common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
+        self.assertEqual(item["state"], common.STATE_DROPPED)
+
+
 if __name__ == "__main__":
     unittest.main()
