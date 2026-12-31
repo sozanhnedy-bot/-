@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:21:09Z",
+  "generated_at": "2026-12-31T13:38:48Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 9 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 21,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 38,
@@ -1087,6 +1087,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20261231-0006",
+      "state": "queued",
+      "stage": "writer",
+      "title": "منتخب السويس بتروجيت",
+      "trend": {
+        "appeared_at": "2026-12-31T11:40:00Z",
+        "geo": "EG",
+        "rank": 5,
+        "source": "google_trends_eg",
+        "title": "منتخب السويس بتروجيت",
+        "traffic": "200+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "المقال 147 كلمة وأقل من الحد 200، فرجع للكاتب."
     }
   ]
 }

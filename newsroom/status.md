@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T13:21:09Z
+آخر تحديث: 2026-12-31T13:38:48Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 21 · needs_review: 0
+queued: 1 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 21 · needs_review: 0
 اترمى لنقص مصادر: 21
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 60 · منشورة: 39
+إجمالي الشغلانات: 61 · منشورة: 39
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261229-0005 | dropped_insufficient_sources | done | طلائع الجيش ضد سيراميكا كليوباترا (#1) | مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري | — | — | قرار (٣٠ ديسمبر): معاينة مباراة — فئة مستبعدة بالتصميم (موعد/قناة/تشكي |
 | NR-20261229-0006 | done | done | معتمد جمال (#1) | اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html | مقبولة | — |
 | NR-20261229-0007 | done | done | modern sport vs al masry (#1) | تشكيلات الفرق ومواجهات الدوري المصري الممتاز | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html | مقبولة | — |
 | NR-20261229-0008 | done | done | everton vs man city (#2) | مانشستر سيتي يستعد لمواجهة إيفرتون بتغييرات مرتقبة في التشكيلة وتقليص  | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_880.html | مقبولة | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0003 | dropped_insufficient_sources | done | عمرو سعد (#10) | عمرو سعد | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ع |
 | NR-20261231-0004 | dropped_insufficient_sources | done | قرارات مجلس الوزراء اليوم (#2) | قرارات مجلس الوزراء اليوم | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 | NR-20261231-0005 | done | done | قانون التصالح (#3) | الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html | — | — |
+| NR-20261231-0006 | queued | writer | منتخب السويس بتروجيت (#5) | منتخب السويس بتروجيت | — | — | المقال 147 كلمة وأقل من الحد 200، فرجع للكاتب. |
 
 ## محتاج مراجعة
 
