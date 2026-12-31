@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:26Z",
+  "updated_at": "2026-12-31T09:36:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11566,6 +11566,14 @@
       "attempts": {
         "writer": 5
       },
+      "blog_check": {
+        "checked_at": "2026-12-31T09:36:24Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.54
+      },
       "claim": null,
       "created_at": "2026-12-31T02:27:50Z",
       "events": [
@@ -11679,15 +11687,15 @@
         },
         {
           "at": "2026-12-31T09:36:21Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T09:36:26Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html"
+          "state": "done"
         }
       ],
       "gates": {
@@ -11706,15 +11714,15 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "4979901385749575622",
-        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "رياضة"
         ],
         "published_at": "2026-12-31T11:36:25+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html"
       },
       "rejection": null,
       "request_id": "NR-20261231-0001",
@@ -11761,15 +11769,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T09:36:26Z",
-      "blog_check": {
-        "checked_at": "2026-12-31T09:36:24Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.54,
-        "matched": false,
-        "matched_url": null
-      }
+      "updated_at": "2026-12-31T09:36:26Z"
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12162,12 +12162,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الطقس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T06:30:28Z",
       "robot": "radar",
@@ -13486,6 +13480,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261231-0001 على البلوجر.",
+      "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:31Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261231-0001 في 7 ثانية (كود 0).",
       "request_id": "NR-20261231-0001"
     }
   ]
