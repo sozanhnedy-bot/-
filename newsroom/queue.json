@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:52:23Z",
+  "updated_at": "2026-12-31T10:52:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12134,6 +12134,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2026-12-31T10:52:25Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "gates": {
@@ -12156,8 +12162,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0002",
       "stage": "editor",
-      "started_at": "2026-12-31T10:52:20Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:52:25Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12192,7 +12198,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:52:22Z"
+      "updated_at": "2026-12-31T10:52:25Z"
     },
     {
       "article": null,
@@ -12564,13 +12570,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:36:57Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T09:36:57Z",
       "robot": "writer",
@@ -13943,6 +13942,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261231-0002 في 3 ثانية (كود 0).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:52:25Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261231-0002 (المرحلة editor).",
       "request_id": "NR-20261231-0002"
     }
   ]
