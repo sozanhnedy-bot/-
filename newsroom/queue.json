@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T06:30:22Z",
+  "updated_at": "2026-12-31T06:30:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11636,6 +11636,67 @@
         "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
         "count": 2
       }
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T06:30:28Z",
+      "events": [
+        {
+          "at": "2026-12-31T06:30:28Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «عمرو سعد» (ترتيب 10 في google_trends_eg، ظهر 2026-12-30T23:10:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0003",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T06:30:28Z",
+        "primary_source": "عكاظ",
+        "primary_url": "https://www.okaz.com.sa/culture/art/2283622",
+        "published_at": "2026-12-30T23:10:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "عكاظ",
+            "published_at": "2026-12-30T23:10:00Z",
+            "summary": "عمرو سعد عقيد شرطة في رمضان 2027.. فما قصة «تمكين»؟",
+            "url": "https://www.okaz.com.sa/culture/art/2283622"
+          },
+          {
+            "name": "اليوم السابع",
+            "published_at": "2026-12-30T23:10:00Z",
+            "summary": "عمرو سعد يثير حماس جمهوره بشخصية العقيد بدر شعيب فى «تمكين»",
+            "url": "https://www.youm7.com/story/2026/12/30/%D8%B9%D9%85%D8%B1%D9%88-%D8%B3%D8%B9%D8%AF-%D9%8A%D8%AB%D9%8A%D8%B1-%D8%AD%D9%85%D8%A7%D8%B3-%D8%AC%D9%85%D9%87%D9%88%D8%B1%D9%87-%D8%A8%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D9%8A%D8%AF-%D8%A8%D8%AF%D8%B1-%D8%B4%D8%B9%D9%8A%D8%A8-%D9%81%D9%89/7674568"
+          },
+          {
+            "name": "نجوم إف إم",
+            "published_at": "2026-12-30T23:10:00Z",
+            "summary": "NogoumFM منة فضالي: للسبب ده خلصت تصوير مشاهدي في مسلسل #تمكين بدري، وسعيدة بالمشاركة في العمل الوطني ده!",
+            "url": "https://www.nogoumfm.net/2026/12/nogoumfm-%D9%85%D9%86%D8%A9-%D9%81%D8%B6%D8%A7%D9%84%D9%8A-%D9%84%D9%84%D8%B3%D8%A8%D8%A8-%D8%AF%D9%87-%D8%AE%D9%84%D8%B5%D8%AA-%D8%AA%D8%B5%D9%88%D9%8A%D8%B1-%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D9%8A/"
+          }
+        ],
+        "title": "عمرو سعد",
+        "trend": {
+          "appeared_at": "2026-12-30T23:10:00Z",
+          "geo": "EG",
+          "rank": 10,
+          "source": "google_trends_eg",
+          "title": "عمرو سعد",
+          "traffic": "100+"
+        }
+      },
+      "updated_at": "2026-12-31T06:30:28Z"
     }
   ],
   "log": [
@@ -11904,6 +11965,109 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0018 في 6 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T06:30:25Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «السعودية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اسعار الذهب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «مايكروسوفت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «القاهرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «meteo» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قوقل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «مدرستي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «موت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «فارس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الطقس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «على» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «صابرين» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طائرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «عمرو سعد» عندها 3 مصادر مقروءة، و«أحمد داش» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T06:30:28Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0003: الرادار طلب خبرًا من ترند «عمرو سعد» (ترتيب 10 في google_trends_eg، ظهر 2026-12-30T23:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0003"
     }
   ]
 }
