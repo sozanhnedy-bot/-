@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:51:30Z",
+  "updated_at": "2026-12-31T07:53:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11781,6 +11781,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T07:53:32Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -11797,8 +11803,8 @@
       },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
-      "started_at": "2026-12-31T07:35:04Z",
-      "state": "queued",
+      "started_at": "2026-12-31T07:53:32Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -11833,7 +11839,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T07:51:26Z"
+      "updated_at": "2026-12-31T07:53:32Z"
     }
   ],
   "log": [
@@ -12612,6 +12618,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T07:53:32Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
     }
   ]
 }
