@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:46:58Z",
+  "updated_at": "2026-12-31T13:47:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12951,7 +12951,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2026-12-31T13:45:23Z",
       "events": [
@@ -12978,15 +12978,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T13:47:22Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 53%) بعد 3 جولات تصحيح: «وكتب محمد سامي توضيحًا عبر حسابه الشخصي بموقع التواصل الاجتماعي فيسبوك للرد على ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 79%) بعد 3 جولات تصحيح: «وقال محمد سامي موضحًا ما حدث: «أنا معرفش الشخص ده، شفته مرة واحدة في فرح، جه اتص». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2026-12-31T13:46:11Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 53%) بعد 3 جولات تصحيح: «وكتب محمد سامي توضيحًا عبر حسابه الشخصي بموقع التواصل الاجتماعي فيسبوك للرد على ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20261231-0007",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13021,10 +13027,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T13:46:58Z",
-      "started_at": "2026-12-31T13:46:58Z",
+      "updated_at": "2026-12-31T13:47:22Z",
+      "started_at": "2026-12-31T13:47:00Z",
       "gates": {
-        "similarity": 1
+        "similarity": 2
       },
       "rejection": {
         "robot": "writer",
@@ -13034,41 +13040,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:35:17Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0016 (المرحلة writer).",
-      "request_id": "NR-20261230-0016"
-    },
-    {
-      "at": "2026-12-31T10:35:25Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0016"
-    },
-    {
-      "at": "2026-12-31T10:35:36Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0016"
-    },
-    {
-      "at": "2026-12-31T10:35:41Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0016"
-    },
-    {
-      "at": "2026-12-31T10:35:41Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 135 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0016"
-    },
     {
       "at": "2026-12-31T10:35:41Z",
       "robot": "writer",
@@ -14388,6 +14359,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0007 (المرحلة writer).",
+      "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:47:12Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:47:18Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:47:19Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:47:19Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 3 جملة قريبة من المصدر — المصري اليوم 53%، المصري اليوم 92%، المصري اليوم 89%",
+      "request_id": "NR-20261231-0007"
+    },
+    {
+      "at": "2026-12-31T13:47:22Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0007 في 22 ثانية (كود 1).",
       "request_id": "NR-20261231-0007"
     }
   ]
