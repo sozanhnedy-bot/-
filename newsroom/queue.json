@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:41:42Z",
+  "updated_at": "2026-12-31T17:41:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14145,6 +14145,12 @@
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T17:41:45Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "gates": {
@@ -14165,8 +14171,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0016",
       "stage": "publisher",
-      "started_at": "2026-12-31T17:41:39Z",
-      "state": "queued",
+      "started_at": "2026-12-31T17:41:45Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14207,16 +14213,10 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T17:41:39Z"
+      "updated_at": "2026-12-31T17:41:45Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:38:51Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الزمالك» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T14:38:51Z",
       "robot": "radar",
@@ -15547,6 +15547,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261231-0016 في 3 ثانية (كود 0).",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:41:45Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261231-0016 (المرحلة publisher).",
       "request_id": "NR-20261231-0016"
     }
   ]
