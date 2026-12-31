@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:45:50Z",
+  "updated_at": "2026-12-31T14:45:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13476,17 +13476,30 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:45:54Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة",
+        "generated_at": "2026-12-31T14:45:54Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0011",
-      "stage": "illustrator",
-      "started_at": "2026-12-31T14:45:50Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2026-12-31T14:45:53Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13511,7 +13524,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T14:45:50Z"
+      "updated_at": "2026-12-31T14:45:54Z"
     },
     {
       "article": null,
@@ -13566,13 +13579,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:52:00Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
-      "request_id": "NR-20261231-0002"
-    },
     {
       "at": "2026-12-31T10:52:08Z",
       "robot": "writer",
@@ -14891,6 +14897,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261231-0011 (المرحلة illustrator).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T14:45:55Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261231-0011 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0011"
     }
   ]
