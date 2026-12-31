@@ -1,0 +1,69 @@
+name: Facts per section 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-dist2
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Write the fact distribution files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_dist2.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Make the repetition blocked items due again
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          queue = common.load_queue()
+          revived = []
+          for item in queue.get('items', []):
+              if str(item.get('state')) != common.STATE_BLOCKED:
+                  continue
+              if 'نفس الحكاية' not in str(item.get('last_error_ar') or ''):
+                  continue
+              item['next_attempt_at'] = common.iso(common.now_utc())
+              revived.append(item['request_id'])
+          common.save_queue(queue)
+          print('revived', len(revived), revived)
+          PY
+      - name: Commit
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['newsroom/writer.py', 'tests/test_writer_body_context.py', 'newsroom/queue.json'],
+              "newsroom: كل قسم ياخد حقائق جديدة، وبوابة التكرار بتقارن الجمل مش الموضوعات")
+          print('pushed' if ok else 'nothing to push')
+          PY
+      - name: Continue the chain
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          print('dispatch', common.dispatch_workflow('newsroom.yml'))
+          PY
