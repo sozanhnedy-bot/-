@@ -1,0 +1,51 @@
+name: Section material 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-secmat
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Write the section material files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_secmat.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Commit
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['newsroom/writer.py', 'newsroom/radar.py', 'tests/test_section_material.py'],
+              "newsroom: القسم القصير بيتشال، والرادار يفضّل الخبر اللي مادته أكبر")
+          print('pushed' if ok else 'nothing to push')
+          PY
+      - name: Continue the chain
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          print('dispatch', common.dispatch_workflow('newsroom.yml'))
+          PY
