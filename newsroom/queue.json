@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:36:59Z",
+  "updated_at": "2026-12-31T10:37:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11307,6 +11307,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:37:01Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-31T10:37:01Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "gates": {
@@ -11325,9 +11337,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261230-0017",
-      "stage": "editor",
-      "started_at": "2026-12-31T10:36:59Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-31T10:37:01Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11368,7 +11380,9 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:36:59Z"
+      "updated_at": "2026-12-31T10:37:01Z",
+      "handoff_at": "2026-12-31T10:37:01Z",
+      "claim": null
     },
     {
       "article": {
@@ -12334,13 +12348,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:57:39Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T08:57:52Z",
       "robot": "writer",
@@ -13716,6 +13723,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261230-0017 (المرحلة editor).",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:37:01Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "17 كلمة مش في القاموس ولا في المصادر (مسموحة): عواصم، جريحا، مناصفة، النزلاء، إسكتلندا، العريقة",
       "request_id": "NR-20261230-0017"
     }
   ]
