@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:40Z",
+  "updated_at": "2026-12-31T20:58:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14745,6 +14745,12 @@
           "reason_ar": "الكاتب سلّم مقال «رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي» (292 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T20:58:42Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -14754,8 +14760,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0020",
       "stage": "illustrator",
-      "started_at": "2026-12-31T20:58:23Z",
-      "state": "queued",
+      "started_at": "2026-12-31T20:58:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14796,16 +14802,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T20:58:37Z"
+      "updated_at": "2026-12-31T20:58:42Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:30Z",
-      "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
-    },
     {
       "at": "2026-12-31T18:12:30Z",
       "robot": "radar",
@@ -16024,6 +16024,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0020 في 17 ثانية (كود 0).",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T20:58:42Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0020 (المرحلة illustrator).",
       "request_id": "NR-20261231-0020"
     }
   ]
