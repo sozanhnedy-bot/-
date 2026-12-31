@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:01:25Z",
+  "updated_at": "2026-12-31T22:01:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15000,6 +15000,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2026-12-31T22:01:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -15008,7 +15014,7 @@
       "publication": null,
       "request_id": "NR-20261231-0021",
       "stage": "writer",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15049,8 +15055,8 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T21:01:09Z",
-      "started_at": "2026-12-31T21:01:03Z"
+      "updated_at": "2026-12-31T22:01:27Z",
+      "started_at": "2026-12-31T22:01:27Z"
     },
     {
       "article": null,
@@ -15224,12 +15230,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:14:47Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T18:16:09Z",
       "robot": "radar",
@@ -16489,6 +16489,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261231-0011 في 6 ثانية (كود 0).",
       "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T22:01:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0021 (المرحلة writer).",
+      "request_id": "NR-20261231-0021"
     }
   ]
 }
