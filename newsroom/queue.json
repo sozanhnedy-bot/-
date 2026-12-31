@@ -13031,13 +13031,6 @@
     {
       "at": "2026-12-31T10:35:15Z",
       "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 193 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-31T10:35:15Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
@@ -14384,6 +14377,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-31T13:45:49Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
