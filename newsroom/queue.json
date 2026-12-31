@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:29:45Z",
+  "updated_at": "2026-12-31T10:29:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11220,6 +11220,12 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر الاحتفالات الإسكتلندية والاستنفار الأمني) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+        },
+        {
+          "at": "2026-12-31T10:29:48Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -11228,7 +11234,7 @@
       "publication": null,
       "request_id": "NR-20261230-0017",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11269,8 +11275,8 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T09:11:48Z",
-      "started_at": "2026-12-31T08:59:15Z",
+      "updated_at": "2026-12-31T10:29:48Z",
+      "started_at": "2026-12-31T10:29:48Z",
       "gates": {},
       "rejection": {
         "robot": "writer",
@@ -12195,12 +12201,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T07:34:38Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T07:36:00Z",
       "robot": "coordinator",
@@ -13550,6 +13550,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0016 في 13 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
+    },
+    {
+      "at": "2026-12-31T10:29:48Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
+      "request_id": "NR-20261230-0017"
     }
   ]
 }
