@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:48:59Z",
+  "updated_at": "2026-12-31T07:51:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11748,7 +11748,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2026-12-31T07:32:46Z",
       "events": [
@@ -11775,24 +11775,30 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2026-12-31T07:51:26Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "gates": {
-        "other": 1
+        "other": 2
       },
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T07:33:30Z",
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
+      "next_attempt_at": "2026-12-31T07:53:26Z",
       "publication": null,
       "rejection": {
-        "count": 1,
         "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren"
+        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
+        "count": 1
       },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
       "started_at": "2026-12-31T07:35:04Z",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -11827,7 +11833,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T07:35:04Z"
+      "updated_at": "2026-12-31T07:51:26Z"
     }
   ],
   "log": [
