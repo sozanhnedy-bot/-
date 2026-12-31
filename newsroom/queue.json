@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:51:22Z",
+  "updated_at": "2026-12-31T14:51:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13587,7 +13587,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "created_at": "2026-12-31T14:44:39Z",
       "events": [
@@ -13626,15 +13626,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:51:34Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T14:51:19Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2026-12-31T20:51:34Z",
       "publication": null,
       "request_id": "NR-20261231-0012",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13665,15 +13671,15 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T14:51:22Z",
-      "started_at": "2026-12-31T14:51:22Z",
+      "updated_at": "2026-12-31T14:51:34Z",
+      "started_at": "2026-12-31T14:51:25Z",
       "gates": {
-        "other": 2
+        "other": 3
       },
       "rejection": {
         "robot": "writer",
         "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 2
+        "count": 3
       }
     },
     {
@@ -13814,19 +13820,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T12:37:01Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20261231-0005 في 5 ثانية (كود 0).",
-      "request_id": "NR-20261231-0005"
-    },
-    {
-      "at": "2026-12-31T12:47:05Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 50 دقيقة."
-    },
     {
       "at": "2026-12-31T12:47:09Z",
       "robot": "coordinator",
@@ -15136,6 +15129,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0012 (المرحلة writer).",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T14:51:30Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3883 حرف (النهاية 3883)",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T14:51:34Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0012 في 9 ثانية (كود 1).",
       "request_id": "NR-20261231-0012"
     }
   ]
