@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:40:10Z",
+  "updated_at": "2026-12-31T10:40:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12138,7 +12138,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 7
+        "writer": 8
       },
       "created_at": "2026-12-31T06:30:28Z",
       "events": [
@@ -12237,15 +12237,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:40:33Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 137 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 8: إعادة بعد 120 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «headings»: المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده.",
-      "next_attempt_at": "2026-12-31T10:21:41Z",
+      "last_error_ar": "المقال 137 كلمة وأقل من الحد 200، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T10:42:33Z",
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12286,12 +12292,14 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T10:40:10Z",
-      "started_at": "2026-12-31T10:40:10Z",
-      "gates": {},
+      "updated_at": "2026-12-31T10:40:33Z",
+      "started_at": "2026-12-31T10:40:12Z",
+      "gates": {
+        "length": 1
+      },
       "rejection": {
         "robot": "writer",
-        "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار ذكر اعمال عمرو سعد السابقه الحقايق و",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
     },
@@ -12433,41 +12441,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:01:42Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:02:00Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:02:01Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات عام 2027 ووفاء حامد)، «الحقائق» و«اللي بعده» (تكرار حظ الجوزاء والدلو والميزان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:02:02Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0002 في 27 ثانية (كود 1).",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T09:02:04Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T09:02:15Z",
       "robot": "writer",
@@ -13815,6 +13788,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:40:19Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:40:32Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:40:33Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:40:33Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 136 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:40:33Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0003 في 21 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
     }
   ]
