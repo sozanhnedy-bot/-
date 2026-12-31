@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T21:01:11Z",
+  "generated_at": "2026-12-31T21:03:04Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 12 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 12 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-31T23:00:44+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
@@ -15,7 +15,7 @@
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 3,
+    "blocked": 4,
     "done": 41,
     "failed": 1,
     "dropped_insufficient_sources": 31,
@@ -1342,6 +1342,24 @@
         "source": "google_trends_sa",
         "title": "كلام جميل عن بداية سنة جديدة 2027",
         "traffic": "100+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20261231-0022",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "عد تنازلي 2027",
+      "trend": {
+        "appeared_at": "2026-12-31T20:40:00Z",
+        "geo": "SA",
+        "rank": 2,
+        "source": "google_trends_sa",
+        "title": "عد تنازلي 2027",
+        "traffic": "200+"
       },
       "url": null,
       "image_ours": false,

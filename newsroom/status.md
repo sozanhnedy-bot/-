@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-31T23:00+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 42 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T21:01:11Z
+آخر تحديث: 2026-12-31T21:03:04Z
 
-queued: 0 · running: 0 · blocked: 3 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
+queued: 0 · running: 0 · blocked: 4 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
 اترمى لنقص مصادر: 31
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 76 · منشورة: 42
+إجمالي الشغلانات: 77 · منشورة: 42
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0010 | dropped_insufficient_sources | done | جنيه مصري (#1) | جنيه مصري | — | — | مصادر غير كافية للكتابة: المعلومات المتوفرة في النصوص المصدرية قصيرة ل |
 | NR-20261230-0011 | done | done | 7 يناير (#2) | تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html | — | — |
 | NR-20261230-0012 | dropped_insufficient_sources | done | النيابة العامة (#4) | النيابة العامة | — | — | مصادر غير كافية للكتابة: المصادر لا تحتوي على معلومات كافية لكتابة تقر |
 | NR-20261230-0013 | done | done | مصطفى مدبولي (#1) | الحكومة تعلن تفاصيل البرنامج الوطني للتحول الاقتصادي لتحسين دخل المواط | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html | — | — |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 3 · done: 41 · failed: 1 · dropped_insuff
 | NR-20261231-0019 | blocked | writer | رجوة الحسين (#4) | رجوة الحسين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0020 | done | done | نادي النجمة (#7) | رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html | — | — |
 | NR-20261231-0021 | blocked | writer | كلام جميل عن بداية سنة جديدة 2027 (#1) | كلام جميل عن بداية سنة جديدة 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0022 | blocked | writer | عد تنازلي 2027 (#2) | عد تنازلي 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
@@ -52,4 +52,5 @@ queued: 0 · running: 0 · blocked: 3 · done: 41 · failed: 1 · dropped_insuff
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 12 خبر منشور بغير صورة من إنتاجنا.
