@@ -1,22 +1,20 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0
+تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 4 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T14:46:49Z
+آخر تحديث: 2026-12-31T14:49:56Z
 
-queued: 2 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
+queued: 4 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
 اترمى لنقص مصادر: 26
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 67 · منشورة: 39
+إجمالي الشغلانات: 69 · منشورة: 39
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0001 | dropped_insufficient_sources | done | بوسي (#5) | بوسي | — | — | قرار (٣٠ ديسمبر): المادة نفسها مش كفاية — الخبر رجع ٤٣٤ كلمة بعد محاول |
-| NR-20261230-0002 | done | done | بيزيرا (#6) | الأهلي المصري ينفي مفاوضات التعاقد مع البرازيلي جوان بيزيرا | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_481.html | مقبولة | — |
 | NR-20261230-0003 | dropped_insufficient_sources | done | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد  |
 | NR-20261230-0004 | dropped_insufficient_sources | done | متى اذان الفجر (#1) | متى اذان الفجر | — | — | قرار (٣٠ ديسمبر): اترفض مرتين على بنية الفقرات ورجع ناقص. المادة مش قا |
 | NR-20261230-0005 | done | done | خوليان كينيونيس (#1) | نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html | — | — |
@@ -43,8 +41,10 @@ queued: 2 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0008 | dropped_insufficient_sources | done | محافظة القاهرة (#9) | محافظ القاهرة يعلن التصديق على «شارع الفن 2» بجوار سور مجرى العيون وإح | — | — | أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «شارع ال |
 | NR-20261231-0009 | dropped_insufficient_sources | done | تردد قناه ام بي سي مصر كوميدي (#3) | تردد قناه ام بي سي مصر كوميدي | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 122 كلمة وأقل من الحد 25 |
 | NR-20261231-0010 | dropped_insufficient_sources | done | صحيفة سبق الإلكترونية (#7) | صحيفة سبق الإلكترونية | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
-| NR-20261231-0011 | queued | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة وا |
+| NR-20261231-0011 | queued | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0012 | queued | writer | — | تركيا تبقي وجهة منظومة "إس 400" غامضة.. وتوجه طلبا لواشنطن | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0013 | queued | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0014 | queued | writer | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
