@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:03:02Z",
+  "updated_at": "2026-12-31T21:03:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 1
+    "idle_chain": 2
   },
   "items": [
     {
@@ -15033,12 +15033,6 @@
       "at": "2026-12-31T18:12:52Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:12:52Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -16274,6 +16268,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0022 في 11 ثانية (كود 1).",
       "request_id": "NR-20261231-0022"
+    },
+    {
+      "at": "2026-12-31T21:03:06Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
