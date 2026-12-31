@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:53:37Z",
+  "updated_at": "2026-12-31T02:53:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11621,6 +11621,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0002 في 6 ثانية (كود 1).",
       "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T02:53:40Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
