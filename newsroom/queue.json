@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:40:48Z",
+  "updated_at": "2026-12-31T14:40:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13163,6 +13163,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2026-12-31T14:40:50Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "gates": {
@@ -13184,8 +13190,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0008",
       "stage": "editor",
-      "started_at": "2026-12-31T14:40:44Z",
-      "state": "queued",
+      "started_at": "2026-12-31T14:40:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13226,7 +13232,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:40:46Z"
+      "updated_at": "2026-12-31T14:40:50Z"
     },
     {
       "request_id": "NR-20261231-0009",
@@ -13291,13 +13297,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:40:33Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 136 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T10:40:33Z",
       "robot": "writer",
@@ -14629,6 +14628,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261231-0008 في 3 ثانية (كود 0).",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:40:50Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261231-0008 (المرحلة editor).",
       "request_id": "NR-20261231-0008"
     }
   ]
