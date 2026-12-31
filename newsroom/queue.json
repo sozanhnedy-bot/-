@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:00:59Z",
+  "updated_at": "2026-12-31T21:01:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14889,6 +14889,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «كلام جميل عن بداية سنة جديدة 2027» (ترتيب 1 في google_trends_sa، ظهر 2026-12-31T20:50:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T21:01:01Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -14897,7 +14903,7 @@
       "publication": null,
       "request_id": "NR-20261231-0021",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14938,16 +14944,11 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T21:00:56Z"
+      "updated_at": "2026-12-31T21:01:01Z",
+      "started_at": "2026-12-31T21:01:01Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:46Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:46Z",
       "robot": "radar",
@@ -16180,6 +16181,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 8 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T21:01:01Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0021 (المرحلة writer).",
+      "request_id": "NR-20261231-0021"
     }
   ]
 }
