@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:27:55Z",
+  "updated_at": "2026-12-31T22:29:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15324,15 +15324,27 @@
           "reason_ar": "الرادار طلب الخبر «الرئيس الكوبي يتعهد بأن بلاده لن \"تخضع لإمبراطورية\" الولايات المتحدة» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T22:29:04Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T22:29:13Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2026-12-31T23:29:13Z",
       "publication": null,
       "request_id": "NR-20261231-0025",
       "stage": "writer",
-      "state": "queued",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15357,16 +15369,11 @@
         ],
         "title": "الرئيس الكوبي يتعهد بأن بلاده لن \"تخضع لإمبراطورية\" الولايات المتحدة"
       },
-      "updated_at": "2026-12-31T22:27:51Z"
+      "updated_at": "2026-12-31T22:29:13Z",
+      "started_at": "2026-12-31T22:29:04Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:43:05Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
     {
       "at": "2026-12-31T18:43:13Z",
       "robot": "radar",
@@ -16632,6 +16639,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T22:29:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4493 حرف (النهاية 4493)",
+      "request_id": "NR-20261231-0025"
     }
   ]
 }
