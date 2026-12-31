@@ -1,0 +1,81 @@
+name: Gate cap 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-gatecap
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Write the gate cap files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_gatecap.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Close the blocked items and revive the quota ones
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          queue = common.load_queue()
+          closed, revived = [], []
+          for item in queue.get('items', []):
+              if str(item.get('state')) != common.STATE_BLOCKED:
+                  continue
+              if str(item.get('stage')) != common.STAGE_WRITER:
+                  continue
+              reason = str(item.get('last_error_ar') or '')
+              gate = common.gate_of(reason)
+              if gate in common.QUALITY_GATES:
+                  common.drop_item(queue, item, 'writer',
+                                   f"أُغلق بعد محاولتين على بوابة «{gate}»: {reason}")
+                  closed.append(item['request_id'])
+              elif 'RateLimit' in reason or '429' in reason or 'اتقطع' in reason:
+                  item['next_attempt_at'] = common.iso(common.now_utc())
+                  revived.append(item['request_id'])
+          common.save_queue(queue)
+          print('closed', len(closed), closed)
+          print('revived', len(revived), revived)
+          open('/tmp/close-report.txt', 'w').write(
+              f"closed={len(closed)} {closed}\nrevived={len(revived)} {revived}\n")
+          PY
+          cat /tmp/close-report.txt
+      - name: Commit the gate cap
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['newsroom/common.py', 'tests/test_gate_budget.py',
+               'tests/test_repeat_rejection.py', 'newsroom/queue.json'],
+              "newsroom: بوابة محتوى بتقفل البند بعد محاولتين وتشيله من الطابور")
+          print('pushed' if ok else 'nothing to push')
+          PY
+      - name: Continue the chain
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          print('dispatch', common.dispatch_workflow('newsroom.yml'))
+          PY
