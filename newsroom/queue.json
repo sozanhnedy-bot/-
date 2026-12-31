@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:43:25Z",
+  "updated_at": "2026-12-31T21:43:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15069,15 +15069,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T21:43:35Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2026-12-31T21:42:26Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2026-12-31T22:43:35Z",
       "publication": null,
       "request_id": "NR-20261231-0023",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15118,8 +15124,8 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T21:43:25Z",
-      "started_at": "2026-12-31T21:43:25Z",
+      "updated_at": "2026-12-31T21:43:35Z",
+      "started_at": "2026-12-31T21:43:28Z",
       "gates": {
         "other": 1
       },
@@ -15131,12 +15137,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:14:34Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «لجنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:14:34Z",
       "robot": "radar",
@@ -16380,6 +16380,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0023 (المرحلة writer).",
+      "request_id": "NR-20261231-0023"
+    },
+    {
+      "at": "2026-12-31T21:43:35Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0023 في 7 ثانية (كود 1).",
       "request_id": "NR-20261231-0023"
     }
   ]
