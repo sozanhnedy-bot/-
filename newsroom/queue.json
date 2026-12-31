@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:44:23Z",
+  "updated_at": "2026-12-31T23:44:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15448,15 +15448,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T23:44:32Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T00:44:32Z",
       "publication": null,
       "request_id": "NR-20261231-0026",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15497,17 +15503,11 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T23:44:23Z",
-      "started_at": "2026-12-31T23:44:23Z"
+      "updated_at": "2026-12-31T23:44:32Z",
+      "started_at": "2026-12-31T23:44:25Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T19:54:13Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 46 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2026-12-31T19:54:16Z",
       "robot": "coordinator",
@@ -16786,6 +16786,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0026 (المرحلة writer).",
+      "request_id": "NR-20261231-0026"
+    },
+    {
+      "at": "2026-12-31T23:44:33Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0026 في 7 ثانية (كود 1).",
       "request_id": "NR-20261231-0026"
     }
   ]
