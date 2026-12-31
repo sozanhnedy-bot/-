@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:43:33Z",
+  "updated_at": "2026-12-31T12:04:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12658,13 +12658,6 @@
     {
       "at": "2026-12-31T09:40:11Z",
       "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T09:40:11Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0003 في 23 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
@@ -14032,6 +14025,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T12:04:43Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 29 دقيقة."
     }
   ]
 }
