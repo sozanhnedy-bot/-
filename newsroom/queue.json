@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T18:19:15Z",
+  "updated_at": "2026-12-31T18:19:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14488,6 +14488,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «رجوة الحسين» (ترتيب 4 في google_trends_sa، ظهر 2026-12-31T17:10:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T18:19:18Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -14496,7 +14502,8 @@
       "publication": null,
       "request_id": "NR-20261231-0019",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2026-12-31T18:19:18Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14537,16 +14544,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T18:19:15Z"
+      "updated_at": "2026-12-31T18:19:18Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:07:53Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:07:53Z",
       "robot": "radar",
@@ -15740,6 +15741,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0019: الرادار طلب خبرًا من ترند «رجوة الحسين» (ترتيب 4 في google_trends_sa، ظهر 2026-12-31T17:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0019"
+    },
+    {
+      "at": "2026-12-31T18:19:18Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0019 (المرحلة writer).",
       "request_id": "NR-20261231-0019"
     }
   ]
