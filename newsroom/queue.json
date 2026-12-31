@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:47:15Z",
+  "updated_at": "2026-12-31T10:47:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12281,6 +12281,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 100%) بعد 3 جولات تصحيح: «خصومه بيحسوا بهيبته من غير ما ينطق بكلمة»..». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 9: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:47:17Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -12289,7 +12295,7 @@
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12330,8 +12336,8 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T10:44:43Z",
-      "started_at": "2026-12-31T10:44:11Z",
+      "updated_at": "2026-12-31T10:47:17Z",
+      "started_at": "2026-12-31T10:47:17Z",
       "gates": {
         "length": 1,
         "similarity": 1
@@ -12507,12 +12513,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:07:51Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T09:34:24Z",
       "robot": "writer",
@@ -13890,6 +13890,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0002 في 22 ثانية (كود 1).",
       "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:47:17Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
     }
   ]
 }
