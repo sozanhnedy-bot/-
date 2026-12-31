@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-31T23:00+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 1
 صور من إنتاجنا: 30 من 42 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T21:15:33Z
+آخر تحديث: 2026-12-31T21:32:01Z
 
-queued: 0 · running: 0 · blocked: 4 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
+queued: 0 · running: 1 · blocked: 4 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
 اترمى لنقص مصادر: 31
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 77 · منشورة: 42
+إجمالي الشغلانات: 78 · منشورة: 42
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0011 | done | done | 7 يناير (#2) | تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html | — | — |
 | NR-20261230-0012 | dropped_insufficient_sources | done | النيابة العامة (#4) | النيابة العامة | — | — | مصادر غير كافية للكتابة: المصادر لا تحتوي على معلومات كافية لكتابة تقر |
 | NR-20261230-0013 | done | done | مصطفى مدبولي (#1) | الحكومة تعلن تفاصيل البرنامج الوطني للتحول الاقتصادي لتحسين دخل المواط | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html | — | — |
 | NR-20261230-0014 | dropped_insufficient_sources | done | نقابة الموسيقيين (#2) | نقابة الموسيقيين | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 246 كلمة وأقل من الحد 25 |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 4 · done: 41 · failed: 1 · dropped_insuff
 | NR-20261231-0020 | done | done | نادي النجمة (#7) | رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html | — | — |
 | NR-20261231-0021 | blocked | writer | كلام جميل عن بداية سنة جديدة 2027 (#1) | كلام جميل عن بداية سنة جديدة 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0022 | blocked | writer | عد تنازلي 2027 (#2) | عد تنازلي 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0023 | running | writer | فيلم حدوته (#2) | فيلم حدوته | — | — | — |
 
 ## محتاج مراجعة
 
