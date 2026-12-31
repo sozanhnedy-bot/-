@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:34:48Z",
+  "updated_at": "2026-12-31T09:34:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11448,6 +11448,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار قانون 148 لسنة 2019)، «الحقائق» و«اللي بعده» (تكرار موعد صرف معاشات يناير 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-31T09:34:50Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -11468,8 +11474,8 @@
       },
       "request_id": "NR-20261230-0018",
       "stage": "writer",
-      "started_at": "2026-12-31T08:58:48Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T09:34:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11510,7 +11516,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T08:59:11Z",
+      "updated_at": "2026-12-31T09:34:50Z",
       "gates": {
         "numbers": 1,
         "other": 5,
@@ -12043,13 +12049,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T05:30:47Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0017 في 18 ثانية (كود 1).",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T05:30:52Z",
       "robot": "coordinator",
@@ -13354,6 +13353,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T09:34:50Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
+      "request_id": "NR-20261230-0018"
     }
   ]
 }
