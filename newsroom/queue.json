@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:39:24Z",
+  "updated_at": "2026-12-31T10:39:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11446,7 +11446,7 @@
         "word_count": 374
       },
       "attempts": {
-        "writer": 12
+        "writer": 13
       },
       "created_at": "2026-12-30T22:51:48Z",
       "events": [
@@ -11629,10 +11629,16 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2026-12-31T10:39:56Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "gates": {
-        "length": 1
+        "length": 2
       },
       "image": {
         "alt": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
@@ -11642,8 +11648,8 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "المقال 121 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": "2026-12-31T10:32:46Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "count": 1,
@@ -11651,9 +11657,9 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب"
       },
       "request_id": "NR-20261230-0018",
-      "stage": "writer",
-      "started_at": "2026-12-31T10:39:24Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T10:39:27Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11694,7 +11700,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T10:39:24Z"
+      "updated_at": "2026-12-31T10:39:56Z"
     },
     {
       "article": {
@@ -12384,48 +12390,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:59:11Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار قانون 148 لسنة 2019)، «الحقائق» و«اللي بعده» (تكرار موعد صرف معاشات يناير 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T08:59:11Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0018 في 22 ثانية (كود 1).",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T08:59:13Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T08:59:23Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T08:59:33Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T08:59:37Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T08:59:37Z",
       "robot": "writer",
@@ -13764,6 +13728,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:35Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:51Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:56Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:56Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:56Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 220 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T10:39:56Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0018 في 29 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
     }
   ]
