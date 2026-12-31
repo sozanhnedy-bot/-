@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:27:45Z",
+  "updated_at": "2026-12-31T02:27:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11353,43 +11353,70 @@
         "length": 1,
         "paragraphs": 1
       }
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T02:27:50Z",
+      "events": [
+        {
+          "at": "2026-12-31T02:27:50Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «aston villa vs liverpool f.c. standings» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T22:40:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0001",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T02:27:50Z",
+        "primary_source": "BBC",
+        "primary_url": "https://www.bbc.com/sport/football/live/cqx22nk38rdxt",
+        "published_at": "2026-12-30T22:40:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 2,
+        "sources": [
+          {
+            "name": "BBC",
+            "published_at": "2026-12-30T22:40:00Z",
+            "summary": "Aston Villa vs Liverpool: Visitors storm back to win 5-2",
+            "url": "https://www.bbc.com/sport/football/live/cqx22nk38rdxt"
+          },
+          {
+            "name": "BBC",
+            "published_at": "2026-12-30T22:40:00Z",
+            "summary": "Premier League: Liverpool fight back to hit five at Villa, Chelsea thrash Ipswich",
+            "url": "https://www.bbc.co.uk/sport/football/live/c34gn2wljzwdt?page=2"
+          },
+          {
+            "name": "Sky Sports",
+            "published_at": "2026-12-30T22:40:00Z",
+            "summary": "Aston Villa 2-5 Liverpool: Tyrone Mings' red card turns the game as Reds come from two down to score five in big win",
+            "url": "https://www.skysports.com/football/news/13626759/aston-villa-2-5-liverpool-tyrone-mings-red-card-turns-the-game-as-reds-come-from-two-down-to-score-five-in-big-win"
+          }
+        ],
+        "title": "aston villa vs liverpool f.c. standings",
+        "trend": {
+          "appeared_at": "2026-12-30T22:40:00Z",
+          "geo": "SA",
+          "rank": 2,
+          "source": "google_trends_sa",
+          "title": "aston villa vs liverpool f.c. standings",
+          "traffic": "2000+"
+        }
+      },
+      "updated_at": "2026-12-31T02:27:50Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T21:27:14Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-30T21:32:27Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T21:32:38Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T21:32:45Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0013"
-    },
-    {
-      "at": "2026-12-30T21:32:45Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 321 كلمة والمطلوب 380 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0013"
-    },
     {
       "at": "2026-12-30T21:32:45Z",
       "robot": "writer",
@@ -12706,6 +12733,37 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 16 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T02:27:48Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
+    },
+    {
+      "at": "2026-12-31T02:27:50Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «صابرين» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T02:27:50Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طائرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T02:27:50Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نفاذ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T02:27:50Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0001: الرادار طلب خبرًا من ترند «aston villa vs liverpool f.c. standings» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T22:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0001"
     }
   ]
 }
