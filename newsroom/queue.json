@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:39:11Z",
+  "updated_at": "2026-12-31T17:39:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14076,6 +14076,12 @@
           "reason_ar": "الكاتب سلّم مقال «الأهلي يعلن ضم محمد عبد الناصر لـ5 مواسم» (261 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T17:39:15Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -14085,8 +14091,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0016",
       "stage": "illustrator",
-      "started_at": "2026-12-31T17:38:51Z",
-      "state": "queued",
+      "started_at": "2026-12-31T17:39:15Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14127,17 +14133,10 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T17:39:06Z"
+      "updated_at": "2026-12-31T17:39:15Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:08:39Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261231-0008 (المرحلة illustrator).",
-      "request_id": "NR-20261231-0008"
-    },
     {
       "at": "2026-12-31T14:08:44Z",
       "robot": "illustrator",
@@ -15464,6 +15463,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0016 في 20 ثانية (كود 0).",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:39:15Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0016 (المرحلة illustrator).",
       "request_id": "NR-20261231-0016"
     }
   ]
