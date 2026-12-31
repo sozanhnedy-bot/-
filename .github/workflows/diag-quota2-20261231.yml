@@ -1,0 +1,54 @@
+name: Diagnose model quota 31 Dec b
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
+      AI_MODEL: gemini-3.5-flash-lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Make one tiny model call
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, '.')
+          from newsroom import common
+          report = {"model": None, "ok": False, "error": None, "status": None}
+          try:
+              client, model = common.ai_client()
+              report["model"] = model
+              reply = common.ai_text(client, model, "أنت مساعد", "اكتب كلمة واحدة: تم", max_tokens=8)
+              report["ok"] = True
+              report["reply"] = reply[:80]
+          except Exception as exc:
+              report["error"] = f"{type(exc).__name__}: {str(exc)[:400]}"
+              report["status"] = getattr(exc, "status_code", None)
+          pathlib.Path('_stage').mkdir(exist_ok=True)
+          pathlib.Path('_stage/quota-report.json').write_text(
+              json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding='utf-8')
+          print(json.dumps(report, ensure_ascii=False), flush=True)
+          PY
+      - name: Commit the report
+        if: always()
+        run: |
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add _stage/quota-report.json || true
+          git commit -m "diag: فحص حصة الموديل" || echo "nothing"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
