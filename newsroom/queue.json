@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T19:40:28Z",
+  "updated_at": "2026-12-31T19:42:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14570,12 +14570,6 @@
       "at": "2026-12-31T18:10:15Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:10:15Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -15772,6 +15766,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T19:42:56Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
