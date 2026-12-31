@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:40:33Z",
+  "updated_at": "2026-12-31T10:40:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12387,6 +12387,12 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
+        },
+        {
+          "at": "2026-12-31T10:40:35Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {},
@@ -12401,8 +12407,8 @@
       },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
-      "started_at": "2026-12-31T09:37:02Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:40:35Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12437,17 +12443,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T09:37:19Z"
+      "updated_at": "2026-12-31T10:40:35Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:02:15Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T09:02:24Z",
       "robot": "writer",
@@ -13824,6 +13823,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0003 في 21 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:40:35Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
     }
   ]
 }
