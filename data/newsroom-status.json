@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T02:27:46Z",
+  "generated_at": "2026-12-31T02:28:06Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261230-0009 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261230-0014 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261230-0016 blocked: المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · 5 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 14,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 5,
     "done": 35,
@@ -997,6 +997,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    },
+    {
+      "request_id": "NR-20261231-0001",
+      "state": "queued",
+      "stage": "writer",
+      "title": "aston villa vs liverpool f.c. standings",
+      "trend": {
+        "appeared_at": "2026-12-30T22:40:00Z",
+        "geo": "SA",
+        "rank": 2,
+        "source": "google_trends_sa",
+        "title": "aston villa vs liverpool f.c. standings",
+        "traffic": "2000+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi"
     }
   ]
 }
