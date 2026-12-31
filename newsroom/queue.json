@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:01:23Z",
+  "updated_at": "2026-12-31T16:12:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14068,13 +14068,6 @@
     {
       "at": "2026-12-31T13:47:19Z",
       "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0007"
-    },
-    {
-      "at": "2026-12-31T13:47:19Z",
-      "robot": "writer",
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 3 جملة قريبة من المصدر — المصري اليوم 53%، المصري اليوم 92%، المصري اليوم 89%",
       "request_id": "NR-20261231-0007"
@@ -15395,6 +15388,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T16:12:45Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 33 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
