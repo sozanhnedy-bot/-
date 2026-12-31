@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:09:04Z",
+  "updated_at": "2026-12-31T13:13:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12829,13 +12829,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:29:57Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-31T10:30:03Z",
       "robot": "writer",
       "status": "json_retry",
@@ -14197,6 +14190,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار · [coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 28 دقيقة. · [main a5ce38f] newsroom: طلب جولة جديدة · 1 file changed, 7 insertions(+), 8 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-31T13:13:27Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.6 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
     }
   ]
 }
