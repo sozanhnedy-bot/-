@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T10:37:39Z",
+  "generated_at": "2026-12-31T10:41:00Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 7 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 37,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 17,
+  "dropped_insufficient_sources": 18,
   "counts": {
-    "queued": 4,
+    "queued": 3,
     "running": 0,
     "blocked": 0,
     "done": 37,
     "failed": 1,
-    "dropped_insufficient_sources": 17,
+    "dropped_insufficient_sources": 18,
     "needs_review": 0
   },
   "items": [
@@ -982,8 +982,8 @@
     },
     {
       "request_id": "NR-20261230-0018",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
       "trend": {
         "appeared_at": "2026-12-30T22:00:00Z",
@@ -996,7 +996,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 121 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261231-0001",
@@ -1019,7 +1019,7 @@
     {
       "request_id": "NR-20261231-0002",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "writer",
       "title": "توقعات الأبراج لعام 2027: تطلع للاستقرار المادي ورهان على الطاقة الإيجابية في ليلة رأس السنة",
       "trend": {
         "appeared_at": "2026-12-30T21:50:00Z",
@@ -1032,7 +1032,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "طول المقال 242 كلمة وأقل من 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261231-0003",
@@ -1050,7 +1050,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «headings»: المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
+      "last_error_ar": "المقال 137 كلمة وأقل من الحد 200، فرجع للكاتب."
     },
     {
       "request_id": "NR-20261231-0004",
@@ -1068,7 +1068,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
+      "last_error_ar": "المقال 232 كلمة وأقل من الحد 250، فرجع للكاتب."
     }
   ]
 }
