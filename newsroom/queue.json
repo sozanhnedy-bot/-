@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:06Z",
+  "updated_at": "2026-12-31T20:58:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13631,6 +13631,7 @@
       "attempts": {
         "writer": 3
       },
+      "claim": null,
       "created_at": "2026-12-31T14:44:39Z",
       "events": [
         {
@@ -13689,45 +13690,46 @@
         },
         {
           "at": "2026-12-31T20:57:55Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T20:57:59Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T20:58:04Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T20:58:06Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T20:58:06Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "gates": {
         "other": 3
       },
+      "handoff_at": "2026-12-31T20:58:06Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35",
-        "generated_at": "2026-12-31T20:57:59Z"
+        "generated_at": "2026-12-31T20:57:59Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -13767,9 +13769,7 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T20:58:06Z",
-      "handoff_at": "2026-12-31T20:58:06Z",
-      "claim": null
+      "updated_at": "2026-12-31T20:58:06Z"
     },
     {
       "article": null,
@@ -14726,12 +14726,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:30Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:30Z",
       "robot": "radar",
@@ -15943,6 +15937,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "12 كلمة مش في القاموس ولا في المصادر (مسموحة): الشروع، شركاتها، اعتبرته، محورية، تعاقد، ممهدا",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T20:58:08Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261231-0012 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0012"
     }
   ]
