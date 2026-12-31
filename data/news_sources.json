@@ -1,136 +1,168 @@
 {
-  "max_items_per_feed": 12,
-  "feeds": [
-    {
-      "name": "BBC News",
-      "region": "arab",
-      "category": "arab",
-      "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
-      "source_url": "https://www.bbc.com/arabic",
-      "enabled": true
-    },
-    {
-      "name": "الجزيرة نت",
-      "region": "arab",
-      "category": "arab",
-      "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
-      "source_url": "https://www.aljazeera.net",
-      "enabled": true
-    },
-    {
-      "name": "سكاي نيوز عربية",
-      "region": "arab",
-      "category": "arab",
-      "url": "https://www.skynewsarabia.com/rss",
-      "source_url": "https://www.skynewsarabia.com",
-      "enabled": true
-    },
-    {
-      "name": "فرانس 24 عربي",
-      "region": "arab",
-      "category": "arab",
-      "url": "https://www.france24.com/ar/rss",
-      "source_url": "https://www.france24.com/ar",
-      "enabled": true
-    },
-    {
-      "name": "الشرق الأوسط",
-      "region": "arab",
-      "category": "arab",
-      "url": "https://aawsat.com/feed",
-      "source_url": "https://aawsat.com",
-      "enabled": true
-    },
-    {
-      "name": "المصري اليوم",
-      "region": "egypt",
-      "category": "egypt",
-      "url": "https://www.almasryalyoum.com/rss/rssfeed",
-      "source_url": "https://www.almasryalyoum.com",
-      "enabled": true
-    },
-    {
-      "name": "DW عربية",
-      "region": "world",
-      "category": "world",
-      "url": "https://rss.dw.com/rdf/rss-ar-all",
-      "source_url": "https://www.dw.com/ar/",
-      "enabled": true
-    },
-    {
-      "name": "CNN بالعربية",
-      "region": "arab",
-      "category": "arab",
-      "url": "https://arabic.cnn.com/api/v1/rss/rss.xml",
-      "source_url": "https://arabic.cnn.com/",
-      "enabled": true
-    }
-  ],
-  "blocked_domains": [
-    {
-      "domain": "www.alarabiya.net",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 15 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.masrawy.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 3 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "gate.ahram.org.eg",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 2 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.mubasher.info",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 2 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.alyaum.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.elwatannews.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.albawabhnews.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "asharqbusiness.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "english.ahram.org.eg",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.cricinfo.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.magzter.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.egypt-today.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    },
-    {
-      "domain": "www.reutersconnect.com",
-      "since": "2026-12-30",
-      "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
-    }
-  ]
+ "max_items_per_feed": 12,
+ "feeds": [
+  {
+   "name": "BBC News",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+   "source_url": "https://www.bbc.com/arabic",
+   "enabled": true
+  },
+  {
+   "name": "الجزيرة نت",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+   "source_url": "https://www.aljazeera.net",
+   "enabled": true
+  },
+  {
+   "name": "سكاي نيوز عربية",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://www.skynewsarabia.com/rss",
+   "source_url": "https://www.skynewsarabia.com",
+   "enabled": true
+  },
+  {
+   "name": "فرانس 24 عربي",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://www.france24.com/ar/rss",
+   "source_url": "https://www.france24.com/ar",
+   "enabled": true
+  },
+  {
+   "name": "الشرق الأوسط",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://aawsat.com/feed",
+   "source_url": "https://aawsat.com",
+   "enabled": true
+  },
+  {
+   "name": "المصري اليوم",
+   "region": "egypt",
+   "category": "egypt",
+   "url": "https://www.almasryalyoum.com/rss/rssfeed",
+   "source_url": "https://www.almasryalyoum.com",
+   "enabled": true
+  },
+  {
+   "name": "DW عربية",
+   "region": "world",
+   "category": "world",
+   "url": "https://rss.dw.com/rdf/rss-ar-all",
+   "source_url": "https://www.dw.com/ar/",
+   "enabled": true
+  },
+  {
+   "name": "CNN بالعربية",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://arabic.cnn.com/api/v1/rss/rss.xml",
+   "source_url": "https://arabic.cnn.com/",
+   "enabled": true
+  },
+  {
+   "name": "RT عربية",
+   "region": "world",
+   "category": "world",
+   "url": "https://arabic.rt.com/rss/",
+   "source_url": "https://arabic.rt.com",
+   "enabled": true
+  },
+  {
+   "name": "القدس العربي",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://www.alquds.co.uk/feed/",
+   "source_url": "https://www.alquds.co.uk",
+   "enabled": true
+  },
+  {
+   "name": "عربي21",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://arabi21.com/feed",
+   "source_url": "https://arabi21.com",
+   "enabled": true
+  },
+  {
+   "name": "النهار",
+   "region": "arab",
+   "category": "arab",
+   "url": "https://www.annahar.com/rss",
+   "source_url": "https://www.annahar.com",
+   "enabled": true
+  }
+ ],
+ "blocked_domains": [
+  {
+   "domain": "www.alarabiya.net",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 15 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.masrawy.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 3 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "gate.ahram.org.eg",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 2 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.mubasher.info",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 2 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.alyaum.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.elwatannews.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.albawabhnews.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "asharqbusiness.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "english.ahram.org.eg",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.cricinfo.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.magzter.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.egypt-today.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  },
+  {
+   "domain": "www.reutersconnect.com",
+   "since": "2026-12-30",
+   "note": "HTTP 403/401 من عنوان داتا سنتر — قياس 30 ديسمبر 2026 (استُخدم 1 مرة في الطابور). سايبينه هنا كقرار مسجّل مش حذف: لو اتحل الحجب، يتشال من القائمة."
+  }
+ ]
 }
