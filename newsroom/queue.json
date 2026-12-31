@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:44:57Z",
+  "updated_at": "2026-12-31T15:45:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13883,7 +13883,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2026-12-31T15:41:03Z",
       "events": [
@@ -13910,24 +13910,31 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T15:45:29Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 127 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "gates": {
-        "similarity": 1
+        "similarity": 1,
+        "length": 1
       },
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «فيتو» (تشابه 47%) بعد 3 جولات تصحيح: «وقد ورد في الأثر عن عبد الله بن مسعود رضي الله عنه حين «سَأَلْتُ النبيَّ صَلَّى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2026-12-31T15:43:53Z",
+      "last_error_ar": "المقال 127 كلمة وأقل من الحد 200، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T15:47:29Z",
       "publication": null,
       "rejection": {
-        "count": 1,
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه فيتو تشابه # بعد # جولات تصحيح وقد ورد في الاثر عن عبد الله بن مس"
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
       },
       "request_id": "NR-20261231-0015",
       "stage": "writer",
-      "started_at": "2026-12-31T15:44:57Z",
-      "state": "running",
+      "started_at": "2026-12-31T15:45:01Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13968,49 +13975,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T15:44:57Z"
+      "updated_at": "2026-12-31T15:45:29Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:45:23Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «راتب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T13:45:23Z",
-      "robot": "radar",
-      "status": "skipped_preview",
-      "reason_ar": "معاينة مباراة («ناديان + إشارة مباراة») اتخطّت: الأهرام ضد البنك الاهلي"
-    },
-    {
-      "at": "2026-12-31T13:45:23Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261231-0007: الرادار طلب خبرًا من ترند «محمد سامي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-31T13:30:00Z) من 2 مصادر.",
-      "request_id": "NR-20261231-0007"
-    },
-    {
-      "at": "2026-12-31T13:45:26Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 20 ثانية (كود 0)."
-    },
-    {
-      "at": "2026-12-31T13:45:28Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0007 (المرحلة writer).",
-      "request_id": "NR-20261231-0007"
-    },
-    {
-      "at": "2026-12-31T13:45:35Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0007"
-    },
     {
       "at": "2026-12-31T13:45:39Z",
       "robot": "writer",
@@ -15303,6 +15271,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0015 (المرحلة writer).",
+      "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:13Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:23Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، اللي بعده",
+      "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:29Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:29Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:29Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 125 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:30Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0015 في 28 ثانية (كود 1).",
       "request_id": "NR-20261231-0015"
     }
   ]
