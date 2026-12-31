@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:29:27Z",
+  "updated_at": "2026-12-31T20:29:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14567,12 +14567,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:10:27Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «إبراهيما ديابي» اترمى."
-    },
-    {
       "at": "2026-12-31T18:10:30Z",
       "robot": "radar",
       "status": "step_start",
@@ -15772,6 +15766,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 4240234] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-31T20:29:31Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 10 دقيقة."
     }
   ]
 }
