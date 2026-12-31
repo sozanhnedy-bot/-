@@ -1,0 +1,60 @@
+name: Not news filter 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-notnews
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+  NEWSROOM_COMMIT: "1"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+  BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+  BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+  BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Write the not-news filter files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_notnews.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Return the horoscope post to draft
+        run: python -m newsroom.unpublish --request-id NR-20261231-0002
+      - name: Commit
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['newsroom/radar.py', 'newsroom/unpublish.py', 'tests/test_not_news.py',
+               'newsroom/queue.json'],
+              "newsroom: الأبراج والفيديو والبث ونتائج اللحظة وأسعار العملات مش أخبار — تتشال قبل الترتيب")
+          print('pushed' if ok else 'nothing to push')
+          PY
+      - name: Continue the chain
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          print('dispatch', common.dispatch_workflow('newsroom.yml'))
+          PY
