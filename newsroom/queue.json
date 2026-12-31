@@ -13870,12 +13870,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T13:41:32Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-31T13:44:38Z",
       "robot": "writer",
       "status": "step_start",
@@ -15199,6 +15193,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-31T14:59:44Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
