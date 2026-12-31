@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:47:45Z",
+  "updated_at": "2026-12-31T10:47:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12462,6 +12462,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 69%) بعد 3 جولات تصحيح: «وتتوزع هذه المناطق على مدن العلمين الجديدة وبرج العرب الجديدة وأكتوبر الجديدة وس». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 8: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:47:47Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -12479,8 +12485,8 @@
       },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
-      "started_at": "2026-12-31T10:44:47Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:47:47Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12515,17 +12521,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T10:45:24Z"
+      "updated_at": "2026-12-31T10:47:47Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:34:50Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T09:35:00Z",
       "robot": "writer",
@@ -13903,6 +13902,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0003 في 25 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T10:47:47Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
     }
   ]
 }
