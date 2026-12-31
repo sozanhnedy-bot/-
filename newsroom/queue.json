@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:58:15Z",
+  "updated_at": "2026-12-31T08:58:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11543,6 +11543,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده. (بوابة تنسيق «headings»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T08:58:18Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -11560,8 +11566,8 @@
       },
       "request_id": "NR-20261231-0001",
       "stage": "writer",
-      "started_at": "2026-12-31T08:55:10Z",
-      "state": "queued",
+      "started_at": "2026-12-31T08:58:18Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11602,7 +11608,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T08:55:46Z"
+      "updated_at": "2026-12-31T08:58:18Z"
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12987,6 +12993,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0018 في 33 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T08:58:18Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
+      "request_id": "NR-20261231-0001"
     }
   ]
 }
