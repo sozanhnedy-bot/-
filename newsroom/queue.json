@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:44:39Z",
+  "updated_at": "2026-12-31T14:44:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13241,101 +13241,107 @@
       "updated_at": "2026-12-31T14:40:52Z"
     },
     {
-      "request_id": "NR-20261231-0009",
-      "created_at": "2026-12-31T14:38:51Z",
-      "updated_at": "2026-12-31T14:42:37Z",
-      "state": "queued",
-      "stage": "writer",
+      "article": null,
       "attempts": {
         "writer": 2
       },
-      "next_attempt_at": "2026-12-31T14:44:37Z",
-      "last_error_ar": "المقال 137 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "topic": {
-        "title": "تردد قناه ام بي سي مصر كوميدي",
-        "primary_url": "https://www.almasryalyoum.com/news/details/4452599",
-        "primary_source": "المصري اليوم",
-        "category": "arab",
-        "published_at": "2026-12-31T13:00:00Z",
-        "sources": [
-          {
-            "name": "المصري اليوم",
-            "url": "https://www.almasryalyoum.com/news/details/4452599",
-            "summary": "كريم عبدالعزيز ومايا دياب على شاشة «MBC مصر كوميدى» فى سهرة رأس السنة",
-            "published_at": "2026-12-31T13:00:00Z"
-          },
-          {
-            "name": "www.hiamag.com",
-            "url": "https://www.hiamag.com/%D8%AA%D8%B1%D9%81%D9%8A%D9%87-%D9%88%D9%81%D9%86%D9%88%D9%86/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/1809980-%D8%B9%D9%85%D8%B1%D9%88-%D8%A3%D8%AF%D9%8A%D8%A8-%D9%88%D9%81%D9%8A%D9%81%D9%8A-%D8%B9%D8%A8%D8%AF%D9%87-%D9%88%D9%83%D8%B1%D9%8A%D9%85-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D9%8A%D9%81%D8%AA%D8%AA%D8%AD%D9%88%D9%86-%D8%B9%D8%B1%D9%88%D8%B6-%D9%82%D9%86%D8%A7%D8%A9-mbc-%D9%85%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A",
-            "summary": "عمرو أديب وفيفي عبده وكريم عبد العزيز يفتتحون عروض قناة MBC مصر كوميدي في ليلة رأس السنة",
-            "published_at": "2026-12-31T13:00:00Z"
-          },
-          {
-            "name": "الشرق الأوسط",
-            "url": "https://aawsat.com/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82/5357795-%D9%85%D8%B5%D8%B1-%D8%A8%D8%AA%D8%B6%D8%AD%D9%83-%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7",
-            "summary": "«مصر بتضحك»... مغامرة جديدة في صناعة الكوميديا",
-            "published_at": "2026-12-31T13:00:00Z"
-          }
-        ],
-        "cluster_size": 3,
-        "single_source": false,
-        "source_outlets": 3,
-        "source_mode": "trend",
-        "trend": {
-          "title": "تردد قناه ام بي سي مصر كوميدي",
-          "rank": 3,
-          "source": "google_trends_eg",
-          "geo": "EG",
-          "traffic": "100+",
-          "appeared_at": "2026-12-31T13:00:00Z"
-        },
-        "picked_at": "2026-12-31T14:38:51Z"
-      },
-      "article": null,
-      "image": null,
-      "publication": null,
+      "created_at": "2026-12-31T14:38:51Z",
       "events": [
         {
           "at": "2026-12-31T14:38:51Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «تردد قناه ام بي سي مصر كوميدي» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T13:00:00Z) من 3 مصادر.",
           "robot": "radar",
-          "state": "queued",
-          "reason_ar": "الرادار طلب خبرًا من ترند «تردد قناه ام بي سي مصر كوميدي» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T13:00:00Z) من 3 مصادر."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:40:54Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:41:14Z",
+          "reason_ar": "الكاتب لسه قريب من صياغة «www.hiamag.com» (تشابه 25%) بعد 3 جولات تصحيح: «وتفتتح المحطة عروضها بأمسية «مصر بتضحك» في السادسة والنصف مساءً، بمشاركة مجموعة ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب لسه قريب من صياغة «www.hiamag.com» (تشابه 25%) بعد 3 جولات تصحيح: «وتفتتح المحطة عروضها بأمسية «مصر بتضحك» في السادسة والنصف مساءً، بمشاركة مجموعة ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:42:24Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:42:37Z",
+          "reason_ar": "المقال 137 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 137 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:44:43Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
-      "started_at": "2026-12-31T14:42:26Z",
       "gates": {
-        "similarity": 1,
-        "length": 1
+        "length": 1,
+        "similarity": 1
       },
+      "image": null,
+      "last_error_ar": "المقال 137 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T14:44:37Z",
+      "publication": null,
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
-        "count": 1
-      }
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب"
+      },
+      "request_id": "NR-20261231-0009",
+      "stage": "writer",
+      "started_at": "2026-12-31T14:44:43Z",
+      "state": "running",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T14:38:51Z",
+        "primary_source": "المصري اليوم",
+        "primary_url": "https://www.almasryalyoum.com/news/details/4452599",
+        "published_at": "2026-12-31T13:00:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "المصري اليوم",
+            "published_at": "2026-12-31T13:00:00Z",
+            "summary": "كريم عبدالعزيز ومايا دياب على شاشة «MBC مصر كوميدى» فى سهرة رأس السنة",
+            "url": "https://www.almasryalyoum.com/news/details/4452599"
+          },
+          {
+            "name": "www.hiamag.com",
+            "published_at": "2026-12-31T13:00:00Z",
+            "summary": "عمرو أديب وفيفي عبده وكريم عبد العزيز يفتتحون عروض قناة MBC مصر كوميدي في ليلة رأس السنة",
+            "url": "https://www.hiamag.com/%D8%AA%D8%B1%D9%81%D9%8A%D9%87-%D9%88%D9%81%D9%86%D9%88%D9%86/%D9%85%D8%B4%D8%A7%D9%87%D9%8A%D8%B1/1809980-%D8%B9%D9%85%D8%B1%D9%88-%D8%A3%D8%AF%D9%8A%D8%A8-%D9%88%D9%81%D9%8A%D9%81%D9%8A-%D8%B9%D8%A8%D8%AF%D9%87-%D9%88%D9%83%D8%B1%D9%8A%D9%85-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2-%D9%8A%D9%81%D8%AA%D8%AA%D8%AD%D9%88%D9%86-%D8%B9%D8%B1%D9%88%D8%B6-%D9%82%D9%86%D8%A7%D8%A9-mbc-%D9%85%D8%B5%D8%B1-%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A"
+          },
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2026-12-31T13:00:00Z",
+            "summary": "«مصر بتضحك»... مغامرة جديدة في صناعة الكوميديا",
+            "url": "https://aawsat.com/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82/5357795-%D9%85%D8%B5%D8%B1-%D8%A8%D8%AA%D8%B6%D8%AD%D9%83-%D9%85%D8%BA%D8%A7%D9%85%D8%B1%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7"
+          }
+        ],
+        "title": "تردد قناه ام بي سي مصر كوميدي",
+        "trend": {
+          "appeared_at": "2026-12-31T13:00:00Z",
+          "geo": "EG",
+          "rank": 3,
+          "source": "google_trends_eg",
+          "title": "تردد قناه ام بي سي مصر كوميدي",
+          "traffic": "100+"
+        }
+      },
+      "updated_at": "2026-12-31T14:44:43Z"
     },
     {
       "article": null,
@@ -13490,13 +13496,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:47:39Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T10:47:40Z",
       "robot": "writer",
@@ -14812,6 +14811,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0012: الرادار طلب الخبر «تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن» من 3 مصادر (مسار الخلاصات).",
       "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T14:44:43Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0009 (المرحلة writer).",
+      "request_id": "NR-20261231-0009"
     }
   ]
 }
