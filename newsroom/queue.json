@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:15Z",
+  "updated_at": "2026-12-31T21:59:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13472,6 +13472,7 @@
       "attempts": {
         "writer": 3
       },
+      "claim": null,
       "created_at": "2026-12-31T14:44:29Z",
       "events": [
         {
@@ -13566,45 +13567,46 @@
         },
         {
           "at": "2026-12-31T21:59:04Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T21:59:09Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T21:59:12Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T21:59:15Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T21:59:15Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "gates": {
         "other": 3
       },
+      "handoff_at": "2026-12-31T21:59:15Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة",
-        "generated_at": "2026-12-31T21:59:09Z"
+        "generated_at": "2026-12-31T21:59:09Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "keywords_retry": true,
       "last_error_ar": null,
@@ -13639,9 +13641,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T21:59:15Z",
-      "handoff_at": "2026-12-31T21:59:15Z",
-      "claim": null
+      "updated_at": "2026-12-31T21:59:15Z"
     },
     {
       "article": {
@@ -15186,12 +15186,6 @@
       "at": "2026-12-31T18:14:40Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «لجنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:14:40Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -16439,6 +16433,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "11 كلمة مش في القاموس ولا في المصادر (مسموحة): أمريكيون، اجتماعا، دفاعية، إحاطات، وتجدر، تشكيك",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T21:59:17Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261231-0011 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0011"
     }
   ]
