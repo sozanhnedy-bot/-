@@ -14481,13 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:48:51Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0011 (المرحلة writer).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
       "at": "2026-12-31T14:49:00Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -15780,6 +15773,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2026-12-31T17:48:50Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
