@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:02Z",
+  "updated_at": "2026-12-31T21:59:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13563,6 +13563,12 @@
           "reason_ar": "الكاتب سلّم مقال «إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة» (261 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T21:59:04Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -13583,8 +13589,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0011",
       "stage": "illustrator",
-      "started_at": "2026-12-31T21:58:46Z",
-      "state": "queued",
+      "started_at": "2026-12-31T21:59:04Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13609,7 +13615,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T21:58:59Z"
+      "updated_at": "2026-12-31T21:59:04Z"
     },
     {
       "article": {
@@ -15153,12 +15159,6 @@
     {
       "at": "2026-12-31T18:14:34Z",
       "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
-    },
-    {
-      "at": "2026-12-31T18:14:34Z",
-      "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
     },
@@ -16403,6 +16403,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0011 في 17 ثانية (كود 0).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T21:59:04Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0011 (المرحلة illustrator).",
       "request_id": "NR-20261231-0011"
     }
   ]
