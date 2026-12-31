@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:53:40Z",
+  "updated_at": "2026-12-31T03:06:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10966,6 +10966,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-31T03:06:15Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -10974,7 +10980,7 @@
       "publication": null,
       "request_id": "NR-20261230-0016",
       "stage": "writer",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11015,8 +11021,8 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-30T21:04:05Z",
-      "started_at": "2026-12-30T21:03:39Z",
+      "updated_at": "2026-12-31T03:06:15Z",
+      "started_at": "2026-12-31T03:06:15Z",
       "gates": {
         "length": 3
       },
@@ -11639,6 +11645,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T03:06:15Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0016 (المرحلة writer).",
+      "request_id": "NR-20261230-0016"
     }
   ]
 }
