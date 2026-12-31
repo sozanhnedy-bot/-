@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-31T21:59:25Z",
+  "generated_at": "2026-12-31T22:01:38Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261231-0011 blocked: بدون سبب مكتوب · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 12 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 13 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-31T23:00:44+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
-    "request_id": "NR-20261231-0020",
-    "title": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي"
+    "published_at": "2027-01-01T00:01:20+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html",
+    "request_id": "NR-20261231-0011",
+    "title": "إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة"
   },
   "images_ours": 30,
-  "published_total": 42,
+  "published_total": 43,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 31,
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 5,
-    "done": 41,
+    "blocked": 4,
+    "done": 42,
     "failed": 1,
     "dropped_insufficient_sources": 31,
     "needs_review": 0
@@ -1180,11 +1180,11 @@
     },
     {
       "request_id": "NR-20261231-0011",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null

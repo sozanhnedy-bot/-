@@ -1,15 +1,15 @@
-آخر نشر: 2026-12-31T23:00+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 30 من 42 خبر منشور
+آخر نشر: 2027-01-01T00:01+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 30 من 43 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T21:59:25Z
+آخر تحديث: 2026-12-31T22:01:38Z
 
-queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
+queued: 0 · running: 0 · blocked: 4 · done: 42 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
 اترمى لنقص مصادر: 31
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 78 · منشورة: 42
+إجمالي الشغلانات: 78 · منشورة: 43
 
 ## الشغلانات
 
@@ -32,7 +32,7 @@ queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insuff
 | NR-20261231-0008 | dropped_insufficient_sources | done | محافظة القاهرة (#9) | محافظ القاهرة يعلن التصديق على «شارع الفن 2» بجوار سور مجرى العيون وإح | — | — | أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «شارع ال |
 | NR-20261231-0009 | dropped_insufficient_sources | done | تردد قناه ام بي سي مصر كوميدي (#3) | تردد قناه ام بي سي مصر كوميدي | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 122 كلمة وأقل من الحد 25 |
 | NR-20261231-0010 | dropped_insufficient_sources | done | صحيفة سبق الإلكترونية (#7) | صحيفة سبق الإلكترونية | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
-| NR-20261231-0011 | blocked | publisher | — | إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة | — | — | — |
+| NR-20261231-0011 | done | done | — | إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html | — | — |
 | NR-20261231-0012 | done | done | — | تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج  | https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html | — | — |
 | NR-20261231-0013 | dropped_insufficient_sources | done | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | مصادر غير كافية للكتابة: النص مقتطع ولا يوفر حقائق كافية لتغطية هيكل ا |
 | NR-20261231-0014 | dropped_insufficient_sources | done | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 25 |
@@ -48,9 +48,9 @@ queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insuff
 
 ## محتاج مراجعة
 
-- NR-20261231-0011 blocked: بدون سبب مكتوب
+- NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- 12 خبر منشور بغير صورة من إنتاجنا.
+- 13 خبر منشور بغير صورة من إنتاجنا.
