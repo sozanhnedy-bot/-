@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:49:20Z",
+  "updated_at": "2026-12-31T14:49:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13668,6 +13668,12 @@
           "reason_ar": "الرادار طلب الخبر «3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:49:22Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13676,7 +13682,7 @@
       "publication": null,
       "request_id": "NR-20261231-0013",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13701,7 +13707,8 @@
         ],
         "title": "3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»"
       },
-      "updated_at": "2026-12-31T14:48:36Z"
+      "updated_at": "2026-12-31T14:49:22Z",
+      "started_at": "2026-12-31T14:49:22Z"
     },
     {
       "article": null,
@@ -13750,13 +13757,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T12:36:12Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261231-0005: الرادار طلب خبرًا من ترند «قانون التصالح» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T12:10:00Z) من 3 مصادر.",
-      "request_id": "NR-20261231-0005"
-    },
     {
       "at": "2026-12-31T12:36:15Z",
       "robot": "radar",
@@ -15074,6 +15074,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0012 في 10 ثانية (كود 1).",
       "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T14:49:22Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0013 (المرحلة writer).",
+      "request_id": "NR-20261231-0013"
     }
   ]
 }
