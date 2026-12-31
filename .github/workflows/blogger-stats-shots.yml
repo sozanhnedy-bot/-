@@ -112,47 +112,14 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
-          script: |
-            APK=android-app/app/build/outputs/apk/debug/app-debug.apk
-            adb install -r "$APK" || { echo "::error::adb install failed"; exit 1; }
-            adb shell am start -S -W -n com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity --ez panel true --ei tab 0
-            sleep 16
-            adb exec-out screencap -p > shot-visits.png
-            echo "shot-visits.png: $(wc -c < shot-visits.png) bytes"
-            adb shell uiautomator dump /sdcard/ui.xml > /tmp/dump.txt 2>&1
-            cat /tmp/dump.txt
-            adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
-            found=0
-            attempt=1
-            while [ "$attempt" -le 4 ]; do
-              if grep -q "آخر ٧ أيام" /tmp/ui.xml; then found=1; break; fi
-              echo "the visits card is not on screen yet (attempt $attempt of 4), waiting 10s"
-              sleep 10
-              adb exec-out screencap -p > shot-visits.png
-              adb shell uiautomator dump /sdcard/ui.xml > /tmp/dump.txt 2>&1
-              adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
-              attempt=$((attempt + 1))
-            done
-            adb logcat -d -t 600 | grep -E "control panel visits" | tail -5 > visits-log.txt || true
-            cat visits-log.txt
-            {
-              echo "== visits card on the control panel =="
-              echo "apk bytes: $(wc -c < "$APK")"
-              echo "screenshot bytes: $(wc -c < shot-visits.png)"
-              echo "card label on screen: $found"
-              echo "--- panel log ---"
-              cat visits-log.txt
-            } > visits-report.txt
-            cat visits-report.txt
-            if [ "$found" -ne 1 ]; then echo "::error::the visits card did not appear on the control panel"; exit 1; fi
-            if ! grep -q "control panel visits: 7d=" visits-log.txt; then echo "::error::the panel never logged the fetched visit numbers"; exit 1; fi
-            if [ "$(wc -c < shot-visits.png)" -lt 15000 ]; then echo "::error::the shot looks blank"; exit 1; fi
+          script: bash .github/scripts/capture_visits_card.sh
 
       - name: Keep the shot and the report in the repo
         if: always()
         run: |
           mkdir -p docs/screenshots
           cp shot-visits.png docs/screenshots/control-panel-visits.png 2>/dev/null || true
+          [ -s visits-report.txt ] || echo "the capture script produced no report" > visits-report.txt
           cp visits-report.txt docs/screenshots/control-panel-visits.txt 2>/dev/null || true
           cp build.log docs/screenshots/visits-build.log 2>/dev/null || true
           git config user.name blogger-stats-bot
