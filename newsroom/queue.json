@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T18:47:08Z",
+  "updated_at": "2026-12-31T19:09:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14555,18 +14555,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:08:26Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (4)."
-    },
-    {
-      "at": "2026-12-31T18:08:49Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
       "at": "2026-12-31T18:08:49Z",
       "robot": "radar",
       "status": "no_subject",
@@ -15757,6 +15745,18 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T19:09:19Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-31T19:09:29Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 7c6193a] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
