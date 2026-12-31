@@ -1,13 +1,13 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 1 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T13:45:43Z
+آخر تحديث: 2026-12-31T13:47:24Z
 
-queued: 1 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 22 · needs_review: 0
-اترمى لنقص مصادر: 22
+queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 23 · needs_review: 0
+اترمى لنقص مصادر: 23
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 62 · منشورة: 39
 
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0004 | dropped_insufficient_sources | done | قرارات مجلس الوزراء اليوم (#2) | قرارات مجلس الوزراء اليوم | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 | NR-20261231-0005 | done | done | قانون التصالح (#3) | الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html | — | — |
 | NR-20261231-0006 | dropped_insufficient_sources | done | منتخب السويس بتروجيت (#5) | منتخب السويس بتروجيت | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ي |
-| NR-20261231-0007 | queued | writer | محمد سامي (#1) | محمد سامي | — | — | الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 79%) بعد 3 جولات تصحيح: |
+| NR-20261231-0007 | dropped_insufficient_sources | done | محمد سامي (#1) | محمد سامي | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 
 ## محتاج مراجعة
 

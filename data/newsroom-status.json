@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:45:43Z",
+  "generated_at": "2026-12-31T13:47:24Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 9 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 39,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 22,
+  "dropped_insufficient_sources": 23,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 0,
     "done": 38,
     "failed": 1,
-    "dropped_insufficient_sources": 22,
+    "dropped_insufficient_sources": 23,
     "needs_review": 0
   },
   "items": [
@@ -1108,8 +1108,8 @@
     },
     {
       "request_id": "NR-20261231-0007",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "محمد سامي",
       "trend": {
         "appeared_at": "2026-12-31T13:30:00Z",
@@ -1122,7 +1122,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 79%) بعد 3 جولات تصحيح: «وقال محمد سامي موضحًا ما حدث: «أنا معرفش الشخص ده، شفته مرة واحدة في فرح، جه اتص». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 53%) بعد 3 جولات تصحيح: «وكتب محمد سامي توضيحًا عبر حسابه الشخصي بموقع التواصل الاجتماعي فيسبوك للرد على ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
