@@ -1,0 +1,74 @@
+name: Adaptive sections 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-adapt
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Write the adaptive section files into place
+        run: |
+          python3 - <<'PY'
+          import json, base64, os
+          payload = json.load(open('_stage/payload_adapt.json'))
+          for path, blob in payload['files'].items():
+              open(path, 'wb').write(base64.b64decode(blob))
+              print('wrote', path, os.path.getsize(path))
+          PY
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Close the blocked items that already spent their gate budget
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          queue = common.load_queue()
+          closed = []
+          for item in queue.get('items', []):
+              if str(item.get('state')) != common.STATE_BLOCKED:
+                  continue
+              gates = item.get('gates') or {}
+              spent = [g for g in common.QUALITY_GATES if int(gates.get(g, 0)) >= common.GATE_ATTEMPT_LIMIT]
+              if not spent:
+                  continue
+              reason = str(item.get('last_error_ar') or '')
+              common.drop_item(queue, item, str(item.get('stage') or 'writer'),
+                               f"أُغلق بعد محاولتين على بوابة «{spent[0]}»: {reason}")
+              closed.append(item['request_id'])
+          common.save_queue(queue)
+          print('closed', len(closed), closed)
+          PY
+      - name: Commit the adaptive sections
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['newsroom/common.py', 'newsroom/writer.py', 'tests/test_gate_budget.py',
+               'tests/test_writer_sections_repeat.py', 'newsroom/queue.json'],
+              "newsroom: أقسام على قد المادة، والأقسام الإلزامية بوابة محتوى")
+          print('pushed' if ok else 'nothing to push')
+          PY
+      - name: Continue the chain
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          print('dispatch', common.dispatch_workflow('newsroom.yml'))
+          PY
