@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T07:34:36Z",
+  "updated_at": "2026-12-31T07:35:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11748,7 +11748,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 1
       },
       "created_at": "2026-12-31T07:32:46Z",
       "events": [
@@ -11760,36 +11760,39 @@
         },
         {
           "at": "2026-12-31T07:32:51Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T07:33:00Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
-          "at": "2026-12-31T07:34:22Z",
+          "at": "2026-12-31T07:35:04Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
-        {
-          "at": "2026-12-31T07:34:32Z",
-          "robot": "writer",
-          "state": "queued",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "running"
         }
       ],
+      "gates": {
+        "other": 1
+      },
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T07:36:32Z",
+      "next_attempt_at": "2026-12-31T07:33:30Z",
       "publication": null,
+      "rejection": {
+        "count": 1,
+        "robot": "writer",
+        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren"
+      },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2026-12-31T07:35:04Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -11824,16 +11827,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T07:34:32Z",
-      "started_at": "2026-12-31T07:34:25Z",
-      "gates": {
-        "other": 2
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 2
-      }
+      "updated_at": "2026-12-31T07:35:04Z"
     }
   ],
   "log": [
