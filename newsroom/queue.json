@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:02:46Z",
+  "updated_at": "2026-12-31T21:02:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14963,6 +14963,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «عد تنازلي 2027» (ترتيب 2 في google_trends_sa، ظهر 2026-12-31T20:40:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T21:02:49Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -14971,7 +14977,8 @@
       "publication": null,
       "request_id": "NR-20261231-0022",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2026-12-31T21:02:49Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15012,16 +15019,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T21:02:46Z"
+      "updated_at": "2026-12-31T21:02:49Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:52Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:52Z",
       "robot": "radar",
@@ -16256,6 +16257,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0022: الرادار طلب خبرًا من ترند «عد تنازلي 2027» (ترتيب 2 في google_trends_sa، ظهر 2026-12-31T20:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0022"
+    },
+    {
+      "at": "2026-12-31T21:02:49Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0022 (المرحلة writer).",
       "request_id": "NR-20261231-0022"
     }
   ]
