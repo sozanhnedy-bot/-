@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:04:44Z",
+  "updated_at": "2026-12-31T22:04:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15259,18 +15259,25 @@
         },
         {
           "at": "2026-12-31T22:04:44Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2026-12-31T22:04:50Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.almasryalyoum.com، www.khabrabyad.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.almasryalyoum.com، www.khabrabyad.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20261231-0024",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T22:04:47Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15305,8 +15312,7 @@
           "traffic": "5000+"
         }
       },
-      "updated_at": "2026-12-31T22:04:44Z",
-      "started_at": "2026-12-31T22:04:44Z"
+      "updated_at": "2026-12-31T22:04:50Z"
     }
   ],
   "log": [
