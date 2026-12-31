@@ -14555,12 +14555,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:07:55Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (3)."
-    },
-    {
       "at": "2026-12-31T18:08:24Z",
       "robot": "radar",
       "status": "no_subject",
@@ -15757,6 +15751,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "السلسلة وصلت حدها — جولة أبطأ."
+    },
+    {
+      "at": "2026-12-31T18:19:37Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
