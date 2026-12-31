@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:09:04Z",
+  "updated_at": "2026-12-31T13:22:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12825,44 +12825,70 @@
         }
       },
       "updated_at": "2026-12-31T12:36:57Z"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T13:22:19Z",
+      "events": [
+        {
+          "at": "2026-12-31T13:22:19Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «منتخب السويس بتروجيت» (ترتيب 5 في google_trends_eg، ظهر 2026-12-31T11:40:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0006",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T13:22:19Z",
+        "primary_source": "اليوم السابع",
+        "primary_url": "https://www.youm7.com/story/2026/12/31/%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9-%D9%81%D9%89-%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%89-%D8%A3%D9%85%D8%A7%D9%85-%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%A8%D8%AA%D8%B1%D9%88%D8%AC%D9%8A%D8%AA/7675218",
+        "published_at": "2026-12-31T11:40:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "published_at": "2026-12-31T11:40:00Z",
+            "summary": "تغييرات بالجملة فى تشكيل الأهلى أمام منتخب السويس بتروجيت",
+            "url": "https://www.youm7.com/story/2026/12/31/%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9-%D9%81%D9%89-%D8%AA%D8%B4%D9%83%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%89-%D8%A3%D9%85%D8%A7%D9%85-%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%A8%D8%AA%D8%B1%D9%88%D8%AC%D9%8A%D8%AA/7675218"
+          },
+          {
+            "name": "الموقع الرسمي للنادي الأهلي المصري",
+            "published_at": "2026-12-31T11:40:00Z",
+            "summary": "مران الأهلي| الفريق يواصل استعداداته لمباراة السويس بتروجيت في كأس مصر",
+            "url": "https://www.alahlyegypt.com/ar/news/article/%D9%85%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA%D9%87-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%A8%D8%AA%D8%B1%D9%88%D8%AC%D9%8A%D8%AA-%D9%81%D9%8A-%D9%83%D8%A3%D8%B3-%D9%85%D8%B5%D8%B1"
+          },
+          {
+            "name": "يلاكورة",
+            "published_at": "2026-12-31T11:40:00Z",
+            "summary": "مصدر بالأهلي لـ يلا كورة: زيزو وهاني جاهزان لمباراة بتروجت في الكأس",
+            "url": "https://www.yallakora.com/egypt-cup/3066/news/580327/%D9%85%D8%B5%D8%AF%D8%B1-%D8%A8%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%84%D9%80-%D9%8A%D9%84%D8%A7-%D9%83%D9%88%D8%B1%D8%A9-%D8%B2%D9%8A%D8%B2%D9%88-%D9%88%D9%87%D8%A7%D9%86%D9%8A-%D8%AC%D8%A7%D9%87%D8%B2%D8%A7%D9%86-%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D8%A8%D8%AA%D8%B1%D9%88%D8%AC%D8%AA-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D8%A3%D8%B3"
+          }
+        ],
+        "title": "منتخب السويس بتروجيت",
+        "trend": {
+          "appeared_at": "2026-12-31T11:40:00Z",
+          "geo": "EG",
+          "rank": 5,
+          "source": "google_trends_eg",
+          "title": "منتخب السويس بتروجيت",
+          "traffic": "200+"
+        }
+      },
+      "updated_at": "2026-12-31T13:22:19Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:30:03Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:30:06Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:30:07Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:30:07Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:30:07Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 5 جملة قريبة من المصدر — سكاي نيوز عربية 89%، سكاي نيوز عربية 68%، الشرق الأوسط 24%",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T10:30:11Z",
       "robot": "writer",
@@ -14196,6 +14222,37 @@
       "robot": "radar",
       "status": "empty",
       "reason_ar": "آخر نشر قبل 0.6 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
+    },
+    {
+      "at": "2026-12-31T13:22:19Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («فيديو») اتخطّى: صحيفة سبق الإلكترونية"
+    },
+    {
+      "at": "2026-12-31T13:22:19Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نوة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T13:22:19Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «راتب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T13:22:19Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «منتخب السويس بتروجيت» عندها 3 مصادر مقروءة، و«إيرلينغ هالاند» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T13:22:19Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0006: الرادار طلب خبرًا من ترند «منتخب السويس بتروجيت» (ترتيب 5 في google_trends_eg، ظهر 2026-12-31T11:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0006"
     }
   ]
 }
