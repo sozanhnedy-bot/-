@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:17Z",
+  "updated_at": "2026-12-31T21:59:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13594,6 +13594,12 @@
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T21:59:19Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "gates": {
@@ -13615,8 +13621,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0011",
       "stage": "publisher",
-      "started_at": "2026-12-31T21:59:14Z",
-      "state": "queued",
+      "started_at": "2026-12-31T21:59:19Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13641,7 +13647,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T21:59:15Z"
+      "updated_at": "2026-12-31T21:59:19Z"
     },
     {
       "article": {
@@ -15183,12 +15189,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:14:40Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
       "at": "2026-12-31T18:14:41Z",
       "robot": "radar",
       "status": "no_subject",
@@ -16440,6 +16440,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261231-0011 في 2 ثانية (كود 0).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T21:59:19Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261231-0011 (المرحلة publisher).",
       "request_id": "NR-20261231-0011"
     }
   ]
