@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:14Z",
+  "updated_at": "2026-12-31T09:36:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11566,6 +11566,7 @@
       "attempts": {
         "writer": 5
       },
+      "claim": null,
       "created_at": "2026-12-31T02:27:50Z",
       "events": [
         {
@@ -11648,46 +11649,47 @@
         },
         {
           "at": "2026-12-31T09:36:04Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T09:36:07Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T09:36:11Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T09:36:14Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T09:36:14Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "gates": {
         "headings": 1,
         "other": 4
       },
+      "handoff_at": "2026-12-31T09:36:14Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذهبي",
-        "generated_at": "2026-12-31T09:36:07Z"
+        "generated_at": "2026-12-31T09:36:07Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -11737,9 +11739,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T09:36:14Z",
-      "handoff_at": "2026-12-31T09:36:14Z",
-      "claim": null
+      "updated_at": "2026-12-31T09:36:14Z"
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12132,12 +12132,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قوقل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T06:30:28Z",
       "robot": "radar",
@@ -13452,6 +13446,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "52 كلمة مش في القاموس ولا في المصادر (مسموحة): ليفربول، إسدال، تحولا، دراماتيكيا، مدافع، تايرون",
+      "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:17Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261231-0001 في 3 ثانية (كود 0).",
       "request_id": "NR-20261231-0001"
     }
   ]
