@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T18:06:16Z",
+  "updated_at": "2026-12-31T18:07:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14481,69 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T17:44:23Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:28Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261231-0018 في 18 ثانية (كود 0).",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:30Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261231-0018 (المرحلة illustrator).",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:37Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261231-0018 في 4 ثانية (كود 0).",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:39Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261231-0018 (المرحلة editor).",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:42Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "15 كلمة مش في القاموس ولا في المصادر (مسموحة): الانضباطية، مشجعي، مرتديا، حصولهم، وتلخصت، لائقة",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:44Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261231-0018 في 2 ثانية (كود 0).",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:46Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261231-0018 (المرحلة publisher).",
-      "request_id": "NR-20261231-0018"
-    },
-    {
-      "at": "2026-12-31T17:44:48Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20261231-0018"
-    },
-    {
       "at": "2026-12-31T17:44:51Z",
       "robot": "publisher",
       "status": "step_end",
@@ -15689,6 +15626,60 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T18:07:38Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «إبراهيما ديابي» عندها 3 مصادر مقروءة، و«فيلم ممسوس» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T18:07:45Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «إبراهيما ديابي» اترمى."
     }
   ]
 }
