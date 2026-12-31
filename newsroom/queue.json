@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:48:48Z",
+  "updated_at": "2026-12-31T15:48:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14066,12 +14066,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T13:45:49Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-31T13:46:58Z",
       "robot": "writer",
       "status": "step_start",
@@ -15398,6 +15392,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0016 في 8 ثانية (كود 1).",
       "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T15:48:52Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
