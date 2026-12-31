@@ -14481,12 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T17:47:02Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
-    },
-    {
       "at": "2026-12-31T17:47:06Z",
       "robot": "coordinator",
       "status": "restart",
@@ -15679,6 +15673,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2026-12-31T18:08:57Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
