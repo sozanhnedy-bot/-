@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:33Z",
+  "updated_at": "2026-12-31T09:36:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11901,7 +11901,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 5
+        "writer": 6
       },
       "created_at": "2026-12-31T06:30:28Z",
       "events": [
@@ -11976,15 +11976,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:36:57Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر أعمال عمرو سعد السابقة)، «الحقائق» و«اللي بعده» (تكرار تفاصيل مسلسل تمكين ومسلسلاته السابقة)، «الخلفية» و«اللي بعده» (تكرار ذكر أعمال عمرو سعد السابقة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "next_attempt_at": "2026-12-31T09:07:50Z",
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
+      "next_attempt_at": "2026-12-31T09:37:27Z",
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12025,12 +12031,13 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T09:36:33Z",
-      "started_at": "2026-12-31T09:36:33Z",
+      "updated_at": "2026-12-31T09:36:57Z",
+      "started_at": "2026-12-31T09:36:35Z",
       "gates": {
         "other": 3,
         "headings": 1,
-        "repetition": 1
+        "repetition": 1,
+        "paragraphs": 1
       },
       "rejection": {
         "robot": "writer",
@@ -12168,31 +12175,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «صابرين» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طائرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «عمرو سعد» عندها 3 مصادر مقروءة، و«أحمد داش» عندها 2 — الترتيب مش هو اللي اختار."
-    },
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20261231-0003: الرادار طلب خبرًا من ترند «عمرو سعد» (ترتيب 10 في google_trends_eg، ظهر 2026-12-30T23:10:00Z) من 3 مصادر.",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T06:30:31Z",
       "robot": "radar",
@@ -13494,6 +13476,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:36:45Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:36:54Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:36:57Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:36:57Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0003 في 22 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
     }
   ]
