@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:25:45Z",
+  "updated_at": "2026-12-31T21:25:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15037,6 +15037,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «فيلم حدوته» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T21:00:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T21:25:47Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -15045,7 +15051,7 @@
       "publication": null,
       "request_id": "NR-20261231-0023",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15086,16 +15092,11 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T21:25:42Z"
+      "updated_at": "2026-12-31T21:25:47Z",
+      "started_at": "2026-12-31T21:25:47Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:14:18Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:14:18Z",
       "robot": "radar",
@@ -16336,6 +16337,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 177f682] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-31T21:25:47Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0023 (المرحلة writer).",
+      "request_id": "NR-20261231-0023"
     }
   ]
 }
