@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:34:01Z",
+  "updated_at": "2026-12-31T16:44:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13835,6 +13835,12 @@
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
           "state": "blocked"
+        },
+        {
+          "at": "2026-12-31T16:44:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -13852,8 +13858,8 @@
       },
       "request_id": "NR-20261231-0014",
       "stage": "writer",
-      "started_at": "2026-12-31T15:42:38Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T16:44:36Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -13878,7 +13884,7 @@
         ],
         "title": "قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ"
       },
-      "updated_at": "2026-12-31T15:42:51Z"
+      "updated_at": "2026-12-31T16:44:36Z"
     },
     {
       "article": null,
@@ -14065,12 +14071,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:57:29Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T14:06:34Z",
       "robot": "radar",
@@ -15392,6 +15392,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة · [main e29023a] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-31T16:44:36Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0014 (المرحلة writer).",
+      "request_id": "NR-20261231-0014"
     }
   ]
 }
