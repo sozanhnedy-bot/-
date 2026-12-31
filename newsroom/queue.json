@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:44:36Z",
+  "updated_at": "2026-12-31T23:46:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15512,12 +15512,6 @@
       "at": "2026-12-31T20:05:40Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «district 5» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T20:05:40Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «ارامكو» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -16794,6 +16788,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T23:46:03Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
