@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:36:46Z",
+  "updated_at": "2026-12-31T12:36:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12722,6 +12722,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T12:36:48Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-31T12:36:48Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "image": {
@@ -12737,9 +12749,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0005",
-      "stage": "editor",
-      "started_at": "2026-12-31T12:36:46Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-31T12:36:48Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12780,17 +12792,12 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T12:36:46Z"
+      "updated_at": "2026-12-31T12:36:48Z",
+      "handoff_at": "2026-12-31T12:36:48Z",
+      "claim": null
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:29:27Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-31T10:29:27Z",
       "robot": "writer",
@@ -14157,6 +14164,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0005 (المرحلة editor).",
+      "request_id": "NR-20261231-0005"
+    },
+    {
+      "at": "2026-12-31T12:36:48Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): تمديد، بدراستها، الإحالات، تشريعية، قدمها، الفتره",
       "request_id": "NR-20261231-0005"
     }
   ]
