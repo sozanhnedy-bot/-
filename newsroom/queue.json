@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:01:09Z",
+  "updated_at": "2026-12-31T21:01:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -14958,12 +14958,6 @@
     {
       "at": "2026-12-31T18:12:46Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:12:46Z",
-      "robot": "radar",
       "status": "source_priority",
       "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
     },
@@ -16195,6 +16189,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0021 في 6 ثانية (كود 1).",
       "request_id": "NR-20261231-0021"
+    },
+    {
+      "at": "2026-12-31T21:01:13Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
