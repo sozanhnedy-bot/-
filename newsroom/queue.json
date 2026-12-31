@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:40:06Z",
+  "updated_at": "2026-12-31T10:40:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11969,7 +11969,7 @@
         "word_count": 242
       },
       "attempts": {
-        "writer": 5
+        "writer": 6
       },
       "created_at": "2026-12-31T02:35:35Z",
       "events": [
@@ -12068,9 +12068,17 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:40:08Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "طول المقال 242 كلمة وأقل من 250، فرجع للكاتب. (محاولة 6: إعادة بعد 120 ثانية)"
         }
       ],
-      "gates": {},
+      "gates": {
+        "other": 1
+      },
       "image": {
         "path": null,
         "url": null,
@@ -12079,14 +12087,18 @@
         "alt": "توقعات الأبراج لعام 2027: تطلع للاستقرار المادي ورهان على الطاقة الإيجابية في ليلة رأس السنة",
         "generated_at": "2026-12-31T10:40:04Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "طول المقال 242 كلمة وأقل من 250، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T10:42:08Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "طول المقال # كلمه واقل من # فرجع للكاتب",
+        "count": 1
+      },
       "request_id": "NR-20261231-0002",
-      "stage": "editor",
-      "started_at": "2026-12-31T10:40:06Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2026-12-31T10:40:08Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12121,7 +12133,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:40:06Z"
+      "updated_at": "2026-12-31T10:40:08Z"
     },
     {
       "article": null,
@@ -12415,18 +12427,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:59:42Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-31T08:59:46Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T09:01:32Z",
       "robot": "writer",
@@ -13795,6 +13795,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0002 (المرحلة editor).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:40:08Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "24 كلمة مش في القاموس ولا في المصادر (مسموحة): جماهيري، طاقات، وحظوظ، تركيزا، ميزانياتهم، ويطمح",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:40:08Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261231-0002 في 0 ثانية (كود 1).",
       "request_id": "NR-20261231-0002"
     }
   ]
