@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T03:16:46Z",
+  "updated_at": "2026-12-31T04:28:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10687,6 +10687,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-31T04:28:47Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -10704,8 +10710,8 @@
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-30T22:05:23Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T04:28:47Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10740,7 +10746,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-30T22:05:41Z"
+      "updated_at": "2026-12-31T04:28:47Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -11723,6 +11729,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T04:28:47Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
