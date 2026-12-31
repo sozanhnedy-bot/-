@@ -1,0 +1,25 @@
+== visits card on the control panel ==
+date: 2026-12-31T22:09:26Z
+apk: 57260224 bytes
+devices:
+List of devices attached
+emulator-5554	device
+
+boot_completed: 1
+abi: x86_64
+Performing Streamed Install
+Success
+install: ok
+Stopping: com.worldnews.newsapp
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.ControlPanelActivity
+TotalTime: 4762
+WaitTime: 4839
+Complete
+screenshot: 312583 bytes
+card label on screen: 1
+screenshot: 312583 bytes
+--- panel log ---
+::error::the panel never logged the fetched visit numbers
