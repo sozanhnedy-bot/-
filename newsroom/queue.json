@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:41:03Z",
+  "updated_at": "2026-12-31T15:42:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13822,6 +13822,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T15:42:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -13839,8 +13845,8 @@
       },
       "request_id": "NR-20261231-0014",
       "stage": "writer",
-      "started_at": "2026-12-31T14:59:17Z",
-      "state": "queued",
+      "started_at": "2026-12-31T15:42:36Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -13865,7 +13871,7 @@
         ],
         "title": "قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ"
       },
-      "updated_at": "2026-12-31T14:59:37Z"
+      "updated_at": "2026-12-31T15:42:36Z"
     },
     {
       "article": null,
@@ -13930,13 +13936,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:45:01Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — يلاكورة 22%",
-      "request_id": "NR-20261231-0006"
-    },
     {
       "at": "2026-12-31T13:45:04Z",
       "robot": "writer",
@@ -15258,6 +15257,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0015: الرادار طلب خبرًا من ترند «موعد أذان المغرب» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T15:30:00Z) من 3 مصادر.",
       "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:42:36Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0014 (المرحلة writer).",
+      "request_id": "NR-20261231-0014"
     }
   ]
 }
