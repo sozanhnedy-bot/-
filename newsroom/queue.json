@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:48:36Z",
+  "updated_at": "2026-12-31T15:48:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13999,6 +13999,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «محمد عبد الناصر» (ترتيب 4 في google_trends_eg، ظهر 2026-12-31T15:10:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T15:48:38Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -14007,7 +14013,7 @@
       "publication": null,
       "request_id": "NR-20261231-0016",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14048,17 +14054,11 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T15:46:11Z"
+      "updated_at": "2026-12-31T15:48:38Z",
+      "started_at": "2026-12-31T15:48:38Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:45:41Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0007 في 11 ثانية (كود 1).",
-      "request_id": "NR-20261231-0007"
-    },
     {
       "at": "2026-12-31T13:45:46Z",
       "robot": "coordinator",
@@ -15384,6 +15384,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0015 في 22 ثانية (كود 1).",
       "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:48:38Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0016 (المرحلة writer).",
+      "request_id": "NR-20261231-0016"
     }
   ]
 }
