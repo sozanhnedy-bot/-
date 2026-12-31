@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:42:04Z",
+  "updated_at": "2026-12-31T17:42:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14303,13 +14303,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:40:48Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261231-0008 في 3 ثانية (كود 0).",
-      "request_id": "NR-20261231-0008"
-    },
-    {
       "at": "2026-12-31T14:40:50Z",
       "robot": "editor",
       "status": "step_start",
@@ -15637,6 +15630,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0017: الرادار طلب خبرًا من ترند «مترو الإسكندرية» (ترتيب 5 في google_trends_eg، ظهر 2026-12-31T16:30:00Z) من 3 مصادر.",
       "request_id": "NR-20261231-0017"
+    },
+    {
+      "at": "2026-12-31T17:42:07Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 10 ثانية (كود 0)."
     }
   ]
 }
