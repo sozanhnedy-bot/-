@@ -1,0 +1,92 @@
+name: Unpublish horoscope v3 31 Dec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-unpub3
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+  NEWSROOM_COMMIT: "1"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+  BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+  BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+  BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: PUT the post back to draft and verify
+        run: |
+          python3 - <<'PY'
+          import json, urllib.error, urllib.parse, urllib.request
+          from pathlib import Path
+          from newsroom import common
+          from newsroom.publisher import API_ROOT, access_token, credentials
+
+          POST_ID = '6612755449759359999'
+          creds = credentials()
+          token = access_token(creds)
+          base = f"{API_ROOT}/blogs/{urllib.parse.quote(creds['blog_id'])}/posts/{urllib.parse.quote(POST_ID)}"
+
+          def call(url, method='GET', data=None):
+              payload = None
+              headers = {'Authorization': f'Bearer {token}', 'User-Agent': common.USER_AGENT}
+              if data is not None:
+                  payload = json.dumps(data, ensure_ascii=False).encode('utf-8')
+                  headers['Content-Type'] = 'application/json; charset=utf-8'
+              req = urllib.request.Request(url, data=payload, method=method, headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      body = resp.read().decode('utf-8', 'replace')
+                      return resp.status, (json.loads(body) if body else {})
+              except urllib.error.HTTPError as exc:
+                  return exc.code, {'error': exc.read().decode('utf-8', 'replace')[:300]}
+
+          report = {'post_id': POST_ID}
+          code, post = call(base)
+          report['before'] = {'http': code, 'status': post.get('status'), 'title': post.get('title')}
+          print('BEFORE', json.dumps(report['before'], ensure_ascii=False), flush=True)
+
+          if post.get('status') == 'live':
+              post['status'] = 'draft'
+              code, updated = call(base, 'PUT', post)
+              report['put'] = {'http': code, 'status': updated.get('status'),
+                               'error': updated.get('error')}
+              print('PUT', json.dumps(report['put'], ensure_ascii=False), flush=True)
+
+          code, after = call(base)
+          report['after'] = {'http': code, 'status': after.get('status'), 'title': after.get('title')}
+          print('AFTER', json.dumps(report['after'], ensure_ascii=False), flush=True)
+
+          if after.get('status') != 'draft':
+              # الخطة ب: حذف البوست — المحتوى محفوظ في الطابور.
+              code, deleted = call(base, 'DELETE')
+              report['delete'] = {'http': code}
+              print('DELETE', code, flush=True)
+              code, check = call(base)
+              report['after_delete'] = {'http': code, 'status': check.get('status')}
+              print('AFTER DELETE', json.dumps(report['after_delete'], ensure_ascii=False), flush=True)
+
+          Path('_stage').mkdir(exist_ok=True)
+          Path('_stage/unpublish-report.json').write_text(
+              json.dumps(report, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+          PY
+      - name: Commit the report
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(['_stage/unpublish-report.json'],
+                                 "newsroom: تقرير إرجاع بوست الأبراج لمسودة (PUT + تحقق)")
+          print('pushed' if ok else 'nothing to push')
+          PY
