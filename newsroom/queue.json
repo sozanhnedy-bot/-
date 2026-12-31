@@ -12495,13 +12495,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T09:06:09Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك",
-      "request_id": "NR-20261231-0004"
-    },
-    {
       "at": "2026-12-31T09:06:11Z",
       "robot": "writer",
       "status": "sections",
@@ -13876,6 +13869,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2026-12-31T10:45:32Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
