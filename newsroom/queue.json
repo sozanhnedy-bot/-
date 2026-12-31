@@ -15362,12 +15362,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:31:42Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 47 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
       "at": "2026-12-31T18:31:45Z",
       "robot": "coordinator",
       "status": "success",
@@ -16632,6 +16626,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0025: الرادار طلب الخبر «الرئيس الكوبي يتعهد بأن بلاده لن \"تخضع لإمبراطورية\" الولايات المتحدة» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20261231-0025"
+    },
+    {
+      "at": "2026-12-31T22:27:54Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main c1fd7fc] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
