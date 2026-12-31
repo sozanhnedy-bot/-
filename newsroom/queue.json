@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:37:00Z",
+  "updated_at": "2026-12-31T09:37:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12048,7 +12048,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 5
+        "writer": 6
       },
       "created_at": "2026-12-31T07:32:46Z",
       "events": [
@@ -12123,16 +12123,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:37:19Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
         }
       ],
       "gates": {
         "other": 3,
         "headings": 1,
-        "repetition": 1
+        "repetition": 2
       },
       "image": null,
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار بيانات المناطق الحرة العامة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "next_attempt_at": "2026-12-31T09:08:12Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -12140,9 +12146,9 @@
         "count": 1
       },
       "request_id": "NR-20261231-0004",
-      "stage": "writer",
-      "started_at": "2026-12-31T09:37:00Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T09:37:02Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12177,43 +12183,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T09:37:00Z"
+      "updated_at": "2026-12-31T09:37:19Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:33Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T06:30:43Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0003 في 8 ثانية (كود 1).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T06:30:46Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
-    {
-      "at": "2026-12-31T06:30:50Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T06:32:58Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T06:33:10Z",
       "robot": "writer",
@@ -13511,6 +13484,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:37:10Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 22 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:37:12Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:37:18Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:37:19Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:37:19Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0004 في 17 ثانية (كود 1).",
       "request_id": "NR-20261231-0004"
     }
   ]
