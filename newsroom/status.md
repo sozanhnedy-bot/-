@@ -1,13 +1,13 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T16:33:59Z
+آخر تحديث: 2026-12-31T16:45:12Z
 
-queued: 0 · running: 0 · blocked: 6 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
-اترمى لنقص مصادر: 26
+queued: 0 · running: 0 · blocked: 5 · done: 38 · failed: 1 · dropped_insufficient_sources: 27 · needs_review: 0
+اترمى لنقص مصادر: 27
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 71 · منشورة: 39
 
@@ -42,15 +42,15 @@ queued: 0 · running: 0 · blocked: 6 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0011 | blocked | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0012 | blocked | writer | — | تركيا تبقي وجهة منظومة "إس 400" غامضة.. وتوجه طلبا لواشنطن | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0013 | blocked | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0014 | blocked | writer | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0014 | dropped_insufficient_sources | done | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 25 |
 | NR-20261231-0015 | blocked | writer | موعد أذان المغرب (#2) | موعد أذان المغرب | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0016 | blocked | writer | محمد عبد الناصر (#4) | محمد عبد الناصر | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
+- NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20261231-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0015 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0016 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 9 خبر منشور بغير صورة من إنتاجنا.
