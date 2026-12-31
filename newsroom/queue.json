@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:40:52Z",
+  "updated_at": "2026-12-31T14:40:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13243,8 +13243,8 @@
     {
       "request_id": "NR-20261231-0009",
       "created_at": "2026-12-31T14:38:51Z",
-      "updated_at": "2026-12-31T14:38:51Z",
-      "state": "queued",
+      "updated_at": "2026-12-31T14:40:54Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": null,
@@ -13298,18 +13298,18 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب خبرًا من ترند «تردد قناه ام بي سي مصر كوميدي» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T13:00:00Z) من 3 مصادر."
+        },
+        {
+          "at": "2026-12-31T14:40:54Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
-      ]
+      ],
+      "started_at": "2026-12-31T14:40:54Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:40:47Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T10:40:56Z",
       "robot": "writer",
@@ -14642,6 +14642,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261231-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:40:54Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0009 (المرحلة writer).",
+      "request_id": "NR-20261231-0009"
     }
   ]
 }
