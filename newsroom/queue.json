@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:41:27Z",
+  "updated_at": "2026-12-31T17:41:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14120,27 +14120,33 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-31T17:41:33Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "gates": {
         "quotes": 1
       },
       "image": {
-        "alt": "الأهلي يعلن ضم محمد عبد الناصر لـ5 مواسم",
-        "generated_at": "2026-12-31T17:39:20Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد",
+        "generated_at": "2026-12-31T17:41:33Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0016",
-      "stage": "illustrator",
-      "started_at": "2026-12-31T17:41:27Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2026-12-31T17:41:30Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14181,17 +14187,10 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T17:41:27Z"
+      "updated_at": "2026-12-31T17:41:33Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:11:18Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0008 في 15 ثانية (كود 1).",
-      "request_id": "NR-20261231-0008"
-    },
     {
       "at": "2026-12-31T14:11:23Z",
       "robot": "coordinator",
@@ -15518,6 +15517,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261231-0016 (المرحلة illustrator).",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:41:34Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261231-0016 في 4 ثانية (كود 0).",
       "request_id": "NR-20261231-0016"
     }
   ]
