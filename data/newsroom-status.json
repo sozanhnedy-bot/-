@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:42:22Z",
+  "generated_at": "2026-12-31T17:44:53Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 10 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 40,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 29,
+  "dropped_insufficient_sources": 30,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 3,
     "done": 39,
     "failed": 1,
-    "dropped_insufficient_sources": 29,
+    "dropped_insufficient_sources": 30,
     "needs_review": 0
   },
   "items": [
@@ -1275,6 +1275,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."
+    },
+    {
+      "request_id": "NR-20261231-0018",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
+      "title": "عقوبات صارمة من رابطة الأندية المصرية بعد ختام منافسات الجولة الثالثة عشرة",
+      "trend": {
+        "appeared_at": "2026-12-31T16:20:00Z",
+        "geo": "EG",
+        "rank": 7,
+        "source": "google_trends_eg",
+        "title": "محمود عبد المنعم كهربا",
+        "traffic": "2000+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "مصدر الخبر اتنشر قبل كده: shorouknews.com/mobile/news/view.aspx — البند اترمى قبل النشر بدل ما ينشر نفس المادة مرتين."
     }
   ]
 }
