@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:48:48Z",
+  "updated_at": "2026-12-31T14:48:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13487,49 +13487,59 @@
         },
         {
           "at": "2026-12-31T14:45:50Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:45:54Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T14:46:28Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T14:46:31Z",
+          "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:48:51Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
-      "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
-        "alt": "ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة",
-        "generated_at": "2026-12-31T14:45:54Z"
+      "gates": {
+        "other": 1
       },
+      "image": {
+        "alt": "ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة",
+        "generated_at": "2026-12-31T14:45:54Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
+      },
+      "keywords_retry": true,
       "last_error_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة.",
       "next_attempt_at": "2026-12-31T14:47:01Z",
       "publication": null,
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "الكاتب مطلعش كلمات انجليزي للموضوع keywords_en والبند رجع له مره واحده يعيد المحاوله",
-        "count": 1
+        "signature": "الكاتب مطلعش كلمات انجليزي للموضوع keywords_en والبند رجع له مره واحده يعيد المحاوله"
       },
       "request_id": "NR-20261231-0011",
       "stage": "writer",
-      "started_at": "2026-12-31T14:46:31Z",
-      "state": "queued",
+      "started_at": "2026-12-31T14:48:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13554,11 +13564,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T14:46:31Z",
-      "keywords_retry": true,
-      "gates": {
-        "other": 1
-      }
+      "updated_at": "2026-12-31T14:48:51Z"
     },
     {
       "article": null,
@@ -13726,12 +13732,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T12:04:46Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] آخر نشر قبل 0.4 ساعة والحد 1، فمفيش طلب جديد · [main af0a616] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 10 insertions(+), 10 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
     {
       "at": "2026-12-31T12:13:16Z",
       "robot": "radar",
@@ -15044,6 +15044,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0014: الرادار طلب الخبر «قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:48:51Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0011 (المرحلة writer).",
+      "request_id": "NR-20261231-0011"
     }
   ]
 }
