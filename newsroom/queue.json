@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:31:14Z",
+  "updated_at": "2026-12-31T10:31:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12257,12 +12257,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T07:47:35Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-31T07:48:59Z",
       "robot": "coordinator",
       "status": "restart",
@@ -13628,6 +13622,13 @@
       "robot": "writer",
       "status": "sections_partial",
       "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:31:17Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0002 في 25 ثانية (كود 0).",
       "request_id": "NR-20261231-0002"
     }
   ]
