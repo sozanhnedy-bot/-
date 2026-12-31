@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:08:34Z",
+  "updated_at": "2026-12-31T14:08:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13161,13 +13161,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:37:07Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-31T10:37:08Z",
       "robot": "publisher",
       "status": "done",
@@ -14503,6 +14496,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:08:37Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0008 في 15 ثانية (كود 0).",
       "request_id": "NR-20261231-0008"
     }
   ]
