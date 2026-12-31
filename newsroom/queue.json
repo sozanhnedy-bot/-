@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:01Z",
+  "updated_at": "2026-12-31T09:36:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11645,6 +11645,12 @@
           "reason_ar": "الكاتب سلّم مقال «ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذهبي» (400 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T09:36:04Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -11658,8 +11664,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0001",
       "stage": "illustrator",
-      "started_at": "2026-12-31T09:35:28Z",
-      "state": "queued",
+      "started_at": "2026-12-31T09:36:04Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11700,7 +11706,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T09:35:58Z"
+      "updated_at": "2026-12-31T09:36:04Z"
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12093,12 +12099,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «مايكروسوفت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T06:30:28Z",
       "robot": "radar",
@@ -13409,6 +13409,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0001 في 33 ثانية (كود 0).",
+      "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:04Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0001 (المرحلة illustrator).",
       "request_id": "NR-20261231-0001"
     }
   ]
