@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:36:15Z",
+  "updated_at": "2026-12-31T12:36:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12663,6 +12663,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «قانون التصالح» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T12:10:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T12:36:17Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -12671,7 +12677,7 @@
       "publication": null,
       "request_id": "NR-20261231-0005",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12712,17 +12718,11 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T12:36:12Z"
+      "updated_at": "2026-12-31T12:36:17Z",
+      "started_at": "2026-12-31T12:36:17Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:28:43Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-31T10:28:53Z",
       "robot": "writer",
@@ -14090,6 +14090,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T12:36:17Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0005 (المرحلة writer).",
+      "request_id": "NR-20261231-0005"
     }
   ]
 }
