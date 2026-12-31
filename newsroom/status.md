@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-30T23:45+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 1
+تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 35 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T02:52:08Z
+آخر تحديث: 2026-12-31T02:53:39Z
 
-queued: 1 · running: 1 · blocked: 5 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
+queued: 1 · running: 0 · blocked: 6 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
 اترمى لنقص مصادر: 14
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 57 · منشورة: 35
@@ -43,15 +43,15 @@ queued: 1 · running: 1 · blocked: 5 · done: 35 · failed: 1 · dropped_insuff
 | NR-20261230-0016 | blocked | writer | دندي يونايتد ضد سيلتك (#2) | دندي يونايتد ضد سيلتك | — | — | المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات ف |
 | NR-20261230-0017 | blocked | writer | ليلة رأس السنة (#1) | ليلة رأس السنة | — | — | المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات ف |
 | NR-20261230-0018 | blocked | writer | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error':  |
-| NR-20261231-0001 | running | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error':  |
-| NR-20261231-0002 | queued | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. |
+| NR-20261231-0001 | blocked | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد  |
+| NR-20261231-0002 | queued | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
-- NR-20261230-0009 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren
 - NR-20261230-0014 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren
 - NR-20261230-0016 blocked: المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر
 - NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر
 - NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren
+- NR-20261231-0001 blocked: التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، 
 - 5 خبر منشور بغير صورة من إنتاجنا.
 - جولة فاشلة 2026-12-31T02:38:58Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الدفع فشل بعد ٦ محاولات (newsroom: writer خلّص NR-20261231-0002): الشغ
