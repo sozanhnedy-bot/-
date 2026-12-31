@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:49:48Z",
+  "updated_at": "2026-12-31T08:55:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11478,9 +11478,15 @@
         },
         {
           "at": "2026-12-31T02:53:27Z",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
+        },
+        {
+          "at": "2026-12-31T08:55:07Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "gates": {
@@ -11488,17 +11494,17 @@
       },
       "image": null,
       "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2026-12-31T08:49:48Z",
+      "next_attempt_at": "2026-12-31T08:53:27Z",
       "publication": null,
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
-        "count": 1
+        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور"
       },
       "request_id": "NR-20261231-0001",
       "stage": "writer",
-      "started_at": "2026-12-31T02:37:08Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T08:55:07Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11539,7 +11545,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T02:53:27Z"
+      "updated_at": "2026-12-31T08:55:07Z"
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12728,6 +12734,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T08:55:07Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
+      "request_id": "NR-20261231-0001"
     }
   ]
 }
