@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:48Z",
+  "updated_at": "2026-12-31T20:58:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14757,6 +14757,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2026-12-31T20:58:50Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -14773,8 +14779,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0020",
       "stage": "editor",
-      "started_at": "2026-12-31T20:58:44Z",
-      "state": "queued",
+      "started_at": "2026-12-31T20:58:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14815,16 +14821,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T20:58:47Z"
+      "updated_at": "2026-12-31T20:58:50Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:33Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
-    },
     {
       "at": "2026-12-31T18:12:40Z",
       "robot": "radar",
@@ -16045,6 +16045,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261231-0020 في 3 ثانية (كود 0).",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T20:58:50Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261231-0020 (المرحلة editor).",
       "request_id": "NR-20261231-0020"
     }
   ]
