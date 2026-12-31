@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:29:27Z",
+  "updated_at": "2026-12-31T10:29:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11022,6 +11022,12 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+        },
+        {
+          "at": "2026-12-31T10:29:29Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -11030,7 +11036,7 @@
       "publication": null,
       "request_id": "NR-20261230-0016",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11071,8 +11077,8 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T08:49:48Z",
-      "started_at": "2026-12-31T03:06:17Z",
+      "updated_at": "2026-12-31T10:29:29Z",
+      "started_at": "2026-12-31T10:29:29Z",
       "gates": {},
       "rejection": {
         "robot": "writer",
@@ -12181,13 +12187,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T07:32:51Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T07:33:00Z",
       "robot": "writer",
@@ -13533,6 +13532,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0014 في 21 ثانية (كود 1).",
       "request_id": "NR-20261230-0014"
+    },
+    {
+      "at": "2026-12-31T10:29:29Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0016 (المرحلة writer).",
+      "request_id": "NR-20261230-0016"
     }
   ]
 }
