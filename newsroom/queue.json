@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:57:55Z",
+  "updated_at": "2026-12-31T20:58:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13692,20 +13692,33 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-31T20:57:59Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "gates": {
         "other": 3
       },
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35",
+        "generated_at": "2026-12-31T20:57:59Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0012",
-      "stage": "illustrator",
-      "started_at": "2026-12-31T20:57:55Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2026-12-31T20:57:57Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13736,7 +13749,7 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T20:57:55Z"
+      "updated_at": "2026-12-31T20:57:59Z"
     },
     {
       "article": null,
@@ -14693,12 +14706,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:10:38Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
     {
       "at": "2026-12-31T18:10:41Z",
       "robot": "coordinator",
@@ -15907,6 +15914,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261231-0012 (المرحلة illustrator).",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T20:58:01Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261231-0012 في 4 ثانية (كود 0).",
       "request_id": "NR-20261231-0012"
     }
   ]
