@@ -345,6 +345,9 @@ def blocked_hosts() -> set[str]:
             for entry in (data.get("blocked_domains") or []) if (entry or {}).get("domain")}
 
 
+DEEP_SOURCE_CHARS = 9000    # سقف أعمق لما مادة المصدر تقل (قرار ٣١ ديسمبر)
+
+
 def fetch_source_text(source: dict) -> tuple[str, dict]:
     url = str(source.get("url") or "")
     # دومين محجوب بقرار (403 من عنوان داتا سنتر): مش بنضيّع ٥٠ ثانية على محاولتين
@@ -372,6 +375,14 @@ def fetch_source_text(source: dict) -> tuple[str, dict]:
         print(f"[writer] المتصفح رجّع {browser_len} حرف من {url}", flush=True)
         if len(rendered) > len(text):
             text = rendered
+    if len(text) < common.THIN_SOURCE_CHARS:
+        # قرار ٣١ ديسمبر: مادة أقل من الحد → محاولة أعمق من نفس المصدر (مش مصدر
+        # تاني): متن مستخرج من HTML المتصفح بسقف أعلى، قبل ما نلجأ للملخص.
+        markup = common.fetch_rendered_html(url)
+        deeper = common.article_text(markup, DEEP_SOURCE_CHARS) if markup else ""
+        print(f"[writer] محاولة أعمق من نفس المصدر رجّعت {len(deeper)} حرف من {url}", flush=True)
+        if len(deeper) > len(text):
+            text = deeper
     summary = str(source.get("summary") or "").strip()
     if len(text) < common.THIN_SOURCE_CHARS and summary:
         # الملخص بيكمّل السياق بس؛ مش بديل عن قراءة المصدر وبيتسجل في سجل المصادر.

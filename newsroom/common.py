@@ -605,6 +605,31 @@ def drop_item(queue: dict, item: dict, robot: str, reason_ar: str) -> None:
     record_event(item, robot, STATE_DROPPED, reason_ar)
 
 
+def fetch_rendered_html(url: str, timeout: int = 30) -> str:
+    """HTML الصفحة من متصفح حقيقي (مش نص مسطّح).
+
+    قرار ٣١ ديسمبر: لما مادة المصدر تقل، بنحتاج المتن منظّم من نفس الصفحة، مش نص
+    الصفحة كله — page_text بيرجّع القوائم والفواصل، وarticle_text على HTML المتصفح
+    بيرجّع المتن الحقيقي.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        print(f"[fetch] مفيش متصفح متاح لـ{url}", flush=True)
+        return ""
+    try:
+        with sync_playwright() as play:
+            browser = play.chromium.launch(args=["--no-sandbox"])
+            page = browser.new_page(user_agent=USER_AGENT, locale="ar-EG")
+            page.goto(url, timeout=timeout * 1000, wait_until="domcontentloaded")
+            html = page.content()
+            browser.close()
+            return html
+    except Exception as exc:  # noqa: BLE001 - المتصفح مساعد، مش شرط للنجاح
+        print(f"[fetch] المتصفح فشل على {url}: {type(exc).__name__}: {str(exc)[:120]}", flush=True)
+        return ""
+
+
 def fetch_rendered(url: str, timeout: int = 30) -> str:
     """محاولة تانية من متصفح حقيقي: مواقع كتير بترجّع صفحة فاضية للطلبات العادية.
 
