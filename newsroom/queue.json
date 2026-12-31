@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:31Z",
+  "updated_at": "2026-12-31T09:36:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11970,6 +11970,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر أعمال عمرو سعد السابقة)، «الحقائق» و«اللي بعده» (تكرار تفاصيل مسلسل تمكين ومسلسلاته السابقة)، «الخلفية» و«اللي بعده» (تكرار ذكر أعمال عمرو سعد السابقة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 5: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T09:36:33Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -11978,7 +11984,7 @@
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12019,8 +12025,8 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T09:05:50Z",
-      "started_at": "2026-12-31T09:05:28Z",
+      "updated_at": "2026-12-31T09:36:33Z",
+      "started_at": "2026-12-31T09:36:33Z",
       "gates": {
         "other": 3,
         "headings": 1,
@@ -12162,12 +12168,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «على» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T06:30:28Z",
       "robot": "radar",
@@ -13488,6 +13488,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261231-0001 في 7 ثانية (كود 0).",
       "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:33Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
     }
   ]
 }
