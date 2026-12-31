@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:36:49Z",
+  "updated_at": "2026-12-31T10:36:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11295,20 +11295,33 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:36:56Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "gates": {
         "similarity": 1
       },
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا وأوكرانيا",
+        "generated_at": "2026-12-31T10:36:56Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261230-0017",
-      "stage": "illustrator",
-      "started_at": "2026-12-31T10:36:49Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2026-12-31T10:36:50Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11349,7 +11362,7 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:36:49Z"
+      "updated_at": "2026-12-31T10:36:56Z"
     },
     {
       "article": {
@@ -12315,13 +12328,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:57:37Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر فيديو 14 عاماً)، «الحقائق» و«الخلفية» (تكرار وقف أصالة وجنات بالنقابة)، «الحقائق» و«الخلفية» (تكرار تاريخ وفاة محمد منير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-31T08:57:37Z",
       "robot": "writer",
@@ -13697,6 +13703,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261230-0017 (المرحلة illustrator).",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:36:57Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261230-0017 في 6 ثانية (كود 0).",
       "request_id": "NR-20261230-0017"
     }
   ]
