@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:42:09Z",
+  "updated_at": "2026-12-31T17:42:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,8 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
-      "rtarabic.com": 2
+      "rtarabic.com": 2,
+      "daralmaref.com": 1
     },
     "idle_chain": 0
   },
@@ -14252,18 +14253,25 @@
         },
         {
           "at": "2026-12-31T17:42:09Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2026-12-31T17:42:18Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص.",
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20261231-0017",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T17:42:13Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14304,18 +14312,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T17:42:09Z",
-      "started_at": "2026-12-31T17:42:09Z"
+      "updated_at": "2026-12-31T17:42:18Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:40:52Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "19 كلمة مش في القاموس ولا في المصادر (مسموحة): جهودا، مكانتها، والبيية، تاريخا، ويقطنها، يقصدها",
-      "request_id": "NR-20261231-0008"
-    },
     {
       "at": "2026-12-31T14:40:52Z",
       "robot": "editor",
@@ -15642,6 +15642,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0017 (المرحلة writer).",
+      "request_id": "NR-20261231-0017"
+    },
+    {
+      "at": "2026-12-31T17:42:18Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — daralmaref.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 73)",
       "request_id": "NR-20261231-0017"
     }
   ]
