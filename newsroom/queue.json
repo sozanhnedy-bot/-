@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:52:22Z",
+  "updated_at": "2026-12-31T17:53:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14481,50 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T15:48:38Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0016 (المرحلة writer).",
-      "request_id": "NR-20261231-0016"
-    },
-    {
-      "at": "2026-12-31T15:48:48Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0016 في 8 ثانية (كود 1).",
-      "request_id": "NR-20261231-0016"
-    },
-    {
-      "at": "2026-12-31T15:48:52Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-31T15:48:56Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T16:01:23Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 44 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-31T16:01:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T16:12:45Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 33 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
       "at": "2026-12-31T16:12:48Z",
       "robot": "coordinator",
       "status": "success",
@@ -15731,6 +15687,48 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T17:53:38Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2026-12-31T17:53:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:53:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:53:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «nhc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T17:53:44Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
+    },
+    {
+      "at": "2026-12-31T17:53:44Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«فيلم ممسوس» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T17:53:44Z",
+      "robot": "radar",
+      "status": "sports_cap",
+      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
     }
   ]
 }
