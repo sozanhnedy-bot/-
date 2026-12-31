@@ -35,6 +35,7 @@ public final class HarnessDoor extends ContentProvider {
     private static final String CHAT_FILE = "harness-chat.txt";
     private static final String NARRATION_FILE = "harness-narration.txt";
     private static final String TINYASR_FILE = "tinyasr-test.txt";
+    private static final String VOICE_TTS_FILE = "voice-tts-test.txt";
 
     private Handler handler;
     private EditorActivity screen;
@@ -111,6 +112,26 @@ public final class HarnessDoor extends ContentProvider {
                         android.util.Log.i("WorldNewsEditor", "harness model: " + name);
                         return;
                     }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // The call's voice: the same path a real call speaks through, so the WAV kept here is the
+        // voice itself and the log says which engine spoke it.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File flag = new File(external, VOICE_TTS_FILE);
+                if (flag.isFile()) {
+                    String line = readText(flag);
+                    flag.delete();
+                    if (line.isEmpty()) line = "\u0645\u0631\u062d\u0628\u0627\u060c \u0647\u0630\u0627 \u0627\u062e\u062a\u0628\u0627\u0631 \u0644\u0635\u0648\u062a \u0627\u0644\u0645\u0643\u0627\u0644\u0645\u0629.";
+                    final String sentence = line;
+                    android.util.Log.i("WorldNewsEditor", "harness voice: " + sentence);
+                    target.harnessSpeak(sentence);
+                    new Handler(Looper.getMainLooper()).postDelayed(
+                            () -> copyNewestVoice(context, external), 20000L);
+                    return;
                 }
             }
         } catch (Throwable ignored) {
@@ -193,6 +214,33 @@ public final class HarnessDoor extends ContentProvider {
         if (text.isEmpty()) return;
         android.util.Log.i("WorldNewsEditor", "harness image order: " + text);
         target.runImageOrder(text);
+    }
+
+    /** The WAV this run just made, copied where adb can pull it without run-as. */
+    private void copyNewestVoice(Context context, File external) {
+        try {
+            File[] found = context.getCacheDir().listFiles(
+                    (dir, name) -> name.startsWith("gemini-voice-") && name.endsWith(".wav"));
+            if (found == null || found.length == 0) {
+                android.util.Log.i("WorldNewsEditor", "harness voice: no wav in the cache");
+                return;
+            }
+            File newest = found[0];
+            for (File file : found) if (file.lastModified() > newest.lastModified()) newest = file;
+            File target = new File(external, "voice-call-proof.wav");
+            FileInputStream in = new FileInputStream(newest);
+            java.io.FileOutputStream out = new java.io.FileOutputStream(target);
+            byte[] buffer = new byte[8192];
+            int got;
+            while ((got = in.read(buffer)) > 0) out.write(buffer, 0, got);
+            in.close();
+            out.close();
+            android.util.Log.i("WorldNewsEditor", "harness voice: saved " + target.getAbsolutePath()
+                    + " bytes=" + target.length() + " source=" + newest.getName());
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "harness voice: copy failed - "
+                    + error.getClass().getSimpleName());
+        }
     }
 
     /**

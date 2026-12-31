@@ -1996,6 +1996,7 @@ public final class EditorActivity extends Activity {
     private boolean voiceBusy;
     private boolean callActive;
     private android.speech.tts.TextToSpeech callVoice;
+    private android.media.MediaPlayer callPlayer;
     private String lastAnswerText = "";
     private String callAnswerBefore = "";
     private int callTurnId;
@@ -2146,20 +2147,116 @@ public final class EditorActivity extends Activity {
         if (callVoice != null) {
             try { callVoice.stop(); } catch (Throwable ignored) { }
         }
+        if (callPlayer != null) {
+            try { callPlayer.stop(); } catch (Throwable ignored) { }
+        }
         status(why);
         android.util.Log.i("WorldNewsEditor", "voice call: ended — " + why);
     }
 
-    /** After an answer, the call says it and listens again. */
+    /** After an answer, the call says it and listens again - once it has finished saying it. */
     private void continueVoiceCall() {
         if (!callActive) return;
-        final String answer = lastAnswerText == null ? "" : lastAnswerText;
-        String spoken = answer.length() > 220 ? answer.substring(0, 220) : answer;
-        if (callVoice != null && !spoken.isEmpty()) {
-            callVoice.speak(spoken, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "call");
+        speakAnswer(lastAnswerText == null ? "" : lastAnswerText);
+    }
+
+    /**
+     * The call speaks in the voice he chose, not the phone's: Gemini TTS in Charon, the same voice
+     * and language the videos use. The device's own TextToSpeech stays as the fallback so a call
+     * never goes silent with no network, and the log always says which one spoke.
+     */
+    private void speakAnswer(String answer) {
+        final String spoken = voiceClip(answer);
+        if (spoken.isEmpty()) {
+            later(this::startVoiceOrder, 400);
+            return;
         }
-        android.util.Log.i("WorldNewsEditor", "voice call: answer spoken chars=" + spoken.length());
-        later(this::startVoiceOrder, 1200);
+        final long started = System.currentTimeMillis();
+        android.util.Log.i("WorldNewsEditor", "voice call: speaking chars=" + spoken.length()
+                + " voice=" + NarrationVoice.VOICE);
+        Thread worker = new Thread(() -> {
+            String path = null;
+            String failure = "";
+            try {
+                path = GeminiSpeech.generateNarrationBlocking(getApplicationContext(), spoken);
+            } catch (Throwable error) {
+                failure = error.getClass().getSimpleName();
+                android.util.Log.i("WorldNewsEditor", "voice call: gemini tts failed - " + failure
+                        + (error.getMessage() == null ? "" : (": " + error.getMessage())));
+            }
+            final String audio = path;
+            final String why = failure;
+            runOnUiThread(() -> {
+                if (audio != null && playVoiceFile(audio, started)) return;
+                speakWithDevice(spoken, why, started);
+            });
+        }, "call-voice");
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    /**
+     * The answer as it will be said: cut at a complete sentence, never mid-word. The call used to
+     * stop dead at 220 characters, which is the cut he heard as the reply being interrupted.
+     */
+    static String voiceClip(String answer) {
+        if (answer == null) return "";
+        String text = answer.trim();
+        if (text.length() <= 1200) return text;
+        int cut = -1;
+        for (int i = 0; i < 1200; i++) {
+            char c = text.charAt(i);
+            if (c == '.' || c == '!' || c == '?' || c == '\u061F' || c == '\u06D4' || c == '\n') cut = i;
+        }
+        return cut > 200 ? text.substring(0, cut + 1).trim() : text.substring(0, 1200).trim();
+    }
+
+    private boolean playVoiceFile(String path, long started) {
+        try {
+            if (callPlayer == null) callPlayer = new android.media.MediaPlayer();
+            callPlayer.reset();
+            callPlayer.setDataSource(path);
+            callPlayer.setOnCompletionListener(mp -> voiceDone("gemini", started));
+            callPlayer.setOnErrorListener((mp, what, extra) -> {
+                android.util.Log.i("WorldNewsEditor", "voice call: playback error " + what + "/" + extra);
+                voiceDone("gemini-unplayed", started);
+                return true;
+            });
+            callPlayer.prepare();
+            callPlayer.start();
+            android.util.Log.i("WorldNewsEditor", "voice call: spoken by gemini voice="
+                    + NarrationVoice.VOICE + " file=" + path);
+            return true;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "voice call: gemini file did not play - "
+                    + error.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    private void speakWithDevice(String text, String why, long started) {
+        if (callVoice == null) {
+            android.util.Log.i("WorldNewsEditor", "voice call: spoken by nobody gemini="
+                    + (why.isEmpty() ? "unavailable" : why));
+            voiceDone("nobody", started);
+            return;
+        }
+        callVoice.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "call");
+        android.util.Log.i("WorldNewsEditor", "voice call: spoken by device chars=" + text.length()
+                + " gemini=" + (why.isEmpty() ? "unavailable" : why));
+        later(() -> voiceDone("device", started), 1200L + text.length() * 70L);
+    }
+
+    private void voiceDone(String who, long started) {
+        android.util.Log.i("WorldNewsEditor", "voice call: spoken by " + who
+                + " ms=" + (System.currentTimeMillis() - started));
+        if (!callActive) return;
+        later(this::startVoiceOrder, 300);
+    }
+
+    /** The harness speaks one sentence through the call's own path, so the WAV is that voice. */
+    void harnessSpeak(String text) {
+        speakAnswer(text);
     }
 
     /** True when the sentence ends the call instead of being an order. */
