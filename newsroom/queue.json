@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:04:43Z",
+  "updated_at": "2026-12-31T12:13:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12656,12 +12656,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T09:50:15Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 46 دقيقة."
-    },
-    {
       "at": "2026-12-31T09:50:18Z",
       "robot": "coordinator",
       "status": "success",
@@ -14030,6 +14024,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] آخر نشر قبل 0.4 ساعة والحد 1، فمفيش طلب جديد · [main af0a616] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 10 insertions(+), 10 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-31T12:13:16Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.7 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
     }
   ]
 }
