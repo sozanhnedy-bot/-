@@ -82,9 +82,20 @@ jobs:
           else
             git commit -m "Update public news archive"
 
-            git pull --rebase origin main
-
-            git push origin HEAD:main
-
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            # Two runs of this workflow, and the newsroom beside them, write the same
+            # generated files. On 31 Dec the rebase hit an add/add conflict on a same-named
+            # illustration and a content conflict in data/news.json, and the run died there
+            # with the archive uncommitted. This step owns the freshest copy of both, so a
+            # conflict keeps ours and the push is retried instead of ending the run.
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase -X ours origin main && git push origin HEAD:main; then
+                echo "changed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "push attempt ${attempt} failed; retrying in $((attempt * 5))s"
+              sleep $((attempt * 5))
+            done
+            echo "::error::Could not push the archive after five attempts."
+            exit 1
           fi
