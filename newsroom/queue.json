@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T22:01:15Z",
+  "updated_at": "2026-12-31T22:01:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13612,12 +13612,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T22:01:20Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html"
         }
       ],
       "gates": {
         "other": 3
       },
-      "handoff_at": "2026-12-31T21:59:15Z",
+      "handoff_at": null,
       "image": {
         "alt": "إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة",
         "generated_at": "2026-12-31T21:59:09Z",
@@ -13628,13 +13634,23 @@
       },
       "keywords_retry": true,
       "last_error_ar": null,
-      "next_attempt_at": "2026-12-31T22:00:21Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "5475739018501086758",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-01T00:01:20+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20261231-0011",
-      "stage": "publisher",
-      "started_at": "2026-12-31T22:01:15Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T22:01:18Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13659,7 +13675,15 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T22:01:15Z"
+      "updated_at": "2026-12-31T22:01:20Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T22:01:19Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.45,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "article": {
@@ -15201,18 +15225,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:14:41Z",
-      "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
-    },
-    {
-      "at": "2026-12-31T18:14:41Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
-    },
-    {
       "at": "2026-12-31T18:14:44Z",
       "robot": "coordinator",
       "status": "restart",
@@ -16461,6 +16473,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0011 (المرحلة publisher).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T22:01:18Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T22:01:20Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261231-0011 على البلوجر.",
       "request_id": "NR-20261231-0011"
     }
   ]
