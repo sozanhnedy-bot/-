@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:44:59Z",
+  "updated_at": "2026-12-31T14:45:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13359,6 +13359,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «صحيفة سبق الإلكترونية» (ترتيب 7 في google_trends_sa، ظهر 2026-12-31T12:50:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:45:01Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13367,7 +13373,7 @@
       "publication": null,
       "request_id": "NR-20261231-0010",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13402,7 +13408,8 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T14:44:21Z"
+      "updated_at": "2026-12-31T14:45:01Z",
+      "started_at": "2026-12-31T14:45:01Z"
     },
     {
       "article": null,
@@ -13502,13 +13509,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:48:03Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T10:48:04Z",
       "robot": "writer",
@@ -14824,6 +14824,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0009 في 13 ثانية (كود 1).",
       "request_id": "NR-20261231-0009"
+    },
+    {
+      "at": "2026-12-31T14:45:01Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0010 (المرحلة writer).",
+      "request_id": "NR-20261231-0010"
     }
   ]
 }
