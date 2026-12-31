@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:57:53Z",
+  "updated_at": "2026-12-31T20:57:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13686,6 +13686,12 @@
           "reason_ar": "الكاتب سلّم مقال «تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35» (274 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T20:57:55Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -13698,8 +13704,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0012",
       "stage": "illustrator",
-      "started_at": "2026-12-31T20:57:35Z",
-      "state": "queued",
+      "started_at": "2026-12-31T20:57:55Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13730,7 +13736,7 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T20:57:49Z"
+      "updated_at": "2026-12-31T20:57:55Z"
     },
     {
       "article": null,
@@ -14687,12 +14693,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:10:33Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «إبراهيما ديابي» اترمى."
-    },
     {
       "at": "2026-12-31T18:10:38Z",
       "robot": "coordinator",
@@ -15900,6 +15900,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0012 في 17 ثانية (كود 0).",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T20:57:55Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0012 (المرحلة illustrator).",
       "request_id": "NR-20261231-0012"
     }
   ]
