@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:47:05Z",
+  "updated_at": "2026-12-31T12:53:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12831,13 +12831,6 @@
     {
       "at": "2026-12-31T10:29:45Z",
       "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 131 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0016"
-    },
-    {
-      "at": "2026-12-31T10:29:45Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0016 في 13 ثانية (كود 1).",
       "request_id": "NR-20261230-0016"
@@ -14200,6 +14193,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T12:53:46Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "آخر نشر قبل 0.3 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
     }
   ]
 }
