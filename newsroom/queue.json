@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:04:43Z",
+  "updated_at": "2026-12-31T12:26:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12656,12 +12656,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T09:50:18Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-31T10:11:35Z",
       "robot": "coordinator",
       "status": "restart",
@@ -14030,6 +14024,12 @@
       "robot": "radar",
       "status": "empty",
       "reason_ar": "آخر نشر قبل 0.7 ساعة والحد الأدنى 1 ساعات، فالرادار ما بيضيفش طلب جديد دلوقتي."
+    },
+    {
+      "at": "2026-12-31T12:26:43Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
     }
   ]
 }
