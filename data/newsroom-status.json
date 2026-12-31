@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T15:01:36Z",
+  "generated_at": "2026-12-31T15:43:26Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 9 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 9 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-31T14:36:57+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
@@ -15,7 +15,7 @@
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 3,
+    "blocked": 4,
     "done": 38,
     "failed": 1,
     "dropped_insufficient_sources": 26,
@@ -1213,14 +1213,32 @@
     },
     {
       "request_id": "NR-20261231-0014",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20261231-0015",
+      "state": "queued",
+      "stage": "writer",
+      "title": "موعد أذان المغرب",
+      "trend": {
+        "appeared_at": "2026-12-31T15:30:00Z",
+        "geo": "EG",
+        "rank": 2,
+        "source": "google_trends_eg",
+        "title": "موعد أذان المغرب",
+        "traffic": "200+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «فيتو» (تشابه 47%) بعد 3 جولات تصحيح: «وقد ورد في الأثر عن عبد الله بن مسعود رضي الله عنه حين «سَأَلْتُ النبيَّ صَلَّى ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }

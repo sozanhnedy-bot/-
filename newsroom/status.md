@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-31T14:36+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 39 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T15:01:36Z
+آخر تحديث: 2026-12-31T15:43:26Z
 
-queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
+queued: 1 · running: 0 · blocked: 4 · done: 38 · failed: 1 · dropped_insufficient_sources: 26 · needs_review: 0
 اترمى لنقص مصادر: 26
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 69 · منشورة: 39
+إجمالي الشغلانات: 70 · منشورة: 39
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0003 | dropped_insufficient_sources | done | hull city vs leeds united f.c. standings (#4) | hull city vs leeds united f.c. standings | — | — | مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد  |
 | NR-20261230-0004 | dropped_insufficient_sources | done | متى اذان الفجر (#1) | متى اذان الفجر | — | — | قرار (٣٠ ديسمبر): اترفض مرتين على بنية الفقرات ورجع ناقص. المادة مش قا |
 | NR-20261230-0005 | done | done | خوليان كينيونيس (#1) | نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html | — | — |
 | NR-20261230-0006 | dropped_insufficient_sources | done | وكالة الأنباء السعودية (#1) | وكالة الأنباء السعودية | — | — | مصادر غير كافية للكتابة: المعلومات في نصوص المصادر غير كافية للوصول إل |
@@ -44,7 +43,8 @@ queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261231-0011 | blocked | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0012 | blocked | writer | — | تركيا تبقي وجهة منظومة "إس 400" غامضة.. وتوجه طلبا لواشنطن | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0013 | blocked | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0014 | queued | writer | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب. |
+| NR-20261231-0014 | blocked | writer | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0015 | queued | writer | موعد أذان المغرب (#2) | موعد أذان المغرب | — | — | الكاتب لسه قريب من صياغة «فيتو» (تشابه 47%) بعد 3 جولات تصحيح: «وقد ور |
 
 ## محتاج مراجعة
 
@@ -52,4 +52,5 @@ queued: 1 · running: 0 · blocked: 3 · done: 38 · failed: 1 · dropped_insuff
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 9 خبر منشور بغير صورة من إنتاجنا.
