@@ -96,6 +96,14 @@ MIN_SOURCE_WORDS = 450
 # مصدر واحد مقروء (البند متسجّل single_source من الرادار): الحد ١٥٠٠ حرف بدل ٤٥٠ كلمة،
 # لأن ١٣ دومين محجوب و٨ من ١٢ ترند مش في خلاصاتنا — قاعدة المصدرين كانت هتسكت المدونة.
 SINGLE_SOURCE_MIN_CHARS = 1500
+# قرار ٣١ ديسمبر: مصدر رسمي واحد (جهة حكومية، نادي، شركة، بيان) + تفاصيل قابلة
+# للتحقق (رقم/تاريخ/اسم) كفاية للكتابة، والحد بيقل لأنه مصدر أول مش منقول.
+OFFICIAL_SOURCE_HOSTS = (
+    "gov.eg", ".gov", "alahlyegypt.com", "zamalek.sc", "eafa.com.eg", "fifa.com",
+    "cafonline.com", "presidency.eg", "cabinet.gov.eg", "youm7.com/portal",
+    "nrea.gov.eg", "suezcanal.gov.eg", "cbe.org.eg", "egx.com.eg",
+)
+OFFICIAL_SOURCE_MIN_CHARS = 800
 # حارس الحشو: الحشو مش بيجيب معلومة جديدة، بيعيد نفس الجملة بصياغة قريبة أو بيلف
 # حوالين العنوان. المقاس على آخر ١٢ مقال منشور: نسبة الخماسيات المكررة ٠–٢٪،
 # وصفر جمل بتعيد العنوان — فالحدود دي مابتلمسش أي مقال حقيقي.
@@ -1359,7 +1367,22 @@ def handler(queue: dict, item: dict | None) -> None:
     # مش ٢٥٠ (قرار ٣١ ديسمبر).
     topic = {**topic, "source_words": source_words}
     single_source = bool((item.get("topic") or {}).get("single_source"))
-    if single_source and len(block) >= SINGLE_SOURCE_MIN_CHARS:
+    readable = [info for info in infos if (info.get("final") or 0) > 0]
+    readable_hosts = sorted({host_of(str(info.get("url") or "")) for info in readable})
+    official_single = (
+        len(readable_hosts) == 1
+        and any(marker in readable_hosts[0] for marker in OFFICIAL_SOURCE_HOSTS)
+        and len(block) >= OFFICIAL_SOURCE_MIN_CHARS
+        and bool(re.search(r"\d", block))
+    )
+    if official_single:
+        # مصدر رسمي واحد + تفاصيل قابلة للتحقق: مقبول، ومسجّل باسمه في اللوج.
+        common.log_run(queue, "writer", "single_official_source",
+                       f"مصدر رسمي واحد ({readable_hosts[0]}) بـ{len(block)} حرف وفيه "
+                       f"أرقام/تواريخ قابلة للتحقق — البند بيتكتب ويتسجل single_official_source.",
+                       item["request_id"])
+        common.save_queue(queue)
+    elif single_source and len(block) >= SINGLE_SOURCE_MIN_CHARS:
         common.log_run(queue, "writer", "single_source",
                        f"مصدر واحد مقروء ({len(block)} حرف) والترند من "
                        f"{(item.get('topic') or {}).get('source_outlets')} منافذ — "
@@ -1369,9 +1392,17 @@ def handler(queue: dict, item: dict | None) -> None:
         reason = (f"مصادر ناقصة (مادة خام): نصوص المصادر {source_words} كلمة وأقل من الحد "
                   f"{MIN_SOURCE_WORDS} بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات "
                   "على حشو، ومفيش كتابة من ملخص.")
+        # تفصيل سبب الرفض: كام مصدر اتلقى، وكام منهم مستقل، وإيه اللي ناقص.
+        detail = (f"اتلقى {len(readable)} مصدر مقروء، منهم {len(readable_hosts)} مستقل "
+                  f"({('، '.join(readable_hosts) or 'مفيش')})")
+        if len(readable_hosts) < 2:
+            detail += "؛ ناقص: مصدر تاني مستقل (أو مصدر رسمي واحد بتفاصيل قابلة للتحقق)"
+        else:
+            detail += f"؛ ناقص: مادة كافية (المطلوب {MIN_SOURCE_WORDS} كلمة خام)"
+        reason += f" ({detail})"
         if single_source:
-            reason += (f" (البند single_source: مصدر واحد مقروء بـ{len(block)} حرف، "
-                       f"والحد {SINGLE_SOURCE_MIN_CHARS} حرف.)")
+            reason += (f" [single_source: مصدر واحد مقروء بـ{len(block)} حرف، "
+                       f"والحد {SINGLE_SOURCE_MIN_CHARS} حرف]")
         common.drop_item(queue, item, "writer", reason)
         common.save_queue(queue)
         common.log_run(queue, "writer", "dropped", reason, item["request_id"])

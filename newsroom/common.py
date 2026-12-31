@@ -33,6 +33,9 @@ STATE_FAILED = "failed"
 # شغلانة اترمت لأن نصوص مصادرها ناقصة: مش فشل تقني ومش محتاجة مراجعة بشرية،
 # ومش هنكتب من ملخص قصير. الرادار بيجيب الموضوع اللي بعده.
 STATE_DROPPED = "dropped_insufficient_sources"
+# قرار ٣١ ديسمبر: البند اللي بيتقفل على بوابة جودة مش «مصادر غير كافية». الخلط بينهم
+# خلّى تقرير اليوم يقول ٦٤٪ نقص مصادر والحقيقة إن أغلبهم تشابه وطول.
+STATE_CLOSED = "closed_quality_gate"
 # رفض متكرر بنفس السبب: البند بيخرج من السكة لحد ما حد يبص عليه، بدل ما يلف
 # في الطابور ويحرق وقت السلسلة (حصل ٢٩ ديسمبر مع NR-20261229-0005: ٣ محاولات
 # على نفس سبب الرفض بالحرف).
@@ -550,6 +553,7 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
         # والمنسّق يكمّل على البند اللي بعده في نفس الجولة.
         drop_item(queue, item, robot,
                   f"أُغلق بعد محاولتين على بوابة «{gate}»: {reason_ar}")
+        item["state"] = STATE_CLOSED
         return
     signature = rejection_signature(reason_ar)
     previous = item.get("rejection") or {}

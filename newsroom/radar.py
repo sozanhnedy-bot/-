@@ -520,6 +520,16 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
                 print(f"[radar] مصدر واحد مقروء ({readable}) والترند من {outlets} منافذ — "
                       f"هيتسجل single_source: {trend['title']}", flush=True)
             else:
+                # تفصيل الرفض (قرار ٣١ ديسمبر): كام مصدر اتلقى، وكام منهم مستقل،
+                # وإيه اللي ناقص — عشان التقرير يقول السبب الحقيقي مش رقم مجمّع.
+                hosts = sorted({host_of(url) for url in urls}) or ["مفيش"]
+                common.log_run(
+                    queue, "radar", "insufficient_sources",
+                    f"«{trend['title']}»: اتلقى {len(urls)} رابط من {len(hosts)} مصدر مستقل "
+                    f"({('، '.join(hosts))})؛ ناقص: مصدر تاني مستقل (أو مصدر رسمي واحد "
+                    f"بتفاصيل قابلة للتحقق) — المنافذ المتأكدة {outlets} والحد "
+                    f"{SINGLE_SOURCE_MIN_OUTLETS}.", str(trend.get("title") or ""))
+                common.save_queue(queue)
                 print(f"[radar] ترند بدون مصدرين: {trend['title']}", flush=True)
                 continue
         if any(url in seen for url in urls):

@@ -40,7 +40,7 @@ class GateBudgetTests(unittest.TestCase):
             common.apply_failure(queue, item, "writer",
                                  "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 59%).",
                                  target_stage=common.STAGE_WRITER)
-        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["state"], common.STATE_CLOSED)
         self.assertEqual(item["stage"], common.STATE_DONE)
         self.assertIsNone(item["next_attempt_at"])
         self.assertIn("بوابة «similarity»", item["last_error_ar"])
@@ -55,7 +55,7 @@ class GateBudgetTests(unittest.TestCase):
         self.assertEqual(item["state"], common.STATE_QUEUED)
         self.assertEqual(item["gates"]["repetition"], 1)
         common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
-        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["state"], common.STATE_CLOSED)
 
     def test_an_unexpected_error_does_not_close_the_item(self):
         item = fresh_item()
@@ -75,7 +75,7 @@ class GateBudgetTests(unittest.TestCase):
         self.assertEqual(item["gates"]["similarity"], 1)
         self.assertEqual(item["gates"]["mixed_number"], 1)
         common.apply_failure(queue, item, "writer", "تشابه مع المصدر 61%.")
-        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["state"], common.STATE_CLOSED)
         self.assertEqual(item["gates"]["similarity"], 2)
 
 
@@ -89,7 +89,7 @@ class GateBudgetTests(unittest.TestCase):
         common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
         self.assertEqual(item["state"], common.STATE_QUEUED)
         common.apply_failure(queue, item, "writer", reason, target_stage=common.STAGE_WRITER)
-        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["state"], common.STATE_CLOSED)
 
 
 if __name__ == "__main__":

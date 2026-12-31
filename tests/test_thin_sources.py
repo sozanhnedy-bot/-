@@ -67,6 +67,48 @@ class DropTests(unittest.TestCase):
         self.assertIn("مصادر ناقصة", item["last_error_ar"])
 
 
+class OfficialSingleSourceTests(unittest.TestCase):
+    """قرار ٣١ ديسمبر: مصدر رسمي واحد + تفاصيل قابلة للتحقق = مقبول ومسجّل بالاسم."""
+
+    def run_handler(self, sources, block, infos):
+        queue = {"items": [], "policy": {}, "log": []}
+        item = {"request_id": "NR-20261231-0099", "state": common.STATE_RUNNING,
+                "stage": "writer", "attempts": {}, "events": [], "topic": {"sources": sources}}
+        logged = []
+        with mock.patch.object(writer, "build_sources_block", return_value=(block, [], infos)), \
+             mock.patch.object(common, "save_queue", lambda q: None), \
+             mock.patch.object(common, "git_commit", lambda p, m: True), \
+             mock.patch.object(common, "log_run", lambda *a, **k: logged.append(a)), \
+             mock.patch.object(common, "begin", lambda *a, **k: None), \
+             mock.patch.object(common, "ai_client", side_effect=RuntimeError("وقفة اختبار")):
+            try:
+                writer.handler(queue, item)
+            except Exception:  # noqa: BLE001 - بنقيس اللوج مش النتيجة
+                pass
+        return item, logged
+
+    def test_official_host_with_numbers_is_accepted(self):
+        sources = [{"name": "مجلس الوزراء", "url": "https://www.cabinet.gov.eg/news/1"},
+                   {"name": "أ", "url": "https://www.cabinet.gov.eg/news/2"}]
+        infos = [{"url": sources[0]["url"], "plain": 900, "browser": 0, "final": 900},
+                 {"url": sources[1]["url"], "plain": 0, "browser": 0, "final": 0}]
+        block = "قرر مجلس الوزراء مد المهلة 6 أشهر حتى 30 يونيو 2027. " * 20
+        item, logged = self.run_handler(sources, block, infos)
+        statuses = [entry[2] for entry in logged]
+        self.assertIn("single_official_source", statuses)
+        self.assertNotEqual(item["state"], common.STATE_DROPPED)
+
+    def test_non_official_single_source_still_drops_with_detail(self):
+        sources = [{"name": "أ", "url": "https://a.example/1"},
+                   {"name": "ب", "url": "https://b.example/2"}]
+        infos = [{"url": sources[0]["url"], "plain": 100, "browser": 0, "final": 100},
+                 {"url": sources[1]["url"], "plain": 0, "browser": 0, "final": 0}]
+        item, _ = self.run_handler(sources, "نص قصير", infos)
+        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertIn("مصدر تاني مستقل", item["last_error_ar"])
+        self.assertIn("1 مصدر مقروء", item["last_error_ar"])
+
+
 class ThinHostTests(unittest.TestCase):
     def test_host_is_skipped_after_three_empty_fetches(self):
         queue = {"policy": {}}

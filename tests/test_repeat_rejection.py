@@ -35,7 +35,7 @@ class RepeatRejectionTests(unittest.TestCase):
         reason = "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «السادسة عشرة» (= 16)"
         for _ in range(2):
             common.apply_failure({}, item, "writer", reason, target_stage="writer")
-        self.assertEqual(item["state"], common.STATE_DROPPED)
+        self.assertEqual(item["state"], common.STATE_CLOSED)
         self.assertIn("بوابة «numbers»", item["last_error_ar"])
 
     def test_different_reasons_keep_retrying(self):
