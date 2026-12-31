@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-31T20:51:01Z",
+  "generated_at": "2026-12-31T20:58:57Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 10 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 11 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-31T19:41:49+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html",
-    "request_id": "NR-20261231-0016",
-    "title": "الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد"
+    "published_at": "2026-12-31T22:58:14+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html",
+    "request_id": "NR-20261231-0012",
+    "title": "تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35"
   },
   "images_ours": 30,
-  "published_total": 40,
+  "published_total": 41,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 30,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 4,
-    "done": 39,
+    "blocked": 3,
+    "done": 40,
     "failed": 1,
     "dropped_insufficient_sources": 30,
     "needs_review": 0
@@ -1187,18 +1187,18 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     },
     {
       "request_id": "NR-20261231-0012",
-      "state": "blocked",
-      "stage": "writer",
-      "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن",
+      "state": "done",
+      "stage": "done",
+      "title": "تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261231-0013",
@@ -1311,6 +1311,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20261231-0020",
+      "state": "queued",
+      "stage": "publisher",
+      "title": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي",
+      "trend": {
+        "appeared_at": "2026-12-31T18:00:00Z",
+        "geo": "SA",
+        "rank": 7,
+        "source": "google_trends_sa",
+        "title": "نادي النجمة",
+        "traffic": "100+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }

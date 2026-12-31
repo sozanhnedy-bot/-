@@ -1,21 +1,20 @@
-آخر نشر: 2026-12-31T19:41+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 30 من 40 خبر منشور
+آخر نشر: 2026-12-31T22:58+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html
+تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+صور من إنتاجنا: 30 من 41 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T20:51:01Z
+آخر تحديث: 2026-12-31T20:58:57Z
 
-queued: 0 · running: 0 · blocked: 4 · done: 39 · failed: 1 · dropped_insufficient_sources: 30 · needs_review: 0
+queued: 1 · running: 0 · blocked: 3 · done: 40 · failed: 1 · dropped_insufficient_sources: 30 · needs_review: 0
 اترمى لنقص مصادر: 30
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 74 · منشورة: 40
+إجمالي الشغلانات: 75 · منشورة: 41
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0008 | done | done | دفاع مدني (#1) | الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html | — | — |
 | NR-20261230-0009 | dropped_insufficient_sources | done | الشركة القابضة لكهرباء مصر (#1) | مباحثات حكومية لمتابعة مشروعات قطاع الكهرباء وزيادة الطاقات المتجددة | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 116 كلمة وأقل من الحد 20 |
 | NR-20261230-0010 | dropped_insufficient_sources | done | جنيه مصري (#1) | جنيه مصري | — | — | مصادر غير كافية للكتابة: المعلومات المتوفرة في النصوص المصدرية قصيرة ل |
 | NR-20261230-0011 | done | done | 7 يناير (#2) | تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html | — | — |
@@ -37,7 +36,7 @@ queued: 0 · running: 0 · blocked: 4 · done: 39 · failed: 1 · dropped_insuff
 | NR-20261231-0009 | dropped_insufficient_sources | done | تردد قناه ام بي سي مصر كوميدي (#3) | تردد قناه ام بي سي مصر كوميدي | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 122 كلمة وأقل من الحد 25 |
 | NR-20261231-0010 | dropped_insufficient_sources | done | صحيفة سبق الإلكترونية (#7) | صحيفة سبق الإلكترونية | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 | NR-20261231-0011 | blocked | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0012 | blocked | writer | — | تركيا تبقي وجهة منظومة "إس 400" غامضة.. وتوجه طلبا لواشنطن | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0012 | done | done | — | تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج  | https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html | — | — |
 | NR-20261231-0013 | blocked | writer | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0014 | dropped_insufficient_sources | done | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 25 |
 | NR-20261231-0015 | dropped_insufficient_sources | done | موعد أذان المغرب (#2) | موعد أذان المغرب | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ف |
@@ -45,12 +44,12 @@ queued: 0 · running: 0 · blocked: 4 · done: 39 · failed: 1 · dropped_insuff
 | NR-20261231-0017 | dropped_insufficient_sources | done | مترو الإسكندرية (#5) | مترو الإسكندرية | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محا |
 | NR-20261231-0018 | dropped_insufficient_sources | done | محمود عبد المنعم كهربا (#7) | عقوبات صارمة من رابطة الأندية المصرية بعد ختام منافسات الجولة الثالثة  | — | — | مصدر الخبر اتنشر قبل كده: shorouknews.com/mobile/news/view.aspx — البن |
 | NR-20261231-0019 | blocked | writer | رجوة الحسين (#4) | رجوة الحسين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0020 | queued | publisher | نادي النجمة (#7) | رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي | — | — | — |
 
 ## محتاج مراجعة
 
 - NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- 10 خبر منشور بغير صورة من إنتاجنا.
+- 11 خبر منشور بغير صورة من إنتاجنا.
