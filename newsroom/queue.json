@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T18:16:41Z",
+  "updated_at": "2026-12-31T18:19:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14477,33 +14477,70 @@
         }
       },
       "updated_at": "2026-12-31T17:44:49Z"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T18:19:15Z",
+      "events": [
+        {
+          "at": "2026-12-31T18:19:15Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «رجوة الحسين» (ترتيب 4 في google_trends_sa، ظهر 2026-12-31T17:10:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0019",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T18:19:15Z",
+        "primary_source": "CNN Arabic",
+        "primary_url": "https://arabic.cnn.com/entertainment/article/2026/12/31/jordans-crown-prince-princess-rajwa-iman-new-year",
+        "published_at": "2026-12-31T17:10:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "CNN Arabic",
+            "published_at": "2026-12-31T17:10:00Z",
+            "summary": "بصورة مع الأميرة رجوة وابنتهما.. ولي عهد الأردن يهنئ بالعام الميلادي الجديد",
+            "url": "https://arabic.cnn.com/entertainment/article/2026/12/31/jordans-crown-prince-princess-rajwa-iman-new-year"
+          },
+          {
+            "name": "annahar.com",
+            "published_at": "2026-12-31T17:10:00Z",
+            "summary": "الملكة رانيا تستقبل عام 2027 بإطلالة متطابقة مع حفيدتيها",
+            "url": "https://www.annahar.com/lifestyle/arts/379929/%D8%A7%D9%84%D9%85%D9%84%D9%83%D8%A9-%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%B9%D8%A7%D9%85-2027-%D8%A8%D8%A5%D8%B7%D9%84%D8%A7%D9%84%D8%A9-%D9%85%D8%AA%D8%B7%D8%A7%D8%A8%D9%82%D8%A9-%D9%85%D8%B9-%D8%AD%D9%81%D9%8A%D8%AF%D8%AA%D9%8A%D9%87%D8%A7-%D8%A5%D9%8A%D9%85%D8%A7%D9%86-%D9%88%D8%A3%D9%85%D9%8A%D9%86%D8%A9"
+          },
+          {
+            "name": "مجلة لها",
+            "published_at": "2026-12-31T17:10:00Z",
+            "summary": "الأميرة رجوة مع الأمير الحسين والأميرة إيمان في تهنئة 2027",
+            "url": "https://www.lahamag.com/article/244286-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9-%D8%B1%D8%AC%D9%88%D8%A9-%D9%85%D8%B9-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1-%D8%A7%D9%84%D8%AD%D8%B3%D9%8A%D9%86-%D9%88%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9-%D8%A5%D9%8A%D9%85%D8%A7%D9%86-%D9%81%D9%8A-%D8%AA%D9%87%D9%86%D8%A6%D8%A9-2027"
+          }
+        ],
+        "title": "رجوة الحسين",
+        "trend": {
+          "appeared_at": "2026-12-31T17:10:00Z",
+          "geo": "SA",
+          "rank": 4,
+          "source": "google_trends_sa",
+          "title": "رجوة الحسين",
+          "traffic": "100+"
+        }
+      },
+      "updated_at": "2026-12-31T18:19:15Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:07:53Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:07:53Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:07:53Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:07:53Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قمح» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:07:53Z",
       "robot": "radar",
@@ -15679,6 +15716,31 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T18:18:46Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2026-12-31T18:19:15Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T18:19:15Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «رجوة الحسين» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T18:19:15Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0019: الرادار طلب خبرًا من ترند «رجوة الحسين» (ترتيب 4 في google_trends_sa، ظهر 2026-12-31T17:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0019"
     }
   ]
 }
