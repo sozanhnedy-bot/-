@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T00:28:15Z",
+  "updated_at": "2026-12-31T00:28:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11323,12 +11323,6 @@
     {
       "at": "2026-12-30T21:22:16Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الجزيرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-30T21:22:16Z",
-      "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261230-0017: الرادار طلب خبرًا من ترند «ليلة رأس السنة» (ترتيب 1 في google_trends_sa، ظهر 2026-12-30T21:10:00Z) من 3 مصادر.",
       "request_id": "NR-20261230-0017"
@@ -12672,6 +12666,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0009 في 19 ثانية (كود 1).",
       "request_id": "NR-20261230-0009"
+    },
+    {
+      "at": "2026-12-31T00:28:19Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
