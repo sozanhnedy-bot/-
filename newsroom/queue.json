@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:37:24Z",
+  "updated_at": "2026-12-31T09:38:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11331,157 +11331,171 @@
         },
         {
           "at": "2026-12-30T22:52:17Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-30T22:52:25Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-30T22:52:29Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-30T22:52:32Z",
+          "reason_ar": "رقم مش موجود في نصوص المصادر: «19300» في «وفي السياق ذاته، تقرر تعديل حدي الاشتراك التأميني ليصبح الحد الأدنى 3200 جنيه والحد الأقصى». الأرقام لازم تفضل زي المصدر. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "رقم مش موجود في نصوص المصادر: «19300» في «وفي السياق ذاته، تقرر تعديل حدي الاشتراك التأميني ليصبح الحد الأدنى 3200 جنيه والحد الأقصى». الأرقام لازم تفضل زي المصدر. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-30T22:53:56Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-30T22:54:20Z",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار خبر صرف معاشات يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار خبر صرف معاشات يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-30T23:09:41Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-30T23:10:10Z",
+          "reason_ar": "المقال 186 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 186 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-30T23:25:43Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-30T23:25:53Z",
+          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 4: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 4: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T00:11:54Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T00:12:17Z",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T00:14:13Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T00:14:23Z",
+          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
         },
         {
           "at": "2026-12-31T06:30:13Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T06:30:21Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
         },
         {
           "at": "2026-12-31T08:57:39Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T08:58:15Z",
+          "reason_ar": "المقال مافيهوش الأقسام الإلزامية: «الحقائق»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده. (بوابة تنسيق «headings»، محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال مافيهوش الأقسام الإلزامية: «الحقائق»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده. (بوابة تنسيق «headings»، محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2026-12-31T08:58:46Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T08:59:11Z",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار قانون 148 لسنة 2019)، «الحقائق» و«اللي بعده» (تكرار موعد صرف معاشات يناير 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار قانون 148 لسنة 2019)، «الحقائق» و«اللي بعده» (تكرار موعد صرف معاشات يناير 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
         },
         {
           "at": "2026-12-31T09:34:50Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T09:35:23Z",
+          "reason_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أعلنت الهيئة القومية للتأمين الاجتماعي رفع إجمالي نسبة الاشتراك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 10: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أعلنت الهيئة القومية للتأمين الاجتماعي رفع إجمالي نسبة الاشتراك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 10: إعادة بعد 120 ثانية)"
+          "state": "queued"
+        },
+        {
+          "at": "2026-12-31T09:37:51Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
+      "gates": {
+        "headings": 1,
+        "length": 1,
+        "numbers": 1,
+        "other": 5,
+        "paragraphs": 1,
+        "similarity": 1
+      },
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
-        "generated_at": "2026-12-30T22:52:25Z"
+        "generated_at": "2026-12-30T22:52:25Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أعلنت الهيئة القومية للتأمين الاجتماعي رفع إجمالي نسبة الاشتراك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "next_attempt_at": "2026-12-31T09:37:23Z",
       "publication": null,
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه اليوم السابع تشابه # بعد # جولات تصحيح وفي السياق ذاته اعلنت الهي",
-        "count": 1
+        "signature": "الكاتب لسه قريب من صياغه اليوم السابع تشابه # بعد # جولات تصحيح وفي السياق ذاته اعلنت الهي"
       },
       "request_id": "NR-20261230-0018",
       "stage": "writer",
-      "started_at": "2026-12-31T09:34:53Z",
-      "state": "queued",
+      "started_at": "2026-12-31T09:37:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11522,15 +11536,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T09:35:23Z",
-      "gates": {
-        "numbers": 1,
-        "other": 5,
-        "length": 1,
-        "paragraphs": 1,
-        "headings": 1,
-        "similarity": 1
-      }
+      "updated_at": "2026-12-31T09:37:51Z"
     },
     {
       "article": {
@@ -12187,32 +12193,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:33:16Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T06:35:12Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T06:51:13Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T06:51:25Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0003 في 10 ثانية (كود 1).",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T06:51:29Z",
       "robot": "coordinator",
@@ -13519,6 +13499,34 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T09:38:01Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:38:14Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:38:14Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:38:15Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261230-0018"
     }
   ]
 }
