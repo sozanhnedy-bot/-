@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:40:54Z",
+  "updated_at": "2026-12-31T14:41:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13243,12 +13243,14 @@
     {
       "request_id": "NR-20261231-0009",
       "created_at": "2026-12-31T14:38:51Z",
-      "updated_at": "2026-12-31T14:40:54Z",
-      "state": "running",
+      "updated_at": "2026-12-31T14:41:14Z",
+      "state": "queued",
       "stage": "writer",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "attempts": {
+        "writer": 1
+      },
+      "next_attempt_at": "2026-12-31T14:41:44Z",
+      "last_error_ar": "الكاتب لسه قريب من صياغة «www.hiamag.com» (تشابه 25%) بعد 3 جولات تصحيح: «وتفتتح المحطة عروضها بأمسية «مصر بتضحك» في السادسة والنصف مساءً، بمشاركة مجموعة ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "topic": {
         "title": "تردد قناه ام بي سي مصر كوميدي",
         "primary_url": "https://www.almasryalyoum.com/news/details/4452599",
@@ -13304,40 +13306,26 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:41:14Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «www.hiamag.com» (تشابه 25%) بعد 3 جولات تصحيح: «وتفتتح المحطة عروضها بأمسية «مصر بتضحك» في السادسة والنصف مساءً، بمشاركة مجموعة ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
-      "started_at": "2026-12-31T14:40:54Z"
+      "started_at": "2026-12-31T14:40:57Z",
+      "gates": {
+        "similarity": 1
+      },
+      "rejection": {
+        "robot": "writer",
+        "signature": "الكاتب لسه قريب من صياغه www hiamag com تشابه # بعد # جولات تصحيح وتفتتح المحطه عروضها بام",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:40:56Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0004"
-    },
-    {
-      "at": "2026-12-31T10:40:58Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0004"
-    },
-    {
-      "at": "2026-12-31T10:40:58Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0004"
-    },
-    {
-      "at": "2026-12-31T10:40:58Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 231 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T10:40:58Z",
       "robot": "writer",
@@ -14648,6 +14636,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0009 (المرحلة writer).",
+      "request_id": "NR-20261231-0009"
+    },
+    {
+      "at": "2026-12-31T14:41:05Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0009"
+    },
+    {
+      "at": "2026-12-31T14:41:11Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0009"
+    },
+    {
+      "at": "2026-12-31T14:41:11Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — www.hiamag.com 25%، المصري اليوم 61%",
+      "request_id": "NR-20261231-0009"
+    },
+    {
+      "at": "2026-12-31T14:41:14Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0009 في 17 ثانية (كود 1).",
       "request_id": "NR-20261231-0009"
     }
   ]
