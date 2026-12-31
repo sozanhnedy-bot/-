@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:39:45Z",
+  "updated_at": "2026-12-31T09:40:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11913,7 +11913,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 6
+        "writer": 7
       },
       "created_at": "2026-12-31T06:30:28Z",
       "events": [
@@ -12000,15 +12000,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:40:11Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «headings»: المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
         }
       ],
       "image": null,
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
-      "next_attempt_at": "2026-12-31T09:37:27Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «headings»: المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20261231-0003",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12049,11 +12055,11 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T09:39:45Z",
-      "started_at": "2026-12-31T09:39:45Z",
+      "updated_at": "2026-12-31T09:40:11Z",
+      "started_at": "2026-12-31T09:39:47Z",
       "gates": {
         "other": 3,
-        "headings": 1,
+        "headings": 2,
         "repetition": 1,
         "paragraphs": 1
       },
@@ -12205,30 +12211,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T07:03:08Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T07:14:24Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 16 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-31T07:14:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T07:28:28Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 2 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2026-12-31T07:28:31Z",
       "robot": "coordinator",
@@ -13541,6 +13523,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:39:57Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:40:10Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:40:11Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0003"
+    },
+    {
+      "at": "2026-12-31T09:40:11Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0003 في 23 ثانية (كود 1).",
       "request_id": "NR-20261231-0003"
     }
   ]
