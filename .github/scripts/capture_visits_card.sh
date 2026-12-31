@@ -65,7 +65,9 @@ note "card label on screen: $found"
 note "screenshot: $(wc -c < "$SHOT") bytes"
 
 note "--- panel log ---"
-adb logcat -d -t 800 | grep -E "control panel visits" | tail -5 >> "$REPORT" 2>&1 || true
+# The whole buffer, not the last 800 lines: the panel logs its numbers when the status tab
+# loads, and eight minutes of emulator noise push that line out of a short window.
+adb logcat -d | grep -E "control panel visits" | tail -5 >> "$REPORT" 2>&1 || true
 cat "$REPORT"
 
 if [ "$found" -ne 1 ]; then
