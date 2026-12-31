@@ -14569,12 +14569,6 @@
     {
       "at": "2026-12-31T18:10:27Z",
       "robot": "radar",
-      "status": "source_priority",
-      "reason_ar": "أولوية المصادر: «إبراهيما ديابي» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
-    },
-    {
-      "at": "2026-12-31T18:10:27Z",
-      "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «إبراهيما ديابي» اترمى."
     },
@@ -15772,6 +15766,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T20:29:28Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 4240234] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
