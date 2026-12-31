@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-30T23:45+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
-تحتاج مراجعة: 9 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 1
+تحتاج مراجعة: 9 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 35 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T07:48:56Z
+آخر تحديث: 2026-12-31T07:51:28Z
 
-queued: 0 · running: 1 · blocked: 8 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
+queued: 1 · running: 0 · blocked: 8 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
 اترمى لنقص مصادر: 14
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 59 · منشورة: 35
@@ -44,7 +44,7 @@ queued: 0 · running: 1 · blocked: 8 · done: 35 · failed: 1 · dropped_insuff
 | NR-20261231-0001 | blocked | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد  |
 | NR-20261231-0002 | blocked | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0003 | blocked | writer | عمرو سعد (#10) | عمرو سعد | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0004 | running | writer | قرارات مجلس الوزراء اليوم (#2) | قرارات مجلس الوزراء اليوم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0004 | queued | writer | قرارات مجلس الوزراء اليوم (#2) | قرارات مجلس الوزراء اليوم | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. |
 
 ## محتاج مراجعة
 
