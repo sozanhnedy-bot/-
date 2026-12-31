@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:05:52Z",
+  "updated_at": "2026-12-31T09:06:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11904,7 +11904,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 4
+        "writer": 5
       },
       "created_at": "2026-12-31T07:32:46Z",
       "events": [
@@ -11967,25 +11967,32 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:06:12Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار بيانات المناطق الحرة العامة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 5: إعادة بعد 120 ثانية)"
         }
       ],
       "gates": {
         "other": 3,
-        "headings": 1
+        "headings": 1,
+        "repetition": 1
       },
       "image": null,
-      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده.",
-      "next_attempt_at": "2026-12-31T09:03:19Z",
+      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار بيانات المناطق الحرة العامة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "next_attempt_at": "2026-12-31T09:08:12Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
+        "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار بيانات المناطق الحره العامه البند رج",
         "count": 1
       },
       "request_id": "NR-20261231-0004",
       "stage": "writer",
-      "started_at": "2026-12-31T09:05:52Z",
-      "state": "running",
+      "started_at": "2026-12-31T09:05:54Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12020,49 +12027,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T09:05:52Z"
+      "updated_at": "2026-12-31T09:06:12Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T03:06:40Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0002 في 6 ثانية (كود 1).",
-      "request_id": "NR-20261231-0002"
-    },
-    {
-      "at": "2026-12-31T03:16:46Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 18 دقيقة."
-    },
-    {
-      "at": "2026-12-31T03:16:48Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T03:34:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T04:28:47Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
-      "request_id": "NR-20261230-0014"
-    },
-    {
-      "at": "2026-12-31T04:28:58Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0014 في 8 ثانية (كود 1).",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-31T04:29:00Z",
       "robot": "writer",
@@ -13331,6 +13299,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0004 (المرحلة writer).",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:06:01Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:06:09Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:06:11Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:06:11Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:06:12Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار بيانات المناطق الحرة العامة) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20261231-0004"
+    },
+    {
+      "at": "2026-12-31T09:06:12Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0004 في 17 ثانية (كود 1).",
       "request_id": "NR-20261231-0004"
     }
   ]
