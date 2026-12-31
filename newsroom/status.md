@@ -1,21 +1,20 @@
 آخر نشر: 2027-01-01T00:01+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 43 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T23:44:11Z
+آخر تحديث: 2026-12-31T23:44:35Z
 
-queued: 0 · running: 0 · blocked: 5 · done: 42 · failed: 1 · dropped_insufficient_sources: 32 · needs_review: 0
+queued: 0 · running: 0 · blocked: 6 · done: 42 · failed: 1 · dropped_insufficient_sources: 32 · needs_review: 0
 اترمى لنقص مصادر: 32
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 80 · منشورة: 43
+إجمالي الشغلانات: 81 · منشورة: 43
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0014 | dropped_insufficient_sources | done | نقابة الموسيقيين (#2) | نقابة الموسيقيين | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 246 كلمة وأقل من الحد 25 |
 | NR-20261230-0015 | dropped_insufficient_sources | done | عمرو قلاوة (#1) | عمرو قلاوة | — | — | قرار المشغّل (٣٠ ديسمبر): الخبر رفيع — مصدرين ومادة مش كافية. جرّب ٥ م |
 | NR-20261230-0016 | dropped_insufficient_sources | done | دندي يونايتد ضد سيلتك (#2) | دندي يونايتد ضد سيلتك | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 136 كلمة وأقل من الحد 25 |
 | NR-20261230-0017 | done | done | ليلة رأس السنة (#1) | استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا و | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_867.html | — | — |
@@ -45,12 +44,13 @@ queued: 0 · running: 0 · blocked: 5 · done: 42 · failed: 1 · dropped_insuff
 | NR-20261231-0023 | blocked | writer | فيلم حدوته (#2) | فيلم حدوته | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0024 | dropped_insufficient_sources | done | مايا دياب (#7) | مايا دياب | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محا |
 | NR-20261231-0025 | blocked | writer | — | الرئيس الكوبي يتعهد بأن بلاده لن "تخضع لإمبراطورية" الولايات المتحدة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0026 | blocked | writer | اقرارات الضريبة العقارية (#3) | اقرارات الضريبة العقارية | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
-- NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0025 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0026 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 13 خبر منشور بغير صورة من إنتاجنا.
