@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-31T19:41+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 40 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T18:16:39Z
+آخر تحديث: 2026-12-31T18:19:31Z
 
-queued: 0 · running: 0 · blocked: 3 · done: 39 · failed: 1 · dropped_insufficient_sources: 30 · needs_review: 0
+queued: 0 · running: 0 · blocked: 4 · done: 39 · failed: 1 · dropped_insufficient_sources: 30 · needs_review: 0
 اترمى لنقص مصادر: 30
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 73 · منشورة: 40
+إجمالي الشغلانات: 74 · منشورة: 40
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0007 | dropped_insufficient_sources | done | نفتالي بينيت (#6) | نفتالي بينيت يقدم مشروع قانون لتصنيف قطر دولة معادية لإسرائيل | — | — | قرار (٣٠ ديسمبر): المصادر مش كافية — ثلاث نسخ من خبر وكالة واحد. القرا |
 | NR-20261230-0008 | done | done | دفاع مدني (#1) | الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html | — | — |
 | NR-20261230-0009 | dropped_insufficient_sources | done | الشركة القابضة لكهرباء مصر (#1) | مباحثات حكومية لمتابعة مشروعات قطاع الكهرباء وزيادة الطاقات المتجددة | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 116 كلمة وأقل من الحد 20 |
 | NR-20261230-0010 | dropped_insufficient_sources | done | جنيه مصري (#1) | جنيه مصري | — | — | مصادر غير كافية للكتابة: المعلومات المتوفرة في النصوص المصدرية قصيرة ل |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 3 · done: 39 · failed: 1 · dropped_insuff
 | NR-20261231-0016 | done | done | محمد عبد الناصر (#4) | الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html | — | — |
 | NR-20261231-0017 | dropped_insufficient_sources | done | مترو الإسكندرية (#5) | مترو الإسكندرية | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محا |
 | NR-20261231-0018 | dropped_insufficient_sources | done | محمود عبد المنعم كهربا (#7) | عقوبات صارمة من رابطة الأندية المصرية بعد ختام منافسات الجولة الثالثة  | — | — | مصدر الخبر اتنشر قبل كده: shorouknews.com/mobile/news/view.aspx — البن |
+| NR-20261231-0019 | blocked | writer | رجوة الحسين (#4) | رجوة الحسين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
@@ -52,4 +52,5 @@ queued: 0 · running: 0 · blocked: 3 · done: 39 · failed: 1 · dropped_insuff
 - NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0012 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 10 خبر منشور بغير صورة من إنتاجنا.
