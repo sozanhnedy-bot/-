@@ -259,7 +259,8 @@ def publisher_items(queue: dict) -> list[dict]:
         if item.get("state") not in (common.STATE_QUEUED, common.STATE_BLOCKED):
             continue
         ready.append(item)
-    return ready
+    # بند واحد لكل طلب نشر: التباعد بيتحسب بين بند وبند، مش مرة واحدة للجولة.
+    return ready[:1]
 
 
 def dispatch_publisher(queue: dict) -> bool:

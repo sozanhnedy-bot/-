@@ -16,7 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import common
 
@@ -585,6 +585,28 @@ def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
     return post_url
 
 
+def publish_gap_remaining(queue: dict, item: dict) -> float:
+    """كام ساعة لسه فاضلة قبل ما البند ده يحق له ينشر؟ (صفر = ينشر دلوقتي)
+
+    الحادثة (٣١ ديسمبر): 0012 و0020 نزلوا على البلوجر بفارق دقيقتين ونص، والحد
+    المفروض ساعة بين البوست والتاني. السبب إن المنسّق كان بيسأل «فاضل وقت؟» مرة
+    واحدة لكل جولة ويرجّع كل البنود المستحقة، فالفحص ما اتعملش تاني بين بند وبند.
+    الفحص هنا هو آخر خط دفاع: البند التاني يستنى دوره بدل ما ينزل ورا الأول.
+    """
+    hours = float((queue.get("policy") or {}).get("min_hours_between_posts") or 1)
+    newest = None
+    for entry in queue.get("items", []):
+        if entry.get("request_id") == item.get("request_id"):
+            continue
+        moment = common.parse_ts((entry.get("publication") or {}).get("published_at"))
+        if moment and (newest is None or moment > newest):
+            newest = moment
+    if newest is None:
+        return 0.0
+    age = (common.now_utc() - newest).total_seconds() / 3600
+    return max(0.0, hours - age)
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
@@ -609,6 +631,21 @@ def handler(queue: dict, item: dict | None) -> None:
 
     common.begin(item, "publisher")
     common.save_queue(queue)
+
+    wait_hours = publish_gap_remaining(queue, item)
+    if wait_hours > 0:
+        minutes = max(1, int(round(wait_hours * 60)))
+        item["state"] = common.STATE_BLOCKED
+        item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(minutes=minutes))
+        common.record_event(
+            item, "publisher", common.STATE_BLOCKED,
+            f"استنى {minutes} دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.")
+        common.save_queue(queue)
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: {item['request_id']} بيستنى دوره بين البوستات")
+        print(json.dumps({"request_id": item["request_id"], "waiting_minutes": minutes},
+                         ensure_ascii=False), flush=True)
+        return
 
     card = cover_omitted(image) or not has_cover
     if card:
