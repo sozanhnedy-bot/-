@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:37:01Z",
+  "updated_at": "2026-12-31T10:37:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11144,6 +11144,7 @@
       "attempts": {
         "writer": 10
       },
+      "claim": null,
       "created_at": "2026-12-30T21:22:16Z",
       "events": [
         {
@@ -11292,45 +11293,46 @@
         },
         {
           "at": "2026-12-31T10:36:49Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T10:36:56Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T10:36:59Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T10:37:01Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T10:37:01Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "gates": {
         "similarity": 1
       },
+      "handoff_at": "2026-12-31T10:37:01Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا وأوكرانيا",
-        "generated_at": "2026-12-31T10:36:56Z"
+        "generated_at": "2026-12-31T10:36:56Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -11380,9 +11382,7 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:37:01Z",
-      "handoff_at": "2026-12-31T10:37:01Z",
-      "claim": null
+      "updated_at": "2026-12-31T10:37:01Z"
     },
     {
       "article": {
@@ -12348,13 +12348,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:57:52Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T08:58:12Z",
       "robot": "writer",
@@ -13730,6 +13723,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "17 كلمة مش في القاموس ولا في المصادر (مسموحة): عواصم، جريحا، مناصفة، النزلاء، إسكتلندا، العريقة",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:37:03Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261230-0017 في 2 ثانية (كود 0).",
       "request_id": "NR-20261230-0017"
     }
   ]
