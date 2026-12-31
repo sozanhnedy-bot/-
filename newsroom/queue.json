@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:04:33Z",
+  "updated_at": "2026-12-31T21:25:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15026,39 +15026,70 @@
         }
       },
       "updated_at": "2026-12-31T21:03:02Z"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T21:25:42Z",
+      "events": [
+        {
+          "at": "2026-12-31T21:25:42Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «فيلم حدوته» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T21:00:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0023",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T21:25:42Z",
+        "primary_source": "المصري اليوم",
+        "primary_url": "https://www.almasryalyoum.com/news/details/4453732",
+        "published_at": "2026-12-31T21:00:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "المصري اليوم",
+            "published_at": "2026-12-31T21:00:00Z",
+            "summary": "لأول مرة بعد 49 ليلة.. «حدوتة» يتنازل عن صدارة شباك تذاكر السينما فى مصر",
+            "url": "https://www.almasryalyoum.com/news/details/4453732"
+          },
+          {
+            "name": "اليوم السابع",
+            "published_at": "2026-12-31T21:00:00Z",
+            "summary": "حدوتة يواصل حصد الإيرادات ويقترب من 240 مليون جنيه",
+            "url": "https://www.youm7.com/story/2026/12/29/%D8%AD%D8%AF%D9%88%D8%AA%D8%A9-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%AD%D8%B5%D8%AF-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D8%AF%D8%A7%D8%AA-%D9%88%D9%8A%D9%82%D8%AA%D8%B1%D8%A8-%D9%85%D9%86-240-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87/7673298"
+          },
+          {
+            "name": "بوابة أخبار اليوم الإلكترونية",
+            "published_at": "2026-12-31T21:00:00Z",
+            "summary": "أحمد حلمي يواصل تحطيم الأرقام.. «حدوتة» يحصد 235 مليون جنيه",
+            "url": "https://akhbarelyom.com/news/newdetails/4931062/1/%D8%A3%D8%AD%D9%85%D8%AF-%D8%AD%D9%84%D9%85%D9%8A-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%AA%D8%AD%D8%B7%D9%8A%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D9%82%D8%A7%D9%85-%D8%AD%D8%AF%D9%88%D8%AA%D8%A9-%D9%8A%D8%AD%D8%B5%D8%AF"
+          }
+        ],
+        "title": "فيلم حدوته",
+        "trend": {
+          "appeared_at": "2026-12-31T21:00:00Z",
+          "geo": "EG",
+          "rank": 2,
+          "source": "google_trends_eg",
+          "title": "فيلم حدوته",
+          "traffic": "200+"
+        }
+      },
+      "updated_at": "2026-12-31T21:25:42Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:52Z",
-      "robot": "radar",
-      "status": "sports_cap",
-      "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
-    },
-    {
-      "at": "2026-12-31T18:12:55Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
-    {
-      "at": "2026-12-31T18:12:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T18:14:08Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
-    {
-      "at": "2026-12-31T18:14:18Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:14:18Z",
       "robot": "radar",
@@ -16274,6 +16305,37 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T21:25:35Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-31T21:25:42Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اسعار البنزين» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2026-12-31T21:25:42Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سبق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2026-12-31T21:25:42Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «فيلم حدوته» عندها 3 مصادر مقروءة، و«افلام 2026» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2026-12-31T21:25:42Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0023: الرادار طلب خبرًا من ترند «فيلم حدوته» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T21:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0023"
     }
   ]
 }
