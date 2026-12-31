@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T19:09:19Z",
+  "updated_at": "2026-12-31T19:39:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14500,6 +14500,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2026-12-31T19:39:40Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -14508,8 +14514,8 @@
       "publication": null,
       "request_id": "NR-20261231-0019",
       "stage": "writer",
-      "started_at": "2026-12-31T18:19:21Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T19:39:40Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -14550,16 +14556,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T18:19:29Z"
+      "updated_at": "2026-12-31T19:39:40Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:08:49Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:08:49Z",
       "robot": "radar",
@@ -15757,6 +15757,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T19:39:40Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0019 (المرحلة writer).",
+      "request_id": "NR-20261231-0019"
     }
   ]
 }
