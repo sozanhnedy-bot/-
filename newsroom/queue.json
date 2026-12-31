@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:27:53Z",
+  "updated_at": "2026-12-31T02:27:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11364,6 +11364,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «aston villa vs liverpool f.c. standings» (ترتيب 2 في google_trends_sa، ظهر 2026-12-30T22:40:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T02:27:55Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -11372,7 +11378,7 @@
       "publication": null,
       "request_id": "NR-20261231-0001",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11413,17 +11419,11 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T02:27:50Z"
+      "updated_at": "2026-12-31T02:27:55Z",
+      "started_at": "2026-12-31T02:27:55Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T21:32:47Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-30T21:32:55Z",
       "robot": "writer",
@@ -12763,6 +12763,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في جولة الانتظار في 4 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T02:27:55Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
+      "request_id": "NR-20261231-0001"
     }
   ]
 }
