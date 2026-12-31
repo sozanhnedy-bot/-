@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:42:51Z",
+  "updated_at": "2026-12-31T15:42:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13890,6 +13890,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «موعد أذان المغرب» (ترتيب 2 في google_trends_eg، ظهر 2026-12-31T15:30:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T15:42:53Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13898,7 +13904,7 @@
       "publication": null,
       "request_id": "NR-20261231-0015",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13939,16 +13945,11 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T15:41:03Z"
+      "updated_at": "2026-12-31T15:42:53Z",
+      "started_at": "2026-12-31T15:42:53Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:45:23Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سعر» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T13:45:23Z",
       "robot": "radar",
@@ -15272,6 +15273,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0014 في 13 ثانية (كود 1).",
       "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T15:42:53Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0015 (المرحلة writer).",
+      "request_id": "NR-20261231-0015"
     }
   ]
 }
