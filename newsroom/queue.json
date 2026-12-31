@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:04Z",
+  "updated_at": "2026-12-31T20:58:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13704,6 +13704,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T20:58:06Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-31T20:58:06Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "gates": {
@@ -13722,9 +13734,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0012",
-      "stage": "editor",
-      "started_at": "2026-12-31T20:58:04Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-31T20:58:06Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13755,7 +13767,9 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T20:58:04Z"
+      "updated_at": "2026-12-31T20:58:06Z",
+      "handoff_at": "2026-12-31T20:58:06Z",
+      "claim": null
     },
     {
       "article": null,
@@ -14712,12 +14726,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:24Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
     {
       "at": "2026-12-31T18:12:30Z",
       "robot": "radar",
@@ -15928,6 +15936,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0012 (المرحلة editor).",
+      "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T20:58:06Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "12 كلمة مش في القاموس ولا في المصادر (مسموحة): الشروع، شركاتها، اعتبرته، محورية، تعاقد، ممهدا",
       "request_id": "NR-20261231-0012"
     }
   ]
