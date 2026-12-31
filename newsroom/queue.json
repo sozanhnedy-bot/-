@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:52:17Z",
+  "updated_at": "2026-12-31T17:52:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 5
+    "idle_chain": 6
   },
   "items": [
     {
@@ -14481,13 +14481,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T15:48:34Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0015"
-    },
-    {
       "at": "2026-12-31T15:48:36Z",
       "robot": "writer",
       "status": "step_failed",
@@ -15733,6 +15726,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «حسام عبدالمجيد» اترمى."
+    },
+    {
+      "at": "2026-12-31T17:52:22Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
