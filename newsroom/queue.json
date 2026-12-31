@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:08:46Z",
+  "updated_at": "2026-12-31T14:08:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13069,7 +13069,7 @@
         "word_count": 297
       },
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2026-12-31T14:06:41Z",
       "events": [
@@ -13120,10 +13120,17 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:08:48Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اقتباس بدون اسم مصدره: «شارع الفن 2»، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "gates": {
-        "similarity": 1
+        "similarity": 1,
+        "quotes": 1
       },
       "image": {
         "path": null,
@@ -13133,14 +13140,18 @@
         "alt": "محافظة القاهرة تعلن التصديق الرئاسي على تدشين «شارع الفن 2» بجوار سور مجرى العيون",
         "generated_at": "2026-12-31T14:08:43Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "اقتباس بدون اسم مصدره: «شارع الفن 2»، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T14:10:48Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "اقتباس بدون اسم مصدره شارع الفن # فرجع للكاتب",
+        "count": 1
+      },
       "request_id": "NR-20261231-0008",
-      "stage": "editor",
-      "started_at": "2026-12-31T14:08:46Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2026-12-31T14:08:48Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13181,24 +13192,10 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:08:46Z"
+      "updated_at": "2026-12-31T14:08:48Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:37:25Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0009"
-    },
-    {
-      "at": "2026-12-31T10:37:37Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-31T10:37:37Z",
       "robot": "writer",
@@ -14528,6 +14525,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0008 (المرحلة editor).",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:08:48Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "27 كلمة مش في القاموس ولا في المصادر (مسموحة): رئاسية، الفضيل، استعراض، المبذولة، قطاعات، للارتقاء",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:08:48Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20261231-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20261231-0008"
     }
   ]
