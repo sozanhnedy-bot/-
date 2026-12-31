@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,6 +54,8 @@ import java.util.regex.Pattern;
  */
 public final class ControlPanelActivity extends Activity {
 
+    private static final String TAG = "WorldNewsControlPanel";
+
     private static final int BG = 0xFF0B1220;
     private static final int CARD = 0xFF141C2B;
     private static final int CARD_ALT = 0xFF1C2637;
@@ -66,6 +69,7 @@ public final class ControlPanelActivity extends Activity {
     private static final String QUEUE_URL = RAW + "newsroom/queue.json";
     private static final String STATUS_URL = RAW + "data/newsroom-status.json";
     private static final String TOPICS_URL = RAW + "content/topics-log.json";
+    private static final String STATS_URL = RAW + "data/blogger-stats.json";
     private static final String FEED_URL =
             "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=10";
     /**
@@ -274,12 +278,14 @@ public final class ControlPanelActivity extends Activity {
             String queueJson = get(QUEUE_URL);
             String statusJson = get(STATUS_URL);
             String topicsJson = get(TOPICS_URL);
+            String statsJson = get(STATS_URL);
             if (queueJson == null && statusJson == null) {
                 data.error = "مقدرتش أوصل لملفات غرفة الأخبار. اتأكد من النت وجرّب تاني.";
             } else {
                 readStatus(statusJson, data);
                 readQueue(queueJson, data);
                 readTrends(topicsJson, data);
+                readVisits(statsJson, data);
             }
             mainHandler.post(() -> {
                 if (isFinishing() || tab != TAB_STATUS) return;
@@ -313,6 +319,9 @@ public final class ControlPanelActivity extends Activity {
                     : data.attentionReason;
             column.addView(banner(reason));
         }
+
+        column.addView(sectionTitle("الزيارات"));
+        column.addView(visitsCard(data));
 
         column.addView(sectionTitle("آخر خبر منشور"));
         if (TextUtils.isEmpty(data.lastTitle)) {
@@ -364,6 +373,81 @@ public final class ControlPanelActivity extends Activity {
                 "الترندات: " + ago(data.topicsUpdated))));
 
         return column;
+    }
+
+
+    /**
+     * The blog's page views. Blogger's API answers with three totals and nothing else, so the card
+     * shows exactly those three and says so out loud: a fourth number here would be invented.
+     */
+    private View visitsCard(StatusData data) {
+        if (!data.visitsLoaded) {
+            return emptyCard("أرقام الزيارات لسه مش جاهزة. الملف بيتحدّث لوحده كل ٣ ساعات.");
+        }
+        LinearLayout box = card(CARD, 16);
+        box.setPadding(dp(14), dp(14), dp(14), dp(14));
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.addView(visitChip("آخر ٧ أيام", data.visits7));
+        row.addView(visitChip("آخر ٣٠ يوم", data.visits30));
+        row.addView(visitChip("الإجمالي", data.visitsAll));
+        box.addView(row);
+
+        if (!TextUtils.isEmpty(data.visitsAt)) {
+            TextView when = meta("أرقام بلوجر · " + ago(data.visitsAt));
+            when.setPadding(0, dp(10), 0, 0);
+            box.addView(when);
+        }
+        box.addView(meta("بلوجر بيرجّع إجماليات بس: مفيش تفصيل يومي ولا مصادر ولا دول من الـAPI."));
+        return box;
+    }
+
+    private View visitChip(String label, long value) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackground(round(CARD_ALT, 14));
+        box.setPadding(dp(6), dp(12), dp(6), dp(12));
+
+        TextView number = text(String.format(Locale.US, "%,d", value), 20, INK, true);
+        number.setGravity(Gravity.CENTER);
+        number.setSingleLine(true);
+        box.addView(number);
+
+        TextView name = text(label, 11, MUTED, false);
+        name.setGravity(Gravity.CENTER);
+        name.setSingleLine(true);
+        box.addView(name);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1f);
+        params.setMargins(dp(3), 0, dp(3), 0);
+        box.setLayoutParams(params);
+        return box;
+    }
+
+    private void readVisits(String json, StatusData data) {
+        if (json == null) {
+            Log.i(TAG, "control panel visits: no file");
+            return;
+        }
+        try {
+            JSONObject root = new JSONObject(json);
+            JSONObject ranges = root.optJSONObject("ranges");
+            if (ranges == null) {
+                Log.i(TAG, "control panel visits: no ranges in the file");
+                return;
+            }
+            data.visits7 = ranges.optLong("seven_days", 0);
+            data.visits30 = ranges.optLong("thirty_days", 0);
+            data.visitsAll = ranges.optLong("all_time", 0);
+            data.visitsAt = root.optString("generated_at", "");
+            data.visitsLoaded = true;
+            Log.i(TAG, "control panel visits: 7d=" + data.visits7 + " 30d=" + data.visits30
+                    + " all=" + data.visitsAll + " generated=" + data.visitsAt);
+        } catch (Exception error) {
+            Log.i(TAG, "control panel visits: unreadable file (" + error.getClass().getSimpleName() + ")");
+        }
     }
 
     private View countChip(String label, int value, int colour) {
@@ -650,6 +734,11 @@ public final class ControlPanelActivity extends Activity {
         String queueUpdated = "";
         String statusGenerated = "";
         String topicsUpdated = "";
+        boolean visitsLoaded;
+        long visits7;
+        long visits30;
+        long visitsAll;
+        String visitsAt = "";
         String error;
     }
 
@@ -871,4 +960,3 @@ public final class ControlPanelActivity extends Activity {
         executor.shutdownNow();
     }
 }
-
