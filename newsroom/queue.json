@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:39:10Z",
+  "updated_at": "2026-12-31T09:39:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11307,7 +11307,7 @@
         "word_count": 374
       },
       "attempts": {
-        "writer": 10
+        "writer": 11
       },
       "created_at": "2026-12-30T22:51:48Z",
       "events": [
@@ -11466,11 +11466,17 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2026-12-31T09:39:43Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "gates": {
         "headings": 1,
-        "length": 1,
+        "length": 2,
         "numbers": 1,
         "other": 5,
         "paragraphs": 1,
@@ -11484,8 +11490,8 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أعلنت الهيئة القومية للتأمين الاجتماعي رفع إجمالي نسبة الاشتراك». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2026-12-31T09:37:23Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "count": 1,
@@ -11493,9 +11499,9 @@
         "signature": "الكاتب لسه قريب من صياغه اليوم السابع تشابه # بعد # جولات تصحيح وفي السياق ذاته اعلنت الهي"
       },
       "request_id": "NR-20261230-0018",
-      "stage": "writer",
-      "started_at": "2026-12-31T09:39:10Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T09:39:13Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11536,7 +11542,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T09:39:10Z"
+      "updated_at": "2026-12-31T09:39:43Z"
     },
     {
       "article": {
@@ -12193,38 +12199,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:35:12Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T06:51:13Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T06:51:25Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0003 في 10 ثانية (كود 1).",
-      "request_id": "NR-20261231-0003"
-    },
-    {
-      "at": "2026-12-31T06:51:29Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 39 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2026-12-31T06:51:31Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T07:03:05Z",
       "robot": "coordinator",
@@ -13525,6 +13499,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:39:23Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:39:38Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، اللي بعده",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:39:43Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:39:43Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 221 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:39:43Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261230-0018 في 30 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
     }
   ]
