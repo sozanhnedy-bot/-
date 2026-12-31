@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T23:32:23Z",
+  "updated_at": "2026-12-31T23:32:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 1
+    "idle_chain": 0
   },
   "items": [
     {
@@ -15423,12 +15423,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T19:39:54Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
       "at": "2026-12-31T19:40:23Z",
       "robot": "radar",
       "status": "no_subject",
@@ -16702,6 +16696,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0023 في 7 ثانية (كود 1).",
       "request_id": "NR-20261231-0023"
+    },
+    {
+      "at": "2026-12-31T23:32:27Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
