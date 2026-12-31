@@ -18,7 +18,7 @@ from newsroom import common, radar  # noqa: E402
 def trend(title, rank, outlets):
     return {"title": title, "rank": rank, "source": "google_trends_eg", "geo": "EG",
             "appeared_at": "2026-12-30T18:00:00Z", "traffic": "1000+",
-            "news": [{"name": name, "url": f"https://news.example/{index}", "title": "خبر"}
+            "news": [{"name": name, "url": f"https://news.example/{index}", "title": "قرار رسمي جديد يخص الملف"}
                      for index, name in enumerate(outlets)]}
 
 
