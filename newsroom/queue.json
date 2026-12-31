@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:45:44Z",
+  "updated_at": "2026-12-31T14:45:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13561,12 +13561,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:50:09Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2026-12-31T10:50:13Z",
       "robot": "coordinator",
       "status": "success",
@@ -14883,6 +14877,13 @@
       "robot": "writer",
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — سكاي نيوز عربية 52%",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T14:45:48Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0011 في 20 ثانية (كود 0).",
       "request_id": "NR-20261231-0011"
     }
   ]
