@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:06:41Z",
+  "updated_at": "2026-12-31T14:06:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13102,13 +13102,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:36:35Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-31T10:36:41Z",
       "robot": "writer",
       "status": "digits",
@@ -14448,6 +14441,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0008: الرادار طلب خبرًا من ترند «محافظة القاهرة» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T11:20:00Z) من 3 مصادر.",
       "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:06:44Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
     }
   ]
 }
