@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:05:47Z",
+  "updated_at": "2026-12-31T20:07:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14569,12 +14569,6 @@
     {
       "at": "2026-12-31T18:10:21Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:10:21Z",
-      "robot": "radar",
       "status": "skipped_preview",
       "reason_ar": "معاينة مباراة («ديربي») اتخطّت: جدول مباريات الدوري السعودي"
     },
@@ -15772,6 +15766,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T20:07:55Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
