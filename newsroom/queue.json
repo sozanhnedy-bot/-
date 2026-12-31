@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:37:06Z",
+  "updated_at": "2026-12-31T10:37:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11326,12 +11326,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:37:08Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_867.html"
         }
       ],
       "gates": {
         "similarity": 1
       },
-      "handoff_at": "2026-12-31T10:37:01Z",
+      "handoff_at": null,
       "image": {
         "alt": "استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا وأوكرانيا",
         "generated_at": "2026-12-31T10:36:56Z",
@@ -11342,12 +11348,22 @@
       },
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "6138574496830088967",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_867.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2026-12-31T12:37:08+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20261230-0017",
-      "stage": "publisher",
-      "started_at": "2026-12-31T10:37:06Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T10:37:07Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11388,7 +11404,15 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:37:06Z"
+      "updated_at": "2026-12-31T10:37:08Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T10:37:08Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.31,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "article": {
@@ -12354,20 +12378,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:58:15Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T08:58:15Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T08:58:15Z",
       "robot": "writer",
@@ -13736,6 +13746,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261230-0017 (المرحلة publisher).",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:37:07Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:37:08Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261230-0017 على البلوجر.",
       "request_id": "NR-20261230-0017"
     }
   ]
