@@ -36,6 +36,22 @@ jobs:
         run: |
           set -o pipefail
           python -m unittest discover -s tests 2>&1 | tee /tmp/pytest.txt
+      - name: Revive the items parked on a rate limit
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          q = common.load_queue()
+          revived = []
+          for item in q['items']:
+              if str(item.get('state')) != common.STATE_BLOCKED:
+                  continue
+              if not common.is_rate_limit_reason(item.get('last_error_ar')):
+                  continue
+              item['next_attempt_at'] = common.iso(common.now_utc())
+              revived.append(item['request_id'])
+          common.save_queue(q)
+          print('revived', len(revived), revived)
+          PY
       - name: Run the radar once so the queue fills
         run: python -m newsroom.radar
       - name: Report the queue
@@ -43,9 +59,10 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
-          q = json.loads(Path('newsroom/queue.json').read_text(encoding='utf-8'))
+          from newsroom import common
+          q = common.load_queue()
           active = [i for i in q['items'] if str(i.get('state')) in ('queued', 'running', 'blocked')]
-          print('ACTIVE', len(active), [i['request_id'] for i in active])
+          print('ACTIVE', len(active))
           Path('_stage/feeds-report.json').write_text(
               json.dumps({'feeds': len(json.loads(Path('data/news_sources.json')
                                                   .read_text(encoding='utf-8'))['feeds']),
