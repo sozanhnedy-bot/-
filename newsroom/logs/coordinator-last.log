@@ -1,20 +1,21 @@
 [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
-[coordinator] آخر نشر قبل 0.4 ساعة والحد 1، فمفيش طلب جديد
-[main 88f8e33] newsroom: تحديث الطابور بعد الجولة
+[coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد
+[main 15cfbfb] newsroom: تحديث الطابور بعد الجولة
  2 files changed, 2 insertions(+), 2 deletions(-)
 Unstaged changes after reset:
-D	_stage/feeds-report.json
-M	_stage/payload_feeds.json
-D	_stage/payload_qdepth.json
-M	data/news_sources.json
 M	data/newsroom-status.json
+M	data/social-chain-log.json
+M	data/topic-pick.json
+M	newsroom/coordinator.py
 M	newsroom/logs/coordinator-last.log
 M	newsroom/queue.json
+M	newsroom/radar.py
 M	newsroom/status.md
-[main 2b3d3db] newsroom: تحديث الطابور بعد الجولة
+M	scripts/update_news.py
+[main 77f40a0] newsroom: تحديث الطابور بعد الجولة
  3 files changed, 3 insertions(+), 3 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   6489f45..2b3d3db  HEAD -> main
+   50ddb00..77f40a0  HEAD -> main
 [git] pushed after merge (attempt 1): newsroom: تحديث الطابور بعد الجولة
 الطابور: 60 شغلانة · done: 38 · failed: 1 · dropped_insufficient_sources: 21
 NR-20261230-0012 · dropped_insufficient_sources · done ·  مصادر غير كافية للكتابة: المصادر لا تحتوي على معلومات كافية لكتابة تقرير خبري طويل يلتزم بالحد الأدنى المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص.
@@ -30,8 +31,23 @@ NR-20261231-0003 · dropped_insufficient_sources · done ·  أُغلق بعد �
 NR-20261231-0004 · dropped_insufficient_sources · done ·  أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 42%) بعد 3 جولات تصحيح: «وناقش الاجتماع الحكومي تفاصيل إنشاء سبع مناطق حرة عامة جديدة تشمل العلمين الجديد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
 NR-20261231-0005 · done · done · الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تع https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
 [coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار
-[coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 28 دقيقة.
-[main a5ce38f] newsroom: طلب جولة جديدة
+[coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 6 دقيقة.
+[main 403f2f8] newsroom: طلب جولة جديدة
  1 file changed, 7 insertions(+), 8 deletions(-)
-From https://github.com/sozanhnedy-bot/-
- * branch            main       -> FETCH_HEAD
+Unstaged changes after reset:
+M	_stage/feeds-report.json
+M	data/social-chain-log.json
+M	data/social-drafts.json
+M	data/topic-pick.json
+M	newsroom/coordinator.py
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/radar.py
+D	newsroom/sources/NR-20261231-0006.json
+M	scripts/update_news.py
+[main dcb766b] newsroom: طلب جولة جديدة
+ 1 file changed, 47 insertions(+), 44 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   b18b50c..dcb766b  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: طلب جولة جديدة
+[coordinator] طلب الجولة الجاية بعد 344 ثانية: تم

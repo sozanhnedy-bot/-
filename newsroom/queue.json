@@ -12913,13 +12913,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:30:06Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-31T10:30:07Z",
       "robot": "writer",
       "status": "sections",
@@ -14279,6 +14272,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 6 دقيقة."
+    },
+    {
+      "at": "2026-12-31T13:31:15Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [main dcb766b] newsroom: طلب جولة جديدة · 1 file changed, 47 insertions(+), 44 deletions(-) · To https://github.com/sozanhnedy-bot/- · b18b50c..dcb766b  HEAD -> main · [git] pushed after merge (attempt 1): newsroom: طلب جولة جديدة · [coordinator] طلب الجولة الجاية بعد 344 ثانية: تم"
     }
   ]
 }
