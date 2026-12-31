@@ -1,5 +1,5 @@
 == visits card on the control panel ==
-date: 2026-12-31T22:09:26Z
+date: 2026-12-31T22:15:50Z
 apk: 57260224 bytes
 devices:
 List of devices attached
@@ -15,11 +15,12 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.ControlPanelActivity
-TotalTime: 4762
-WaitTime: 4839
+TotalTime: 3395
+WaitTime: 3420
 Complete
-screenshot: 312583 bytes
+screenshot: 313542 bytes
 card label on screen: 1
-screenshot: 312583 bytes
+screenshot: 313542 bytes
 --- panel log ---
-::error::the panel never logged the fetched visit numbers
+12-31 22:15:58.433  3240  3466 I WorldNewsControlPanel: control panel visits: 7d=548 30d=733 all=733 generated=2026-12-31T21:52:06Z
+result: the visits card is on screen with the numbers the API returned
