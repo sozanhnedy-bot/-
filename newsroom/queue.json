@@ -12581,13 +12581,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T09:37:18Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0004"
-    },
-    {
       "at": "2026-12-31T09:37:19Z",
       "robot": "writer",
       "status": "repeated_sections",
@@ -13955,6 +13948,12 @@
     },
     {
       "at": "2026-12-31T10:52:33Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T10:54:27Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
