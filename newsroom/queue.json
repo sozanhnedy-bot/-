@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:36:57Z",
+  "updated_at": "2026-12-31T12:37:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12685,6 +12685,14 @@
         "word_count": 301
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2026-12-31T12:36:56Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.44
+      },
       "claim": null,
       "created_at": "2026-12-31T12:36:12Z",
       "events": [
@@ -12738,15 +12746,15 @@
         },
         {
           "at": "2026-12-31T12:36:54Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T12:36:57Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html"
+          "state": "done"
         }
       ],
       "handoff_at": null,
@@ -12761,15 +12769,15 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "8058800509938112985",
-        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2026-12-31T14:36:57+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html"
       },
       "rejection": null,
       "request_id": "NR-20261231-0005",
@@ -12816,25 +12824,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T12:36:57Z",
-      "blog_check": {
-        "checked_at": "2026-12-31T12:36:56Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.44,
-        "matched": false,
-        "matched_url": null
-      }
+      "updated_at": "2026-12-31T12:36:57Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:29:44Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
-      "request_id": "NR-20261230-0016"
-    },
     {
       "at": "2026-12-31T10:29:45Z",
       "robot": "writer",
@@ -14201,6 +14194,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261231-0005 على البلوجر.",
+      "request_id": "NR-20261231-0005"
+    },
+    {
+      "at": "2026-12-31T12:37:01Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261231-0005 في 5 ثانية (كود 0).",
       "request_id": "NR-20261231-0005"
     }
   ]
