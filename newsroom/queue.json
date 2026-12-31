@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:59:15Z",
+  "updated_at": "2026-12-31T14:59:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13777,7 +13777,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "created_at": "2026-12-31T14:48:48Z",
       "events": [
@@ -13816,24 +13816,31 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:59:37Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
         }
       ],
       "gates": {
-        "other": 2
+        "other": 2,
+        "length": 1
       },
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T14:54:10Z",
+      "last_error_ar": "المقال 172 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": "2026-12-31T15:01:37Z",
       "publication": null,
       "rejection": {
-        "count": 2,
         "robot": "writer",
-        "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren"
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
       },
       "request_id": "NR-20261231-0014",
       "stage": "writer",
-      "started_at": "2026-12-31T14:59:15Z",
-      "state": "running",
+      "started_at": "2026-12-31T14:59:17Z",
+      "state": "queued",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -13858,52 +13865,10 @@
         ],
         "title": "قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ"
       },
-      "updated_at": "2026-12-31T14:59:15Z"
+      "updated_at": "2026-12-31T14:59:37Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T13:40:45Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0006 (المرحلة writer).",
-      "request_id": "NR-20261231-0006"
-    },
-    {
-      "at": "2026-12-31T13:41:14Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0006"
-    },
-    {
-      "at": "2026-12-31T13:41:21Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: ليه يهمك، اللي بعده",
-      "request_id": "NR-20261231-0006"
-    },
-    {
-      "at": "2026-12-31T13:41:22Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261231-0006"
-    },
-    {
-      "at": "2026-12-31T13:41:22Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — يلاكورة 18%، الموقع الرسمي للنادي الأهلي المصري 19%",
-      "request_id": "NR-20261231-0006"
-    },
-    {
-      "at": "2026-12-31T13:41:25Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0006 في 37 ثانية (كود 1).",
-      "request_id": "NR-20261231-0006"
-    },
     {
       "at": "2026-12-31T13:41:29Z",
       "robot": "coordinator",
@@ -15191,6 +15156,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0014 (المرحلة writer).",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:59:23Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4134 حرف (النهاية 4134)",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:59:26Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:59:34Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:59:37Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:59:37Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 171 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T14:59:37Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0014 في 19 ثانية (كود 1).",
       "request_id": "NR-20261231-0014"
     }
   ]
