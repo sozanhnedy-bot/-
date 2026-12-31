@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:00:45Z",
+  "updated_at": "2026-12-31T21:00:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14738,6 +14738,14 @@
         "word_count": 292
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2026-12-31T21:00:44Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.31
+      },
       "claim": null,
       "created_at": "2026-12-31T20:55:15Z",
       "events": [
@@ -14791,15 +14799,15 @@
         },
         {
           "at": "2026-12-31T21:00:42Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T21:00:45Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html"
+          "state": "done"
         }
       ],
       "handoff_at": null,
@@ -14814,15 +14822,15 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "3335938473187267890",
-        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "رياضة"
         ],
         "published_at": "2026-12-31T23:00:44+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html"
       },
       "rejection": null,
       "request_id": "NR-20261231-0020",
@@ -14869,24 +14877,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T21:00:45Z",
-      "blog_check": {
-        "checked_at": "2026-12-31T21:00:44Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.31,
-        "matched": false,
-        "matched_url": null
-      }
+      "updated_at": "2026-12-31T21:00:45Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:46Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:46Z",
       "robot": "radar",
@@ -16116,6 +16110,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20261231-0020 على البلوجر.",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T21:00:49Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261231-0020 في 5 ثانية (كود 0).",
       "request_id": "NR-20261231-0020"
     }
   ]
