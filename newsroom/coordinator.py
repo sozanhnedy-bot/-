@@ -280,7 +280,32 @@ def dispatch_publisher(queue: dict) -> bool:
     return pushed
 
 
+QUEUE_FLOOR = 3     # أقل عدد بنود صالحة بنحاول نحافظ عليه في الطابور
+
+
+def top_up_queue(queue: dict) -> dict:
+    """قرار ٣١ ديسمبر: الطابور ما يفضاش.
+
+    الرادار كان بيشتغل بس لما مفيش شغل مستحق، فبند واحد بيفضل لوحده لحد ما يخلص أو
+    يترمي. دلوقتي كل جولة بتتأكد إن فيه ٣ بنود صالحة على الأقل قبل ما تبدأ الشغل.
+    """
+    try:
+        from . import radar
+        depth = radar.queued_depth(queue)
+    except Exception:  # noqa: BLE001 - الرادار مساعد، مش شرط لنجاح الجولة
+        return queue
+    if depth >= QUEUE_FLOOR or radar_recent(queue):
+        return queue
+    common.log_run(queue, "radar", "step_start",
+                   f"الطابور فيه {depth} بنود صالحة — الرادار بيضيف بند.")
+    common.save_queue(queue)
+    print(f"[coordinator] الطابور فيه {depth} بنود — طلب بند جديد من الرادار", flush=True)
+    common.run_robot("radar")
+    return common.load_queue()
+
+
 def run_pass(queue: dict, max_steps: int) -> dict:
+    queue = top_up_queue(queue)
     steps = 0
     while steps < max_steps:
         queue = common.load_queue()
