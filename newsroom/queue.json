@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:55Z",
+  "updated_at": "2026-12-31T20:58:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 3
+    "idle_chain": 0
   },
   "items": [
     {
@@ -14843,12 +14843,6 @@
       "at": "2026-12-31T18:12:40Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «أصالة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T18:12:40Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «ضريبة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
     },
     {
@@ -16069,6 +16063,12 @@
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20261231-0020 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T20:58:58Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
