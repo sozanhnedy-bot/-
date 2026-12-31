@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T19:40:23Z",
+  "updated_at": "2026-12-31T19:40:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14567,12 +14567,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:10:10Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
-    {
       "at": "2026-12-31T18:10:15Z",
       "robot": "radar",
       "status": "no_subject",
@@ -15772,6 +15766,12 @@
       "robot": "radar",
       "status": "sports_cap",
       "reason_ar": "سقف الرياضة: 4 مواضيع رياضة النهاردة والحد 4 — الموضوع «نادي النجمة» اترمى."
+    },
+    {
+      "at": "2026-12-31T19:40:25Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 30 ثانية (كود 0)."
     }
   ]
 }
