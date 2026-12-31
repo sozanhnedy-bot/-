@@ -4,7 +4,7 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T21:53:39Z
+آخر تحديث: 2026-12-31T21:59:25Z
 
 queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insufficient_sources: 31 · needs_review: 0
 اترمى لنقص مصادر: 31
@@ -32,7 +32,7 @@ queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insuff
 | NR-20261231-0008 | dropped_insufficient_sources | done | محافظة القاهرة (#9) | محافظ القاهرة يعلن التصديق على «شارع الفن 2» بجوار سور مجرى العيون وإح | — | — | أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «شارع ال |
 | NR-20261231-0009 | dropped_insufficient_sources | done | تردد قناه ام بي سي مصر كوميدي (#3) | تردد قناه ام بي سي مصر كوميدي | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 122 كلمة وأقل من الحد 25 |
 | NR-20261231-0010 | dropped_insufficient_sources | done | صحيفة سبق الإلكترونية (#7) | صحيفة سبق الإلكترونية | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
-| NR-20261231-0011 | blocked | writer | — | ترامب يدرس خيارات التعامل مع طهران وسط تقارير استخباراتية متباينة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0011 | blocked | publisher | — | إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة | — | — | — |
 | NR-20261231-0012 | done | done | — | تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج  | https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html | — | — |
 | NR-20261231-0013 | dropped_insufficient_sources | done | — | 3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حم | — | — | مصادر غير كافية للكتابة: النص مقتطع ولا يوفر حقائق كافية لتغطية هيكل ا |
 | NR-20261231-0014 | dropped_insufficient_sources | done | — | قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المر | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 25 |
@@ -48,7 +48,7 @@ queued: 0 · running: 0 · blocked: 5 · done: 41 · failed: 1 · dropped_insuff
 
 ## محتاج مراجعة
 
-- NR-20261231-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0011 blocked: بدون سبب مكتوب
 - NR-20261231-0019 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
