@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:45:26Z",
+  "updated_at": "2026-12-31T13:45:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12958,6 +12958,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «محمد سامي» (ترتيب 1 في google_trends_eg، ظهر 2026-12-31T13:30:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T13:45:28Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -12966,7 +12972,7 @@
       "publication": null,
       "request_id": "NR-20261231-0007",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13001,17 +13007,11 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T13:45:23Z"
+      "updated_at": "2026-12-31T13:45:28Z",
+      "started_at": "2026-12-31T13:45:28Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:34:51Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-31T10:35:02Z",
       "robot": "writer",
@@ -14362,6 +14362,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 20 ثانية (كود 0)."
+    },
+    {
+      "at": "2026-12-31T13:45:28Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0007 (المرحلة writer).",
+      "request_id": "NR-20261231-0007"
     }
   ]
 }
