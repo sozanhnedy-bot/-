@@ -4,10 +4,10 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T11:33:30Z
+آخر تحديث: 2026-12-31T11:54:41Z
 
-queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insufficient_sources: 20 · needs_review: 0
-اترمى لنقص مصادر: 20
+queued: 0 · running: 0 · blocked: 0 · done: 37 · failed: 1 · dropped_insufficient_sources: 21 · needs_review: 0
+اترمى لنقص مصادر: 21
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 59 · منشورة: 38
 
@@ -42,7 +42,7 @@ queued: 0 · running: 0 · blocked: 0 · done: 38 · failed: 1 · dropped_insuff
 | NR-20261230-0017 | done | done | ليلة رأس السنة (#1) | استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا و | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_867.html | — | — |
 | NR-20261230-0018 | dropped_insufficient_sources | done | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 25 |
 | NR-20261231-0001 | done | done | aston villa vs liverpool f.c. standings (#2) | ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذه | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html | — | — |
-| NR-20261231-0002 | done | done | برج العقرب 2027 (#6) | توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html | — | — |
+| NR-20261231-0002 | dropped_insufficient_sources | done | برج العقرب 2027 (#6) | توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html | — | قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة. |
 | NR-20261231-0003 | dropped_insufficient_sources | done | عمرو سعد (#10) | عمرو سعد | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ع |
 | NR-20261231-0004 | dropped_insufficient_sources | done | قرارات مجلس الوزراء اليوم (#2) | قرارات مجلس الوزراء اليوم | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 

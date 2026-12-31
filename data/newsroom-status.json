@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:33:30Z",
+  "generated_at": "2026-12-31T11:54:41Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 8 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 38,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 20,
+  "dropped_insufficient_sources": 21,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 0,
-    "done": 38,
+    "done": 37,
     "failed": 1,
-    "dropped_insufficient_sources": 20,
+    "dropped_insufficient_sources": 21,
     "needs_review": 0
   },
   "items": [
@@ -1018,7 +1018,7 @@
     },
     {
       "request_id": "NR-20261231-0002",
-      "state": "done",
+      "state": "dropped_insufficient_sources",
       "stage": "done",
       "title": "توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة",
       "trend": {
@@ -1032,7 +1032,7 @@
       "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة."
     },
     {
       "request_id": "NR-20261231-0003",
