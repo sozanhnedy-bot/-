@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T08:59:42Z",
+  "updated_at": "2026-12-31T09:01:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11643,8 +11643,8 @@
     {
       "request_id": "NR-20261231-0002",
       "created_at": "2026-12-31T02:35:35Z",
-      "updated_at": "2026-12-31T03:06:40Z",
-      "state": "blocked",
+      "updated_at": "2026-12-31T09:01:32Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -11730,9 +11730,15 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-31T09:01:32Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "started_at": "2026-12-31T03:06:34Z",
+      "started_at": "2026-12-31T09:01:32Z",
       "gates": {
         "other": 3
       },
@@ -13168,6 +13174,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T09:01:32Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
+      "request_id": "NR-20261231-0002"
     }
   ]
 }
