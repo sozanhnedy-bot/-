@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T01:46:31Z",
+  "generated_at": "2026-12-31T02:27:46Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261230-0014 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261230-0016 blocked: المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · 5 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261230-0009 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261230-0014 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261230-0016 blocked: المقال 403 كلمة وأقل من الحد 450، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · 5 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2026-12-30T23:45:31+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 14,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 4,
+    "blocked": 5,
     "done": 35,
     "failed": 1,
     "dropped_insufficient_sources": 14,
@@ -820,7 +820,7 @@
     },
     {
       "request_id": "NR-20261230-0009",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "مباحثات حكومية لمتابعة مشروعات قطاع الكهرباء وزيادة الطاقات المتجددة",
       "trend": {
@@ -834,7 +834,7 @@
       "url": null,
       "image_ours": true,
       "image_gate_ok": null,
-      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
+      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20261230-0010",
