@@ -280,6 +280,26 @@ def is_major(url: str) -> bool:
     return any(host == major or host.endswith("." + major) for major in MAJOR_HOSTS)
 
 
+# مواضيع بتتكرر كل يوم ومش أخبار (قرار ٣١ ديسمبر): الأبراج، الفيديوهات، البث المباشر،
+# نتائج المباريات لحظية، أسعار العملات. الحادثة: بند «توقعات الأبراج 2027» نزل منشور
+# لأن مادته طويلة والرادار بقى يرتّب بحجم المادة.
+NOT_NEWS_WORDS = (
+    "برج", "أبراج", "ابراج", "حظك اليوم", "توقعات الأبراج", "الابراج", "الأبراج",
+    "فيديو", "مشاهدة", "بث مباشر", "نتائج مباريات", "لحظة بلحظة", "أسعار العملات",
+    "اسعار العملات", "سعر الدولار اليوم", "حظك",
+)
+NOT_NEWS_NORMALIZED = tuple(common.normalize_ar(word) for word in NOT_NEWS_WORDS)
+
+
+def not_news(text: str) -> str | None:
+    """بيرجّع الكلمة اللي خلّت الموضوع مش خبر، أو None."""
+    plain = common.normalize_ar(str(text or ""))
+    for word in NOT_NEWS_NORMALIZED:
+        if word and word in plain:
+            return word
+    return None
+
+
 def sensitive(text: str) -> bool:
     plain = common.normalize_ar(text)
     return any(common.normalize_ar(word) in plain for word in SENSITIVE_WORDS)
@@ -514,6 +534,13 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
         if sensitive(trend["title"]) and len(major) < 2:
             print(f"[radar] ترند حسّاس بدون مصدرين كبار: {trend['title']}", flush=True)
             continue
+        not_news_word = not_news(trend["title"]) or not_news(
+            " ".join(str(source.get("summary") or "") for source in sources))
+        if not_news_word:
+            print(f"[radar] مش خبر («{not_news_word}») — اتخطّى: {trend['title'][:60]}", flush=True)
+            common.log_run(queue, "radar", "skipped_not_news",
+                           f"موضوع مش خبر («{not_news_word}») اتخطّى: {trend['title']}")
+            continue
         preview = match_preview(trend["title"], *[source.get("summary") for source in sources])
         if preview:
             print(f"[radar] معاينة مباراة («{preview}») — مش بتتحوّل لمقال: {trend['title']}",
@@ -616,6 +643,14 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
     now = common.now_utc()
     seen = known_urls(queue)
     entries = [entry for entry in entries if entry["url"] not in seen]
+    kept_entries = []
+    for entry in entries:
+        blocked = not_news(str(entry.get("title") or "")) or not_news(str(entry.get("summary") or ""))
+        if blocked:
+            print(f"[radar] مش خبر («{blocked}») — اتخطّى: {entry['title'][:60]}", flush=True)
+            continue
+        kept_entries.append(entry)
+    entries = kept_entries
     stories = cluster(entries)
     if not stories:
         return None
