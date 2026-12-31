@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:06:46Z",
+  "updated_at": "2026-12-31T14:07:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13040,7 +13040,9 @@
     },
     {
       "article": null,
-      "attempts": {},
+      "attempts": {
+        "writer": 1
+      },
       "created_at": "2026-12-31T14:06:41Z",
       "events": [
         {
@@ -13054,15 +13056,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T14:07:05Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «بوابة الشروق» (تشابه 14%) بعد 3 جولات تصحيح: «أكد محافظ القاهرة أن الدولة تعمل بتنسيق مشترك بين عدة قطاعات لتطوير واجهات المدن». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «بوابة الشروق» (تشابه 14%) بعد 3 جولات تصحيح: «أكد محافظ القاهرة أن الدولة تعمل بتنسيق مشترك بين عدة قطاعات لتطوير واجهات المدن». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": "2026-12-31T14:07:35Z",
       "publication": null,
       "request_id": "NR-20261231-0008",
       "stage": "writer",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13103,39 +13111,19 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T14:06:46Z",
-      "started_at": "2026-12-31T14:06:46Z"
+      "updated_at": "2026-12-31T14:07:05Z",
+      "started_at": "2026-12-31T14:06:48Z",
+      "gates": {
+        "similarity": 1
+      },
+      "rejection": {
+        "robot": "writer",
+        "signature": "الكاتب لسه قريب من صياغه بوابه الشروق تشابه # بعد # جولات تصحيح اكد محافظ القاهره ان الدول",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:36:47Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20261230-0017 في 35 ثانية (كود 0).",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:36:49Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20261230-0017 (المرحلة illustrator).",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:36:57Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20261230-0017 في 6 ثانية (كود 0).",
-      "request_id": "NR-20261230-0017"
-    },
-    {
-      "at": "2026-12-31T10:36:59Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261230-0017 (المرحلة editor).",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T10:37:01Z",
       "robot": "editor",
@@ -14453,6 +14441,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0008 (المرحلة writer).",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:06:54Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:06:59Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:07:02Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — بوابة الشروق 14%، اليوم السابع 17%",
+      "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:07:05Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0008 في 16 ثانية (كود 1).",
       "request_id": "NR-20261231-0008"
     }
   ]
