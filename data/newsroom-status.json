@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T03:34:37Z",
+  "generated_at": "2026-12-31T04:29:14Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261230-0016 blocked: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261231-0001 blocked: التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer،  · NR-20261231-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 5 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2026-12-31T02:38:58Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الدفع فشل بعد ٦ محاولات (newsroom: writer خلّص NR-20261231-0002): الشغ",
+  "attention_reason_ar": "NR-20261230-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261230-0016 blocked: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر · NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren · NR-20261231-0001 blocked: التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer،  · NR-20261231-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 5 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2026-12-31T02:38:58Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الدفع فشل بعد ٦ محاولات (newsroom: writer خلّص NR-20261231-0002): الشغ",
   "last_publication": {
     "published_at": "2026-12-30T23:45:31+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 14,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 7,
+    "blocked": 6,
     "done": 35,
     "failed": 1,
     "dropped_insufficient_sources": 14,
@@ -924,7 +924,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20261230-0015",
@@ -964,7 +964,7 @@
     },
     {
       "request_id": "NR-20261230-0017",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "ليلة رأس السنة",
       "trend": {
@@ -978,7 +978,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     },
     {
       "request_id": "NR-20261230-0018",

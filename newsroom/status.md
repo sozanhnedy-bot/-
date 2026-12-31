@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-30T23:45+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
-تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 35 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T03:34:37Z
+آخر تحديث: 2026-12-31T04:29:14Z
 
-queued: 0 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
+queued: 1 · running: 0 · blocked: 6 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
 اترمى لنقص مصادر: 14
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 57 · منشورة: 35
@@ -38,18 +38,18 @@ queued: 0 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insuff
 | NR-20261230-0011 | done | done | 7 يناير (#2) | تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر لعام 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html | — | — |
 | NR-20261230-0012 | dropped_insufficient_sources | done | النيابة العامة (#4) | النيابة العامة | — | — | مصادر غير كافية للكتابة: المصادر لا تحتوي على معلومات كافية لكتابة تقر |
 | NR-20261230-0013 | done | done | مصطفى مدبولي (#1) | الحكومة تعلن تفاصيل البرنامج الوطني للتحول الاقتصادي لتحسين دخل المواط | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html | — | — |
-| NR-20261230-0014 | blocked | writer | نقابة الموسيقيين (#2) | نقابة الموسيقيين | — | — | عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error':  |
+| NR-20261230-0014 | blocked | writer | نقابة الموسيقيين (#2) | نقابة الموسيقيين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261230-0015 | dropped_insufficient_sources | done | عمرو قلاوة (#1) | عمرو قلاوة | — | — | قرار المشغّل (٣٠ ديسمبر): الخبر رفيع — مصدرين ومادة مش كافية. جرّب ٥ م |
 | NR-20261230-0016 | blocked | writer | دندي يونايتد ضد سيلتك (#2) | دندي يونايتد ضد سيلتك | — | — | المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات ف |
-| NR-20261230-0017 | blocked | writer | ليلة رأس السنة (#1) | ليلة رأس السنة | — | — | المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات ف |
+| NR-20261230-0017 | queued | writer | ليلة رأس السنة (#1) | ليلة رأس السنة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261230-0018 | blocked | writer | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error':  |
 | NR-20261231-0001 | blocked | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد  |
 | NR-20261231-0002 | blocked | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
+- NR-20261230-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261230-0016 blocked: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر
-- NR-20261230-0017 blocked: المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر
 - NR-20261230-0018 blocked: عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your curren
 - NR-20261231-0001 blocked: التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، 
 - NR-20261231-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
