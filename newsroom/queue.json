@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:45:30Z",
+  "updated_at": "2026-12-31T15:45:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13980,13 +13980,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T13:45:39Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — المصري اليوم 79%، المصري اليوم 84%",
-      "request_id": "NR-20261231-0007"
-    },
-    {
       "at": "2026-12-31T13:45:41Z",
       "robot": "writer",
       "status": "step_failed",
@@ -15314,6 +15307,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0015 في 28 ثانية (كود 1).",
       "request_id": "NR-20261231-0015"
+    },
+    {
+      "at": "2026-12-31T15:45:34Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
