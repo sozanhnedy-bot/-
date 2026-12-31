@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-30T23:45+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
-تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 9 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 35 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T06:35:09Z
+آخر تحديث: 2026-12-31T06:51:27Z
 
-queued: 1 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
+queued: 0 · running: 0 · blocked: 8 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
 اترمى لنقص مصادر: 14
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 58 · منشورة: 35
@@ -44,14 +44,14 @@ queued: 1 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insuff
 | NR-20261230-0018 | blocked | writer | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0001 | blocked | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد  |
 | NR-20261231-0002 | blocked | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0003 | queued | writer | عمرو سعد (#10) | عمرو سعد | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0003 | blocked | writer | عمرو سعد (#10) | عمرو سعد | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
-- NR-20261230-0016 blocked: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مر
 - NR-20261230-0017 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261230-0018 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20261231-0001 blocked: التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، 
 - NR-20261231-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20261231-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 5 خبر منشور بغير صورة من إنتاجنا.
 - جولة فاشلة 2026-12-31T02:38:58Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الدفع فشل بعد ٦ محاولات (newsroom: writer خلّص NR-20261231-0002): الشغ
