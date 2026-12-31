@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:27:47Z",
+  "updated_at": "2026-12-31T09:34:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -10723,6 +10723,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر فيديو 14 عاماً)، «الحقائق» و«الخلفية» (تكرار وقف أصالة وجنات بالنقابة)، «الحقائق» و«الخلفية» (تكرار تاريخ وفاة محمد منير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2026-12-31T09:34:24Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -10741,8 +10747,8 @@
       },
       "request_id": "NR-20261230-0014",
       "stage": "writer",
-      "started_at": "2026-12-31T08:57:02Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T09:34:24Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -10777,7 +10783,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T08:57:37Z"
+      "updated_at": "2026-12-31T09:34:24Z"
     },
     {
       "request_id": "NR-20261230-0015",
@@ -12037,12 +12043,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T04:29:19Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T04:31:13Z",
       "robot": "coordinator",
@@ -13346,6 +13346,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T09:34:24Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0014 (المرحلة writer).",
+      "request_id": "NR-20261230-0014"
     }
   ]
 }
