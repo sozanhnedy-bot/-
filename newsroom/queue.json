@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:44:42Z",
+  "updated_at": "2026-12-31T17:44:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14347,6 +14347,7 @@
         "word_count": 395
       },
       "attempts": {},
+      "claim": null,
       "created_at": "2026-12-31T17:44:04Z",
       "events": [
         {
@@ -14369,42 +14370,43 @@
         },
         {
           "at": "2026-12-31T17:44:30Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T17:44:36Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T17:44:39Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T17:44:42Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T17:44:42Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
+      "handoff_at": "2026-12-31T17:44:42Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "عقوبات صارمة من رابطة الأندية المصرية بعد ختام منافسات الجولة الثالثة عشرة",
-        "generated_at": "2026-12-31T17:44:36Z"
+        "generated_at": "2026-12-31T17:44:36Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -14454,18 +14456,10 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T17:44:42Z",
-      "handoff_at": "2026-12-31T17:44:42Z",
-      "claim": null
+      "updated_at": "2026-12-31T17:44:42Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:44:21Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الزمالك» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T14:44:21Z",
       "robot": "radar",
@@ -15790,6 +15784,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "15 كلمة مش في القاموس ولا في المصادر (مسموحة): الانضباطية، مشجعي، مرتديا، حصولهم، وتلخصت، لائقة",
+      "request_id": "NR-20261231-0018"
+    },
+    {
+      "at": "2026-12-31T17:44:44Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261231-0018 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0018"
     }
   ]
