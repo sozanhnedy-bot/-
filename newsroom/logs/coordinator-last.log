@@ -1,19 +1,22 @@
 [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
-[coordinator] آخر نشر قبل 0.7 ساعة والحد 1، فمفيش طلب جديد
-[main 8189899] newsroom: تحديث الطابور بعد الجولة
+[coordinator] آخر نشر قبل 0.4 ساعة والحد 1، فمفيش طلب جديد
+[main 88f8e33] newsroom: تحديث الطابور بعد الجولة
  2 files changed, 2 insertions(+), 2 deletions(-)
 Unstaged changes after reset:
+D	_stage/feeds-report.json
+M	_stage/payload_feeds.json
+D	_stage/payload_qdepth.json
+M	data/news_sources.json
 M	data/newsroom-status.json
 M	newsroom/logs/coordinator-last.log
 M	newsroom/queue.json
 M	newsroom/status.md
-[main 463652e] newsroom: تحديث الطابور بعد الجولة
+[main 2b3d3db] newsroom: تحديث الطابور بعد الجولة
  3 files changed, 3 insertions(+), 3 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   6d6ebf0..463652e  HEAD -> main
+   6489f45..2b3d3db  HEAD -> main
 [git] pushed after merge (attempt 1): newsroom: تحديث الطابور بعد الجولة
-الطابور: 59 شغلانة · done: 37 · failed: 1 · dropped_insufficient_sources: 21
-NR-20261230-0011 · done · done · تفاصيل مواعيد العمل الرسمية للبنوك والإجازات الرسمية في مصر  https://ain-alkhabar-news.blogspot.com/2026/12/2027_01970225887.html
+الطابور: 60 شغلانة · done: 38 · failed: 1 · dropped_insufficient_sources: 21
 NR-20261230-0012 · dropped_insufficient_sources · done ·  مصادر غير كافية للكتابة: المصادر لا تحتوي على معلومات كافية لكتابة تقرير خبري طويل يلتزم بالحد الأدنى المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص.
 NR-20261230-0013 · done · done · الحكومة تعلن تفاصيل البرنامج الوطني للتحول الاقتصادي لتحسين  https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
 NR-20261230-0014 · dropped_insufficient_sources · done ·  أُغلق بعد محاولتين على بوابة «length»: المقال 246 كلمة وأقل من الحد 250، فرجع للكاتب.
@@ -25,9 +28,10 @@ NR-20261231-0001 · done · done · ليفربول يقلب الطاولة عل�
 NR-20261231-0002 · dropped_insufficient_sources · done · توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والت https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html
 NR-20261231-0003 · dropped_insufficient_sources · done ·  أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «عكاظ» (تشابه 55%) بعد 3 جولات تصحيح: «كشف الفنان المصري عمرو سعد عن ملامح الشخصية التي يجسدها في مسلسل «تمكين»، المقرر». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
 NR-20261231-0004 · dropped_insufficient_sources · done ·  أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 42%) بعد 3 جولات تصحيح: «وناقش الاجتماع الحكومي تفاصيل إنشاء سبع مناطق حرة عامة جديدة تشمل العلمين الجديد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
+NR-20261231-0005 · done · done · الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تع https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html
 [coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار
-[coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة.
-[main dda1bbd] newsroom: طلب جولة جديدة
- 1 file changed, 7 insertions(+), 7 deletions(-)
+[coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 28 دقيقة.
+[main a5ce38f] newsroom: طلب جولة جديدة
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
