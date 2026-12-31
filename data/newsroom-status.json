@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-31T12:16:40Z",
+  "generated_at": "2026-12-31T12:37:03Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 8 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 9 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2026-12-31T13:33:23+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html",
-    "request_id": "NR-20261231-0002",
-    "title": "توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة"
+    "published_at": "2026-12-31T14:36:57+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
+    "request_id": "NR-20261231-0005",
+    "title": "الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديدة للجان المختصة"
   },
   "images_ours": 30,
-  "published_total": 38,
+  "published_total": 39,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 21,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 0,
-    "done": 37,
+    "done": 38,
     "failed": 1,
     "dropped_insufficient_sources": 21,
     "needs_review": 0
@@ -1069,6 +1069,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 42%) بعد 3 جولات تصحيح: «وناقش الاجتماع الحكومي تفاصيل إنشاء سبع مناطق حرة عامة جديدة تشمل العلمين الجديد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+    },
+    {
+      "request_id": "NR-20261231-0005",
+      "state": "done",
+      "stage": "done",
+      "title": "الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديدة للجان المختصة",
+      "trend": {
+        "appeared_at": "2026-12-31T12:10:00Z",
+        "geo": "EG",
+        "rank": 3,
+        "source": "google_trends_eg",
+        "title": "قانون التصالح",
+        "traffic": "200+"
+      },
+      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
