@@ -1,21 +1,20 @@
 آخر نشر: 2026-12-30T23:45+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
-تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
 صور من إنتاجنا: 30 من 35 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T06:30:23Z
+آخر تحديث: 2026-12-31T06:30:45Z
 
-queued: 0 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
+queued: 1 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
 اترمى لنقص مصادر: 14
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 57 · منشورة: 35
+إجمالي الشغلانات: 58 · منشورة: 35
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261229-0002 | dropped_insufficient_sources | done | تكافل الراجحي (#1) | تكافل الراجحي | — | — | مصادر غير كافية للكتابة: المحتوى المتاح قصير ولا يكفي لبناء تقرير بالح |
 | NR-20261229-0003 | done | done | 31 ديسمبر (#1) | إجازة رسمية لثلاثة أيام للموظفين والطلاب في مطلع العام الجديد 2027 | https://ain-alkhabar-news.blogspot.com/2026/12/2027_0210847081.html | مقبولة | — |
 | NR-20261229-0004 | done | done | نشأت الديهي (#2) | زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html | مقبولة | — |
 | NR-20261229-0005 | dropped_insufficient_sources | done | طلائع الجيش ضد سيراميكا كليوباترا (#1) | مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري | — | — | قرار (٣٠ ديسمبر): معاينة مباراة — فئة مستبعدة بالتصميم (موعد/قناة/تشكي |
@@ -45,6 +44,7 @@ queued: 0 · running: 0 · blocked: 7 · done: 35 · failed: 1 · dropped_insuff
 | NR-20261230-0018 | blocked | writer | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20261231-0001 | blocked | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد  |
 | NR-20261231-0002 | blocked | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0003 | queued | writer | عمرو سعد (#10) | عمرو سعد | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
