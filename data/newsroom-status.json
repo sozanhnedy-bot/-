@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:13:17Z",
+  "generated_at": "2026-12-31T14:41:16Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 9 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 39,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 23,
+  "dropped_insufficient_sources": 24,
   "counts": {
     "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 38,
     "failed": 1,
-    "dropped_insufficient_sources": 23,
+    "dropped_insufficient_sources": 24,
     "needs_review": 0
   },
   "items": [
@@ -1126,9 +1126,9 @@
     },
     {
       "request_id": "NR-20261231-0008",
-      "state": "queued",
-      "stage": "writer",
-      "title": "محافظة القاهرة تعلن التصديق الرئاسي على تدشين «شارع الفن 2» بجوار سور مجرى العيون",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
+      "title": "محافظ القاهرة يعلن التصديق على «شارع الفن 2» بجوار سور مجرى العيون وإحياء ليالي رمضان",
       "trend": {
         "appeared_at": "2026-12-31T11:20:00Z",
         "geo": "EG",
@@ -1140,7 +1140,25 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار رقم مليون شجرة بالمرحلة الأولى) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «شارع الفن 2»، فرجع للكاتب."
+    },
+    {
+      "request_id": "NR-20261231-0009",
+      "state": "queued",
+      "stage": "writer",
+      "title": "تردد قناه ام بي سي مصر كوميدي",
+      "trend": {
+        "title": "تردد قناه ام بي سي مصر كوميدي",
+        "rank": 3,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "100+",
+        "appeared_at": "2026-12-31T13:00:00Z"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «www.hiamag.com» (تشابه 25%) بعد 3 جولات تصحيح: «وتفتتح المحطة عروضها بأمسية «مصر بتضحك» في السادسة والنصف مساءً، بمشاركة مجموعة ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
