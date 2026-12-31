@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:52:16Z",
+  "updated_at": "2026-12-31T10:52:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12122,6 +12122,12 @@
           "reason_ar": "الكاتب سلّم مقال «توجهات الأبراج الفلكية للاستقرار المالي والتطور المهني في عام 2027» (240 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T10:52:18Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -12144,8 +12150,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0002",
       "stage": "illustrator",
-      "started_at": "2026-12-31T10:52:03Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:52:18Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12180,7 +12186,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:52:13Z"
+      "updated_at": "2026-12-31T10:52:18Z"
     },
     {
       "article": null,
@@ -12552,13 +12558,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:36:45Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0003"
-    },
     {
       "at": "2026-12-31T09:36:54Z",
       "robot": "writer",
@@ -13931,6 +13930,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261231-0002 في 13 ثانية (كود 0).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:52:18Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261231-0002 (المرحلة illustrator).",
       "request_id": "NR-20261231-0002"
     }
   ]
