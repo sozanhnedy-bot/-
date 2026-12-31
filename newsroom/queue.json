@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:41:02Z",
+  "updated_at": "2026-12-31T10:43:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12074,6 +12074,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "طول المقال 242 كلمة وأقل من 250، فرجع للكاتب. (محاولة 6: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2026-12-31T10:43:41Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -12097,8 +12103,8 @@
       },
       "request_id": "NR-20261231-0002",
       "stage": "writer",
-      "started_at": "2026-12-31T10:40:08Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:43:41Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12133,7 +12139,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:40:08Z"
+      "updated_at": "2026-12-31T10:43:41Z"
     },
     {
       "article": null,
@@ -12455,13 +12461,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:02:49Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0004"
-    },
     {
       "at": "2026-12-31T09:02:49Z",
       "robot": "writer",
@@ -13836,6 +13835,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T10:43:41Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
+      "request_id": "NR-20261231-0002"
     }
   ]
 }
