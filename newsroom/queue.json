@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:36:12Z",
+  "updated_at": "2026-12-31T12:36:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12717,13 +12717,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:28:34Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261230-0009"
-    },
-    {
       "at": "2026-12-31T10:28:43Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -14091,6 +14084,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20261231-0005: الرادار طلب خبرًا من ترند «قانون التصالح» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T12:10:00Z) من 3 مصادر.",
       "request_id": "NR-20261231-0005"
+    },
+    {
+      "at": "2026-12-31T12:36:15Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 5 ثانية (كود 0)."
     }
   ]
 }
