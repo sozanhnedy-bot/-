@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:51:34Z",
+  "updated_at": "2026-12-31T14:51:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13706,6 +13706,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T14:51:37Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13714,7 +13720,7 @@
       "publication": null,
       "request_id": "NR-20261231-0013",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13739,8 +13745,8 @@
         ],
         "title": "3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»"
       },
-      "updated_at": "2026-12-31T14:49:38Z",
-      "started_at": "2026-12-31T14:49:24Z",
+      "updated_at": "2026-12-31T14:51:37Z",
+      "started_at": "2026-12-31T14:51:37Z",
       "gates": {
         "other": 1
       },
@@ -13820,12 +13826,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T12:47:09Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T12:53:46Z",
       "robot": "radar",
@@ -15144,6 +15144,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0012 في 9 ثانية (كود 1).",
       "request_id": "NR-20261231-0012"
+    },
+    {
+      "at": "2026-12-31T14:51:37Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0013 (المرحلة writer).",
+      "request_id": "NR-20261231-0013"
     }
   ]
 }
