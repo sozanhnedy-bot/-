@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T03:06:32Z",
+  "updated_at": "2026-12-31T03:06:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11477,14 +11477,14 @@
     {
       "request_id": "NR-20261231-0002",
       "created_at": "2026-12-31T02:35:35Z",
-      "updated_at": "2026-12-31T03:06:32Z",
-      "state": "running",
+      "updated_at": "2026-12-31T03:06:40Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2026-12-31T02:55:37Z",
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2026-12-31T09:06:40Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "برج العقرب 2027",
         "primary_url": "https://www.youm7.com/story/2026/12/30/%D8%A7%D9%84%D9%85%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%81%D9%89-2027-%D8%A3%D8%A8%D8%B1%D8%A7%D8%AC-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%88%D8%A3%D8%AE%D8%B1%D9%89-%D8%A3%D9%85%D8%A7%D9%85/7673607",
@@ -11558,16 +11558,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T03:06:40Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
-      "started_at": "2026-12-31T03:06:32Z",
+      "started_at": "2026-12-31T03:06:34Z",
       "gates": {
-        "other": 2
+        "other": 3
       },
       "rejection": {
         "robot": "writer",
         "signature": "حصه الموديل خلصت ratelimiterror error code # error code # message you exceeded your curren",
-        "count": 1
+        "count": 2
       }
     }
   ],
@@ -11691,6 +11697,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0002 (المرحلة writer).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T03:06:40Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0002 في 6 ثانية (كود 1).",
       "request_id": "NR-20261231-0002"
     }
   ]
