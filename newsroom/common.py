@@ -615,6 +615,29 @@ class Fatal(RobotError):
 ROBOT_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_ROBOT_TIMEOUT_SECONDS") or 1500)
 
 
+# حصة الموديل: مش فشل بند. RateLimitError كان بيتعامل كعطل عادي، فالبند بياخد محاولة
+# وإعادة على مقياس دقايق في وش حصة مقاسة بالساعات (٣٠ ديسمبر: بند وصل attempts.writer=11).
+RATE_LIMIT_COOLDOWN_SECONDS = 3600
+RATE_LIMIT_MARKERS = ("ratelimit", "rate limit", "429", "quota", "exceeded your")
+
+
+class RateLimit(RobotError):
+    """الحصة اليومية للموديل خلصت: البند يستنى ساعة، ومحاولاته ما تتحسبش."""
+
+    def __init__(self, message: str = ""):
+        super().__init__(message or "حصة الموديل خلصت — البند بيستنى من غير ما يتحسب عليه محاولة.")
+        self.retryable = True
+        self.target_stage = None
+
+
+def is_rate_limit(exc: BaseException) -> bool:
+    """هل الاستثناء ده حصة موديل (429/rate limit) مش عطل في الشغلانة؟"""
+    if isinstance(exc, RateLimit):
+        return True
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(marker in text for marker in RATE_LIMIT_MARKERS)
+
+
 def run_robot(robot: str, request_id: str | None = None) -> int:
     """يشغّل روبوتًا في عملية مستقلة، ويُرجع كود الخروج.
 
@@ -1166,12 +1189,17 @@ def ai_client():
 
 def ai_text(client, model: str, system: str, prompt: str, *, temperature: float = 0.4,
             max_tokens: int = 4096) -> str:
-    response = client.chat.completions.create(
-        model=model,
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-        temperature=temperature,
-        max_tokens=max_tokens,
-    )
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+    except Exception as exc:  # noqa: BLE001 - الحصة بتتميّز عن العطل هنا
+        if is_rate_limit(exc):
+            raise RateLimit(f"حصة الموديل خلصت ({type(exc).__name__}): {str(exc)[:160]}")
+        raise
     choices = getattr(response, "choices", None) or []
     message = getattr(choices[0], "message", None) if choices else None
     return str(getattr(message, "content", "") or "")
@@ -1340,6 +1368,21 @@ def robot_main(robot: str, handler) -> int:
         print(f"::error::{exc.reason_ar}", flush=True)
         return 1
     except Exception as exc:  # noqa: BLE001 - أي عطل غير متوقع لازم يتسجّل
+        if is_rate_limit(exc):
+            # حصة الموديل: مفيش استهلاك من محاولات البند، وكوولداون ساعة على الأقل.
+            wait = RATE_LIMIT_COOLDOWN_SECONDS
+            reason = (f"حصة الموديل خلصت ({type(exc).__name__}): البند بيستنى {wait // 60} "
+                      "دقيقة من غير ما تتحسب عليه محاولة.")
+            if item is not None:
+                item["state"] = STATE_QUEUED
+                item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+                item["last_error_ar"] = reason
+                record_event(item, robot, STATE_QUEUED, reason)
+            log_run(queue, robot, "rate_limit", reason,
+                    item.get("request_id") if item else None)
+            save_queue(queue)
+            print(f"::warning::{reason}", flush=True)
+            return 1
         reason = f"عطل غير متوقع في {robot}: {type(exc).__name__}: {str(exc)[:300]}"
         if item is not None:
             apply_failure(queue, item, robot, reason)
