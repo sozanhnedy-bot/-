@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T12:26:43Z",
+  "updated_at": "2026-12-31T12:36:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12652,28 +12652,70 @@
         }
       },
       "updated_at": "2026-12-31T10:48:06Z"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2026-12-31T12:36:12Z",
+      "events": [
+        {
+          "at": "2026-12-31T12:36:12Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «قانون التصالح» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T12:10:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20261231-0005",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2026-12-31T12:36:12Z",
+        "primary_source": "اليوم السابع",
+        "primary_url": "https://www.youm7.com/story/2026/12/31/%D8%A2%D8%AE%D8%B1-%D9%85%D9%88%D8%B9%D8%AF-%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B7%D9%84%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B5%D8%A7%D9%84%D8%AD-%D9%81%D9%89-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%D8%A9/7675077",
+        "published_at": "2026-12-31T12:10:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "اليوم السابع",
+            "published_at": "2026-12-31T12:10:00Z",
+            "summary": "آخر موعد لتقديم طلبات التصالح فى مخالفات البناء والأوراق المطلوبة",
+            "url": "https://www.youm7.com/story/2026/12/31/%D8%A2%D8%AE%D8%B1-%D9%85%D9%88%D8%B9%D8%AF-%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B7%D9%84%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B5%D8%A7%D9%84%D8%AD-%D9%81%D9%89-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%82-%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%D8%A9/7675077"
+          },
+          {
+            "name": "العين الإخبارية",
+            "published_at": "2026-12-31T12:10:00Z",
+            "summary": "قانون التصالح في مصر.. 6 تعديلات تمنح الأمل لعقارات مهددة بالإزالة",
+            "url": "https://al-ain.com/article/reconciliation-law-egypt-new-amendments"
+          },
+          {
+            "name": "بوابة أخبار اليوم الإلكترونية",
+            "published_at": "2026-12-31T12:10:00Z",
+            "summary": "النواب يحيل 13مشروع قانون من أعضاء المجلس للجان المختصة.. أبرزها التوثيق الرقمي للأطفال",
+            "url": "https://akhbarelyom.com/news/newdetails/4929860/1/%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D9%8A%D8%AD%D9%8A%D9%84-13%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D9%86-%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AC%D9%84"
+          }
+        ],
+        "title": "قانون التصالح",
+        "trend": {
+          "appeared_at": "2026-12-31T12:10:00Z",
+          "geo": "EG",
+          "rank": 3,
+          "source": "google_trends_eg",
+          "title": "قانون التصالح",
+          "traffic": "200+"
+        }
+      },
+      "updated_at": "2026-12-31T12:36:12Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:11:38Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] آخر نشر قبل 0.4 ساعة والحد 1، فمفيش طلب جديد · [main 69d90bb] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2026-12-31T10:23:47Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T10:28:18Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0009 (المرحلة writer).",
-      "request_id": "NR-20261230-0009"
-    },
     {
       "at": "2026-12-31T10:28:34Z",
       "robot": "writer",
@@ -14030,6 +14072,25 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الطابور فاضي: نستنى 600 ثانية وبعدها الرادار · [coordinator] مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة. · [main dda1bbd] newsroom: طلب جولة جديدة · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2026-12-31T12:36:09Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2026-12-31T12:36:12Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «راتب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
+    },
+    {
+      "at": "2026-12-31T12:36:12Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20261231-0005: الرادار طلب خبرًا من ترند «قانون التصالح» (ترتيب 3 في google_trends_eg، ظهر 2026-12-31T12:10:00Z) من 3 مصادر.",
+      "request_id": "NR-20261231-0005"
     }
   ]
 }
