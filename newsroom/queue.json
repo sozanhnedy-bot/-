@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T20:58:52Z",
+  "updated_at": "2026-12-31T20:58:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14726,6 +14726,7 @@
         "word_count": 292
       },
       "attempts": {},
+      "claim": null,
       "created_at": "2026-12-31T20:55:15Z",
       "events": [
         {
@@ -14748,42 +14749,43 @@
         },
         {
           "at": "2026-12-31T20:58:42Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T20:58:47Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T20:58:50Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2026-12-31T20:58:52Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2026-12-31T20:58:52Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
+      "handoff_at": "2026-12-31T20:58:52Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي",
-        "generated_at": "2026-12-31T20:58:47Z"
+        "generated_at": "2026-12-31T20:58:47Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -14833,18 +14835,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T20:58:52Z",
-      "handoff_at": "2026-12-31T20:58:52Z",
-      "claim": null
+      "updated_at": "2026-12-31T20:58:52Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T18:12:40Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «لجنة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T18:12:40Z",
       "robot": "radar",
@@ -16067,6 +16061,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "17 كلمة مش في القاموس ولا في المصادر (مسموحة): قدومه، محطته، مطروحة، خليجية، اقتصر، هزازة",
+      "request_id": "NR-20261231-0020"
+    },
+    {
+      "at": "2026-12-31T20:58:55Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20261231-0020 في 2 ثانية (كود 0).",
       "request_id": "NR-20261231-0020"
     }
   ]
