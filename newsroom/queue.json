@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:07:05Z",
+  "updated_at": "2026-12-31T14:07:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13125,13 +13125,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T10:37:01Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "17 كلمة مش في القاموس ولا في المصادر (مسموحة): عواصم، جريحا، مناصفة، النزلاء، إسكتلندا، العريقة",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-31T10:37:03Z",
       "robot": "editor",
       "status": "step_end",
@@ -14470,6 +14463,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261231-0008 في 16 ثانية (كود 1).",
       "request_id": "NR-20261231-0008"
+    },
+    {
+      "at": "2026-12-31T14:07:08Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
