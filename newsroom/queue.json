@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T02:28:07Z",
+  "updated_at": "2026-12-31T02:29:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11378,6 +11378,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limi (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T02:29:20Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -11386,7 +11392,7 @@
       "publication": null,
       "request_id": "NR-20261231-0001",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11427,8 +11433,8 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T02:28:04Z",
-      "started_at": "2026-12-31T02:27:56Z",
+      "updated_at": "2026-12-31T02:29:20Z",
+      "started_at": "2026-12-31T02:29:20Z",
       "gates": {
         "other": 1
       },
@@ -11440,13 +11446,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T21:33:03Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0017 (المرحلة writer).",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-30T21:33:11Z",
       "robot": "writer",
@@ -12784,6 +12783,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T02:29:20Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0001 (المرحلة writer).",
+      "request_id": "NR-20261231-0001"
     }
   ]
 }
