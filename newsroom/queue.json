@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:36:11Z",
+  "updated_at": "2026-12-31T09:36:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11663,6 +11663,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2026-12-31T09:36:14Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2026-12-31T09:36:14Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "gates": {
@@ -11682,9 +11694,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0001",
-      "stage": "editor",
-      "started_at": "2026-12-31T09:36:11Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2026-12-31T09:36:14Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11725,7 +11737,9 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2026-12-31T09:36:11Z"
+      "updated_at": "2026-12-31T09:36:14Z",
+      "handoff_at": "2026-12-31T09:36:14Z",
+      "claim": null
     },
     {
       "request_id": "NR-20261231-0002",
@@ -12118,12 +12132,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T06:30:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T06:30:28Z",
       "robot": "radar",
@@ -13437,6 +13445,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20261231-0001 (المرحلة editor).",
+      "request_id": "NR-20261231-0001"
+    },
+    {
+      "at": "2026-12-31T09:36:14Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "52 كلمة مش في القاموس ولا في المصادر (مسموحة): ليفربول، إسدال، تحولا، دراماتيكيا، مدافع، تايرون",
       "request_id": "NR-20261231-0001"
     }
   ]
