@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T17:41:21Z",
+  "updated_at": "2026-12-31T17:41:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14180,13 +14180,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T14:11:17Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20261231-0008"
-    },
-    {
       "at": "2026-12-31T14:11:18Z",
       "robot": "writer",
       "status": "repeated_sections",
@@ -15512,6 +15505,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20261231-0016"
+    },
+    {
+      "at": "2026-12-31T17:41:25Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0016 في 32 ثانية (كود 0).",
       "request_id": "NR-20261231-0016"
     }
   ]
