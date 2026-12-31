@@ -763,10 +763,12 @@ def run_guarded() -> int:
                   f"{type(exc).__name__}: {str(exc)[:180]}")
         print(f"[coordinator] {reason}", flush=True)
         try:
-            queue = common.load_queue()
-            common.log_run(queue, "coordinator", "failed", reason)
-            common.save_queue(queue)
-            common.git_commit(["newsroom/queue.json"], "newsroom: جولة واقعة باستثناء")
+            # (١) ما نكتبش الطابور من الصفر: بنقرا الملف الموجود ونضيف سطر الفشل عليه.
+            # لو القراءة فشلت، بنسيب الملف زي ما هو — تاريخ التشغيل أهم من السطر.
+            if common.log_failure_only(reason, "coordinator"):
+                common.git_commit(["newsroom/queue.json"], "newsroom: جولة واقعة باستثناء")
+            else:
+                print("[coordinator] الطابور مش مقروء — الفشل اتسجل في اللوج بس", flush=True)
             pushed = common.dispatch_workflow("newsroom.yml", {"delay_seconds": "300"})
             print(f"[coordinator] طلب جولة بعد الوقوع: {'تم' if pushed else 'مش ممكن'}",
                   flush=True)

@@ -310,6 +310,28 @@ def load_queue() -> dict:
     return data
 
 
+def log_failure_only(reason: str, robot: str = "coordinator") -> bool:
+    """يسجّل سطر فشل في الطابور من غير ما يكتب نسخة جديدة من الصفر.
+
+    بيقرا الملف الموجود زي ما هو، ولو القراءة فشلت أو الملف مش طابور حقيقي ما
+    بيكتبش خالص — الفشل في التسجيل أهون من مسح تاريخ التشغيل.
+    """
+    if not QUEUE_PATH.is_file():
+        return False
+    try:
+        data = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+    except ValueError:
+        return False
+    if not isinstance(data, dict) or data.get("schema_version") != QUEUE_SCHEMA_VERSION:
+        return False
+    if not isinstance(data.get("items"), list):
+        return False
+    data["updated_at"] = iso()
+    log_run(data, robot, "failed", reason)
+    _write_queue_file(data)
+    return True
+
+
 QUEUE_SCHEMA_VERSION = 1
 
 
@@ -323,6 +345,18 @@ def save_queue(queue: dict) -> None:
     """
     if not isinstance(queue, dict) or queue.get("schema_version") != QUEUE_SCHEMA_VERSION:
         raise Fatal("طابور مالوش schema_version — مش هنكتبه فوق الطابور الحقيقي.")
+    # حارس ضد الكتابة من الصفر (٣١ ديسمبر): جولة وقعت باستثناء، load_queue رجّعت
+    # طابور فاضي (الملف كان غير مقروء)، وsave_queue كتبته فوق الطابور الحقيقي —
+    # فالتاريخ كله (٢٠٠ سطر لوج) اتمسح. طابور فاضي مايكتبش فوق طابور فيه بنود.
+    if not queue.get("items") and QUEUE_PATH.is_file():
+        try:
+            existing = json.loads(QUEUE_PATH.read_text(encoding="utf-8"))
+        except ValueError:
+            existing = None
+        if isinstance(existing, dict) and existing.get("items"):
+            raise Fatal(
+                "الطابور اللي بنكتبه فاضي واللي على القرص فيه بنود — الكتابة اتلغت "
+                "بدل ما تمسح الطابور الحقيقي.")
     loaded = _QUEUE_STAMP.get(str(QUEUE_PATH))
     if loaded is not None and QUEUE_PATH.is_file():
         try:
@@ -823,7 +857,15 @@ def git_commit(paths: list[str], message: str) -> bool:
                 return True
             print(f"[git] push attempt {attempt} failed (push rejected)", flush=True)
         else:
-            print(f"[git] push attempt {attempt} failed (rebase conflict on {paths})", flush=True)
+            # تعارض rebase على ملف مولّد (queue.json): بدل ما نلف ٦ مرات ونضيّع شغل
+            # الكاتب (حصل ٣١ ديسمبر: «writer خلّص NR-20261231-0002» فشل ٦ مرات)،
+            # بنلغي الـrebase وندخل مسار الدمج: نسختنا تتطبق على origin/main بند بند.
+            print(f"[git] push attempt {attempt} failed (rebase conflict on {paths}) — "
+                  "بنحوّل لمسار الدمج", flush=True)
+            subprocess.run(["git", "rebase", "--abort"], cwd=str(ROOT), check=False)
+            if _merge_and_push(paths, message, _QUEUE_BASELINE.get(str(QUEUE_PATH)) or "",
+                               _remote_queue_updated_at()):
+                return True
         subprocess.run(["sleep", str(min(attempt * 5, 30))], cwd=str(ROOT), check=False)
     raise Fatal(
         "الدفع فشل بعد ٦ محاولات (" + message + "): الشغل مش محفوظ في الريبو، "
