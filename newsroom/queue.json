@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:33:19Z",
+  "updated_at": "2026-12-31T11:33:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12194,6 +12194,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2026-12-31T11:33:23Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html"
         }
       ],
       "gates": {
@@ -12202,7 +12208,7 @@
         "repetition": 1,
         "similarity": 1
       },
-      "handoff_at": "2026-12-31T11:33:13Z",
+      "handoff_at": null,
       "image": {
         "alt": "توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة",
         "generated_at": "2026-12-31T11:33:07Z",
@@ -12213,12 +12219,22 @@
       },
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "6612755449759359999",
+        "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2026-12-31T13:33:23+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20261231-0002",
-      "stage": "publisher",
-      "started_at": "2026-12-31T11:33:19Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T11:33:21Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12253,7 +12269,15 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T11:33:19Z"
+      "updated_at": "2026-12-31T11:33:23Z",
+      "blog_check": {
+        "checked_at": "2026-12-31T11:33:22Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.64,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "article": null,
@@ -12625,20 +12649,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T09:39:43Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 221 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20261230-0018"
-    },
-    {
-      "at": "2026-12-31T09:39:43Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261230-0018 في 30 ثانية (كود 1).",
-      "request_id": "NR-20261230-0018"
-    },
     {
       "at": "2026-12-31T09:39:45Z",
       "robot": "writer",
@@ -14003,6 +14013,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0002 (المرحلة publisher).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T11:33:21Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T11:33:23Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261231-0002 على البلوجر.",
       "request_id": "NR-20261231-0002"
     }
   ]
