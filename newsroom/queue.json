@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T09:39:43Z",
+  "updated_at": "2026-12-31T09:39:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11994,6 +11994,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T09:39:45Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -12002,7 +12008,7 @@
       "publication": null,
       "request_id": "NR-20261231-0003",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12043,8 +12049,8 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2026-12-31T09:36:57Z",
-      "started_at": "2026-12-31T09:36:35Z",
+      "updated_at": "2026-12-31T09:39:45Z",
+      "started_at": "2026-12-31T09:39:45Z",
       "gates": {
         "other": 3,
         "headings": 1,
@@ -12199,12 +12205,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T07:03:05Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 27 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2026-12-31T07:03:08Z",
       "robot": "coordinator",
@@ -13535,6 +13535,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20261230-0018 في 30 ثانية (كود 1).",
       "request_id": "NR-20261230-0018"
+    },
+    {
+      "at": "2026-12-31T09:39:45Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0003 (المرحلة writer).",
+      "request_id": "NR-20261231-0003"
     }
   ]
 }
