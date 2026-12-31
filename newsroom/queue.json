@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:11:35Z",
+  "updated_at": "2026-12-31T10:21:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -9402,12 +9402,12 @@
       "request_id": "NR-20261230-0009",
       "created_at": "2026-12-30T10:44:25Z",
       "updated_at": "2026-12-31T08:49:48Z",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "attempts": {
         "writer": 13
       },
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تخصيص أكثر من 46.5 ألف كم)، «الحقائق» و«الخلفية» (حزمة حوافز وعقود طويلة الأجل)، «الحقائق» و«اللي بعده» (الخطط المخططة للفترة 2026 و2029) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "الشركة القابضة لكهرباء مصر",
@@ -9747,12 +9747,7 @@
         "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تخصيص اكثر من # # الف كم الحقايق و الخلفيه",
         "count": 1
       },
-      "gates": {
-        "length": 3,
-        "other": 4,
-        "headings": 2,
-        "paragraphs": 1
-      }
+      "gates": {}
     },
     {
       "request_id": "NR-20261230-0010",
@@ -10731,14 +10726,10 @@
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 230 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
-      "gates": {
-        "length": 2,
-        "other": 5,
-        "headings": 1
-      },
+      "gates": {},
       "image": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 230 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -10746,9 +10737,9 @@
         "count": 1
       },
       "request_id": "NR-20261230-0014",
-      "stage": "done",
+      "stage": "writer",
       "started_at": "2026-12-31T09:34:27Z",
-      "state": "dropped_insufficient_sources",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -11031,11 +11022,11 @@
       ],
       "image": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 226 كلمة وأقل من الحد 250، فرجع للكاتب. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (length) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "publication": null,
       "request_id": "NR-20261230-0016",
-      "stage": "done",
-      "state": "dropped_insufficient_sources",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11078,9 +11069,7 @@
       },
       "updated_at": "2026-12-31T08:49:48Z",
       "started_at": "2026-12-31T03:06:17Z",
-      "gates": {
-        "length": 4
-      },
+      "gates": {},
       "rejection": {
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -11217,11 +11206,11 @@
       ],
       "image": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر الاحتفالات الإسكتلندية والاستنفار الأمني) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "publication": null,
       "request_id": "NR-20261230-0017",
-      "stage": "done",
-      "state": "dropped_insufficient_sources",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11264,11 +11253,7 @@
       },
       "updated_at": "2026-12-31T09:11:48Z",
       "started_at": "2026-12-31T08:59:15Z",
-      "gates": {
-        "length": 3,
-        "headings": 2,
-        "other": 4
-      },
+      "gates": {},
       "rejection": {
         "robot": "writer",
         "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار ذكر الاحتفالات الاسكتلنديه والاستنفا",
@@ -11474,14 +11459,7 @@
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
-      "gates": {
-        "headings": 1,
-        "length": 2,
-        "numbers": 1,
-        "other": 5,
-        "paragraphs": 1,
-        "similarity": 1
-      },
+      "gates": {},
       "image": {
         "alt": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
         "generated_at": "2026-12-30T22:52:25Z",
@@ -11491,7 +11469,7 @@
         "url": null
       },
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 222 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "publication": null,
       "rejection": {
         "count": 1,
@@ -11499,9 +11477,9 @@
         "signature": "الكاتب لسه قريب من صياغه اليوم السابع تشابه # بعد # جولات تصحيح وفي السياق ذاته اعلنت الهي"
       },
       "request_id": "NR-20261230-0018",
-      "stage": "done",
+      "stage": "writer",
       "started_at": "2026-12-31T09:39:13Z",
-      "state": "dropped_insufficient_sources",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11787,12 +11765,12 @@
       "request_id": "NR-20261231-0002",
       "created_at": "2026-12-31T02:35:35Z",
       "updated_at": "2026-12-31T09:05:24Z",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "attempts": {
         "writer": 5
       },
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار توقعات الباحثة وفاء حامد)، «الحقائق» و«اللي بعده» (تكرار تفاصيل الأبراج لعام 2027) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
       "topic": {
         "title": "برج العقرب 2027",
@@ -11900,10 +11878,7 @@
         }
       ],
       "started_at": "2026-12-31T09:05:07Z",
-      "gates": {
-        "other": 3,
-        "repetition": 2
-      },
+      "gates": {},
       "rejection": {
         "robot": "writer",
         "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار توقعات عام # ووفاء حامد الحقايق و ال",
@@ -12010,11 +11985,11 @@
       ],
       "image": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «headings»: المقال مافيهوش الأقسام الإلزامية: «الخلفية»، «ليه يهمك»، «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده.",
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "publication": null,
       "request_id": "NR-20261231-0003",
-      "stage": "done",
-      "state": "dropped_insufficient_sources",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -12057,12 +12032,7 @@
       },
       "updated_at": "2026-12-31T09:40:11Z",
       "started_at": "2026-12-31T09:39:47Z",
-      "gates": {
-        "other": 3,
-        "headings": 2,
-        "repetition": 1,
-        "paragraphs": 1
-      },
+      "gates": {},
       "rejection": {
         "robot": "writer",
         "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار ذكر اعمال عمرو سعد السابقه الحقايق و",
@@ -12155,14 +12125,10 @@
           "reason_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
         }
       ],
-      "gates": {
-        "other": 3,
-        "headings": 1,
-        "repetition": 2
-      },
+      "gates": {},
       "image": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار ذكر التاسع عشر من يناير) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "next_attempt_at": null,
+      "next_attempt_at": "2026-12-31T10:21:41Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -12170,9 +12136,9 @@
         "count": 1
       },
       "request_id": "NR-20261231-0004",
-      "stage": "done",
+      "stage": "writer",
       "started_at": "2026-12-31T09:37:02Z",
-      "state": "dropped_insufficient_sources",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,

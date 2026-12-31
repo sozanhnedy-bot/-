@@ -61,12 +61,24 @@ THIN_SOURCES_FLOOR = 250
 THIN_SOURCES_COUNT = 3
 
 
-def min_article_words(topic: dict | None = None) -> int:
-    """الحد الأدنى لطول المقال: ٢٥٠ لكل البنود (قرار نهائي ٣٠ ديسمبر).
+THIN_MATERIAL_WORDS = 900   # مادة أقل من كده = خبر رفيع
+THIN_MATERIAL_FLOOR = 200   # أرضية الخبر الرفيع
 
-    الفرق بين الرفيع والغني اتشال: التجربة ورت إن الكاتب بيسقف عند ٣٧٠–٤٠٣ مهما
-    كانت المادة، فأرضية واحدة أبسط وأصدق من استثناء بيتغيّر كل شوية.
+
+def min_article_words(topic: dict | None = None) -> int:
+    """الحد الأدنى لطول المقال: ٢٥٠، وبينزل لـ٢٠٠ لما المادة تقل (قرار ٣١ ديسمبر).
+
+    الحادثة: بنود ٢٢٦–٢٤٠ كلمة أخبار حقيقية اتقفلت على الطول في جولة واحدة، والموقع
+    محتاج كمية. البوابة تمنع الكارثة (خبر من سطرين) مش تمنع النشر.
     """
+    words = 0
+    if isinstance(topic, dict):
+        try:
+            words = int(topic.get("source_words") or 0)
+        except (TypeError, ValueError):
+            words = 0
+    if words and words < THIN_MATERIAL_WORDS:
+        return THIN_MATERIAL_FLOOR
     return MIN_WORDS
 # سقف نسبة المادة: المقال مايقلّش عن ٢٥٪ من كلمة مادة المصادر. المقاس على مقالات
 # ٢٩ ديسمبر: ٣٤٣–٥١٩ كلمة من ٥٧٧–٣٢٨٨ كلمة مادة، يعني ١٤–٦٤٪. النسبة دي بتمنع
@@ -567,6 +579,42 @@ def article_sections(html: str) -> list[dict]:
     return sections
 
 
+def ensure_section_headings(html: str) -> str:
+    """قسم من غير عنوان بياخد عنوانه من القائمة (قرار ٣١ ديسمبر).
+
+    غياب عنوان مش سبب لرمي بند: أول مجموعة فقرات من غير عنوان بتاخد أول عنوان ناقص،
+    فالمقال ينشر بهيكل مفهوم بدل ما يروح في داهية.
+    """
+    text = str(html or "")
+    missing = [heading for heading in REQUIRED_HEADINGS if heading not in text]
+    if not missing or "<p" not in text:
+        return text
+    first_h2 = text.find("<h2")
+    head = text if first_h2 == -1 else text[:first_h2]
+    if "<p" not in head:
+        return text
+    return f'<h2 dir="rtl">{missing[0]}</h2>\n' + text
+
+
+SIX_WORD_OVERLAP = 6
+
+
+def shares_six_words(first: str, second: str) -> bool:
+    """فيه ٦ كلمات متتالية متطابقة بين النصين؟ التكرار الحرفي بس (قرار ٣١ ديسمبر)."""
+    def tokens(value: str) -> list[str]:
+        clean = re.sub(r"[^\w\s\u0600-\u06FF]", " ", common.normalize_ar(str(value or "")))
+        return clean.split()
+
+    left = tokens(first)
+    right = tokens(second)
+    if len(left) < SIX_WORD_OVERLAP or len(right) < SIX_WORD_OVERLAP:
+        return False
+    grams = {tuple(left[index:index + SIX_WORD_OVERLAP])
+             for index in range(len(left) - SIX_WORD_OVERLAP + 1)}
+    return any(tuple(right[index:index + SIX_WORD_OVERLAP]) in grams
+               for index in range(len(right) - SIX_WORD_OVERLAP + 1))
+
+
 def repeated_sections(client, model: str, html: str, queue: dict,
                       item: dict) -> list[dict]:
     """أزواج أقسام بتقول نفس الكلام — نداء واحد لكل مقال.
@@ -601,6 +649,9 @@ def repeated_sections(client, model: str, html: str, queue: dict,
         if not (1 <= first <= len(sections) and 1 <= second <= len(sections)):
             continue
         if first == second:
+            continue
+        if not shares_six_words(sections[first - 1]["text"], sections[second - 1]["text"]):
+            # الموديل شاف تشابه موضوع؛ البوابة بتمسك الحرفي بس.
             continue
         repeats.append({"a": first, "b": second,
                         "why": str(entry.get("why") or "").strip()[:120],
@@ -703,7 +754,10 @@ def validate(payload: dict, topic: dict, min_headings: int | None = None) -> dic
     missing_headings = [heading for heading in REQUIRED_HEADINGS if heading not in html]
     # المقال المبني على أقسام بيسمح بقسمين مش مسنودين بحقائق يتشالوا (مش يتمطّوا)؛
     # المقال اللي بيتكتب مرة واحدة لازم يطلع بالهيكل كامل.
-    allowed_missing = 0 if min_headings is None else max(0, len(REQUIRED_HEADINGS) - min_headings)
+    # قرار ٣١ ديسمبر: المقال المبني على أقسام مايترميش عشان عنوان ناقص — العنوان
+    # بيتولّد من القسم نفسه (ensure_section_headings)، والبند اللي فيه قسم واحد
+    # بيكمل وينشر. اللي بيترمي هو النص اللي مافيهوش أي قسم خالص.
+    allowed_missing = 0 if min_headings is None else max(0, len(REQUIRED_HEADINGS) - 1)
     if len(missing_headings) > allowed_missing:
         raise common.RobotError(
             "المقال مافيهوش الأقسام الإلزامية: " + "، ".join(f"«{h}»" for h in missing_headings)
@@ -1179,7 +1233,7 @@ def write_in_sections(client, model: str, fact_sheet: dict, topic: dict, queue: 
         common.save_queue(queue)
     if not parts:
         return None
-    html = "\n".join(parts)
+    html = ensure_section_headings("\n".join(parts))
     title, labels, keywords = write_title(client, model, facts_block, topic, queue, item)
     return {
         "title": title,
@@ -1293,6 +1347,9 @@ def handler(queue: dict, item: dict | None) -> None:
     if thin or tried:
         common.save_queue(queue)
     source_words = len(block.split())
+    # الأرضية بتعرف مادة الخبر: أقل من ٩٠٠ كلمة مادة = خبر رفيع، وأرضيته ٢٠٠
+    # مش ٢٥٠ (قرار ٣١ ديسمبر).
+    topic = {**topic, "source_words": source_words}
     single_source = bool((item.get("topic") or {}).get("single_source"))
     if single_source and len(block) >= SINGLE_SOURCE_MIN_CHARS:
         common.log_run(queue, "writer", "single_source",
