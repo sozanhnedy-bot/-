@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:36:47Z",
+  "updated_at": "2026-12-31T10:36:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11289,6 +11289,12 @@
           "reason_ar": "الكاتب سلّم مقال «استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا وأوكرانيا» (355 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T10:36:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "gates": {
@@ -11301,8 +11307,8 @@
       "rejection": null,
       "request_id": "NR-20261230-0017",
       "stage": "illustrator",
-      "started_at": "2026-12-31T10:36:12Z",
-      "state": "queued",
+      "started_at": "2026-12-31T10:36:49Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11343,7 +11349,7 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2026-12-31T10:36:44Z"
+      "updated_at": "2026-12-31T10:36:49Z"
     },
     {
       "article": {
@@ -12309,13 +12315,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:57:34Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20261230-0014"
-    },
     {
       "at": "2026-12-31T08:57:37Z",
       "robot": "writer",
@@ -13691,6 +13690,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20261230-0017 في 35 ثانية (كود 0).",
+      "request_id": "NR-20261230-0017"
+    },
+    {
+      "at": "2026-12-31T10:36:49Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20261230-0017 (المرحلة illustrator).",
       "request_id": "NR-20261230-0017"
     }
   ]
