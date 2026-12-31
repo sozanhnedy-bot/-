@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T10:39:58Z",
+  "updated_at": "2026-12-31T10:40:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -12056,18 +12056,31 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2026-12-31T10:40:04Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "gates": {},
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "توقعات الأبراج لعام 2027: تطلع للاستقرار المادي ورهان على الطاقة الإيجابية في ليلة رأس السنة",
+        "generated_at": "2026-12-31T10:40:04Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20261231-0002",
-      "stage": "illustrator",
-      "started_at": "2026-12-31T10:39:58Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2026-12-31T10:39:59Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -12102,7 +12115,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T10:39:58Z"
+      "updated_at": "2026-12-31T10:40:04Z"
     },
     {
       "article": null,
@@ -12396,13 +12409,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T08:59:38Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار ذكر الاحتفالات الإسكتلندية والاستنفار الأمني) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20261230-0017"
-    },
     {
       "at": "2026-12-31T08:59:38Z",
       "robot": "writer",
@@ -13776,6 +13782,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20261231-0002 (المرحلة illustrator).",
+      "request_id": "NR-20261231-0002"
+    },
+    {
+      "at": "2026-12-31T10:40:05Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20261231-0002 في 5 ثانية (كود 0).",
       "request_id": "NR-20261231-0002"
     }
   ]
