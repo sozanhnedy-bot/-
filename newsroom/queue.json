@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:45:13Z",
+  "updated_at": "2026-12-31T17:38:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13940,6 +13940,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2026-12-31T17:38:23Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -13957,8 +13963,8 @@
       },
       "request_id": "NR-20261231-0015",
       "stage": "writer",
-      "started_at": "2026-12-31T15:48:14Z",
-      "state": "blocked",
+      "started_at": "2026-12-31T17:38:23Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13999,7 +14005,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2026-12-31T15:48:35Z"
+      "updated_at": "2026-12-31T17:38:23Z"
     },
     {
       "article": null,
@@ -14077,13 +14083,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:06:54Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0008"
-    },
     {
       "at": "2026-12-31T14:06:59Z",
       "robot": "writer",
@@ -15409,6 +15408,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T17:38:23Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0015 (المرحلة writer).",
+      "request_id": "NR-20261231-0015"
     }
   ]
 }
