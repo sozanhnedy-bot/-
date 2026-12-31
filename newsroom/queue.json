@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T16:44:36Z",
+  "updated_at": "2026-12-31T16:45:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13778,7 +13778,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
       "created_at": "2026-12-31T14:48:48Z",
       "events": [
@@ -13841,15 +13841,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2026-12-31T16:45:09Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "gates": {
-        "length": 1,
+        "length": 2,
         "other": 2
       },
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2026-12-31T16:42:51Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "count": 1,
@@ -13857,9 +13863,9 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب"
       },
       "request_id": "NR-20261231-0014",
-      "stage": "writer",
-      "started_at": "2026-12-31T16:44:36Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2026-12-31T16:44:39Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -13884,7 +13890,7 @@
         ],
         "title": "قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ"
       },
-      "updated_at": "2026-12-31T16:44:36Z"
+      "updated_at": "2026-12-31T16:45:09Z"
     },
     {
       "article": null,
@@ -14071,42 +14077,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T14:06:34Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
-      "at": "2026-12-31T14:06:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سعر» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T14:06:41Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («فيديو») اتخطّى: صحيفة سبق الإلكترونية"
-    },
-    {
-      "at": "2026-12-31T14:06:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «نوة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T14:06:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «راتب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
-    {
-      "at": "2026-12-31T14:06:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سائق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر."
-    },
     {
       "at": "2026-12-31T14:06:41Z",
       "robot": "radar",
@@ -15398,6 +15368,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20261231-0014 (المرحلة writer).",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:44:44Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4185 حرف (النهاية 4185)",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:44:50Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:45:05Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:45:09Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:45:09Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 176 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20261231-0014"
+    },
+    {
+      "at": "2026-12-31T16:45:09Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20261231-0014 في 30 ثانية (كود 1).",
       "request_id": "NR-20261231-0014"
     }
   ]
