@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:46:31Z",
+  "updated_at": "2026-12-31T14:46:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13570,6 +13570,12 @@
           "reason_ar": "الرادار طلب الخبر «تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2026-12-31T14:46:34Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -13578,7 +13584,7 @@
       "publication": null,
       "request_id": "NR-20261231-0012",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -13609,17 +13615,11 @@
         ],
         "title": "تركيا تبقي وجهة منظومة \"إس 400\" غامضة.. وتوجه طلبا لواشنطن"
       },
-      "updated_at": "2026-12-31T14:44:39Z"
+      "updated_at": "2026-12-31T14:46:34Z",
+      "started_at": "2026-12-31T14:46:34Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T10:52:27Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "25 كلمة مش في القاموس ولا في المصادر (مسموحة): طياته، اهتمامات، أكدته، يميلون، وتشييد، ثباتا",
-      "request_id": "NR-20261231-0002"
-    },
     {
       "at": "2026-12-31T10:52:27Z",
       "robot": "editor",
@@ -14939,6 +14939,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20261231-0011 في 0 ثانية (كود 1).",
       "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T14:46:34Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261231-0012 (المرحلة writer).",
+      "request_id": "NR-20261231-0012"
     }
   ]
 }
