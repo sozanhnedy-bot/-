@@ -12212,12 +12212,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T07:32:41Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
-    },
-    {
       "at": "2026-12-31T07:32:46Z",
       "robot": "radar",
       "status": "no_subject",
@@ -13552,6 +13546,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "مفيش شغل مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 46 دقيقة."
+    },
+    {
+      "at": "2026-12-31T09:50:18Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
