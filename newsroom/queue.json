@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:00:37Z",
+  "updated_at": "2026-12-31T21:00:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -14854,12 +14854,6 @@
     {
       "at": "2026-12-31T18:12:40Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («بث مباشر») اتخطّى: الاتحاد ضد التعاون"
-    },
-    {
-      "at": "2026-12-31T18:12:40Z",
-      "robot": "radar",
       "status": "source_priority",
       "reason_ar": "أولوية المصادر: «حسام عبدالمجيد» عندها 3 مصادر مقروءة، و«تيبو كورتوا» عندها 2 — الترتيب مش هو اللي اختار."
     },
@@ -16082,6 +16076,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4189 حرف (النهاية 4189)",
+      "request_id": "NR-20261231-0013"
+    },
+    {
+      "at": "2026-12-31T21:00:40Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20261231-0013 في 17 ثانية (كود 0).",
       "request_id": "NR-20261231-0013"
     }
   ]
