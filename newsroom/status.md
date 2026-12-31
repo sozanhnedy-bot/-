@@ -1,12 +1,12 @@
 آخر نشر: 2026-12-30T23:45+02:00 · https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_359.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 2
+تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 1
 صور من إنتاجنا: 30 من 35 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2026-12-31T02:50:54Z
+آخر تحديث: 2026-12-31T02:52:08Z
 
-queued: 0 · running: 2 · blocked: 5 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
+queued: 1 · running: 1 · blocked: 5 · done: 35 · failed: 1 · dropped_insufficient_sources: 14 · needs_review: 0
 اترمى لنقص مصادر: 14
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 57 · منشورة: 35
@@ -44,7 +44,7 @@ queued: 0 · running: 2 · blocked: 5 · done: 35 · failed: 1 · dropped_insuff
 | NR-20261230-0017 | blocked | writer | ليلة رأس السنة (#1) | ليلة رأس السنة | — | — | المقال 122 كلمة وأقل من الحد 380، فرجع للكاتب. — توقفت بعد 3 محاولات ف |
 | NR-20261230-0018 | blocked | writer | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error':  |
 | NR-20261231-0001 | running | writer | aston villa vs liverpool f.c. standings (#2) | aston villa vs liverpool f.c. standings | — | — | عطل غير متوقع في writer: RateLimitError: Error code: 429 - [{'error':  |
-| NR-20261231-0002 | running | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | — |
+| NR-20261231-0002 | queued | writer | برج العقرب 2027 (#6) | برج العقرب 2027 | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. |
 
 ## محتاج مراجعة
 
