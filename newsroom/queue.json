@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T21:59:10Z",
+  "updated_at": "2026-12-31T21:59:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -13575,6 +13575,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2026-12-31T21:59:12Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "gates": {
@@ -13595,8 +13601,8 @@
       "rejection": null,
       "request_id": "NR-20261231-0011",
       "stage": "editor",
-      "started_at": "2026-12-31T21:59:06Z",
-      "state": "queued",
+      "started_at": "2026-12-31T21:59:12Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -13621,7 +13627,7 @@
         ],
         "title": "مسؤولون: ترامب لم يحسم قراره بشأن ضرب إيران"
       },
-      "updated_at": "2026-12-31T21:59:09Z"
+      "updated_at": "2026-12-31T21:59:12Z"
     },
     {
       "article": {
@@ -15163,12 +15169,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T18:14:36Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (4)."
-    },
-    {
       "at": "2026-12-31T18:14:40Z",
       "robot": "radar",
       "status": "no_subject",
@@ -16417,6 +16417,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20261231-0011 في 4 ثانية (كود 0).",
+      "request_id": "NR-20261231-0011"
+    },
+    {
+      "at": "2026-12-31T21:59:12Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20261231-0011 (المرحلة editor).",
       "request_id": "NR-20261231-0011"
     }
   ]
