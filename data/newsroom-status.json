@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:41:27Z",
+  "generated_at": "2026-12-31T13:45:43Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · 9 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 39,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 21,
+  "dropped_insufficient_sources": 22,
   "counts": {
     "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 38,
     "failed": 1,
-    "dropped_insufficient_sources": 21,
+    "dropped_insufficient_sources": 22,
     "needs_review": 0
   },
   "items": [
@@ -1090,8 +1090,8 @@
     },
     {
       "request_id": "NR-20261231-0006",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "منتخب السويس بتروجيت",
       "trend": {
         "appeared_at": "2026-12-31T11:40:00Z",
@@ -1104,7 +1104,25 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «يلاكورة» (تشابه 18%) بعد 3 جولات تصحيح: «ويدخل الفريق الأحمر اللقاء وسط اهتمام كبير بجاهزية العناصر الأساسية، وتأكيدًا لم». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «يلاكورة» (تشابه 22%) بعد 3 جولات تصحيح: «كما شارك زميله أحمد سيد زيزو في المران الجماعي ليؤكد تعافيه من إصابة العضلة الخل». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+    },
+    {
+      "request_id": "NR-20261231-0007",
+      "state": "queued",
+      "stage": "writer",
+      "title": "محمد سامي",
+      "trend": {
+        "appeared_at": "2026-12-31T13:30:00Z",
+        "geo": "EG",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "title": "محمد سامي",
+        "traffic": "100+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 79%) بعد 3 جولات تصحيح: «وقال محمد سامي موضحًا ما حدث: «أنا معرفش الشخص ده، شفته مرة واحدة في فرح، جه اتص». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
