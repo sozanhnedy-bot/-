@@ -11345,13 +11345,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-30T21:25:12Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "المقال 113 كلمة والمطلوب 450 — محاولة تمديد واحدة من ورقة الحقائق.",
-      "request_id": "NR-20261230-0017"
-    },
-    {
       "at": "2026-12-30T21:25:13Z",
       "robot": "writer",
       "status": "extend_failed",
@@ -12690,6 +12683,12 @@
     },
     {
       "at": "2026-12-31T01:44:40Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T01:46:34Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
