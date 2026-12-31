@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T00:12:22Z",
+  "updated_at": "2026-12-31T00:14:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -11210,6 +11210,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2026-12-31T00:14:13Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -11230,8 +11236,8 @@
       },
       "request_id": "NR-20261230-0018",
       "stage": "writer",
-      "started_at": "2026-12-31T00:11:57Z",
-      "state": "queued",
+      "started_at": "2026-12-31T00:14:13Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -11272,7 +11278,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2026-12-31T00:12:17Z",
+      "updated_at": "2026-12-31T00:14:13Z",
       "gates": {
         "numbers": 1,
         "other": 2,
@@ -11282,13 +11288,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-30T21:19:28Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261230-0013 (المرحلة writer).",
-      "request_id": "NR-20261230-0013"
-    },
     {
       "at": "2026-12-30T21:19:41Z",
       "robot": "writer",
@@ -12634,6 +12633,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2026-12-31T00:14:13Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20261230-0018 (المرحلة writer).",
+      "request_id": "NR-20261230-0018"
     }
   ]
 }
