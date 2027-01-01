@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:43:31Z",
+  "updated_at": "2027-01-01T21:43:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21006,7 +21006,7 @@
       },
       "attempts": {
         "illustrator": 1,
-        "writer": 4
+        "writer": 5
       },
       "category": "اقتصاد",
       "created_at": "2027-01-01T17:45:28Z",
@@ -21196,6 +21196,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:43:47Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 126 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "image": {
@@ -21206,13 +21212,13 @@
         "alt": "عام على سقوط مادورو: تضخم 258% والفنزويليون لم يلمسوا التحسّن",
         "generated_at": "2027-01-01T21:35:27Z"
       },
-      "last_error_ar": "المقال 162 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-01T21:43:15Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 126 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0034",
-      "stage": "writer",
-      "started_at": "2027-01-01T21:43:31Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T21:43:35Z",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21237,14 +21243,14 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:43:31Z",
+      "updated_at": "2027-01-01T21:43:47Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 2,
         "similarity": 1,
         "paragraphs": 1,
-        "length": 1
+        "length": 2
       },
       "rejection": {
         "robot": "writer",
@@ -22407,55 +22413,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:52:32Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0031 (المرحلة publisher).",
-      "request_id": "NR-20270101-0031"
-    },
-    {
-      "at": "2027-01-01T19:52:35Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0031 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0031"
-    },
-    {
-      "at": "2027-01-01T19:52:37Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0034 (المرحلة publisher).",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T19:52:41Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0034 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T19:52:43Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0036 (المرحلة publisher).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T19:52:47Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0036 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T19:52:49Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0038 (المرحلة publisher).",
-      "request_id": "NR-20270101-0038"
-    },
     {
       "at": "2027-01-01T19:52:53Z",
       "robot": "publisher",
@@ -23708,6 +23665,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0034 (المرحلة writer).",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:40Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (19 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:40Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:46Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:47Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:47Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:47Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 125 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:43:47Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0034 في 12 ثانية (كود 1).",
       "request_id": "NR-20270101-0034"
     }
   ]
