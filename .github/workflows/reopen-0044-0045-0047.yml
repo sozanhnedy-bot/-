@@ -1,0 +1,78 @@
+name: reopen 0044 0045 0047 (no cover)
+
+# قرار ٢ يناير: إعادة فتح تلات بنود بس — من غير أي خطوة غلاف ولا فحص غلاف.
+# 0044 و0045 عندهم نص محفوظ → يرجعوا مرحلة النشر. 0047 اتقفل بفلتر الأهمية
+# ومفيش له نص → يرجع للكاتب يكتبه. الغلاف مش شرط نشر خلاص.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reopen-nocover
+  cancel-in-progress: false
+
+jobs:
+  reopen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: إعادة فتح البنود التلاتة
+        run: |
+          set -euo pipefail
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          cat > /tmp/reopen.py <<'PYOPEN'
+          import json, datetime
+          path = "newsroom/queue.json"
+          queue = json.load(open(path, encoding="utf-8"))
+          assert queue.get("schema_version") == 1, "طابور مش حقيقي"
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          # البند اللي عنده نص جاهز بيرجع للنشر، واللي مفيش له نص بيرجع للكاتب.
+          plan = {
+              "NR-20270101-0044": ("publisher", "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."),
+              "NR-20270101-0045": ("publisher", "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."),
+              "NR-20270101-0047": ("writer", "أُعيد للكاتب بأمر المشغّل: خبر مهم اتقفل بفلتر الأهمية، ويتكتب من جديد."),
+          }
+          touched = []
+          for item in queue["items"]:
+              rid = item.get("request_id")
+              if rid not in plan:
+                  continue
+              stage, note = plan[rid]
+              if stage == "publisher" and not (item.get("article") or {}).get("html"):
+                  raise SystemExit(f"{rid} مالوش نص محفوظ — مش هينفع يروح للنشر")
+              item["state"] = "queued"
+              item["stage"] = stage
+              item["attempts"] = {}
+              item["next_attempt_at"] = None
+              item["last_error_ar"] = None
+              item["rejection"] = None
+              item["cover_rounds"] = 0
+              item["updated_at"] = now
+              item["events"].append({"at": now, "robot": "operator", "state": "queued",
+                                     "reason_ar": note})
+              touched.append(f"{rid}->{stage}")
+          assert len(touched) == 3, f"متوقع ٣ بنود، اتغيّر {touched}"
+          queue["updated_at"] = now
+          with open(path, "w", encoding="utf-8") as fh:
+              json.dump(queue, fh, ensure_ascii=False, indent=2)
+              fh.write("\n")
+          print("reopened", touched)
+          PYOPEN
+          python3 /tmp/reopen.py
+          git add newsroom/queue.json
+          git commit -m "newsroom: إعادة فتح 0044 و0045 (نشر) و0047 (كاتب) بلا غلاف"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep $((a*10))
+          done
+          exit 1
