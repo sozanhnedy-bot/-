@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T22:19:47Z",
+  "generated_at": "2027-01-01T22:30:21Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0043 blocked: مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (oth",
   "last_publication": {
@@ -29,7 +29,7 @@
   "waiting_count": 0,
   "stuck_count": 1,
   "counts": {
-    "queued": 1,
+    "queued": 2,
     "running": 0,
     "blocked": 1,
     "done": 66,
@@ -38,24 +38,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0002",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "تكافل الراجحي",
-      "trend": {
-        "title": "تكافل الراجحي",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-29T07:40:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: المحتوى المتاح قصير ولا يكفي لبناء تقرير بالحد الأدنى المطلوب 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261229-0003",
       "state": "done",
@@ -1532,6 +1514,24 @@
       "stage": "writer",
       "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك",
       "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0047",
+      "state": "queued",
+      "stage": "writer",
+      "title": "عبد الفتاح السيسي",
+      "trend": {
+        "appeared_at": "2027-01-01T18:50:00Z",
+        "geo": "SA",
+        "rank": 8,
+        "source": "google_trends_sa",
+        "title": "عبد الفتاح السيسي",
+        "traffic": "500+"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
