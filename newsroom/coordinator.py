@@ -331,6 +331,7 @@ def drop_unimportant(queue: dict) -> int:
             continue
         common.drop_item(queue, item, "coordinator",
                          f"مش خبر مهم ({why}) — اترمى قبل أي نداء موديل.")
+        item["state"] = common.STATE_NOT_IMPORTANT
         common.log_run(queue, "coordinator", "not_important",
                        f"{item.get('request_id')} اترمى: {why}.", item.get("request_id"))
         dropped += 1

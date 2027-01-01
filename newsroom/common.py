@@ -36,6 +36,9 @@ STATE_DROPPED = "dropped_insufficient_sources"
 # قرار ٣١ ديسمبر: البند اللي بيتقفل على بوابة جودة مش «مصادر غير كافية». الخلط بينهم
 # خلّى تقرير اليوم يقول ٦٤٪ نقص مصادر والحقيقة إن أغلبهم تشابه وطول.
 STATE_CLOSED = "closed_quality_gate"
+# قرار ١ يناير: البند اللي بيترمي بفلتر الأهمية مش «مصادر غير كافية» — نفس الخلط
+# اللي اتصلح ٣١ ديسمبر مع بوابة الجودة. الحالة دي بتخص فلتر الأهمية بس.
+STATE_NOT_IMPORTANT = "dropped_not_important"
 # رفض متكرر بنفس السبب: البند بيخرج من السكة لحد ما حد يبص عليه، بدل ما يلف
 # في الطابور ويحرق وقت السلسلة (حصل ٢٩ ديسمبر مع NR-20261229-0005: ٣ محاولات
 # على نفس سبب الرفض بالحرف).
@@ -44,7 +47,7 @@ STATE_REVIEW = "needs_review"
 # هي اللي بتوقف السلسلة عند التسليم بدل ما الناشر ينشر من نفسه.
 STATE_HANDOFF = STATE_QUEUED  # مؤقت (٣٠ ديسمبر): التسليم نايم لحد ما البوابة تثبت على نشر حقيقي
 STATES = (STATE_QUEUED, STATE_RUNNING, STATE_BLOCKED, STATE_DONE, STATE_FAILED,
-          STATE_DROPPED, STATE_REVIEW, STATE_HANDOFF)
+          STATE_DROPPED, STATE_NOT_IMPORTANT, STATE_REVIEW, STATE_HANDOFF)
 # مالك واحد للبند في أي لحظة: الـclaim بينتهي لوحده لو العملية ماتت نص النشر،
 # والبند بيرجع للناشر بعد ٣ ساعات بدل ما يقعد معلّق للأبد.
 CLAIM_TTL_HOURS = 3
