@@ -1,0 +1,26 @@
+{
+  "batch": "batch-7",
+  "at": "20270101T044928Z",
+  "results": [
+    {
+      "post_id": "4693424042940765437",
+      "label": "أمير قطر",
+      "license": "CC BY 4.0",
+      "commons": "https://commons.wikimedia.org/wiki/File:Emir_of_Qatar_on_February_19,_2025_(cropped).jpg",
+      "title": "أمير قطر يبحث مع ترامب خفض التصعيد… ويشدّد على تجنيب شعوب المنطقة تداعيات التصعيد العسكري",
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html",
+      "backup": "_stage/backups/cover-4693424042940765437-20270101T044928Z.html",
+      "before_bytes": 3144,
+      "checks": {
+        "figure_present": true,
+        "text_untouched": true,
+        "url_unchanged": true
+      },
+      "after_bytes": 3283,
+      "action": "patched"
+    }
+  ],
+  "patched": 1,
+  "skipped": 0,
+  "failed": 0
+}
