@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:26Z",
+  "updated_at": "2027-01-01T23:09:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23512,6 +23512,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 170 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T23:09:28Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -23520,7 +23526,7 @@
       "publication": null,
       "request_id": "NR-20270101-0046",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23545,8 +23551,8 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T22:46:19Z",
-      "started_at": "2027-01-01T22:46:09Z",
+      "updated_at": "2027-01-01T23:09:28Z",
+      "started_at": "2027-01-01T23:09:28Z",
       "fact_sheet": {
         "block_hash": "0e185a6ed4f2e251",
         "sheet": {
@@ -23787,12 +23793,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25038,6 +25038,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0045 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T23:09:28Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0046 (المرحلة writer).",
+      "request_id": "NR-20270101-0046"
     }
   ]
 }
