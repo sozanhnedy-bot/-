@@ -28,7 +28,10 @@ SIMILAR_TITLE = 0.9
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 API_ROOT = "https://www.googleapis.com/blogger/v3"
-IMAGE_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_WAIT_SECONDS") or 600)
+# ١٨٠ ثانية مش ٦٠٠ (قرار ٢ يناير): خطوة نشر تقدر تاكل ١٠ دقايق من خانة ٣٠ دقيقة
+# وتفشل في الآخر = تصادم مع الجولة اللي بعدها. بناء Pages بيخلص عادة في دقيقتين،
+# والانتظار بيطلب بناء عند ٦٠ ثانية، فـ١٨٠ سقف معقول قبل ما البند يستنى الدور تاني.
+IMAGE_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_WAIT_SECONDS") or 180)
 IMAGE_POLL_SECONDS = 20
 PAGES_WAIT_SECONDS = int(os.environ.get("NEWSROOM_IMAGE_URL_WAIT_SECONDS") or 300)
 PUBLISH_VERIFY_SECONDS = int(os.environ.get("NEWSROOM_PUBLISH_VERIFY_SECONDS") or 180)
@@ -270,6 +273,10 @@ def media_gate(queue: dict, item: dict) -> None:
 
 def wait_for_image(url: str) -> None:
     """يستنى الصورة تطلع على الموقع، ويطلب بناء الموقع لو لسه ما اتبناش."""
+    if not str(url or "").strip():
+        # مفيش صورة أصلًا: مفيش حاجة نستناها. (0045، ٢ يناير: ٦٠١ ثانية انتظار على لا شيء)
+        print("[publisher] مفيش رابط صورة، فمفيش انتظار", flush=True)
+        return
     deadline = time.time() + IMAGE_WAIT_SECONDS
     asked_deploy = False
     waited = 0

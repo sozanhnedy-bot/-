@@ -419,6 +419,17 @@ def run_pass(queue: dict, max_steps: int) -> dict:
 
         after = common.load_queue()
         updated = common.get_item(after, request_id)
+        # قرار ٢ يناير: فشل محرك لازم يسجّل سببه على البند. 0045 فشل بعد ٦٠١ ثانية
+        # وساب الحقل فاضي، فماكانش فيه طريقة نعرف إيه اللي حصل غير إننا نسأل.
+        if (code != 0 and updated is not None
+                and not str(updated.get("last_error_ar") or "").strip()):
+            note = f"{robot} فشل بكود {code} بعد {took} ثانية"
+            if code == 124:
+                note += f" (اتقفل على حد الوقت {common.ROBOT_TIMEOUT_SECONDS // 60} دقيقة)"
+            note += " — العملية ماسجّلتش سببًا تفصيليًا."
+            updated["last_error_ar"] = note
+            common.record_event(updated, robot, str(updated.get("state") or common.STATE_QUEUED),
+                                note)
         common.log_run(after, robot, "step_end" if code == 0 else "step_failed",
                        f"{robot} خلّص على {request_id} في {took} ثانية (كود {code}).", request_id)
         slow_note(after, robot, took, request_id)
