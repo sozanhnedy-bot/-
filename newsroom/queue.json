@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:57:43Z",
+  "updated_at": "2027-01-01T00:57:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15623,26 +15623,20 @@
           "state": "queued"
         },
         {
-          "at": "2027-01-01T00:57:02Z",
+          "at": "2027-01-01T00:57:45Z",
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
-        },
-        {
-          "at": "2027-01-01T00:57:14Z",
-          "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T01:57:14Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0001",
       "stage": "writer",
-      "started_at": "2027-01-01T00:57:05Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T00:57:45Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15667,7 +15661,7 @@
         ],
         "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران"
       },
-      "updated_at": "2027-01-01T00:57:14Z"
+      "updated_at": "2027-01-01T00:57:45Z"
     },
     {
       "article": null,
@@ -15682,15 +15676,15 @@
         },
         {
           "at": "2027-01-01T00:57:16Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T00:57:26Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         }
       ],
       "image": null,
@@ -15699,6 +15693,7 @@
       "publication": null,
       "request_id": "NR-20270101-0002",
       "stage": "writer",
+      "started_at": "2027-01-01T00:57:18Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -15724,8 +15719,7 @@
         ],
         "title": "واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من كندا إلى 35%"
       },
-      "updated_at": "2027-01-01T00:57:26Z",
-      "started_at": "2027-01-01T00:57:18Z"
+      "updated_at": "2027-01-01T00:57:26Z"
     },
     {
       "article": null,
@@ -15740,15 +15734,15 @@
         },
         {
           "at": "2027-01-01T00:57:29Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T00:57:39Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         }
       ],
       "image": null,
@@ -15757,6 +15751,7 @@
       "publication": null,
       "request_id": "NR-20270101-0003",
       "stage": "writer",
+      "started_at": "2027-01-01T00:57:31Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -15782,8 +15777,7 @@
         ],
         "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة"
       },
-      "updated_at": "2027-01-01T00:57:39Z",
-      "started_at": "2027-01-01T00:57:31Z"
+      "updated_at": "2027-01-01T00:57:39Z"
     }
   ],
   "log": [
@@ -17040,10 +17034,11 @@
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     },
     {
-      "at": "2027-01-01T00:57:46Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+      "at": "2027-01-01T00:57:55Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4753 حرف (النهاية 4753)",
+      "request_id": "NR-20270101-0001"
     }
   ]
 }
