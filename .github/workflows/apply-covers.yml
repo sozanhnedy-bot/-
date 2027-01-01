@@ -123,6 +123,10 @@ jobs:
                     "failed": sum(1 for r in results if r.get("action") in ("error", "check_failed"))}
           REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(json.dumps({k: report[k] for k in ("batch", "patched", "skipped", "failed")}, ensure_ascii=False))
+          for _r in results:
+              if _r.get("action") in ("error", "check_failed"):
+                  print("::error::%s %s" % (_r.get("post_id"), str(_r.get("error") or _r.get("checks"))[:300]))
+                  raise SystemExit(1)
           PYCODE
 
       - name: ادفع الباك أب والتقرير
@@ -131,7 +135,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A _stage/backups _stage/covers-report.json _stage/covers-error.txt 2>/dev/null || true
+          git add -A _stage/backups || true
+          git add -f _stage/covers-report.json || true
+          if [ -f _stage/covers-error.txt ]; then git add -f _stage/covers-error.txt || true; fi
           if git diff --cached --quiet; then
             echo "مفيش ملفات جديدة تتدفع"
             exit 0
