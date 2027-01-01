@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:44:38Z",
+  "updated_at": "2027-01-01T21:44:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22360,12 +22360,14 @@
     {
       "request_id": "NR-20270101-0042",
       "created_at": "2027-01-01T21:18:51Z",
-      "updated_at": "2027-01-01T21:44:38Z",
-      "state": "running",
-      "stage": "publisher",
-      "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "updated_at": "2027-01-01T21:44:40Z",
+      "state": "queued",
+      "stage": "illustrator",
+      "attempts": {
+        "illustrator": 1
+      },
+      "next_attempt_at": "2027-01-01T21:45:10Z",
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
       "topic": {
         "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بتنظيم الدولة بعد ملاحقتهم سنوات",
         "primary_url": "https://www.aljazeera.net/news/2027/1/1/%d9%85%d8%ae%d8%a7%d8%a8%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d8%b9%d8%b1%d8%a7%d9%82-%d8%aa%d8%b9%d8%aa%d9%82%d9%84-%d9%82%d9%8a%d8%a7%d8%af%d8%a7%d8%aa-%d8%af%d8%a7%d8%b9%d8%b4%d9%8a%d8%a9?traffic_source=rss",
@@ -22437,20 +22439,29 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:44:40Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "agent_first": true,
       "written_by": "agent",
-      "started_at": "2027-01-01T21:44:38Z"
+      "started_at": "2027-01-01T21:44:40Z",
+      "cover_rounds": 1,
+      "gates": {
+        "other": 1
+      },
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
+        "count": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «الاحتفال برأس السنه» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T20:31:55Z",
       "robot": "radar",
@@ -23760,6 +23771,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0042 (المرحلة publisher).",
+      "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:44:40Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0042 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0042"
     }
   ]
