@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:55:27Z",
+  "updated_at": "2027-01-01T12:55:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17362,6 +17362,14 @@
         "word_count": 316
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T12:55:26Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.48
+      },
       "created_at": "2027-01-01T07:59:37Z",
       "events": [
         {
@@ -17402,30 +17410,31 @@
         },
         {
           "at": "2027-01-01T12:55:22Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T12:55:27Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "3882134848669799235",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2027-01-01T14:55:26+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html"
       },
       "request_id": "NR-20270101-0017",
       "stage": "done",
@@ -17462,16 +17471,7 @@
         "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلمّح لاحتمال ضربات جديدة"
       },
       "updated_at": "2027-01-01T12:55:27Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T12:55:26Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.48,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "article": null,
@@ -19180,13 +19180,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T10:24:19Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0021"
-    },
-    {
       "at": "2027-01-01T10:24:26Z",
       "robot": "writer",
       "status": "digits",
@@ -20492,6 +20485,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0017 على البلوجر.",
+      "request_id": "NR-20270101-0017"
+    },
+    {
+      "at": "2027-01-01T12:55:30Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0017 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0017"
     }
   ]
