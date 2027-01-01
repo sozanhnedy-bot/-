@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:51:45Z",
+  "updated_at": "2027-01-01T10:51:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17151,6 +17151,12 @@
           "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T10:51:48Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
         }
       ],
       "image": null,
@@ -17159,8 +17165,8 @@
       "publication": null,
       "request_id": "NR-20270101-0015",
       "stage": "publisher",
-      "started_at": "2027-01-01T09:49:41Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T10:51:48Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17185,7 +17191,7 @@
         ],
         "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية"
       },
-      "updated_at": "2027-01-01T09:49:41Z",
+      "updated_at": "2027-01-01T10:51:48Z",
       "written_by": "agent"
     },
     {
@@ -18142,12 +18148,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T08:34:44Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «إدوارد ميندي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T08:34:44Z",
       "robot": "radar",
@@ -19415,6 +19415,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0022: الرادار طلب الخبر «سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة» من 3 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T10:51:48Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0015 (المرحلة publisher).",
+      "request_id": "NR-20270101-0015"
     }
   ]
 }
