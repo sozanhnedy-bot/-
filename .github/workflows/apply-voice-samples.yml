@@ -53,6 +53,7 @@ jobs:
           python3 scripts/patch_voice_aikey.py
           python3 scripts/patch_voice_cap.py
           python3 scripts/patch_voice_guard3.py
+          python3 scripts/patch_voice_pace.py
 
       - name: Commit the patch
         run: |
