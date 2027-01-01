@@ -1,1 +1,24 @@
-the diagnosis probe produced no report
+== a full video order with our voice ==
+date: 2027-01-01T19:27:59Z
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2947
+WaitTime: 3013
+Complete
+video finished on poll: 3
+01-01 19:28:09.371  7489  7598 I WorldNewsEditor: video order: archive queries=5
+01-01 19:28:09.371  7489  7598 I WorldNewsEditor: video order: archive topic="انتشار واسع"
+01-01 19:28:09.928  7489  7598 I WorldNewsEditor: video order: subject in English="Widespread proliferation" tokens=[widespread, proliferation]
+01-01 19:28:31.822  7489  7561 I WorldNewsSpeech: tts: HTTP 200 on attempt 1
+01-01 19:28:32.010  7489  7598 I WorldNewsEditor: narration: voice=Charon tempo=1.08 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798831712001.wav
+01-01 19:28:32.011  7489  7598 I WorldNewsEditor: video order: narration silent, rendering without it
+01-01 19:28:32.124  7489  7489 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+newest video on the device: none
+/sdcard/export.png: 1 file pulled, 0 skipped. 49.8 MB/s (123368 bytes in 0.002s)
+retries seen: 0
+the export carried our narration: narration: voice=Charon
+result: the order ran to the end and its audio was measured above
