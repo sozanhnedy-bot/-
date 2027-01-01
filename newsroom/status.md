@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T12:51+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 53 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T10:54:59Z
+آخر تحديث: 2027-01-01T10:56:39Z
 
-queued: 1 · running: 0 · blocked: 3 · done: 52 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 3 · done: 52 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 104 · منشورة: 53
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 3 · done: 52 · failed: 1 · dropped_insuff
 | NR-20270101-0020 | dropped_insufficient_sources | done | دينا الشربيني (#9) | دينا الشربيني | — | — | قرار تحريري: خبر فني/مشاهير — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة). |
 | NR-20270101-0021 | closed_quality_gate | done | — | سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة | — | — | أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين  |
 | NR-20270101-0022 | blocked | publisher | — | استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع | — | — | — |
-| NR-20270101-0023 | queued | writer | — | مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قب | — | — | الكاتب لسه قريب من صياغة «BBC News» (تشابه 25%) بعد 3 جولات تصحيح: «أو |
+| NR-20270101-0023 | closed_quality_gate | done | — | مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قب | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «B |
 
 ## محتاج مراجعة
 
