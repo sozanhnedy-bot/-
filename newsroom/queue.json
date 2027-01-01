@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:49:34Z",
+  "updated_at": "2027-01-01T23:49:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22550,11 +22550,11 @@
       "attempts": {},
       "blog_check": {
         "checked_at": "2027-01-01T23:49:34Z",
+        "matched": true,
+        "matched_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
         "ok": true,
         "posts_read": 100,
-        "seconds": 0.46,
-        "matched": true,
-        "matched_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html"
+        "seconds": 0.46
       },
       "category": "صراع",
       "claim": null,
@@ -22749,9 +22749,9 @@
         },
         {
           "at": "2027-01-01T23:49:34Z",
+          "reason_ar": "البوست كان منشور على المدونة بالفعل: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html — اتسجّل done بدون نشر تاني.",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "البوست كان منشور على المدونة بالفعل: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html — اتسجّل done بدون نشر تاني."
+          "state": "done"
         }
       ],
       "fact_sheet": {
@@ -22816,14 +22816,14 @@
         "caption": "صورة تعبيرية — تصميم غرفة الأخبار",
         "credit": "صورة تعبيرية — تصميم غرفة الأخبار",
         "gate": {
-          "ok": true,
-          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "checked_at": "2027-01-01T23:49:33Z",
           "checks": {
             "local_fallback": true
           },
-          "checked_at": "2027-01-01T23:49:33Z",
-          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
-          "script": "scripts/media_gate2.py"
+          "ok": true,
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "script": "scripts/media_gate2.py",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png"
         },
         "generated_at": "2027-01-01T22:58:20Z",
         "height": 926,
@@ -22836,16 +22836,16 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "age_hours": 5.46,
+        "found_on_blog": true,
         "id": "6179670528966397397",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
+        "image_verified": false,
         "labels": [
           "عرب"
         ],
         "published_at": "2027-01-02T01:06:13+02:00",
-        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
-        "image_verified": false,
-        "found_on_blog": true,
-        "age_hours": 5.46
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html"
       },
       "rejection": null,
       "request_id": "NR-20270101-0043",
@@ -23995,12 +23995,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:21Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:30:21Z",
       "robot": "radar",
@@ -25265,6 +25259,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "NR-20270101-0043 كان منشور بالفعل على المدونة، اتسجّل done.",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T23:49:36Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0043 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0043"
     }
   ]
