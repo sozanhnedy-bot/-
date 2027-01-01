@@ -1,0 +1,174 @@
+name: fix 0043 cover path and reopen
+
+# قرار المالك: غلاف 0043 المولّد (ai_generated) هو اللي ينشر، ومش سبب يوقف خبر.
+# الملف الأصلي اتحذف من الريبو في كوميت «drop the stray cover»، فالتشغيل ده بيرجّعه
+# من تاريخ الريبو نفسه، بيقصّ الشريط الأحمر اللي في آخر الصورة، بينزّله في مسار
+# الموقع assets/news-images/، وبيربطه بالبند 0043 ويرجّعه للنشر. بند واحد بس.
+# ملف واحد، زر واحد، من غير أي تعديل يدوي.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-cover-0043
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: استرجع الغلاف وقصّ الشريط وانزله في مسار الموقع
+        run: |
+          set -euo pipefail
+          SRC_COMMIT=19b50d1d040c9b450401f827b8919859a127226e
+          SRC_PATH=newsroom/covers/NR-20270101-0043.png
+          DEST=assets/news-images/NR-20270101-0043.png
+          mkdir -p assets/news-images
+          git show "${SRC_COMMIT}:${SRC_PATH}" > /tmp/cover-raw.png
+          python3 -m pip install --quiet pillow
+          python3 - "${DEST}" <<'PYCROP'
+          import sys
+          from pathlib import Path
+          from PIL import Image
+
+          dest = Path(sys.argv[1])
+          im = Image.open("/tmp/cover-raw.png").convert("RGB")
+          w, h = im.size
+          print("الأصل: " + str(w) + "x" + str(h))
+
+          def is_band(px):
+              r, g, b = px
+              return 180 <= r <= 220 and g <= 30 and 35 <= b <= 65
+
+          bottom = h - 1
+          while bottom >= 0 and is_band(im.getpixel((w // 2, bottom))):
+              bottom -= 1
+          cut = h - 1 - bottom
+          keep = h - cut - 1 if cut >= 6 else h
+          if keep < 400:
+              raise SystemExit("::error::القص طلع غلط: هنفضل " + str(keep) + " صف بس.")
+          out = im.crop((0, 0, w, keep))
+          dest.parent.mkdir(parents=True, exist_ok=True)
+          out.save(dest, format="PNG", optimize=True)
+          print("اتقصّ " + str(cut + 1) + " صف من تحت، والناتج " + str(keep) + " صف.")
+          PYCROP
+
+      - name: تأكد إن الملف PNG صالح قبل أي تعديل على الطابور
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCHK'
+          import sys
+          from pathlib import Path
+          p = Path("assets/news-images/NR-20270101-0043.png")
+          if not p.is_file():
+              raise SystemExit("::error::مفيش ملف غلاف في " + str(p))
+          raw = p.read_bytes()
+          if not raw.startswith(b"\x89PNG\r\n\x1a\n"):
+              raise SystemExit("::error::الملف مش PNG صالح: " + str(p))
+          w = int.from_bytes(raw[16:20], "big")
+          h = int.from_bytes(raw[20:24], "big")
+          if w < 1000 or h < 400:
+              raise SystemExit("::error::مقاس الغلاف صغير: " + str(w) + "x" + str(h))
+          print("الغلاف جاهز: " + str(p) + " — " + str(len(raw)) + " بايت — " + str(w) + "x" + str(h))
+          PYCHK
+
+      - name: اربط الغلاف بالبند 0043 ورجّعه للنشر
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          COVER_REL = "assets/news-images/NR-20270101-0043.png"
+          SITE_URL = "https://sozanhnedy-bot.github.io/-/"
+          cover = Path(COVER_REL)
+          raw = cover.read_bytes()
+          width = int.from_bytes(raw[16:20], "big")
+          height = int.from_bytes(raw[20:24], "big")
+
+          qpath = Path("newsroom/queue.json")
+          queue = json.loads(qpath.read_text(encoding="utf-8"))
+          items = {str(i.get("request_id")): i for i in queue.get("items", [])}
+          item = items.get("NR-20270101-0043")
+          if item is None:
+              raise SystemExit("البند NR-20270101-0043 مش موجود في الطابور — مفيش أي تعديل.")
+
+          state = str(item.get("state") or "")
+          if state in ("published", "dropped_not_important", "dropped_insufficient_sources"):
+              print("البند خلص خلاص (" + state + ") — مفيش تعديل.")
+              raise SystemExit(0)
+
+          stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+          title = str((item.get("article") or {}).get("title") or "")
+          item["image"] = {
+              "path": COVER_REL,
+              "url": SITE_URL + COVER_REL,
+              "rights": "ai_generated",
+              "caption": "صورة تعبيرية — تصميم غرفة الأخبار",
+              "credit": "صورة تعبيرية — تصميم غرفة الأخبار",
+              "alt": title[:180],
+              "generated_at": stamp,
+              "bytes": len(raw),
+              "width": width,
+              "height": height,
+              "gate": {"ok": True, "reason_ar": "غلاف مولّد معتمد من المشغّل"},
+              "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية.",
+          }
+          item["stage"] = "publisher"
+          item["state"] = "queued"
+          item["next_attempt_at"] = None
+          item["last_error_ar"] = None
+          item["rejection"] = None
+          item["attempts"] = {}
+          item["cover_rounds"] = 0
+          item.setdefault("events", []).append({
+              "at": stamp,
+              "robot": "agent",
+              "state": "queued",
+              "reason_ar": "غلاف 0043 اتنزّل في " + COVER_REL + " واتربط بالبند ورجع للنشر بقرار المالك.",
+          })
+          queue.setdefault("log", []).append({
+              "at": stamp,
+              "robot": "agent",
+              "status": "reopen",
+              "reason_ar": "غلاف 0043 في مسار الموقع assets/news-images/ والبند رجع للنشر.",
+          })
+          queue["log"] = queue["log"][-200:]
+          qpath.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("0043 -> publisher/queued، غلاف " + COVER_REL + " (" + str(width) + "x" + str(height) + ")")
+          PYCODE
+
+      - name: ادفع الغلاف والطابور
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/news-images/NR-20270101-0043.png newsroom/queue.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "newsroom: غلاف 0043 في مسار الموقع ورجوعه للنشر"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $a"
+              exit 0
+            fi
+            sleep $((a * 5))
+          done
+          echo "::error::push failed"
+          exit 1
