@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:45:10Z",
+  "updated_at": "2027-01-01T22:45:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22702,6 +22702,12 @@
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T22:45:12Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
       "fact_sheet": {
@@ -22772,14 +22778,14 @@
         "rights": "ai_generated",
         "url": null
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة.",
+      "next_attempt_at": "2027-01-01T23:15:12Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "publisher",
       "started_at": "2027-01-01T22:45:10Z",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22804,7 +22810,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:45:10Z",
+      "updated_at": "2027-01-01T22:45:12Z",
       "written_by": "agent"
     },
     {
@@ -23424,13 +23430,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:16:26Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0044 (المرحلة editor).",
-      "request_id": "NR-20270101-0044"
-    },
     {
       "at": "2027-01-01T22:16:28Z",
       "robot": "editor",
@@ -24657,6 +24656,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:45:12Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0043"
     }
   ]
