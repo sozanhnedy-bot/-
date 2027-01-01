@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:23Z",
+  "updated_at": "2027-01-01T21:35:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21116,6 +21116,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:35:25Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -21124,8 +21130,8 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "illustrator",
-      "started_at": "2027-01-01T21:33:56Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:35:25Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21150,7 +21156,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:33:56Z",
+      "updated_at": "2027-01-01T21:35:25Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -21923,13 +21929,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:50:26Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0037 في 5 ثانية (كود 0).",
-      "request_id": "NR-20270101-0037"
-    },
     {
       "at": "2027-01-01T18:50:30Z",
       "robot": "coordinator",
@@ -23207,6 +23206,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0031 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T21:35:25Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0034 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0034"
     }
   ]
 }
