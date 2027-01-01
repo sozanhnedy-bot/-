@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:00:19Z",
+  "updated_at": "2027-01-01T22:00:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32,7 +32,7 @@
       "www.alquds.co.uk": 18,
       "www.youm7.com": 1
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -22718,13 +22718,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T21:35:44Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0036 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
       "at": "2027-01-01T21:35:47Z",
       "robot": "illustrator",
       "status": "step_start",
@@ -24008,6 +24001,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0046: الرادار طلب الخبر «أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T22:00:23Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
