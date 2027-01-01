@@ -20169,13 +20169,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:56:19Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — سكاي نيوز عربية 53%",
-      "request_id": "NR-20270101-0026"
-    },
-    {
       "at": "2027-01-01T12:56:22Z",
       "robot": "writer",
       "status": "step_failed",
@@ -21455,6 +21448,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2027-01-01T16:26:38Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
