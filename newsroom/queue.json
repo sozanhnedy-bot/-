@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:10:42Z",
+  "updated_at": "2027-01-01T15:10:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17732,6 +17732,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T15:10:46Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/2042.html"
         }
       ],
       "fact_sheet": {
@@ -17810,17 +17816,27 @@
       },
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T15:10:12Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "1002083491383935445",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2042.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2027-01-01T17:10:46+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": {
         "count": 1,
         "robot": "writer",
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب"
       },
       "request_id": "NR-20270101-0019",
-      "stage": "publisher",
-      "started_at": "2027-01-01T15:10:42Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T15:10:45Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -17851,8 +17867,17 @@
         ],
         "title": "الصين تتوعّد بالردّ على حظر سياراتها في أميركا"
       },
-      "updated_at": "2027-01-01T15:10:42Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T15:10:46Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T15:10:45Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.31,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": null,
@@ -19947,20 +19972,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:43:22Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0025 (المرحلة writer).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T12:43:29Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.dw.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)، www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 344)",
-      "request_id": "NR-20270101-0025"
-    },
-    {
       "at": "2027-01-01T12:43:34Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -21248,6 +21259,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0019 (المرحلة publisher).",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T15:10:45Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T15:10:46Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0019 على البلوجر.",
       "request_id": "NR-20270101-0019"
     }
   ]
