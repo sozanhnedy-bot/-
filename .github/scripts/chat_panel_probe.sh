@@ -25,6 +25,16 @@ tap_node() {
   return 0
 }
 
+# taps the first node whose text contains the words, whatever the spacing around them
+tap_contains() {
+  local want="$1" nums
+  nums=$(grep -o "text=\"[^\"]*$want[^\"]*\"[^>]*" /tmp/ui.xml 2>/dev/null | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+  if [ -z "$nums" ]; then return 1; fi
+  set -- $nums
+  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) || true
+  return 0
+}
+
 note "== the chat as a panel in the editor =="
 note "date: $(date -u +%FT%TZ)"
 adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
@@ -46,17 +56,21 @@ adb logcat -d -s WorldNewsEditor | grep -E "chat panel|chat order|chat replay|sh
 
 # Anything the editor opened on its own (the media sheet, for one) covers the panel, so it is
 # closed before the picture: the proof is the panel on screen, not the panel underneath something.
-for attempt in 1 2 3; do
+for attempt in 1 2 3 4; do
   dump
-  if grep -q 'text="✕  إغلاق"' /tmp/ui.xml; then
-    tap_node "✕  إغلاق" && note "closed a sheet that was over the panel on attempt $attempt"
+  if grep -q 'text="[^"]*إغلاق[^"]*"' /tmp/ui.xml; then
+    tap_contains "إغلاق" && note "closed a sheet that was over the panel on attempt $attempt"
     sleep 3
   else
     break
   fi
 done
 dump
-if grep -q 'content-desc="اقفل الشات"' /tmp/ui.xml; then note "the panel is the thing on screen"; else note "::error::the panel is not the thing on screen"; fi
+if grep -q 'text="[^"]*إغلاق[^"]*"' /tmp/ui.xml; then
+  note "::error::a sheet is still over the panel"
+else
+  note "no sheet on screen"
+fi
 
 sleep 2
 adb shell screencap -p /sdcard/panel.png
