@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:14:08Z",
+  "updated_at": "2027-01-01T22:14:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22546,7 +22546,8 @@
         ]
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "صراع",
       "created_at": "2027-01-01T21:46:45Z",
@@ -22592,6 +22593,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:14:10Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "طول المقال 169 كلمة وأقل من 250، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -22602,12 +22609,12 @@
         "alt": "انفجار في مدينة نوى بريف درعا.. وتفاصيل محدودة من مصدر واحد",
         "generated_at": "2027-01-01T22:14:04Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "طول المقال 169 كلمة وأقل من 250، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T22:14:40Z",
       "publication": null,
       "request_id": "NR-20270101-0043",
-      "stage": "editor",
-      "state": "running",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22632,14 +22639,18 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:14:08Z",
+      "updated_at": "2027-01-01T22:14:10Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:14:08Z",
+      "started_at": "2027-01-01T22:14:10Z",
       "cover_rounds": 1,
       "gates": {
-        "other": 1
+        "other": 2
       },
-      "rejection": null
+      "rejection": {
+        "robot": "writer",
+        "signature": "طول المقال # كلمه واقل من # فرجع للكاتب",
+        "count": 1
+      }
     },
     {
       "age_hours": 5.47,
@@ -22862,20 +22873,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:37:19Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0034 (المرحلة writer).",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T21:37:29Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:37:35Z",
       "robot": "writer",
@@ -24149,6 +24146,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0043 (المرحلة editor).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:14:10Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "12 كلمة مش في القاموس ولا في المصادر (مسموحة): أعمدة، تزامنا، تحليق، ريفها، بالتحليق، تتوافر",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:14:10Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0043"
     }
   ]
