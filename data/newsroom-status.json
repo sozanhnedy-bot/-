@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:47:24Z",
+  "generated_at": "2027-01-01T21:48:46Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -19,17 +19,17 @@
   ],
   "published_total": 66,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 45,
+  "dropped_insufficient_sources": 46,
   "waiting": [],
   "waiting_count": 0,
   "stuck_count": 0,
   "counts": {
-    "queued": 4,
+    "queued": 3,
     "running": 0,
     "blocked": 0,
     "done": 66,
     "failed": 1,
-    "dropped_insufficient_sources": 45,
+    "dropped_insufficient_sources": 46,
     "needs_review": 0
   },
   "items": [
@@ -1497,14 +1497,14 @@
     },
     {
       "request_id": "NR-20270101-0042",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تعقب استمر سنوات",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب."
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 386 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.aljazeera.net)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     },
     {
       "request_id": "NR-20270101-0043",
