@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:20:43Z",
+  "updated_at": "2027-01-01T21:20:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21240,16 +21240,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:20:46Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 12 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:59:21Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (12 دقيقة)",
+      "next_attempt_at": "2027-01-01T21:32:46Z",
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "publisher",
-      "started_at": "2027-01-01T21:20:43Z",
-      "state": "running",
+      "started_at": "2027-01-01T21:20:46Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21274,7 +21280,7 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:20:43Z",
+      "updated_at": "2027-01-01T21:20:46Z",
       "written_by": "agent"
     },
     {
