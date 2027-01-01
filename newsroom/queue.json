@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:20Z",
+  "updated_at": "2027-01-01T18:20:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19607,6 +19607,14 @@
       "attempts": {
         "writer": 1
       },
+      "blog_check": {
+        "checked_at": "2027-01-01T18:20:18Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.5
+      },
       "claim": null,
       "created_at": "2027-01-01T13:21:40Z",
       "events": [
@@ -19756,15 +19764,15 @@
         },
         {
           "at": "2027-01-01T18:20:14Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T18:20:20Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html"
+          "state": "done"
         }
       ],
       "fact_sheet": {
@@ -19843,16 +19851,16 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "age_hours": 21.99,
+        "cover_omitted": "title_card",
         "id": "2089616811394846606",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2027-01-01T20:20:19+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card",
-        "age_hours": 21.99
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html"
       },
       "rejection": null,
       "request_id": "NR-20270101-0027",
@@ -19883,15 +19891,7 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T18:20:20Z",
-      "blog_check": {
-        "checked_at": "2027-01-01T18:20:18Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.5,
-        "matched": false,
-        "matched_url": null
-      }
+      "updated_at": "2027-01-01T18:20:20Z"
     },
     {
       "article": {
@@ -20839,12 +20839,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «al-nassr vs al-hilal» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T16:24:55Z",
       "robot": "radar",
@@ -22075,6 +22069,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0027 على البلوجر.",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T18:20:24Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0027 في 6 ثانية (كود 0).",
       "request_id": "NR-20270101-0027"
     }
   ]
