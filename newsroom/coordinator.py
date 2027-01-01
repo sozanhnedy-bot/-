@@ -309,7 +309,41 @@ def top_up_queue(queue: dict) -> dict:
     return queue
 
 
+def drop_unimportant(queue: dict) -> int:
+    """تنضيف وقت الإدخال (قرار ١ يناير): البند اللي مش خبر مهم مايتحجزش له نداء كاتب.
+
+    البوابة على الرادار بتمنع الجديد، بس البنود اللي دخلت قبل القرار كانت لسه بتاكل
+    حصة الموديل. الفحص هنا على البنود اللي لسه ما بدأتش كتابة.
+    """
+    from .radar import importance
+
+    dropped = 0
+    for item in queue.get("items", []):
+        if item.get("state") not in (common.STATE_QUEUED, common.STATE_BLOCKED):
+            continue
+        if item.get("stage") not in (common.STAGE_RADAR, common.STAGE_WRITER):
+            continue
+        if int((item.get("attempts") or {}).get("writer", 0) or 0) > 0:
+            continue
+        title = str((item.get("topic") or {}).get("title") or "")
+        important, why = importance(title)
+        if important:
+            continue
+        common.drop_item(queue, item, "coordinator",
+                         f"مش خبر مهم ({why}) — اترمى قبل أي نداء موديل.")
+        common.log_run(queue, "coordinator", "not_important",
+                       f"{item.get('request_id')} اترمى: {why}.", item.get("request_id"))
+        dropped += 1
+    if dropped:
+        common.save_queue(queue)
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: رمي {dropped} بنود مش أخبار مهمة قبل الكتابة")
+    return dropped
+
+
 def run_pass(queue: dict, max_steps: int) -> dict:
+    drop_unimportant(queue)
+    queue = common.load_queue()
     queue = top_up_queue(queue)
     steps = 0
     while steps < max_steps:
