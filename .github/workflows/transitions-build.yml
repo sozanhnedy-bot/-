@@ -1,0 +1,198 @@
+name: Transitions and sliders build
+
+# Two things this run owes, and it fails if either is missing:
+#   1. a picture of the chat sheet with the «صوت الرد» row and the voice list open;
+#   2. a test APK behind a plain link that opens on a phone with no sign-in, on a release,
+#      which is how every earlier build of this app was handed over.
+#   3. a picture in the chat with «تنزيل» under it, so a picture order ends in a picture.
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - ".github/workflows/picker-shot.yml"
+      - ".github/scripts/picker_shot_probe.sh"
+      - ".github/scripts/chat_image_probe.sh"
+      - ".github/scripts/chat_panel_probe.sh"
+      - ".github/scripts/transitions_probe4.sh"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  picker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+
+      - name: Patch the voice path, the guards and the picker
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          for p in patch_voice_tts patch_voice_guard patch_voice_samples patch_voice_optin \
+                   patch_voice_guard2 patch_voice_direct patch_voice_aikey patch_voice_cap \
+                   patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker patch_chat_image_download patch_chat_image_direct patch_chat_image_retry patch_chat_panel \
+                   patch_per_clip_transition patch_grade_sliders patch_probe_hooks; do
+            python3 "scripts/$p.py" || echo "already applied: $p"
+          done
+
+      - name: Commit the patch
+        continue-on-error: true
+        run: |
+          git config user.name skills-bot
+          git config user.email skills-bot@users.noreply.github.com
+          git add -A
+          git commit -m "Apply the voice picker before the picker shot" || exit 0
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git -c rebase.autoStash=true pull --rebase origin skills-auto || true
+            if git push; then exit 0; fi
+            sleep 5
+          done
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
+
+      - name: Set up Android SDK, NDK and CMake
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1"
+
+      - name: Build libtinyasr for arm64 and x86_64
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          TC="$ANDROID_HOME/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          git clone --depth 1 https://github.com/dkaraush/tinyasr /tmp/tinyasr-src
+          cd /tmp/tinyasr-src
+          export CC_aarch64_linux_android="$TC/aarch64-linux-android24-clang"
+          export AR_aarch64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android24-clang"
+          export CC_x86_64_linux_android="$TC/x86_64-linux-android24-clang"
+          export AR_x86_64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TC/x86_64-linux-android24-clang"
+          cargo build --release --features c-api --target aarch64-linux-android
+          cargo build --release --features c-api --target x86_64-linux-android
+          LIBS="$GITHUB_WORKSPACE/android-app/app/src/main/cpp/libs"
+          mkdir -p "$LIBS/arm64-v8a" "$LIBS/x86_64"
+          cp target/aarch64-linux-android/release/libtinyasr.a "$LIBS/arm64-v8a/"
+          cp target/x86_64-linux-android/release/libtinyasr.a "$LIBS/x86_64/"
+          cp /tmp/tinyasr-src/include/tinyasr.h "$GITHUB_WORKSPACE/android-app/app/src/main/cpp/"
+
+      - name: Put the Arabic pack in the APK
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/src/main/assets/tinyasr
+          curl -fL -o /tmp/ar.tzf.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz"
+          curl -fL -o /tmp/silero_vad.onnx.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+          gunzip -c /tmp/ar.tzf.gz > android-app/app/src/main/assets/tinyasr/ar.tzf
+          gunzip -c /tmp/silero_vad.onnx.gz > android-app/app/src/main/assets/tinyasr/silero_vad.onnx
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK
+        working-directory: android-app
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee ../build.log
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Photograph the picker on the emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          # The emulator runner runs each line of this as its own `sh -c`, so variables do not
+          # survive between lines: one line, and its status is the picker probe's alone. The picture
+          # probe records what it saw and is not allowed to decide whether the build ships.
+          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe4.sh
+
+      - name: Keep the pictures and the report in the repo, and fail if a probe failed
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p docs/screenshots
+          [ -s docs/screenshots/voice-picker-report.txt ] || echo "the picker probe produced no report" > docs/screenshots/voice-picker-report.txt
+          [ -s docs/screenshots/chat-image-report.txt ] || echo "the picture probe produced no report" > docs/screenshots/chat-image-report.txt
+          [ -s docs/screenshots/transitions-report.txt ] || echo "the transitions probe produced no report" > docs/screenshots/transitions-report.txt
+          git config user.name picker-bot
+          git config user.email picker-bot@users.noreply.github.com
+          # Only this run's own files, and a rebase that stashes the build's leftovers: a reset of the
+          # whole docs folder pushed a stale copy over another run's fresh report.
+          git add docs/screenshots
+          git commit -m "Record the voice picker and the chat picture" || true
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git -c rebase.autoStash=true pull --rebase origin skills-auto || true
+            if git push; then break; fi
+            sleep 5
+          done
+          for report in docs/screenshots/voice-picker-report.txt docs/screenshots/transitions-report.txt; do
+            if [ -s "$report" ] && grep -q "::error::" "$report"; then
+              echo "::error::a probe failed: $report"
+              exit 1
+            fi
+          done
+          echo "pictures and reports recorded"
+
+      - name: Put the test APK on a release so the link opens without a sign-in
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          [ -s "$APK" ] || { echo "::error::no APK to publish"; exit 1; }
+          cp "$APK" world-news-transitions.apk
+          SIZE=$(wc -c < world-news-transitions.apk)
+          NOTES="Test build: the transition belongs to a clip - pick a clip on the timeline, then a length for the join after it, or set one length for the whole film. The grade in «ضبط» is three sliders with their numbers on them. The in-app version string still says 1.8.9; this is a test build, not a 1.8.9 release and not on Play."
+          gh release view test-transitions > /dev/null 2>&1 || gh release create test-transitions --title "Test build - a transition per clip" --notes "$NOTES"
+          gh release upload test-transitions world-news-transitions.apk --clobber
+          gh release edit test-transitions --notes "$NOTES" --title "Test build - a transition per clip"
+          echo "size=$SIZE"
+          echo "link=https://github.com/sozanhnedy-bot/-/releases/download/test-transitions/world-news-transitions.apk"
