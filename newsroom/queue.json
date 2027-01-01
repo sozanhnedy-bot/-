@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:26Z",
+  "updated_at": "2027-01-01T22:16:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22780,7 +22780,8 @@
         ]
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "صراع",
       "created_at": "2027-01-01T21:46:57Z",
@@ -22826,6 +22827,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:16:28Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -22836,12 +22843,12 @@
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير مسيّرات",
         "generated_at": "2027-01-01T22:16:22Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T22:16:58Z",
       "publication": null,
       "request_id": "NR-20270101-0044",
-      "stage": "editor",
-      "state": "running",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -22872,14 +22879,19 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:16:26Z",
+      "updated_at": "2027-01-01T22:16:28Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:16:26Z",
+      "started_at": "2027-01-01T22:16:28Z",
       "cover_rounds": 1,
       "gates": {
-        "other": 1
+        "other": 1,
+        "similarity": 1
       },
-      "rejection": null
+      "rejection": {
+        "robot": "writer",
+        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب",
+        "count": 1
+      }
     },
     {
       "age_hours": 5.96,
@@ -23035,20 +23047,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:40Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0041 في 15 ثانية (كود 1).",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:39:42Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0034 (المرحلة writer).",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:39:46Z",
       "robot": "writer",
@@ -24322,6 +24320,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0044 (المرحلة editor).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:16:28Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "27 كلمة مش في القاموس ولا في المصادر (مسموحة): للاستخبارات، واطلعت، ونيكاراغوا، تعتمدان، شركاء، مكونات",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:16:28Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
     }
   ]
