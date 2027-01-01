@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:07:34Z",
+  "updated_at": "2027-01-01T11:09:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17261,6 +17261,12 @@
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 200 min to respect the post gap.",
           "robot": "agent",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T11:09:04Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -17269,8 +17275,8 @@
       "publication": null,
       "request_id": "NR-20270101-0016",
       "stage": "publisher",
-      "started_at": "2027-01-01T07:33:16Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T11:09:04Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17295,7 +17301,7 @@
         ],
         "title": "“ميتا” ستدفع 150 مليون دولار لولاية تكساس على خلفية فضيحة “كامبريدج أناليتيكا”"
       },
-      "updated_at": "2027-01-01T07:33:24Z",
+      "updated_at": "2027-01-01T11:09:04Z",
       "written_by": "agent"
     },
     {
@@ -18782,13 +18788,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T09:57:19Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 122 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0019"
-    },
-    {
       "at": "2027-01-01T09:57:20Z",
       "robot": "writer",
       "status": "step_failed",
@@ -20057,6 +20056,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T11:09:04Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0016 (المرحلة publisher).",
+      "request_id": "NR-20270101-0016"
     }
   ]
 }
