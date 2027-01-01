@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:11:12Z",
+  "updated_at": "2027-01-01T18:17:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20637,15 +20637,21 @@
           "reason_ar": "الرادار طلب الخبر «أكسيوس: ترامب بحث مع آيزنكوت الملف الإيراني أمس» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T18:17:23Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T18:56:12Z",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0035",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "dropped_not_important",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20670,16 +20676,10 @@
         ],
         "title": "أكسيوس: ترامب بحث مع آيزنكوت الملف الإيراني أمس"
       },
-      "updated_at": "2027-01-01T18:11:12Z"
+      "updated_at": "2027-01-01T18:17:23Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T14:45:21Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 2f4d588] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
     {
       "at": "2027-01-01T14:57:00Z",
       "robot": "publisher",
@@ -21931,6 +21931,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 0243b7a] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-01T18:17:23Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0035 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0035"
     }
   ]
 }
