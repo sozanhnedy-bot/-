@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:09:12Z",
+  "updated_at": "2027-01-01T10:10:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17730,6 +17730,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 44%) بعد 3 جولات تصحيح: «أوضحت دينا الشربيني أنها أمضت أعواماً طويلة تمنح المحيطين بها الأولوية على حساب ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T10:10:42Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -17738,8 +17744,8 @@
       "publication": null,
       "request_id": "NR-20270101-0020",
       "stage": "writer",
-      "started_at": "2027-01-01T10:08:56Z",
-      "state": "queued",
+      "started_at": "2027-01-01T10:10:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17774,7 +17780,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2027-01-01T10:09:09Z",
+      "updated_at": "2027-01-01T10:10:42Z",
       "fact_sheet": {
         "block_hash": "d34d9e26b6aa335c",
         "sheet": {
@@ -17853,13 +17859,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T06:07:18Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0009 على البلوجر.",
-      "request_id": "NR-20270101-0009"
-    },
     {
       "at": "2027-01-01T06:07:21Z",
       "robot": "publisher",
@@ -19119,6 +19118,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T10:10:42Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0020 (المرحلة writer).",
+      "request_id": "NR-20270101-0020"
     }
   ]
 }
