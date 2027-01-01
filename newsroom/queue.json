@@ -20650,12 +20650,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T14:45:19Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 12 دقيقة."
-    },
-    {
       "at": "2027-01-01T14:45:21Z",
       "robot": "coordinator",
       "status": "success",
@@ -21906,6 +21900,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0035: الرادار طلب الخبر «أكسيوس: ترامب بحث مع آيزنكوت الملف الإيراني أمس» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0035"
+    },
+    {
+      "at": "2027-01-01T18:11:14Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 0243b7a] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
