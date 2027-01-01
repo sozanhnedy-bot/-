@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:24:09Z",
+  "updated_at": "2027-01-01T13:24:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19441,6 +19441,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T13:24:11Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T13:24:11Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -19520,9 +19532,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0027",
-      "stage": "editor",
-      "started_at": "2027-01-01T13:24:09Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2027-01-01T13:24:11Z",
+      "state": "queued",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19547,17 +19559,12 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:24:09Z"
+      "updated_at": "2027-01-01T13:24:11Z",
+      "handoff_at": "2027-01-01T13:24:11Z",
+      "claim": null
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:54:27Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270101-0022 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0022"
-    },
     {
       "at": "2027-01-01T10:54:29Z",
       "robot": "publisher",
@@ -20872,6 +20879,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0027 (المرحلة editor).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:24:11Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): احتمالات، ساخنة، دبلوماسي، وإماراتية، مكثفا، استؤنفت",
       "request_id": "NR-20270101-0027"
     }
   ]
