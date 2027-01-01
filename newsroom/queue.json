@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:38:05Z",
+  "updated_at": "2027-01-01T21:38:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22077,7 +22077,8 @@
         "word_count": 339
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "صراع",
       "cover_rounds": 1,
@@ -22136,10 +22137,16 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:38:07Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "gates": {
-        "other": 1
+        "other": 2
       },
       "image": {
         "alt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
@@ -22161,14 +22168,18 @@
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270101-0041.jpg",
         "width": 1200
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة.",
+      "next_attempt_at": "2027-01-01T21:38:37Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "الكاتب مطلعش كلمات انجليزي للموضوع keywords_en والبند رجع له مره واحده يعيد المحاوله",
+        "count": 1
+      },
       "request_id": "NR-20270101-0041",
-      "stage": "editor",
-      "started_at": "2027-01-01T21:38:05Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T21:38:07Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22193,8 +22204,9 @@
         ],
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
-      "updated_at": "2027-01-01T21:38:05Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T21:38:07Z",
+      "written_by": "agent",
+      "keywords_retry": true
     },
     {
       "request_id": "NR-20270101-0042",
@@ -22246,13 +22258,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:45Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0029 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0029"
-    },
     {
       "at": "2027-01-01T19:02:48Z",
       "robot": "publisher",
@@ -23548,6 +23553,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0041 (المرحلة editor).",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:38:08Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0041 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0041"
     }
   ]
