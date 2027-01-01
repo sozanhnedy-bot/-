@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:24:35Z",
+  "updated_at": "2027-01-01T10:24:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17955,6 +17955,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T10:24:38Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18036,8 +18042,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0021",
       "stage": "editor",
-      "started_at": "2027-01-01T10:24:34Z",
-      "state": "queued",
+      "started_at": "2027-01-01T10:24:38Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18062,16 +18068,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:24:34Z"
+      "updated_at": "2027-01-01T10:24:38Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:59:37Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «قانون التأمين» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T07:59:37Z",
       "robot": "radar",
@@ -19343,6 +19343,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0021 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:24:38Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0021 (المرحلة editor).",
       "request_id": "NR-20270101-0021"
     }
   ]
