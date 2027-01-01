@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:46:58Z",
+  "updated_at": "2027-01-01T22:47:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23232,6 +23232,18 @@
           "reason_ar": "الكاتب سلّم مقال «إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية» (264 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:47:47Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:47:47Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -23311,20 +23323,20 @@
         "similarity": 1
       },
       "image": {
-        "alt": "سوريا تُحبط مخططًا لاستهداف احتفالات رأس السنة في طرطوس وتقبض على قيادي داعشي في الجنوب",
-        "generated_at": "2027-01-01T22:16:32Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
+        "generated_at": "2027-01-01T22:47:47Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0045",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T22:46:43Z",
+      "stage": "editor",
+      "started_at": "2027-01-01T22:47:47Z",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -23350,7 +23362,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:46:52Z",
+      "updated_at": "2027-01-01T22:47:47Z",
       "written_by": "agent"
     },
     {
