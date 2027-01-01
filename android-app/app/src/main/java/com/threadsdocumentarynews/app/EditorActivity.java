@@ -2553,6 +2553,11 @@ public final class EditorActivity extends Activity {
             if (callActive) continueVoiceCall();
             return;
         }
+        if (downloadsLastImage(text)) {
+            saveLastChatImage();
+            if (callActive) continueVoiceCall();
+            return;
+        }
         if (callActive && endsCall(text)) {
             endVoiceCall("المكالمة اتقفلت.");
             return;
@@ -3235,6 +3240,39 @@ public final class EditorActivity extends Activity {
         runAgent(text, hint);
     }
 
+    /** «تنزيل»، «نزّل الصورة»، «حمّل الصورة» - the word for taking the last picture he was shown. */
+    private static boolean downloadsLastImage(String text) {
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return false;
+        String flat = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+                .replace("ى", "ي").replace("ـ", "").replaceAll("\\s+", " ");
+        if (flat.equals("تنزيل") || flat.equals("نزل") || flat.equals("تحميل")
+                || flat.equals("نزلها") || flat.equals("download")) return true;
+        return flat.contains("نزل الصورة") || flat.contains("نزل لي الصورة")
+                || flat.contains("نزل اخر صورة") || flat.contains("نزل آخر صورة")
+                || flat.contains("نزل صوره") || flat.contains("تنزيل الصورة")
+                || flat.contains("حمل الصورة") || flat.contains("حمل لي الصورة")
+                || flat.contains("نزل اخر صوره");
+    }
+
+    /** Saves the last picture the chat showed; with none before it, one sentence says so. */
+    private void saveLastChatImage() {
+        if (lastChatImageUri == null) {
+            chatAppend("مفيش صورة قبل كده. اطلب صورة الأول وأنا أنزّلها لك على الموبايل.");
+            status("مفيش صورة قبل كده.");
+            return;
+        }
+        File picture = new File(lastChatImageUri.getPath());
+        if (!picture.isFile()) {
+            chatAppend("الصورة اللي فاتت مش موجودة على الجهاز. اطلب صورة جديدة وأنا أنزّلها.");
+            return;
+        }
+        android.util.Log.i("WorldNewsEditor", "chat download: last picture " + picture.getName()
+                + " " + picture.length() + " bytes");
+        saveOutput(picture, "image/jpeg", null,
+                "صورة-" + System.currentTimeMillis() + ".jpg");
+    }
+
     private void routeChat(String raw) {
         String text = raw == null ? "" : raw.trim();
         if (text.isEmpty()) {
@@ -3244,6 +3282,8 @@ public final class EditorActivity extends Activity {
         android.util.Log.i("WorldNewsEditor", "chat order: " + text);
         ensureChatMemory();
         chatAppendMine(text);
+        // «تنزيل» is not a new order: it is the word for taking the picture he just saw.
+        if (downloadsLastImage(text)) { saveLastChatImage(); return; }
         // While a video script is on the table, the next line is either an approval or an edit of
         // that script - not a new order. A line that names a video starts over.
         if (pendingVideoScenes != null && !text.toLowerCase(Locale.ROOT).contains("فيديو")) {
