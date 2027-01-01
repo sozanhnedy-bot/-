@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:41:31Z",
+  "updated_at": "2027-01-01T17:41:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20347,131 +20347,67 @@
         }
       },
       "updated_at": "2027-01-01T17:41:31Z"
+    },
+    {
+      "age_hours": 0.86,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "اقتصاد",
+      "created_at": "2027-01-01T17:41:39Z",
+      "events": [
+        {
+          "at": "2027-01-01T17:41:39Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «الجزيرة - اقتصاد» (ترتيب 6 في google_trends_sa، ظهر 2027-01-01T16:50:00Z) من 2 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T18:26:39Z",
+      "publication": null,
+      "request_id": "NR-20270101-0032",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-01T17:41:39Z",
+        "primary_source": "BBC",
+        "primary_url": "https://www.bbc.com/arabic/articles/cmwyyw5xjeq2o",
+        "published_at": "2027-01-01T16:50:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "BBC",
+            "published_at": "2027-01-01T16:50:00Z",
+            "summary": "ترامب: لماذا حظرت الولايات المتحدة السيارات الصينية؟",
+            "url": "https://www.bbc.com/arabic/articles/cmwyyw5xjeq2o"
+          },
+          {
+            "name": "مونت كارلو الدولية",
+            "published_at": "2027-01-01T16:50:00Z",
+            "summary": "بكين تتوعد بالرد بعد حظر بيع سيارات صينية في الولايات المتحدة",
+            "url": "https://www.mc-doualiya.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%85%D8%B1%D8%A9/20270101-%D8%A8%D9%83%D9%8A%D9%86-%D8%AA%D8%AA%D9%88%D8%B9%D8%AF-%D8%A8%D8%A7%D9%84%D8%B1%D8%AF-%D8%A8%D8%B9%D8%AF-%D8%AD%D8%B8%D8%B1-%D8%A8%D9%8A%D8%B9-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9"
+          }
+        ],
+        "title": "الجزيرة - اقتصاد",
+        "trend": {
+          "appeared_at": "2027-01-01T16:50:00Z",
+          "geo": "SA",
+          "rank": 6,
+          "source": "google_trends_sa",
+          "title": "الجزيرة - اقتصاد",
+          "traffic": "200+"
+        }
+      },
+      "updated_at": "2027-01-01T17:41:39Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T13:22:38Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T13:23:41Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0027 (المرحلة writer).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:23:50Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 347)",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:23:51Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (25 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:23:51Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:01Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0027 في 17 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:03Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0027 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:07Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:09Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0027 (المرحلة editor).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:11Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): احتمالات، ساخنة، دبلوماسي، وإماراتية، مكثفا، استؤنفت",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:13Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:15Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:24:19Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:34:25Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 19 دقيقة."
-    },
-    {
-      "at": "2027-01-01T13:34:28Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T13:53:22Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T13:57:13Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0022 (المرحلة publisher).",
-      "request_id": "NR-20270101-0022"
-    },
-    {
-      "at": "2027-01-01T13:57:16Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0022"
-    },
     {
       "at": "2027-01-01T13:57:17Z",
       "robot": "publisher",
@@ -21634,6 +21570,115 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0031: الرادار طلب خبرًا من ترند «الهجوم السيبراني» (ترتيب 5 في google_trends_eg، ظهر 2027-01-01T17:00:00Z) من 2 مصادر.",
       "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T17:41:34Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «al hilal saudi club» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «burnley vs sheffield united» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ahly» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «أشرف زكي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «سيد معوض» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ديربي كاونتي» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «محمد صلاح» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ترتيب الدوري السعودي» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «نادي ليفربول» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «هبة مجدي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «يلا قول» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «لايف» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «كورة مباريات اليوم مباشر» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «neom sc vs al-ahli saudi fc standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «robinio vaz» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «العشاء اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T17:41:39Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0032: الرادار طلب خبرًا من ترند «الجزيرة - اقتصاد» (ترتيب 6 في google_trends_sa، ظهر 2027-01-01T16:50:00Z) من 2 مصادر.",
+      "request_id": "NR-20270101-0032"
     }
   ]
 }
