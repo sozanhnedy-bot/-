@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:03:00Z",
+  "updated_at": "2027-01-01T19:03:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20788,6 +20788,12 @@
           "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T19:03:03Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20796,8 +20802,8 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:50:13Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T19:03:03Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20822,7 +20828,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T18:50:13Z",
+      "updated_at": "2027-01-01T19:03:03Z",
       "written_by": "agent"
     },
     {
@@ -21133,12 +21139,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:31Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «يلا قول» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T17:41:31Z",
       "robot": "radar",
@@ -22387,6 +22387,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0031 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T19:03:03Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0034 (المرحلة publisher).",
+      "request_id": "NR-20270101-0034"
     }
   ]
 }
