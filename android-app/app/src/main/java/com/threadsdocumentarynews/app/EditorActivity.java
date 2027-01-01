@@ -3230,11 +3230,32 @@ public final class EditorActivity extends Activity {
      * order becomes a written post, a video order becomes a rendered file, and a sentence that
      * asks for nothing to be made is answered in words by the desk.
      */
+    /** True for a sentence that opens with a picture verb: «ارسم»، «اعمل صورة»، «صمم صورة». */
+    private static boolean plainlyAsksForPicture(String text) {
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return false;
+        String flat = t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replaceAll("\\s+", " ");
+        String[] openers = {"ارسم", "اعمل صورة", "اعمل لي صورة", "اعمللى صورة", "صمم صورة",
+                "صمم لي صورة", "عايز صورة", "عاوز صورة", "عايز صور", "عاوز صور", "صور لي",
+                "draw", "make an image", "make a picture"};
+        for (String opener : openers) {
+            if (flat.startsWith(opener)) return true;
+        }
+        return false;
+    }
+
     private void dispatchOrder(final String text) {
         // The desk decides what the sentence wants. The keyword read below is only a hint in the
         // prompt and a last resort, so a plain sentence no longer dies on a menu question.
         final String hint = OrderClassifier.kind(text);
         android.util.Log.i("WorldNewsEditor", "order hint: " + hint + " text=" + text);
+        // A sentence that starts with a picture verb is an order, not a subject to discuss: it is
+        // drawn now and appears in the chat, which is what he asked for.
+        if (plainlyAsksForPicture(text)) {
+            android.util.Log.i("WorldNewsEditor", "order: a plain picture order, drawing now");
+            runOrder(new ChatOrder(ChatOrder.IMAGE, text, 0, 0, 0, null, null));
+            return;
+        }
         autoLoadSkillFor(text);
         chatState.addUser(text);
         runAgent(text, hint);
