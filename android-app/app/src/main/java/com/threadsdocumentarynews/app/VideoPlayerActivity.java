@@ -67,6 +67,10 @@ public final class VideoPlayerActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setMediaPlaybackRequiresUserGesture(true);
+        // A WebView's own user agent carries "; wv", and YouTube's player answers it with
+        // "This video is unavailable" for every video. A plain Chrome agent plays normally.
+        settings.setUserAgentString("Mozilla/5.0 (Linux; Android 14; Pixel 6) "
+                + "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36");
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         web.setWebChromeClient(new WebChromeClient());
@@ -159,7 +163,8 @@ public final class VideoPlayerActivity extends Activity {
     /** The embed, sized to the screen, with the referrer the base URL provides. */
     static String embedPage(String id) {
         String source = "https://www.youtube.com/embed/" + id
-                + "?playsinline=1&rel=0&modestbranding=1&autoplay=1";
+                + "?playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
+                + "&origin=https%3A%2F%2Fwww.youtube.com";
         return "<!doctype html><html><head><meta name=\"viewport\" "
                 + "content=\"width=device-width,initial-scale=1\"><style>html,body{margin:0;"
                 + "padding:0;background:#000;height:100%}iframe{position:absolute;top:0;left:0;"
