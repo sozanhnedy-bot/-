@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T14:35:08Z",
+  "generated_at": "2027-01-01T14:45:17Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · 26 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · 26 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T15:57:16+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html",
@@ -15,7 +15,7 @@
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 4,
+    "blocked": 6,
     "done": 55,
     "failed": 1,
     "dropped_insufficient_sources": 45,
@@ -1548,14 +1548,14 @@
     },
     {
       "request_id": "NR-20270101-0024",
-      "state": "closed_quality_gate",
-      "stage": "done",
-      "title": "ترمب يدرس استئناف الضربات ضد إيران وإسرائيل ترفع جاهزيتها العسكرية",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "ترمب يدرس استئناف الضربات على إيران… وطهران تلوّح بردّ «عابر للمنطقة»",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 123 كلمة وأقل من الحد 200، فرجع للكاتب."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0025",
@@ -1592,14 +1592,14 @@
     },
     {
       "request_id": "NR-20270101-0028",
-      "state": "closed_quality_gate",
-      "stage": "done",
-      "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «BBC News» (تشابه 45%) بعد 3 جولات تصحيح: «وقد صرح النائب نذير أحمد خان لقناة إن دي تي في أن «القرية طُمرت بأكملها تحت انهي». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0029",
