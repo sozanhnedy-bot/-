@@ -22550,7 +22550,7 @@
       "attempts": {},
       "category": "صراع",
       "claim": null,
-      "cover_rounds": 2,
+      "cover_rounds": 0,
       "created_at": "2027-01-01T21:46:45Z",
       "events": [
         {
@@ -22708,6 +22708,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة. (متوقّف: إعادة بعد 30 دقيقة)"
+        },
+        {
+          "at": "2027-01-01T22:58:20Z",
+          "robot": "agent",
+          "state": "queued",
+          "reason_ar": "غلاف 0043 اتنزّل في assets/news-images/NR-20270101-0043.png واتربط بالبند ورجع للنشر بقرار المالك."
         }
       ],
       "fact_sheet": {
@@ -22767,25 +22773,30 @@
       "gates": {},
       "handoff_at": "2027-01-01T22:18:57Z",
       "image": {
+        "path": "assets/news-images/NR-20270101-0043.png",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
+        "rights": "ai_generated",
+        "caption": "صورة تعبيرية — تصميم غرفة الأخبار",
+        "credit": "صورة تعبيرية — تصميم غرفة الأخبار",
         "alt": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
+        "generated_at": "2027-01-01T22:58:20Z",
+        "bytes": 1120593,
+        "width": 1672,
+        "height": 926,
         "gate": {
           "ok": true,
           "reason_ar": "غلاف مولّد معتمد من المشغّل"
         },
-        "generated_at": "2027-01-01T22:44:55Z",
-        "path": "newsroom/covers/NR-20270101-0043.png",
-        "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية.",
-        "rights": "ai_generated",
-        "url": null
+        "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية."
       },
-      "last_error_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة.",
-      "next_attempt_at": "2027-01-01T23:15:12Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "publisher",
       "started_at": "2027-01-01T22:45:10Z",
-      "state": "blocked",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23704,12 +23715,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24953,6 +24958,12 @@
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
       "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T22:58:20Z",
+      "robot": "agent",
+      "status": "reopen",
+      "reason_ar": "غلاف 0043 في مسار الموقع assets/news-images/ والبند رجع للنشر."
     }
   ]
 }
