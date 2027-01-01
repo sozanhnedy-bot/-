@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:45:50Z",
+  "updated_at": "2027-01-01T05:45:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16463,16 +16463,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T05:45:52Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 21 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T05:13:45Z",
+      "next_attempt_at": "2027-01-01T06:06:52Z",
       "publication": null,
       "request_id": "NR-20270101-0009",
       "stage": "publisher",
-      "started_at": "2027-01-01T05:45:50Z",
-      "state": "running",
+      "started_at": "2027-01-01T05:45:52Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -16503,7 +16509,7 @@
         ],
         "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان"
       },
-      "updated_at": "2027-01-01T05:45:50Z",
+      "updated_at": "2027-01-01T05:45:52Z",
       "written_by": "agent"
     },
     {
