@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:36:08Z",
+  "updated_at": "2027-01-01T21:37:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21154,6 +21154,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:37:19Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -21169,8 +21175,8 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "writer",
-      "started_at": "2027-01-01T21:35:33Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:37:19Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21195,7 +21201,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:35:33Z",
+      "updated_at": "2027-01-01T21:37:19Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -22029,12 +22035,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:28Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ترتيب الدوري السعودي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23325,6 +23325,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T21:37:19Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0034 (المرحلة writer).",
+      "request_id": "NR-20270101-0034"
     }
   ]
 }
