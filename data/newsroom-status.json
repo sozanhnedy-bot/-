@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T08:38:58Z",
+  "generated_at": "2027-01-01T09:49:46Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 21 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 22 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T10:34:26+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html",
-    "request_id": "NR-20270101-0011",
-    "title": "ترامب يعيّن لي زيلدين قائماً بأعمال سفير أميركا بالأمم المتحدة"
+    "published_at": "2027-01-01T11:48:56+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/46-2026.html",
+    "request_id": "NR-20270101-0014",
+    "title": "شي جين بينغ يتوقع نمو الاقتصاد الصيني 4.6% في 2026… قرب الحد الأدنى للمستهدف"
   },
   "images_ours": 30,
-  "published_total": 51,
+  "published_total": 52,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 43,
+  "dropped_insufficient_sources": 44,
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 4,
-    "done": 50,
+    "blocked": 3,
+    "done": 51,
     "failed": 1,
-    "dropped_insufficient_sources": 43,
+    "dropped_insufficient_sources": 44,
     "needs_review": 0
   },
   "items": [
@@ -1597,11 +1597,11 @@
     },
     {
       "request_id": "NR-20270101-0014",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "شي جين بينغ يتوقع نمو الاقتصاد الصيني 4.6% في 2026… قرب الحد الأدنى للمستهدف",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/46-2026.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1641,14 +1641,25 @@
     },
     {
       "request_id": "NR-20270101-0018",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "بالصور: كيف استقبل العالم سنة 2027؟",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 89%) بعد 3 جولات تصحيح: «وكتب قائد الجيش الأوكراني ميخايلو دراباتي على مواقع التواصل الاجتماعي «في ليلة ر». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "قرار تحريري: احتفالات رأس السنة في العالم — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "request_id": "NR-20270101-0019",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الصين تتوعّد بالردّ على حظر سياراتها في أميركا",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «النهار» (تشابه 26%) بعد 3 جولات تصحيح: «وصرح متحدث رسمي صيني بأن بلاده «ستتخذ تدابير مضادة حازمة لحماية السيادة الوطنية ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
