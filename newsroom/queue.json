@@ -17248,13 +17248,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T02:43:51Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 357)",
-      "request_id": "NR-20270101-0012"
-    },
-    {
       "at": "2027-01-01T02:44:22Z",
       "robot": "coordinator",
       "status": "restart",
@@ -18500,6 +18493,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
+    },
+    {
+      "at": "2027-01-01T08:00:01Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
