@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:32:23Z",
+  "updated_at": "2027-01-01T20:42:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21476,15 +21476,21 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «المجلس القومي للأجور» (ترتيب 4 في google_trends_eg، ظهر 2027-01-01T19:00:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T20:42:27Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T21:16:55Z",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0039",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "dropped_not_important",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21519,17 +21525,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T20:31:55Z"
+      "updated_at": "2027-01-01T20:42:27Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:49:41Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0024 في 4 ثانية (كود 0).",
-      "request_id": "NR-20270101-0024"
-    },
     {
       "at": "2027-01-01T17:49:45Z",
       "robot": "coordinator",
@@ -22811,6 +22810,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0036 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T20:42:27Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0039 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0039"
     }
   ]
 }
