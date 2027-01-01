@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:19:40Z",
+  "updated_at": "2027-01-01T17:19:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19911,15 +19911,15 @@
         },
         {
           "at": "2027-01-01T17:19:37Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T17:19:40Z",
+          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -20268,12 +20268,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «millwall vs wolves» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T13:21:40Z",
       "robot": "radar",
@@ -21555,6 +21549,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
+      "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T17:19:42Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0028 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0028"
     }
   ]
