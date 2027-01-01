@@ -96,6 +96,30 @@
    "url": "https://www.annahar.com/rss",
    "source_url": "https://www.annahar.com",
    "enabled": true
+  },
+  {
+   "name": "الشرق الأوسط — اقتصاد",
+   "region": "arab",
+   "category": "economy",
+   "url": "https://aawsat.com/feed/economy",
+   "source_url": "https://aawsat.com",
+   "enabled": true
+  },
+  {
+   "name": "عرب هاردوير",
+   "region": "arab",
+   "category": "tech",
+   "url": "https://www.arabhardware.net/feed/",
+   "source_url": "https://www.arabhardware.net",
+   "enabled": true
+  },
+  {
+   "name": "البوابة العربية للأخبار التقنية",
+   "region": "arab",
+   "category": "tech",
+   "url": "https://aitnews.com/feed/",
+   "source_url": "https://aitnews.com",
+   "enabled": true
   }
  ],
  "blocked_domains": [

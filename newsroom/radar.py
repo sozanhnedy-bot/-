@@ -289,7 +289,27 @@ NOT_NEWS_WORDS = (
     "برج", "أبراج", "ابراج", "حظك اليوم", "توقعات الأبراج", "الابراج", "الأبراج",
     "فيديو", "مشاهدة", "بث مباشر", "نتائج مباريات", "لحظة بلحظة", "أسعار العملات",
     "اسعار العملات", "سعر الدولار اليوم", "حظك",
+    # قرار ١ يناير: مواقيت الصلاة وترددات القنوات وبرامج التلفزيون مش أخبار.
+    "مواقيت", "موعد أذان", "أذان المغرب", "أذان الفجر", "أذان العشاء", "وقت الصلاة",
+    "تردد", "ترددات", "القنوات الناقلة", "ناقلة المباراة", "موعد الحلقة", "توقيت العرض",
+    "ملخص المباراة", "نتيجة مباراة",
 )
+
+# علامات إن العنوان جملة خبرية (فعل حدث أو اسم حدث). العنوان اللي مفيش فيه حاجة منها
+# وقصير قوي (أقل من ٣ كلمات) بيرمي — زي «محمد سامي» و«نادي النجمة».
+NEWS_MARKERS = (
+    "أعلن", "اعلن", "تعلن", "قال", "قالت", "يقول", "أكد", "اكد", "يؤكد", "نفى", "ينفي",
+    "رفض", "يرفض", "وافق", "يوافق", "اتفاق", "توافق", "قرار", "توقيع", "وقعت",
+    "بحث", "يبحث", "دعا", "يدعو", "حذر", "يحذر", "هدد", "يهدد", "طالب", "يطالب",
+    "قتل", "مقتل", "قتلى", "إصابة", "اصابة", "جرحى", "وفاة", "مصرع", "اعتقال",
+    "هجوم", "ضربة", "ضربات", "غارة", "قصف", "انفجار", "حريق", "زلزال", "فيضان", "غرق",
+    "ارتفاع", "انخفاض", "زيادة", "تراجع", "نمو", "خسارة", "أرباح", "ارباح", "تضخم",
+    "إطلاق", "اطلاق", "افتتاح", "توقيف", "إغلاق", "اغلاق", "استقالة", "تعيين",
+    "انتخاب", "مفاوضات", "عقوبات", "إدانة", "ادانة", "تحذير", "إعلان", "اعلان",
+    "يفتح", "يغلق", "يصل", "وصل", "يستقبل", "استقبل", "يسجل", "سجل", "يهزم", "هزم",
+    "يفوز", "فاز", "يخسر", "خسر", "يتعادل", "تعادل", "ينتقل", "انتقال",
+)
+MIN_HEADLINE_WORDS = 3
 NOT_NEWS_NORMALIZED = tuple(common.normalize_ar(word) for word in NOT_NEWS_WORDS)
 
 
@@ -299,6 +319,19 @@ def not_news(text: str) -> str | None:
     for word in NOT_NEWS_NORMALIZED:
         if word and word in plain:
             return word
+    return None
+
+
+def not_a_headline(text: str) -> str | None:
+    """عنوان قصير قوي ومفيهوش فعل حدث = مش جملة خبرية (اسم شخص/نادي/برنامج).
+
+    القاعدة بتتطبق على العنوان بس، مش على الخلاصة — الخلاصة بتتقرا بكلمات مختلفة.
+    """
+    plain = common.normalize_ar(str(text or ""))
+    tokens = plain.split()
+    if len(tokens) < MIN_HEADLINE_WORDS:
+        if not any(common.normalize_ar(marker) in plain for marker in NEWS_MARKERS):
+            return "عنوان ناقص (مش جملة خبرية)"
     return None
 
 
@@ -818,8 +851,9 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
         if sensitive(trend["title"]) and len(major) < 2:
             print(f"[radar] ترند حسّاس بدون مصدرين كبار: {trend['title']}", flush=True)
             continue
-        not_news_word = not_news(trend["title"]) or not_news(
-            " ".join(str(source.get("summary") or "") for source in sources))
+        not_news_word = (not_news(trend["title"]) or not_a_headline(trend["title"])
+                         or not_news(
+                             " ".join(str(source.get("summary") or "") for source in sources)))
         if not_news_word:
             print(f"[radar] مش خبر («{not_news_word}») — اتخطّى: {trend['title'][:60]}", flush=True)
             common.log_run(queue, "radar", "skipped_not_news",
@@ -929,7 +963,9 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
     entries = [entry for entry in entries if entry["url"] not in seen]
     kept_entries = []
     for entry in entries:
-        blocked = not_news(str(entry.get("title") or "")) or not_news(str(entry.get("summary") or ""))
+        title_text = str(entry.get("title") or "")
+        blocked = (not_news(title_text) or not_a_headline(title_text)
+                   or not_news(str(entry.get("summary") or "")))
         if blocked:
             print(f"[radar] مش خبر («{blocked}») — اتخطّى: {entry['title'][:60]}", flush=True)
             continue

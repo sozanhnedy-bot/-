@@ -86,5 +86,30 @@ class VideoCandidatesTest(unittest.TestCase):
                          [0.1, 1.0, 1.8])
 
 
+class NotAHeadlineTest(unittest.TestCase):
+    """فلتر «مش خبر» (قرار ١ يناير): مواقيت/ترددات/عناوين ناقصة متوصلش للموقع."""
+
+    def test_person_name_rejected(self):
+        self.assertIsNotNone(radar.not_a_headline("محمد سامي"))
+
+    def test_short_real_headline_kept(self):
+        self.assertIsNone(radar.not_a_headline("قرار البنك المركزي"))
+        self.assertIsNone(radar.not_a_headline("مصفاة جازان السعودية"))
+
+    def test_event_word_saves_two_word_headline(self):
+        self.assertIsNone(radar.not_a_headline("زلزال تركيا"))
+
+    def test_prayer_times_rejected(self):
+        self.assertIsNotNone(radar.not_news("موعد أذان المغرب"))
+
+    def test_channel_frequency_rejected(self):
+        self.assertIsNotNone(radar.not_news("تردد قناة ام بي سي مصر كوميدي"))
+
+    def test_normal_headline_passes_both(self):
+        title = "مقتل 13 فلسطينياً في غزة وليبرمان يُمهل مجلس السلام"
+        self.assertIsNone(radar.not_news(title))
+        self.assertIsNone(radar.not_a_headline(title))
+
+
 if __name__ == "__main__":
     unittest.main()
