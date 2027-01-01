@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:10:32Z",
+  "updated_at": "2027-01-01T04:16:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16329,6 +16329,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 5 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T04:16:03Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -16337,7 +16343,7 @@
       "publication": null,
       "request_id": "NR-20270101-0008",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16362,8 +16368,8 @@
         ],
         "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين"
       },
-      "updated_at": "2027-01-01T03:59:46Z",
-      "started_at": "2027-01-01T03:59:39Z",
+      "updated_at": "2027-01-01T04:16:03Z",
+      "started_at": "2027-01-01T04:16:03Z",
       "written_by": "agent"
     },
     {
@@ -16813,12 +16819,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:48:11Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «التاريخ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T01:48:11Z",
       "robot": "radar",
@@ -18061,6 +18061,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T04:16:03Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0008 (المرحلة publisher).",
+      "request_id": "NR-20270101-0008"
     }
   ]
 }
