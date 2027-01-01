@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:49:54Z",
+  "updated_at": "2027-01-01T23:49:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23656,6 +23656,12 @@
           "reason_ar": "استنى 26 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T23:49:56Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23779,8 +23785,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0046",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:10:05Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T23:49:56Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23805,7 +23811,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:10:05Z"
+      "updated_at": "2027-01-01T23:49:56Z"
     },
     {
       "age_hours": 3.67,
@@ -24045,12 +24051,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:21Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر 6 ساعة؛ الطابور زي ما هو."
-    },
     {
       "at": "2027-01-01T22:30:24Z",
       "robot": "coordinator",
@@ -25323,6 +25323,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0045 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T23:49:56Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
+      "request_id": "NR-20270101-0046"
     }
   ]
 }
