@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:07:19Z",
+  "updated_at": "2027-01-01T11:07:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18622,6 +18622,12 @@
           "reason_ar": "الكاتب سلّم مقال «ترمب يدرس استئناف الضربات ضد إيران وإسرائيل ترفع جاهزيتها العسكرية» (341 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T11:07:21Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18711,8 +18717,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0024",
       "stage": "illustrator",
-      "started_at": "2027-01-01T11:07:03Z",
-      "state": "queued",
+      "started_at": "2027-01-01T11:07:21Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18737,16 +18743,10 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T11:07:16Z"
+      "updated_at": "2027-01-01T11:07:21Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T09:53:15Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T09:57:00Z",
       "robot": "writer",
@@ -20017,6 +20017,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0024 في 16 ثانية (كود 0).",
+      "request_id": "NR-20270101-0024"
+    },
+    {
+      "at": "2027-01-01T11:07:21Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0024 (المرحلة illustrator).",
       "request_id": "NR-20270101-0024"
     }
   ]
