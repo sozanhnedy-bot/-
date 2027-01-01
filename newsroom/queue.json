@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:57:26Z",
+  "updated_at": "2027-01-01T13:57:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19125,6 +19125,12 @@
           "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T13:57:28Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19209,8 +19215,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0025",
       "stage": "publisher",
-      "started_at": "2027-01-01T12:55:41Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T13:57:28Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19241,7 +19247,7 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T12:55:41Z"
+      "updated_at": "2027-01-01T13:57:28Z"
     },
     {
       "article": null,
@@ -19619,13 +19625,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:56:33Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 4 جملة قريبة من المصدر — BBC News 68%، BBC News 61%، BBC News 22%",
-      "request_id": "NR-20270101-0023"
-    },
     {
       "at": "2027-01-01T10:56:37Z",
       "robot": "writer",
@@ -20940,6 +20939,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0023 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0023"
+    },
+    {
+      "at": "2027-01-01T13:57:28Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0025 (المرحلة publisher).",
+      "request_id": "NR-20270101-0025"
     }
   ]
 }
