@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:45:42Z",
+  "updated_at": "2027-01-01T12:45:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18985,6 +18985,12 @@
           "reason_ar": "الكاتب سلّم مقال «تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واشنطن وطهران» (376 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T12:45:44Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19068,8 +19074,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0025",
       "stage": "illustrator",
-      "started_at": "2027-01-01T12:45:26Z",
-      "state": "queued",
+      "started_at": "2027-01-01T12:45:44Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19100,17 +19106,10 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T12:45:38Z"
+      "updated_at": "2027-01-01T12:45:44Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:22:36Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0021 في 18 ثانية (كود 0).",
-      "request_id": "NR-20270101-0021"
-    },
     {
       "at": "2027-01-01T10:22:37Z",
       "robot": "illustrator",
@@ -20416,6 +20415,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0025 في 15 ثانية (كود 0).",
+      "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T12:45:44Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0025 (المرحلة illustrator).",
       "request_id": "NR-20270101-0025"
     }
   ]
