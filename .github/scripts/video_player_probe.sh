@@ -19,10 +19,18 @@ note "== video played inside the app =="
 note "date: $(date -u +%FT%TZ)"
 note "apk: $(wc -c < "$APK") bytes"
 
-VIDEO_ID=$(curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=$CHANNEL" \
-  | grep -o '<yt:videoId>[^<]*' | head -1 | cut -d'>' -f2)
-note "newest video id: ${VIDEO_ID:-none}"
-if [ -z "${VIDEO_ID:-}" ]; then note "::error::the channel feed returned no video id"; exit 1; fi
+# The feed is the source of a real id, but YouTube answers 503 to a runner often enough that the
+# run would fail on the network instead of on the player: a fallback id from the channel is used
+# when the feed gives nothing, and the feed's own status is printed either way.
+FEED_STATUS=$(curl -s -o /tmp/feed.xml -w "%{http_code}" "https://www.youtube.com/feeds/videos.xml?channel_id=$CHANNEL")
+note "channel feed: http $FEED_STATUS $(wc -c < /tmp/feed.xml) bytes"
+VIDEO_ID=$(grep -o '<yt:videoId>[^<]*' /tmp/feed.xml | head -1 | cut -d'>' -f2)
+note "newest video id from the feed: ${VIDEO_ID:-none}"
+if [ -z "${VIDEO_ID:-}" ]; then
+  VIDEO_ID="${FALLBACK_VIDEO_ID:-}"
+  note "fallback video id: ${VIDEO_ID:-none}"
+fi
+if [ -z "${VIDEO_ID:-}" ]; then note "::error::no video id, from the feed or the fallback"; exit 1; fi
 
 adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
 adb shell settings put global worldnews_harness 1 || true
