@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:49:53Z",
+  "updated_at": "2027-01-01T18:49:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20468,6 +20468,12 @@
           "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T18:49:56Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20476,8 +20482,8 @@
       "publication": null,
       "request_id": "NR-20270101-0031",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:20:49Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T18:49:56Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20512,7 +20518,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T18:20:49Z",
+      "updated_at": "2027-01-01T18:49:56Z",
       "written_by": "agent"
     },
     {
@@ -20962,13 +20968,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0030: الرادار طلب الخبر «ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل» من 4 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0030"
-    },
     {
       "at": "2027-01-01T16:24:58Z",
       "robot": "radar",
@@ -22212,6 +22211,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0036 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T18:49:56Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0031 (المرحلة publisher).",
+      "request_id": "NR-20270101-0031"
     }
   ]
 }
