@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:48:14Z",
+  "updated_at": "2027-01-01T01:48:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,14 +21,15 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 6,
+      "arabi21.com": 7,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
       "rtarabic.com": 2,
-      "daralmaref.com": 2
+      "daralmaref.com": 2,
+      "www.alquds.co.uk": 1
     },
     "idle_chain": 0
   },
@@ -16109,16 +16110,22 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T01:48:25Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T02:48:25Z",
       "publication": null,
       "request_id": "NR-20270101-0007",
       "stage": "writer",
-      "started_at": "2027-01-01T01:48:14Z",
-      "state": "running",
+      "started_at": "2027-01-01T01:48:16Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16155,22 +16162,10 @@
         ],
         "title": "ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا"
       },
-      "updated_at": "2027-01-01T01:48:14Z"
+      "updated_at": "2027-01-01T01:48:25Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T23:44:36Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
-    {
-      "at": "2026-12-31T23:44:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T23:46:03Z",
       "robot": "coordinator",
@@ -17390,6 +17385,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0007 (المرحلة writer).",
+      "request_id": "NR-20270101-0007"
+    },
+    {
+      "at": "2027-01-01T01:48:21Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 347)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 246)",
+      "request_id": "NR-20270101-0007"
+    },
+    {
+      "at": "2027-01-01T01:48:26Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0007 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0007"
     }
   ]
