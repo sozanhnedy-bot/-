@@ -585,6 +585,30 @@ def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
     return post_url
 
 
+def live_newest_published() -> float:
+    """كام ساعة عدت من آخر بوست منشور فعلاً على المدونة؟ (0 = مش معروف)
+
+    المدونة الحية هي المرجع الحقيقي لآخر نشر، مش الطابور: تشغيل ناشر تاني ممكن
+    يبدأ قبل ما التشغيل الأول يسجل وقته في الطابور (حادثة ١ يناير).
+    """
+    try:
+        request = urllib.request.Request(BLOG_FEED, headers={"User-Agent": common.USER_AGENT})
+        payload = json.loads(
+            urllib.request.urlopen(request, timeout=30).read().decode("utf-8", "replace"))
+        entries = (payload.get("feed") or {}).get("entry") or []
+    except Exception as exc:  # noqa: BLE001 - الفحص المساعد ما يمنعش النشر
+        print(f"[publisher] تعذر قراءة الفيد لفحص الفاصل: {type(exc).__name__}", flush=True)
+        return 0.0
+    newest = None
+    for entry in entries:
+        moment = common.parse_ts(((entry.get("published") or {}).get("$t")))
+        if moment and (newest is None or moment > newest):
+            newest = moment
+    if newest is None:
+        return 0.0
+    return max(0.0, (common.now_utc() - newest).total_seconds() / 3600)
+
+
 def publish_gap_remaining(queue: dict, item: dict) -> float:
     """كام ساعة لسه فاضلة قبل ما البند ده يحق له ينشر؟ (صفر = ينشر دلوقتي)
 
@@ -632,7 +656,12 @@ def handler(queue: dict, item: dict | None) -> None:
     common.begin(item, "publisher")
     common.save_queue(queue)
 
-    wait_hours = publish_gap_remaining(queue, item)
+    # الفاصل: الطابور + المدونة الحية (الأخيرة هي المرجع لو التشغيلات اتزاحمت)
+    gap_hours = float((queue.get("policy") or {}).get("min_hours_between_posts") or 1)
+    queue_wait = publish_gap_remaining(queue, item)
+    live_age = live_newest_published()
+    live_wait = max(0.0, gap_hours - live_age) if live_age else 0.0
+    wait_hours = max(queue_wait, live_wait)
     if wait_hours > 0:
         minutes = max(1, int(round(wait_hours * 60)))
         item["state"] = common.STATE_BLOCKED
