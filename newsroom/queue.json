@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:34:29Z",
+  "updated_at": "2027-01-01T08:34:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17017,6 +17017,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 200 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T08:34:31Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -17025,7 +17031,7 @@
       "publication": null,
       "request_id": "NR-20270101-0014",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17050,8 +17056,8 @@
         ],
         "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026"
       },
-      "updated_at": "2027-01-01T04:28:07Z",
-      "started_at": "2027-01-01T04:28:00Z",
+      "updated_at": "2027-01-01T08:34:31Z",
+      "started_at": "2027-01-01T08:34:31Z",
       "written_by": "agent"
     },
     {
@@ -17278,13 +17284,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:48:01Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0011 (المرحلة writer).",
-      "request_id": "NR-20270101-0011"
-    },
     {
       "at": "2027-01-01T02:48:10Z",
       "robot": "writer",
@@ -18533,6 +18532,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0011 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0011"
+    },
+    {
+      "at": "2027-01-01T08:34:31Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0014 (المرحلة publisher).",
+      "request_id": "NR-20270101-0014"
     }
   ]
 }
