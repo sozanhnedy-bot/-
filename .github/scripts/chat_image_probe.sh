@@ -36,7 +36,8 @@ for attempt in $(seq 1 60); do
   if adb logcat -d -s WorldNewsEditor | grep -qi "image failed\|مقدرتش"; then note "the picture failed before it arrived"; adb logcat -d -s WorldNewsEditor | grep -iE "image|pollinations|http" | tail -12 | tee -a "$REPORT"; break; fi
 done
 note "picture logged: $got"
-adb logcat -d -s WorldNewsEditor | grep -E "image got:|image prompt:|picture still:|image failed" | tail -8 | tee -a "$REPORT" || true
+# Every line the picture path writes, so a missing step is visible instead of guessed at.
+adb logcat -d -s WorldNewsEditor | tail -60 | tee -a "$REPORT" || true
 
 sleep 3
 adb shell screencap -p /sdcard/chat.png
