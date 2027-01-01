@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T22:30:21Z",
+  "generated_at": "2027-01-01T22:43:04Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0043 blocked: مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (oth",
+  "attention_reason_ar": "NR-20270101-0043 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة · NR-20270101-0043 blocked: مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (oth",
   "last_publication": {
     "published_at": "2027-01-01T23:02:25+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2009.html",
@@ -28,8 +28,15 @@
   "waiting": [],
   "waiting_count": 0,
   "stuck_count": 1,
+  "looping": [
+    {
+      "request_id": "NR-20270101-0043",
+      "loops": 2,
+      "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    }
+  ],
   "counts": {
-    "queued": 2,
+    "queued": 1,
     "running": 0,
     "blocked": 1,
     "done": 66,
@@ -1521,8 +1528,8 @@
     },
     {
       "request_id": "NR-20270101-0047",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_not_important",
+      "stage": "done",
       "title": "عبد الفتاح السيسي",
       "trend": {
         "appeared_at": "2027-01-01T18:50:00Z",
@@ -1535,7 +1542,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ]
 }
