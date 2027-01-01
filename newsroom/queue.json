@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:54:17Z",
+  "updated_at": "2027-01-01T11:54:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17236,6 +17236,14 @@
         "word_count": 295
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T11:54:15Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.64
+      },
       "created_at": "2027-01-01T07:33:09Z",
       "events": [
         {
@@ -17276,30 +17284,31 @@
         },
         {
           "at": "2027-01-01T11:54:12Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T11:54:17Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/150.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/150.html"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "5639980391152930698",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/150.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "اقتصاد"
         ],
         "published_at": "2027-01-01T13:54:16+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/150.html"
       },
       "request_id": "NR-20270101-0016",
       "stage": "done",
@@ -17330,16 +17339,7 @@
         "title": "“ميتا” ستدفع 150 مليون دولار لولاية تكساس على خلفية فضيحة “كامبريدج أناليتيكا”"
       },
       "updated_at": "2027-01-01T11:54:17Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T11:54:15Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.64,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "article": {
@@ -18840,12 +18840,6 @@
     {
       "at": "2027-01-01T10:08:50Z",
       "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «abu dhabi» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T10:08:50Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «سفينة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -20122,6 +20116,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0016 على البلوجر.",
+      "request_id": "NR-20270101-0016"
+    },
+    {
+      "at": "2027-01-01T11:54:21Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0016 في 6 ثانية (كود 0).",
       "request_id": "NR-20270101-0016"
     }
   ]
