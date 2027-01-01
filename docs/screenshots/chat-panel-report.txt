@@ -1,21 +1,22 @@
 == the chat as a panel in the editor ==
-date: 2027-01-01T14:17:30Z
+date: 2027-01-01T14:33:41Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2978
-WaitTime: 2980
+TotalTime: 3255
+WaitTime: 3262
 Complete
 the panel opened on attempt 1
 panel opened: 1
-01-01 14:17:34.295  6452  6452 I WorldNewsEditor: chat replay: 2 lines
-01-01 14:17:35.452  6452  6452 I WorldNewsEditor: sheet opened: الشات at 134420
-01-01 14:17:35.452  6452  6452 I WorldNewsEditor: chat panel: open
-01-01 14:17:35.509  6452  6452 I WorldNewsEditor: chat order: اكتب سكريبت عن البحر الأحمر
-/sdcard/panel.png: 1 file pulled, 0 skipped. 61.9 MB/s (133982 bytes in 0.002s)
+01-01 14:33:44.517  6116  6116 I WorldNewsEditor: chat replay: 3 lines
+01-01 14:33:45.943  6116  6116 I WorldNewsEditor: sheet opened: الشات at 117424
+01-01 14:33:45.944  6116  6116 I WorldNewsEditor: chat panel: open
+01-01 14:33:45.985  6116  6116 I WorldNewsEditor: chat order: اكتب سكريبت عن البحر الأحمر
+the panel is the thing on screen
+/sdcard/panel.png: 1 file pulled, 0 skipped. 76.4 MB/s (133747 bytes in 0.002s)
 text=""
 text="&#127908;"
 text="+"
@@ -23,9 +24,9 @@ text="ابعت"
 text="اختيار صور وفيديوهات"
 text="ارسم صورة قطة مصرية بتشرب شاي على مقهى"
 text="اكتب سكريبت عن البحر الأحمر"
-text="البحر الأحمر عالم تاني، تحب أركز على الشعاب المرجانية والغطس ولا أتكلم عن تاريخه كطريق تجاري؟"
 text="التايم لاين فاضي · اضغط + لإضافة مقطع"
 text="الشات"
+text="الوصف اللي راح للموديل: An Egyptian cat sitting at a cafe table drinking tea, natural daylight, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave"
 text="بجيب الصورة…"
 text="تأثيرات"
 text="تصدير"
@@ -40,8 +41,9 @@ text="‹"
 text="⋮"
 text="✕"
 the order is on the panel
+tapped the chat field
 keyboard: mInputShown=true
-/sdcard/keyboard.png: 1 file pulled, 0 skipped. 74.5 MB/s (133982 bytes in 0.002s)
+/sdcard/keyboard.png: 1 file pulled, 0 skipped. 71.7 MB/s (134139 bytes in 0.002s)
 tapped the panel's close
 close not seen in the log
 tapped the tool row's الشات
@@ -51,9 +53,9 @@ text="+"
 text="ابعت"
 text="ارسم صورة قطة مصرية بتشرب شاي على مقهى"
 text="اكتب سكريبت عن البحر الأحمر"
-text="البحر الأحمر عالم تاني، تحب أركز على الشعاب المرجانية والغطس ولا أتكلم عن تاريخه كطريق تجاري؟"
 text="التايم لاين فاضي · اضغط + لإضافة مقطع"
 text="الشات"
+text="الوصف اللي راح للموديل: An Egyptian cat sitting at a cafe table drinking tea, natural daylight, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave"
 text="بجيب الصورة…"
 text="تأثيرات"
 text="تصدير"
@@ -63,8 +65,8 @@ text="نص"
 text="⋮"
 text="✕"
 the messages survived closing and opening the panel
-/sdcard/reopened.png: 1 file pulled, 0 skipped. 71.0 MB/s (190219 bytes in 0.003s)
-ok: docs/screenshots/chat-panel.png 133982 bytes
-ok: docs/screenshots/chat-panel-keyboard.png 133982 bytes
-ok: docs/screenshots/chat-panel-reopened.png 190219 bytes
+/sdcard/reopened.png: 1 file pulled, 0 skipped. 133.0 MB/s (208626 bytes in 0.001s)
+ok: docs/screenshots/chat-panel.png 133747 bytes
+ok: docs/screenshots/chat-panel-keyboard.png 134139 bytes
+ok: docs/screenshots/chat-panel-reopened.png 208626 bytes
 result: the chat is a panel in the editor, and its messages survive a close and open

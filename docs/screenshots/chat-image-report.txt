@@ -1,50 +1,67 @@
 == a picture asked for in the chat ==
-date: 2027-01-01T14:16:05Z
+date: 2027-01-01T14:32:23Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4805
-WaitTime: 4975
+TotalTime: 5431
+WaitTime: 5535
 Complete
-the picture failed before it arrived
-01-01 14:16:17.275  3569  3569 I WorldNewsEditor: order hint: image text=ارسم صورة قطة مصرية بتشرب شاي على مقهى
-picture logged: 0
+the picture arrived on attempt 3
+picture logged: 1
 --------- beginning of main
-01-01 14:16:15.405  3569  3569 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
-01-01 14:16:15.420  3569  3569 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-01-01 14:16:15.509  3569  3569 I WorldNewsEditor: chat memory: nothing stored
-01-01 14:16:15.559  3569  3569 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-01-01 14:16:15.564  3569  3569 I WorldNewsEditor: build info: بصمة البناء: مش متسجلة في النسخة دي · اتحطت: 01/01 14:16
-01-01 14:16:15.750  3569  3569 I WorldNewsEditor: preview surface laid out 1048x590
-01-01 14:16:15.753  3569  3569 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-01-01 14:16:15.788  3569  3569 I WorldNewsEditor: preview surface laid out 1048x590
-01-01 14:16:15.857  3569  3569 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-01-01 14:16:16.838  3569  3569 I WorldNewsEditor: بجهّز مقطع العيّنة…
-01-01 14:16:16.941  3569  3569 I WorldNewsEditor: sheet opened: الشات at 55910
-01-01 14:16:16.963  3569  3569 I WorldNewsEditor: chat panel: open
-01-01 14:16:17.261  3569  3569 I WorldNewsEditor: voice order: chars=38 call=false text=ارسم صورة قطة مصرية بتشرب شاي على مقهى
-01-01 14:16:17.269  3569  3569 I WorldNewsEditor: chat order: ارسم صورة قطة مصرية بتشرب شاي على مقهى
-01-01 14:16:17.275  3569  3569 I WorldNewsEditor: order hint: image text=ارسم صورة قطة مصرية بتشرب شاي على مقهى
-01-01 14:16:17.275  3569  3569 I WorldNewsEditor: order: a plain picture order, drawing now
-01-01 14:16:23.566  4340  4340 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
-01-01 14:16:23.576  4340  4340 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
-01-01 14:16:23.623  4340  4340 I WorldNewsEditor: chat memory: loaded 2 lines from the phone
-01-01 14:16:23.631  4340  4340 I WorldNewsEditor: chat replay: 2 lines
-01-01 14:16:23.659  4340  4340 I WorldNewsEditor: voice order: already ran this sentence, not again
-01-01 14:16:23.661  4340  4340 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
-01-01 14:16:23.665  4340  4340 I WorldNewsEditor: build info: بصمة البناء: مش متسجلة في النسخة دي · اتحطت: 01/01 14:16
-01-01 14:16:23.765  4340  4340 I WorldNewsEditor: preview surface laid out 1048x590
-01-01 14:16:23.765  4340  4340 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
-01-01 14:16:23.771  4340  4340 I WorldNewsEditor: preview surface laid out 1048x590
-01-01 14:16:23.862  4340  4340 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
-01-01 14:16:24.975  4340  4340 I WorldNewsEditor: بجهّز مقطع العيّنة…
-01-01 14:16:25.021  4340  4340 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
-01-01 14:16:25.179  4340  4340 I WorldNewsEditor: مقدرتش أجهّز مقطع العيّنة: Error
-01-01 14:16:26.617  4340  4340 I WorldNewsEditor: preview surface laid out 1048x590
-/sdcard/chat.png: 1 file pulled, 0 skipped. 34.5 MB/s (79356 bytes in 0.002s)
+01-01 14:32:32.385  2603  2603 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
+01-01 14:32:32.392  2603  2603 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+01-01 14:32:32.640  2603  2603 I WorldNewsEditor: chat memory: nothing stored
+01-01 14:32:32.726  2603  2603 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+01-01 14:32:32.730  2603  2603 I WorldNewsEditor: build info: بصمة البناء: مش متسجلة في النسخة دي · اتحطت: 01/01 14:32
+01-01 14:32:32.846  2603  2603 I WorldNewsEditor: preview surface laid out 1048x590
+01-01 14:32:32.849  2603  2603 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+01-01 14:32:32.866  2603  2603 I WorldNewsEditor: preview surface laid out 1048x590
+01-01 14:32:32.890  2603  2603 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+01-01 14:32:34.219  2603  2603 I WorldNewsEditor: بجهّز مقطع العيّنة…
+01-01 14:32:34.242  2603  2603 I WorldNewsEditor: sheet opened: الشات at 45723
+01-01 14:32:34.243  2603  2603 I WorldNewsEditor: chat panel: open
+01-01 14:32:34.252  2603  2603 I WorldNewsEditor: voice order: chars=38 call=false text=ارسم صورة قطة مصرية بتشرب شاي على مقهى
+01-01 14:32:34.297  2603  2603 I WorldNewsEditor: chat order: ارسم صورة قطة مصرية بتشرب شاي على مقهى
+01-01 14:32:34.314  2603  2603 I WorldNewsEditor: order hint: image text=ارسم صورة قطة مصرية بتشرب شاي على مقهى
+01-01 14:32:34.315  2603  2603 I WorldNewsEditor: order: a plain picture order, drawing now
+01-01 14:32:45.651  2603  2603 I WorldNewsEditor: image style: painting from "رسم"
+01-01 14:32:45.653  2603  2603 I WorldNewsEditor: image prompt: order=ارسم صورة قطة مصرية بتشرب شاي على مقهى english=An Egyptian cat sitting at a cafe table drinking tea, natural daylight, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave
+01-01 14:32:45.671  2603  2603 I WorldNewsEditor: بجيب الصورة…
+01-01 14:32:45.721  2603  2603 I WorldNewsEditor: preview surface laid out 1048x590
+01-01 14:32:45.721  2603  2603 I WorldNewsEditor: stage sized to project: 793x446 from 1920x1080
+01-01 14:32:45.728  2603  2603 I WorldNewsEditor: preview surface laid out 793x446
+01-01 14:32:45.873  2603  2603 I WorldNewsEditor: pinch zoom: 1.0 window=793x446 picture=793x446 aspect=1.7777778 stage=793x446
+01-01 14:32:45.884  2603  2603 I WorldNewsEditor: مقدرتش أجهّز مقطع العيّنة: Error
+01-01 14:32:45.910  2603  2603 I WorldNewsEditor: sheet layout: tools=200 sheetBottom=1925 sheetH=1909 scrimH=2209
+01-01 14:32:45.911  2603  2603 I WorldNewsEditor: panel layout: open section=الشات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=49 bottom=49 h=0 | 1:LinearLayout top=11 bottom=60 h=49 | 2:ScrollView top=165 bottom=1777 h=1612 scrollY=0 contentH=49 | 3:LinearLayout top=116 bottom=1893 h=1777 | 4:LinearLayout top=0 bottom=1909 h=1909 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
+01-01 14:32:45.927  2603  2603 I WorldNewsEditor: pinch zoom: 1.0 window=793x446 picture=793x446 aspect=1.7777778 stage=793x446
+01-01 14:32:45.985  2603  2603 I WorldNewsEditor: preview surface laid out 793x446
+01-01 14:32:47.661  2603  2603 I WorldNewsEditor: editor extras: chatOnly=false section=null order=null
+01-01 14:32:47.711  2603  2603 I WorldNewsEditor: chat memory: loaded 3 lines from the phone
+01-01 14:32:47.721  2603  2603 I WorldNewsEditor: chat replay: 3 lines
+01-01 14:32:47.740  2603  2603 I WorldNewsEditor: voice order: already ran this sentence, not again
+01-01 14:32:47.741  2603  2603 I WorldNewsEditor: جاهز. اختر وسائط ثم اضغط تصدير.
+01-01 14:32:47.743  2603  2603 I WorldNewsEditor: build info: بصمة البناء: مش متسجلة في النسخة دي · اتحطت: 01/01 14:32
+01-01 14:32:47.820  2603  2603 I WorldNewsEditor: preview surface laid out 1048x590
+01-01 14:32:47.820  2603  2603 I WorldNewsEditor: stage sized to project: 1048x590 from 1920x1080
+01-01 14:32:47.831  2603  2603 I WorldNewsEditor: preview surface laid out 1048x590
+01-01 14:32:47.872  2603  2603 I WorldNewsEditor: timeline ruler: pxPerSecond=236.0 insetPx=453 widthPx=1363 totalMs=1000 stepMs=1000 contentPx=1142 halfPanelPx=453
+01-01 14:32:47.916  2603  2603 I WorldNewsEditor: بجهّز مقطع العيّنة…
+01-01 14:32:47.950  2603  2603 I WorldNewsEditor: pinch zoom: 1.0 window=1048x590 picture=1048x590 aspect=1.7777778 stage=1048x590
+01-01 14:32:47.951  2603  2603 I WorldNewsEditor: مقدرتش أجهّز مقطع العيّنة: NoClassDefFoundError
+01-01 14:32:47.971  2603  2603 I WorldNewsEditor: preview surface laid out 1048x590
+01-01 14:32:49.343  2603  4423 I WorldNewsEditor: pollinations image: bytes=54449 attempt=1
+01-01 14:32:49.367  2603  4423 I WorldNewsEditor: pollinations crop: 80750 bytes 1200x675
+01-01 14:32:49.367  2603  4423 I WorldNewsEditor: image provider: pollinations
+01-01 14:32:49.554  2603  2603 I WorldNewsEditor: picture still: collage-1798813969490.jpg 123757 bytes collage=true
+01-01 14:32:49.590  2603  2603 I WorldNewsEditor: timeline clip 1: startPx=453 widthPx=1180 ms=5000 pxPerSecond=236.0 contentPx=2086
+01-01 14:32:49.611  2603  2603 I WorldNewsEditor: image got: 1200×675 bytes=80750
+01-01 14:32:49.622  2603  2603 I WorldNewsEditor: الصورة اتضافت على التايم لاين كآخر مقطع، وهي معروضة في المعاينة.
+/sdcard/chat.png: 1 file pulled, 0 skipped. 12.9 MB/s (82072 bytes in 0.006s)
 text=""
 text="+"
 text="00:00 / 00:00"
@@ -65,4 +82,4 @@ text="⋮"
 text="▶"
 text="⛶"
 text="✕"
-::error::no picture arrived, so the chat could not be photographed
+::error::no download button under the picture
