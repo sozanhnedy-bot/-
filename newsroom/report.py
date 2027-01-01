@@ -219,6 +219,12 @@ def build(queue: dict, now: datetime | None = None) -> dict:
         for item in waiting:
             lines.append(f"- {item.get('request_id')} · {item_reason(item)} · "
                          f"الدور بعد: {(item.get('next_attempt_at') or '—')}")
+    not_important = [i for i in items
+                     if str(i.get("state")) == common.STATE_NOT_IMPORTANT]
+    if not_important:
+        lines += ["", "## اترمى كـ«مش مهم» (بابه النص اللي اتحكم عليه)", ""]
+        for item in not_important[-10:]:
+            lines.append(f"- {item.get('request_id')} · {item_reason(item)[:200]}")
     if needs_attention:
         lines += ["", "## محتاج مراجعة", ""] + [f"- {r}" for r in reasons]
 
@@ -241,6 +247,9 @@ def build(queue: dict, now: datetime | None = None) -> dict:
         "stopped_for_image": [{"request_id": i.get("request_id"),
                                "reason_ar": i.get("last_error_ar")} for i in stopped_for_image],
         "dropped_insufficient_sources": counts.get(common.STATE_DROPPED, 0),
+        "dropped_not_important": [{"request_id": i.get("request_id"),
+                                   "reason_ar": item_reason(i),
+                                   "judged_text": item_reason(i)} for i in not_important[-10:]],
         "waiting": [{"request_id": i.get("request_id"), "reason_ar": item_reason(i),
                      "next_attempt_at": i.get("next_attempt_at")} for i in waiting],
         "waiting_count": len(waiting),

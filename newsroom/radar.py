@@ -649,6 +649,22 @@ def _bare(word: str) -> str:
     """الكلمة من غير «ال» التعريف: «الفائدة» و«فائدة» نفس الكلمة في بوابة الأهمية."""
     return word[2:] if word.startswith("ال") and len(word) > 3 else word
 
+# لاحقات شائعة: «وفيات» و«وفاة» و«إصابات» و«إصابة» لازم يتطابقوا في بوابة الأهمية.
+# ٢ يناير: 0040 اترمى لأن القائمة فيها «وفيات» والعنوان فيه «وفاة».
+_SUFFIXES = ("ات", "ون", "ين", "ان", "ها", "هم", "كم", "نا", "ة", "ه")
+_WEAK_LETTERS = "اويىأإآ"
+
+
+def _skeleton(word: str) -> str:
+    """هيكل الكلمة: من غير «ال» ولا لاحقة ولا حروف علة، عشان المفرد والجمع يتقابلوا."""
+    text = _bare(word)
+    for suffix in _SUFFIXES:
+        if text.endswith(suffix) and len(text) - len(suffix) >= 2:
+            text = text[: -len(suffix)]
+            break
+    stripped = "".join(ch for ch in text if ch not in _WEAK_LETTERS)
+    return stripped if len(stripped) >= 2 else text
+
 
 IMPORTANCE_WORDS = {
     # أمن وحرب وسياسة خارجية
@@ -692,26 +708,38 @@ COUNTRY_WORDS = {
     "التركي", "الروسي", "الاوكراني", "الأوكراني", "السوري", "اللبناني", "العراقي",
 }
 COUNTRY_NORMALIZED = {_bare(common.normalize_ar(word)) for word in COUNTRY_WORDS}
+COUNTRY_SKELETONS = {_skeleton(common.normalize_ar(word)) for word in COUNTRY_WORDS}
+EVENT_SIGNAL_SKELETONS = {_skeleton(common.normalize_ar(word)) for word in EVENT_SIGNAL_WORDS}
 # الرياضة العادية مش خبر مهم. بس الأحداث الكبيرة لأ.
 SPORTS_MAJOR_WORDS = {
     "كأس العالم", "كاس العالم", "كأس الأمم", "كاس الامم", "أولمبياد", "اولمبياد",
     "نهائي دوري أبطال", "تأهل", "تصفيات", "منتخب مصر", "المونديال", "بطولة أفريقيا",
 }
 IMPORTANCE_NORMALIZED = {_bare(common.normalize_ar(word)) for word in IMPORTANCE_WORDS}
+IMPORTANCE_SKELETONS = {_skeleton(common.normalize_ar(word)) for word in IMPORTANCE_WORDS}
 SPORTS_MAJOR_NORMALIZED = {common.normalize_ar(word) for word in SPORTS_MAJOR_WORDS}
 
 
 def importance(text: str) -> tuple[bool, str]:
-    """الخبر مهم؟ (قرار ١ يناير) — بيرجّع (مهم؟، السبب)."""
+    """الخبر مهم؟ (قرار ١ يناير) — بيرجّع (مهم؟، السبب).
+
+    ٢ يناير: المطابقة بقت على الهيكل كمان مش على الكلمة الحرفية، لأن «وفاة» و«وفيات»
+    و«إصابة» و«إصابات» كانوا بيفوّتوا (0040). والنداء بقى على نص الخبر مش على اسم
+    الترند (0047).
+    """
     plain = common.normalize_ar(text)
     words = {_bare(word) for word in plain.split()}
+    skeletons = {_skeleton(word) for word in words}
     if any(common.normalize_ar(phrase) in plain for phrase in SPORTS_MAJOR_WORDS):
         return True, "حدث رياضي كبير"
     if words & IMPORTANCE_NORMALIZED:
         hit = sorted(words & IMPORTANCE_NORMALIZED)[:3]
         return True, "فيه أثر: " + "، ".join(hit)
+    stem_hit = skeletons & IMPORTANCE_SKELETONS
+    if stem_hit:
+        return True, "فيه أثر (جذر): " + "، ".join(sorted(stem_hit)[:3])
     # بلد/منطقة معروفة + فعل حدث = خبر مهم (الحرب في لبنان، التصعيد مع إيران…).
-    if (words & COUNTRY_NORMALIZED) and (words & EVENT_SIGNAL_NORMALIZED):
+    if (skeletons & COUNTRY_SKELETONS) and (skeletons & EVENT_SIGNAL_SKELETONS):
         return True, "بلد أو منطقة معروفة + حدث"
     return False, "مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)"
 
