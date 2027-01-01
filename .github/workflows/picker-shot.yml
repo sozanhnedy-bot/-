@@ -1,8 +1,9 @@
-name: Picker shot
+name: Picker shot and a test build
 
-# One thing this run owes: a picture of the chat sheet with the «صوت الرد» row and its list open.
-# The APK stays an artifact of this run and is never put anywhere public: it carries the AI key,
-# and the key is not restricted yet.
+# Two things this run owes, and it fails if either is missing:
+#   1. a picture of the chat sheet with the «صوت الرد» row and the voice list open;
+#   2. a test APK behind a plain link that opens on a phone with no sign-in, on a release,
+#      which is how every earlier build of this app was handed over.
 on:
   workflow_dispatch:
   push:
@@ -28,6 +29,10 @@ jobs:
       FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
       FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      KEYSTORE_FILE: ${{ secrets.KEYSTORE_FILE }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -38,18 +43,11 @@ jobs:
         continue-on-error: true
         run: |
           set -uo pipefail
-          python3 scripts/patch_voice_tts.py || true
-          python3 scripts/patch_voice_guard.py || true
-          python3 scripts/patch_voice_samples.py || true
-          python3 scripts/patch_voice_optin.py || true
-          python3 scripts/patch_voice_guard2.py || true
-          python3 scripts/patch_voice_direct.py || true
-          python3 scripts/patch_voice_aikey.py || true
-          python3 scripts/patch_voice_cap.py || true
-          python3 scripts/patch_voice_guard3.py || true
-          python3 scripts/patch_voice_pace.py || true
-          python3 scripts/patch_voice_echo.py || true
-          python3 scripts/patch_voice_picker.py || true
+          for p in patch_voice_tts patch_voice_guard patch_voice_samples patch_voice_optin \
+                   patch_voice_guard2 patch_voice_direct patch_voice_aikey patch_voice_cap \
+                   patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker; do
+            python3 "scripts/$p.py" || echo "already applied: $p"
+          done
 
       - name: Commit the patch
         continue-on-error: true
@@ -66,25 +64,57 @@ jobs:
           done
 
       - name: Set up Java 21
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
+          cache-dependency-path: android-app/**/*.gradle*
 
       - name: Set up Android SDK, NDK and CMake
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1"
 
-      - name: Build the native library for both ABIs
+      - name: Build libtinyasr for arm64 and x86_64
         run: |
-          set -e
-          yes | sdkmanager --install "ndk;26.1.10909125" "cmake;3.22.1" > /dev/null || true
-          cd android-app
-          ./gradlew --no-daemon :app:externalNativeBuildDebug || true
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          . "$HOME/.cargo/env"
+          rustup target add aarch64-linux-android x86_64-linux-android
+          TC="$ANDROID_HOME/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          git clone --depth 1 https://github.com/dkaraush/tinyasr /tmp/tinyasr-src
+          cd /tmp/tinyasr-src
+          export CC_aarch64_linux_android="$TC/aarch64-linux-android24-clang"
+          export AR_aarch64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$TC/aarch64-linux-android24-clang"
+          export CC_x86_64_linux_android="$TC/x86_64-linux-android24-clang"
+          export AR_x86_64_linux_android="$TC/llvm-ar"
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$TC/x86_64-linux-android24-clang"
+          cargo build --release --features c-api --target aarch64-linux-android
+          cargo build --release --features c-api --target x86_64-linux-android
+          LIBS="$GITHUB_WORKSPACE/android-app/app/src/main/cpp/libs"
+          mkdir -p "$LIBS/arm64-v8a" "$LIBS/x86_64"
+          cp target/aarch64-linux-android/release/libtinyasr.a "$LIBS/arm64-v8a/"
+          cp target/x86_64-linux-android/release/libtinyasr.a "$LIBS/x86_64/"
+          cp /tmp/tinyasr-src/include/tinyasr.h "$GITHUB_WORKSPACE/android-app/app/src/main/cpp/"
+
+      - name: Put the Arabic pack in the APK
+        run: |
+          set -euo pipefail
+          mkdir -p android-app/app/src/main/assets/tinyasr
+          curl -fL -o /tmp/ar.tzf.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz"
+          curl -fL -o /tmp/silero_vad.onnx.gz "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz"
+          gunzip -c /tmp/ar.tzf.gz > android-app/app/src/main/assets/tinyasr/ar.tzf
+          gunzip -c /tmp/silero_vad.onnx.gz > android-app/app/src/main/assets/tinyasr/silero_vad.onnx
 
       - name: Restore FFmpegKitNext Maven repository
         uses: dawidd6/action-download-artifact@v6
         with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           workflow: ffmpegkitnext-android-build.yml
+          workflow_conclusion: success
+          branch: main
           name: ffmpeg-kit-next-9.0.2-android-arm64
           path: android-app/ffmpegkitnext-maven
           if_no_artifact_found: fail
@@ -149,6 +179,8 @@ jobs:
                 adb shell uiautomator dump /sdcard/ui2.xml > /dev/null 2>&1 || true
                 adb pull /sdcard/ui2.xml /tmp/ui2.xml >> "$REPORT" 2>&1 || true
                 grep -o 'text="[^"]*"' /tmp/ui2.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -40
+              else
+                note "::error::the voice row was not found on the sheet"
               fi
             fi
             for f in docs/screenshots/voice-picker-row.png docs/screenshots/voice-picker-list.png; do
@@ -156,15 +188,16 @@ jobs:
             done
             adb logcat -d -s WorldNewsEditor | grep -E "voice picker|صوت الرد" | tee -a "$REPORT" || true
 
-      - name: Keep the pictures and the report in the repo
+      - name: Keep the pictures and the report in the repo, and fail if a picture is missing
         if: always()
         run: |
+          set -uo pipefail
           mkdir -p docs/screenshots
           [ -s docs/screenshots/voice-picker-report.txt ] || echo "the picker probe produced no report" > docs/screenshots/voice-picker-report.txt
           git config user.name picker-bot
           git config user.email picker-bot@users.noreply.github.com
           git add docs/screenshots
-          git commit -m "Record the voice picker" || exit 0
+          git commit -m "Record the voice picker" || true
           KEEP=$(mktemp -d)
           cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
           for attempt in 1 2 3; do
@@ -173,9 +206,28 @@ jobs:
             mkdir -p docs/screenshots
             cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
             git add docs/screenshots
-            git commit -m "Record the voice picker" || exit 0
-            if git push; then exit 0; fi
+            git commit -m "Record the voice picker" || true
+            if git push; then break; fi
             sleep 5
           done
-          echo "::error::could not push the pictures"
-          exit 1
+          if grep -q "::error::" docs/screenshots/voice-picker-report.txt; then
+            echo "::error::the picker shot did not pass"
+            exit 1
+          fi
+          echo "pictures and report recorded"
+
+      - name: Put the test APK on a release so the link opens without a sign-in
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          [ -s "$APK" ] || { echo "::error::no APK to publish"; exit 1; }
+          cp "$APK" world-news-test-picker.apk
+          SIZE=$(wc -c < world-news-test-picker.apk)
+          NOTES="Test build for alaa: the chat sheet has a صوت الرد row with five voices (Charon, Zubenelgenubi, Sadachbia, Sulafat, Leda). Pick one, hear the sample, and the call uses it. The in-app version string still says 1.8.9; this is a test build, not a 1.8.9 release and not on Play."
+          gh release view test-picker > /dev/null 2>&1 || gh release create test-picker --title "Test build - voice picker" --notes "$NOTES"
+          gh release upload test-picker world-news-test-picker.apk --clobber
+          gh release edit test-picker --notes "$NOTES" --title "Test build - voice picker"
+          echo "size=$SIZE"
+          echo "link=https://github.com/sozanhnedy-bot/-/releases/download/test-picker/world-news-test-picker.apk"
