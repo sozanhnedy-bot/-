@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T14:22:50Z",
+  "updated_at": "2027-01-01T14:22:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 18
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -19857,13 +19857,6 @@
     {
       "at": "2027-01-01T11:54:45Z",
       "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 151 كلمة والمطلوب 200 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0024"
-    },
-    {
-      "at": "2027-01-01T11:54:45Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0024 في 13 ثانية (كود 1).",
       "request_id": "NR-20270101-0024"
@@ -21161,6 +21154,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T14:22:53Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
