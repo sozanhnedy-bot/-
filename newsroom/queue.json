@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:18:03Z",
+  "updated_at": "2027-01-01T18:20:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19753,6 +19753,12 @@
           "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T18:20:14Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19834,8 +19840,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0027",
       "stage": "publisher",
-      "started_at": "2027-01-01T17:19:32Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T18:20:14Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19860,7 +19866,7 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T17:19:32Z"
+      "updated_at": "2027-01-01T18:20:14Z"
     },
     {
       "article": {
@@ -20808,12 +20814,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:14:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T16:24:50Z",
       "robot": "radar",
@@ -22042,6 +22042,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T18:20:14Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
+      "request_id": "NR-20270101-0027"
     }
   ]
 }
