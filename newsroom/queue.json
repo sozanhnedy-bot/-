@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T06:07:21Z",
+  "updated_at": "2027-01-01T06:07:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17065,12 +17065,6 @@
       "at": "2027-01-01T02:08:09Z",
       "robot": "radar",
       "status": "not_news",
-      "reason_ar": "ترند «مسلسل عالم افتراضي 10» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "not_news",
       "reason_ar": "ترند «عيد رأس السنة» ترفيهي أو تهاني — اتخطى قبل المصادر."
     },
     {
@@ -18309,6 +18303,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0009 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0009"
+    },
+    {
+      "at": "2027-01-01T06:07:24Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
