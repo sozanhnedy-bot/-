@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:43:43Z",
+  "updated_at": "2027-01-01T12:43:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18935,6 +18935,12 @@
           "reason_ar": "الكاتب سلّم مقال «راؤول كاسترو يشدد على قدرة كوبا في تجاوز العقبات وسط تصاعد التوترات مع واشنطن» (344 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T12:43:45Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19008,8 +19014,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0025",
       "stage": "illustrator",
-      "started_at": "2027-01-01T12:43:24Z",
-      "state": "queued",
+      "started_at": "2027-01-01T12:43:45Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19040,16 +19046,10 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T12:43:40Z"
+      "updated_at": "2027-01-01T12:43:45Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:22:12Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «أرز» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T10:22:12Z",
       "robot": "radar",
@@ -20343,6 +20343,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0025 في 19 ثانية (كود 0).",
+      "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T12:43:45Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0025 (المرحلة illustrator).",
       "request_id": "NR-20270101-0025"
     }
   ]
