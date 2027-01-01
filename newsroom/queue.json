@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:44Z",
+  "updated_at": "2027-01-01T18:20:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20456,6 +20456,12 @@
           "reason_ar": "استنى 2 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T18:20:47Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20464,8 +20470,8 @@
       "publication": null,
       "request_id": "NR-20270101-0031",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:17:50Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T18:20:47Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20500,7 +20506,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T18:17:51Z",
+      "updated_at": "2027-01-01T18:20:47Z",
       "written_by": "agent"
     },
     {
@@ -20875,12 +20881,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «اون سبورت بث مباشر» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T16:24:55Z",
       "robot": "radar",
@@ -22119,6 +22119,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0030 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0030"
+    },
+    {
+      "at": "2027-01-01T18:20:47Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0031 (المرحلة publisher).",
+      "request_id": "NR-20270101-0031"
     }
   ]
 }
