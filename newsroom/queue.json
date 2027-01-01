@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:33Z",
+  "updated_at": "2027-01-01T21:35:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21372,6 +21372,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:35:35Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -21380,8 +21386,8 @@
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "illustrator",
-      "started_at": "2027-01-01T21:34:01Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:35:35Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21406,7 +21412,7 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:34:01Z",
+      "updated_at": "2027-01-01T21:35:35Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -21956,12 +21962,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:28Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23243,6 +23243,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0034 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:35:35Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0036 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0036"
     }
   ]
 }
