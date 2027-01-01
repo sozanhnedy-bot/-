@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:33:14Z",
+  "updated_at": "2027-01-01T07:33:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 3,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 4
+      "www.alquds.co.uk": 5
     },
     "idle_chain": 0
   },
@@ -17118,15 +17118,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T07:33:24Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T08:33:24Z",
       "publication": null,
       "request_id": "NR-20270101-0016",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17151,23 +17157,11 @@
         ],
         "title": "“ميتا” ستدفع 150 مليون دولار لولاية تكساس على خلفية فضيحة “كامبريدج أناليتيكا”"
       },
-      "updated_at": "2027-01-01T07:33:14Z",
-      "started_at": "2027-01-01T07:33:14Z"
+      "updated_at": "2027-01-01T07:33:24Z",
+      "started_at": "2027-01-01T07:33:16Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:31:37Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «سعر البنزين» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T02:31:37Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «وصول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T02:31:37Z",
       "robot": "radar",
@@ -18406,6 +18400,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0016 (المرحلة writer).",
+      "request_id": "NR-20270101-0016"
+    },
+    {
+      "at": "2027-01-01T07:33:20Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 368)، www.annahar.com: جلب 0 حرف ← متصفح 4100 حرف (النهاية 4100)",
+      "request_id": "NR-20270101-0016"
+    },
+    {
+      "at": "2027-01-01T07:33:25Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0016 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0016"
     }
   ]
