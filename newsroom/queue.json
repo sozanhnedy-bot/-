@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:18:55Z",
+  "updated_at": "2027-01-01T22:18:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22668,6 +22668,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:18:57Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T22:18:57Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -22741,9 +22753,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0043",
-      "stage": "editor",
-      "started_at": "2027-01-01T22:18:55Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2027-01-01T22:18:57Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22768,8 +22780,10 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:18:55Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T22:18:57Z",
+      "written_by": "agent",
+      "handoff_at": "2027-01-01T22:18:57Z",
+      "claim": null
     },
     {
       "age_hours": 5.47,
@@ -23106,13 +23120,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:41:23Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0036"
-    },
     {
       "at": "2027-01-01T21:41:28Z",
       "robot": "writer",
@@ -24393,6 +24400,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0043 (المرحلة editor).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:18:57Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "11 كلمة مش في القاموس ولا في المصادر (مسموحة): واصلت، مكونة، وتجدر، المتصاعدة، حافظت، مسلحة",
       "request_id": "NR-20270101-0043"
     }
   ]
