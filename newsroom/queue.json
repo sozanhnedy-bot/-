@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:37Z",
+  "updated_at": "2027-01-01T18:20:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20346,6 +20346,12 @@
           "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T18:20:39Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20354,8 +20360,8 @@
       "publication": null,
       "request_id": "NR-20270101-0030",
       "stage": "publisher",
-      "started_at": "2027-01-01T17:19:55Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T18:20:39Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -20392,7 +20398,7 @@
         ],
         "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل"
       },
-      "updated_at": "2027-01-01T17:19:55Z",
+      "updated_at": "2027-01-01T18:20:39Z",
       "written_by": "agent"
     },
     {
@@ -20863,12 +20869,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ملك زاهر» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T16:24:55Z",
       "robot": "radar",
@@ -22105,6 +22105,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0029"
+    },
+    {
+      "at": "2027-01-01T18:20:39Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0030 (المرحلة publisher).",
+      "request_id": "NR-20270101-0030"
     }
   ]
 }
