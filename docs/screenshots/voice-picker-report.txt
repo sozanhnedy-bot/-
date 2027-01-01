@@ -4,16 +4,47 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 6011
-WaitTime: 6126
+TotalTime: 5628
+WaitTime: 5663
 Complete
-dismissing a system dialog on attempt 1
-::error::the صوتيات tab was not on screen
-dismissing a system dialog on attempt 1
-/sdcard/row.png: 1 file pulled, 0 skipped. 20.8 MB/s (99867 bytes in 0.005s)
+tapped the صوتيات tab
+the row appeared on attempt 1
+/sdcard/row.png: 1 file pulled, 0 skipped. 19.1 MB/s (98257 bytes in 0.005s)
 text=""
-text="Close app"
-text="Pixel Launcher isn't responding"
-text="Wait"
-picker row:  bounds: not found
-::error::the voice row was not found on the sheet
+text="+"
+text="00:00 / 00:00"
+text="إنشاء وسائط"
+text="احفظ"
+text="اختار التعليق الصوتي · مفيش تعليق"
+text="التايم لاين فاضي · اضغط + لإضافة مقطع"
+text="الكارت"
+text="تأثيرات"
+text="تصدير"
+text="صوت الرد · Charon"
+text="صوت"
+text="صوتيات"
+text="فيديو"
+text="كتم التعليق الصوتي · مفيش تعليق"
+text="ملصقات"
+text="نص"
+text="نصوص"
+text="‹"
+text="⋮"
+text="▶"
+text="⛶"
+text="✕"
+picker row: text="صوت الرد · Charon" bounds: 259 2046 563 2136 
+picker row centre: 411 2091
+/sdcard/list.png: 1 file pulled, 0 skipped. 47.6 MB/s (121544 bytes in 0.002s)
+text=""
+text="إلغاء"
+text="زوبينيلجينوبي — راجل"
+text="زيفير — ست"
+text="ساداكبيا — راجل"
+text="سولافات — ست"
+text="شارون — راجل"
+text="صوت الرد"
+text="ليدا — ست"
+voice list open: yes
+ok: docs/screenshots/voice-picker-row.png 98257 bytes
+ok: docs/screenshots/voice-picker-list.png 121544 bytes

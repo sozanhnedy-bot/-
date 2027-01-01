@@ -1,20 +1,38 @@
 == a picture asked for in the chat ==
-date: 2027-01-01T12:17:43Z
+date: 2027-01-01T12:32:46Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
-LaunchState: COLD
-Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3326
-WaitTime: 3446
+LaunchState: UNKNOWN (0)
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
+WaitTime: 1480
 Complete
 the picture failed before it arrived
+01-01 12:32:52.565  5838  5838 I WorldNewsEditor: order hint: image text=ارسم صورة قطة مصرية بتشرب شاي على مقهى
+01-01 12:33:03.656  5838  5838 I WorldNewsEditor: image style: painting from "رسم"
+01-01 12:33:03.657  5838  5838 I WorldNewsEditor: image prompt: order=ارسم صورة قطة مصرية بتشرب شاي على مقهى english=An Egyptian cat drinking tea at a traditional outdoor cafe, sunny daylight, cinematic style, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave
 picture logged: 0
-01-01 12:18:01.335  5828  5828 I WorldNewsEditor: image prompt: order=ارسم صورة قطة مصرية بتشرب شاي على مقهى english=Egyptian cat drinking tea at a traditional outdoor cafe, sunny atmosphere, cinematic lighting, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave
-/sdcard/chat.png: 1 file pulled, 0 skipped. 115.2 MB/s (296435 bytes in 0.002s)
+01-01 12:33:03.657  5838  5838 I WorldNewsEditor: image prompt: order=ارسم صورة قطة مصرية بتشرب شاي على مقهى english=An Egyptian cat drinking tea at a traditional outdoor cafe, sunny daylight, cinematic style, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave
+/sdcard/chat.png: 1 file pulled, 0 skipped. 75.9 MB/s (94126 bytes in 0.001s)
 text=""
-text="Close app"
-text="Pixel Launcher isn't responding"
-text="Wait"
+text="+"
+text="00:00 / 00:00"
+text="إنشاء وسائط"
+text="احفظ"
+text="التايم لاين فاضي · اضغط + لإضافة مقطع"
+text="الكارت"
+text="تأثيرات"
+text="تصدير"
+text="صوت"
+text="صوتيات"
+text="فيديو"
+text="ملصقات"
+text="نص"
+text="نصوص"
+text="‹"
+text="⋮"
+text="▶"
+text="⛶"
+text="✕"
 ::error::no picture arrived, so the chat could not be photographed
