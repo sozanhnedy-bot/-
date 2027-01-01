@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:56:00Z",
+  "updated_at": "2027-01-01T06:07:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16469,6 +16469,12 @@
           "reason_ar": "استنى 21 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T06:07:15Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -16477,8 +16483,8 @@
       "publication": null,
       "request_id": "NR-20270101-0009",
       "stage": "publisher",
-      "started_at": "2027-01-01T05:45:52Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T06:07:15Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -16509,7 +16515,7 @@
         ],
         "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان"
       },
-      "updated_at": "2027-01-01T05:45:52Z",
+      "updated_at": "2027-01-01T06:07:15Z",
       "written_by": "agent"
     },
     {
@@ -17030,12 +17036,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «الحرس الوطني» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T02:08:09Z",
       "robot": "radar",
@@ -18274,6 +18274,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T06:07:15Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0009 (المرحلة publisher).",
+      "request_id": "NR-20270101-0009"
     }
   ]
 }
