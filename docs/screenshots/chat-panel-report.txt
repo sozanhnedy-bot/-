@@ -1,24 +1,24 @@
 == the chat as a panel in the editor ==
-date: 2027-01-01T15:44:57Z
+date: 2027-01-01T16:05:02Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5192
-WaitTime: 5199
+TotalTime: 4451
+WaitTime: 4466
 Complete
 the panel opened on attempt 1
 panel opened: 1
-01-01 15:45:02.591  6403  6403 I WorldNewsEditor: chat replay: 3 lines
-01-01 15:45:04.349  6403  6403 I WorldNewsEditor: sheet opened: الشات at 126180
-01-01 15:45:04.350  6403  6403 I WorldNewsEditor: chat panel: open
-01-01 15:45:04.378  6403  6403 I WorldNewsEditor: chat order: اكتب سكريبت عن البحر الأحمر
+01-01 16:05:06.496  6231  6231 I WorldNewsEditor: chat replay: 3 lines
+01-01 16:05:09.141  6231  6231 I WorldNewsEditor: sheet opened: الشات at 123348
+01-01 16:05:09.145  6231  6231 I WorldNewsEditor: chat panel: open
+01-01 16:05:09.193  6231  6231 I WorldNewsEditor: chat order: اكتب سكريبت عن البحر الأحمر
 sent back to close the media sheet on attempt 1
 sent back to close the media sheet on attempt 2
 no sheet on screen
-/sdcard/panel.png: 1 file pulled, 0 skipped. 83.1 MB/s (167820 bytes in 0.002s)
+/sdcard/panel.png: 1 file pulled, 0 skipped. 34.2 MB/s (168454 bytes in 0.005s)
 text=""
 text="&#127908;"
 text="+"
@@ -31,7 +31,7 @@ text="اكتب سكريبت عن البحر الأحمر"
 text="التايم لاين فاضي · اضغط + لإضافة مقطع"
 text="الشات"
 text="الكارت"
-text="الوصف اللي راح للموديل: Egyptian cat drinking tea at a street cafe, cinematic lighting, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave"
+text="الوصف اللي راح للموديل: An Egyptian cat drinking tea at a traditional outdoor cafe, sunny day, cinematic lighting, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave"
 text="بجيب الصورة…"
 text="تأثيرات"
 text="تصدير"
@@ -47,7 +47,7 @@ text="▶"
 the order is on the panel
 tapped the chat field
 keyboard: mInputShown=true
-/sdcard/keyboard.png: 1 file pulled, 0 skipped. 86.8 MB/s (212715 bytes in 0.002s)
+/sdcard/keyboard.png: 1 file pulled, 0 skipped. 70.0 MB/s (213442 bytes in 0.003s)
 tapped the panel's close
 close not seen in the log
 tapped the tool row's الشات
@@ -59,7 +59,7 @@ text="ارسم صورة قطة مصرية بتشرب شاي على مقهى"
 text="اكتب سكريبت عن البحر الأحمر"
 text="التايم لاين فاضي · اضغط + لإضافة مقطع"
 text="الشات"
-text="الوصف اللي راح للموديل: Egyptian cat drinking tea at a street cafe, cinematic lighting, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave"
+text="الوصف اللي راح للموديل: An Egyptian cat drinking tea at a traditional outdoor cafe, sunny day, cinematic lighting, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave"
 text="بجيب الصورة…"
 text="تأثيرات"
 text="تصدير"
@@ -69,8 +69,8 @@ text="نص"
 text="⋮"
 text="✕"
 the messages survived closing and opening the panel
-/sdcard/reopened.png: 1 file pulled, 0 skipped. 81.3 MB/s (210841 bytes in 0.002s)
-ok: docs/screenshots/chat-panel.png 167820 bytes
-ok: docs/screenshots/chat-panel-keyboard.png 212715 bytes
-ok: docs/screenshots/chat-panel-reopened.png 210841 bytes
+/sdcard/reopened.png: 1 file pulled, 0 skipped. 97.8 MB/s (197630 bytes in 0.002s)
+ok: docs/screenshots/chat-panel.png 168454 bytes
+ok: docs/screenshots/chat-panel-keyboard.png 213442 bytes
+ok: docs/screenshots/chat-panel-reopened.png 197630 bytes
 result: the chat is a panel in the editor, and its messages survive a close and open
