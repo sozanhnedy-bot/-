@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:46:03Z",
+  "updated_at": "2027-01-01T22:46:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23345,6 +23345,12 @@
           "reason_ar": "الرادار طلب الخبر «أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:46:06Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -23353,7 +23359,7 @@
       "publication": null,
       "request_id": "NR-20270101-0046",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23378,7 +23384,8 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T22:00:19Z"
+      "updated_at": "2027-01-01T22:46:06Z",
+      "started_at": "2027-01-01T22:46:06Z"
     },
     {
       "age_hours": 3.67,
@@ -23494,13 +23501,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:18:44Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270101-0043"
-    },
     {
       "at": "2027-01-01T22:18:44Z",
       "robot": "writer",
@@ -24730,6 +24730,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0045 في 12 ثانية (كود 1).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:46:06Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0046 (المرحلة writer).",
+      "request_id": "NR-20270101-0046"
     }
   ]
 }
