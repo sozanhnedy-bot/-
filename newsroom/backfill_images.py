@@ -107,20 +107,44 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--with-covers", action="store_true",
                         help="يدّي غلاف للبوستات اللي بلا صورة")
+    parser.add_argument("--image-urls", help="ملف فيه روابط صور محددة (مرحلة واحدة بس)")
+    parser.add_argument("--batch-size", type=int, default=0,
+                        help="أقصى عدد بوستات تتعدّل في التشغيل الواحد")
+    parser.add_argument("--state", default="_stage/backfill-done.json",
+                        help="ملف البوستات اللي اتعدّلت خلاص (مفيش تعديل مرتين)")
     args = parser.parse_args()
+
+    only_urls: set[str] = set()
+    if args.image_urls:
+        only_urls = {line.strip() for line in Path(args.image_urls).read_text(
+            encoding="utf-8").splitlines() if line.strip()}
+    state_path = common.ROOT / args.state
+    done: set[str] = set()
+    if state_path.is_file():
+        try:
+            done = set(json.loads(state_path.read_text(encoding="utf-8")).get("done") or [])
+        except ValueError:
+            done = set()
 
     creds = credentials()
     token = access_token(creds)
     posts = list_posts(token, creds["blog_id"], args.limit)
     print(f"[backfill] بوستات منشورة: {len(posts)}", flush=True)
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
-    touched, skipped, covered = [], [], []
+    touched, skipped, covered, failed = [], [], [], []
 
     for post in posts:
         post_id = str(post.get("id") or "")
         content = str(post.get("content") or "")
         title = str(post.get("title") or "")
+        if post_id in done:
+            skipped.append(post_id)
+            continue
         images = sorted(set(IMAGE_PATTERN.findall(content)))
+        if only_urls:
+            images = [url for url in images if url in only_urls]
+            if not images:
+                continue
         new_content = content
         for url in images:
             relative = url.split("/-/", 1)[-1]
@@ -132,7 +156,8 @@ def main() -> int:
                 print(f"[backfill] تعذّر تجهيز {relative}: {type(exc).__name__}", flush=True)
                 continue
             new_content = new_content.replace(url, f"{common.SITE_URL}{webp_relative}")
-        if new_content == content and args.with_covers and not images:
+        # الغلاف بس للبوست اللي مفيهوش أي صورة خالص — مش لإضافة غلاف على بوست عنده واحد.
+        if new_content == content and args.with_covers and not images and "<img" not in content:
             cover = cover_for(title)
             if cover:
                 block = (f'<div style="text-align:center;margin:0 0 18px;">'
@@ -168,11 +193,21 @@ def main() -> int:
             print(f"[backfill] تحذير: وسوم {post_id} اتغيرت "
                   f"({post.get('labels')} → {after.get('labels')})", flush=True)
         print(f"[backfill] {post_id} — {'تم' if ok else 'فشل التحقق'} — {title[:45]}", flush=True)
+        if not ok:
+            failed.append(post_id)
         if ok:
             touched.append(post_id)
+            done.add(post_id)
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            state_path.write_text(json.dumps({"done": sorted(done)}, ensure_ascii=False),
+                                  encoding="utf-8")
+        if args.batch_size and len(touched) >= args.batch_size:
+            print(f"[backfill] وصلنا حد الدفعة ({args.batch_size}) — بنقف هنا.", flush=True)
+            break
 
     summary = {"posts": len(posts), "touched": len(touched), "touched_ids": touched,
-               "covered": covered, "skipped": len(skipped)}
+               "covered": covered, "skipped": len(skipped),
+               "already_done": len(done), "failed": failed}
     (common.ROOT / "_stage" / "backfill-report.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False), flush=True)
