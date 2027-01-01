@@ -35,6 +35,8 @@ PUBLISH_VERIFY_SECONDS = int(os.environ.get("NEWSROOM_PUBLISH_VERIFY_SECONDS") o
 PUBLISH_VERIFY_POLL_SECONDS = 15
 # اسم الصورة المتولّدة جوه فيه رقم الطلب اللي اتولدت له؛ ده اللي بيربط الصورة بالخبر.
 IMAGE_NAME_RE = re.compile(r"^assets/news-images/gen-nr-(?P<rid>\d{8}-\d{4})\.(?:jpe?g|png|webp)$")
+# قرار ١ يناير: ممنوع النشر من غير غلاف. البند يرجع للرسّام مرتين على الأكثر.
+COVER_ROUNDS_MAX = int(os.environ.get("NEWSROOM_COVER_ROUNDS_MAX") or 2)
 
 
 def credentials() -> dict:
@@ -326,6 +328,39 @@ def cover_omitted(image: dict | None) -> bool:
 def content_without_cover(article: dict) -> str:
     """نفس محتوى المقال من غير بلوك الصورة."""
     return common.normalize_direction(str(article.get("html") or ""))
+
+
+def cover_gate(queue: dict, item: dict, image: dict | None, has_cover: bool) -> None:
+    """ممنوع النشر من غير غلاف حقيقي (قرار ١ يناير).
+
+    البند يرجع للرسّام يجيب صورة كومونز، وبعد دورتين بدون صورة يقف بسببه المكتوب
+    بدل ما يلفّ في حلقة. الحالات اللي بتوصل هنا: مفيش صورة، أو الغلاف كارت عنوان.
+    """
+    rounds = int(item.get("cover_rounds") or 0)
+    if rounds < COVER_ROUNDS_MAX:
+        item["cover_rounds"] = rounds + 1
+        common.save_queue(queue)
+        raise common.Rejection(
+            "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز "
+            f"(دورة {rounds + 1} من {COVER_ROUNDS_MAX}).",
+            target_stage=common.STAGE_ILLUSTRATOR)
+    item["state"] = common.STATE_BLOCKED
+    item["last_error_ar"] = ("مفيش صورة غلاف بعد دورتين من الرسّام — "
+                             "النشر من غير غلاف ممنوع، ومحتاج صورة من حد.")
+    item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(minutes=30))
+    common.record_event(
+        item, "publisher", common.STATE_BLOCKED,
+        f"استنى 30 دقيقة: مفيش صورة غلاف بعد {COVER_ROUNDS_MAX} دورات من الرسّام.")
+    common.log_run(queue, "publisher", "cover_missing",
+                   "الغلاف كارت عنوان مصمم، ومفيش صورة حقيقية بعد دورتين."
+                   if has_cover else
+                   "مفيش صورة غلاف بعد دورتين من الرسّام، والبند وقف.",
+                   item["request_id"])
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"],
+                      f"newsroom: {item['request_id']} وقف بسبب غلاف ناقص")
+    print(json.dumps({"request_id": item["request_id"], "waiting_cover": True},
+                     ensure_ascii=False), flush=True)
 
 
 def record_state(entry: dict) -> None:
@@ -716,18 +751,10 @@ def handler(queue: dict, item: dict | None) -> None:
 
     card = cover_omitted(image) or not has_cover
     if card:
-        # الكارت مصمم، وصاحب الموقع رفض الكروت كصورة مقال: البوست ينشر من غير غلاف.
-        common.log_run(queue, "publisher", "cover_omitted",
-                       "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف."
-                       if has_cover else
-                       "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-                       item["request_id"])
-        print("[publisher] الغلاف كارت عنوان: النشر من غير صورة غلاف", flush=True)
-        common.save_queue(queue)
-    else:
-        wait_for_image(str(image.get("url") or ""))
-        media_gate(queue, item)
-        common.save_queue(queue)
+        cover_gate(queue, item, image, has_cover)
+    wait_for_image(str(image.get("url") or ""))
+    media_gate(queue, item)
+    common.save_queue(queue)
     token = access_token(creds)
     # قبل النشر: المدونة نفسها هي الحكم. دفعة الطابور ممكن تفشل بعد نشر ناجح،
     # فالطابور يفضل فاكس الشغلانة معلّقة — هنا بنسجّلها done بدل ما ننشر نسخة تانية.
