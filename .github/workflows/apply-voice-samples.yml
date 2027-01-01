@@ -24,6 +24,13 @@ jobs:
   voice:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      # Without these four the APK ships with no Firebase, Gemini is unconfigured, and every
+      # voice call falls back to the phone's own TTS.
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -36,6 +43,7 @@ jobs:
           python3 scripts/patch_voice_guard.py
           python3 scripts/patch_voice_samples.py
           python3 scripts/patch_voice_optin.py
+          python3 scripts/patch_voice_guard2.py
 
       - name: Commit the patch
         run: |
@@ -137,16 +145,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
-          script: |
-            set +e
-            bash .github/scripts/voice_guard_probe.sh
-            guards=$?
-            bash .github/scripts/voice_samples_probe.sh
-            samples=$?
-            echo "guards exit=$guards samples exit=$samples"
-            [ "$guards" -eq 0 ] || echo "::error::the call guards did not all fire"
-            [ "$samples" -eq 0 ] || echo "::error::not one voice sample rendered"
-            [ "$guards" -eq 0 ] && [ "$samples" -eq 0 ]
+          script: bash .github/scripts/voice_all_probe.sh
 
       - name: Keep the wav and the report in the repo
         if: always()
