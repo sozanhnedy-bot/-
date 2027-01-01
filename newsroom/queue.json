@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:20Z",
+  "updated_at": "2027-01-01T21:35:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20628,7 +20628,8 @@
         "word_count": 283
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "تقنية",
       "created_at": "2027-01-01T17:41:31Z",
@@ -20770,6 +20771,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:35:23Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -20780,13 +20787,13 @@
         "alt": "بنك هولندي يوقف فتح الحسابات الجديدة بسبب تهديدات قرصنة متواصلة",
         "generated_at": "2027-01-01T21:35:17Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة.",
+      "next_attempt_at": "2027-01-01T21:35:53Z",
       "publication": null,
       "request_id": "NR-20270101-0031",
-      "stage": "editor",
-      "started_at": "2027-01-01T21:35:20Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T21:35:22Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20821,13 +20828,18 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T21:35:20Z",
+      "updated_at": "2027-01-01T21:35:23Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
-        "other": 1
+        "other": 2
       },
-      "rejection": null
+      "rejection": {
+        "robot": "writer",
+        "signature": "الكاتب مطلعش كلمات انجليزي للموضوع keywords_en والبند رجع له مره واحده يعيد المحاوله",
+        "count": 1
+      },
+      "keywords_retry": true
     },
     {
       "age_hours": 0.86,
@@ -21911,13 +21923,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:50:22Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0037 على البلوجر.",
-      "request_id": "NR-20270101-0037"
-    },
     {
       "at": "2027-01-01T18:50:26Z",
       "robot": "publisher",
@@ -23194,6 +23199,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0031 (المرحلة editor).",
+      "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T21:35:23Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0031 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0031"
     }
   ]
