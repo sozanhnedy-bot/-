@@ -189,6 +189,41 @@ public final class VideoPlayerActivity extends Activity {
         @android.webkit.JavascriptInterface
         public void state(String value) {
             Log.i(TAG, "video player: " + value);
+            if (value != null && value.startsWith("error-")) {
+                runOnUiThread(() -> handOffToBrowser());
+            }
+        }
+    }
+
+    /**
+     * YouTube refuses to play inside a WebView, so the same video opens in a custom tab: it sits
+     * over this screen and comes back to it. The YouTube app is tried only when no browser takes it.
+     */
+    private void handOffToBrowser() {
+        final String url = "https://www.youtube.com/watch?v=" + videoId;
+        try {
+            androidx.browser.customtabs.CustomTabsIntent.Builder builder =
+                    new androidx.browser.customtabs.CustomTabsIntent.Builder();
+            builder.setShowTitle(true);
+            androidx.browser.customtabs.CustomTabsIntent tabs = builder.build();
+            tabs.intent.setData(Uri.parse(url));
+            Log.i(TAG, "video player: opening a browser tab id=" + videoId);
+            startActivity(tabs.intent);
+            finish();
+            return;
+        } catch (Throwable failure) {
+            Log.i(TAG, "video player: no browser tab — " + failure.getClass().getSimpleName());
+        }
+        try {
+            Intent play = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            play.setPackage("com.google.android.youtube");
+            Log.i(TAG, "video player: opening the YouTube app id=" + videoId);
+            startActivity(play);
+            finish();
+        } catch (Throwable failure) {
+            Log.i(TAG, "video player: could not open the video anywhere — "
+                    + failure.getClass().getSimpleName());
+            showNote("مش لاقي طريقة أشغّل الفيديو على الجهاز ده");
         }
     }
 
