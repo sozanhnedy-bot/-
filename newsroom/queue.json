@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:07:21Z",
+  "updated_at": "2027-01-01T11:07:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18628,6 +18628,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T11:07:25Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -18710,15 +18716,22 @@
           ]
         }
       },
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "ترمب يدرس استئناف الضربات ضد إيران وإسرائيل ترفع جاهزيتها العسكرية",
+        "generated_at": "2027-01-01T11:07:25Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0024",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T11:07:21Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T11:07:24Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18743,17 +18756,10 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T11:07:21Z"
+      "updated_at": "2027-01-01T11:07:25Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T09:57:00Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0019 (المرحلة writer).",
-      "request_id": "NR-20270101-0019"
-    },
     {
       "at": "2027-01-01T09:57:09Z",
       "robot": "writer",
@@ -20024,6 +20030,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0024 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0024"
+    },
+    {
+      "at": "2027-01-01T11:07:26Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0024 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0024"
     }
   ]
