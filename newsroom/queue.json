@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:23Z",
+  "updated_at": "2027-01-01T22:16:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22820,6 +22820,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T22:16:26Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -22835,7 +22841,7 @@
       "publication": null,
       "request_id": "NR-20270101-0044",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -22866,9 +22872,9 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:16:22Z",
+      "updated_at": "2027-01-01T22:16:26Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:16:22Z",
+      "started_at": "2027-01-01T22:16:26Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -23029,13 +23035,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:37Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — الجزيرة نت 50%، الجزيرة نت 60%",
-      "request_id": "NR-20270101-0041"
-    },
     {
       "at": "2027-01-01T21:39:40Z",
       "robot": "writer",
@@ -24316,6 +24315,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0044 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:16:26Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0044 (المرحلة editor).",
       "request_id": "NR-20270101-0044"
     }
   ]
