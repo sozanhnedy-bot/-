@@ -1,0 +1,62 @@
+name: Intake gate and image backfill 1 Jan
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-final-20270101
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+  NEWSROOM_COMMIT: "1"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+  BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+  BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+  BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Apply the intake gate patch
+        run: |
+          tr -d ' \n' > /tmp/gate2.b64 <<'B64'
+          ZGlmZiAtLWdpdCBhL25ld3Nyb29tL2Nvb3JkaW5hdG9yLnB5IGIvbmV3c3Jvb20vY29vcmRpbmF0b3IucHkKaW5kZXggNGU0N2FhMi4uYjBjNTBjOSAxMDA2NDQKLS0tIGEvbmV3c3Jvb20vY29vcmRpbmF0b3IucHkKKysrIGIvbmV3c3Jvb20vY29vcmRpbmF0b3IucHkKQEAgLTMwOSw3ICszMDksNDEgQEAgZGVmIHRvcF91cF9xdWV1ZShxdWV1ZTogZGljdCkgLT4gZGljdDoKICAgICByZXR1cm4gcXVldWUKIAogCitkZWYgZHJvcF91bmltcG9ydGFudChxdWV1ZTogZGljdCkgLT4gaW50OgorICAgICIiItiq2YbYttmK2YEg2YjZgtiqINin2YTYpdiv2K7Yp9mEICjZgtix2KfYsSDZoSDZitmG2KfZitixKTog2KfZhNio2YbYryDYp9mE2YTZiiDZhdi0INiu2KjYsSDZhdmH2YUg2YXYp9mK2KrYrdis2LLYtCDZhNmHINmG2K/Yp9ihINmD2KfYqtioLgorCisgICAg2KfZhNio2YjYp9io2Kkg2LnZhNmJINin2YTYsdin2K/Yp9ixINio2KrZhdmG2Lkg2KfZhNis2K/Zitiv2Iwg2KjYsyDYp9mE2KjZhtmI2K8g2KfZhNmE2Yog2K/YrtmE2Kog2YLYqNmEINin2YTZgtix2KfYsSDZg9in2YbYqiDZhNiz2Ycg2KjYqtin2YPZhAorICAgINit2LXYqSDYp9mE2YXZiNiv2YrZhC4g2KfZhNmB2K3YtSDZh9mG2Kcg2LnZhNmJINin2YTYqNmG2YjYryDYp9mE2YTZiiDZhNiz2Ycg2YXYpyDYqNiv2KPYqti0INmD2KrYp9io2KkuCisgICAgIiIiCisgICAgZnJvbSAucmFkYXIgaW1wb3J0IGltcG9ydGFuY2UKKworICAgIGRyb3BwZWQgPSAwCisgICAgZm9yIGl0ZW0gaW4gcXVldWUuZ2V0KCJpdGVtcyIsIFtdKToKKyAgICAgICAgaWYgaXRlbS5nZXQoInN0YXRlIikgbm90IGluIChjb21tb24uU1RBVEVfUVVFVUVELCBjb21tb24uU1RBVEVfQkxPQ0tFRCk6CisgICAgICAgICAgICBjb250aW51ZQorICAgICAgICBpZiBpdGVtLmdldCgic3RhZ2UiKSBub3QgaW4gKGNvbW1vbi5TVEFHRV9SQURBUiwgY29tbW9uLlNUQUdFX1dSSVRFUik6CisgICAgICAgICAgICBjb250aW51ZQorICAgICAgICBpZiBpbnQoKGl0ZW0uZ2V0KCJhdHRlbXB0cyIpIG9yIHt9KS5nZXQoIndyaXRlciIsIDApIG9yIDApID4gMDoKKyAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgIHRpdGxlID0gc3RyKChpdGVtLmdldCgidG9waWMiKSBvciB7fSkuZ2V0KCJ0aXRsZSIpIG9yICIiKQorICAgICAgICBpbXBvcnRhbnQsIHdoeSA9IGltcG9ydGFuY2UodGl0bGUpCisgICAgICAgIGlmIGltcG9ydGFudDoKKyAgICAgICAgICAgIGNvbnRpbnVlCisgICAgICAgIGNvbW1vbi5kcm9wX2l0ZW0ocXVldWUsIGl0ZW0sICJjb29yZGluYXRvciIsCisgICAgICAgICAgICAgICAgICAgICAgICAgZiLZhdi0INiu2KjYsSDZhdmH2YUgKHt3aHl9KSDigJQg2KfYqtix2YXZiSDZgtio2YQg2KPZiiDZhtiv2KfYoSDZhdmI2K/ZitmELiIpCisgICAgICAgIGNvbW1vbi5sb2dfcnVuKHF1ZXVlLCAiY29vcmRpbmF0b3IiLCAibm90X2ltcG9ydGFudCIsCisgICAgICAgICAgICAgICAgICAgICAgIGYie2l0ZW0uZ2V0KCdyZXF1ZXN0X2lkJyl9INin2KrYsdmF2Yk6IHt3aHl9LiIsIGl0ZW0uZ2V0KCJyZXF1ZXN0X2lkIikpCisgICAgICAgIGRyb3BwZWQgKz0gMQorICAgIGlmIGRyb3BwZWQ6CisgICAgICAgIGNvbW1vbi5zYXZlX3F1ZXVlKHF1ZXVlKQorICAgICAgICBjb21tb24uZ2l0X2NvbW1pdChbIm5ld3Nyb29tL3F1ZXVlLmpzb24iXSwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgZiJuZXdzcm9vbTog2LHZhdmKIHtkcm9wcGVkfSDYqNmG2YjYryDZhdi0INij2K7YqNin2LEg2YXZh9mF2Kkg2YLYqNmEINin2YTZg9iq2KfYqNipIikKKyAgICByZXR1cm4gZHJvcHBlZAorCisKIGRlZiBydW5fcGFzcyhxdWV1ZTogZGljdCwgbWF4X3N0ZXBzOiBpbnQpIC0+IGRpY3Q6CisgICAgZHJvcF91bmltcG9ydGFudChxdWV1ZSkKKyAgICBxdWV1ZSA9IGNvbW1vbi5sb2FkX3F1ZXVlKCkKICAgICBxdWV1ZSA9IHRvcF91cF9xdWV1ZShxdWV1ZSkKICAgICBzdGVwcyA9IDAKICAgICB3aGlsZSBzdGVwcyA8IG1heF9zdGVwczoKZGlmZiAtLWdpdCBhL25ld3Nyb29tL3JhZGFyLnB5IGIvbmV3c3Jvb20vcmFkYXIucHkKaW5kZXggNWZjODc2Mi4uNGUzM2NiYiAxMDA2NDQKLS0tIGEvbmV3c3Jvb20vcmFkYXIucHkKKysrIGIvbmV3c3Jvb20vcmFkYXIucHkKQEAgLTYzOSw2ICs2MzksOCBAQCBJTVBPUlRBTkNFX1dPUkRTID0gewogICAgICLYttix2KgiLCAi2LbYsdio2KfYqiIsICLYrdiz2YUiLCAi2YXZhti42YjZhdipIiwgItmF2YbYuNmI2YXYp9iqIiwgItiq2LPZhNmK2K0iLCAi2LPZhNin2K0iLCAi2KPYs9mE2K3YqSIsICLYp9iz2YTYrdipIiwKICAgICAi2YXZgtin2KrZhNin2KoiLCAi2LfYp9im2LHYp9iqIiwgItmG2YjZiNmKIiwgItiq2K7YtdmK2KgiLCAi2YXZhti02KLYqiIsICLZhdmG2LTYp9iqIiwgItmC2YjYp9i52K8iLCAi2KrZhdiv2K8iLAogICAgICLYqtmI2KzZhyIsICLYqtit2LTZitivIiwgItin2LPYqtmG2YHYp9ixIiwgItij2YXZhtmKIiwgItin2YXZhtmKIiwgItil2LHZh9in2KjZiiIsICLYp9ix2YfYp9io2YoiLCAi2KrZgdis2YrYsSIsCisgICAgItiq2LnZh9ivIiwgItmK2KrYudmH2K8iLCAi2KrZiNi52K8iLCAi2KrYudmH2K/Yp9iqIiwgItil2K/Yp9mG2KkiLCAi2YrYr9mK2YYiLCAi2LTYrNioIiwgItmK2LTYrNioIiwgItin2LPYqtmG2YPYp9ixIiwKKyAgICAi2YrYs9iq2YbZg9ixIiwgItiq2K3YsNmK2LEiLCAi2YrYrdiw2LEiLCAi2KXZhtiw2KfYsSIsICLYp9mG2LDYp9ixIiwKIH0KICMg2K/ZiNmEINmI2YXZhtin2LfZgiDYqNiq2K7ZhNmKINin2YTYrdiv2Ksg2YXZh9mFINmE2YXYpyDZitio2YLZiSDZhdi52KfZhyDZgdi52YQg2K3Yr9irICjZgtix2KfYsSDZoSDZitmG2KfZitixKS4KIENPVU5UUllfV09SRFMgPSB7CkBAIC02NDcsNiArNjQ5LDEyIEBAIENPVU5UUllfV09SRFMgPSB7CiAgICAgItin2YTZitmF2YYiLCAi2YLYt9ixIiwgItin2YTZg9mI2YrYqiIsICLYp9mE2KfZhdin2LHYp9iqIiwgItin2YTYpdmF2KfYsdin2KoiLCAi2KfZhNin2LHYr9mGIiwgItin2YTZhdi62LHYqCIsICLYqtmI2YbYsyIsCiAgICAgItin2YTYrNiy2KfYptixIiwgItmE2YrYqNmK2KciLCAi2KfZhNiz2YjYr9in2YYiLCAi2KfZhNi12YrZhiIsICLYp9mE2YrYp9io2KfZhiIsICLYp9mE2YfZhtivIiwgItio2KfZg9iz2KrYp9mGIiwKICAgICAi2KfZgdi62KfZhtiz2KrYp9mGIiwgItin2YTZhdin2YbZitinIiwgItmB2LHZhtiz2KciLCAi2KjYsdmK2LfYp9mG2YrYpyIsICLYp9mK2LfYp9mE2YrYpyIsICLYp9iz2KjYp9mG2YrYpyIsICLYp9mE2YrZiNmG2KfZhiIsCisgICAgItmD2YjYqNinIiwgItmB2YbYstmI2YrZhNinIiwgItin2YTYqNix2KfYstmK2YQiLCAi2YPZhtiv2KciLCAi2KfZhNmF2YPYs9mK2YMiLCAi2YbZitis2YrYsdmK2KciLCAi2YPZitmG2YrYpyIsICLYp9ir2YrZiNio2YrYpyIsCisgICAgItin2YTYtdmI2YXYp9mEIiwgItmF2KfZhNmKIiwgItiq2LTYp9ivIiwgItmD2YjZhNmI2YXYqNmK2KciLCAi2YfYp9mK2KrZiiIsICLYp9mE2YHZhNio2YrZhiIsICLYp9mG2K/ZiNmG2YrYs9mK2KciLAorICAgICMg2LXZgdin2Kog2KfZhNmG2LPYqNipOiDCq9in2YTYsdim2YrYsyDYp9mE2YPZiNio2YrCuyDZhdi0IMKr2YPZiNio2KfCu9iMINmI2KfZhNmF2LfYp9io2YLYqSDYp9mE2K3YsdmB2YrYqSDZg9in2YbYqiDYqNiq2YHZiNmR2Kog2KfZhNiu2KjYsS4KKyAgICAi2KfZhNmD2YjYqNmKIiwgItin2YTZgdmG2LLZiNmK2YTZiiIsICLYp9mE2KjYsdin2LLZitmE2YoiLCAi2KfZhNmD2YbYr9mKIiwgItin2YTZhdmD2LPZitmD2YoiLCAi2KfZhNmG2YrYrNmK2LHZiiIsICLYp9mE2YPZitmG2YoiLAorICAgICLYp9mE2KXYq9mK2YjYqNmKIiwgItin2YTYp9ir2YrZiNio2YoiLCAi2KfZhNi12YjZhdin2YTZiiIsICLYp9mE2YfYp9mK2KrZiiIsICLYp9mE2YPZiNmE2YjZhdio2YoiLCAi2KfZhNin2YrYsdin2YbZiiIsICLYp9mE2KXZitix2KfZhtmKIiwKKyAgICAi2KfZhNiq2LHZg9mKIiwgItin2YTYsdmI2LPZiiIsICLYp9mE2KfZiNmD2LHYp9mG2YoiLCAi2KfZhNij2YjZg9ix2KfZhtmKIiwgItin2YTYs9mI2LHZiiIsICLYp9mE2YTYqNmG2KfZhtmKIiwgItin2YTYudix2KfZgtmKIiwKIH0KIENPVU5UUllfTk9STUFMSVpFRCA9IHtfYmFyZShjb21tb24ubm9ybWFsaXplX2FyKHdvcmQpKSBmb3Igd29yZCBpbiBDT1VOVFJZX1dPUkRTfQogIyDYp9mE2LHZitin2LbYqSDYp9mE2LnYp9iv2YrYqSDZhdi0INiu2KjYsSDZhdmH2YUuINio2LMg2KfZhNij2K3Yr9in2Ksg2KfZhNmD2KjZitix2Kkg2YTYoy4K
+          B64
+          base64 -d /tmp/gate2.b64 > /tmp/gate2.patch
+          git apply -v /tmp/gate2.patch
+          git diff --stat
+      - name: Tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests 2>&1 | tail -20
+      - name: Shrink the six homepage images
+        run: |
+          set -o pipefail
+          python -m newsroom.backfill_images --limit 100 --image-urls _stage/six-urls.txt 2>&1 | tee /tmp/backfill-log.txt | tail -60
+      - name: Keep the log
+        if: always()
+        run: |
+          mkdir -p _stage
+          tail -200 /tmp/backfill-log.txt > _stage/backfill-log.txt || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add -A
+          git commit -m "newsroom: بوابة أهمية وقت الإدخال + صور الستة على الرئيسية 800px WebP" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
