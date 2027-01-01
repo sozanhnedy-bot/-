@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:48:17Z",
+  "updated_at": "2027-01-01T03:59:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15913,6 +15913,12 @@
           "reason_ar": "مقال كتبه الوكيل بعد ما الكاتب وقع على حصة الموديل (429). النشر مؤجل 105 دقيقة احترامًا للفاصل بين البوستات.",
           "robot": "agent",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T03:59:29Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -15921,8 +15927,8 @@
       "publication": null,
       "request_id": "NR-20270101-0003",
       "stage": "publisher",
-      "started_at": "2027-01-01T00:57:31Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T03:59:29Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15947,7 +15953,7 @@
         ],
         "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة"
       },
-      "updated_at": "2027-01-01T00:57:39Z",
+      "updated_at": "2027-01-01T03:59:29Z",
       "written_by": "agent"
     },
     {
@@ -16582,12 +16588,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «new year's day» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T01:44:57Z",
       "robot": "radar",
@@ -17821,6 +17821,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T03:59:29Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0003 (المرحلة publisher).",
+      "request_id": "NR-20270101-0003"
     }
   ]
 }
