@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:10:42Z",
+  "updated_at": "2027-01-01T10:10:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17709,7 +17709,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2027-01-01T10:08:50Z",
       "events": [
@@ -17736,16 +17736,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:10:55Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 14%) بعد 3 جولات تصحيح: «أدلت الفنانة بهذه الاعترافات خلال استضافتها في برنامج عندك وقت مع عبلة الذي تقدم». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «عكاظ» (تشابه 44%) بعد 3 جولات تصحيح: «أوضحت دينا الشربيني أنها أمضت أعواماً طويلة تمنح المحيطين بها الأولوية على حساب ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2027-01-01T10:09:39Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «المصري اليوم» (تشابه 14%) بعد 3 جولات تصحيح: «أدلت الفنانة بهذه الاعترافات خلال استضافتها في برنامج عندك وقت مع عبلة الذي تقدم». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0020",
-      "stage": "writer",
-      "started_at": "2027-01-01T10:10:42Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T10:10:45Z",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17780,7 +17786,7 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2027-01-01T10:10:42Z",
+      "updated_at": "2027-01-01T10:10:55Z",
       "fact_sheet": {
         "block_hash": "d34d9e26b6aa335c",
         "sheet": {
@@ -17849,7 +17855,7 @@
         }
       },
       "gates": {
-        "similarity": 1
+        "similarity": 2
       },
       "rejection": {
         "robot": "writer",
@@ -17859,31 +17865,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T06:07:21Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0009 في 4 ثانية (كود 0).",
-      "request_id": "NR-20270101-0009"
-    },
-    {
-      "at": "2027-01-01T06:07:24Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T06:07:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T06:13:47Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T07:32:49Z",
       "robot": "publisher",
@@ -19124,6 +19105,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0020 (المرحلة writer).",
+      "request_id": "NR-20270101-0020"
+    },
+    {
+      "at": "2027-01-01T10:10:49Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0020"
+    },
+    {
+      "at": "2027-01-01T10:10:49Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0020"
+    },
+    {
+      "at": "2027-01-01T10:10:53Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — المصري اليوم 14%، عكاظ 31%",
+      "request_id": "NR-20270101-0020"
+    },
+    {
+      "at": "2027-01-01T10:10:55Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0020 في 10 ثانية (كود 1).",
       "request_id": "NR-20270101-0020"
     }
   ]
