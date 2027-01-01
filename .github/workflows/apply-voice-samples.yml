@@ -3,7 +3,8 @@ name: Voice samples
 # Stops the call answering itself: nothing listens while the app speaks, its own sentence is dropped,
 # two of those in a row end the call, and a voice order is said back and confirmed before it runs.
 # It also keeps the Charon WAV and the log that proves each guard fired.
-# One emulator session runs both probes: the guards first, then the six samples.
+# One emulator session runs both probes: the guards first, then the six samples. The
+# preview API needs its opt-in on the function that touches SpeechConfig.
 on:
   workflow_dispatch:
   push:
@@ -34,6 +35,7 @@ jobs:
           python3 scripts/patch_voice_tts.py
           python3 scripts/patch_voice_guard.py
           python3 scripts/patch_voice_samples.py
+          python3 scripts/patch_voice_optin.py
 
       - name: Commit the patch
         run: |
