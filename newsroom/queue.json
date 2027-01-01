@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:01:01Z",
+  "updated_at": "2027-01-01T04:01:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
-      "rtarabic.com": 2,
+      "rtarabic.com": 3,
       "daralmaref.com": 2,
       "www.alquds.co.uk": 4
     },
@@ -16364,31 +16364,25 @@
         },
         {
           "at": "2027-01-01T02:08:23Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         },
         {
-          "at": "2027-01-01T03:59:48Z",
+          "at": "2027-01-01T04:01:00Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
-        },
-        {
-          "at": "2027-01-01T03:59:56Z",
-          "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "running"
         }
       ],
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T04:59:56Z",
+      "next_attempt_at": "2027-01-01T03:08:23Z",
       "publication": null,
       "request_id": "NR-20270101-0009",
       "stage": "writer",
-      "started_at": "2027-01-01T03:59:49Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T04:01:00Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -16419,7 +16413,7 @@
         ],
         "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان"
       },
-      "updated_at": "2027-01-01T03:59:56Z"
+      "updated_at": "2027-01-01T04:01:00Z"
     },
     {
       "article": null,
@@ -16729,12 +16723,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:48:11Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «الحرس الوطني» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T01:48:11Z",
       "robot": "radar",
@@ -17976,6 +17964,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T04:01:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 307)",
+      "request_id": "NR-20270101-0009"
     }
   ]
 }
