@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:14Z",
+  "updated_at": "2027-01-01T21:35:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20758,16 +20758,29 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:35:17Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
-      "next_attempt_at": "2027-01-01T21:34:21Z",
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "بنك هولندي يوقف فتح الحسابات الجديدة بسبب تهديدات قرصنة متواصلة",
+        "generated_at": "2027-01-01T21:35:17Z"
+      },
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0031",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T21:35:14Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T21:35:17Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20802,17 +20815,13 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T21:35:14Z",
+      "updated_at": "2027-01-01T21:35:17Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 1
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      }
+      "rejection": null
     },
     {
       "age_hours": 0.86,
@@ -21896,13 +21905,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:50:17Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0037 (المرحلة publisher).",
-      "request_id": "NR-20270101-0037"
-    },
     {
       "at": "2027-01-01T18:50:20Z",
       "robot": "publisher",
@@ -23179,6 +23181,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0031 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T21:35:18Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0031 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0031"
     }
   ]
