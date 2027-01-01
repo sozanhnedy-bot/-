@@ -73,6 +73,7 @@ public final class VideoPlayerActivity extends Activity {
                 + "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36");
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        web.addJavascriptInterface(new PlayerBridge(), "AndroidPlayer");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -161,16 +162,34 @@ public final class VideoPlayerActivity extends Activity {
     }
 
     /** The embed, sized to the screen, with the referrer the base URL provides. */
+    /**
+     * The player page: YouTube's IFrame Player API, sized to the screen.
+     *
+     * The API reports every state change back through AndroidPlayer.state, so the app logs what the
+     * player is doing. A plain iframe embed was refused with error 152-4 for every video.
+     */
     static String embedPage(String id) {
-        String source = "https://www.youtube.com/embed/" + id
-                + "?playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
-                + "&origin=https%3A%2F%2Fwww.youtube.com";
         return "<!doctype html><html><head><meta name=\"viewport\" "
                 + "content=\"width=device-width,initial-scale=1\"><style>html,body{margin:0;"
-                + "padding:0;background:#000;height:100%}iframe{position:absolute;top:0;left:0;"
-                + "width:100%;height:100%;border:0}</style></head><body><iframe src=\"" + source
-                + "\" allow=\"autoplay; encrypted-media; picture-in-picture\" "
-                + "allowfullscreen></iframe></body></html>";
+                + "padding:0;background:#000;height:100%}#p{position:absolute;top:0;left:0;"
+                + "width:100%;height:100%}</style></head><body><div id=\"p\"></div>"
+                + "<script src=\"https://www.youtube.com/iframe_api\"></script>"
+                + "<script>var player;function onYouTubeIframeAPIReady(){"
+                + "AndroidPlayer.state(\"api-ready\");"
+                + "player=new YT.Player(\"p\",{videoId:\"" + id + "\","
+                + "playerVars:{playsinline:1,rel:0,origin:\"https://www.youtube.com\"},"
+                + "events:{onReady:function(e){AndroidPlayer.state(\"ready\");e.target.playVideo();},"
+                + "onStateChange:function(e){AndroidPlayer.state(\"state-\"+e.data);},"
+                + "onError:function(e){AndroidPlayer.state(\"error-\"+e.data);}}});}"
+                + "</script></body></html>";
+    }
+
+    /** What the player reports about itself: ready, playing (1), paused (2), ended (0), or an error. */
+    private class PlayerBridge {
+        @android.webkit.JavascriptInterface
+        public void state(String value) {
+            Log.i(TAG, "video player: " + value);
+        }
     }
 
     private int dp(int value) {
