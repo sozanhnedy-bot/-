@@ -321,7 +321,7 @@ def drop_unimportant(queue: dict) -> int:
     for item in queue.get("items", []):
         if item.get("state") not in (common.STATE_QUEUED, common.STATE_BLOCKED):
             continue
-        if item.get("stage") not in (common.STAGE_RADAR, common.STAGE_WRITER):
+        if item.get("stage") not in ("radar", common.STAGE_WRITER):
             continue
         if int((item.get("attempts") or {}).get("writer", 0) or 0) > 0:
             continue
