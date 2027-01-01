@@ -86,6 +86,49 @@ class MergeTests(unittest.TestCase):
         merged_again = self.merge(fresh_two, merged, baseline_items)
         self.assertEqual(merged_again["items"][0]["state"], "done")
 
+    def test_a_publish_is_not_undone_by_a_run_that_started_before_it(self):
+        # الحادثة (٢ يناير ٢٠٢٧): 0044 اتنشر ٠١:٤٩:٤٦، وتشغيلة ناشر بدأت قبله كتبت
+        # نسخته القديمة blocked الساعة ٠١:٥٠:١٤ — وقت أحدث، معرفة أقدم.
+        base = queue({"request_id": "0044", "state": "queued", "stage": "publisher",
+                      "updated_at": "2027-01-01T23:45:00Z"})
+        baseline_items = common._items_fingerprint(base)
+        ours = queue({"request_id": "0044", "state": "done", "stage": "publisher",
+                      "updated_at": "2027-01-01T23:49:46Z",
+                      "publication": {"url": "https://example.test/p", "id": "1"}},
+                     updated_at="2027-01-01T23:49:46Z")
+        fresh = queue({"request_id": "0044", "state": "blocked", "stage": "publisher",
+                       "updated_at": "2027-01-01T23:50:14Z"},
+                      updated_at="2027-01-01T23:50:14Z")
+        merged = self.merge(fresh, ours, baseline_items)
+        row = merged["items"][0]
+        self.assertEqual(row["state"], "done")
+        self.assertEqual(row["publication"]["url"], "https://example.test/p")
+
+    def test_a_field_we_did_not_touch_still_comes_from_the_remote(self):
+        base = queue({"request_id": "A", "state": "queued", "stage": "publisher",
+                      "image": None, "updated_at": "2027-01-01T23:00:00Z"})
+        baseline_items = common._items_fingerprint(base)
+        ours = queue({"request_id": "A", "state": "done", "stage": "publisher",
+                      "image": None, "updated_at": "2027-01-01T23:05:00Z"},
+                     updated_at="2027-01-01T23:05:00Z")
+        fresh = queue({"request_id": "A", "state": "queued", "stage": "publisher",
+                       "image": {"url": "https://example.test/i.png"},
+                       "updated_at": "2027-01-01T23:04:00Z"},
+                      updated_at="2027-01-01T23:04:00Z")
+        merged = self.merge(fresh, ours, baseline_items)
+        self.assertEqual(merged["items"][0]["state"], "done")
+        self.assertEqual(merged["items"][0]["image"]["url"], "https://example.test/i.png")
+
+    def test_two_drops_and_a_publish_pick_the_furthest_state(self):
+        base = queue({"request_id": "A", "state": "queued", "updated_at": "2027-01-01T23:00:00Z"})
+        baseline_items = common._items_fingerprint(base)
+        ours = queue({"request_id": "A", "state": "dropped_insufficient_sources",
+                      "updated_at": "2027-01-01T23:02:00Z"}, updated_at="2027-01-01T23:02:00Z")
+        fresh = queue({"request_id": "A", "state": "done", "updated_at": "2027-01-01T23:03:00Z"},
+                      updated_at="2027-01-01T23:03:00Z")
+        merged = self.merge(fresh, ours, baseline_items)
+        self.assertEqual(merged["items"][0]["state"], "done")
+
     def test_merge_attempts_are_at_least_three(self):
         self.assertGreaterEqual(common.MERGE_ATTEMPTS, 3)
 
