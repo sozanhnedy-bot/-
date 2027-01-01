@@ -1,0 +1,12 @@
++ python3 scripts/patch_voice_tts.py
+already patched: the call speaks through Gemini
++ python3 scripts/patch_voice_guard.py
+already patched: the call's guards are in place
++ python3 scripts/patch_voice_samples.py
+already patched: the conversational read exists
++ python3 scripts/patch_voice_optin.py
+already patched: the five-argument read is opted in
++ python3 scripts/patch_voice_guard2.py
+already patched: the harness waits for the question to finish
++ python3 scripts/patch_voice_appcheck.py
+anchor found 0 times
