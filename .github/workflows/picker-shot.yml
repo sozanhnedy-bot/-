@@ -49,7 +49,8 @@ jobs:
           set -uo pipefail
           for p in patch_voice_tts patch_voice_guard patch_voice_samples patch_voice_optin \
                    patch_voice_guard2 patch_voice_direct patch_voice_aikey patch_voice_cap \
-                   patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker patch_chat_image_download patch_chat_image_direct patch_chat_image_retry patch_chat_panel; do
+                   patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker patch_chat_image_download patch_chat_image_direct patch_chat_image_retry patch_chat_panel \
+                   patch_per_clip_transition patch_grade_sliders patch_probe_hooks; do
             python3 "scripts/$p.py" || echo "already applied: $p"
           done
 
@@ -149,7 +150,7 @@ jobs:
           # The emulator runner runs each line of this as its own `sh -c`, so variables do not
           # survive between lines: one line, and its status is the picker probe's alone. The picture
           # probe records what it saw and is not allowed to decide whether the build ships.
-          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh
+          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe.sh
 
       - name: Keep the pictures and the report in the repo, and fail if a probe failed
         if: always()
@@ -158,6 +159,7 @@ jobs:
           mkdir -p docs/screenshots
           [ -s docs/screenshots/voice-picker-report.txt ] || echo "the picker probe produced no report" > docs/screenshots/voice-picker-report.txt
           [ -s docs/screenshots/chat-image-report.txt ] || echo "the picture probe produced no report" > docs/screenshots/chat-image-report.txt
+          [ -s docs/screenshots/transitions-report.txt ] || echo "the transitions probe produced no report" > docs/screenshots/transitions-report.txt
           git config user.name picker-bot
           git config user.email picker-bot@users.noreply.github.com
           # Only this run's own files, and a rebase that stashes the build's leftovers: a reset of the
@@ -170,7 +172,7 @@ jobs:
             if git push; then break; fi
             sleep 5
           done
-          for report in docs/screenshots/voice-picker-report.txt; do
+          for report in docs/screenshots/voice-picker-report.txt docs/screenshots/transitions-report.txt; do
             if [ -s "$report" ] && grep -q "::error::" "$report"; then
               echo "::error::a probe failed: $report"
               exit 1
@@ -185,11 +187,11 @@ jobs:
           set -uo pipefail
           APK=android-app/app/build/outputs/apk/debug/app-debug.apk
           [ -s "$APK" ] || { echo "::error::no APK to publish"; exit 1; }
-          cp "$APK" world-news-chat-panel.apk
-          SIZE=$(wc -c < world-news-chat-panel.apk)
-          NOTES="Test build: the chat is a panel in the editor under the preview, with the صوت الرد row and its five voices (Charon, Zubenelgenubi, Sadachbia, Sulafat, Leda). Pick one, hear the sample, and the call uses it. The in-app version string still says 1.8.9; this is a test build, not a 1.8.9 release and not on Play."
-          gh release view test-chat-panel > /dev/null 2>&1 || gh release create test-chat-panel --title "Test build - chat panel in the editor" --notes "$NOTES"
-          gh release upload test-chat-panel world-news-chat-panel.apk --clobber
-          gh release edit test-chat-panel --notes "$NOTES" --title "Test build - voice picker"
+          cp "$APK" world-news-transitions.apk
+          SIZE=$(wc -c < world-news-transitions.apk)
+          NOTES="Test build: the transition belongs to a clip - pick a clip on the timeline, then a length for the join after it, or set one length for the whole film. The grade in «ضبط» is three sliders with their numbers on them. The in-app version string still says 1.8.9; this is a test build, not a 1.8.9 release and not on Play."
+          gh release view test-transitions > /dev/null 2>&1 || gh release create test-transitions --title "Test build - a transition per clip" --notes "$NOTES"
+          gh release upload test-transitions world-news-transitions.apk --clobber
+          gh release edit test-transitions --notes "$NOTES" --title "Test build - a transition per clip"
           echo "size=$SIZE"
-          echo "link=https://github.com/sozanhnedy-bot/-/releases/download/test-picker/world-news-chat-panel.apk"
+          echo "link=https://github.com/sozanhnedy-bot/-/releases/download/test-transitions/world-news-transitions.apk"
