@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:36Z",
+  "updated_at": "2027-01-01T22:16:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22923,7 +22923,8 @@
         ]
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "صراع",
       "created_at": "2027-01-01T21:47:09Z",
@@ -22969,6 +22970,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:16:38Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -22979,12 +22986,12 @@
         "alt": "سوريا تُحبط مخططًا لاستهداف احتفالات رأس السنة في طرطوس وتقبض على قيادي داعشي في الجنوب",
         "generated_at": "2027-01-01T22:16:32Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T22:17:08Z",
       "publication": null,
       "request_id": "NR-20270101-0045",
-      "stage": "editor",
-      "state": "running",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23009,14 +23016,19 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:16:36Z",
+      "updated_at": "2027-01-01T22:16:38Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:16:36Z",
+      "started_at": "2027-01-01T22:16:38Z",
       "cover_rounds": 1,
       "gates": {
-        "other": 1
+        "other": 1,
+        "similarity": 1
       },
-      "rejection": null
+      "rejection": {
+        "robot": "writer",
+        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب",
+        "count": 1
+      }
     },
     {
       "age_hours": 1.62,
@@ -23068,20 +23080,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:52Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T21:39:52Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:39:52Z",
       "robot": "writer",
@@ -24355,6 +24353,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0045 (المرحلة editor).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:16:38Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "32 كلمة مش في القاموس ولا في المصادر (مسموحة): طرطوس، إحباط، إرهابي، البائد، اللواء، مهامه",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:16:38Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0045 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0045"
     }
   ]
