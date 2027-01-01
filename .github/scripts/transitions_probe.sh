@@ -54,15 +54,19 @@ adb logcat -c || true
 adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez card true --ez starter true --ei starterCount 3 --es section 'انتقالات'" >> "$REPORT" 2>&1 || true
 
 clips=0
-for attempt in $(seq 1 30); do
+for attempt in $(seq 1 40); do
   sleep 5
   dump
   if grep -q 'content-desc="مقطع 3"' /tmp/ui.xml; then clips=3; note "three clips are on the timeline (attempt $attempt)"; break; fi
 done
 note "clips on the timeline: $clips"
+# Why a sample clip did or did not arrive: the app's own lines, and the file it writes.
+adb logcat -d -s WorldNewsEditor | grep -E "starter|عيّنة|ffmpeg|مقطع" | tail -15 | tee -a "$REPORT" || true
+adb shell run-as $PKG ls -l cache/starter 2>&1 | tail -5 | tee -a "$REPORT" || true
 if [ "$clips" -ne 3 ]; then
   note "::error::the timeline did not get three clips, so there is no join to set"
   grep -o 'content-desc="[^"]*"' /tmp/ui.xml 2>/dev/null | head -20 | tee -a "$REPORT" || true
+  adb logcat -d | grep -iE "ffmpeg|UnsatisfiedLink|ART.*Exception" | tail -10 | tee -a "$REPORT" || true
   exit 1
 fi
 
