@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:44:03Z",
+  "updated_at": "2027-01-01T12:44:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18959,6 +18959,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T12:44:05Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19039,8 +19045,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0025",
       "stage": "editor",
-      "started_at": "2027-01-01T12:43:47Z",
-      "state": "queued",
+      "started_at": "2027-01-01T12:44:05Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19071,16 +19077,10 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T12:43:47Z"
+      "updated_at": "2027-01-01T12:44:05Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:22:12Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «مجلس الوزراء المصري» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T10:22:12Z",
       "robot": "radar",
@@ -20385,6 +20385,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0024 في 11 ثانية (كود 1).",
       "request_id": "NR-20270101-0024"
+    },
+    {
+      "at": "2027-01-01T12:44:05Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0025 (المرحلة editor).",
+      "request_id": "NR-20270101-0025"
     }
   ]
 }
