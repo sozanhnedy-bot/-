@@ -1,5 +1,25 @@
 == video played inside the app ==
-date: 2027-01-01T07:23:30Z
-apk: 57269316 bytes
-newest video id: none
-::error::the channel feed returned no video id
+date: 2027-01-01T10:02:20Z
+apk: 57270496 bytes
+channel feed: http 200 28444 bytes
+newest video id from the feed: iArhLvtheGc
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 5106
+WaitTime: 5118
+Complete
+player finished loading: 1
+--------- beginning of main
+01-01 10:02:42.565  3307  3307 I WorldNewsVideo: video player: open id=iArhLvtheGc
+01-01 10:02:46.093  3307  3307 I WorldNewsVideo: video player: page finished id=iArhLvtheGc
+01-01 10:02:41.389  3307  3307 I WorldNewsEditor: harness video: id=iArhLvtheGc
+screenshot: 203959 bytes
+player screen on top: yes
+::error::YouTube refused the video on the player screen
+text="This video is unavailable"
+text="This video is unavailable"
+text="Error code: 152 - 4"
