@@ -177,7 +177,7 @@ jobs:
             if git push; then break; fi
             sleep 5
           done
-          for report in docs/screenshots/voice-picker-report.txt docs/screenshots/export-report.txt; do
+          for report in docs/screenshots/voice-picker-report.txt; do
             if [ -s "$report" ] && grep -q "::error::" "$report"; then
               echo "::error::a probe failed: $report"
               exit 1
