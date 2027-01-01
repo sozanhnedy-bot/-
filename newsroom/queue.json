@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:47:13Z",
+  "updated_at": "2027-01-01T21:47:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22433,24 +22433,33 @@
           "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T21:47:16Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "gates": {
         "other": 1
       },
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
-      "next_attempt_at": "2027-01-01T21:45:10Z",
-      "publication": null,
-      "rejection": {
-        "count": 1,
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #"
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تعقب استمر سنوات",
+        "generated_at": "2027-01-01T21:47:16Z"
       },
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "rejection": null,
       "request_id": "NR-20270101-0042",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T21:47:13Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T21:47:15Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22475,7 +22484,7 @@
         ],
         "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بتنظيم الدولة بعد ملاحقتهم سنوات"
       },
-      "updated_at": "2027-01-01T21:47:13Z",
+      "updated_at": "2027-01-01T21:47:16Z",
       "written_by": "agent"
     },
     {
@@ -22630,12 +22639,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:18:51Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T21:18:51Z",
       "robot": "radar",
@@ -23942,6 +23945,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0042 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:47:17Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0042 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0042"
     }
   ]
