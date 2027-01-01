@@ -68,6 +68,7 @@ def publish_back(queue: dict, request_id: str, url: str, post_id: str = "") -> d
         "published_at": common.iso(),
         "by": common.claim_holder(item) or "handoff",
     }
+    common.note_publish_age(item)
     item["state"] = common.STATE_DONE
     item["stage"] = common.STAGE_DONE
     item["next_attempt_at"] = None

@@ -568,6 +568,7 @@ def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
         "image_verified": False,
         "found_on_blog": True,
     }
+    common.note_publish_age(item)
     item["state"] = common.STATE_DONE
     item["stage"] = common.STAGE_DONE
     item["next_attempt_at"] = None
@@ -764,6 +765,7 @@ def handler(queue: dict, item: dict | None) -> None:
     }
     if card:
         item["publication"]["cover_omitted"] = "title_card"
+    common.note_publish_age(item)
     common.save_queue(queue)
     if not card:
         try:

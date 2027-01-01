@@ -20,7 +20,9 @@ from . import common
 
 SOURCES_PATH = common.ROOT / "data" / "news_sources.json"
 BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
-MAX_AGE_HOURS = 36
+MAX_AGE_HOURS = 6
+# قرار علاء ١ يناير: مفيش فيديو لخبر عدّى عليه أكتر من ساعتين.
+VIDEO_MAX_AGE_HOURS = 2
 MIN_SOURCES = 2
 # مطابقة الترند بقصة في خلاصاتنا: العتبة والشرط مقاسين على ١٢ ترند حي (٣٠ ديسمبر).
 # التشابه الحقيقي كان ٠٫١٨–٠٫٢٩، والأخطاء (ترند بكلمة واحدة) ٠٫١١–٠٫١٢.
@@ -974,6 +976,12 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
     if not fresh_stories:
         print("[radar] كل الخلاصات مواضيع اتغطّت قبل كده في آخر ١٤ يوم", flush=True)
         return None
+    # قرار ١ يناير: الرادار يختار الأحدث مش الأهم — الخبر الطازة قبل القديم.
+    def newest_stamp(story: dict) -> float:
+        return max((common.parse_ts(source.get("published")) or now).timestamp()
+                   for source in story["sources"])
+
+    fresh_stories.sort(key=newest_stamp, reverse=True)
     chosen = fresh_stories[0]
     sources = chosen["sources"][:4]
     primary = sources[0]
@@ -1029,14 +1037,55 @@ def wait_after_last_post(queue: dict) -> float | None:
     return age if age < hours else None
 
 
-MAX_QUEUE_DEPTH = 6     # بنود صالحة في الطابور قبل ما الرادار يبطل يضيف
+MAX_QUEUE_DEPTH = 10     # بنود صالحة في الطابور قبل ما الرادار يبطل يضيف
 
 
 def queued_depth(queue: dict) -> int:
-    return sum(1 for item in queue.get("items", [])
-               if str(item.get("state")) in {common.STATE_QUEUED, common.STATE_RUNNING,
-                                             common.STATE_BLOCKED}
-               and str(item.get("stage")) != common.STATE_DONE)
+    """عمق الطابور: البنود الصالحة اللي لسه جوّه نافذة العمر بس.
+
+    قرار ١ يناير: بند قديم قافل الطابور مش بيستاهل يمنع خبر طازة من الدخول.
+    """
+    depth = 0
+    for item in queue.get("items", []):
+        if str(item.get("state")) not in {common.STATE_QUEUED, common.STATE_RUNNING,
+                                          common.STATE_BLOCKED}:
+            continue
+        if str(item.get("stage")) == common.STATE_DONE:
+            continue
+        age = item.get("age_hours")
+        if age is None:
+            age = common.item_age_hours(item.get("topic") or {})
+        if age is not None and age > MAX_AGE_HOURS:
+            continue
+        depth += 1
+    return depth
+
+
+def video_candidates(queue: dict) -> list[dict]:
+    """البنود اللي تصلح لفيديو: عمرها ≤ ساعتين، كاتيجوري آمنة، لسه ما اتنشرتش،
+    ومحدش عملها فيديو.
+
+    قرار علاء: مفيش محتوى قتل/صراع على القناة الجديدة. الترتيب: الأحدث أولًا.
+    """
+    out = []
+    for item in queue.get("items", []):
+        publication = item.get("publication") or {}
+        if publication.get("published_at"):
+            continue
+        if (item.get("video") or {}).get("rendered_at"):
+            continue
+        age = item.get("age_hours")
+        if age is None:
+            age = common.item_age_hours(item.get("topic") or {})
+        if age is None or age > VIDEO_MAX_AGE_HOURS:
+            continue
+        category = item.get("category") or common.classify_category(
+            (item.get("topic") or {}).get("title"))
+        if category not in common.SAFE_VIDEO_CATEGORIES:
+            continue
+        out.append(dict(item, age_hours=age, category=category))
+    out.sort(key=lambda entry: (entry.get("age_hours") or 0))
+    return out
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -1054,7 +1103,7 @@ def handler(queue: dict, item: dict | None) -> None:
     topic = pick(queue)
     if topic is None:
         common.log_run(queue, "radar", "empty",
-                       "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر ٣٦ ساعة؛ الطابور زي ما هو.")
+                       f"الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر {MAX_AGE_HOURS} ساعة؛ الطابور زي ما هو.")
         common.save_queue(queue)
         print("[radar] لا ترند ولا خبر بمصدرين الآن", flush=True)
         return
