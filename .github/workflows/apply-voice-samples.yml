@@ -42,6 +42,8 @@ jobs:
 
       - name: Patch the call's voice path and its guards
         run: |
+          set -x
+          exec > >(tee patch.log) 2>&1
           python3 scripts/patch_voice_tts.py
           python3 scripts/patch_voice_guard.py
           python3 scripts/patch_voice_samples.py
@@ -162,6 +164,7 @@ jobs:
           mkdir -p docs/screenshots
           [ -s docs/screenshots/voice-samples-report.txt ] || echo "the probe produced no report" > docs/screenshots/voice-samples-report.txt
           cp build.log docs/screenshots/voice-call-build.log 2>/dev/null || true
+          cp patch.log docs/screenshots/voice-patch.log 2>/dev/null || true
           git config user.name voice-bot
           git config user.email voice-bot@users.noreply.github.com
           git add docs/screenshots
