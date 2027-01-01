@@ -14,7 +14,7 @@ on:
       - ".github/scripts/picker_shot_probe.sh"
       - ".github/scripts/chat_image_probe.sh"
       - ".github/scripts/chat_panel_probe.sh"
-      - ".github/scripts/transitions_probe2.sh"
+      - ".github/scripts/transitions_probe3.sh"
 
 permissions:
   contents: write
@@ -151,7 +151,7 @@ jobs:
           # The emulator runner runs each line of this as its own `sh -c`, so variables do not
           # survive between lines: one line, and its status is the picker probe's alone. The picture
           # probe records what it saw and is not allowed to decide whether the build ships.
-          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe2.sh
+          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe3.sh
 
       - name: Keep the pictures and the report in the repo, and fail if a probe failed
         if: always()
