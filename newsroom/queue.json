@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:18:48Z",
+  "updated_at": "2027-01-01T22:18:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22650,6 +22650,12 @@
           "reason_ar": "الكاتب سلّم مقال «انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال» (268 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:18:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -22724,8 +22730,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "illustrator",
-      "started_at": "2027-01-01T22:18:32Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:18:49Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22750,7 +22756,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:18:44Z",
+      "updated_at": "2027-01-01T22:18:49Z",
       "written_by": "agent"
     },
     {
@@ -23088,13 +23094,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:41:16Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0034 في 8 ثانية (كود 1).",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:41:18Z",
       "robot": "writer",
@@ -24375,6 +24374,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0043 في 15 ثانية (كود 0).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:18:49Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
       "request_id": "NR-20270101-0043"
     }
   ]
