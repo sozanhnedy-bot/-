@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:41:16Z",
+  "updated_at": "2027-01-01T21:41:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21561,6 +21561,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 62%) بعد 3 جولات تصحيح: «وأفادت البيانات الرسمية بأن «التقييم الأولي أظهر أن 163 شخصا كانوا موجودين في ال». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:41:18Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -21576,8 +21582,8 @@
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "writer",
-      "started_at": "2027-01-01T21:37:44Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:41:18Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21602,7 +21608,7 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:38:03Z",
+      "updated_at": "2027-01-01T21:41:18Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -22357,13 +22363,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:22:13Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0038 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0038"
-    },
     {
       "at": "2027-01-01T19:32:18Z",
       "robot": "coordinator",
@@ -23658,6 +23657,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0034 في 8 ثانية (كود 1).",
       "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:18Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0036 (المرحلة writer).",
+      "request_id": "NR-20270101-0036"
     }
   ]
 }
