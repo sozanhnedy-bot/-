@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:49:02Z",
+  "updated_at": "2027-01-01T09:49:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17145,15 +17145,21 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T09:49:05Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T09:30:33Z",
+      "next_attempt_at": "2027-01-01T10:49:05Z",
       "publication": null,
       "request_id": "NR-20270101-0015",
       "stage": "publisher",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17178,8 +17184,8 @@
         ],
         "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية"
       },
-      "updated_at": "2027-01-01T09:49:02Z",
-      "started_at": "2027-01-01T09:49:02Z",
+      "updated_at": "2027-01-01T09:49:05Z",
+      "started_at": "2027-01-01T09:49:04Z",
       "written_by": "agent"
     },
     {
