@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:19:45Z",
+  "updated_at": "2027-01-01T22:29:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23311,128 +23311,67 @@
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
       "updated_at": "2027-01-01T22:00:19Z"
+    },
+    {
+      "age_hours": 3.67,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "عام",
+      "created_at": "2027-01-01T22:29:58Z",
+      "events": [
+        {
+          "at": "2027-01-01T22:29:58Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «عبد الفتاح السيسي» (ترتيب 8 في google_trends_sa، ظهر 2027-01-01T18:50:00Z) من 2 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T23:14:58Z",
+      "publication": null,
+      "request_id": "NR-20270101-0047",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-01T22:29:58Z",
+        "primary_source": "الشرق الأوسط",
+        "primary_url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7/5359274-%D8%A7%D9%84%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B4%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86",
+        "published_at": "2027-01-01T18:50:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2027-01-01T18:50:00Z",
+            "summary": "البرهان... المشير الخامس في السودان",
+            "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7/5359274-%D8%A7%D9%84%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B4%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86"
+          },
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2027-01-01T18:50:00Z",
+            "summary": "السودان.. ما وراء ترقية البرهان نفسه إلى مشير",
+            "url": "https://www.skynewsarabia.com/middle-east/1915043-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%88%D8%B1%D8%A7%D8%A1-%D8%AA%D8%B1%D9%82%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%B1%D9%87%D8%A7%D9%86-%D9%86%D9%81%D8%B3%D9%87-%D9%85%D8%B4%D9%8A%D8%B1"
+          }
+        ],
+        "title": "عبد الفتاح السيسي",
+        "trend": {
+          "appeared_at": "2027-01-01T18:50:00Z",
+          "geo": "SA",
+          "rank": 8,
+          "source": "google_trends_sa",
+          "title": "عبد الفتاح السيسي",
+          "traffic": "500+"
+        }
+      },
+      "updated_at": "2027-01-01T22:29:58Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:43:47Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T21:43:47Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 125 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T21:43:47Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0034 في 12 ثانية (كود 1).",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T21:43:50Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0036 (المرحلة writer).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:43:56Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:43:56Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:44:02Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:44:05Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:44:10Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:44:11Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:44:11Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0036 في 18 ثانية (كود 1).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T21:44:14Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0041 (المرحلة writer).",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:44:21Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:44:21Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (21 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:44:21Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 21 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:44:26Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:44:30Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0041"
-    },
     {
       "at": "2027-01-01T21:44:31Z",
       "robot": "writer",
@@ -24604,6 +24543,109 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0045 في 13 ثانية (كود 1).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:29:48Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «iulia vantur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «انفصال ملك زاهر وشريف الليثي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين ام القرى» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «dar e nijaat» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «الحسين عموتة» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نادي الفيحاء"
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «السيسي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:29:58Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0047: الرادار طلب خبرًا من ترند «عبد الفتاح السيسي» (ترتيب 8 في google_trends_sa، ظهر 2027-01-01T18:50:00Z) من 2 مصادر.",
+      "request_id": "NR-20270101-0047"
     }
   ]
 }
