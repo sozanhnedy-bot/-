@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T15:57+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 56 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T13:58:13Z
+آخر تحديث: 2027-01-01T14:00:15Z
 
-queued: 1 · running: 0 · blocked: 4 · done: 55 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 4 · done: 55 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 109 · منشورة: 56
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 4 · done: 55 · failed: 1 · dropped_insuff
 | NR-20270101-0025 | blocked | publisher | — | تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واش | — | — | — |
 | NR-20270101-0026 | closed_quality_gate | done | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «س |
 | NR-20270101-0027 | blocked | publisher | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | — | — | — |
-| NR-20270101-0028 | queued | writer | — | مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير | — | — | الكاتب لسه قريب من صياغة «BBC News» (تشابه 65%) بعد 3 جولات تصحيح: «من |
+| NR-20270101-0028 | closed_quality_gate | done | — | مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «B |
 
 ## محتاج مراجعة
 
