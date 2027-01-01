@@ -2004,6 +2004,8 @@ public final class EditorActivity extends Activity {
     private int echoHits;
     /** A voice order waiting for his «أيوه» before anything runs. */
     private String pendingVoiceOrder;
+    /** The harness says its lines without audio, so a test line cannot be swallowed by guard one. */
+    private boolean harnessQuiet;
     private String lastAnswerText = "";
     private String callAnswerBefore = "";
     private int callTurnId;
@@ -2184,6 +2186,12 @@ public final class EditorActivity extends Activity {
             later(this::startVoiceOrder, 400);
             return;
         }
+        if (harnessQuiet) {
+            lastSpokenText = spoken;
+            callSpeaking = false;
+            android.util.Log.i("WorldNewsEditor", "voice call: quiet harness, line not spoken");
+            return;
+        }
         final long started = System.currentTimeMillis();
         callSpeaking = true;
         lastSpokenText = spoken;
@@ -2340,6 +2348,7 @@ public final class EditorActivity extends Activity {
                 } catch (Throwable error) {
                     android.util.Log.i("WorldNewsEditor", "voice sample: voice=" + voice + " failed "
                             + error.getClass().getSimpleName()
+                            + (error.getMessage() == null ? "" : (": " + error.getMessage()))
                             + " ms=" + (System.currentTimeMillis() - started));
                 }
             }
@@ -2362,6 +2371,7 @@ public final class EditorActivity extends Activity {
 
     /** The harness runs the three guards in order and logs what each one did. */
     void harnessVoiceGuard() {
+        harnessQuiet = true;
         Thread worker = new Thread(() -> {
             android.util.Log.i("WorldNewsEditor", "guard test: start");
             callActive = true;
