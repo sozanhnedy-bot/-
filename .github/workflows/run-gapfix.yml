@@ -21,6 +21,7 @@ jobs:
         with:
           ref: main
           persist-credentials: true
+          fetch-depth: 0
         timeout-minutes: 5
       - uses: actions/setup-python@v5
         with:
@@ -30,7 +31,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - name: طبّق الإصلاح
         run: python scripts/fix_publish_gap.py
-      - name: فحص وظيفي (نتيجته تتسجل، مش توقف الدفع)
+      - name: فحص وظيفي
         continue-on-error: true
         run: |
           mkdir -p _stage
@@ -39,14 +40,18 @@ jobs:
       - name: ادفع
         if: always()
         run: |
-          set -euo pipefail
+          set -uo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add newsroom/publisher.py .github/workflows/newsroom-publisher-slots.yml _stage/gap-test.log 2>/dev/null || true
+          git add newsroom/publisher.py .github/workflows/newsroom-publisher-slots.yml _stage/gap-test.log
+          git status --short
           if git diff --cached --quiet; then echo "مفيش تغيير"; exit 0; fi
-          git commit -m "newsroom: فرض الفاصل من المدونة الحية + شيك أوت محدث"
-          for a in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then exit 0; fi
-            echo "push attempt ${a} failed"; sleep $((a*5))
+          git commit -m "newsroom: فرض الفاصل من المدونة الحية + شيك أوت محدث" || true
+          for a in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort || true; sleep $((a*5)); continue; }
+            if git push origin HEAD:main; then echo "اتدفع في المحاولة $a"; exit 0; fi
+            sleep $((a*5))
           done
-          echo "::error::ما قدرناش ندفع"; exit 1
+          echo "::error::ما قدرناش ندفع بعد خمس محاولات"
+          exit 1
