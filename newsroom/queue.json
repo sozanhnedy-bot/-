@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:48:41Z",
+  "updated_at": "2027-01-01T22:48:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22967,6 +22967,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:48:44Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23072,8 +23078,8 @@
       },
       "request_id": "NR-20270101-0044",
       "stage": "writer",
-      "started_at": "2027-01-01T22:46:24Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:48:44Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23104,7 +23110,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:46:38Z",
+      "updated_at": "2027-01-01T22:48:44Z",
       "written_by": "agent"
     },
     {
@@ -23653,12 +23659,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «iulia vantur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24888,6 +24888,13 @@
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0045 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:48:44Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0044 (المرحلة writer).",
+      "request_id": "NR-20270101-0044"
     }
   ]
 }
