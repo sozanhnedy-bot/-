@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:10:55Z",
+  "updated_at": "2027-01-01T10:10:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17866,13 +17866,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T07:32:49Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0010 (المرحلة publisher).",
-      "request_id": "NR-20270101-0010"
-    },
-    {
       "at": "2027-01-01T07:32:51Z",
       "robot": "publisher",
       "status": "cover_omitted",
@@ -19134,6 +19127,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0020 في 10 ثانية (كود 1).",
       "request_id": "NR-20270101-0020"
+    },
+    {
+      "at": "2027-01-01T10:10:59Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
