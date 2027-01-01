@@ -46,7 +46,7 @@ jobs:
           set -uo pipefail
           for p in patch_voice_tts patch_voice_guard patch_voice_samples patch_voice_optin \
                    patch_voice_guard2 patch_voice_direct patch_voice_aikey patch_voice_cap \
-                   patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker; do
+                   patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker patch_chat_image_download; do
             python3 "scripts/$p.py" || echo "already applied: $p"
           done
 
@@ -143,35 +143,38 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
-          script: bash .github/scripts/picker_shot_probe.sh
+          script: |
+            bash .github/scripts/picker_shot_probe.sh; picker=$?
+            bash .github/scripts/chat_image_probe.sh; picture=$?
+            echo "picker=$picker picture=$picture"
+            [ "$picker" -eq 0 ] && [ "$picture" -eq 0 ]
 
-      - name: Keep the pictures and the report in the repo, and fail if a picture is missing
+      - name: Keep the pictures and the report in the repo, and fail if a probe failed
         if: always()
         run: |
           set -uo pipefail
           mkdir -p docs/screenshots
           [ -s docs/screenshots/voice-picker-report.txt ] || echo "the picker probe produced no report" > docs/screenshots/voice-picker-report.txt
+          [ -s docs/screenshots/chat-image-report.txt ] || echo "the picture probe produced no report" > docs/screenshots/chat-image-report.txt
           git config user.name picker-bot
           git config user.email picker-bot@users.noreply.github.com
+          # Only this run's own files, and a rebase that stashes the build's leftovers: a reset of the
+          # whole docs folder pushed a stale copy over another run's fresh report.
           git add docs/screenshots
-          git commit -m "Record the voice picker" || true
-          KEEP=$(mktemp -d)
-          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          git commit -m "Record the voice picker and the chat picture" || true
           for attempt in 1 2 3; do
             git fetch origin skills-auto || true
-            git reset --hard origin/skills-auto || true
-            mkdir -p docs/screenshots
-            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
-            git add docs/screenshots
-            git commit -m "Record the voice picker" || true
+            git -c rebase.autoStash=true pull --rebase origin skills-auto || true
             if git push; then break; fi
             sleep 5
           done
-          if grep -q "::error::" docs/screenshots/voice-picker-report.txt; then
-            echo "::error::the picker shot did not pass"
-            exit 1
-          fi
-          echo "pictures and report recorded"
+          for report in docs/screenshots/voice-picker-report.txt docs/screenshots/chat-image-report.txt; do
+            if [ -s "$report" ] && grep -q "::error::" "$report"; then
+              echo "::error::a probe failed: $report"
+              exit 1
+            fi
+          done
+          echo "pictures and reports recorded"
 
       - name: Put the test APK on a release so the link opens without a sign-in
         env:
