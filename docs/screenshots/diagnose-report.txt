@@ -1,0 +1,157 @@
+== three complaints, measured ==
+date: 2027-01-01T18:43:50Z
+Performing Streamed Install
+Success
+
+---- 1) the voice: pick Charon, ask for a sentence, see if it speaks ----
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 1233
+WaitTime: 1243
+Complete
+screen text (voice):
+
+&#127908;
+ابعت
+اختبار الصوت
+اكتب اللي عايزه بأي صيغة، وأنا أنفّذه.&#10;فيديو · صورة · سكريبت · بوست
+اكتب رسالتك…
+الأدوات
+الإصدار 1.9.0 (10900)
+الشات
+المحرر
+ترندات
+صوت الرد · Sulafat
+فيديو
+لوحة التحكم
+مكالمة
+/sdcard/voice.png: 1 file pulled, 0 skipped. 74.9 MB/s (98519 bytes in 0.001s)
+gemini wav files in cache: 1
+
+---- 2) a video order in the chat ----
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 1590
+WaitTime: 1593
+Complete
+01-01 18:44:35.360  7479  7479 I WorldNewsEditor: editor extras: chatOnly=false section=قوالب order=اعمل فيديو عن حظر السيارات الصينية
+01-01 18:44:35.367  7479  7479 I WorldNewsEditor: card catalog: templates=5 font=Noto Sans Arabic crossfade=500
+01-01 18:44:35.385  7479  7479 I WorldNewsEditor: chat memory: loaded 1 lines from the phone
+01-01 18:44:35.386  7479  7479 I WorldNewsEditor: chat replay: 1 lines
+01-01 18:44:36.089  7479  7479 I WorldNewsEditor: chat order: اعمل فيديو عن حظر السيارات الصينية
+01-01 18:44:36.118  7479  7479 I WorldNewsEditor: order hint: video text=اعمل فيديو عن حظر السيارات الصينية
+01-01 18:44:36.339  7479  7512 I WorldNewsEditor: desk prompt: total=2984 house=1359 skills=85 state=60 history=2 order=34
+01-01 18:44:39.266  7479  7479 I WorldNewsEditor: chat stream: first=2522ms total=3110ms paints=2 chars=0
+01-01 18:44:39.267  7479  7479 I WorldNewsEditor: agent turn: calls=1 text=موضوع مهم وشاغل ناس كتير، تحب الفيديو يكون تقرير إخباري سريع ولا تحليل لأبعاد القرار ده؟
+01-01 18:44:39.268  7479  7479 I WorldNewsEditor: agent call: writer task=كتابة سكريبت فيديو عن الجدل حول حظر السيارات الصينية وتأثير ذلك على السوق. videoTurn=false
+01-01 18:44:40.904  7479  7479 I WorldNewsEditor: video script ready: scenes=5 seconds=30
+01-01 18:44:41.546  7479  7552 I WorldNewsEditor: video order: archive queries=5
+01-01 18:44:41.546  7479  7552 I WorldNewsEditor: video order: archive topic="تساؤلات السوق"
+01-01 18:44:42.124  7479  7552 I WorldNewsEditor: video order: subject in English="Market questions" tokens=[market, questions]
+01-01 18:44:49.094  7479  7552 I WorldNewsEditor: video order: scene 3 refused, a mark in the corner of the picture
+01-01 18:44:49.094  7479  7552 I WorldNewsEditor: video order: image 3 attempt 1 failed: marked picture
+01-01 18:44:58.117  7479  7552 I WorldNewsEditor: video order: tts failed: TTS HTTP 429: {
+01-01 18:44:58.169  7479  7479 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+01-01 18:45:06.846  7479  7562 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0 photo=true
+01-01 18:45:14.627  7479  7562 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0 photo=true
+screen text (video order):
+
++
+00:00 / 00:25
+1. صورة · jpg&#10;2. صورة · jpg&#10;3. صورة · jpg&#10;4. صورة · jpg&#10;5. صورة · jpg
+5 مقطع
+5.0ث
+أحمر + أبيض + كحلي
+أحمر + أبيض + كحلي · عاجل
+أخضر + أبيض
+أخضر + أبيض · عاجل
+أسود + أبيض
+أسود + أبيض · عاجل
+اختار ملصق
+اختيار صور وفيديوهات
+الكارت
+تأثيرات
+تصدير
+شريط سفلي
+صوت
+صوتيات
+صور جاهزة
+عاجل
+فلاتر
+فيديو
+قص
+قوالب
+كحلي + أحمر
+كحلي + أحمر · عاجل
+لوحة
+نص
+/sdcard/video-order.png: 1 file pulled, 0 skipped. 28.1 MB/s (123317 bytes in 0.004s)
+
+---- 3) the radar: open it, pick a headline, look for a script ----
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
+TotalTime: 1118
+WaitTime: 1156
+Complete
+tapped «ترندات»
+radar screen text:
+
+ApiDirect مزود مستقل غير تابع لـX؛ شروطه تضع مسؤولية الالتزام بشروط المنصة على المستخدم، لذلك لا نعرضه كمصدر رسمي من X. لا يوجد تحديث تلقائي بالخلفية. الخطة المجانية المنشورة: 50 طلبًا لكل endpoint شهريًا بلا بطاقة؛ التطبيق يوقف طلباته المحلية عند 45 احتياطًا.
+التحليل يستند إلى عينة من أحدث الأخبار المنشورة.
+الخصوصية والمفتاح: مفتاح ApiDirect الذي تدخله يُشفّر ويُحفظ على هذا الجهاز عبر Android Keystore، ولا يُضمّن في الشيفرة أو إعدادات APK. طلبات X تُرسل يدويًا من الجهاز إلى ApiDirect. عند تحليل نتائج X، يرسل Gemini أسماء الترندات والهاشتاجات والمقاييس المجمعة فقط؛ لا نرسل إليه نصوص المنشورات أو أسماء الحسابات أو روابطها. لا تضف وسيلة دفع إذا كنت تريد البقاء ضمن المجاني. بيانات X من مزود مستقل ليست اعتمادًا رسميًا من X.
+تحديث ترندات Google — مصر
+تحليل الأخبار بالذكاء الاصطناعي
+حلّل الأخبار الآن بواسطة Gemini
+حوّل الترند إلى سكريبت
+رادار الأخبار يجمع Google Trends لمصر وأخبار موقعك. ويمكنك تشغيل رادار X يدويًا عبر ApiDirect ثم إرسال أسماء الترندات والعدادات المجمعة فقط إلى Gemini لتحليلها.
+رادار المصادر والموضوعات
+عرض أحدث أخبار موقعي
+لم يتم تحديث مصادر الموضوعات بعد.
+مثال: #AI أو #مصر أو #الذكاء_الاصطناعي
+هاشتاج X للبحث — واحد في كل طلب
+/sdcard/radar.png: 1 file pulled, 0 skipped. 90.0 MB/s (317442 bytes in 0.003s)
+first headline candidate: تحليل الأخبار بالذكاء الاصطناعي
+tapped the first headline
+radar after the tap:
+
+ApiDirect مزود مستقل غير تابع لـX؛ شروطه تضع مسؤولية الالتزام بشروط المنصة على المستخدم، لذلك لا نعرضه كمصدر رسمي من X. لا يوجد تحديث تلقائي بالخلفية. الخطة المجانية المنشورة: 50 طلبًا لكل endpoint شهريًا بلا بطاقة؛ التطبيق يوقف طلباته المحلية عند 45 احتياطًا.
+التحليل يستند إلى عينة من أحدث الأخبار المنشورة.
+الخصوصية والمفتاح: مفتاح ApiDirect الذي تدخله يُشفّر ويُحفظ على هذا الجهاز عبر Android Keystore، ولا يُضمّن في الشيفرة أو إعدادات APK. طلبات X تُرسل يدويًا من الجهاز إلى ApiDirect. عند تحليل نتائج X، يرسل Gemini أسماء الترندات والهاشتاجات والمقاييس المجمعة فقط؛ لا نرسل إليه نصوص المنشورات أو أسماء الحسابات أو روابطها. لا تضف وسيلة دفع إذا كنت تريد البقاء ضمن المجاني. بيانات X من مزود مستقل ليست اعتمادًا رسميًا من X.
+تحديث ترندات Google — مصر
+تحليل الأخبار بالذكاء الاصطناعي
+حلّل الأخبار الآن بواسطة Gemini
+حوّل الترند إلى سكريبت
+رادار الأخبار يجمع Google Trends لمصر وأخبار موقعك. ويمكنك تشغيل رادار X يدويًا عبر ApiDirect ثم إرسال أسماء الترندات والعدادات المجمعة فقط إلى Gemini لتحليلها.
+رادار المصادر والموضوعات
+عرض أحدث أخبار موقعي
+لم يتم تحديث مصادر الموضوعات بعد.
+مثال: #AI أو #مصر أو #الذكاء_الاصطناعي
+هاشتاج X للبحث — واحد في كل طلب
+/sdcard/radar2.png: 1 file pulled, 0 skipped. 195.9 MB/s (316913 bytes in 0.002s)
+01-01 18:45:23.658  1755  7614 I NetworkRecognitionRnr: Using pair HTTP connection
+01-01 18:45:23.728  1755  4315 I NetworkRecognitionRnr: Using pair HTTP connection
+01-01 18:45:25.875   999  7649 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=32ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 01 Jan 2027 18:45:26 GMT], X-Android-Received-Millis=[1798829125875], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798829125860]}
+01-01 18:45:25.902   999  7648 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=65ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Fri, 01 Jan 2027 18:45:26 GMT], X-Android-Received-Millis=[1798829125902], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798829125875]}
+01-01 18:45:34.758   517   916 I ActivityTaskManager: START u0 {cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-01 18:45:34.758  2973  3065 V WindowManagerShell: Transition requested: android.os.BinderProxy@d919402 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity } baseActivity=ComponentInfo{com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity} topActivity=ComponentInfo{com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity} origActivity=null realActivity=ComponentInfo{com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity} numActivities=2 lastActiveTime=304588 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@da0d113} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{4deff50 com.threadsdocumentarynews.app.RadarActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 18:45:34.819   517  1609 D CoreBackPreview: Window{5ffff96 u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2882704, mPriority=0, mIsAnimationCallback=false}
+01-01 18:45:34.972   517   536 I ActivityTaskManager: Displayed com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity for user 0: +218ms
+01-01 18:45:34.973   517   536 V WindowManager: Sent Transition #34 createdAt=01-01 18:45:34.754 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=19 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity } baseActivity=ComponentInfo{com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity} topActivity=ComponentInfo{com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity} origActivity=null realActivity=ComponentInfo{com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity} numActivities=2 lastActiveTime=304588 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{77e7902 Task{620a8f #19 type=standard A=10192:com.worldnews.newsapp}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{51b529c com.threadsdocumentarynews.app.RadarActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-01 18:45:34.973   517   536 V WindowManager:     info={id=34 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{44e323b u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity)/@0x13f6b6e sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{62e15ee u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity)/@0x89902e9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 18:45:34.973  2973  3065 V WindowManagerShell: onTransitionReady android.os.BinderProxy@d919402: {id=34 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{44e323b u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity)/@0xf3e3311 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{62e15ee u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity)/@0x1311c76 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 18:45:34.974  2973  3065 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=34 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{44e323b u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity)/@0xf3e3311 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{62e15ee u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity)/@0x1311c76 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 18:45:34.974  2973  3065 V WindowManagerShell: start default transition animation, info = {id=34 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK leash=Surface(name=ActivityRecord{44e323b u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.RadarActivity)/@0xf3e3311 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK leash=Surface(name=ActivityRecord{62e15ee u0 com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity)/@0x1311c76 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+01-01 18:45:43.893  7692  7692 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b855; boundsInParent: Rect(0, 0 - 912, 0); boundsInScreen: Rect(84, 1227 - 996, 1227); boundsInWindow: Rect(84, 1227 - 996, 1227); packageName: com.worldnews.newsapp; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 18:45:43.893  7692  7692 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1da1e; boundsInParent: Rect(0, 0 - 986, 67); boundsInScreen: Rect(47, 2355 - 1033, 2337); boundsInWindow: Rect(47, 2355 - 1033, 2337); packageName: com.worldnews.newsapp; className: android.widget.TextView; text: نتيجة التحليل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 18:45:43.894  7692  7692 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1dddf; boundsInParent: Rect(0, 0 - 986, 137); boundsInScreen: Rect(47, 2438 - 1033, 2337); boundsInWindow: Rect(47, 2438 - 1033, 2337); packageName: com.worldnews.newsapp; className: android.widget.TextView; text: لم يُجرَ تحليل بعد.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: true
+01-01 18:46:11.188  7750  7750 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b862; boundsInParent: Rect(0, 0 - 912, 0); boundsInScreen: Rect(84, 1227 - 996, 1227); boundsInWindow: Rect(84, 1227 - 996, 1227); packageName: com.worldnews.newsapp; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 18:46:11.189  7750  7750 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1da2b; boundsInParent: Rect(0, 0 - 986, 67); boundsInScreen: Rect(47, 2355 - 1033, 2337); boundsInWindow: Rect(47, 2355 - 1033, 2337); packageName: com.worldnews.newsapp; className: android.widget.TextView; text: نتيجة التحليل; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 18:46:11.190  7750  7750 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ddec; boundsInParent: Rect(0, 0 - 986, 137); boundsInScreen: Rect(47, 2438 - 1033, 2337); boundsInWindow: Rect(47, 2438 - 1033, 2337); packageName: com.worldnews.newsapp; className: android.widget.TextView; text: لم يُجرَ تحليل بعد.; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: true
+
+result: the three paths were exercised and their screen text and log are above
