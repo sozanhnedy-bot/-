@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:49:38Z",
+  "updated_at": "2027-01-01T17:49:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18856,6 +18856,14 @@
       "attempts": {
         "writer": 5
       },
+      "blog_check": {
+        "checked_at": "2027-01-01T17:49:37Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.27
+      },
       "created_at": "2027-01-01T11:06:57Z",
       "events": [
         {
@@ -18968,15 +18976,15 @@
         },
         {
           "at": "2027-01-01T17:49:35Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T17:49:38Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html"
+          "state": "done"
         }
       ],
       "fact_sheet": {
@@ -19038,6 +19046,7 @@
         "paragraphs": 1,
         "similarity": 1
       },
+      "handoff_at": null,
       "image": {
         "alt": "ترمب يدرس استئناف الضربات ضد إيران وإسرائيل ترفع جاهزيتها العسكرية",
         "generated_at": "2027-01-01T11:07:25Z",
@@ -19049,16 +19058,16 @@
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "age_hours": 15.25,
+        "cover_omitted": "title_card",
         "id": "8283294218270664740",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "عرب"
         ],
         "published_at": "2027-01-01T19:49:38+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card",
-        "age_hours": 15.25
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html"
       },
       "rejection": {
         "count": 1,
@@ -19094,16 +19103,7 @@
         "title": "إيران أمام شبح تجدد الحرب"
       },
       "updated_at": "2027-01-01T17:49:38Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T17:49:37Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.27,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "article": {
@@ -20573,12 +20573,6 @@
     {
       "at": "2027-01-01T14:22:47Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قصف» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T14:22:47Z",
-      "robot": "radar",
       "status": "not_important",
       "reason_ar": "ترند «نيوم ضد الأهلي» رياضة عادية — مش خبر مهم."
     },
@@ -21828,6 +21822,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0024 على البلوجر.",
+      "request_id": "NR-20270101-0024"
+    },
+    {
+      "at": "2027-01-01T17:49:41Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0024 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0024"
     }
   ]
