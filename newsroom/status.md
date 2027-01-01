@@ -1,15 +1,15 @@
-آخر نشر: 2027-01-01T19:49+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html
-تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0
-صور من إنتاجنا: 30 من 60 خبر منشور
+آخر نشر: 2027-01-01T20:20+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html
+تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0
+صور من إنتاجنا: 30 من 61 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T18:18:01Z
+آخر تحديث: 2027-01-01T18:21:01Z
 
-queued: 2 · running: 0 · blocked: 7 · done: 58 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 2 · running: 0 · blocked: 6 · done: 59 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 118 · منشورة: 60
+إجمالي الشغلانات: 118 · منشورة: 61
 
 ## الشغلانات
 
@@ -34,7 +34,7 @@ queued: 2 · running: 0 · blocked: 7 · done: 58 · failed: 1 · dropped_insuff
 | NR-20270101-0024 | blocked | publisher | — | ترمب يدرس استئناف الضربات على إيران… وطهران تلوّح بردّ «عابر للمنطقة» | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html | — | — |
 | NR-20270101-0025 | done | done | — | تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واش | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html | — | — |
 | NR-20270101-0026 | closed_quality_gate | done | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «س |
-| NR-20270101-0027 | blocked | publisher | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | — | — | — |
+| NR-20270101-0027 | done | done | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html | — | — |
 | NR-20270101-0028 | blocked | publisher | — | انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65 | — | — | — |
 | NR-20270101-0029 | blocked | publisher | — | 15 قتيلًا في غزة في يوم واحد… والحصيلة منذ 2023 تبلغ 75 ألفًا | — | — | — |
 | NR-20270101-0030 | blocked | publisher | — | بريطانيا تمنع بيع التبغ مدى الحياة لمواليد 2009 وما بعده… أول دولة في  | — | — | — |
@@ -53,4 +53,4 @@ queued: 2 · running: 0 · blocked: 7 · done: 58 · failed: 1 · dropped_insuff
 - NR-20270101-0030 blocked: بدون سبب مكتوب
 - NR-20270101-0031 blocked: بدون سبب مكتوب
 - NR-20270101-0034 blocked: بدون سبب مكتوب
-- 30 خبر منشور بغير صورة من إنتاجنا.
+- 31 خبر منشور بغير صورة من إنتاجنا.
