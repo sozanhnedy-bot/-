@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T03:56+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 46 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T02:46:51Z
+آخر تحديث: 2027-01-01T02:48:16Z
 
-queued: 1 · running: 0 · blocked: 4 · done: 45 · failed: 1 · dropped_insufficient_sources: 42 · needs_review: 0
+queued: 0 · running: 0 · blocked: 5 · done: 45 · failed: 1 · dropped_insufficient_sources: 42 · needs_review: 0
 اترمى لنقص مصادر: 42
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 93 · منشورة: 46
@@ -43,14 +43,14 @@ queued: 1 · running: 0 · blocked: 4 · done: 45 · failed: 1 · dropped_insuff
 | NR-20270101-0008 | blocked | writer | — | باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0009 | blocked | writer | — | هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0010 | blocked | writer | — | الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20270101-0011 | queued | writer | — | ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. |
+| NR-20270101-0011 | blocked | writer | — | ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0012 | dropped_insufficient_sources | done | — | ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 
 ## محتاج مراجعة
 
-- NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20270101-0003 blocked: بدون سبب مكتوب
 - NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0009 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0010 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270101-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 16 خبر منشور بغير صورة من إنتاجنا.
