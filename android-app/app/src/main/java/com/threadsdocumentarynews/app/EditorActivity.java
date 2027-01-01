@@ -8709,8 +8709,11 @@ public final class EditorActivity extends Activity {
                             + NarrationVoice.VOICE + " tempo=" + NarrationVoice.TEMPO
                             + " file=" + narrationPath);
                 } catch (Throwable error) {
-                    android.util.Log.i("WorldNewsEditor", "video order: tts failed: "
-                            + (error.getMessage() == null ? error.getClass().getSimpleName() : error.getMessage()));
+                    final String why = error.getMessage() == null
+                            ? error.getClass().getSimpleName() : error.getMessage();
+                    android.util.Log.i("WorldNewsEditor", "video order: tts failed: " + why);
+                    // Never silent: the video still lands, and the screen says why it has no voice.
+                    runOnUiThread(() -> chatAppend("الفيديو هيطلع من غير صوتنا: " + why));
                 }
             }
             // A silent voice track used to abort the whole render: the engine refuses a narration

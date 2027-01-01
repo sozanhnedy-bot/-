@@ -11,7 +11,10 @@ import com.google.firebase.ai.type.ResponseModality
 import com.google.firebase.ai.type.SpeechConfig
 import com.google.firebase.ai.type.Voice
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -79,21 +82,43 @@ object GeminiSpeech {
             }
             val key = BuildConfig.AI_API_KEY
             if (key.isBlank()) throw IllegalStateException("مفتاح AI مش موجود في البناء.")
-            val connection = URL("https://generativelanguage.googleapis.com/v1beta/models/"
-                    + MODEL_NAME + ":generateContent?key=" + key).openConnection() as HttpURLConnection
-            connection.requestMethod = "POST"
-            connection.connectTimeout = 20_000
-            connection.readTimeout = 60_000
-            connection.doOutput = true
-            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-            connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-            val status = connection.responseCode
-            val stream = if (status in 200..299) connection.inputStream else connection.errorStream
-            val body = stream?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
-            connection.disconnect()
-            if (status !in 200..299) {
-                // The status and a short reason only: the key never reaches a log.
-                throw IllegalStateException("TTS HTTP " + status + ": " + body.take(180))
+            val url = "https://generativelanguage.googleapis.com/v1beta/models/"
+                    + MODEL_NAME + ":generateContent?key=" + key
+            // A video asks for a voice per scene, and a burst of them is what earns the 429. One
+            // call at a time, at least 1.5 s apart, and three retries before anything is given up.
+            val body = VoiceGate.serialised {
+                var lastStatus = 0
+                var lastBody = ""
+                var answer = ""
+                val waits = longArrayOf(2_000L, 5_000L, 10_000L)
+                for (attempt in 0..waits.size) {
+                    val connection = URL(url).openConnection() as HttpURLConnection
+                    connection.requestMethod = "POST"
+                    connection.connectTimeout = 20_000
+                    connection.readTimeout = 60_000
+                    connection.doOutput = true
+                    connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+                    lastStatus = connection.responseCode
+                    val stream = if (lastStatus in 200..299) connection.inputStream else connection.errorStream
+                    lastBody = stream?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
+                    connection.disconnect()
+                    if (lastStatus in 200..299) {
+                        android.util.Log.i("WorldNewsSpeech", "tts: HTTP " + lastStatus
+                                + " on attempt " + (attempt + 1))
+                        answer = lastBody
+                        break
+                    }
+                    val retryable = lastStatus == 429 || lastStatus >= 500
+                    android.util.Log.i("WorldNewsSpeech", "tts: HTTP " + lastStatus
+                            + " on attempt " + (attempt + 1)
+                            + (if (retryable && attempt < waits.size) " — waiting " + waits[attempt] + " ms" else " — giving up"))
+                    if (!retryable || attempt == waits.size) {
+                        throw IllegalStateException("TTS HTTP " + lastStatus + ": " + lastBody.take(180))
+                    }
+                    delay(waits[attempt])
+                }
+                answer
             }
             val audio = JSONObject(body).optJSONArray("candidates")
                 ?.optJSONObject(0)?.optJSONObject("content")
@@ -117,6 +142,24 @@ object GeminiSpeech {
     @JvmStatic
     fun generateNarrationBlocking(context: Context, text: String): String =
         generateWavBlocking(context, text, NarrationVoice.VOICE)
+
+    /** One voice call at a time, never closer than 1.5 s apart: the 429 came from the burst. */
+    internal object VoiceGate {
+        private val mutex = Mutex()
+        private var lastAt = 0L
+        private const val MIN_GAP_MS = 1_500L
+
+        suspend fun serialised(block: suspend () -> String): String = mutex.withLock {
+            val now = System.currentTimeMillis()
+            val gap = MIN_GAP_MS - (now - lastAt)
+            if (gap > 0) delay(gap)
+            try {
+                block()
+            } finally {
+                lastAt = System.currentTimeMillis()
+            }
+        }
+    }
 
     internal fun pcmToWav(pcm: ByteArray): ByteArray {
         require(pcm.size % 2 == 0) { "بيانات PCM غير مكتملة لعينة 16-bit." }
