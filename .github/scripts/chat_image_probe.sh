@@ -17,12 +17,14 @@ dump() {
 
 note "== a picture asked for in the chat =="
 note "date: $(date -u +%FT%TZ)"
+# The order goes in through the same door the recogniser uses, which opens the chat sheet itself and
+# runs the same generateImage the send button runs.
 adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
 adb shell settings put global worldnews_harness 1 || true
 adb shell settings put global anr_show_background 0 || true
 adb shell am force-stop "$PKG" || true
 adb logcat -c || true
-adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es section 'الشات' --es order 'ارسم صورة قطة مصرية بتشرب شاي على مقهى'" >> "$REPORT" 2>&1 || true
+adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es voiceOrder 'ارسم صورة قطة مصرية بتشرب شاي على مقهى'" >> "$REPORT" 2>&1 || true
 
 got=0
 for attempt in $(seq 1 36); do
