@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:33Z",
+  "updated_at": "2027-01-01T22:16:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22963,6 +22963,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T22:16:36Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -22978,7 +22984,7 @@
       "publication": null,
       "request_id": "NR-20270101-0045",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23003,9 +23009,9 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:16:32Z",
+      "updated_at": "2027-01-01T22:16:36Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:16:32Z",
+      "started_at": "2027-01-01T22:16:36Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -23062,13 +23068,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:51Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:39:52Z",
       "robot": "writer",
@@ -24349,6 +24348,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0045 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:16:36Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0045 (المرحلة editor).",
       "request_id": "NR-20270101-0045"
     }
   ]
