@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:43:06Z",
+  "updated_at": "2027-01-01T22:44:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22547,10 +22547,7 @@
         "title": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
         "word_count": 268
       },
-      "attempts": {
-        "illustrator": 2,
-        "writer": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "claim": null,
       "cover_rounds": 2,
@@ -22693,6 +22690,12 @@
           "robot": "illustrator",
           "state": "blocked",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2027-01-01T22:44:55Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "أُعيد للنشر بغلاف مولّد بأمر المشغّل — الغلاف مش سبب يوقف خبر."
         }
       ],
       "fact_sheet": {
@@ -22749,31 +22752,28 @@
           ]
         }
       },
-      "gates": {
-        "other": 3,
-        "quotes": 1
-      },
+      "gates": {},
       "handoff_at": "2027-01-01T22:18:57Z",
       "image": {
         "alt": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
-        "generated_at": "2027-01-01T22:18:52Z",
-        "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
-        "rights": "none",
-        "url": null
+        "generated_at": "2027-01-01T22:44:55Z",
+        "path": "newsroom/covers/NR-20270101-0043.png",
+        "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية.",
+        "rights": "ai_generated",
+        "url": null,
+        "gate": {
+          "ok": true,
+          "reason_ar": "غلاف مولّد معتمد من المشغّل"
+        }
       },
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2027-01-02T04:19:05Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      },
+      "rejection": null,
       "request_id": "NR-20270101-0043",
-      "stage": "illustrator",
+      "stage": "publisher",
       "started_at": "2027-01-01T22:19:05Z",
-      "state": "blocked",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22798,7 +22798,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:19:05Z",
+      "updated_at": "2027-01-01T22:44:55Z",
       "written_by": "agent"
     },
     {
@@ -22835,10 +22835,7 @@
           "United States Congress"
         ]
       },
-      "attempts": {
-        "illustrator": 1,
-        "writer": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-01T21:46:57Z",
       "events": [
@@ -22901,6 +22898,12 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 40%) بعد 3 جولات تصحيح: «وفي هذا السياق، ورد في الوثيقة الرسمية: «من المرجح أن بكين تعدّ شحن مكونات الوحد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+        },
+        {
+          "at": "2027-01-01T22:44:55Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "أُعيد للكاتب بأمر المشغّل: اكتب من حقائق المصادر بأسلوبك، ومتعيدش صياغة جمل المنفذ التاني. المحرر بقى بيجيب نصوص المصادر بنفسه، فالتشابه هيتقاس فعليًا."
         }
       ],
       "image": {
@@ -22911,12 +22914,12 @@
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير مسيّرات",
         "generated_at": "2027-01-01T22:16:22Z"
       },
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 40%) بعد 3 جولات تصحيح: «وفي هذا السياق، ورد في الوثيقة الرسمية: «من المرجح أن بكين تعدّ شحن مكونات الوحد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0044",
-      "stage": "done",
-      "state": "closed_quality_gate",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -22947,19 +22950,12 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:19:27Z",
+      "updated_at": "2027-01-01T22:44:55Z",
       "written_by": "agent",
       "started_at": "2027-01-01T22:19:10Z",
       "cover_rounds": 1,
-      "gates": {
-        "other": 1,
-        "similarity": 2
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب",
-        "count": 1
-      },
+      "gates": {},
+      "rejection": null,
       "fact_sheet": {
         "block_hash": "cdaaaddf2d939c9c",
         "sheet": {
@@ -23071,10 +23067,7 @@
           "Syrian security forces"
         ]
       },
-      "attempts": {
-        "illustrator": 1,
-        "writer": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-01T21:47:09Z",
       "events": [
@@ -23137,6 +23130,12 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أكد رئيس جهاز الاستخبارات العامة اللواء عبد القادر طحان أنه «لا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+        },
+        {
+          "at": "2027-01-01T22:44:55Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "أُعيد للكاتب بأمر المشغّل: اكتب من حقائق المصادر بأسلوبك، ومتعيدش صياغة جمل المنفذ التاني. المحرر بقى بيجيب نصوص المصادر بنفسه، فالتشابه هيتقاس فعليًا."
         }
       ],
       "image": {
@@ -23147,12 +23146,12 @@
         "alt": "سوريا تُحبط مخططًا لاستهداف احتفالات رأس السنة في طرطوس وتقبض على قيادي داعشي في الجنوب",
         "generated_at": "2027-01-01T22:16:32Z"
       },
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أكد رئيس جهاز الاستخبارات العامة اللواء عبد القادر طحان أنه «لا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0045",
-      "stage": "done",
-      "state": "closed_quality_gate",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23177,19 +23176,12 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:19:45Z",
+      "updated_at": "2027-01-01T22:44:55Z",
       "written_by": "agent",
       "started_at": "2027-01-01T22:19:32Z",
       "cover_rounds": 1,
-      "gates": {
-        "other": 1,
-        "similarity": 2
-      },
-      "rejection": {
-        "robot": "writer",
-        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب",
-        "count": 1
-      },
+      "gates": {},
+      "rejection": null,
       "fact_sheet": {
         "block_hash": "92d894a26e600be5",
         "sheet": {
