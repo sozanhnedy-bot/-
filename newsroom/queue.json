@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:44:11Z",
+  "updated_at": "2027-01-01T21:44:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22219,6 +22219,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 50%) بعد 3 جولات تصحيح: «ووقع على التقييم كل من مدير الاستخبارات الوطنية جاي كلايتون ومدير وكالة الاستخبا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:44:14Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "gates": {
@@ -22255,8 +22261,8 @@
       },
       "request_id": "NR-20270101-0041",
       "stage": "writer",
-      "started_at": "2027-01-01T21:39:25Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:44:14Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22281,7 +22287,7 @@
         ],
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
-      "updated_at": "2027-01-01T21:39:39Z",
+      "updated_at": "2027-01-01T21:44:14Z",
       "written_by": "agent",
       "keywords_retry": true,
       "fact_sheet": {
@@ -22426,12 +22432,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T20:31:44Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
     {
       "at": "2027-01-01T20:31:55Z",
       "robot": "radar",
@@ -23733,6 +23733,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0036 في 18 ثانية (كود 1).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:14Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0041 (المرحلة writer).",
+      "request_id": "NR-20270101-0041"
     }
   ]
 }
