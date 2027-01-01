@@ -2283,6 +2283,8 @@ public final class EditorActivity extends Activity {
         String a = bareWords(said);
         String b = bareWords(heard);
         if (a.isEmpty() || b.isEmpty()) return false;
+        // «لأ» lives inside «الأحمر»: a short answer must never be read as the app's sentence.
+        if (b.length() < 8) return false;
         if (a.length() >= 12 && (a.contains(b) || b.contains(a))) return true;
         String[] wanted = a.split(" ");
         String[] got = b.split(" ");
