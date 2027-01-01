@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:18:51Z",
+  "updated_at": "2027-01-01T21:20:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18991,6 +18991,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written; publish delayed 200 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T21:20:24Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19082,8 +19088,8 @@
       },
       "request_id": "NR-20270101-0024",
       "stage": "publisher",
-      "started_at": "2027-01-01T17:49:37Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T21:20:24Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -19108,7 +19114,7 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T17:49:38Z",
+      "updated_at": "2027-01-01T21:20:24Z",
       "written_by": "agent"
     },
     {
@@ -21744,13 +21750,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T18:20:17Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0027"
-    },
-    {
       "at": "2027-01-01T18:20:20Z",
       "robot": "publisher",
       "status": "done",
@@ -23029,6 +23028,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0042: الرادار طلب الخبر «المخابرات العراقية تعلن اعتقال 3 قيادات بتنظيم الدولة بعد ملاحقتهم سنوات» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:20:24Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0024 (المرحلة publisher).",
+      "request_id": "NR-20270101-0024"
     }
   ]
 }
