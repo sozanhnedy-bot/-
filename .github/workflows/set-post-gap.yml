@@ -1,0 +1,58 @@
+name: set post gap half hour
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: set min_hours_between_posts to 0.5
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, time, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          api = "https://api.github.com/repos/sozanhnedy-bot/-/contents/newsroom/queue.json"
+          hdr = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
+
+          meta = json.load(urllib.request.urlopen(urllib.request.Request(api + "?ref=main&t=" + str(int(time.time())), headers=hdr)))
+          blob_url = "https://api.github.com/repos/sozanhnedy-bot/-/git/blobs/" + meta["sha"]
+          blob = json.load(urllib.request.urlopen(urllib.request.Request(blob_url, headers=hdr)))
+          raw = base64.b64decode(blob["content"]).decode("utf-8")
+          print("queue bytes:", len(raw))
+
+          pattern = re.compile(r'"min_hours_between_posts"\s*:\s*[0-9.]+')
+          match = pattern.search(raw)
+          if not match:
+              raise SystemExit("policy key not found")
+          print("current:", match.group(0))
+          if match.group(0).endswith("0.5"):
+              print("already 0.5")
+          else:
+              new = raw[:match.start()] + '"min_hours_between_posts": 0.5' + raw[match.end():]
+              body = json.dumps({
+                  "message": "newsroom: post gap 1h -> 0.5h (owner decision)",
+                  "content": base64.b64encode(new.encode()).decode(),
+                  "sha": meta["sha"],
+              }).encode()
+              put = urllib.request.Request(api, method="PUT", data=body,
+                                           headers={**hdr, "Content-Type": "application/json"})
+              res = json.load(urllib.request.urlopen(put))
+              print("updated, commit:", res["commit"]["sha"][:10])
+
+          meta2 = json.load(urllib.request.urlopen(urllib.request.Request(api + "?ref=main&t=" + str(int(time.time())), headers=hdr)))
+          blob2 = json.load(urllib.request.urlopen(urllib.request.Request(
+              "https://api.github.com/repos/sozanhnedy-bot/-/git/blobs/" + meta2["sha"], headers=hdr)))
+          got = base64.b64decode(blob2["content"]).decode("utf-8")
+          found = pattern.search(got)
+          print("read-back:", found.group(0) if found else "missing")
+          if not found or not found.group(0).endswith("0.5"):
+              raise SystemExit("verify failed")
+          PY
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
