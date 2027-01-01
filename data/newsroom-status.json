@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T18:50:28Z",
-  "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0029 blocked: مستني الفاصل بين البوستات (1 دقيقة) · NR-20270101-0030 blocked: بدون سبب مكتوب · NR-20270101-0031 blocked: مستني الفاصل بين البوستات (1 دقيقة) · NR-20270101-0034 blocked: مستني الفاصل بين البوستات (1 دقيقة) · NR-20270101-0036 blocked: مستني الفاصل بين البوستات (1 دقيقة) · 32 خبر منشور بغير صورة من إنتاجنا.",
+  "generated_at": "2027-01-01T19:03:19Z",
+  "needs_attention": false,
+  "attention_reason_ar": "",
   "last_publication": {
     "published_at": "2027-01-01T20:50:21+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html",
@@ -9,37 +9,61 @@
     "title": "السعودية تحدد احتياجاتها التمويلية لـ2027 بـ67.5 مليار دولار"
   },
   "images_ours": 30,
+  "images_licensed": 4,
+  "images_none": 28,
+  "closed_final": [
+    {
+      "request_id": "NR-20261227-0002",
+      "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
+    }
+  ],
   "published_total": 62,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 45,
+  "dropped_insufficient_sources": 44,
+  "waiting": [
+    {
+      "request_id": "NR-20270101-0028",
+      "reason_ar": "مستني الفاصل بين البوستات (18 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:20:35Z"
+    },
+    {
+      "request_id": "NR-20270101-0029",
+      "reason_ar": "مستني الفاصل بين البوستات (18 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:20:43Z"
+    },
+    {
+      "request_id": "NR-20270101-0030",
+      "reason_ar": "مستني الفاصل بين البوستات (18 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:20:51Z"
+    },
+    {
+      "request_id": "NR-20270101-0031",
+      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:19:58Z"
+    },
+    {
+      "request_id": "NR-20270101-0034",
+      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:20:05Z"
+    },
+    {
+      "request_id": "NR-20270101-0036",
+      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:20:13Z"
+    }
+  ],
+  "waiting_count": 6,
+  "stuck_count": 0,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 7,
-    "done": 60,
+    "blocked": 6,
+    "done": 62,
     "failed": 1,
-    "dropped_insufficient_sources": 45,
+    "dropped_insufficient_sources": 44,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261228-0001",
-      "state": "done",
-      "stage": "done",
-      "title": "أرسنال يكتفي بتعادل أمام كريستال بالاس ويتقلص الفارق في صدارة الدوري الإنجليزي",
-      "trend": {
-        "title": "premier league",
-        "rank": 4,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "500+",
-        "appeared_at": "2026-12-27T21:20:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_699.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261228-0002",
       "state": "done",
@@ -1455,7 +1479,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (18 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0029",
@@ -1466,7 +1490,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (18 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0030",
@@ -1477,7 +1501,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (18 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0031",
@@ -1495,7 +1519,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0032",
@@ -1542,7 +1566,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0035",
@@ -1564,7 +1588,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0037",
@@ -1573,6 +1597,17 @@
       "title": "السعودية تحدد احتياجاتها التمويلية لـ2027 بـ67.5 مليار دولار",
       "trend": null,
       "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html",
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0038",
+      "state": "queued",
+      "stage": "writer",
+      "title": "بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً",
+      "trend": null,
+      "url": null,
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
