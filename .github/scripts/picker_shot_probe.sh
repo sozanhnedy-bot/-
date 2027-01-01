@@ -40,19 +40,32 @@ adb shell settings put global worldnews_harness 1 || true
 adb shell settings put global anr_show_background 0 || true
 adb shell settings put secure anr_show_background 0 || true
 adb shell am force-stop "$PKG" || true
-adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es section 'صوتيات'" >> "$REPORT" 2>&1 || true
+adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true" >> "$REPORT" 2>&1 || true
 sleep 14
 dismiss_dialogs
 
-# The row sits in the صوتيات section of the library sheet, beside «كتم التعليق الصوتي». It is looked for down the sheet, one swipe at a time,
-# because how far it sits depends on the sheet's own content.
+# The row lives in the library's «صوتيات» section, so that tab is tapped first: the launch extra
+# only lands on a section when the sheet is already the thing being opened.
+tap_text() {
+  dump
+  local nums
+  nums=$(grep -o "text=\"$1\"[^>]*" /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+  if [ -z "$nums" ]; then return 1; fi
+  set -- $nums
+  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) || true
+  return 0
+}
+
+if tap_text "صوتيات"; then note "tapped the صوتيات tab"; else note "::error::the صوتيات tab was not on screen"; fi
+sleep 5
+dismiss_dialogs
+
 NUMS=""
 for attempt in $(seq 1 8); do
-  dismiss_dialogs
   dump
   NUMS=$(grep -o 'text="صوت الرد"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
   if [ -n "$NUMS" ]; then note "the row appeared on attempt $attempt"; break; fi
-  adb shell input swipe 540 1500 540 1100 300 || true
+  if [ "$attempt" -gt 3 ]; then adb shell input swipe 540 1500 540 1200 300 || true; fi
   sleep 2
 done
 
