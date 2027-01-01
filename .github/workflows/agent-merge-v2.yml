@@ -30,7 +30,7 @@ jobs:
           persist-credentials: true
           fetch-depth: 0
           timeout-minutes: 5
-      - name: write merge script
+      - name: write scripts
         run: |
           mkdir -p _stage
           cat > _stage/merge_agent.py <<'PYCODE'
@@ -61,8 +61,8 @@ jobs:
               if item is None:
                   skipped.append({"request_id": rid, "why": "not in queue"})
                   continue
-              if (item.get("article") or {}).get("html") or item.get("state") == "done":
-                  skipped.append({"request_id": rid, "why": "already has article or done"})
+              if (item.get("article") or {}).get("html") and item.get("stage") == "publisher":
+                  skipped.append({"request_id": rid, "why": "already queued"})
                   continue
               article = entry.get("article") or {}
               if not str(article.get("html") or "").strip() or not str(article.get("title") or "").strip():
@@ -77,19 +77,19 @@ jobs:
                   item["state"] = "blocked"
                   item["next_attempt_at"] = (now + timedelta(minutes=delay)).isoformat(
                       timespec="seconds").replace("+00:00", "Z")
-                  why = "agent-written after writer hit model quota (429); publish delayed " + str(delay) + " min to respect the post gap."
+                  why = "agent-written; publish delayed " + str(delay) + " min to respect the post gap."
               else:
                   item["state"] = "queued"
                   item["next_attempt_at"] = None
-                  why = "agent-written after writer hit model quota (429); ready at publisher stage."
+                  why = "agent-written; ready at publisher stage."
               event(item, item["state"], why)
               applied.append({"request_id": rid, "title": article["title"], "delay_minutes": delay})
 
           for entry in payload.get("drops") or []:
               rid = str(entry.get("request_id") or "")
               item = items.get(rid)
-              if item is None or item.get("state") == "done":
-                  skipped.append({"request_id": rid, "why": "not in queue or done"})
+              if item is None or item.get("state") == "dropped_insufficient_sources":
+                  skipped.append({"request_id": rid, "why": "not in queue or already dropped"})
                   continue
               reason = str(entry.get("reason_ar") or "editorial: not news")
               item["state"] = "dropped_insufficient_sources"
@@ -115,7 +115,7 @@ jobs:
               log["entries"].append({
                   "at": stamp, "request_id": rid, "title": row["title"],
                   "written_by": "agent", "action": "queued_for_publish",
-                  "reason": "writer bot hit model quota (429)",
+                  "reason": "agent wrote it itself (writer bot unavailable or blocked)",
                   "sources": [s.get("url") for s in srcs],
               })
           for row in dropped:
@@ -139,8 +139,51 @@ jobs:
           log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print("queue.json and agent-written.json written")
           PYCODE
+          cat > _stage/verify_merge.py <<'PYCODE'
+          """After pushing, confirm the merged articles are still on main.
+
+          The coordinator rewrites newsroom/queue.json on its own schedule; if its round
+          started before our push and lands after it, our articles vanish with no error.
+          This check reads the live file and fails so the caller can merge again.
+          """
+          import json, sys, time, urllib.request
+          from pathlib import Path
+
+          API = "https://api.github.com/repos/sozanhnedy-bot/-/contents/newsroom/queue.json?ref=main"
+          payload = json.loads(Path("_stage/agent-articles.json").read_text(encoding="utf-8"))
+          wanted = [a.get("request_id") for a in payload.get("articles") or []]
+          drops = [d.get("request_id") for d in payload.get("drops") or []]
+
+          def remote():
+              req = urllib.request.Request(API + "&t=%d" % int(time.time() * 1000),
+                                           headers={"Accept": "application/vnd.github.raw",
+                                                    "User-Agent": "newsroom-merge-verify"})
+              return json.loads(urllib.request.urlopen(req, timeout=30).read().decode())
+
+          if not wanted and not drops:
+              print("nothing to verify")
+              sys.exit(0)
+
+          data = remote()
+          items = {str(i.get("request_id")): i for i in (data.get("items") or data)}
+          lost = []
+          for rid in wanted:
+              it = items.get(rid) or {}
+              if not (it.get("article") or {}).get("html") or it.get("stage") != "publisher":
+                  lost.append(rid)
+          for rid in drops:
+              it = items.get(rid) or {}
+              if it.get("state") != "dropped_insufficient_sources":
+                  lost.append(rid)
+          if lost:
+              print("LOST after push: " + ", ".join(lost))
+              with open("_stage/merge-clobber.log", "a", encoding="utf-8") as fh:
+                  fh.write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + " lost: " + ", ".join(lost) + "\n")
+              sys.exit(1)
+          print("verified: " + ", ".join(wanted + drops))
+          PYCODE
           python _stage/merge_agent.py
-      - name: push
+      - name: push and verify
         if: env.DRY_RUN != '1'
         run: |
           set -uo pipefail
@@ -151,10 +194,22 @@ jobs:
             git reset --hard origin/main
             python _stage/merge_agent.py || exit 1
             git add newsroom/queue.json newsroom/data/agent-written.json
-            if git diff --cached --quiet; then echo "no change"; exit 0; fi
-            git commit -m "newsroom: agent-written articles queued at publisher stage" || true
-            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            if ! git diff --cached --quiet; then
+              git commit -m "newsroom: agent-written articles queued at publisher stage" || true
+              git push origin HEAD:main || true
+            fi
+            sleep 8
+            if python _stage/verify_merge.py; then
+              echo "kept on main on attempt $attempt"
+              git add -f _stage/merge-clobber.log 2>/dev/null || true
+              if ! git diff --cached --quiet; then
+                git commit -m "newsroom: merge clobber log" || true
+                git push origin HEAD:main || true
+              fi
+              exit 0
+            fi
+            echo "attempt $attempt was overwritten, merging again"
             sleep $((attempt * 5))
           done
-          echo "::error::push failed after five attempts"
+          echo "::error::the merged articles did not stay on main after five attempts"
           exit 1
