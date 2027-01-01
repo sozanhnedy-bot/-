@@ -1,0 +1,144 @@
+diff --git a/scripts/update_news.py b/scripts/update_news.py
+index e95c6d5..6a50872 100644
+--- a/scripts/update_news.py
++++ b/scripts/update_news.py
+@@ -40,6 +40,16 @@ class SummarizationStopped(RuntimeError):
+     الاستمرار في المحاولة بيحرق الوقت وبيدفن السبب الحقيقي وسط محاولات فاشلة.
+     """
+ MAX_STORED_ARTICLE_CHARS = 8_000
++# نص المقال للتطبيق (قرار ١ يناير): نص عادي بفقرات، من غير HTML ولا فوتر/حقوق.
++MAX_BODY_CHARS = 3_000
++MIN_BODY_CHARS = 600
++# سطور مش من متن الخبر: دعوات القراءة، الحقوق، سطر المصدر في الآخر.
++BODY_FOOTER_MARKERS = (
++    "اقرأ التفاصيل داخل الموقع", "اقرأ المزيد", "اقرأ أيضا", "اقرأ أيضًا", "شاهد أيضا",
++    "تابعونا", "تابعنا على", "جميع الحقوق محفوظة", "حقوق النشر", "حقوق الطبع",
++    "المصدر:", "الوسوم:", "مواضيع ذات صلة", "اقرأ أيضاً", "اشترك في",
++    "هذا الخبر منشور", "أعيد نشره", "جميع الحقوق",
++)
+ NEWS_RETENTION_DAYS = 7
+ ALLOWED_FEED_HOSTS = {
+     "news.google.com",
+@@ -922,6 +932,7 @@ def build_update(
+             "published_at": item.get("published_at"),
+             "created_at": now_text,
+             "summary_date": today,
++            **({"body": body} if (body := article_body(item)) else {}),
+         })
+ 
+     if attempted and not additions:
+@@ -980,6 +991,46 @@ def _is_substantive_copy(
+     return len(candidate) >= minimum_chars and len(words) >= minimum_words
+ 
+ 
++def _body_key(value: str) -> str:
++    """مفتاح مقارنة نصي: من غير ترقيم/علامات، عشان نطابق العنوان بنسخته في المتن."""
++    return re.sub(r"[^\w\u0600-\u06FF]+", " ", str(value or "")).strip().lower()
++
++
++def article_body(item: dict) -> str:
++    """نص المقال كامل كنص عادي للتطبيق.
++
++    قرار ١ يناير: التطبيق محتاج المتن مش العنوان. الشروط: نص عادي بفقرات، من غير
++    وسوم HTML، من غير فوتر/حقوق/«اقرأ المزيد»، بين ٦٠٠ و٣٠٠٠ حرف. ولو مفيش متن
++    كافي، بيرجّع "" — والحقل بيتشال خالص من العنصر (التطبيق بيفلت لـsummary).
++    """
++    raw = clean_article_content(item.get("article_content", ""))
++    if not raw:
++        return ""
++    title_key = _body_key(item.get("title", ""))
++    paragraphs: list[str] = []
++    for part in raw.split("\n"):
++        text = re.sub(r"\s+", " ", part).strip()
++        if not text:
++            continue
++        if any(marker in text for marker in BODY_FOOTER_MARKERS):
++            continue
++        if len(text) < 40:  # سطر قصير = عنوان/زر/حقوق، مش متن
++            continue
++        key = _body_key(text)
++        # العنوان مكرر في أول المقال ووسطه في مواقع كتير — بيتشال من المتن.
++        if title_key and (key == title_key or key.startswith(title_key)):
++            continue
++        if paragraphs and _body_key(paragraphs[-1]) == key:
++            continue
++        paragraphs.append(text)
++    body = "\n\n".join(paragraphs).strip()
++    if len(body) < MIN_BODY_CHARS:
++        return ""
++    if len(body) > MAX_BODY_CHARS:
++        body = body[:MAX_BODY_CHARS].rsplit(" ", 1)[0].rstrip("،,.") + "."
++    return body
++
++
+ def _has_substantive_source_text(item: dict) -> bool:
+     title = clean_text(item.get("title", ""))
+     source = clean_text(item.get("source_name", ""))
+diff --git a/tests/test_news_body.py b/tests/test_news_body.py
+new file mode 100644
+index 0000000..b835605
+--- /dev/null
++++ b/tests/test_news_body.py
+@@ -0,0 +1,62 @@
++"""حقل body في data/news.json (قرار ١ يناير): نص عادي للتطبيق، من غير HTML ولا فوتر."""
++import sys
++import unittest
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT))
++
++from scripts import update_news as un  # noqa: E402
++
++PARAGRAPH = ("أعلنت وزارة الخارجية الإيرانية موافقة طهران على عقد اجتماع لوزراء خارجية ست دول "
++             "إقليمية مطلع الأسبوع لتعزيز الثقة والتعاون وبحث التهديدات الأمنية المشتركة.")
++
++
++def paragraph(tag: str) -> str:
++    """فقرة فريدة (الفلتر بيشيل الفقرات المتكررة حرفيًا)."""
++    return f"{PARAGRAPH} ({tag})"
++
++
++class ArticleBodyTest(unittest.TestCase):
++    def test_body_is_plain_text_with_paragraphs(self):
++        item = {"title": "اجتماع إقليمي في طهران",
++                "article_content": f"<p>{paragraph('أ')}</p><p>{paragraph('ب')}</p>"
++                                   f"<p>{paragraph('ج')}</p><p>{paragraph('د')}</p>"}
++        body = un.article_body(item)
++        self.assertTrue(body)
++        self.assertNotIn("<p>", body)
++        self.assertIn("\n\n", body)
++
++    def test_repeated_title_is_dropped(self):
++        item = {"title": "اجتماع إقليمي في طهران",
++                "article_content": f"<h1>اجتماع إقليمي في طهران</h1><p>{paragraph('أ')}</p>"
++                                   f"<p>{paragraph('ب')}</p><p>{paragraph('ج')}</p>"}
++        body = un.article_body(item)
++        self.assertNotIn("اجتماع إقليمي في طهران", body)
++
++    def test_footer_lines_are_dropped(self):
++        item = {"title": "خبر",
++                "article_content": (f"<p>{paragraph('أ')}</p><p>{paragraph('ب')}</p>"
++                                    f"<p>{paragraph('ج')}</p><p>اقرأ المزيد على موقع المصدر</p>"
++                                    f"<p>جميع الحقوق محفوظة للناشر</p>")}
++        body = un.article_body(item)
++        self.assertNotIn("اقرأ المزيد", body)
++        self.assertNotIn("جميع الحقوق", body)
++
++    def test_short_content_has_no_body(self):
++        item = {"title": "خبر", "article_content": "<p>سطر قصير</p>"}
++        self.assertEqual(un.article_body(item), "")
++
++    def test_body_is_capped(self):
++        item = {"title": "خبر", "article_content": "<p>" + "".join(f"<p>{paragraph(str(i))}</p>" for i in range(60)) + "</p>"}
++        body = un.article_body(item)
++        self.assertLessEqual(len(body), un.MAX_BODY_CHARS + 1)
++
++    def test_item_without_body_omits_the_key(self):
++        # البند اللي مالوش متن: الحقل بيتشال خالص، مش فاضي.
++        item = {"title": "خبر", "article_content": ""}
++        self.assertFalse(un.article_body(item))
++
++
++if __name__ == "__main__":
++    unittest.main()
