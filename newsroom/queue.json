@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:31:37Z",
+  "updated_at": "2027-01-01T02:31:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16484,12 +16484,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:04:54Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2027-01-01T01:06:03Z",
       "robot": "coordinator",
       "status": "restart",
@@ -17724,6 +17718,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0011: الرادار طلب الخبر «ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة» من 4 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0011"
+    },
+    {
+      "at": "2027-01-01T02:31:40Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 6 ثانية (كود 0)."
     }
   ]
 }
