@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:35:06Z",
+  "updated_at": "2027-01-01T08:35:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 5
     },
-    "idle_chain": 2
+    "idle_chain": 0
   },
   "items": [
     {
@@ -17464,12 +17464,6 @@
     {
       "at": "2027-01-01T04:00:45Z",
       "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «بدر حامد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T04:00:45Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «فيلم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -18708,6 +18702,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0018 في 14 ثانية (كود 1).",
       "request_id": "NR-20270101-0018"
+    },
+    {
+      "at": "2027-01-01T08:35:10Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
