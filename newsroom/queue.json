@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:56:06Z",
+  "updated_at": "2027-01-01T01:56:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15577,16 +15577,32 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T01:56:10Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T01:54:49Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "1867204936734751756",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2027-01-01T03:56:10+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "request_id": "NR-20261231-0026",
-      "stage": "publisher",
-      "started_at": "2027-01-01T01:56:06Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T01:56:09Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15627,8 +15643,17 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T01:56:06Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T01:56:10Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T01:56:09Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.22,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": null,
@@ -16248,18 +16273,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سبق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «starry» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T00:56:44Z",
       "robot": "radar",
@@ -17489,6 +17502,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0026 (المرحلة publisher).",
+      "request_id": "NR-20261231-0026"
+    },
+    {
+      "at": "2027-01-01T01:56:09Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20261231-0026"
+    },
+    {
+      "at": "2027-01-01T01:56:10Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20261231-0026 على البلوجر.",
       "request_id": "NR-20261231-0026"
     }
   ]
