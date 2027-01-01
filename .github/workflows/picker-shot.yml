@@ -55,7 +55,7 @@ jobs:
                    patch_voice_guard2 patch_voice_direct patch_voice_aikey patch_voice_cap \
                    patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker patch_chat_image_download patch_chat_image_direct patch_chat_image_retry patch_chat_panel \
                    patch_per_clip_transition patch_grade_sliders patch_probe_hooks \
-                   patch_voice_call_picker write_voice_probe write_transitions_probe write_call_voice_probe write_log_probe patch_harness_section write_probes_v2; do
+                   patch_voice_call_picker write_voice_probe write_transitions_probe write_call_voice_probe write_log_probe patch_harness_section write_probes_v2 patch_release_identity write_identity_probe; do
             python3 "scripts/$p.py" || echo "already applied: $p"
           done
 
@@ -155,7 +155,7 @@ jobs:
           # The emulator runner runs each line of this as its own `sh -c`, so variables do not
           # survive between lines: one line, and its status is the picker probe's alone. The picture
           # probe records what it saw and is not allowed to decide whether the build ships.
-          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe7.sh || true; bash .github/scripts/call_voice_probe2.sh || true; bash .github/scripts/log_probe.sh
+          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe7.sh || true; bash .github/scripts/call_voice_probe2.sh || true; bash .github/scripts/identity_probe.sh
 
       - name: Keep the pictures and the report in the repo, and fail if a probe failed
         if: always()
@@ -177,7 +177,7 @@ jobs:
             if git push; then break; fi
             sleep 5
           done
-          for report in docs/screenshots/voice-picker-report.txt docs/screenshots/build-proof-report.txt; do
+          for report in docs/screenshots/voice-picker-report.txt docs/screenshots/identity-report.txt; do
             if [ -s "$report" ] && grep -q "::error::" "$report"; then
               echo "::error::a probe failed: $report"
               exit 1
