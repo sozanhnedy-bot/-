@@ -1,0 +1,148 @@
+name: Apply cover images batch 1
+
+# أغلفة من Wikimedia Commons للبوستات اللي من غير صورة (قرار علاء 1 يناير: «أهم حاجة ظبط الصور»).
+# لكل بوست: باك أب في _stage/backups، الصورة تتزق قبل أول <p، وبعد الحفظ بنقرا البوست من الـAPI
+# ونتأكد إن الصورة موجودة وإن النص نفسه ما اتغيرش حرف (بمقارنة المحتوى بعد شيل الصورة).
+# مفيش صور مولّدة ولا وكالات — كومنز برخصة وكريديت مكتوبين تحت الصورة.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-covers
+  cancel-in-progress: false
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+        timeout-minutes: 5
+
+      - name: ركّب الأغلفة
+        run: |
+          python - <<'PYCODE'
+          import json, os, traceback, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          LOG = Path("_stage/covers-error.txt")
+          REPORT = Path("_stage/covers-report.json")
+          BACKUPS = Path("_stage/backups")
+          payload = json.loads(Path("_stage/cover-images.json").read_text(encoding="utf-8"))
+          items = payload.get("items") or []
+
+          c = {k: (os.environ.get(k) or "").strip() for k in
+               ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")}
+          missing = [k for k, v in c.items() if not v]
+          if missing:
+              raise SystemExit("مفاتيح البلوجر ناقصة: " + ", ".join(missing))
+
+          body = urllib.parse.urlencode({
+              "client_id": c["BLOGGER_CLIENT_ID"], "client_secret": c["BLOGGER_CLIENT_SECRET"],
+              "refresh_token": c["BLOGGER_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+          req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST",
+                                       headers={"Content-Type": "application/x-www-form-urlencoded"})
+          token = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())["access_token"]
+          ROOT = "https://www.googleapis.com/blogger/v3/blogs/%s/posts/" % c["BLOGGER_BLOG_ID"]
+
+
+          def api(post_id, method="GET", payload=None):
+              data = json.dumps(payload).encode() if payload is not None else None
+              r = urllib.request.Request(ROOT + post_id, data=data, method=method,
+                                         headers={"Authorization": "Bearer " + token,
+                                                  "Content-Type": "application/json"})
+              return json.loads(urllib.request.urlopen(r, timeout=60).read().decode())
+
+
+          stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          BACKUPS.mkdir(parents=True, exist_ok=True)
+          results = []
+          for entry in items:
+              pid = str(entry.get("post_id"))
+              row = {"post_id": pid, "label": entry.get("label"), "license": entry.get("license"),
+                     "commons": entry.get("commons")}
+              try:
+                  post = api(pid)
+                  before = post.get("content") or ""
+                  row["title"] = post.get("title")
+                  row["url"] = post.get("url")
+                  if "<figure" in before:
+                      row["action"] = "skipped_has_cover"
+                      results.append(row)
+                      continue
+                  bpath = BACKUPS / ("cover-%s-%s.html" % (pid, stamp))
+                  bpath.write_text(before, encoding="utf-8")
+                  row["backup"] = str(bpath)
+                  row["before_bytes"] = len(before.encode())
+                  fig = entry["figure"]
+                  pos = before.find("<p")
+                  new = (fig + before) if pos < 0 else (before[:pos] + fig + before[pos:])
+                  api(pid, "PATCH", {"content": new})
+                  after = api(pid).get("content") or ""
+                  checks = {
+                      "figure_present": fig in after,
+                      "text_untouched": after.replace(fig, "", 1) == before,
+                      "url_unchanged": api(pid).get("url") == row["url"],
+                  }
+                  row["checks"] = checks
+                  row["after_bytes"] = len(after.encode())
+                  row["action"] = "patched" if all(checks.values()) else "check_failed"
+                  results.append(row)
+                  print(json.dumps(row, ensure_ascii=False), flush=True)
+                  if not all(checks.values()):
+                      break
+              except BaseException as exc:
+                  row["action"] = "error"
+                  row["error"] = "%s: %s" % (type(exc).__name__, exc)
+                  row["traceback"] = traceback.format_exc()[-2000:]
+                  try:
+                      row["body"] = exc.read().decode()[:400]
+                  except Exception:
+                      pass
+                  results.append(row)
+                  print(json.dumps(row, ensure_ascii=False), flush=True)
+                  break
+
+          report = {"batch": payload.get("batch"), "at": stamp, "results": results,
+                    "patched": sum(1 for r in results if r.get("action") == "patched"),
+                    "skipped": sum(1 for r in results if r.get("action") == "skipped_has_cover"),
+                    "failed": sum(1 for r in results if r.get("action") in ("error", "check_failed"))}
+          REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({k: report[k] for k in ("batch", "patched", "skipped", "failed")}, ensure_ascii=False))
+          PYCODE
+
+      - name: ادفع الباك أب والتقرير
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _stage/backups _stage/covers-report.json _stage/covers-error.txt 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "مفيش ملفات جديدة تتدفع"
+            exit 0
+          fi
+          git commit -m "site: أغلفة كومنز — دفعة 1 (تقرير وباك أب)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} failed"
+            sleep $((attempt * 5))
+          done
+          echo "::error::ما قدرناش ندفع بعد ثلاث محاولات"
+          exit 1
