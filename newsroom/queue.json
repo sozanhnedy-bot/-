@@ -22842,13 +22842,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T21:36:02Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.youm7.com: جلب 0 حرف ← متصفح 226 حرف (النهاية 298)",
-      "request_id": "NR-20270101-0031"
-    },
-    {
       "at": "2027-01-01T21:36:04Z",
       "robot": "writer",
       "status": "step_end",
@@ -24125,6 +24118,12 @@
     },
     {
       "at": "2027-01-01T22:01:48Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T22:12:50Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
