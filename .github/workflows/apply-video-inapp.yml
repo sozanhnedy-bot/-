@@ -171,7 +171,7 @@ jobs:
           git commit -m "Record the in-app player" || exit 0
           for attempt in 1 2 3; do
             git fetch origin skills-auto || true
-            git pull --rebase origin skills-auto || true
+            git -c rebase.autoStash=true pull --rebase origin skills-auto || true
             if git push; then exit 0; fi
             sleep 5
           done
