@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T04:59:05Z",
+  "generated_at": "2027-01-01T05:07:21Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0008 blocked: بدون سبب مكتوب · NR-20270101-0009 blocked: بدون سبب مكتوب · NR-20270101-0010 blocked: بدون سبب مكتوب · NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 17 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0009 blocked: بدون سبب مكتوب · NR-20270101-0010 blocked: بدون سبب مكتوب · NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0015 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 18 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T05:59:32+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html",
-    "request_id": "NR-20270101-0003",
-    "title": "أمير قطر يبحث مع ترامب خفض التصعيد… ويشدّد على تجنيب شعوب المنطقة تداعيات التصعيد العسكري"
+    "published_at": "2027-01-01T07:06:30+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/45-23.html",
+    "request_id": "NR-20270101-0008",
+    "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين ببلوشستان وخيبر بختونخوا"
   },
   "images_ours": 30,
-  "published_total": 47,
+  "published_total": 48,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 43,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 5,
-    "done": 46,
+    "done": 47,
     "failed": 1,
     "dropped_insufficient_sources": 43,
     "needs_review": 0
@@ -1524,11 +1524,11 @@
     },
     {
       "request_id": "NR-20270101-0008",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين ببلوشستان وخيبر بختونخوا",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/45-23.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1600,6 +1600,17 @@
       "state": "blocked",
       "stage": "writer",
       "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20270101-0015",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية",
       "trend": null,
       "url": null,
       "image_ours": false,
