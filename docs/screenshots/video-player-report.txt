@@ -1,6 +1,6 @@
 == video played inside the app ==
-date: 2027-01-01T10:48:02Z
-apk: 57276124 bytes
+date: 2027-01-01T11:32:58Z
+apk: 57372473 bytes
 channel feed: http 200 28444 bytes
 newest video id from the feed: iArhLvtheGc
 Performing Streamed Install
@@ -9,16 +9,18 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 6449
-WaitTime: 6538
+TotalTime: 6388
+WaitTime: 6391
 Complete
 player reported playing: 0
+handed to a browser tab: 1
 --------- beginning of main
-01-01 10:48:27.011  3583  3583 I WorldNewsVideo: video player: open id=iArhLvtheGc
-01-01 10:48:28.915  3583  4767 I WorldNewsVideo: video player: api-ready
-01-01 10:48:31.816  3583  4767 I WorldNewsVideo: video player: ready
-01-01 10:48:31.822  3583  4767 I WorldNewsVideo: video player: error-152
-01-01 10:48:32.476  3583  3583 I WorldNewsVideo: video player: page finished id=iArhLvtheGc
-screenshot: 170622 bytes
-player screen on top: no
-::error::the player never reported that it was playing
+01-01 11:33:18.553  3438  3438 I WorldNewsVideo: video player: open id=iArhLvtheGc
+01-01 11:33:20.149  3438  4686 I WorldNewsVideo: video player: api-ready
+01-01 11:33:22.181  3438  4686 I WorldNewsVideo: video player: ready
+01-01 11:33:22.183  3438  4686 I WorldNewsVideo: video player: error-152
+01-01 11:33:22.185  3438  3438 I WorldNewsVideo: video player: opening a browser tab id=iArhLvtheGc
+01-01 11:33:22.828  3438  3438 I WorldNewsVideo: video player: page finished id=iArhLvtheGc
+screenshot: 127568 bytes
+screen on top:   mCurrentFocus=Window{5a39891 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+result: YouTube refused the in-app player, so the video opened in a browser tab
