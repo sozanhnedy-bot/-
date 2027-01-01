@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:45:33Z",
+  "updated_at": "2027-01-01T02:45:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 2
     },
-    "idle_chain": 1
+    "idle_chain": 0
   },
   "items": [
     {
@@ -16555,13 +16555,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:28:18Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0004 في 9 ثانية (كود 1).",
-      "request_id": "NR-20270101-0004"
-    },
-    {
       "at": "2027-01-01T01:37:57Z",
       "robot": "coordinator",
       "status": "success",
@@ -17792,6 +17785,12 @@
       "status": "not_important",
       "reason_ar": "NR-20270101-0012 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
       "request_id": "NR-20270101-0012"
+    },
+    {
+      "at": "2027-01-01T02:45:36Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
