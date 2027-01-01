@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:48:34Z",
+  "updated_at": "2027-01-01T22:48:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23234,34 +23234,10 @@
           "state": "queued"
         },
         {
-          "at": "2027-01-01T22:47:47Z",
+          "at": "2027-01-01T22:48:37Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
-        },
-        {
-          "at": "2027-01-01T22:47:47Z",
-          "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
-        },
-        {
-          "at": "2027-01-01T22:48:34Z",
-          "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
-        },
-        {
-          "at": "2027-01-01T22:48:34Z",
-          "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
-        },
-        {
-          "at": "2027-01-01T22:48:34Z",
-          "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "running"
         }
       ],
       "fact_sheet": {
@@ -23341,21 +23317,21 @@
         "similarity": 1
       },
       "image": {
+        "alt": "سوريا تُحبط مخططًا لاستهداف احتفالات رأس السنة في طرطوس وتقبض على قيادي داعشي في الجنوب",
+        "generated_at": "2027-01-01T22:16:32Z",
         "path": null,
-        "url": null,
-        "rights": "none",
         "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
-        "alt": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
-        "generated_at": "2027-01-01T22:47:47Z"
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0045",
-      "stage": "publisher",
-      "started_at": "2027-01-01T22:48:34Z",
-      "state": "queued",
+      "stage": "illustrator",
+      "started_at": "2027-01-01T22:48:37Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23380,10 +23356,8 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:48:34Z",
-      "written_by": "agent",
-      "handoff_at": "2027-01-01T22:48:34Z",
-      "claim": null
+      "updated_at": "2027-01-01T22:48:37Z",
+      "written_by": "agent"
     },
     {
       "age_hours": 1.62,
@@ -24902,10 +24876,10 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-01T22:48:34Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): دبرته، توقيفات، وعصابات، سورية، تخريبية، محكما",
+      "at": "2027-01-01T22:48:37Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0045 (المرحلة illustrator).",
       "request_id": "NR-20270101-0045"
     }
   ]
