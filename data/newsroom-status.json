@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:48:46Z",
+  "generated_at": "2027-01-01T22:00:21Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -24,7 +24,7 @@
   "waiting_count": 0,
   "stuck_count": 0,
   "counts": {
-    "queued": 3,
+    "queued": 4,
     "running": 0,
     "blocked": 0,
     "done": 66,
@@ -33,24 +33,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0001",
-      "state": "done",
-      "stage": "done",
-      "title": "استقرار أسعار الذهب في مصر مع ترقب الأسواق لقرارات الفيدرالي الأمريكي",
-      "trend": {
-        "title": "الذهب اليوم",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-29T03:10:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_605.html",
-      "image_ours": false,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261229-0002",
       "state": "dropped_insufficient_sources",
@@ -1533,6 +1515,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0046",
+      "state": "queued",
+      "stage": "writer",
+      "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك",
       "trend": null,
       "url": null,
       "image_ours": false,
