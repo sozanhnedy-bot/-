@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:45:40Z",
+  "updated_at": "2027-01-01T22:45:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22941,6 +22941,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T22:45:43Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23039,8 +23045,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0044",
       "stage": "editor",
-      "started_at": "2027-01-01T22:45:39Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:45:43Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23071,7 +23077,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:45:39Z",
+      "updated_at": "2027-01-01T22:45:43Z",
       "written_by": "agent"
     },
     {
@@ -23454,13 +23460,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:16:38Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0045 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-01T22:16:42Z",
       "robot": "coordinator",
@@ -24687,6 +24686,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0044 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:45:43Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0044 (المرحلة editor).",
       "request_id": "NR-20270101-0044"
     }
   ]
