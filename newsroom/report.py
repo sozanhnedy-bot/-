@@ -67,6 +67,27 @@ def effective_state(item: dict) -> str:
     return state
 
 
+LOOP_ROBOTS = (common.STAGE_ILLUSTRATOR, common.STAGE_EDITOR)
+
+
+def writer_loops(item: dict) -> int:
+    """كام مرة البند رجع للكاتب بعد ما الرسّام/المحرر اشتغلوا عليه.
+
+    قرار ٢ يناير: اللفة (writer → illustrator → editor → writer) عطل حتى لو حالة
+    البند رجعت queued. اللوحة كانت سايبة needs_attention = False وبندان بيلفّوا.
+    """
+    seen_late_stage = False
+    loops = 0
+    for event in item.get("events") or []:
+        robot = str((event or {}).get("robot") or "")
+        if robot in LOOP_ROBOTS:
+            seen_late_stage = True
+        elif robot == common.STAGE_WRITER and seen_late_stage:
+            loops += 1
+            seen_late_stage = False
+    return loops
+
+
 def is_due(now: datetime | None = None) -> bool:
     """التقرير مستحق؟ بعد ٢٠ ساعة، أو بعد الخامسة صباحًا UTC وآخر تقرير من يوم سابق."""
     now = now or datetime.now(timezone.utc)
@@ -118,7 +139,17 @@ def build(queue: dict, now: datetime | None = None) -> dict:
              and id(i) not in closed_ids]
     stopped_for_image = [i for i in stuck if "صورة" in item_reason(i)]
 
+    # بند بيلف: رجع للكاتب بعد المحرر/الرسّام مرة أو أكتر.
+    # بس البنود اللي لسه في السكة: المقفولة/المترمية تاريخها مش عطل حالي.
+    looping = [i for i in items
+               if effective_state(i) in (common.STATE_QUEUED, common.STATE_RUNNING,
+                                         common.STATE_BLOCKED)
+               and writer_loops(i) >= 1]
+
     reasons = []
+    for item in looping[-5:]:
+        reasons.append(f"{item.get('request_id')} بيلف: رجع للكاتب {writer_loops(item)} مرة "
+                       f"بعد المحرر/الرسّام — {item_reason(item)[:100]}")
     for item in stuck[-5:]:
         reasons.append(f"{item.get('request_id')} {item.get('state')}: "
                        f"{item_reason(item)[:120]}")
@@ -143,7 +174,7 @@ def build(queue: dict, now: datetime | None = None) -> dict:
     last_line = ("آخر نشر: مفيش أي نشر بعد." if latest is None else
                  f"آخر نشر: {latest[0].isoformat(timespec='minutes')} · "
                  f"{(latest[1].get('publication') or {}).get('url')}")
-    stuck_line = (f"تحتاج مراجعة: {len(stuck)} شغلانة "
+    stuck_line = (f"بيلفّوا: {len(looping)} · تحتاج مراجعة: {len(stuck)} شغلانة "
                   f"(blocked + failed + needs_review) · "
                   f"queued: {counts.get('queued', 0)} · running: {counts.get('running', 0)} · "
                   f"مستنية الدور (فاصل النشر): {len(waiting)}")
@@ -214,6 +245,8 @@ def build(queue: dict, now: datetime | None = None) -> dict:
                      "next_attempt_at": i.get("next_attempt_at")} for i in waiting],
         "waiting_count": len(waiting),
         "stuck_count": len(stuck),
+        "looping": [{"request_id": i.get("request_id"), "loops": writer_loops(i),
+                     "reason_ar": item_reason(i)} for i in looping],
         "counts": {s: counts.get(s, 0) for s in STATES},
         "items": [{"request_id": i.get("request_id"), "state": i.get("state"), "stage": i.get("stage"),
                    "title": (i.get("article") or {}).get("title") or (i.get("topic") or {}).get("title"),

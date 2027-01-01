@@ -180,12 +180,55 @@ def similarity_violations(markup: str, sources: list[dict], limit: int = 0) -> l
     return found
 
 
+def ensure_source_texts(item: dict) -> list[dict]:
+    """نصوص المصادر للمقارنة: من الملف المحفوظ، وإلا بنجيبها من روابط المصادر ونحفظها.
+
+    البند اللي بيتكتب برّه الكاتب (agent-written) مش بيمر على خطوة الحفظ، فالمحرر كان
+    بيرجّعه للكاتب بسبب ملف ناقص مش بسبب المقال (0044 و0045، ٢ يناير). القاعدة:
+    الملف الناقص مش سبب رفض — بنكمّل الفحص بعد ما نجيبه.
+    """
+    request_id = str(item.get("request_id") or "")
+    saved = load_source_texts(request_id)
+    if saved:
+        return saved
+    topic_sources = [source for source in ((item.get("topic") or {}).get("sources") or [])
+                     if isinstance(source, dict) and source.get("url")]
+    if not topic_sources:
+        return []
+    from . import writer  # محلي: writer بيستورد editor، فالاستيراد في الملف بيبقى دايرة
+    record: list[dict] = []
+    for source in topic_sources[:4]:
+        try:
+            body, info = writer.fetch_source_text({"url": source.get("url"),
+                                                   "name": source.get("name"),
+                                                   "summary": source.get("summary")})
+        except Exception as exc:  # مصدر واحد مش بيوقف الفحص كله
+            print(f"[editor] تعذر جلب نص مصدر ({type(exc).__name__}) — بنكمّل الباقي", flush=True)
+            continue
+        body = str(body or "").strip()
+        if len(body) < 200:
+            continue
+        record.append({"name": source.get("name") or (info or {}).get("name") or "",
+                       "url": source.get("url"), "text": body})
+    if not record:
+        return []
+    common.SOURCES_DIR.mkdir(parents=True, exist_ok=True)
+    path = common.SOURCES_DIR / f"{request_id}.json"
+    path.write_text(json.dumps({"request_id": request_id, "fetched_at": common.iso(),
+                                "sources": record}, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
+    print(f"[editor] {request_id}: جبت نصوص {len(record)} مصادر وحفظتها قبل فحص التشابه",
+          flush=True)
+    return record
+
+
 def check_similarity(item: dict) -> None:
     """الكتابة لازم تكون كتابتنا: أي جملة قريبة أوي من نص مصدر ترجع للكاتب."""
     article = item.get("article") or {}
-    sources = load_source_texts(str(item.get("request_id")))
+    sources = ensure_source_texts(item)
     if not sources:
-        raise common.Rejection("مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
+        raise common.Rejection("مفيش نصوص مصادر متاحة للمقارنة: ولا محفوظة ولا اتجابت من "
+                               "روابط المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
     violations = similarity_violations(article.get("html") or "", sources, limit=1)
     if violations:
