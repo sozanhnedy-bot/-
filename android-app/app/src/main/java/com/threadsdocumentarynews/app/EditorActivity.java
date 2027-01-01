@@ -726,6 +726,28 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams voiceParams = new LinearLayout.LayoutParams(-2, -2);
         voiceParams.setMargins(dp(6), 0, 0, 0);
         quick.addView(voiceChip, voiceParams);
+
+        // «ترندات» sits in the chat's own row: he looked for the radar and did not find it behind
+        // «الأدوات», and moving the tile inside that grid was not enough.
+        TextView radarChip = new TextView(this);
+        radarChip.setText("ترندات");
+        radarChip.setTextColor(WHITE);
+        radarChip.setTextSize(13);
+        radarChip.setGravity(Gravity.CENTER);
+        radarChip.setBackground(round(INERT, 16));
+        radarChip.setPadding(dp(12), dp(7), dp(12), dp(7));
+        radarChip.setContentDescription("افتح الرادار");
+        radarChip.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(this, RadarActivity.class));
+                chatAppend("الرادار: بفتحه لك.");
+            } catch (Throwable error) {
+                chatAppend("الرادار: مقدرتش أفتحه (" + error.getClass().getSimpleName() + ").");
+            }
+        });
+        LinearLayout.LayoutParams radarParams = new LinearLayout.LayoutParams(-2, -2);
+        radarParams.setMargins(dp(6), 0, 0, 0);
+        quick.addView(radarChip, radarParams);
         for (String[] preset : presets) {
             TextView chip = new TextView(this);
             chip.setText(preset[0]);
@@ -2152,6 +2174,8 @@ public final class EditorActivity extends Activity {
         b.setTextSize(14);
         b.setBackground(round(INERT, 7));
         b.setContentDescription(label);
+        // The harness cannot always see a sheet, so every row says its own name in the log.
+        android.util.Log.i("WorldNewsEditor", "pick row: " + label);
         b.setOnClickListener(v -> action.run());
         // 44dp: the Android minimum for a touch target, and enough height for Arabic ascenders
         // and descenders at 13sp, which a 32dp row clipped.
@@ -5192,6 +5216,7 @@ public final class EditorActivity extends Activity {
      */
     private void addGradeSlider(final String label, final int which,
                                 final float min, final float max, final float fallback) {
+        android.util.Log.i("WorldNewsEditor", "grade slider: " + label);
         final TextView title = new TextView(this);
         title.setTextColor(WHITE);
         title.setTextSize(13);
