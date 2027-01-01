@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:31Z",
+  "updated_at": "2027-01-01T21:35:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20992,7 +20992,8 @@
         "word_count": 323
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "اقتصاد",
       "created_at": "2027-01-01T17:45:28Z",
@@ -21134,6 +21135,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:35:33Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -21144,13 +21151,13 @@
         "alt": "عام على سقوط مادورو: تضخم 258% والفنزويليون لم يلمسوا التحسّن",
         "generated_at": "2027-01-01T21:35:27Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة.",
+      "next_attempt_at": "2027-01-01T21:36:03Z",
       "publication": null,
       "request_id": "NR-20270101-0034",
-      "stage": "editor",
-      "started_at": "2027-01-01T21:35:31Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T21:35:33Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21175,13 +21182,18 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:35:31Z",
+      "updated_at": "2027-01-01T21:35:33Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
-        "other": 1
+        "other": 2
       },
-      "rejection": null
+      "rejection": {
+        "robot": "writer",
+        "signature": "الكاتب مطلعش كلمات انجليزي للموضوع keywords_en والبند رجع له مره واحده يعيد المحاوله",
+        "count": 1
+      },
+      "keywords_retry": true
     },
     {
       "age_hours": 0.34,
@@ -21944,12 +21956,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «رئيس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23229,6 +23235,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0034 (المرحلة editor).",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:35:33Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0034 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0034"
     }
   ]
