@@ -1,5 +1,5 @@
 == a transition for one clip, a slider for the grade ==
-date: 2027-01-01T16:19:19Z
+date: 2027-01-01T16:42:50Z
 Performing Streamed Install
 Success
 Selecting previously unselected package libva2:amd64.
@@ -436,10 +436,10 @@ Stream mapping:
   Stream #0:0 -> #0:0 (wrapped_avframe (native) -> h264 (libx264))
   Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
 Press [q] to stop, [?] for help
-[libx264 @ 0x561657df96c0] using SAR=1/1
-[libx264 @ 0x561657df96c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2 AVX512
-[libx264 @ 0x561657df96c0] profile Constrained Baseline, level 3.1, 4:2:0, 8-bit
-[libx264 @ 0x561657df96c0] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:0:0 analyse=0:0 me=dia subme=0 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=25 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+[libx264 @ 0x55a119ac16c0] using SAR=1/1
+[libx264 @ 0x55a119ac16c0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 0x55a119ac16c0] profile Constrained Baseline, level 3.1, 4:2:0, 8-bit
+[libx264 @ 0x55a119ac16c0] 264 - core 164 r3108 31e19f9 - H.264/MPEG-4 AVC codec - Copyleft 2003-2023 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:0:0 analyse=0:0 me=dia subme=0 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=25 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
 Output #0, mp4, to '/tmp/starter.mp4':
   Metadata:
     encoder         : Lavf60.16.100
@@ -451,31 +451,31 @@ Output #0, mp4, to '/tmp/starter.mp4':
   Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 69 kb/s
     Metadata:
       encoder         : Lavc60.31.102 aac
-frame=    0 fps=0.0 q=0.0 size=       0kB time=N/A bitrate=N/A speed=N/A    [out#0/mp4 @ 0x561657df7ec0] video:119kB audio:26kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 2.700040%
-frame=   90 fps=0.0 q=-1.0 Lsize=     149kB time=00:00:02.98 bitrate= 407.6kbits/s speed=11.9x    
-[libx264 @ 0x561657df96c0] frame I:1     Avg QP:20.00  size: 15470
-[libx264 @ 0x561657df96c0] frame P:89    Avg QP:15.24  size:  1189
-[libx264 @ 0x561657df96c0] mb I  I16..4: 100.0%  0.0%  0.0%
-[libx264 @ 0x561657df96c0] mb P  I16..4:  5.3%  0.0%  0.0%  P16..4:  4.8%  0.0%  0.0%  0.0%  0.0%    skip:89.9%
-[libx264 @ 0x561657df96c0] coded y,uvDC,uvAC intra: 1.9% 21.2% 7.6% inter: 0.3% 2.4% 0.5%
-[libx264 @ 0x561657df96c0] i16 v,h,dc,p: 91%  3%  0%  6%
-[libx264 @ 0x561657df96c0] i8c dc,h,v,p: 13%  3% 64% 19%
-[libx264 @ 0x561657df96c0] kb/s:323.37
-[aac @ 0x561657dfc9c0] Qavg: 104.470
-/tmp/starter.mp4: 1 file pushed, 0 skipped. 8.0 MB/s (152184 bytes in 0.018s)
+frame=    0 fps=0.0 q=0.0 size=       0kB time=N/A bitrate=N/A speed=N/A    [out#0/mp4 @ 0x55a119abfec0] video:119kB audio:26kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: 2.700040%
+frame=   90 fps=0.0 q=-1.0 Lsize=     149kB time=00:00:02.98 bitrate= 407.6kbits/s speed=6.71x    
+[libx264 @ 0x55a119ac16c0] frame I:1     Avg QP:20.00  size: 15470
+[libx264 @ 0x55a119ac16c0] frame P:89    Avg QP:15.24  size:  1189
+[libx264 @ 0x55a119ac16c0] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 0x55a119ac16c0] mb P  I16..4:  5.3%  0.0%  0.0%  P16..4:  4.8%  0.0%  0.0%  0.0%  0.0%    skip:89.9%
+[libx264 @ 0x55a119ac16c0] coded y,uvDC,uvAC intra: 1.9% 21.2% 7.6% inter: 0.3% 2.4% 0.5%
+[libx264 @ 0x55a119ac16c0] i16 v,h,dc,p: 91%  3%  0%  6%
+[libx264 @ 0x55a119ac16c0] i8c dc,h,v,p: 13%  3% 64% 19%
+[libx264 @ 0x55a119ac16c0] kb/s:323.37
+[aac @ 0x55a119ac49c0] Qavg: 104.470
+/tmp/starter.mp4: 1 file pushed, 0 skipped. 6.6 MB/s (152184 bytes in 0.022s)
 total 156
--rw-rw-rw- 1 u0_a192 u0_a192_cache 152184 2027-01-01 16:19 starter-clip.mp4
+-rw-rw-rw- 1 u0_a192 u0_a192_cache 152184 2027-01-01 16:43 starter-clip.mp4
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1857
-WaitTime: 1860
+TotalTime: 2678
+WaitTime: 2680
 Complete
 clips on the timeline: 0
-01-01 16:19:53.566  6867  6867 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
+01-01 16:43:15.702  7647  7647 I WorldNewsEditor: player source: file:///data/user/0/com.worldnews.newsapp/cache/starter/starter-clip.mp4 scheme=file exists=true canRead=true
 total 156
--rw-rw-rw- 1 u0_a192 u0_a192_cache 152184 2027-01-01 16:19 starter-clip.mp4
+-rw-rw-rw- 1 u0_a192 u0_a192_cache 152184 2027-01-01 16:43 starter-clip.mp4
 ::error::the timeline did not get three clips, so there is no join to set
 content-desc=""
 content-desc=""
