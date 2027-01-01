@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:19:50Z",
+  "updated_at": "2027-01-01T17:19:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20229,6 +20229,12 @@
           "reason_ar": "استنى 3 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T17:19:52Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20237,8 +20243,8 @@
       "publication": null,
       "request_id": "NR-20270101-0030",
       "stage": "publisher",
-      "started_at": "2027-01-01T17:10:49Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T17:19:52Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -20275,17 +20281,11 @@
         ],
         "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل"
       },
-      "updated_at": "2027-01-01T17:10:50Z",
+      "updated_at": "2027-01-01T17:19:52Z",
       "written_by": "agent"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اليوم السابع» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T13:21:40Z",
       "robot": "radar",
@@ -21571,6 +21571,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0029"
+    },
+    {
+      "at": "2027-01-01T17:19:52Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0030 (المرحلة publisher).",
+      "request_id": "NR-20270101-0030"
     }
   ]
 }
