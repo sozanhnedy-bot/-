@@ -1,4 +1,4 @@
-[coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
+[coordinator] الجولة دي اتحجزت بعد 300 ثانية (طلب من الجولة اللي قبلها)
 Traceback (most recent call last):
   File "/home/runner/work/-/-/newsroom/coordinator.py", line 843, in run_guarded
     return main()
@@ -13,7 +13,7 @@ Traceback (most recent call last):
                                  ^^^^^^^^^^^^^^^^^^
 AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'?
 [coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
-[main 0bb0772] newsroom: جولة واقعة باستثناء
+[main bdf05f1] newsroom: جولة واقعة باستثناء
  1 file changed, 7 insertions(+), 7 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
