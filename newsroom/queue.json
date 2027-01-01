@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:48Z",
+  "updated_at": "2027-01-01T23:09:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23550,6 +23550,12 @@
           "reason_ar": "الكاتب سلّم مقال «إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية» (372 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T23:09:51Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23665,8 +23671,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0046",
       "stage": "illustrator",
-      "started_at": "2027-01-01T23:09:30Z",
-      "state": "queued",
+      "started_at": "2027-01-01T23:09:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23691,7 +23697,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:09:45Z"
+      "updated_at": "2027-01-01T23:09:51Z"
     },
     {
       "age_hours": 3.67,
@@ -23821,12 +23827,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25077,6 +25077,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0046 في 18 ثانية (كود 0).",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T23:09:51Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0046 (المرحلة illustrator).",
       "request_id": "NR-20270101-0046"
     }
   ]
