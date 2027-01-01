@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:04Z",
+  "updated_at": "2027-01-01T22:16:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22614,6 +22614,12 @@
           "reason_ar": "الكاتب سلّم مقال «انفجار ضخم يهز ريف درعا وتصعيد عسكري إسرائيلي مستمر في الجنوب السوري» (382 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:16:07Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -22687,8 +22693,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "illustrator",
-      "started_at": "2027-01-01T22:15:48Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:16:07Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22713,7 +22719,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:16:01Z",
+      "updated_at": "2027-01-01T22:16:07Z",
       "written_by": "agent"
     },
     {
@@ -22985,13 +22991,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:38:08Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0041 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0041"
-    },
     {
       "at": "2027-01-01T21:38:11Z",
       "robot": "coordinator",
@@ -24270,6 +24269,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0043 في 16 ثانية (كود 0).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:16:07Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
       "request_id": "NR-20270101-0043"
     }
   ]
