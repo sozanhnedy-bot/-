@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:48:01Z",
+  "updated_at": "2027-01-01T02:48:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 2,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 2
+      "www.alquds.co.uk": 3
     },
     "idle_chain": 0
   },
@@ -16454,15 +16454,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T02:48:14Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2027-01-01T02:47:19Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T03:48:14Z",
       "publication": null,
       "request_id": "NR-20270101-0011",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16499,8 +16505,8 @@
         ],
         "title": "ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة"
       },
-      "updated_at": "2027-01-01T02:48:01Z",
-      "started_at": "2027-01-01T02:48:01Z",
+      "updated_at": "2027-01-01T02:48:14Z",
+      "started_at": "2027-01-01T02:48:04Z",
       "gates": {
         "other": 1
       },
@@ -16576,18 +16582,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «بدر حامد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «فيلم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T01:44:57Z",
       "robot": "radar",
@@ -17812,6 +17806,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0011 (المرحلة writer).",
+      "request_id": "NR-20270101-0011"
+    },
+    {
+      "at": "2027-01-01T02:48:10Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 360)، www.annahar.com: جلب 0 حرف ← متصفح 4872 حرف (النهاية 4872)",
+      "request_id": "NR-20270101-0011"
+    },
+    {
+      "at": "2027-01-01T02:48:14Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0011 في 10 ثانية (كود 1).",
       "request_id": "NR-20270101-0011"
     }
   ]
