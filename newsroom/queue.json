@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:45:49Z",
+  "updated_at": "2027-01-01T12:45:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19003,6 +19003,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T12:45:51Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T12:45:51Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -19085,9 +19097,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0025",
-      "stage": "editor",
-      "started_at": "2027-01-01T12:45:49Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2027-01-01T12:45:51Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19118,17 +19130,12 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T12:45:49Z"
+      "updated_at": "2027-01-01T12:45:51Z",
+      "handoff_at": "2027-01-01T12:45:51Z",
+      "claim": null
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:22:42Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0021 (المرحلة editor).",
-      "request_id": "NR-20270101-0021"
-    },
     {
       "at": "2027-01-01T10:22:44Z",
       "robot": "editor",
@@ -20434,6 +20441,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0025 (المرحلة editor).",
+      "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T12:45:51Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): الصعاب، تعقيبا، معبرا، المحن، أبنائها، رفضته",
       "request_id": "NR-20270101-0025"
     }
   ]
