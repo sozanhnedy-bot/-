@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:07:26Z",
+  "updated_at": "2027-01-01T11:07:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18634,6 +18634,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T11:07:28Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18730,8 +18736,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0024",
       "stage": "editor",
-      "started_at": "2027-01-01T11:07:24Z",
-      "state": "queued",
+      "started_at": "2027-01-01T11:07:28Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18756,17 +18762,10 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T11:07:25Z"
+      "updated_at": "2027-01-01T11:07:28Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T09:57:09Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 336)، www.annahar.com: جلب 0 حرف ← متصفح 3305 حرف (النهاية 3305)",
-      "request_id": "NR-20270101-0019"
-    },
     {
       "at": "2027-01-01T09:57:10Z",
       "robot": "writer",
@@ -20037,6 +20036,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0024 في 2 ثانية (كود 0).",
+      "request_id": "NR-20270101-0024"
+    },
+    {
+      "at": "2027-01-01T11:07:28Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0024 (المرحلة editor).",
       "request_id": "NR-20270101-0024"
     }
   ]
