@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:11:22Z",
+  "updated_at": "2027-01-01T15:11:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18645,14 +18645,14 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T15:10:51Z",
+          "at": "2027-01-01T15:11:35Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T15:10:53Z",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T15:11:35Z",
+          "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
@@ -18762,7 +18762,7 @@
       },
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T16:10:53Z",
+      "next_attempt_at": "2027-01-01T16:10:35Z",
       "publication": null,
       "rejection": {
         "count": 1,
@@ -18771,7 +18771,7 @@
       },
       "request_id": "NR-20270101-0023",
       "stage": "publisher",
-      "started_at": "2027-01-01T15:10:53Z",
+      "started_at": "2027-01-01T15:11:35Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -18803,7 +18803,7 @@
         ],
         "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\""
       },
-      "updated_at": "2027-01-01T15:10:53Z",
+      "updated_at": "2027-01-01T15:11:35Z",
       "written_by": "agent"
     },
     {
