@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:49:43Z",
+  "updated_at": "2027-01-01T23:49:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22914,6 +22914,14 @@
         "word_count": 423
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T23:49:42Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.4
+      },
       "category": "صراع",
       "cover_rounds": 0,
       "created_at": "2027-01-01T21:46:57Z",
@@ -22998,87 +23006,87 @@
         },
         {
           "at": "2027-01-01T22:45:36Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T22:45:39Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T22:45:43Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T22:45:46Z",
+          "reason_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-01T22:46:22Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T22:46:38Z",
+          "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-01T22:48:44Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T22:49:11Z",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-01T22:55:58Z",
+          "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح.",
           "robot": "operator",
-          "state": "queued",
-          "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T23:06:57Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T23:06:57Z",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         },
         {
           "at": "2027-01-01T23:49:39Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T23:49:41Z",
+          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز.",
           "robot": "publisher",
-          "state": "queued",
-          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T23:49:43Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html"
+          "state": "done"
         }
       ],
       "fact_sheet": {
@@ -23163,31 +23171,32 @@
         }
       },
       "gates": {
+        "paragraphs": 1,
         "quotes": 1,
-        "similarity": 1,
-        "paragraphs": 1
+        "similarity": 1
       },
+      "handoff_at": null,
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
-        "generated_at": "2027-01-01T22:45:39Z"
+        "generated_at": "2027-01-01T22:45:39Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "age_hours": 7.52,
+        "cover_omitted": "title_card",
         "id": "5670499143761464463",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2027-01-02T01:49:43+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card",
-        "age_hours": 7.52
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html"
       },
       "rejection": null,
       "request_id": "NR-20270101-0044",
@@ -23225,16 +23234,7 @@
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
       "updated_at": "2027-01-01T23:49:43Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T23:49:42Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.4,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "age_hours": 5.96,
@@ -24033,12 +24033,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:21Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:30:21Z",
       "robot": "radar",
@@ -25307,6 +25301,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0044 على البلوجر.",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T23:49:47Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0044 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0044"
     }
   ]
