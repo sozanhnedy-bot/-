@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:54:09Z",
+  "updated_at": "2027-01-01T10:54:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18185,6 +18185,12 @@
           "reason_ar": "الكاتب سلّم مقال «استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع» (252 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T10:54:11Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18278,8 +18284,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0022",
       "stage": "illustrator",
-      "started_at": "2027-01-01T10:53:45Z",
-      "state": "queued",
+      "started_at": "2027-01-01T10:54:11Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18310,7 +18316,7 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T10:54:06Z"
+      "updated_at": "2027-01-01T10:54:11Z"
     },
     {
       "article": null,
@@ -18365,12 +18371,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T08:39:01Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T09:48:51Z",
       "robot": "publisher",
@@ -19638,6 +19638,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0022 في 24 ثانية (كود 0).",
+      "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T10:54:11Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0022 (المرحلة illustrator).",
       "request_id": "NR-20270101-0022"
     }
   ]
