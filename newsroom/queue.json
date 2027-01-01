@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:50:08Z",
+  "updated_at": "2027-01-01T22:55:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22847,11 +22847,9 @@
         "title": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "word_count": 423
       },
-      "attempts": {
-        "writer": 3
-      },
+      "attempts": {},
       "category": "صراع",
-      "cover_rounds": 1,
+      "cover_rounds": 0,
       "created_at": "2027-01-01T21:46:57Z",
       "events": [
         {
@@ -22979,6 +22977,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:55:58Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."
         }
       ],
       "fact_sheet": {
@@ -23075,16 +23079,12 @@
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "generated_at": "2027-01-01T22:45:39Z"
       },
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
-      "next_attempt_at": "2027-01-01T22:49:41Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
-      "rejection": {
-        "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه سكاي نيوز عربيه تشابه # بعد # جولات تصحيح وفي سياق متصل اكد تقييم",
-        "count": 1
-      },
+      "rejection": null,
       "request_id": "NR-20270101-0044",
-      "stage": "writer",
+      "stage": "publisher",
       "started_at": "2027-01-01T22:48:46Z",
       "state": "queued",
       "topic": {
@@ -23117,7 +23117,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:49:11Z",
+      "updated_at": "2027-01-01T22:55:58Z",
       "written_by": "agent"
     },
     {
@@ -23149,12 +23149,10 @@
         "title": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
         "word_count": 264
       },
-      "attempts": {
-        "writer": 1
-      },
+      "attempts": {},
       "category": "صراع",
       "claim": null,
-      "cover_rounds": 1,
+      "cover_rounds": 0,
       "created_at": "2027-01-01T21:47:09Z",
       "events": [
         {
@@ -23282,6 +23280,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:55:58Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."
         }
       ],
       "fact_sheet": {
@@ -23376,7 +23380,7 @@
       "request_id": "NR-20270101-0045",
       "stage": "publisher",
       "started_at": "2027-01-01T22:49:21Z",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23401,7 +23405,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:49:21Z",
+      "updated_at": "2027-01-01T22:55:58Z",
       "written_by": "agent"
     },
     {
@@ -23597,15 +23601,21 @@
           "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
           "robot": "coordinator",
           "state": "dropped_insufficient_sources"
+        },
+        {
+          "at": "2027-01-01T22:55:58Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "أُعيد للكاتب بأمر المشغّل: خبر مهم اتقفل بفلتر الأهمية، ويتكتب من جديد."
         }
       ],
       "image": null,
-      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0047",
-      "stage": "done",
-      "state": "dropped_not_important",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23640,7 +23650,9 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T22:42:25Z"
+      "updated_at": "2027-01-01T22:55:58Z",
+      "rejection": null,
+      "cover_rounds": 0
     },
     {
       "age_hours": 0.43,
