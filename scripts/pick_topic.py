@@ -28,6 +28,10 @@ STATE_PATH = DATA / "social-publish-state.json"
 PICK_PATH = DATA / "topic-pick.json"
 
 MAX_AGE_HOURS = 36
+# علاء (١ يناير): أي خبر عدّى عليه أكتر من ساعتين ميتعملوش فيديو — الفيديو للخبر الطازة بس.
+VIDEO_MAX_AGE_HOURS = 2
+RADAR_LOG_PATH = DATA / "radar-log.json"
+RADAR_LOG_KEPT = 400
 # A story earns the account by what it is about, not by being the freshest thing left.
 MIN_DOCUMENTARY_HITS = 2
 TREND_FRESH_HOURS = 12
@@ -175,6 +179,80 @@ def parse_date(value: object) -> datetime | None:
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=timezone.utc)
     return parsed.astimezone(timezone.utc)
+
+
+def age_hours_of(item: dict, now: datetime) -> float | None:
+    """عمر الخبر بالساعات من وقت نشره عند المصدر."""
+    published = parse_date(item.get("published_at"))
+    if published is None:
+        return None
+    return (now - published).total_seconds() / 3600
+
+
+def update_radar_log(items: list[dict], now: datetime) -> dict:
+    """وقت وصول كل خبر للرادار ووقت خروجه منه.
+
+    الوصول = أول مرة الرادار شاف الخبر (وفيه created_at من الأرشيف لو موجود)، والخروج =
+    أول جولة الخبر فيها مش موجود. الفرق بينهم هو التأخير الحقيقي اللي علاء عايز يقيسه.
+    """
+    log = load_json(RADAR_LOG_PATH, {"schema_version": 1, "items": {}})
+    seen = log.get("items")
+    if not isinstance(seen, dict):
+        seen = {}
+    stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+    current: set[str] = set()
+    for item in items:
+        item_id = str(item.get("id") or story_id(str(item.get("url") or "")))
+        current.add(item_id)
+        entry = seen.get(item_id)
+        if not isinstance(entry, dict):
+            entry = {
+                "id": item_id,
+                "title": str(item.get("title") or "").strip()[:200],
+                "published_at": str(item.get("published_at") or ""),
+                "arrived_at": str(item.get("created_at") or "") or stamp,
+                "first_seen_at": stamp,
+                "last_seen_at": stamp,
+                "exited_at": None,
+                "age_hours_at_exit": None,
+            }
+            seen[item_id] = entry
+        entry["last_seen_at"] = stamp
+    for item_id, entry in seen.items():
+        if item_id in current or not isinstance(entry, dict) or entry.get("exited_at"):
+            continue
+        entry["exited_at"] = stamp
+        hours = age_hours_of({"published_at": entry.get("published_at")}, now)
+        entry["age_hours_at_exit"] = round(hours, 2) if hours is not None else None
+    ordered = sorted(seen.items(),
+                     key=lambda pair: str((pair[1] or {}).get("first_seen_at") or ""), reverse=True)
+    log = {"schema_version": 1, "updated_at": stamp, "items": dict(ordered[:RADAR_LOG_KEPT])}
+    RADAR_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RADAR_LOG_PATH.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return log
+
+
+def video_candidates(items: list[dict], now: datetime, covered_ids: set[str], covered_urls: set[str]) -> list[dict]:
+    """قائمة الفيديو: الطازة بس (أحدث من ساعتين)، الأحدث الأول، وبعدها اللي لسه محدش نزّله بالعربي."""
+    fresh: list[dict] = []
+    for item in items:
+        hours = age_hours_of(item, now)
+        if hours is None or hours > VIDEO_MAX_AGE_HOURS:
+            continue
+        item_id = str(item.get("id") or story_id(str(item.get("url") or "")))
+        url = str(item.get("url") or item.get("source_url") or "").strip()
+        covered = item_id in covered_ids or url in covered_urls
+        fresh.append({
+            "id": item_id,
+            "title": str(item.get("title") or "").strip(),
+            "url": url,
+            "source_name": str(item.get("source_name") or "").strip(),
+            "published_at": str(item.get("published_at") or ""),
+            "age_hours": round(hours, 2),
+            "covered_in_arabic": covered,
+        })
+    fresh.sort(key=lambda entry: (entry["age_hours"], entry["covered_in_arabic"]))
+    return fresh
 
 
 def title_key(title: object) -> str:
@@ -377,6 +455,21 @@ def main() -> int:
     candidates.sort(key=lambda entry: entry["score"], reverse=True)
     chosen = candidates[0] if candidates else None
 
+    # الرادار بيسجّل لكل خبر وقت دخوله ووقت خروجه، والفيديو بيمشي على الطازة بس.
+    radar_log = update_radar_log(items, now)
+    videos = video_candidates(items, now, posted_ids, used_urls)
+    today = now.date().isoformat()
+    log_items = list((radar_log.get("items") or {}).values())
+    radar_summary = {
+        "tracked": len(log_items),
+        "entered_today": sum(1 for entry in log_items
+                             if str(entry.get("first_seen_at") or "").startswith(today)),
+        "exited_today": sum(1 for entry in log_items
+                            if str(entry.get("exited_at") or "").startswith(today)),
+        "video_window_hours": VIDEO_MAX_AGE_HOURS,
+        "video_ready": sum(1 for entry in videos if not entry["covered_in_arabic"]),
+    }
+
     previous_chosen = previous.get("chosen") if isinstance(previous.get("chosen"), dict) else None
     new_chosen_id = None
     if chosen is not None:
@@ -393,6 +486,8 @@ def main() -> int:
             "trend_note": trend_note,
             "considered": len(items),
             "rejected": rejected,
+            "radar_log": radar_summary,
+            "video_candidates": videos[:10],
             "chosen": None,
             "reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
             "shortlist": [],
@@ -405,12 +500,15 @@ def main() -> int:
 
     item = chosen["item"]
     chosen_id = new_chosen_id
+    chosen_age = age_hours_of(item, now)
     payload = {
         "schema_version": 1,
         "picked_at": picked_at,
         "trend_note": trend_note,
         "considered": len(items),
         "rejected": rejected,
+        "radar_log": radar_summary,
+        "video_candidates": videos[:10],
         "chosen": {
             "id": chosen_id,
             "title": str(item.get("title") or "").strip(),
@@ -419,6 +517,8 @@ def main() -> int:
             "published_at": str(item.get("published_at") or ""),
             "category": str(item.get("category") or item.get("region") or "world"),
             "score": chosen["score"],
+            "age_hours": round(chosen_age, 2) if chosen_age is not None else None,
+            "video_eligible": chosen_age is not None and chosen_age <= VIDEO_MAX_AGE_HOURS,
             "forced": chosen["forced"],
             "reasons": chosen["reasons"],
         },
