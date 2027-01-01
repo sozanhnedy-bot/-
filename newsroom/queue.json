@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:32:49Z",
+  "updated_at": "2027-01-01T07:32:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16603,15 +16603,31 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T07:32:52Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/2013.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T06:13:45Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "7193156056858438234",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2013.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2027-01-01T09:32:52+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "request_id": "NR-20270101-0010",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "done",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16636,9 +16652,18 @@
         ],
         "title": "الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013"
       },
-      "updated_at": "2027-01-01T07:32:49Z",
-      "started_at": "2027-01-01T07:32:49Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T07:32:52Z",
+      "started_at": "2027-01-01T07:32:51Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T07:32:52Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.26,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": {
@@ -17067,18 +17092,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «وصول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T02:08:09Z",
       "robot": "radar",
@@ -18315,6 +18328,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0010 (المرحلة publisher).",
+      "request_id": "NR-20270101-0010"
+    },
+    {
+      "at": "2027-01-01T07:32:51Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0010"
+    },
+    {
+      "at": "2027-01-01T07:32:52Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0010 على البلوجر.",
       "request_id": "NR-20270101-0010"
     }
   ]
