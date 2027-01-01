@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:41:31Z",
+  "generated_at": "2027-01-01T21:44:55Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -24,7 +24,7 @@
   "waiting_count": 0,
   "stuck_count": 0,
   "counts": {
-    "queued": 4,
+    "queued": 1,
     "running": 0,
     "blocked": 0,
     "done": 66,
@@ -1456,14 +1456,14 @@
     },
     {
       "request_id": "NR-20270101-0034",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "عام على سقوط مادورو: تضخم 258% والفنزويليون لم يلمسوا التحسّن",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 162 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 126 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270101-0035",
@@ -1478,14 +1478,14 @@
     },
     {
       "request_id": "NR-20270101-0036",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "حصيلة الانهيارات الثلجية في كشمير ترتفع إلى 72 قتيلًا وعشرة مفقودين",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 129 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 130 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270101-0037",
@@ -1540,25 +1540,25 @@
     },
     {
       "request_id": "NR-20270101-0041",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 50%) بعد 3 جولات تصحيح: «ووقع على التقييم كل من مدير الاستخبارات الوطنية جاي كلايتون ومدير وكالة الاستخبا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 76%) بعد 3 جولات تصحيح: «وأضاف المسؤولون في تقييمهم أن «في أوائل عام 2026، طلب المسؤولون الكوبيون بإلحاح ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270101-0042",
       "state": "queued",
-      "stage": "writer",
-      "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بتنظيم الدولة بعد ملاحقتهم سنوات",
+      "stage": "illustrator",
+      "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تعقب استمر سنوات",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2)."
     }
   ]
 }
