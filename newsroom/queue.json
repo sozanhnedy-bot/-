@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:55:22Z",
+  "updated_at": "2027-01-01T12:55:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17405,16 +17405,32 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T12:55:27Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T12:53:59Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "3882134848669799235",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-01T14:55:26+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "request_id": "NR-20270101-0017",
-      "stage": "publisher",
-      "started_at": "2027-01-01T12:55:22Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T12:55:24Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -17445,8 +17461,17 @@
         ],
         "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلمّح لاحتمال ضربات جديدة"
       },
-      "updated_at": "2027-01-01T12:55:22Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T12:55:27Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T12:55:26Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.48,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": null,
@@ -19157,20 +19182,6 @@
     {
       "at": "2027-01-01T10:24:19Z",
       "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4459 حرف (النهاية 4459)",
-      "request_id": "NR-20270101-0021"
-    },
-    {
-      "at": "2027-01-01T10:24:19Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (16 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0021"
-    },
-    {
-      "at": "2027-01-01T10:24:19Z",
-      "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270101-0021"
@@ -20467,6 +20478,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0017 (المرحلة publisher).",
+      "request_id": "NR-20270101-0017"
+    },
+    {
+      "at": "2027-01-01T12:55:25Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0017"
+    },
+    {
+      "at": "2027-01-01T12:55:27Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0017 على البلوجر.",
       "request_id": "NR-20270101-0017"
     }
   ]
