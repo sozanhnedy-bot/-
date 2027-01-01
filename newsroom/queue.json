@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:01:48Z",
+  "updated_at": "2027-01-01T01:03:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15782,12 +15782,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T21:42:09Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2026-12-31T21:42:13Z",
       "robot": "coordinator",
       "status": "success",
@@ -17037,6 +17031,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:03:15Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
     }
   ]
 }
