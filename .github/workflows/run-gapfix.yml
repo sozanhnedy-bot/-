@@ -35,7 +35,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p _stage
-          python scripts/test_publish_gap.py > _stage/gap-test.log 2>&1 || true
+          python scripts/publish_gap_check.py > _stage/gap-test.log 2>&1 || true
           cat _stage/gap-test.log
       - name: ادفع
         if: always()
