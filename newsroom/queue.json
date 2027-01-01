@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:46:22Z",
+  "updated_at": "2027-01-01T22:46:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22848,7 +22848,7 @@
         "word_count": 423
       },
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "cover_rounds": 1,
@@ -22961,6 +22961,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:46:38Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "fact_sheet": {
@@ -23045,7 +23051,8 @@
         }
       },
       "gates": {
-        "quotes": 1
+        "quotes": 1,
+        "similarity": 1
       },
       "image": {
         "path": null,
@@ -23055,18 +23062,18 @@
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "generated_at": "2027-01-01T22:45:39Z"
       },
-      "last_error_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-01T22:46:16Z",
+      "last_error_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": "2027-01-01T22:48:38Z",
       "publication": null,
       "rejection": {
         "robot": "writer",
-        "signature": "اقتباس بدون اسم مصدره جميع الخيارات مطروحه فرجع للكاتب",
+        "signature": "الكاتب لسه قريب من صياغه سكاي نيوز عربيه تشابه # بعد # جولات تصحيح وفي سياق متصل اكد تقييم",
         "count": 1
       },
       "request_id": "NR-20270101-0044",
       "stage": "writer",
-      "started_at": "2027-01-01T22:46:22Z",
-      "state": "running",
+      "started_at": "2027-01-01T22:46:24Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23097,7 +23104,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:46:22Z",
+      "updated_at": "2027-01-01T22:46:38Z",
       "written_by": "agent"
     },
     {
@@ -23626,34 +23633,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:19:00Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270101-0043 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:19:03Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:19:05Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:19:07Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0044 (المرحلة writer).",
-      "request_id": "NR-20270101-0044"
-    },
     {
       "at": "2027-01-01T22:19:19Z",
       "robot": "writer",
@@ -24861,6 +24840,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0044 (المرحلة writer).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:46:29Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (25 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:46:29Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:46:35Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — سكاي نيوز عربية 38%",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:46:38Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0044 في 13 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
     }
   ]
