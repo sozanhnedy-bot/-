@@ -2337,6 +2337,13 @@ public final class EditorActivity extends Activity {
             int ok = 0;
             for (String voice : VoiceChoice.VOICES) {
                 long started = System.currentTimeMillis();
+                // The free tier answers 429 when six calls arrive at once; a real call speaks one
+                // line at a time, so the harness waits like a conversation does.
+                try {
+                    Thread.sleep(20_000L);
+                } catch (InterruptedException ignored) {
+                    Thread.currentThread().interrupt();
+                }
                 try {
                     String path = GeminiSpeech.generateConversationalBlocking(
                             getApplicationContext(), VoiceChoice.SAMPLE_SENTENCE, voice);
