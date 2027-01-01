@@ -902,6 +902,23 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
      * The same audibility test the export applies, exposed so a caller can drop a dead track
      * before the export starts instead of losing the whole render to it.
      */
+    /** True when the native ffmpeg in this build can start at all on this device. */
+    public static boolean available() {
+        try {
+            FFmpegSession session = FFmpegKit.execute("-hide_banner -version");
+            if (session == null) return false;
+            if (ReturnCode.isSuccess(session.getReturnCode())) return true;
+            android.util.Log.i("WorldNewsEditor", "ffmpeg unavailable: returnCode="
+                    + session.getReturnCode() + " output=" + session.getOutput());
+            return false;
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "ffmpeg unavailable: "
+                    + error.getClass().getSimpleName()
+                    + (error.getMessage() == null ? "" : " " + error.getMessage()));
+            return false;
+        }
+    }
+
     public static boolean narrationHasSound(String path) {
         if (path == null || path.trim().isEmpty()) return false;
         // The samples decide first. volumedetect is a filter, and a build without it answers

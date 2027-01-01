@@ -9517,6 +9517,19 @@ public final class EditorActivity extends Activity {
                     lengths.add(each);
                 }
                 runOnUiThread(() -> chatProgress("الرندر", "تجميع الفيديو", 85));
+                if (!FfmpegVideoExportEngine.available()) {
+                    // No native engine on this device: say it before a five minute render that
+                    // cannot finish, and say it in Arabic.
+                    runOnUiThread(() -> {
+                        exporting = false;
+                        videoOrderInChat = false;
+                        videoOrderRunning = false;
+                        String line = "التصدير مش متاح على الجهاز ده: محرك الفيديو (ffmpeg) مش قادر يقوم.";
+                        chatAppend(line);
+                        status(line);
+                    });
+                    return;
+                }
                 FfmpegVideoExportEngine engine = new FfmpegVideoExportEngine(getApplicationContext());
                 engine.assembleAnimated(dirs, lengths, fps, renderWidth, renderHeight, voice, output,
                         new VideoExportEngine.Listener() {
@@ -9543,7 +9556,10 @@ public final class EditorActivity extends Activity {
                     exporting = false;
                     videoOrderInChat = false;
                     videoOrderRunning = false;
-                    String line = "الفيديو وقف في المحرك: " + detail;
+                    String line = detail != null && (detail.contains("FFmpegKit")
+                            || detail.contains("UnsatisfiedLink"))
+                            ? "التصدير مش متاح على الجهاز ده: محرك الفيديو (ffmpeg) مش قادر يقوم."
+                            : "الفيديو وقف في المحرك: " + detail;
                     chatAppend(line);
                     status(line);
                 });
