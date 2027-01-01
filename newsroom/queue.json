@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:24Z",
+  "updated_at": "2027-01-01T18:20:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20001,6 +20001,12 @@
           "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T18:20:26Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -20096,8 +20102,8 @@
       },
       "request_id": "NR-20270101-0028",
       "stage": "publisher",
-      "started_at": "2027-01-01T17:19:39Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T18:20:26Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20122,7 +20128,7 @@
         ],
         "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير"
       },
-      "updated_at": "2027-01-01T17:19:40Z",
+      "updated_at": "2027-01-01T18:20:26Z",
       "written_by": "agent"
     },
     {
@@ -20839,12 +20845,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «حديقة الغزالي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T16:24:55Z",
       "robot": "radar",
@@ -22077,6 +22077,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0027 في 6 ثانية (كود 0).",
       "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T18:20:26Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
+      "request_id": "NR-20270101-0028"
     }
   ]
 }
