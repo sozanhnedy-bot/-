@@ -2311,6 +2311,17 @@ public final class EditorActivity extends Activity {
         return false;
     }
 
+    /** The harness opens the in-app player on a real video id. */
+    void harnessPlayVideo(String id) {
+        try {
+            startActivity(new Intent(this, VideoPlayerActivity.class)
+                    .putExtra(VideoPlayerActivity.EXTRA_ID, id));
+        } catch (Throwable error) {
+            android.util.Log.i("WorldNewsEditor", "harness video: failed to open — "
+                    + error.getClass().getSimpleName());
+        }
+    }
+
     /** One sample per candidate voice, so the picker is built on what this model actually plays. */
     void harnessVoiceSamples() {
         Thread worker = new Thread(() -> {

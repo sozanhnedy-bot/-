@@ -612,6 +612,11 @@ public final class ControlPanelActivity extends Activity {
     }
 
     private LinearLayout listView(List<Post> posts, String caption) {
+        return listView(posts, caption, false);
+    }
+
+    /** The same rows; a video row opens the player here instead of handing the link to YouTube. */
+    private LinearLayout listView(List<Post> posts, String caption, boolean playInApp) {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.addView(meta(caption));
@@ -638,7 +643,10 @@ public final class ControlPanelActivity extends Activity {
             texts.addView(meta(ago(post.published)));
             row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1f));
 
-            row.setOnClickListener(v -> openUrl(post.url));
+            row.setOnClickListener(v -> {
+                if (playInApp) startVideo(post.url);
+                else openUrl(post.url);
+            });
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
             params.setMargins(0, dp(8), 0, 0);
             column.addView(row, params);
@@ -677,7 +685,8 @@ public final class ControlPanelActivity extends Activity {
                 if (error != null) {
                     showError(error);
                 } else {
-                    LinearLayout column = listView(videos, "آخر " + videos.size() + " فيديو على القناة");
+                    LinearLayout column = listView(videos,
+                            "آخر " + videos.size() + " فيديو على القناة", true);
                     TextView open = action("افتح القناة", CARD_ALT, INK);
                     open.setOnClickListener(v -> openUrl(CHANNEL_URL));
                     LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, dp(46));
@@ -789,6 +798,47 @@ public final class ControlPanelActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    /** Opens the in-app player for this video. Nothing is fetched before the tap. */
+    private void startVideo(String url) {
+        String id = videoIdOf(url);
+        if (TextUtils.isEmpty(id)) {
+            openUrl(url);
+            return;
+        }
+        android.util.Log.i("WorldNewsControlPanel", "control panel video: open id=" + id);
+        try {
+            startActivity(new Intent(this, VideoPlayerActivity.class)
+                    .putExtra(VideoPlayerActivity.EXTRA_ID, id));
+        } catch (Exception error) {
+            openUrl(url);
+        }
+    }
+
+    /** The id out of watch?v=… or youtu.be/…; empty when the link carries none. */
+    static String videoIdOf(String url) {
+        if (url == null) return "";
+        String value = url.trim();
+        int watch = value.indexOf("watch?v=");
+        if (watch >= 0) {
+            String rest = value.substring(watch + 8);
+            int cut = rest.indexOf('&');
+            return cut > 0 ? rest.substring(0, cut) : rest;
+        }
+        int shortLink = value.indexOf("youtu.be/");
+        if (shortLink >= 0) {
+            String rest = value.substring(shortLink + 9);
+            int cut = rest.indexOf('?');
+            return cut > 0 ? rest.substring(0, cut) : rest;
+        }
+        int embed = value.indexOf("/embed/");
+        if (embed >= 0) {
+            String rest = value.substring(embed + 7);
+            int cut = rest.indexOf('?');
+            return cut > 0 ? rest.substring(0, cut) : rest;
+        }
+        return "";
     }
 
     private void openUrl(String url) {

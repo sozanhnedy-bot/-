@@ -50,6 +50,10 @@
             android:name=".SkillLibraryActivity"
             android:exported="false" />
         <activity
+            android:name=".VideoPlayerActivity"
+            android:exported="false"
+            android:configChanges="keyboardHidden|orientation|screenSize" />
+        <activity
             android:name=".RadarActivity"
             android:exported="false" />
         <activity

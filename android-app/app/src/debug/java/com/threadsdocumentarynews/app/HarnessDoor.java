@@ -38,6 +38,7 @@ public final class HarnessDoor extends ContentProvider {
     private static final String VOICE_TTS_FILE = "voice-tts-test.txt";
     private static final String VOICE_GUARD_FILE = "voice-guard-test.txt";
     private static final String VOICE_SAMPLES_FILE = "voice-samples.txt";
+    private static final String VIDEO_PLAYER_FILE = "video-player-test.txt";
 
     private Handler handler;
     private EditorActivity screen;
@@ -112,6 +113,23 @@ public final class HarnessDoor extends ContentProvider {
                     if (!name.isEmpty()) {
                         ChatAgent.setModelOverride(name);
                         android.util.Log.i("WorldNewsEditor", "harness model: " + name);
+                        return;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // The in-app player, opened on a real video id so the screen is proven and not described.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File flag = new File(external, VIDEO_PLAYER_FILE);
+                if (flag.isFile()) {
+                    String id = readText(flag).trim();
+                    flag.delete();
+                    android.util.Log.i("WorldNewsEditor", "harness video: id=" + id);
+                    if (!id.isEmpty()) {
+                        target.harnessPlayVideo(id);
                         return;
                     }
                 }
