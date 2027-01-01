@@ -44,38 +44,33 @@ adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es sectio
 sleep 8
 adb shell "echo $VIDEO_ID > $FILES/video-player-test.txt" || note "could not write the gate"
 
-found=0
-for attempt in $(seq 1 24); do
-  sleep 5
-  if adb logcat -d -s WorldNewsVideo | grep -q "page finished"; then found=1; break; fi
+# Playing is the player saying so: the IFrame Player API reports 1 when it is playing, and an
+# error number when YouTube refuses. "The page finished loading" is not evidence of anything.
+playing=0
+for attempt in $(seq 1 30); do
+  sleep 4
+  if adb logcat -d -s WorldNewsVideo | grep -q "video player: state-1"; then playing=1; break; fi
+  if adb logcat -d -s WorldNewsVideo | grep -q "video player: state-error-"; then break; fi
 done
-note "player finished loading: $found"
+note "player reported playing: $playing"
 
-adb logcat -d -s WorldNewsVideo | tail -20 | tee -a "$REPORT" || true
-adb logcat -d -s WorldNewsEditor | grep -E "harness video|control panel video" | tail -5 | tee -a "$REPORT" || true
-sleep 8
+adb logcat -d -s WorldNewsVideo | tail -25 | tee -a "$REPORT" || true
+sleep 6
 adb exec-out screencap -p > "$SHOT"
 note "screenshot: $(wc -c < "$SHOT") bytes"
+
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
 if grep -q "فيديو من القناة" /tmp/ui.xml; then note "player screen on top: yes"; else note "player screen on top: no"; fi
 
-if [ "$found" -ne 1 ]; then note "::error::the in-app player never finished loading"; exit 1; fi
-if [ "$(wc -c < "$SHOT")" -lt 15000 ]; then note "::error::the shot looks blank"; exit 1; fi
-
-# "page finished" only says a page loaded. YouTube's own error page loads too, so the picture and
-# the text on it decide: a refusal from YouTube is a failure, and only a running clock is a pass.
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
 if grep -qiE "unavailable|Error code|Sign in to confirm|This video is not available" /tmp/ui.xml; then
   note "::error::YouTube refused the video on the player screen"
   grep -o 'text="[^"]*"' /tmp/ui.xml | grep -iE "unavailable|Error code|Sign in" | head -3 | tee -a "$REPORT"
   exit 1
 fi
-if grep -qE 'text="[0-9]+:[0-9][0-9]' /tmp/ui.xml; then
-  note "player clock on screen: $(grep -oE 'text="[0-9]+:[0-9][0-9][^"]*"' /tmp/ui.xml | head -1)"
-else
-  note "::error::no player clock on screen, so nothing is playing"
+if [ "$playing" -ne 1 ]; then
+  note "::error::the player never reported that it was playing"
   exit 1
 fi
+if [ "$(wc -c < "$SHOT")" -lt 15000 ]; then note "::error::the shot looks blank"; exit 1; fi
 note "result: the video plays inside the app"
