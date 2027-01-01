@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:18:47Z",
+  "updated_at": "2027-01-01T00:30:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15509,12 +15509,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T20:05:43Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
-    },
-    {
       "at": "2026-12-31T20:05:47Z",
       "robot": "coordinator",
       "status": "restart",
@@ -16794,6 +16788,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة · [main a3c6737] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-01T00:30:20Z",
+      "robot": "coordinator",
+      "status": "failed",
+      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'"
     }
   ]
 }
