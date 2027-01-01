@@ -22475,13 +22475,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T20:31:59Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0030 (المرحلة publisher).",
-      "request_id": "NR-20270101-0030"
-    },
-    {
       "at": "2027-01-01T20:32:04Z",
       "robot": "publisher",
       "status": "step_end",
@@ -23798,6 +23791,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T21:45:01Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
