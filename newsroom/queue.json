@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:06:26Z",
+  "updated_at": "2027-01-01T05:06:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16347,16 +16347,32 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T05:06:31Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/45-23.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T04:59:06Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "5720652896456673872",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/45-23.html",
+        "labels": [
+          "أمن"
+        ],
+        "published_at": "2027-01-01T07:06:30+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "request_id": "NR-20270101-0008",
-      "stage": "publisher",
-      "started_at": "2027-01-01T05:06:26Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T05:06:28Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16381,8 +16397,17 @@
         ],
         "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين"
       },
-      "updated_at": "2027-01-01T05:06:26Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T05:06:31Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T05:06:29Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.42,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": {
@@ -16889,18 +16914,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:50:11Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T01:50:15Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T01:54:50Z",
       "robot": "coordinator",
@@ -18131,6 +18144,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0008 (المرحلة publisher).",
+      "request_id": "NR-20270101-0008"
+    },
+    {
+      "at": "2027-01-01T05:06:29Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0008"
+    },
+    {
+      "at": "2027-01-01T05:06:31Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0008 على البلوجر.",
       "request_id": "NR-20270101-0008"
     }
   ]
