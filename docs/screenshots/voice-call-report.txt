@@ -1,18 +1,18 @@
 == the voice on the call screen ==
-date: 2027-01-01T18:16:45Z
+date: 2027-01-01T18:34:54Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 1430
-WaitTime: 1473
+TotalTime: 1984
+WaitTime: 1988
 Complete
 the quick row carries «صوت الرد» (attempt 1)
 text="صوت الرد · Charon"
 the chip is on the chat screen
-/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 59.0 MB/s (98743 bytes in 0.002s)
+/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 48.9 MB/s (102005 bytes in 0.002s)
 tapped the voice chip
 text=""
 text="إلغاء"
@@ -25,13 +25,13 @@ text="صوت الرد"
 text="ليدا — ست"
 voices listed: 1
 ::error::the voice list did not open
-/sdcard/voice-list.png: 1 file pulled, 0 skipped. 71.2 MB/s (122436 bytes in 0.002s)
+/sdcard/voice-list.png: 1 file pulled, 0 skipped. 49.4 MB/s (125550 bytes in 0.002s)
 picked سولافات
-01-01 18:17:00.243  7240  7240 I WorldNewsEditor: voice picker: chosen=Sulafat
-01-01 18:17:03.944  7240  7374 I WorldNewsEditor: voice picker: preview ready voice=Sulafat ms=3543 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798827423943.wav
+01-01 18:35:10.777  7080  7080 I WorldNewsEditor: voice picker: chosen=Sulafat
+01-01 18:35:14.467  7080  7245 I WorldNewsEditor: voice picker: preview ready voice=Sulafat ms=3514 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798828514465.wav
 the choice was saved from the chat
 text="صوت الرد بقى: Sulafat"
 text="صوت الرد · Sulafat"
-ok: docs/screenshots/voice-call-chip.png 98743 bytes
-ok: docs/screenshots/voice-call-list.png 122436 bytes
+ok: docs/screenshots/voice-call-chip.png 102005 bytes
+ok: docs/screenshots/voice-call-list.png 125550 bytes
 result: the voice list opens from the chat, and the choice is saved

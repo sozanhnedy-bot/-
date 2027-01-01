@@ -1,0 +1,68 @@
+== a new version number, the radar in the chat row, and the rows that log themselves ==
+date: 2027-01-01T18:35:16Z
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity
+TotalTime: 1248
+WaitTime: 1253
+Complete
+text=""
+text="Ain Al Khabar · حوّل فكرتك لفيديو"
+text="أدوات"
+text="إعدادات الفيديو"
+text="إعدادات"
+text="ابعت"
+text="اكتب اللي عايزه… صورة، سكريبت، بوست"
+text="البوابة"
+text="الرئيسية"
+text="الشات"
+text="تأثيرات ودمج"
+text="ترندات"
+text="تعديل الصورة"
+text="تعديل"
+text="صوتيات"
+text="صور جاهزة من الإنترنت"
+text="عين الخبر"
+text="فيديو جديد"
+text="فيديوهاتك"
+text="قوالب مجانية"
+/sdcard/identity.png: 1 file pulled, 0 skipped. 54.8 MB/s (143316 bytes in 0.002s)
+::error::the chat does not show 1.9.0
+«ترندات» is in the chat row
+no voice chip in this dump
+tapped «ترندات»
+the radar screen opened
+/sdcard/radar.png: 1 file pulled, 0 skipped. 92.6 MB/s (318597 bytes in 0.003s)
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2443
+WaitTime: 2445
+Complete
+01-01 18:35:38.581  7495  7495 I WorldNewsEditor: editor extras: chatOnly=false section=انتقالات order=null
+01-01 18:35:39.736  7495  7495 I WorldNewsEditor: pick row: انتقال المقطع المحدد: بدون
+01-01 18:35:39.740  7495  7495 I WorldNewsEditor: pick row: انتقال المقطع المحدد: 0.2 ث
+01-01 18:35:39.742  7495  7495 I WorldNewsEditor: pick row: انتقال المقطع المحدد: 0.4 ث
+01-01 18:35:39.744  7495  7495 I WorldNewsEditor: pick row: انتقال المقطع المحدد: 0.6 ث
+01-01 18:35:39.745  7495  7495 I WorldNewsEditor: pick row: انتقال المقطع المحدد: 0.8 ث
+01-01 18:35:39.747  7495  7495 I WorldNewsEditor: pick row: كل الانتقالات: بدون
+01-01 18:35:39.749  7495  7495 I WorldNewsEditor: pick row: كل الانتقالات: 0.2 ث
+01-01 18:35:39.751  7495  7495 I WorldNewsEditor: pick row: كل الانتقالات: 0.4 ث
+01-01 18:35:39.752  7495  7495 I WorldNewsEditor: pick row: كل الانتقالات: 0.6 ث
+01-01 18:35:39.754  7495  7495 I WorldNewsEditor: pick row: كل الانتقالات: 0.8 ث
+01-01 18:35:40.572  7495  7495 I WorldNewsEditor: panel layout: open section=انتقالات screenH=2400 navInset=63 toolsTop=2009 toolsH=200 | 0:LinearLayout top=50 bottom=1310 h=1260 | 1:LinearLayout top=11 bottom=1321 h=1310 | 2:ScrollView top=165 bottom=1676 h=1511 scrollY=0 contentH=1310 | 3:LinearLayout top=116 bottom=1792 h=1676 | 4:LinearLayout top=101 bottom=1909 h=1808 | 5:LinearLayout top=16 bottom=1925 h=1909 | 6:FrameLayout top=0 bottom=2209 h=2209 | 7:FrameLayout top=0 bottom=2209 h=2209
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2345
+WaitTime: 2347
+Complete
+01-01 18:35:49.230  7556  7556 I WorldNewsEditor: editor extras: chatOnly=false section=ضبط order=null
+per-clip rows logged: 0 / all-rows logged: 0 / sliders logged: 0
+::error::the grade sliders did not build
+result: the build says 1.9.0, carries «ترندات» in the chat, and its rows and sliders build
