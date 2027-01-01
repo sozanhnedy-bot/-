@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:10:05Z",
+  "updated_at": "2027-01-01T23:10:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23584,15 +23584,15 @@
         },
         {
           "at": "2027-01-01T23:10:03Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T23:10:05Z",
+          "reason_ar": "استنى 26 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 26 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -23872,12 +23872,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25134,6 +25128,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T23:10:06Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0046 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0046"
     }
   ]
