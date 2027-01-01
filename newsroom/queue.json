@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:45:40Z",
+  "updated_at": "2027-01-01T17:49:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18965,6 +18965,12 @@
           "reason_ar": "استنى 4 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T17:49:35Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19044,8 +19050,8 @@
       },
       "request_id": "NR-20270101-0024",
       "stage": "publisher",
-      "started_at": "2027-01-01T17:45:33Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T17:49:35Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -19070,7 +19076,7 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T17:45:34Z",
+      "updated_at": "2027-01-01T17:49:35Z",
       "written_by": "agent"
     },
     {
@@ -20541,12 +20547,6 @@
     {
       "at": "2027-01-01T14:22:47Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «বাংলাদেশ আওয়ামী লীগ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T14:22:47Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «neom vs al-ahli» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -21794,6 +21794,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T17:49:35Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0024 (المرحلة publisher).",
+      "request_id": "NR-20270101-0024"
     }
   ]
 }
