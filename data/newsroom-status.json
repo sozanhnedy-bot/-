@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:30:02Z",
+  "generated_at": "2027-01-01T17:41:42Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · NR-20270101-0030 blocked: بدون سبب مكتوب · 29 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 0,
+    "queued": 2,
     "running": 0,
     "blocked": 5,
     "done": 58,
@@ -22,42 +22,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261227-0008",
-      "state": "done",
-      "stage": "done",
-      "title": "تشيلسي يواجه كوفنتري سيتي في الدوري الإنجليزي وسط طموحات لتحسين المراكز",
-      "trend": {
-        "title": "تشيلسي",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-27T14:10:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_851.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
-    {
-      "request_id": "NR-20261227-0009",
-      "state": "done",
-      "stage": "done",
-      "title": "تراجع سعر اليورو أمام الجنيه بمنتصف تعاملات الأحد في البنوك المصرية",
-      "trend": {
-        "title": "يورو",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-27T15:30:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_616.html",
-      "image_ours": true,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0010",
       "state": "done",
@@ -1600,6 +1564,42 @@
       "stage": "publisher",
       "title": "بريطانيا تمنع بيع التبغ مدى الحياة لمواليد 2009 وما بعده… أول دولة في أوروبا",
       "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0031",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الهجوم السيبراني",
+      "trend": {
+        "appeared_at": "2027-01-01T17:00:00Z",
+        "geo": "EG",
+        "rank": 5,
+        "source": "google_trends_eg",
+        "title": "الهجوم السيبراني",
+        "traffic": "500+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0032",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الجزيرة - اقتصاد",
+      "trend": {
+        "appeared_at": "2027-01-01T16:50:00Z",
+        "geo": "SA",
+        "rank": 6,
+        "source": "google_trends_sa",
+        "title": "الجزيرة - اقتصاد",
+        "traffic": "200+"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
