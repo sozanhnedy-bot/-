@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:50:09Z",
+  "updated_at": "2027-01-01T23:50:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22914,14 +22914,6 @@
         "word_count": 423
       },
       "attempts": {},
-      "blog_check": {
-        "checked_at": "2027-01-01T23:49:42Z",
-        "matched": false,
-        "matched_url": null,
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.4
-      },
       "category": "صراع",
       "cover_rounds": 0,
       "created_at": "2027-01-01T21:46:57Z",
@@ -23071,22 +23063,16 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T23:49:39Z",
+          "at": "2027-01-01T23:50:12Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T23:49:41Z",
-          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز.",
+          "at": "2027-01-01T23:50:13Z",
+          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "queued"
-        },
-        {
-          "at": "2027-01-01T23:49:43Z",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html",
-          "robot": "publisher",
-          "state": "done"
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -23175,7 +23161,6 @@
         "quotes": 1,
         "similarity": 1
       },
-      "handoff_at": null,
       "image": {
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "generated_at": "2027-01-01T22:45:39Z",
@@ -23184,25 +23169,14 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
-      "publication": {
-        "age_hours": 7.52,
-        "cover_omitted": "title_card",
-        "id": "5670499143761464463",
-        "image_url": "",
-        "image_verified": true,
-        "labels": [
-          "سياسة"
-        ],
-        "published_at": "2027-01-02T01:49:43+02:00",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html"
-      },
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:20:13Z",
+      "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0044",
-      "stage": "done",
-      "started_at": "2027-01-01T23:49:41Z",
-      "state": "done",
+      "stage": "publisher",
+      "started_at": "2027-01-01T23:50:12Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23233,7 +23207,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T23:49:43Z",
+      "updated_at": "2027-01-01T23:50:13Z",
       "written_by": "agent"
     },
     {
