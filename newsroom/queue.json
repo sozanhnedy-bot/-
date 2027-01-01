@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:31:08Z",
+  "updated_at": "2027-01-01T23:31:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,7 +21,7 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 8,
+      "arabi21.com": 9,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
@@ -23841,16 +23841,22 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T23:31:15Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 280 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T23:30:06Z",
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 280 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0048",
-      "stage": "writer",
-      "started_at": "2027-01-01T23:31:08Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T23:31:11Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23875,7 +23881,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-01T23:31:08Z"
+      "updated_at": "2027-01-01T23:31:15Z"
     },
     {
       "age_hours": 0.06,
@@ -23933,12 +23939,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:21Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:30:21Z",
       "robot": "radar",
@@ -25199,6 +25199,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0048 (المرحلة writer).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-01T23:31:15Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 159)",
       "request_id": "NR-20270101-0048"
     }
   ]
