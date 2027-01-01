@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:46:53Z",
+  "updated_at": "2027-01-01T02:48:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16448,6 +16448,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T02:48:01Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -16456,7 +16462,7 @@
       "publication": null,
       "request_id": "NR-20270101-0011",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16493,8 +16499,8 @@
         ],
         "title": "ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة"
       },
-      "updated_at": "2027-01-01T02:46:49Z",
-      "started_at": "2027-01-01T02:31:42Z",
+      "updated_at": "2027-01-01T02:48:01Z",
+      "started_at": "2027-01-01T02:48:01Z",
       "gates": {
         "other": 1
       },
@@ -16570,12 +16576,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «الحرس الوطني» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T01:44:57Z",
       "robot": "radar",
@@ -17806,6 +17806,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T02:48:01Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0011 (المرحلة writer).",
+      "request_id": "NR-20270101-0011"
     }
   ]
 }
