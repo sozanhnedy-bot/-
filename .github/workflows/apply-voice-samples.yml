@@ -49,7 +49,6 @@ jobs:
           python3 scripts/patch_voice_samples.py
           python3 scripts/patch_voice_optin.py
           python3 scripts/patch_voice_guard2.py
-          python3 scripts/patch_voice_appcheck.py
           python3 scripts/patch_voice_direct.py
           python3 scripts/patch_voice_aikey.py
           python3 scripts/patch_voice_cap.py
