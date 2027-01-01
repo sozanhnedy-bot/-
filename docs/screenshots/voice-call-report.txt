@@ -1,33 +1,22 @@
+== the call's voice ==
+date: 2026-12-31T23:57:19Z
+apk: 57262588 bytes
 Performing Streamed Install
 Success
---- the call: three turns, then «اقفل» ---
-اكتب بوست عن اكتشاف مقبرة أثرية في سقارة|اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية|اقفل
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4483
-WaitTime: 4525
+TotalTime: 5118
+WaitTime: 5125
 Complete
-captured shot-voice-call-1.png on attempt 1 (303686 bytes)
---- what the app said ---
-12-29 20:03:03.510  3376  3376 I WorldNewsEditor: voice call: started
-12-29 20:03:03.528  3376  3376 I WorldNewsEditor: voice call: scripted turns=3
-12-29 20:03:04.710  3376  3376 I WorldNewsEditor: voice call: tts ready
-12-29 20:03:05.097  3376  3376 I WorldNewsEditor: voice order: chars=40 call=true text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 20:03:05.134  3376  3376 I WorldNewsEditor: chat order: اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 20:03:05.141  3376  3376 I WorldNewsEditor: order kind: post text=اكتب بوست عن اكتشاف مقبرة أثرية في سقارة
-12-29 20:03:10.593  3376  3955 I WorldNewsEditor: post order: model=true chars=754 saved=post-1798574590307.md
-12-29 20:03:10.784  3376  3376 I WorldNewsEditor: voice call: answer ready arrived=true
-12-29 20:03:10.786  3376  3376 I WorldNewsEditor: voice call: answer spoken chars=57
-12-29 20:03:19.366  3376  3376 I WorldNewsEditor: voice order: chars=41 call=true text=اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
-12-29 20:03:19.450  3376  3376 I WorldNewsEditor: chat order: اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
-12-29 20:03:19.470  3376  3376 I WorldNewsEditor: order kind: script text=اعمل لي سكريبت عن الخط العربي في ٢٠ ثانية
-12-29 20:03:22.308  3376  4790 I WorldNewsEditor: script order: beats=4 wanted=4 lines=6 seconds=20 model=true saved=script-1798574602242.md
-12-29 20:03:23.197  3376  3376 I WorldNewsEditor: voice call: answer ready arrived=true
-12-29 20:03:23.236  3376  3376 I WorldNewsEditor: voice call: answer spoken chars=61
-12-29 20:03:33.498  3376  3376 I WorldNewsEditor: voice order: chars=4 call=true text=اقفل
-12-29 20:03:33.501  3376  3376 I WorldNewsEditor: voice call: ended — المكالمة اتقفلت.
---- the checks ---
-turns: 3; problems: 0
-the call ran a sentence, spoke the answer, listened again, and closed on «اقفل»
+12-31 23:57:39.689  2682  2682 I WorldNewsEditor: harness voice: مرحبا، هذا اختبار لصوت المكالمة.
+12-31 23:57:39.689  2682  2682 I WorldNewsEditor: voice call: speaking chars=32 voice=Charon
+12-31 23:57:39.859  2682  3855 I WorldNewsEditor: voice call: gemini tts failed - IllegalStateException: Firebase غير مهيأ لهذا البناء؛ تعذر تشغيل صوت Gemini.
+12-31 23:57:39.859  2682  2682 I WorldNewsEditor: voice call: spoken by nobody gemini=IllegalStateException
+12-31 23:57:39.859  2682  2682 I WorldNewsEditor: voice call: spoken by nobody ms=170
+12-31 23:57:59.693  2682  2682 I WorldNewsEditor: harness voice: no wav in the cache
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav': No such file or directory
+::error::could not pull the wav
+wav: missing
+::error::the call did not speak through Gemini in Charon
