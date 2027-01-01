@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:43:19Z",
+  "generated_at": "2027-01-01T17:45:38Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · NR-20270101-0030 blocked: بدون سبب مكتوب · 29 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -22,24 +22,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261227-0011",
-      "state": "done",
-      "stage": "done",
-      "title": "أزمة مشادة وزير النقل ونائب قنا تتفاعل.. وساويرس يدخل على الخط",
-      "trend": {
-        "title": "كامل الوزير",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-27T19:00:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_585.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0012",
       "state": "done",
@@ -1589,8 +1571,8 @@
     },
     {
       "request_id": "NR-20270101-0033",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_not_important",
+      "stage": "done",
       "title": "اختراق موقع اليوم السابع",
       "trend": {
         "appeared_at": "2027-01-01T16:40:00Z",
@@ -1600,6 +1582,17 @@
         "title": "اختراق موقع اليوم السابع",
         "traffic": "5000+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
+    },
+    {
+      "request_id": "NR-20270101-0034",
+      "state": "queued",
+      "stage": "writer",
+      "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
