@@ -2371,6 +2371,8 @@ public final class EditorActivity extends Activity {
             handleRecognisedSpeech("اكتب سكريبت عن البحر الأحمر");
             android.util.Log.i("WorldNewsEditor", "guard test: three="
                     + (pendingVoiceOrder == null ? "no-question" : "ASKED"));
+            // The question is being said out loud; a real call listens only after it finishes.
+            callSpeaking = false;
             handleRecognisedSpeech("لأ");
             android.util.Log.i("WorldNewsEditor", "guard test: four="
                     + (pendingVoiceOrder == null ? "cancelled" : "STILL-PENDING") + " call=" + callActive);
