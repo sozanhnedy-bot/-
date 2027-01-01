@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:56Z",
+  "updated_at": "2027-01-01T23:09:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23568,6 +23568,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T23:09:58Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T23:09:58Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -23689,9 +23701,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0046",
-      "stage": "editor",
-      "started_at": "2027-01-01T23:09:56Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2027-01-01T23:09:58Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23716,7 +23728,9 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:09:56Z"
+      "updated_at": "2027-01-01T23:09:58Z",
+      "handoff_at": "2027-01-01T23:09:58Z",
+      "claim": null
     },
     {
       "age_hours": 3.67,
@@ -23846,12 +23860,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25105,6 +25113,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0046 (المرحلة editor).",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T23:09:58Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "9 كلمة مش في القاموس ولا في المصادر (مسموحة): مؤهلة، غالبا، تكسير، للمدان، جهتها، الاحداث",
       "request_id": "NR-20270101-0046"
     }
   ]
