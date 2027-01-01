@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:49:18Z",
+  "updated_at": "2027-01-01T09:49:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17547,6 +17547,12 @@
           "reason_ar": "الرادار طلب الخبر «الصين تتوعّد بالردّ على حظر سياراتها في أميركا» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T09:49:20Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -17555,7 +17561,7 @@
       "publication": null,
       "request_id": "NR-20270101-0019",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -17586,16 +17592,11 @@
         ],
         "title": "الصين تتوعّد بالردّ على حظر سياراتها في أميركا"
       },
-      "updated_at": "2027-01-01T09:49:15Z"
+      "updated_at": "2027-01-01T09:49:20Z",
+      "started_at": "2027-01-01T09:49:20Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:27:53Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ماء الشرب» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T04:27:53Z",
       "robot": "radar",
@@ -18844,6 +18845,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 8 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T09:49:20Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0019 (المرحلة writer).",
+      "request_id": "NR-20270101-0019"
     }
   ]
 }
