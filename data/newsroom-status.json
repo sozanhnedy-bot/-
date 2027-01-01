@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T20:32:25Z",
+  "generated_at": "2027-01-01T20:42:43Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -54,24 +54,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261228-0003",
-      "state": "done",
-      "stage": "done",
-      "title": "عودة قوية لشاروخان بفيلم «King» وتعديلات عاجلة بعد أزمة قانونية",
-      "trend": {
-        "title": "شاروخان",
-        "rank": 2,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-27T22:50:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/king.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261228-0004",
       "state": "done",
@@ -1586,8 +1568,8 @@
     },
     {
       "request_id": "NR-20270101-0039",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_not_important",
+      "stage": "done",
       "title": "المجلس القومي للأجور",
       "trend": {
         "appeared_at": "2027-01-01T19:00:00Z",
@@ -1597,6 +1579,17 @@
         "title": "المجلس القومي للأجور",
         "traffic": "200+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
+    },
+    {
+      "request_id": "NR-20270101-0040",
+      "state": "queued",
+      "stage": "writer",
+      "title": "مأساة جديدة في صن داونز.. وفاة مهاجم بعد إصابة في التدريبات",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
