@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:52:20Z",
+  "updated_at": "2027-01-01T19:52:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20207,6 +20207,14 @@
         "word_count": 307
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T19:52:19Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.27
+      },
       "created_at": "2027-01-01T14:22:48Z",
       "events": [
         {
@@ -20319,31 +20327,32 @@
         },
         {
           "at": "2027-01-01T19:52:16Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T19:52:20Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/15-2023-75.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/15-2023-75.html"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "age_hours": 11.73,
+        "cover_omitted": "title_card",
         "id": "8305568864844277595",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/15-2023-75.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "عرب"
         ],
         "published_at": "2027-01-01T21:52:20+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card",
-        "age_hours": 11.73
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/15-2023-75.html"
       },
       "request_id": "NR-20270101-0029",
       "stage": "done",
@@ -20380,16 +20389,7 @@
         "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة"
       },
       "updated_at": "2027-01-01T19:52:20Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T19:52:19Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.27,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "agent_first": true,
@@ -21324,12 +21324,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:43:05Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
     {
       "at": "2027-01-01T17:43:16Z",
       "robot": "radar",
@@ -22597,6 +22591,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0029 على البلوجر.",
+      "request_id": "NR-20270101-0029"
+    },
+    {
+      "at": "2027-01-01T19:52:23Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0029 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0029"
     }
   ]
