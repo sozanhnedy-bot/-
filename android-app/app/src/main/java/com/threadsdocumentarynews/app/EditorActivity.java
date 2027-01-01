@@ -7703,6 +7703,8 @@ public final class EditorActivity extends Activity {
     /** The free route allows one picture every 45 seconds, so the app keeps that spacing itself. */
     private static final long POLLINATIONS_GAP_MS = 45000L;
     private static long lastPictureAt;
+    /** Why the last picture did not arrive, said to him instead of a silent stop. */
+    private static String lastPictureProblem;
 
     private File pictureFromPollinations(String prompt, int seed) {
         // His own orders come faster than the provider allows. Waiting here is what makes three
@@ -7745,10 +7747,27 @@ public final class EditorActivity extends Activity {
                 int wait = retryAfterSeconds(body);
                 android.util.Log.i("WorldNewsEditor", "pollinations " + code + " wait=" + wait
                         + " body=" + (body == null ? "" : body.trim()));
-                if ((code == 402 || code == 429) && wait > 0 && attempt < 3) {
-                    // Its own number, not a backoff of mine.
-                    Thread.sleep((wait + 1) * 1000L);
+                if ((code == 402 || code == 429) && wait > 0 && attempt < 4) {
+                    // Its own number, not a backoff of mine - and said out loud, because a wait he
+                    // cannot see is the same to him as a picture that never came.
+                    android.util.Log.i("WorldNewsEditor", "pollinations waiting " + (wait + 1)
+                            + "s then attempt " + (attempt + 1));
+                    status("الرسّام مشغول، هستنى " + (wait + 1) + " ثانية وأجرّب تاني…");
+                    try {
+                        Thread.sleep((wait + 1) * 1000L);
+                    } catch (InterruptedException interrupted) {
+                        Thread.currentThread().interrupt();
+                        android.util.Log.i("WorldNewsEditor", "pollinations wait interrupted");
+                        return null;
+                    }
+                    android.util.Log.i("WorldNewsEditor", "pollinations retrying attempt " + (attempt + 1));
                     continue;
+                }
+                if (code == 402 || code == 429) {
+                    android.util.Log.i("WorldNewsEditor", "pollinations gave up after " + attempt
+                            + " attempts, wait=" + wait);
+                    lastPictureProblem = "الرسّام بيرسم صورة كل ٤٥ ثانية. جرّب تاني بعد شوية.";
+                    return null;
                 }
                 return null;
             } catch (Exception error) {
@@ -7882,7 +7901,8 @@ public final class EditorActivity extends Activity {
                         chatAppendRetry(english);
                         return;
                     }
-                    status(problem);
+                    status(lastPictureProblem != null && !lastPictureProblem.isEmpty()
+                            ? lastPictureProblem : problem);
                     chatAppend(problem);
                     // Said plainly, with a way to try again - never a line of text standing in for
                     // the picture.
