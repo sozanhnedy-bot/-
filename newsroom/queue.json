@@ -20215,13 +20215,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:57:59Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — سكاي نيوز عربية 52%",
-      "request_id": "NR-20270101-0026"
-    },
-    {
       "at": "2027-01-01T12:58:05Z",
       "robot": "writer",
       "status": "step_failed",
@@ -21497,6 +21490,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T17:10:58Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
