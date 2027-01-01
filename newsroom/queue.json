@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:25Z",
+  "updated_at": "2027-01-01T21:35:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21122,16 +21122,29 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:35:27Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
-      "next_attempt_at": "2027-01-01T21:34:26Z",
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "عام على سقوط مادورو: تضخم 258% والفنزويليون لم يلمسوا التحسّن",
+        "generated_at": "2027-01-01T21:35:27Z"
+      },
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0034",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T21:35:25Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T21:35:27Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21156,17 +21169,13 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:35:25Z",
+      "updated_at": "2027-01-01T21:35:27Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 1
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      }
+      "rejection": null
     },
     {
       "age_hours": 0.34,
@@ -21929,12 +21938,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:50:30Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T19:02:17Z",
       "robot": "radar",
@@ -23212,6 +23215,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0034 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:35:28Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0034 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0034"
     }
   ]
