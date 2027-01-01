@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T17:13:35Z",
+  "generated_at": "2027-01-01T17:20:00Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · NR-20270101-0030 blocked: بدون سبب مكتوب · 28 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · NR-20270101-0030 blocked: بدون سبب مكتوب · 29 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T18:13:53+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html",
-    "request_id": "NR-20270101-0023",
-    "title": "13 قتيلًا في غزة في أول أيام 2027… وليبرمان يمهّل «مجلس السلام» حتى أبريل"
+    "published_at": "2027-01-01T19:19:22+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html",
+    "request_id": "NR-20270101-0025",
+    "title": "تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واشنطن وطهران"
   },
   "images_ours": 30,
-  "published_total": 58,
+  "published_total": 59,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 6,
-    "done": 57,
+    "blocked": 5,
+    "done": 58,
     "failed": 1,
     "dropped_insufficient_sources": 45,
     "needs_review": 0
@@ -1541,11 +1541,11 @@
     },
     {
       "request_id": "NR-20270101-0025",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واشنطن وطهران",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null

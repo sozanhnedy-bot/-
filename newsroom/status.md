@@ -1,15 +1,15 @@
-آخر نشر: 2027-01-01T18:13+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html
-تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 30 من 58 خبر منشور
+آخر نشر: 2027-01-01T19:19+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html
+تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 30 من 59 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T17:13:35Z
+آخر تحديث: 2027-01-01T17:20:00Z
 
-queued: 0 · running: 0 · blocked: 6 · done: 57 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 5 · done: 58 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 111 · منشورة: 58
+إجمالي الشغلانات: 111 · منشورة: 59
 
 ## الشغلانات
 
@@ -39,7 +39,7 @@ queued: 0 · running: 0 · blocked: 6 · done: 57 · failed: 1 · dropped_insuff
 | NR-20270101-0022 | done | done | — | استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html | — | — |
 | NR-20270101-0023 | done | done | — | 13 قتيلًا في غزة في أول أيام 2027… وليبرمان يمهّل «مجلس السلام» حتى أب | https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html | — | — |
 | NR-20270101-0024 | blocked | publisher | — | ترمب يدرس استئناف الضربات على إيران… وطهران تلوّح بردّ «عابر للمنطقة» | — | — | — |
-| NR-20270101-0025 | blocked | publisher | — | تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واش | — | — | — |
+| NR-20270101-0025 | done | done | — | تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واش | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html | — | — |
 | NR-20270101-0026 | closed_quality_gate | done | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «س |
 | NR-20270101-0027 | blocked | publisher | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | — | — | — |
 | NR-20270101-0028 | blocked | publisher | — | انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65 | — | — | — |
@@ -48,9 +48,9 @@ queued: 0 · running: 0 · blocked: 6 · done: 57 · failed: 1 · dropped_insuff
 
 ## محتاج مراجعة
 
-- NR-20270101-0025 blocked: بدون سبب مكتوب
+- NR-20270101-0024 blocked: بدون سبب مكتوب
 - NR-20270101-0027 blocked: بدون سبب مكتوب
 - NR-20270101-0028 blocked: بدون سبب مكتوب
 - NR-20270101-0029 blocked: بدون سبب مكتوب
 - NR-20270101-0030 blocked: بدون سبب مكتوب
-- 28 خبر منشور بغير صورة من إنتاجنا.
+- 29 خبر منشور بغير صورة من إنتاجنا.
