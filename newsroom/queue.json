@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:01:39Z",
+  "updated_at": "2027-01-01T22:14:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22574,6 +22574,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:14:01Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -22582,7 +22588,7 @@
       "publication": null,
       "request_id": "NR-20270101-0043",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22607,9 +22613,9 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:12:00Z",
+      "updated_at": "2027-01-01T22:14:01Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:12:00Z",
+      "started_at": "2027-01-01T22:14:01Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -22841,13 +22847,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:36:04Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0031 في 6 ثانية (كود 0).",
-      "request_id": "NR-20270101-0031"
-    },
     {
       "at": "2027-01-01T21:36:08Z",
       "robot": "coordinator",
@@ -24127,6 +24126,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T22:14:01Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0043"
     }
   ]
 }
