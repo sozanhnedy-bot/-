@@ -1784,6 +1784,7 @@ public final class EditorActivity extends Activity {
         } else if ("صوتيات".equals(section)) {
             libraryBody.setText("التعليق الصوتي والموسيقى من ملفات الهاتف، ونفس المسار اللي في الاستوديو.");
             addPickRow("اختار التعليق الصوتي", () -> pickAudio(1), narrationUri == null ? "مفيش تعليق" : "التعليق متحدد");
+            addPickRow("صوت الرد", this::chooseCallVoice, VoiceChoice.chosen(this));
             final Button muteNarration = addPickRow("كتم التعليق الصوتي", () -> {
             }, narrationUri == null && savedNarration == null ? "مفيش تعليق"
                     : (savedNarration != null ? "التعليق مقفول" : "التعليق شغال"));
@@ -2169,6 +2170,47 @@ public final class EditorActivity extends Activity {
         android.util.Log.i("WorldNewsEditor", "voice call: ended — " + why);
     }
 
+    /** The voices he can pick: the list shows them, and the choice is saved for the next call. */
+    private void chooseCallVoice() {
+        String current = VoiceChoice.chosen(this);
+        int checked = 0;
+        for (int i = 0; i < VoiceChoice.VOICES.length; i++) {
+            if (VoiceChoice.VOICES[i].equals(current)) checked = i;
+        }
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("صوت الرد")
+                .setSingleChoiceItems(VoiceChoice.LABELS, checked, (dialog, which) -> {
+                    int index = Math.max(0, Math.min(which, VoiceChoice.VOICES.length - 1));
+                    String voice = VoiceChoice.VOICES[index];
+                    VoiceChoice.choose(this, voice);
+                    android.util.Log.i("WorldNewsEditor", "voice picker: chosen=" + voice);
+                    dialog.dismiss();
+                    chatAppend("صوت الرد بقى: " + voice);
+                    previewVoice(voice);
+                })
+                .setNegativeButton("إلغاء", null)
+                .show();
+    }
+
+    /** One line in the chosen voice, through the same read a call uses. */
+    private void previewVoice(String voice) {
+        Thread worker = new Thread(() -> {
+            long started = System.currentTimeMillis();
+            try {
+                String path = GeminiSpeech.generateConversationalBlocking(getApplicationContext(),
+                        VoiceChoice.SAMPLE_SENTENCE, voice);
+                android.util.Log.i("WorldNewsEditor", "voice picker: preview ready voice=" + voice
+                        + " ms=" + (System.currentTimeMillis() - started) + " file=" + path);
+            } catch (Throwable error) {
+                android.util.Log.i("WorldNewsEditor", "voice picker: preview failed voice=" + voice
+                        + " " + error.getClass().getSimpleName()
+                        + (error.getMessage() == null ? "" : (": " + error.getMessage())));
+            }
+        }, "voice-preview");
+        worker.setDaemon(true);
+        worker.start();
+    }
+
     /** After an answer, the call says it and listens again - once it has finished saying it. */
     private void continueVoiceCall() {
         if (!callActive) return;
@@ -2201,7 +2243,9 @@ public final class EditorActivity extends Activity {
             String path = null;
             String failure = "";
             try {
-                path = GeminiSpeech.generateNarrationBlocking(getApplicationContext(), spoken);
+                // The voice he picked, read as a person talking rather than as a newsreader.
+                path = GeminiSpeech.generateConversationalBlocking(getApplicationContext(), spoken,
+                        VoiceChoice.chosen(this));
             } catch (Throwable error) {
                 failure = error.getClass().getSimpleName();
                 android.util.Log.i("WorldNewsEditor", "voice call: gemini tts failed - " + failure
