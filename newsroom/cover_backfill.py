@@ -20,15 +20,28 @@ MAX_PER_RUN = 3
 
 
 def pending_ids(queue: dict, limit: int = MAX_PER_RUN) -> list[str]:
-    """معرّفات البوستات اللي مستنية غلاف، الأقدم طلبًا الأول."""
+    """معرّفات البوستات اللي مستنية غلاف، الأقدم طلبًا الأول.
+
+    البنود اللي نزلت قبل ما الميزة تتولد (زي 0044) مالهاش علامة `cover_backfill`،
+    فبنعامل المنشور بلا صورة كأنه مستحق — وإلا البوست يفضل عريان للأبد.
+    """
     rows: list[tuple[str, str]] = []
     for item in queue.get("items") or []:
         flag = item.get("cover_backfill") or {}
-        if str(flag.get("status") or "") != "pending":
+        status = str(flag.get("status") or "")
+        publication = item.get("publication") or {}
+        post_id = str(flag.get("post_id") or publication.get("id") or "").strip()
+        if not post_id:
             continue
-        post_id = str(flag.get("post_id") or "").strip()
-        if post_id:
+        if status == "pending":
             rows.append((str(flag.get("queued_at") or ""), post_id))
+            continue
+        if status:
+            continue
+        if (str(publication.get("url") or "").strip()
+                and not str(publication.get("image_url") or "").strip()
+                and str(item.get("state") or "") == common.STATE_DONE):
+            rows.append((str(publication.get("published_at") or ""), post_id))
     rows.sort()
     return [post_id for _, post_id in rows[:limit]]
 
