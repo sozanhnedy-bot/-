@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T16:59:39Z",
+  "generated_at": "2027-01-01T17:10:54Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · 28 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · NR-20270101-0030 blocked: بدون سبب مكتوب · 28 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T18:13:53+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 5,
+    "blocked": 6,
     "done": 57,
     "failed": 1,
     "dropped_insufficient_sources": 45,
@@ -1596,9 +1596,9 @@
     },
     {
       "request_id": "NR-20270101-0030",
-      "state": "queued",
-      "stage": "writer",
-      "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "بريطانيا تمنع بيع التبغ مدى الحياة لمواليد 2009 وما بعده… أول دولة في أوروبا",
       "trend": null,
       "url": null,
       "image_ours": false,

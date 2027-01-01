@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T18:13+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 58 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T16:59:39Z
+آخر تحديث: 2027-01-01T17:10:54Z
 
-queued: 1 · running: 0 · blocked: 5 · done: 57 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 6 · done: 57 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 111 · منشورة: 58
@@ -44,13 +44,13 @@ queued: 1 · running: 0 · blocked: 5 · done: 57 · failed: 1 · dropped_insuff
 | NR-20270101-0027 | blocked | publisher | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | — | — | — |
 | NR-20270101-0028 | blocked | publisher | — | انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65 | — | — | — |
 | NR-20270101-0029 | blocked | publisher | — | 15 قتيلًا في غزة في يوم واحد… والحصيلة منذ 2023 تبلغ 75 ألفًا | — | — | — |
-| NR-20270101-0030 | queued | writer | — | ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل | — | — | — |
+| NR-20270101-0030 | blocked | publisher | — | بريطانيا تمنع بيع التبغ مدى الحياة لمواليد 2009 وما بعده… أول دولة في  | — | — | — |
 
 ## محتاج مراجعة
 
-- NR-20270101-0024 blocked: بدون سبب مكتوب
 - NR-20270101-0025 blocked: بدون سبب مكتوب
 - NR-20270101-0027 blocked: بدون سبب مكتوب
 - NR-20270101-0028 blocked: بدون سبب مكتوب
 - NR-20270101-0029 blocked: بدون سبب مكتوب
+- NR-20270101-0030 blocked: بدون سبب مكتوب
 - 28 خبر منشور بغير صورة من إنتاجنا.
