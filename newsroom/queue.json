@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:49:49Z",
+  "updated_at": "2027-01-01T01:49:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15568,9 +15568,9 @@
         },
         {
           "at": "2027-01-01T01:49:49Z",
+          "reason_ar": "استنى 5 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 5 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "image": null,
@@ -16229,12 +16229,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «عيد رأس السنة» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T00:56:44Z",
       "robot": "radar",
@@ -17465,6 +17459,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20261231-0026 (المرحلة publisher).",
+      "request_id": "NR-20261231-0026"
+    },
+    {
+      "at": "2027-01-01T01:49:52Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20261231-0026 في 3 ثانية (كود 0).",
       "request_id": "NR-20261231-0026"
     }
   ]
