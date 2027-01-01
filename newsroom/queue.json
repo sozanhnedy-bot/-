@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:32:56Z",
+  "updated_at": "2027-01-01T07:32:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16733,6 +16733,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 185 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T07:32:58Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -16741,7 +16747,7 @@
       "publication": null,
       "request_id": "NR-20270101-0011",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16778,8 +16784,8 @@
         ],
         "title": "ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة"
       },
-      "updated_at": "2027-01-01T04:00:16Z",
-      "started_at": "2027-01-01T04:00:09Z",
+      "updated_at": "2027-01-01T07:32:58Z",
+      "started_at": "2027-01-01T07:32:58Z",
       "gates": {
         "other": 1
       },
@@ -17092,12 +17098,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «starry» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T02:08:09Z",
       "robot": "radar",
@@ -18344,6 +18344,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0010 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0010"
+    },
+    {
+      "at": "2027-01-01T07:32:58Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0011 (المرحلة publisher).",
+      "request_id": "NR-20270101-0011"
     }
   ]
 }
