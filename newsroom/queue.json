@@ -15782,13 +15782,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T21:59:12Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20261231-0011 (المرحلة editor).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
       "at": "2026-12-31T21:59:15Z",
       "robot": "editor",
       "status": "spelling_unknown",
@@ -17030,6 +17023,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-01T01:09:55Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
