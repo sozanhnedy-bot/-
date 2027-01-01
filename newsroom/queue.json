@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:14:21Z",
+  "updated_at": "2027-01-01T22:14:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32,7 +32,7 @@
       "www.alquds.co.uk": 18,
       "www.youm7.com": 1
     },
-    "idle_chain": 1
+    "idle_chain": 0
   },
   "items": [
     {
@@ -22922,13 +22922,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T21:37:51Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0036"
-    },
-    {
       "at": "2027-01-01T21:37:58Z",
       "robot": "writer",
       "status": "digits",
@@ -24209,6 +24202,12 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270101-0045 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:14:25Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
