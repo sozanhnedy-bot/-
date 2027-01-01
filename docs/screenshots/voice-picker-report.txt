@@ -1,1 +1,19 @@
-the picker probe produced no report
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 5630
+WaitTime: 5825
+Complete
+/sdcard/row.png: 1 file pulled, 0 skipped. 27.1 MB/s (100648 bytes in 0.004s)
+/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.9 MB/s (4156 bytes in 0.004s)
+text=""
+text="Close app"
+text="Pixel Launcher isn't responding"
+text="Wait"
+picker row bounds: not found
+::error::the voice row was not found on the sheet
+ok: docs/screenshots/voice-picker-row.png 100648 bytes
+::error::missing docs/screenshots/voice-picker-list.png
