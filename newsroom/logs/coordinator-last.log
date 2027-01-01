@@ -1,19 +1,52 @@
-[coordinator] الجولة دي اتحجزت بعد 300 ثانية (طلب من الجولة اللي قبلها)
-Traceback (most recent call last):
-  File "/home/runner/work/-/-/newsroom/coordinator.py", line 843, in run_guarded
-    return main()
-           ^^^^^^
-  File "/home/runner/work/-/-/newsroom/coordinator.py", line 674, in main
-    final = run_pass(queue, max(1, args.max_steps))
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/-/-/newsroom/coordinator.py", line 345, in run_pass
-    drop_unimportant(queue)
-  File "/home/runner/work/-/-/newsroom/coordinator.py", line 324, in drop_unimportant
-    if item.get("stage") not in (common.STAGE_RADAR, common.STAGE_WRITER):
-                                 ^^^^^^^^^^^^^^^^^^
-AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'?
-[coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
-[main 1ac460b] newsroom: جولة واقعة باستثناء
+[coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
+[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار
+[radar] المصري اليوم: خلاصة مش XML صالح
+[radar] RT عربية: HTTPError
+[radar] خلاصات: 12 · مرشّح: 546
+[radar] ترندات: 18
+[radar] شيلنا 1 مصدر مش مقروء (محجوب أو فاضي): سعر الفراخ البيضاء اليوم
+[radar] مش مهم: الحرس الوطني
+[radar] ترند بلا حدث: بدر حامد
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): فيلم
+[radar] مش مهم: انستجرام
+[radar] ترند ترفيهي/تهاني: مسلسل عالم افتراضي 10
+[radar] ترند ترفيهي/تهاني: عيد رأس السنة
+[radar] ترند بلا حدث: new year's day
+[radar] ترند بلا حدث: وزير التعليم
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): اليوم
+[radar] أولوية المصادر: «العد التنازلي» عندها 3 مصادر مقروءة، و«سعر الفراخ البيضاء اليوم» عندها 2 — الترتيب مش هو اللي اختار.
+[main cfdcdda] newsroom: رادار أضاف الطلب NR-20270101-0004
+ 1 file changed, 135 insertions(+), 82 deletions(-)
+Unstaged changes after reset:
+D	.github/workflows/apply-covers.yml
+M	_stage/agent-articles.json
+D	_stage/cover-images.json
+M	newsroom/data/agent-written.json
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+[main 4dbefd1] newsroom: رادار أضاف الطلب NR-20270101-0004
+ 1 file changed, 135 insertions(+), 82 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   8c207dc..4dbefd1  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: رادار أضاف الطلب NR-20270101-0004
+{"request_id": "NR-20270101-0004", "title": "العد التنازلي", "mode": "trend", "trend": "العد التنازلي", "rank": 9, "sources": ["سكاي نيوز عربية", "DW.com", "CNN Arabic"]}
+[chain] دفع newsroom-publisher.yml فشل: HTTPError
+[chain] radar → publisher (newsroom-publisher.yml): مش ممكن
+[main a401301] newsroom: الرادار حدّث الطابور
  1 file changed, 7 insertions(+), 7 deletions(-)
+Unstaged changes after reset:
+D	.github/workflows/apply-covers.yml
+M	_stage/agent-articles.json
+D	_stage/cover-images.json
+M	newsroom/data/agent-written.json
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+[main 7a4dc62] newsroom: الرادار حدّث الطابور
+ 1 file changed, 30 insertions(+), 30 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   4dbefd1..7a4dc62  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: الرادار حدّث الطابور
+[main 76092c2] newsroom: بدء publisher على NR-20270101-0002
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD

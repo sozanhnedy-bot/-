@@ -15954,12 +15954,6 @@
     {
       "at": "2026-12-31T22:04:39Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «وصول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2026-12-31T22:04:39Z",
-      "robot": "radar",
       "status": "not_news",
       "reason_ar": "ترند «عيد رأس السنة» ترفيهي أو تهاني — اتخطى قبل المصادر."
     },
@@ -17193,6 +17187,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0004 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0004"
+    },
+    {
+      "at": "2027-01-01T01:37:57Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: 4dbefd1..7a4dc62  HEAD -> main · [git] pushed after merge (attempt 1): newsroom: الرادار حدّث الطابور · [main 76092c2] newsroom: بدء publisher على NR-20270101-0002 · 1 file changed, 17 insertions(+), 10 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
