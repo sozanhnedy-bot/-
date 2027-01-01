@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:48:47Z",
+  "updated_at": "2027-01-01T23:49:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22549,12 +22549,12 @@
       },
       "attempts": {},
       "blog_check": {
-        "checked_at": "2027-01-01T23:48:47Z",
+        "checked_at": "2027-01-01T23:06:13Z",
+        "matched": false,
+        "matched_url": null,
         "ok": true,
         "posts_read": 100,
-        "seconds": 0.34,
-        "matched": true,
-        "matched_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html"
+        "seconds": 0.33
       },
       "category": "صراع",
       "claim": null,
@@ -22742,16 +22742,10 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T23:48:46Z",
+          "at": "2027-01-01T23:49:30Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
-        },
-        {
-          "at": "2027-01-01T23:48:47Z",
-          "robot": "publisher",
-          "state": "done",
-          "reason_ar": "البوست كان منشور على المدونة بالفعل: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html — اتسجّل done بدون نشر تاني."
+          "state": "running"
         }
       ],
       "fact_sheet": {
@@ -22816,14 +22810,14 @@
         "caption": "صورة تعبيرية — تصميم غرفة الأخبار",
         "credit": "صورة تعبيرية — تصميم غرفة الأخبار",
         "gate": {
-          "ok": true,
-          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "checked_at": "2027-01-01T23:06:12Z",
           "checks": {
             "local_fallback": true
           },
-          "checked_at": "2027-01-01T23:48:47Z",
-          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
-          "script": "scripts/media_gate2.py"
+          "ok": true,
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "script": "scripts/media_gate2.py",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png"
         },
         "generated_at": "2027-01-01T22:58:20Z",
         "height": 926,
@@ -22833,25 +22827,24 @@
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
         "width": 1672
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور.",
+      "next_attempt_at": "2027-01-01T23:39:18Z",
       "publication": {
+        "age_hours": 4.74,
         "id": "6179670528966397397",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
+        "image_verified": false,
         "labels": [
           "عرب"
         ],
         "published_at": "2027-01-02T01:06:13+02:00",
-        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
-        "image_verified": false,
-        "found_on_blog": true,
-        "age_hours": 5.45
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html"
       },
       "rejection": null,
       "request_id": "NR-20270101-0043",
-      "stage": "done",
-      "started_at": "2027-01-01T23:48:46Z",
-      "state": "done",
+      "stage": "publisher",
+      "started_at": "2027-01-01T23:49:30Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22876,7 +22869,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T23:48:47Z",
+      "updated_at": "2027-01-01T23:49:30Z",
       "written_by": "agent"
     },
     {
@@ -25260,10 +25253,10 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-01T23:48:47Z",
+      "at": "2027-01-01T23:49:30Z",
       "robot": "publisher",
-      "status": "done",
-      "reason_ar": "NR-20270101-0043 كان منشور بالفعل على المدونة، اتسجّل done.",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
       "request_id": "NR-20270101-0043"
     }
   ]
