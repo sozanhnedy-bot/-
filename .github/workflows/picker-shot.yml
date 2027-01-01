@@ -147,7 +147,9 @@ jobs:
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: |
             bash .github/scripts/picker_shot_probe.sh; picker=$?
-            bash .github/scripts/chat_image_probe.sh; picture=$?
+            # Never allowed to fail the step: the runner runs this block with set -e, so a probe
+            # that only records what it saw has to swallow its own exit code.
+            bash .github/scripts/chat_image_probe.sh && picture=0 || picture=$?
             echo "picker=$picker picture=$picture"
             # The picture probe needs the drawer's free quota, which a runner's shared address does
             # not have. It records what it saw and never decides whether the build ships.
