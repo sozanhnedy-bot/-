@@ -4,18 +4,17 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T01:28:20Z
+آخر تحديث: 2027-01-01T01:45:12Z
 
-queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insufficient_sources: 37 · needs_review: 0
-اترمى لنقص مصادر: 37
+queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insufficient_sources: 38 · needs_review: 0
+اترمى لنقص مصادر: 38
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 85 · منشورة: 44
+إجمالي الشغلانات: 86 · منشورة: 44
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261231-0001 | done | done | aston villa vs liverpool f.c. standings (#2) | ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذه | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html | — | — |
 | NR-20261231-0002 | dropped_insufficient_sources | done | برج العقرب 2027 (#6) | توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html | — | قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة. |
 | NR-20261231-0003 | dropped_insufficient_sources | done | عمرو سعد (#10) | عمرو سعد | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ع |
 | NR-20261231-0004 | dropped_insufficient_sources | done | قرارات مجلس الوزراء اليوم (#2) | قرارات مجلس الوزراء اليوم | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
@@ -44,7 +43,8 @@ queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insuff
 | NR-20270101-0001 | dropped_insufficient_sources | done | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | مكرر: نفس خبر «ترامب لم يحسم قراره بشأن ضرب إيران» اتنشر على المدونة ا |
 | NR-20270101-0002 | blocked | publisher | — | واشنطن ترفع رسوم السيارات الكندية من 25% إلى 35%… والزيادة تطال المكون | — | — | — |
 | NR-20270101-0003 | blocked | publisher | — | أمير قطر يبحث مع ترامب خفض التصعيد… ويشدّد على تجنيب شعوب المنطقة تداع | — | — | — |
-| NR-20270101-0004 | blocked | writer | العد التنازلي (#9) | العد التنازلي | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0004 | dropped_insufficient_sources | done | العد التنازلي (#9) | العد التنازلي | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
+| NR-20270101-0005 | blocked | writer | سعر الفراخ البيضاء اليوم (#1) | سعر الفراخ البيضاء اليوم | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
@@ -52,7 +52,7 @@ queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insuff
 - NR-20261231-0026 blocked: بدون سبب مكتوب
 - NR-20270101-0002 blocked: بدون سبب مكتوب
 - NR-20270101-0003 blocked: بدون سبب مكتوب
-- NR-20270101-0004 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270101-0005 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 14 خبر منشور بغير صورة من إنتاجنا.
 - جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
 - جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
