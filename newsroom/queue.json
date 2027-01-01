@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:02:43Z",
+  "updated_at": "2027-01-01T19:02:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20263,15 +20263,15 @@
         },
         {
           "at": "2027-01-01T19:02:40Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T19:02:43Z",
+          "reason_ar": "استنى 18 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 18 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "image": null,
@@ -21109,12 +21109,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:31Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ديربي كاونتي» رياضة عادية — مش خبر مهم."
-    },
     {
       "at": "2027-01-01T17:41:31Z",
       "robot": "radar",
@@ -22357,6 +22351,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
+      "request_id": "NR-20270101-0029"
+    },
+    {
+      "at": "2027-01-01T19:02:45Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0029 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0029"
     }
   ]
