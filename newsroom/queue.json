@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:10:49Z",
+  "updated_at": "2027-01-01T15:10:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18643,6 +18643,12 @@
           "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T15:10:51Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18759,8 +18765,8 @@
       },
       "request_id": "NR-20270101-0023",
       "stage": "publisher",
-      "started_at": "2027-01-01T14:57:08Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T15:10:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18791,7 +18797,7 @@
         ],
         "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\""
       },
-      "updated_at": "2027-01-01T14:57:08Z",
+      "updated_at": "2027-01-01T15:10:51Z",
       "written_by": "agent"
     },
     {
@@ -19971,13 +19977,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T12:43:39Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0025"
-    },
     {
       "at": "2027-01-01T12:43:43Z",
       "robot": "writer",
@@ -21274,6 +21273,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0019 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T15:10:51Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0023 (المرحلة publisher).",
+      "request_id": "NR-20270101-0023"
     }
   ]
 }
