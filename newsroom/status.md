@@ -1,15 +1,15 @@
-آخر نشر: 2027-01-01T19:19+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0
-صور من إنتاجنا: 30 من 59 خبر منشور
+آخر نشر: 2027-01-01T19:49+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0
+صور من إنتاجنا: 30 من 60 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T17:46:47Z
+آخر تحديث: 2027-01-01T17:49:43Z
 
-queued: 2 · running: 0 · blocked: 5 · done: 58 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 2 · running: 0 · blocked: 4 · done: 59 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 115 · منشورة: 59
+إجمالي الشغلانات: 115 · منشورة: 60
 
 ## الشغلانات
 
@@ -34,7 +34,7 @@ queued: 2 · running: 0 · blocked: 5 · done: 58 · failed: 1 · dropped_insuff
 | NR-20270101-0021 | closed_quality_gate | done | — | سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة | — | — | أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين  |
 | NR-20270101-0022 | done | done | — | استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html | — | — |
 | NR-20270101-0023 | done | done | — | 13 قتيلًا في غزة في أول أيام 2027… وليبرمان يمهّل «مجلس السلام» حتى أب | https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html | — | — |
-| NR-20270101-0024 | blocked | publisher | — | ترمب يدرس استئناف الضربات على إيران… وطهران تلوّح بردّ «عابر للمنطقة» | — | — | — |
+| NR-20270101-0024 | done | done | — | ترمب يدرس استئناف الضربات على إيران… وطهران تلوّح بردّ «عابر للمنطقة» | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_535.html | — | — |
 | NR-20270101-0025 | done | done | — | تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واش | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html | — | — |
 | NR-20270101-0026 | closed_quality_gate | done | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «س |
 | NR-20270101-0027 | blocked | publisher | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | — | — | — |
@@ -48,9 +48,9 @@ queued: 2 · running: 0 · blocked: 5 · done: 58 · failed: 1 · dropped_insuff
 
 ## محتاج مراجعة
 
-- NR-20270101-0024 blocked: بدون سبب مكتوب
+- NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20270101-0027 blocked: بدون سبب مكتوب
 - NR-20270101-0028 blocked: بدون سبب مكتوب
 - NR-20270101-0029 blocked: بدون سبب مكتوب
 - NR-20270101-0030 blocked: بدون سبب مكتوب
-- 29 خبر منشور بغير صورة من إنتاجنا.
+- 30 خبر منشور بغير صورة من إنتاجنا.
