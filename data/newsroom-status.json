@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:11:25Z",
+  "generated_at": "2027-01-01T14:22:52Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · 26 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 4,
     "done": 55,
@@ -22,24 +22,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261227-0006",
-      "state": "done",
-      "stage": "done",
-      "title": "سائق مصري يخطف قلوب السائحين.. «بوكيه اليوسفي» يتصدر السوشيال ميديا",
-      "trend": {
-        "title": "يوسفي",
-        "rank": 2,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "500+",
-        "appeared_at": "2026-12-27T10:50:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_972.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0007",
       "state": "done",
@@ -1618,6 +1600,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «BBC News» (تشابه 45%) بعد 3 جولات تصحيح: «وقد صرح النائب نذير أحمد خان لقناة إن دي تي في أن «القرية طُمرت بأكملها تحت انهي». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+    },
+    {
+      "request_id": "NR-20270101-0029",
+      "state": "queued",
+      "stage": "writer",
+      "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
