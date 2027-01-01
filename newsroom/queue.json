@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:24:58Z",
+  "updated_at": "2027-01-01T16:25:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 18
     },
-    "idle_chain": 2
+    "idle_chain": 3
   },
   "items": [
     {
@@ -20169,13 +20169,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:55:59Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0026 (المرحلة writer).",
-      "request_id": "NR-20270101-0026"
-    },
-    {
       "at": "2027-01-01T12:56:08Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -21458,6 +21451,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في جولة الانتظار في 7 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T16:25:00Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
