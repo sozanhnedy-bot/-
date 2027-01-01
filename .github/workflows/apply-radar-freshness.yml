@@ -18,8 +18,8 @@ jobs:
 
       - name: apply patch
         run: |
-          git apply --check _stage/radar-freshness.patch
-          git apply _stage/radar-freshness.patch
+          git apply --check _stage/radar-freshness-categories.patch
+          git apply _stage/radar-freshness-categories.patch
           python -m py_compile newsroom/common.py newsroom/handoff.py newsroom/publisher.py newsroom/radar.py
           echo "patch applied"
 
@@ -97,7 +97,7 @@ jobs:
               return base64.b64decode(json.load(urllib.request.urlopen(req))["content"]).decode("utf-8")
           common = raw("newsroom/common.py")
           radar = raw("newsroom/radar.py")
-          ok = "def item_age_hours" in common and "MAX_AGE_HOURS" in radar
+          ok = "def item_age_hours" in common and "MAX_AGE_HOURS" in radar and "def classify_category" in common
           print("verified:", ok, "| common has item_age_hours:", "def item_age_hours" in common, "| radar MAX_AGE_HOURS:", "MAX_AGE_HOURS" in radar)
           if not ok:
               raise SystemExit(1)
