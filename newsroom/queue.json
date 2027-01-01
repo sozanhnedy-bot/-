@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:16:24Z",
+  "updated_at": "2027-01-01T01:27:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15862,90 +15862,70 @@
       },
       "updated_at": "2027-01-01T00:57:39Z",
       "written_by": "agent"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2027-01-01T01:27:53Z",
+      "events": [
+        {
+          "at": "2027-01-01T01:27:53Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «العد التنازلي» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T22:00:00Z) من 3 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20270101-0004",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2027-01-01T01:27:53Z",
+        "primary_source": "سكاي نيوز عربية",
+        "primary_url": "https://www.skynewsarabia.com/varieties/1914959-%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%AA%D9%88%D9%87%D8%AC-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7-%D8%A8%D9%82%D8%AF%D9%88%D9%85-%D8%B9%D8%A7%D9%85-2027",
+        "published_at": "2026-12-31T22:00:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2026-12-31T22:00:00Z",
+            "summary": "سماء الإمارات تتوهج احتفالا بقدوم عام 2027",
+            "url": "https://www.skynewsarabia.com/varieties/1914959-%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%AA%D9%88%D9%87%D8%AC-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7-%D8%A8%D9%82%D8%AF%D9%88%D9%85-%D8%B9%D8%A7%D9%85-2027"
+          },
+          {
+            "name": "DW.com",
+            "published_at": "2026-12-31T22:00:00Z",
+            "summary": "دبي ـ مئات الآلاف يشاهدون إطلاق الألعاب النارية والعروض المبهرة لرأس السنة",
+            "url": "https://www.dw.com/ar/%D8%AF%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%B9%D8%A7%D9%85-2027-%D8%A8%D8%B9%D8%B1%D9%88%D8%B6-%D9%85%D8%A8%D9%87%D8%B1%D8%A9-%D9%84%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8-%D8%A7%D9%84%D9%86%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%B3%D9%8A%D8%B1%D9%83-%D8%AF%D9%88-%D8%B3%D9%88%D9%84%D9%8A%D9%87/live-80324169"
+          },
+          {
+            "name": "CNN Arabic",
+            "published_at": "2026-12-31T22:00:00Z",
+            "summary": "مشاهد من احتفالات أبوظبي ودبي ورأس الخيمة بحلول العام الجديد 2027",
+            "url": "https://arabic.cnn.com/miscellaneous/video/2027/01/01/v207981-uae-celebrates-the-new-year-2027"
+          }
+        ],
+        "title": "العد التنازلي",
+        "trend": {
+          "appeared_at": "2026-12-31T22:00:00Z",
+          "geo": "EG",
+          "rank": 9,
+          "source": "google_trends_eg",
+          "title": "العد التنازلي",
+          "traffic": "200+"
+        }
+      },
+      "updated_at": "2027-01-01T01:27:53Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T22:01:18Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T22:01:20Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20261231-0011 على البلوجر.",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T22:01:25Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20261231-0011 في 6 ثانية (كود 0).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
-      "at": "2026-12-31T22:01:27Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0021 (المرحلة writer).",
-      "request_id": "NR-20261231-0021"
-    },
-    {
-      "at": "2026-12-31T22:01:36Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0021 في 7 ثانية (كود 1).",
-      "request_id": "NR-20261231-0021"
-    },
-    {
-      "at": "2026-12-31T22:01:40Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2026-12-31T22:01:43Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T22:03:03Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2026-12-31T22:04:17Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0022 (المرحلة writer).",
-      "request_id": "NR-20261231-0022"
-    },
-    {
-      "at": "2026-12-31T22:04:24Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20261231-0022"
-    },
-    {
-      "at": "2026-12-31T22:04:29Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20261231-0022"
-    },
-    {
-      "at": "2026-12-31T22:04:31Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0022 في 11 ثانية (كود 1).",
-      "request_id": "NR-20261231-0022"
-    },
     {
       "at": "2026-12-31T22:04:33Z",
       "robot": "radar",
@@ -17111,6 +17091,79 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:27:45Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «الحرس الوطني» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «بدر حامد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «فيلم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «انستجرام» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «مسلسل عالم افتراضي 10» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «عيد رأس السنة» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «new year's day» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «وزير التعليم» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "source_priority",
+      "reason_ar": "أولوية المصادر: «العد التنازلي» عندها 3 مصادر مقروءة، و«سعر الفراخ البيضاء اليوم» عندها 2 — الترتيب مش هو اللي اختار."
+    },
+    {
+      "at": "2027-01-01T01:27:53Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0004: الرادار طلب خبرًا من ترند «العد التنازلي» (ترتيب 9 في google_trends_eg، ظهر 2026-12-31T22:00:00Z) من 3 مصادر.",
+      "request_id": "NR-20270101-0004"
     }
   ]
 }
