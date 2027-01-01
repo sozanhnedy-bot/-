@@ -22922,13 +22922,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T21:37:58Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0036"
-    },
-    {
       "at": "2027-01-01T21:37:59Z",
       "robot": "writer",
       "status": "similarity_repair",
@@ -24208,6 +24201,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T22:14:28Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
