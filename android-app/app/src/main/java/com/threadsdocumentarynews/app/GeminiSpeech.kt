@@ -72,8 +72,13 @@ object GeminiSpeech {
                         .put("languageCode", language)
                         .put("voiceConfig", JSONObject()
                             .put("prebuiltVoiceConfig", JSONObject().put("voiceName", voiceName)))))
-            val key = BuildConfig.FIREBASE_API_KEY
-            if (key.isBlank()) throw IllegalStateException("مفتاح Firebase مش موجود في البناء.")
+            // The AI key, not the Firebase key: the Firebase key is refused on this endpoint
+            // (403 «Permission denied on the service»), the AI key answers with audio.
+            if (!SpeechBudget.take(context)) {
+                throw IllegalStateException("حد الصوت اليومي خلص؛ المكالمة هتتكلم بصوت الجهاز.")
+            }
+            val key = BuildConfig.AI_API_KEY
+            if (key.isBlank()) throw IllegalStateException("مفتاح AI مش موجود في البناء.")
             val connection = URL("https://generativelanguage.googleapis.com/v1beta/models/"
                     + MODEL_NAME + ":generateContent?key=" + key).openConnection() as HttpURLConnection
             connection.requestMethod = "POST"

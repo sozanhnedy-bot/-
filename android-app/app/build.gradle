@@ -72,6 +72,8 @@ android {
         buildConfigField 'String', 'FIREBASE_APP_ID', asBuildConfigString(firebaseValue('firebase.appId', 'FIREBASE_APP_ID'))
         buildConfigField 'String', 'FIREBASE_PROJECT_ID', asBuildConfigString(firebaseValue('firebase.projectId', 'FIREBASE_PROJECT_ID'))
         buildConfigField 'String', 'FIREBASE_DEBUG_TOKEN', asBuildConfigString(firebaseValue('firebase.debugToken', 'FIREBASE_DEBUG_TOKEN'))
+        // The speech model's key, read at build time from local.properties or the environment.
+        buildConfigField 'String', 'AI_API_KEY', asBuildConfigString(firebaseValue('ai.apiKey', 'AI_API_KEY'))
         resValue 'string', 'firebase_app_check_debug_token', firebaseValue('firebase.debugToken', 'FIREBASE_DEBUG_TOKEN')
         manifestPlaceholders = [
             firebaseAppCheckDebugToken: firebaseValue('firebase.debugToken', 'FIREBASE_DEBUG_TOKEN')
