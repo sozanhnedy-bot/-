@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:48:30Z",
+  "updated_at": "2027-01-01T01:49:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16116,16 +16116,22 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-01T01:49:34Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T02:48:25Z",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0007",
-      "stage": "writer",
+      "stage": "done",
       "started_at": "2027-01-01T01:48:16Z",
-      "state": "blocked",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16162,16 +16168,10 @@
         ],
         "title": "ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا"
       },
-      "updated_at": "2027-01-01T01:48:25Z"
+      "updated_at": "2027-01-01T01:49:34Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T23:57:33Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 46 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2026-12-31T23:57:36Z",
       "robot": "coordinator",
@@ -17400,6 +17400,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:49:34Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0007 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0007"
     }
   ]
 }
