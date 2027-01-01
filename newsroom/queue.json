@@ -16555,12 +16555,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:37:57Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: 4dbefd1..7a4dc62  HEAD -> main · [git] pushed after merge (attempt 1): newsroom: الرادار حدّث الطابور · [main 76092c2] newsroom: بدء publisher على NR-20270101-0002 · 1 file changed, 17 insertions(+), 10 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
       "at": "2027-01-01T01:44:48Z",
       "robot": "coordinator",
       "status": "not_important",
@@ -17791,6 +17785,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T02:45:39Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
