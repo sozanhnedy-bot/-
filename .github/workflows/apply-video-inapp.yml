@@ -9,6 +9,11 @@ name: Video in the app
 # that a network failure would read as a player failure.
 on:
   workflow_dispatch:
+    inputs:
+      video_id:
+        description: "A video id to try instead of the channel's newest (empty means the feed)"
+        required: false
+        default: ""
   push:
     branches: [skills-auto]
     paths:
@@ -144,26 +149,26 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: bash .github/scripts/video_player_probe.sh
+        env:
+          VIDEO_ID_OVERRIDE: ${{ github.event.inputs.video_id }}
 
       - name: Keep the shot and the report in the repo
         if: always()
         run: |
+          set -uo pipefail
           mkdir -p docs/screenshots
           [ -s docs/screenshots/video-player-report.txt ] || echo "the probe produced no report" > docs/screenshots/video-player-report.txt
           cp build.log docs/screenshots/video-build.log 2>/dev/null || true
           git config user.name voice-bot
           git config user.email voice-bot@users.noreply.github.com
-          git add docs/screenshots
+          # Only this run's own files are added. A reset of the whole docs folder used to push a
+          # stale copy over another run's fresh report, which is how a real failure could look stale
+          # and a real pass could disappear.
+          git add docs/screenshots/video-player-report.txt docs/screenshots/video-player.png docs/screenshots/video-build.log
           git commit -m "Record the in-app player" || exit 0
-          KEEP=$(mktemp -d)
-          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
           for attempt in 1 2 3; do
             git fetch origin skills-auto || true
-            git reset --hard origin/skills-auto || true
-            mkdir -p docs/screenshots
-            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
-            git add docs/screenshots
-            git commit -m "Record the in-app player" || exit 0
+            git pull --rebase origin skills-auto || true
             if git push; then exit 0; fi
             sleep 5
           done
