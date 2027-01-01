@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:50Z",
+  "updated_at": "2027-01-01T21:35:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21856,6 +21856,7 @@
         "illustrator": 1
       },
       "category": "صراع",
+      "cover_rounds": 1,
       "created_at": "2027-01-01T20:54:15Z",
       "events": [
         {
@@ -21884,52 +21885,56 @@
         },
         {
           "at": "2027-01-01T21:34:04Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T21:34:06Z",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-01T21:35:47Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T21:35:50Z",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (87 كيلوبايت، كادر 1200x675).",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "الرسّام جهّز صورة الغلاف (87 كيلوبايت، كادر 1200x675)."
+          "state": "queued"
         }
       ],
+      "gates": {
+        "other": 1
+      },
       "image": {
-        "path": "assets/news-images/commons-nr-20270101-0041.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270101-0041.jpg",
-        "prompt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
-        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
-        "width": 1200,
-        "height": 675,
+        "alt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
+        "artist": "TarnishedPath",
         "bytes": 89154,
         "caption": "صورة تعبيرية — صورة: TarnishedPath — CC BY-SA 4.0 — ويكيميديا كومنز",
         "credit": "صورة تعبيرية — صورة: TarnishedPath — CC BY-SA 4.0 — ويكيميديا كومنز",
-        "alt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
-        "rights": "commons",
+        "generated_at": "2027-01-01T21:35:50Z",
+        "has_burned_text": false,
+        "height": 675,
         "licence": "CC BY-SA 4.0",
-        "artist": "TarnishedPath",
-        "source_page": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_in_Yanqing.jpg",
+        "path": "assets/news-images/commons-nr-20270101-0041.jpg",
+        "prompt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
+        "rights": "commons",
         "source_image_url": null,
         "source_name": null,
-        "has_burned_text": false,
-        "generated_at": "2027-01-01T21:35:50Z"
+        "source_page": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_in_Yanqing.jpg",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270101-0041.jpg",
+        "width": 1200
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
+      "rejection": null,
       "request_id": "NR-20270101-0041",
       "stage": "editor",
       "started_at": "2027-01-01T21:35:49Z",
@@ -21959,12 +21964,7 @@
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
       "updated_at": "2027-01-01T21:35:50Z",
-      "written_by": "agent",
-      "cover_rounds": 1,
-      "gates": {
-        "other": 1
-      },
-      "rejection": null
+      "written_by": "agent"
     },
     {
       "request_id": "NR-20270101-0042",
@@ -22016,12 +22016,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23307,6 +23301,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0041 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:35:54Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0041 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0041"
     }
   ]
