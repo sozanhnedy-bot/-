@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:19:28Z",
+  "updated_at": "2027-01-01T22:19:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23125,6 +23125,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:19:30Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -23140,7 +23146,7 @@
       "publication": null,
       "request_id": "NR-20270101-0045",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23165,9 +23171,9 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:16:38Z",
+      "updated_at": "2027-01-01T22:19:30Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:16:38Z",
+      "started_at": "2027-01-01T22:19:30Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1,
@@ -23229,13 +23235,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:43:40Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (19 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:43:40Z",
       "robot": "writer",
@@ -24519,6 +24518,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0044 في 17 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:19:30Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0045 (المرحلة writer).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
