@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T01:54:48Z",
+  "generated_at": "2027-01-01T01:56:22Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0026 blocked: بدون سبب مكتوب · NR-20270101-0002 blocked: بدون سبب مكتوب · NR-20270101-0003 blocked: بدون سبب مكتوب · NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 14 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0002 blocked: بدون سبب مكتوب · NR-20270101-0003 blocked: بدون سبب مكتوب · NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 15 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T02:55:09+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html",
-    "request_id": "NR-20261231-0025",
-    "title": "دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط مسبقة"
+    "published_at": "2027-01-01T03:56:10+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html",
+    "request_id": "NR-20261231-0026",
+    "title": "المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إلى 30% للسكني"
   },
   "images_ours": 30,
-  "published_total": 44,
+  "published_total": 45,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 41,
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 4,
-    "done": 43,
+    "blocked": 3,
+    "done": 44,
     "failed": 1,
     "dropped_insufficient_sources": 41,
     "needs_review": 0
@@ -1415,8 +1415,8 @@
     },
     {
       "request_id": "NR-20261231-0026",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إلى 30% للسكني",
       "trend": {
         "appeared_at": "2026-12-31T23:00:00Z",
@@ -1426,7 +1426,7 @@
         "title": "اقرارات الضريبة العقارية",
         "traffic": "500+"
       },
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
