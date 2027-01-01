@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:20:48Z",
+  "updated_at": "2027-01-01T21:20:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21699,6 +21699,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T21:20:50Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -21707,7 +21713,7 @@
       "publication": null,
       "request_id": "NR-20270101-0041",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21732,8 +21738,9 @@
         ],
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
-      "updated_at": "2027-01-01T20:54:15Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T21:20:50Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T21:20:50Z"
     },
     {
       "request_id": "NR-20270101-0042",
@@ -21785,13 +21792,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:20:44Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0030 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0030"
-    },
     {
       "at": "2027-01-01T18:20:47Z",
       "robot": "publisher",
@@ -23071,6 +23071,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0036 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:20:50Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0041 (المرحلة publisher).",
+      "request_id": "NR-20270101-0041"
     }
   ]
 }
