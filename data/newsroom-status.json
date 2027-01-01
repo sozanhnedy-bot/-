@@ -1,64 +1,64 @@
 {
-  "generated_at": "2027-01-01T19:13:21Z",
+  "generated_at": "2027-01-01T19:22:15Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
-    "published_at": "2027-01-01T20:50:21+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html",
-    "request_id": "NR-20270101-0037",
-    "title": "السعودية تحدد احتياجاتها التمويلية لـ2027 بـ67.5 مليار دولار"
+    "published_at": "2027-01-01T21:21:34+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/40-65.html",
+    "request_id": "NR-20270101-0028",
+    "title": "انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65"
   },
   "images_ours": 30,
   "images_licensed": 4,
-  "images_none": 28,
+  "images_none": 29,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 62,
+  "published_total": 63,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 44,
   "waiting": [
     {
-      "request_id": "NR-20270101-0028",
-      "reason_ar": "مستني الفاصل بين البوستات (18 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:20:35Z"
-    },
-    {
       "request_id": "NR-20270101-0029",
-      "reason_ar": "مستني الفاصل بين البوستات (18 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:20:43Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:51:43Z"
     },
     {
       "request_id": "NR-20270101-0030",
-      "reason_ar": "مستني الفاصل بين البوستات (18 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:20:51Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:51:49Z"
     },
     {
       "request_id": "NR-20270101-0031",
-      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:19:58Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:51:54Z"
     },
     {
       "request_id": "NR-20270101-0034",
-      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:20:05Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:52:00Z"
     },
     {
       "request_id": "NR-20270101-0036",
-      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:20:13Z"
+      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:51:06Z"
+    },
+    {
+      "request_id": "NR-20270101-0038",
+      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:51:11Z"
     }
   ],
   "waiting_count": 6,
   "stuck_count": 0,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 6,
-    "done": 62,
+    "done": 63,
     "failed": 1,
     "dropped_insufficient_sources": 44,
     "needs_review": 0
@@ -1472,14 +1472,14 @@
     },
     {
       "request_id": "NR-20270101-0028",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/40-65.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (18 دقيقة)"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0029",
@@ -1490,7 +1490,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (18 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0030",
@@ -1501,7 +1501,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (18 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0031",
@@ -1519,7 +1519,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0032",
@@ -1566,7 +1566,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0035",
@@ -1588,7 +1588,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0037",
@@ -1603,14 +1603,14 @@
     },
     {
       "request_id": "NR-20270101-0038",
-      "state": "queued",
-      "stage": "writer",
-      "title": "بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "بريطانيا تسحب موظفي سفارتها من طهران وتحذّر رعاياها من الاعتقال",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
     }
   ]
 }
