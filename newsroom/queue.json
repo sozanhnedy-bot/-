@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:00:57Z",
+  "updated_at": "2027-01-01T04:01:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 4
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -16730,13 +16730,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:47:58Z",
-      "robot": "coordinator",
-      "status": "not_important",
-      "reason_ar": "NR-20270101-0006 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
-      "request_id": "NR-20270101-0006"
-    },
-    {
       "at": "2027-01-01T01:48:00Z",
       "robot": "radar",
       "status": "step_start",
@@ -17977,6 +17970,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0013 في 5 ثانية (كود 1).",
       "request_id": "NR-20270101-0013"
+    },
+    {
+      "at": "2027-01-01T04:01:01Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
