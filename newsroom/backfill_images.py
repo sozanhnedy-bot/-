@@ -109,12 +109,15 @@ def main() -> int:
     parser.add_argument("--with-covers", action="store_true",
                         help="يدّي غلاف للبوستات اللي بلا صورة")
     parser.add_argument("--image-urls", help="ملف فيه روابط صور محددة (مرحلة واحدة بس)")
+    parser.add_argument("--post-ids",
+                        help="معرّفات بوستات محددة بفاصلة — الباك-فيل بيمرّرها من الطابور")
     parser.add_argument("--batch-size", type=int, default=0,
                         help="أقصى عدد بوستات تتعدّل في التشغيل الواحد")
     parser.add_argument("--state", default="_stage/backfill-done.json",
                         help="ملف البوستات اللي اتعدّلت خلاص (مفيش تعديل مرتين)")
     args = parser.parse_args()
 
+    only_ids = {part.strip() for part in (args.post_ids or "").split(",") if part.strip()}
     only_urls: set[str] = set()
     if args.image_urls:
         only_urls = {line.strip() for line in Path(args.image_urls).read_text(
@@ -138,6 +141,8 @@ def main() -> int:
         post_id = str(post.get("id") or "")
         content = str(post.get("content") or "")
         title = str(post.get("title") or "")
+        if only_ids and post_id not in only_ids:
+            continue
         if post_id in done:
             skipped.append(post_id)
             continue

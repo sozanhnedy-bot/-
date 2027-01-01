@@ -351,6 +351,25 @@ def illustrator_gave_up(image: dict | None) -> bool:
     return "مفيش صورة حقيقية" in reason or "مطابقة كومنز" in reason
 
 
+def mark_cover_backfill(item: dict) -> None:
+    """بوست نزل بلا غلاف: يتسجّل في طابور الباك-فيل عشان الرسّام يغطيه بعد النشر.
+
+    ٢ يناير: الإصلاح خلّى الغلاف الناقص ما يوقفش النشر، فبقى لازم مسار تاني يرجع
+    للبوست بعد ما ينشر ويحط له غلاف — بدل ما يفضل بلا صورة على الموقع.
+    """
+    publication = item.get("publication") or {}
+    post_id = str(publication.get("id") or "").strip()
+    if not post_id:
+        return
+    item["cover_backfill"] = {
+        "status": "pending",
+        "post_id": post_id,
+        "post_url": str(publication.get("url") or ""),
+        "queued_at": common.iso(),
+        "attempts": 0,
+    }
+
+
 def cover_gate(queue: dict, item: dict, image: dict | None, has_cover: bool) -> None:
     """ممنوع النشر من غير غلاف حقيقي (قرار ١ يناير) — إلا لو مفيش صورة متاحة أصلًا.
 
@@ -862,6 +881,11 @@ def handler(queue: dict, item: dict | None) -> None:
     }
     if card:
         item["publication"]["cover_omitted"] = "title_card"
+    if not has_cover:
+        mark_cover_backfill(item)
+        common.log_run(queue, "publisher", "cover_backfill_queued",
+                       f"البوست نزل بلا غلاف — {item['request_id']} دخل طابور الباك-فيل.",
+                       item["request_id"])
     common.note_publish_age(item)
     common.save_queue(queue)
     if not card:
