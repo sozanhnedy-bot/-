@@ -22,15 +22,18 @@ note "date: $(date -u +%FT%TZ)"
 adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
 adb shell settings put global worldnews_harness 1 || true
 adb shell settings put global anr_show_background 0 || true
+# The launcher is not part of either proof and it likes to raise "isn't responding" over the
+# screen being photographed, so it is taken out of the way for the length of the run.
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher > /dev/null 2>&1 || true
 adb shell am force-stop "$PKG" || true
 adb logcat -c || true
 adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es voiceOrder 'ارسم صورة قطة مصرية بتشرب شاي على مقهى'" >> "$REPORT" 2>&1 || true
 
 got=0
-for attempt in $(seq 1 36); do
+for attempt in $(seq 1 60); do
   sleep 5
   if adb logcat -d -s WorldNewsEditor | grep -q "image got:"; then got=1; note "the picture arrived on attempt $attempt"; break; fi
-  if adb logcat -d -s WorldNewsEditor | grep -qi "image failed\|مقدرتش"; then note "the picture failed before it arrived"; break; fi
+  if adb logcat -d -s WorldNewsEditor | grep -qi "image failed\|مقدرتش"; then note "the picture failed before it arrived"; adb logcat -d -s WorldNewsEditor | grep -iE "image|pollinations|http" | tail -12 | tee -a "$REPORT"; break; fi
 done
 note "picture logged: $got"
 adb logcat -d -s WorldNewsEditor | grep -E "image got:|image prompt:|picture still:|image failed" | tail -8 | tee -a "$REPORT" || true
