@@ -16884,13 +16884,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:49:54Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0008 (المرحلة writer).",
-      "request_id": "NR-20270101-0008"
-    },
-    {
       "at": "2027-01-01T01:50:03Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -18128,6 +18121,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 17 دقيقة."
+    },
+    {
+      "at": "2027-01-01T04:42:06Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
