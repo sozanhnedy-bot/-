@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:11:22Z",
+  "updated_at": "2027-01-01T15:22:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20032,27 +20032,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:44:05Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0025 (المرحلة editor).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T12:44:07Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "16 كلمة مش في القاموس ولا في المصادر (مسموحة): التامة، للصعاب، تعقيب، نفذته، والنفوذ، رفضته",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T12:44:07Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0025 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
       "at": "2027-01-01T12:44:11Z",
       "robot": "coordinator",
       "status": "restart",
@@ -21332,6 +21311,24 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T15:22:52Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
+    },
+    {
+      "at": "2027-01-01T15:22:52Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "الطابور فيه 6 بنود صالحة والحد 6 — مفيش طلب جديد دلوقتي."
+    },
+    {
+      "at": "2027-01-01T15:22:52Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في جولة الانتظار في 0 ثانية (كود 0)."
     }
   ]
 }
