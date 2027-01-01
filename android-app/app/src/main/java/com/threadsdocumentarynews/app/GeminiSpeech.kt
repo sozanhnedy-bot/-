@@ -20,10 +20,36 @@ import java.nio.ByteOrder
 /** Gemini TTS with an optional, on-device Nabra fallback managed by LocalAiMedia. */
 object GeminiSpeech {
     const val MODEL_NAME = "gemini-3.1-flash-tts-preview"
+
+    /** The narration read: a documentary voice, the language the videos were approved in. */
+    private const val NARRATION_PROMPT =
+        "اقرأ النص العربي التالي كما هو دون إضافة أو حذف، بصوت وثائقي واضح وطبيعي: "
+
+    /** The call's read: Egyptian, contemporary, the pace of a friend on the phone. */
+    private const val CONVERSATIONAL_PROMPT =
+        "اتكلم مصري عادي زي صاحبك على التليفون: لهجة قاهرية عصرية، إيقاع طبيعي، " +
+            "من غير فصحى ومن غير نبرة مذيع الأخبار. اقرأ النص ده زي ما هو: "
     private const val SAMPLE_RATE = 24_000
 
     @OptIn(PublicPreviewAPI::class)
     suspend fun generateWav(context: Context, text: String, voiceName: String): String =
+        generateWav(context, text, voiceName, "ar-XA", NARRATION_PROMPT)
+
+    /**
+     * The same voice as a person talking rather than reading: Egyptian Arabic, everyday pace. The
+     * narration read keeps its documentary prompt, so a video does not start sounding like a call.
+     */
+    @JvmStatic
+    fun generateConversationalBlocking(context: Context, text: String, voiceName: String): String =
+        runBlocking { generateWav(context, text, voiceName, "ar-EG", CONVERSATIONAL_PROMPT) }
+
+    suspend fun generateWav(
+        context: Context,
+        text: String,
+        voiceName: String,
+        language: String,
+        prompt: String
+    ): String =
         withContext(Dispatchers.IO) {
             if (!FirebaseAiSetup.initialize(context.applicationContext)) {
                 throw IllegalStateException("Firebase غير مهيأ لهذا البناء؛ تعذر تشغيل صوت Gemini.")
@@ -32,11 +58,11 @@ object GeminiSpeech {
             if (safeText.isEmpty()) throw IllegalArgumentException("لا يوجد نص للراوي لإنشاء الصوت.")
             val generation = GenerationConfig.builder()
                 .setResponseModalities(listOf(ResponseModality.AUDIO))
-                .setSpeechConfig(SpeechConfig(Voice(voiceName), "ar-XA"))
+                .setSpeechConfig(SpeechConfig(Voice(voiceName), language))
                 .build()
             val model = Firebase.ai(backend = GenerativeBackend.googleAI())
                 .generativeModel(MODEL_NAME, generationConfig = generation)
-            val response = model.generateContent("اقرأ النص العربي التالي كما هو دون إضافة أو حذف، بصوت وثائقي واضح وطبيعي: $safeText")
+            val response = model.generateContent(prompt + safeText)
             val part = response.candidates
                 .asSequence()
                 .flatMap { it.content.parts.asSequence() }

@@ -36,6 +36,8 @@ public final class HarnessDoor extends ContentProvider {
     private static final String NARRATION_FILE = "harness-narration.txt";
     private static final String TINYASR_FILE = "tinyasr-test.txt";
     private static final String VOICE_TTS_FILE = "voice-tts-test.txt";
+    private static final String VOICE_GUARD_FILE = "voice-guard-test.txt";
+    private static final String VOICE_SAMPLES_FILE = "voice-samples.txt";
 
     private Handler handler;
     private EditorActivity screen;
@@ -112,6 +114,32 @@ public final class HarnessDoor extends ContentProvider {
                         android.util.Log.i("WorldNewsEditor", "harness model: " + name);
                         return;
                     }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // One sample per candidate voice: the picker is built from these, not from a list.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File flag = new File(external, VOICE_SAMPLES_FILE);
+                if (flag.isFile()) {
+                    flag.delete();
+                    target.harnessVoiceSamples();
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        // The three guards, run in order, so "it stopped answering itself" is a log line.
+        try {
+            File external = context.getExternalFilesDir(null);
+            if (external != null) {
+                File flag = new File(external, VOICE_GUARD_FILE);
+                if (flag.isFile()) {
+                    flag.delete();
+                    target.harnessVoiceGuard();
+                    return;
                 }
             }
         } catch (Throwable ignored) {

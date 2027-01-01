@@ -1997,6 +1997,13 @@ public final class EditorActivity extends Activity {
     private boolean callActive;
     private android.speech.tts.TextToSpeech callVoice;
     private android.media.MediaPlayer callPlayer;
+    /** True from the moment the call starts saying something until the audio finishes. */
+    private boolean callSpeaking;
+    /** The last sentence the app said out loud, so the same words coming back can be recognised. */
+    private String lastSpokenText = "";
+    private int echoHits;
+    /** A voice order waiting for his «أيوه» before anything runs. */
+    private String pendingVoiceOrder;
     private String lastAnswerText = "";
     private String callAnswerBefore = "";
     private int callTurnId;
@@ -2008,6 +2015,12 @@ public final class EditorActivity extends Activity {
      * a sentence he can act on and the field still usable - no silent stop, no fake "listening".
      */
     private void startVoiceOrder() {
+        if (callSpeaking) {
+            // Nothing listens while the app is talking: the microphone would hear the app itself,
+            // and the call would answer words he never said.
+            android.util.Log.i("WorldNewsEditor", "voice call: ignored listening while speaking");
+            return;
+        }
         if (voiceBusy) {
             return;
         }
@@ -2172,6 +2185,8 @@ public final class EditorActivity extends Activity {
             return;
         }
         final long started = System.currentTimeMillis();
+        callSpeaking = true;
+        lastSpokenText = spoken;
         android.util.Log.i("WorldNewsEditor", "voice call: speaking chars=" + spoken.length()
                 + " voice=" + NarrationVoice.VOICE);
         Thread worker = new Thread(() -> {
@@ -2248,10 +2263,122 @@ public final class EditorActivity extends Activity {
     }
 
     private void voiceDone(String who, long started) {
+        callSpeaking = false;
         android.util.Log.i("WorldNewsEditor", "voice call: spoken by " + who
                 + " ms=" + (System.currentTimeMillis() - started));
         if (!callActive) return;
         later(this::startVoiceOrder, 300);
+    }
+
+    /** True when what was heard is the app's own sentence coming back, not him talking. */
+    static boolean echoes(String said, String heard) {
+        String a = bareWords(said);
+        String b = bareWords(heard);
+        if (a.isEmpty() || b.isEmpty()) return false;
+        if (a.length() >= 12 && (a.contains(b) || b.contains(a))) return true;
+        String[] wanted = a.split(" ");
+        String[] got = b.split(" ");
+        if (wanted.length < 4 || got.length < 4) return false;
+        int hits = 0;
+        for (String word : wanted) {
+            for (String heardWord : got) {
+                if (word.equals(heardWord)) { hits++; break; }
+            }
+        }
+        return hits * 10 >= wanted.length * 6;
+    }
+
+    private static String bareWords(String text) {
+        if (text == null) return "";
+        StringBuilder out = new StringBuilder(text.length());
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (Character.isLetterOrDigit(c)) out.append(Character.toLowerCase(c));
+            else out.append(' ');
+        }
+        return out.toString().trim().replaceAll("\\s+", " ");
+    }
+
+    /** «أيوه» and its friends: the only answer that lets a voice order run. */
+    static boolean saysYes(String text) {
+        String bare = bareWords(text);
+        if (bare.isEmpty()) return false;
+        String[] yes = {"ايوه", "أيوه", "ايوة", "أيوة", "نعم", "تمام", "ماشي", "اكد", "أكد",
+                "ينفع", "اوكي", "أوكي", "ok", "yes", "اه", "آه"};
+        for (String word : yes) {
+            if (bare.equals(bareWords(word))) return true;
+        }
+        return false;
+    }
+
+    /** One sample per candidate voice, so the picker is built on what this model actually plays. */
+    void harnessVoiceSamples() {
+        Thread worker = new Thread(() -> {
+            File external = getExternalFilesDir(null);
+            int ok = 0;
+            for (String voice : VoiceChoice.VOICES) {
+                long started = System.currentTimeMillis();
+                try {
+                    String path = GeminiSpeech.generateConversationalBlocking(
+                            getApplicationContext(), VoiceChoice.SAMPLE_SENTENCE, voice);
+                    File target = new File(external, "voice-sample-" + voice + ".wav");
+                    copyFile(new File(path), target);
+                    ok++;
+                    android.util.Log.i("WorldNewsEditor", "voice sample: voice=" + voice + " ok bytes="
+                            + target.length() + " ms=" + (System.currentTimeMillis() - started));
+                } catch (Throwable error) {
+                    android.util.Log.i("WorldNewsEditor", "voice sample: voice=" + voice + " failed "
+                            + error.getClass().getSimpleName()
+                            + " ms=" + (System.currentTimeMillis() - started));
+                }
+            }
+            android.util.Log.i("WorldNewsEditor", "voice samples: done ok=" + ok
+                    + " of " + VoiceChoice.VOICES.length);
+        }, "voice-samples");
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    private static void copyFile(File from, File to) throws java.io.IOException {
+        java.io.FileInputStream in = new java.io.FileInputStream(from);
+        java.io.FileOutputStream out = new java.io.FileOutputStream(to);
+        byte[] buffer = new byte[8192];
+        int got;
+        while ((got = in.read(buffer)) > 0) out.write(buffer, 0, got);
+        in.close();
+        out.close();
+    }
+
+    /** The harness runs the three guards in order and logs what each one did. */
+    void harnessVoiceGuard() {
+        Thread worker = new Thread(() -> {
+            android.util.Log.i("WorldNewsEditor", "guard test: start");
+            callActive = true;
+            callSpeaking = true;
+            handleRecognisedSpeech("اكتب سكريبت عن البحر الأحمر");
+            android.util.Log.i("WorldNewsEditor", "guard test: one="
+                    + (pendingVoiceOrder == null ? "no-order" : "ORDER-MADE"));
+            callSpeaking = false;
+            lastSpokenText = "دي جملة قالها التطبيق والميك ممكن يلقطها";
+            handleRecognisedSpeech("دي جملة قالها التطبيق والميك ممكن يلقطها");
+            handleRecognisedSpeech("دي جملة قالها التطبيق والميك ممكن يلقطها");
+            android.util.Log.i("WorldNewsEditor", "guard test: two="
+                    + (callActive ? "still-open" : "call-closed"));
+            callActive = true;
+            echoHits = 0;
+            pendingVoiceOrder = null;
+            lastSpokenText = "";
+            handleRecognisedSpeech("اكتب سكريبت عن البحر الأحمر");
+            android.util.Log.i("WorldNewsEditor", "guard test: three="
+                    + (pendingVoiceOrder == null ? "no-question" : "ASKED"));
+            handleRecognisedSpeech("لأ");
+            android.util.Log.i("WorldNewsEditor", "guard test: four="
+                    + (pendingVoiceOrder == null ? "cancelled" : "STILL-PENDING") + " call=" + callActive);
+            callActive = false;
+            android.util.Log.i("WorldNewsEditor", "guard test: done");
+        }, "voice-guard");
+        worker.setDaemon(true);
+        worker.start();
     }
 
     /** The harness speaks one sentence through the call's own path, so the WAV is that voice. */
@@ -2329,6 +2456,22 @@ public final class EditorActivity extends Activity {
         String text = spoken == null ? "" : spoken.trim();
         android.util.Log.i("WorldNewsEditor", "voice order: chars=" + text.length()
                 + " call=" + callActive + " text=" + text);
+        // Guard one: the app never hears itself. While it speaks, every word is dropped - not
+        // stored, not routed, not sent - and the drop is logged so the barrier is visible.
+        if (callSpeaking) {
+            android.util.Log.i("WorldNewsEditor", "voice call: ignored while speaking chars=" + text.length());
+            return;
+        }
+        // Guard two: the phone's recogniser can hand back the sentence the app just said. Two of
+        // those in a row end the call instead of feeding it its own words.
+        if (callActive && !text.isEmpty() && echoes(lastSpokenText, text)) {
+            echoHits++;
+            android.util.Log.i("WorldNewsEditor", "voice call: heard its own voice " + echoHits
+                    + " of 2, ignored");
+            if (echoHits >= 2) endVoiceCall("المكالمة قفلت نفسها: كانت بترد على صوتها.");
+            return;
+        }
+        if (!text.isEmpty()) echoHits = 0;
         if (text.isEmpty()) {
             status("مسمعتش حاجة. جرّب تاني أو اكتب طلبك.");
             if (callActive) continueVoiceCall();
@@ -2336,6 +2479,25 @@ public final class EditorActivity extends Activity {
         }
         if (callActive && endsCall(text)) {
             endVoiceCall("المكالمة اتقفلت.");
+            return;
+        }
+        // Guard three: a voice order is said back and confirmed first. A misheard sentence that
+        // runs on its own is work he never asked for, and in a call the phone hears everything.
+        if (callActive && pendingVoiceOrder != null) {
+            String pending = pendingVoiceOrder;
+            pendingVoiceOrder = null;
+            if (saysYes(text)) {
+                android.util.Log.i("WorldNewsEditor", "voice call: confirmed, running the order he asked for");
+                text = pending;
+            } else {
+                android.util.Log.i("WorldNewsEditor", "voice call: order cancelled, heard=" + text);
+                speakAnswer("تمام، لغيت الطلب.");
+                return;
+            }
+        } else if (callActive && namesAction(text)) {
+            pendingVoiceOrder = text;
+            android.util.Log.i("WorldNewsEditor", "voice call: asked to confirm chars=" + text.length());
+            speakAnswer("أقول إنك عايز: " + text + ". أنفّذه؟");
             return;
         }
         if (chatFieldRef != null) {
