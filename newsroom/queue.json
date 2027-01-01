@@ -17742,6 +17742,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T10:49:58Z",
+          "robot": "agent",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "قرار تحريري: خبر فني/مشاهير — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة)."
         }
       ],
       "fact_sheet": {
@@ -17816,8 +17822,8 @@
         "other": 1
       },
       "image": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2027-01-01T10:29:16Z",
+      "last_error_ar": "قرار تحريري: خبر فني/مشاهير — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة).",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -17825,9 +17831,9 @@
         "count": 1
       },
       "request_id": "NR-20270101-0020",
-      "stage": "writer",
+      "stage": "done",
       "started_at": "2027-01-01T10:11:07Z",
-      "state": "queued",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
