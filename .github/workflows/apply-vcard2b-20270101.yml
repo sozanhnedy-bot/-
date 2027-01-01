@@ -1,0 +1,161 @@
+name: Video card v2 retry 400-35
+
+# محاولة تانية لكارت الفيديو v2 على البوست 4847650311623081656، بعد ما المحاولة الأولى
+# وقعت قبل ما تكتب الباك أب. كل خطوة مسجّلة باسم مرحلتها، وأي استثناء بيتكتب في
+# _stage/vcard2-error.txt مع التتبع الكامل ويتدفع، عشان السبب يبان في المستودع.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-vcard2b
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+      CARD_B64: "PGRpdiBzdHlsZT0ibWFyZ2luOjAgMCAyMnB4Ij48YSBocmVmPSJodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PWtMaXhzMVpZaW5VIiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciIgb25jbGljaz0idmFyIGE9dGhpcyxmPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2lmcmFtZScpLHc9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7dy5zdHlsZS5jc3NUZXh0PSdwb3NpdGlvbjpyZWxhdGl2ZTt3aWR0aDoxMDAlO2FzcGVjdC1yYXRpbzoxNi85O2JhY2tncm91bmQ6IzAwMCc7Zi5zcmM9J2h0dHBzOi8vd3d3LnlvdXR1YmUtbm9jb29raWUuY29tL2VtYmVkL2tMaXhzMVpZaW5VP2F1dG9wbGF5PTEmYW1wO3JlbD0wJztmLnN0eWxlLmNzc1RleHQ9J3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjA7d2lkdGg6MTAwJTtoZWlnaHQ6MTAwJTtib3JkZXI6MCc7Zi5zZXRBdHRyaWJ1dGUoJ2FsbG93ZnVsbHNjcmVlbicsJycpO2YuYWxsb3c9J2F1dG9wbGF5OyBlbmNyeXB0ZWQtbWVkaWE7IHBpY3R1cmUtaW4tcGljdHVyZTsgZnVsbHNjcmVlbic7dy5hcHBlbmRDaGlsZChmKTthLnBhcmVudE5vZGUucmVwbGFjZUNoaWxkKHcsYSk7cmV0dXJuIGZhbHNlIiBzdHlsZT0iZGlzcGxheTpibG9jaztib3JkZXI6MXB4IHNvbGlkICNlNmUyZDk7Ym9yZGVyLXJhZGl1czoxMnB4O292ZXJmbG93OmhpZGRlbjtiYWNrZ3JvdW5kOiNmYWY4ZjM7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Y29sb3I6aW5oZXJpdCI+PHNwYW4gc3R5bGU9InBvc2l0aW9uOnJlbGF0aXZlO2Rpc3BsYXk6YmxvY2siPjxpbWcgc3JjPSJodHRwczovL2kueXRpbWcuY29tL3ZpL2tMaXhzMVpZaW5VL21xZGVmYXVsdC5qcGciIGFsdD0i2KrYsdmD2YrYpyDYqtmP2K7YsdisIMKr2KXYsy00MDDCuyDZiNiq2YHYqtitINi32LHZitmCIMKr2KXZgS0zNcK7IiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE4MCIgbG9hZGluZz0ibGF6eSIgc3R5bGU9ImRpc3BsYXk6YmxvY2s7d2lkdGg6MTAwJTtoZWlnaHQ6YXV0bzthc3BlY3QtcmF0aW86MTYvOTtvYmplY3QtZml0OmNvdmVyIj48c3BhbiBzdHlsZT0icG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MDtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7Zm9udC1zaXplOjQ2cHg7Y29sb3I6I2ZmZjt0ZXh0LXNoYWRvdzowIDJweCAxMHB4IHJnYmEoMCwwLDAsLjg1KSI+4pa2PC9zcGFuPjwvc3Bhbj48c3BhbiBzdHlsZT0iZGlzcGxheTpibG9jaztwYWRkaW5nOjEycHgiPjxzcGFuIHN0eWxlPSJkaXNwbGF5OmJsb2NrO2ZvbnQtd2VpZ2h0OjcwMDtmb250LXNpemU6MTZweDtsaW5lLWhlaWdodDoxLjU1Ij7YtNin2YfYryDYp9mE2YHZitiv2YrZiDog2KrYsdmD2YrYpyDYqtmP2K7YsdisIMKr2KXYsy00MDDCuyDZiNiq2YHYqtitINi32LHZitmCIMKr2KXZgS0zNcK7PC9zcGFuPjxzcGFuIHN0eWxlPSJkaXNwbGF5OmJsb2NrO2ZvbnQtc2l6ZToxM3B4O29wYWNpdHk6LjY1O21hcmdpbi10b3A6NnB4Ij4xOjMwINiv2YLZitmC2Kkgwrcg2YLZhtin2KkgV29ybGQgTmV3cyDYudmE2Ykg2YrZiNiq2YrZiNioPC9zcGFuPjwvc3Bhbj48L2E+PC9kaXY+"
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+        timeout-minutes: 5
+
+      - name: ركّب الكارت v2
+        run: |
+          python - <<'PYCODE'
+          import base64, json, os, traceback, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          POST_ID = "4847650311623081656"
+          LOG = Path("_stage/vcard2-error.txt")
+
+
+          def save_error(stage, exc):
+              LOG.parent.mkdir(parents=True, exist_ok=True)
+              info = {"stage": stage, "error": "%s: %s" % (type(exc).__name__, exc),
+                      "traceback": traceback.format_exc()[-3000:]}
+              try:
+                  info["body"] = exc.read().decode()[:600]
+              except Exception:
+                  pass
+              LOG.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+              print(json.dumps(info, ensure_ascii=False, indent=2))
+
+
+          stage = "start"
+          try:
+              card = base64.b64decode(os.environ["CARD_B64"]).decode("utf-8")
+              c = {k: (os.environ.get(k) or "").strip() for k in
+                   ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")}
+              stage = "creds"
+              missing = [k for k, v in c.items() if not v]
+              if missing:
+                  raise RuntimeError("مفاتيح ناقصة: " + ", ".join(missing))
+
+              stage = "token"
+              body = urllib.parse.urlencode({
+                  "client_id": c["BLOGGER_CLIENT_ID"],
+                  "client_secret": c["BLOGGER_CLIENT_SECRET"],
+                  "refresh_token": c["BLOGGER_REFRESH_TOKEN"],
+                  "grant_type": "refresh_token",
+              }).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST",
+                                           headers={"Content-Type": "application/x-www-form-urlencoded"})
+              token = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())["access_token"]
+
+              API = "https://www.googleapis.com/blogger/v3/blogs/%s/posts/%s" % (c["BLOGGER_BLOG_ID"], POST_ID)
+
+              def api(method="GET", payload=None):
+                  data = json.dumps(payload).encode() if payload is not None else None
+                  r = urllib.request.Request(API, data=data, method=method, headers={
+                      "Authorization": "Bearer " + token, "Content-Type": "application/json"})
+                  return json.loads(urllib.request.urlopen(r, timeout=60).read().decode())
+
+              stage = "read"
+              post = api()
+              before = post.get("content") or ""
+              url_before = post.get("url")
+              stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+              backup_dir = Path("_stage/backups")
+              backup_dir.mkdir(parents=True, exist_ok=True)
+              bpath = backup_dir / ("post-%s-body-%s.html" % (POST_ID, stamp))
+              bpath.write_text(before, encoding="utf-8")
+              report = {"post_id": POST_ID, "url_before": url_before, "backup": str(bpath),
+                        "backup_bytes": len(before.encode()), "at": stamp,
+                        "had_onclick": "onclick=" in before}
+
+              stage = "patch"
+              if "onclick=" in before:
+                  report["action"] = "already_v2"
+              else:
+                  start = before.find('<div style="margin:0 0 20px')
+                  if start < 0:
+                      raise RuntimeError("مفيش كارت قديم في جسم البوست")
+                  end = before.find("</a></div>", start)
+                  if end < 0:
+                      raise RuntimeError("الكارت القديم مش مقفول بـ</a></div>")
+                  end += len("</a></div>")
+                  old = before[start:end]
+                  if "youtube.com/watch" not in old:
+                      raise RuntimeError("أول div مش كارت فيديو")
+                  new_body = before[:start] + card + before[end:]
+                  report["old_card_bytes"] = len(old.encode())
+                  api("PATCH", {"body": new_body})
+                  report["action"] = "patched"
+
+              stage = "verify"
+              post2 = api()
+              after = post2.get("content") or ""
+              report["url_after"] = post2.get("url")
+              report["checks"] = {
+                  "onclick_present": "onclick=" in after,
+                  "old_marker_gone": "margin:0 0 20px" not in after,
+                  "youtube_link_present": "youtube.com/watch?v=kLixs1ZYinU" in after,
+                  "url_unchanged": report["url_after"] == url_before,
+                  "content_bytes": len(after.encode()),
+              }
+              Path("_stage").mkdir(parents=True, exist_ok=True)
+              Path("_stage/vcard2-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+              print(json.dumps(report, ensure_ascii=False, indent=2))
+              if not all([report["checks"]["onclick_present"], report["checks"]["old_marker_gone"],
+                          report["checks"]["youtube_link_present"], report["checks"]["url_unchanged"]]):
+                  raise RuntimeError("فحص ما بعد الحفظ فشل")
+          except BaseException as exc:
+              save_error(stage, exc)
+              raise
+          PYCODE
+
+      - name: ادفع الباك أب والتقرير وأي خطأ
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _stage/backups _stage/vcard2-report.json _stage/vcard2-error.txt 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "مفيش ملفات جديدة تتدفع"
+            exit 0
+          fi
+          git commit -m "site: كارت الفيديو v2 — تقرير/خطأ"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} failed"
+            sleep $((attempt * 5))
+          done
+          echo "::error::ما قدرناش ندفع بعد ثلاث محاولات"
+          exit 1
