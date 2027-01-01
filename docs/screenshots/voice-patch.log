@@ -8,5 +8,9 @@ already patched: the conversational read exists
 already patched: the five-argument read is opted in
 + python3 scripts/patch_voice_guard2.py
 already patched: the harness waits for the question to finish
-+ python3 scripts/patch_voice_appcheck.py
-anchor found 0 times
++ python3 scripts/patch_voice_direct.py
+already patched: the read goes straight to the model
++ python3 scripts/patch_voice_aikey.py
+patched: GeminiSpeech.kt and build.gradle
++ python3 scripts/patch_voice_cap.py
+patched: the daily speech ceiling

@@ -1,43 +1,39 @@
 == the call's voice and its guards ==
-date: 2027-01-01T07:29:59Z
-apk: 57269256 bytes
+date: 2027-01-01T08:09:26Z
+apk: 57269756 bytes
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5636
-WaitTime: 5647
+TotalTime: 5398
+WaitTime: 5433
 Complete
-::error::the spoken wav never appeared (harness voice: saved)
-adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav': No such file or directory
-::error::could not pull the wav
-wav: missing
+the spoken wav: seen on attempt 4
+/sdcard/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav: 1 file pulled, 0 skipped. 97.9 MB/s (190124 bytes in 0.002s)
+wav: 190124 bytes
 the guard sequence: seen on attempt 1
-01-01 07:30:22.222  3066  3066 I WorldNewsEditor: harness voice: مرحبا، هذا اختبار لصوت المكالمة.
-01-01 07:30:22.222  3066  3066 I WorldNewsEditor: voice call: speaking chars=32 voice=Charon
-01-01 07:30:22.607  3066  4271 I WorldNewsEditor: voice call: gemini tts failed - IllegalStateException: TTS HTTP 403: {
-01-01 07:30:22.609  3066  3066 I WorldNewsEditor: voice call: spoken by nobody gemini=IllegalStateException
-01-01 07:30:22.609  3066  3066 I WorldNewsEditor: voice call: spoken by nobody ms=387
-01-01 07:30:42.234  3066  3066 I WorldNewsEditor: harness voice: no wav in the cache
-01-01 07:33:46.787  3066  6100 I WorldNewsEditor: guard test: start
-01-01 07:33:46.787  3066  6100 I WorldNewsEditor: voice call: ignored while speaking chars=27
-01-01 07:33:46.787  3066  6100 I WorldNewsEditor: guard test: one=no-order
-01-01 07:33:46.789  3066  6100 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
-01-01 07:33:46.790  3066  6100 I WorldNewsEditor: voice call: heard its own voice 2 of 2, ignored
-01-01 07:33:46.799  3066  6100 I WorldNewsEditor: voice call: ended — المكالمة قفلت نفسها: كانت بترد على صوتها.
-01-01 07:33:46.799  3066  6100 I WorldNewsEditor: guard test: two=call-closed
-01-01 07:33:46.799  3066  6100 I WorldNewsEditor: voice call: asked to confirm chars=27
-01-01 07:33:46.799  3066  6100 I WorldNewsEditor: voice call: speaking chars=51 voice=Charon
-01-01 07:33:46.800  3066  6100 I WorldNewsEditor: guard test: three=ASKED
-01-01 07:33:46.805  3066  6100 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
-01-01 07:33:46.805  3066  6100 I WorldNewsEditor: guard test: four=STILL-PENDING call=true
-01-01 07:33:46.805  3066  6100 I WorldNewsEditor: guard test: done
-01-01 07:33:46.865  3066  6101 I WorldNewsEditor: voice call: gemini tts failed - IllegalStateException: TTS HTTP 403: {
-01-01 07:33:46.865  3066  3066 I WorldNewsEditor: voice call: spoken by nobody gemini=IllegalStateException
-01-01 07:33:46.865  3066  3066 I WorldNewsEditor: voice call: spoken by nobody ms=66
-::error::missing: the call spoke through Gemini in Charon
+01-01 08:09:46.420  2491  2491 I WorldNewsEditor: harness voice: مرحبا، هذا اختبار لصوت المكالمة.
+01-01 08:09:46.425  2491  2491 I WorldNewsEditor: voice call: speaking chars=32 voice=Charon
+01-01 08:09:52.166  2491  2491 I WorldNewsEditor: voice call: spoken by gemini voice=Charon file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798790991710.wav
+01-01 08:09:56.538  2491  2491 I WorldNewsEditor: voice call: spoken by gemini ms=10113
+01-01 08:10:06.494  2491  2491 I WorldNewsEditor: harness voice: saved /storage/emulated/0/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav bytes=190124 source=gemini-voice-1798790991710.wav
+01-01 08:10:06.928  2491  4639 I WorldNewsEditor: guard test: start
+01-01 08:10:06.928  2491  4639 I WorldNewsEditor: voice call: ignored while speaking chars=27
+01-01 08:10:06.928  2491  4639 I WorldNewsEditor: guard test: one=no-order
+01-01 08:10:06.931  2491  4639 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
+01-01 08:10:06.932  2491  4639 I WorldNewsEditor: voice call: heard its own voice 2 of 2, ignored
+01-01 08:10:06.951  2491  4639 I WorldNewsEditor: voice call: ended — المكالمة قفلت نفسها: كانت بترد على صوتها.
+01-01 08:10:06.951  2491  4639 I WorldNewsEditor: guard test: two=call-closed
+01-01 08:10:06.952  2491  4639 I WorldNewsEditor: voice call: asked to confirm chars=27
+01-01 08:10:06.952  2491  4639 I WorldNewsEditor: voice call: speaking chars=51 voice=Charon
+01-01 08:10:06.952  2491  4639 I WorldNewsEditor: guard test: three=ASKED
+01-01 08:10:06.955  2491  4639 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
+01-01 08:10:06.955  2491  4639 I WorldNewsEditor: guard test: four=STILL-PENDING call=true
+01-01 08:10:06.955  2491  4639 I WorldNewsEditor: guard test: done
+01-01 08:10:11.868  2491  2491 I WorldNewsEditor: voice call: spoken by gemini voice=Charon file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798791011819.wav
+ok: the call spoke through Gemini in Charon
 ok: nothing is heard while the app speaks
 ok: its own sentence is dropped
 ok: two of its own sentences end the call
