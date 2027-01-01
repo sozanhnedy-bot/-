@@ -15,10 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PLAYER = ROOT / "android-app/app/src/main/java/com/threadsdocumentarynews/app/VideoPlayerActivity.java"
 GRADLE = ROOT / "android-app/app/build.gradle"
 
-DEP_OLD = "    implementation 'androidx.media3:media3-common:1.9.0'"
-DEP_NEW = ("    implementation 'androidx.media3:media3-common:1.9.0'\n"
-           "    // A custom tab is where a video goes when YouTube refuses to play inside a WebView.\n"
-           "    implementation 'androidx.browser:browser:1.8.0'")
+DEP_LINE = ("    // A custom tab is where a video goes when YouTube refuses to play inside a WebView.\n"
+            "    implementation 'androidx.browser:browser:1.8.0'\n")
+DEP_ANCHOR = "dependencies {"
 
 BRIDGE_OLD = '''    private class PlayerBridge {
         @android.webkit.JavascriptInterface
@@ -73,6 +72,22 @@ BRIDGE_NEW = '''    private class PlayerBridge {
 def main() -> int:
     text = PLAYER.read_text(encoding="utf-8")
     gradle = GRADLE.read_text(encoding="utf-8")
+
+    # The dependency goes in first and is checked: a player that names a class the build cannot see
+    # is a build that fails at compile time, which is worse than not patching at all.
+    if "androidx.browser:browser" not in gradle:
+        anchor = gradle.find(DEP_ANCHOR)
+        if anchor < 0:
+            print("the dependencies block is missing", file=sys.stderr)
+            return 1
+        at = anchor + len(DEP_ANCHOR)
+        gradle = gradle[:at] + "\n" + DEP_LINE + gradle[at:]
+        GRADLE.write_text(gradle, encoding="utf-8")
+        gradle = GRADLE.read_text(encoding="utf-8")
+        if "androidx.browser:browser" not in gradle:
+            print("the dependency did not land in build.gradle", file=sys.stderr)
+            return 1
+
     if "handOffToBrowser" in text:
         print("already patched")
         return 0
@@ -81,12 +96,6 @@ def main() -> int:
         return 1
     text = text.replace(BRIDGE_OLD, BRIDGE_NEW, 1)
     PLAYER.write_text(text, encoding="utf-8")
-    if "androidx.browser:browser" not in gradle:
-        if DEP_OLD not in gradle:
-            print("the dependency anchor is missing", file=sys.stderr)
-            return 1
-        gradle = gradle.replace(DEP_OLD, DEP_NEW, 1)
-        GRADLE.write_text(gradle, encoding="utf-8")
     print("patched the player to hand a refused video to a browser tab")
     return 0
 
