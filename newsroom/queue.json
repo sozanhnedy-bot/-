@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:07Z",
+  "updated_at": "2027-01-01T22:16:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22620,6 +22620,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:16:10Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -22680,21 +22686,21 @@
         "other": 2
       },
       "image": {
-        "alt": "انفجار في مدينة نوى بريف درعا.. وتفاصيل محدودة من مصدر واحد",
-        "generated_at": "2027-01-01T22:14:04Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "انفجار ضخم يهز ريف درعا وتصعيد عسكري إسرائيلي مستمر في الجنوب السوري",
+        "generated_at": "2027-01-01T22:16:10Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0043",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T22:16:07Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T22:16:09Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22719,7 +22725,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:16:07Z",
+      "updated_at": "2027-01-01T22:16:10Z",
       "written_by": "agent"
     },
     {
@@ -22991,12 +22997,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:38:11Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-01T21:38:14Z",
       "robot": "coordinator",
@@ -24276,6 +24276,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:16:11Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0043 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0043"
     }
   ]
