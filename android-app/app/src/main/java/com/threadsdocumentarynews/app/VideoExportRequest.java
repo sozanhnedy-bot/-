@@ -63,6 +63,8 @@ public final class VideoExportRequest {
     private final float stickerX, stickerY, stickerScale;
     /** Crossfade length between clips in milliseconds. 0 means a hard cut. */
     private final long transitionMs;
+    /** One crossfade length per join; empty means the single transitionMs is used everywhere. */
+    private long[] transitions = new long[0];
     /** When false the export writes the clips with no card at all. */
     private final boolean cardVisible;
     /** One caption per segment, drawn on that segment's own card still. Null means none. */
@@ -291,6 +293,14 @@ public final class VideoExportRequest {
     }
 
     public long getTransitionMs() { return transitionMs; }
+
+    /** One length per join, in order. Empty falls back to getTransitionMs(). */
+    public VideoExportRequest withTransitions(long[] perJoin) {
+        this.transitions = perJoin == null ? new long[0] : perJoin.clone();
+        return this;
+    }
+
+    public long[] getTransitions() { return transitions; }
 
     /** The same request with a sticker on the card, positioned and sized as fractions of the frame. */
     public VideoExportRequest withSticker(Uri sticker, float x, float y, float scale) {

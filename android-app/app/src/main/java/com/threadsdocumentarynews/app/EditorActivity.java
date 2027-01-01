@@ -244,6 +244,8 @@ public final class EditorActivity extends Activity {
     private LinearLayout propBody;
     private float musicGain = 0.18f;
     private long transitionMs = 400L;
+    /** The crossfade after each clip, so one join can differ from the rest. */
+    private final java.util.List<Long> clipTransitions = new java.util.ArrayList<>();
     // A new project opens on an empty stage: «مش لازم يبقى ثابت، مش عايزه... أنا عايز الشاشة
     // فاضية». The card is something he adds, never something that is there until he removes it.
     private boolean cardVisible = false;
@@ -923,7 +925,9 @@ public final class EditorActivity extends Activity {
         // then owned by the app, in its own cache, so nothing about storage or ownership is in the
         // way of the question "does the preview play".
         if (getIntent() != null && getIntent().getBooleanExtra("starter", false)) {
-            screen.post(this::addStarterClip);
+            // A join needs two clips, so the harness can ask for more than one sample.
+            final int starterCount = Math.max(1, Math.min(6, getIntent().getIntExtra("starterCount", 1)));
+            for (int i = 0; i < starterCount; i++) screen.post(this::addStarterClip);
         }
         // A logo the app draws and keeps itself: the acceptance test for «التراكب» needs one image
         // pinned above the picture to the last frame, and a file the app owns is the only kind the
@@ -1891,12 +1895,11 @@ public final class EditorActivity extends Activity {
             showSection("تأثيرات");
         } else if ("ضبط".equals(section)) {
             libraryBody.setText("ضبط المقطع المتحدد: الإضاءة والتضاد والتشبع. كل رقم بيتكتب في التصدير.");
-            addPickRow("الإضاءة +", () -> adjustSelected(0, 0.05f), "");
-            addPickRow("الإضاءة −", () -> adjustSelected(0, -0.05f), "");
-            addPickRow("التضاد +", () -> adjustSelected(1, 0.05f), "");
-            addPickRow("التضاد −", () -> adjustSelected(1, -0.05f), "");
-            addPickRow("التشبع +", () -> adjustSelected(2, 0.05f), "");
-            addPickRow("التشبع −", () -> adjustSelected(2, -0.05f), "");
+            // One bar per channel, with its number on the label. The buttons stepped the value and
+            // told nobody where it stood; a slider shows it and moves it in one gesture.
+            addGradeSlider("الإضاءة", 0, -0.5f, 0.5f, 0f);
+            addGradeSlider("التضاد", 1, 0.5f, 2f, 1f);
+            addGradeSlider("التشبع", 2, 0f, 3f, 1f);
             addPickRow("رجّع الضبط", () -> resetAdjust(), "");
         } else if ("صور جاهزة".equals(section)) {
             // Ready-made pictures from the internet: a different thing from a picture he describes,
@@ -1979,11 +1982,17 @@ public final class EditorActivity extends Activity {
             addPickRow("دوران صفر", () -> rotateSelected(-999f), "");
         } else if ("انتقالات".equals(section)) {
             libraryBody.setText("طول الانتقال بين المقاطع. بيطبق في التصدير على طول.");
-            addPickRow("بدون انتقال (قطع)", () -> setTransition(0L), "");
-            addPickRow("0.2 ثانية", () -> setTransition(200L), "");
-            addPickRow("0.4 ثانية", () -> setTransition(400L), "");
-            addPickRow("0.6 ثانية", () -> setTransition(600L), "");
-            addPickRow("0.8 ثانية", () -> setTransition(800L), "");
+            // Two sets: the selected clip's own join, then the one length for the whole film.
+            addPickRow("انتقال المقطع المحدد: بدون", () -> setTransitionAfter(0L), "");
+            addPickRow("انتقال المقطع المحدد: 0.2 ث", () -> setTransitionAfter(200L), "");
+            addPickRow("انتقال المقطع المحدد: 0.4 ث", () -> setTransitionAfter(400L), "");
+            addPickRow("انتقال المقطع المحدد: 0.6 ث", () -> setTransitionAfter(600L), "");
+            addPickRow("انتقال المقطع المحدد: 0.8 ث", () -> setTransitionAfter(800L), "");
+            addPickRow("كل الانتقالات: بدون", () -> setTransition(0L), "");
+            addPickRow("كل الانتقالات: 0.2 ث", () -> setTransition(200L), "");
+            addPickRow("كل الانتقالات: 0.4 ث", () -> setTransition(400L), "");
+            addPickRow("كل الانتقالات: 0.6 ث", () -> setTransition(600L), "");
+            addPickRow("كل الانتقالات: 0.8 ث", () -> setTransition(800L), "");
         } else if ("قوالب".equals(section)) {
             libraryBody.setText("اختار القالب من الكروت نفسها: كل كارت متعمول بنفس الكود اللي بيصدّر، "
                     + "بالألوان ونفس شكل الخبر اللي هتشوفه في الفيديو.");
@@ -5138,6 +5147,74 @@ public final class EditorActivity extends Activity {
         startActivityForResult(intent, requestCode);
     }
 
+    /**
+     * A slider for one grade channel, showing the selected clip's own value. The label carries the
+     * number, so the bar and the export can be checked against each other by eye.
+     */
+    private void addGradeSlider(final String label, final int which,
+                                final float min, final float max, final float fallback) {
+        final TextView title = new TextView(this);
+        title.setTextColor(WHITE);
+        title.setTextSize(13);
+        title.setPadding(dp(6), dp(4), dp(6), 0);
+        float value = fallback;
+        if (selectedClip >= 0 && selectedClip < clips.size()) {
+            if (which == 0) value = clipBrightness.get(selectedClip);
+            if (which == 1) value = clipContrast.get(selectedClip);
+            if (which == 2) value = clipSaturation.get(selectedClip);
+        }
+        title.setText(label + ": " + String.format(java.util.Locale.US, "%.2f", value));
+        SeekBar bar = new SeekBar(this);
+        bar.setMax(100);
+        bar.setProgress(progressOf(value, min, max));
+        final boolean[] pushed = {false};
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                float next = min + (max - min) * (progress / 100f);
+                title.setText(label + ": " + String.format(java.util.Locale.US, "%.2f", next));
+                setGradeValue(which, next, pushed[0]);
+                pushed[0] = true;
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+                pushed[0] = false;
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                pushed[0] = false;
+            }
+        });
+        libraryControls.addView(title, new LinearLayout.LayoutParams(-1, -2));
+        libraryControls.addView(bar, new LinearLayout.LayoutParams(-1, dp(40)));
+    }
+
+    private static int progressOf(float value, float min, float max) {
+        if (max <= min) return 0;
+        float share = (value - min) / (max - min);
+        return Math.max(0, Math.min(100, Math.round(share * 100f)));
+    }
+
+    /** One grade channel on the selected clip; the first move of a drag is what gets undone. */
+    private void setGradeValue(int which, float value, boolean alreadyPushed) {
+        if (videoLocked) {
+            status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
+            return;
+        }
+        if (selectedClip < 0 || selectedClip >= clips.size()) {
+            status("اختار مقطع من التايم لاين الأول.");
+            return;
+        }
+        if (!alreadyPushed) pushHistory();
+        if (which == 0) clipBrightness.set(selectedClip, Math.max(-0.5f, Math.min(0.5f, value)));
+        if (which == 1) clipContrast.set(selectedClip, Math.max(0.5f, Math.min(2f, value)));
+        if (which == 2) clipSaturation.set(selectedClip, Math.max(0f, Math.min(3f, value)));
+        android.util.Log.i("WorldNewsEditor", "grade slider: channel=" + which + " value=" + value);
+    }
+
     private void adjustSelected(int which, float delta) {
         if (videoLocked) {
             status("مسار الفيديو مقفول. افتحه من علامة القفل في التايم لاين.");
@@ -5339,6 +5416,9 @@ public final class EditorActivity extends Activity {
         root.put("outputH", outputH);
         root.put("cardVisible", cardVisible);
         root.put("transitionMs", transitionMs);
+        org.json.JSONArray joins = new org.json.JSONArray();
+        for (Long value : clipTransitions) joins.put(value == null ? transitionMs : value.longValue());
+        root.put("clipTransitions", joins);
         root.put("musicGain", (double) musicGain);
         root.put("musicMuted", musicMuted);
         root.put("paletteIndex", paletteIndex);
@@ -5518,6 +5598,11 @@ public final class EditorActivity extends Activity {
         outputH = root.optInt("outputH", outputH);
         cardVisible = root.optBoolean("cardVisible", cardVisible);
         transitionMs = root.optLong("transitionMs", transitionMs);
+        clipTransitions.clear();
+        org.json.JSONArray savedJoins = root.optJSONArray("clipTransitions");
+        if (savedJoins != null) {
+            for (int i = 0; i < savedJoins.length(); i++) clipTransitions.add(savedJoins.optLong(i, transitionMs));
+        }
         musicGain = (float) root.optDouble("musicGain", musicGain);
         musicMuted = root.optBoolean("musicMuted", musicMuted);
         paletteIndex = root.optInt("paletteIndex", paletteIndex);
@@ -5868,9 +5953,37 @@ public final class EditorActivity extends Activity {
         status("المقاس " + String.format(Locale.US, "%.1f", clipZooms.get(selectedClip)) + "x");
     }
 
+    /** «كل الانتقالات»: one length for every join, and the film's own value with it. */
     private void setTransition(long ms) {
         transitionMs = ms;
+        clipTransitions.clear();
         status(ms <= 0L ? "بقى قطع بين المقاطع." : "الانتقال " + (ms / 1000.0) + " ثانية، والتصدير هيطبقه.");
+    }
+
+    /** The join after the selected clip, on its own. */
+    private void setTransitionAfter(long ms) {
+        if (selectedClip < 0 || selectedClip >= clips.size()) {
+            status("اختار المقطع الأول، وبعدها الانتقال اللي بعده.");
+            return;
+        }
+        while (clipTransitions.size() <= selectedClip) clipTransitions.add(transitionMs);
+        clipTransitions.set(selectedClip, ms);
+        android.util.Log.i("WorldNewsEditor", "clip transition: clip=" + (selectedClip + 1)
+                + " ms=" + ms + " joins=" + java.util.Arrays.toString(transitionsForExport()));
+        status("انتقال المقطع " + (selectedClip + 1) + " بقى "
+                + (ms <= 0L ? "قطع" : (ms / 1000.0) + " ثانية") + ".");
+    }
+
+    /** The lengths the export gets: one per join, or empty when they are all the same. */
+    private long[] transitionsForExport() {
+        if (clipTransitions.isEmpty()) return new long[0];
+        int joins = Math.max(0, clips.size() - 1);
+        long[] out = new long[joins];
+        for (int i = 0; i < joins; i++) {
+            out[i] = i < clipTransitions.size() && clipTransitions.get(i) != null
+                    ? clipTransitions.get(i) : transitionMs;
+        }
+        return out;
     }
 
     private void setZoomPreset(float value) {
@@ -6808,6 +6921,7 @@ public final class EditorActivity extends Activity {
                 lowerThird, ticker, output, outputW, outputH, defaultClipSeconds, musicGain, breakingNews, paletteIndex,
                 buildClipSpecs())
                 .withTransition(transitionMs)
+                .withTransitions(transitionsForExport())
                 .withSegmentCaptions(new ArrayList<>(clipCaptions))
                 .withSegmentHeadlines(new ArrayList<>(clipHeadlines))
                 .withSegmentCredits(new ArrayList<>(clipCredits))
@@ -9812,6 +9926,9 @@ public final class EditorActivity extends Activity {
         }
         for (int i = 0; i < clips.size(); i++) {
             FrameLayout chip = new FrameLayout(this);
+            // A clip with a name: the timeline reads to a screen reader, and the harness can pick
+            // the second clip without guessing at pixels.
+            chip.setContentDescription("مقطع " + (i + 1));
             android.graphics.Bitmap frame = clipThumb(clips.get(i));
             ImageView image = new ImageView(this);
             image.setScaleType(ImageView.ScaleType.CENTER_CROP);

@@ -257,6 +257,18 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
             // Verified on ffmpeg 8.1 with two and five 5 s clips: 9.6 s and 23.4 s, exactly
             // sum(durations) - D*(clips-1).
             long transitionMs = request.getTransitionMs();
+            // A join's own length, or the film's when the caller kept one number. before[k] is the
+            // total length of the joins before clip k, which is what the offsets are built on.
+            long[] perJoin = request.getTransitions();
+            long[] fades = new long[inputs.size()];
+            long[] before = new long[inputs.size() + 1];
+            for (int k = 0; k < inputs.size(); k++) {
+                fades[k] = (k > 0 && perJoin != null && k - 1 < perJoin.length)
+                        ? Math.max(0L, Math.min(2000L, perJoin[k - 1])) : transitionMs;
+                before[k + 1] = before[k] + fades[k];
+            }
+            android.util.Log.i("WorldNewsEditor", "export fades=" + java.util.Arrays.toString(fades)
+                    + " joins=" + Math.max(0, inputs.size() - 1) + " default=" + transitionMs);
             if (inputs.size() == 1 || transitionMs <= 0L) {
                 for (MediaInput input : inputs) graph.append("[v").append(input.index).append(']');
                 graph.append("concat=n=").append(inputs.size()).append(":v=1:a=0[vcat];");
@@ -276,11 +288,12 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                     // offset(k) = sum(d0..d(k-1)) - D*k. The old form left this clip's length in and
                     // pushed the offset past the end of the first clip, so ffmpeg blended nothing and
                     // the file came out one clip long: three 3.0s clips exported as 3.07s.
-                    long offsetMs = cumulativeMs - input.durationMs - transitionMs * (long) k;
+                    long fade = fades[k];
+                    long offsetMs = cumulativeMs - input.durationMs - before[k];
                     if (offsetMs < 0L) offsetMs = 0L;
                     String out = (k == inputs.size() - 1) ? "vcat" : "xf" + k;
                     graph.append('[').append(previous).append("][v").append(input.index)
-                            .append("]xfade=transition=fade:duration=").append(seconds(transitionMs))
+                            .append("]xfade=transition=fade:duration=").append(seconds(fade))
                             .append(":offset=").append(seconds(offsetMs)).append('[').append(out).append("];");
                     previous = out;
                 }
@@ -294,7 +307,7 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
                 String previousLabel = "vcat";
                 for (int k = 0; k < inputs.size(); k++) {
                     long segmentMs = inputs.get(k).durationMs;
-                    long startMs = Math.max(0L, cursorMs - transitionMs * k);
+                    long startMs = Math.max(0L, cursorMs - before[k]);
                     long endMs = startMs + segmentMs;
                     String outLabel = (k == inputs.size() - 1) ? "vseg" : "vs" + k;
                     // No single quotes in the enable expression: the whole graph is one shell-quoted
