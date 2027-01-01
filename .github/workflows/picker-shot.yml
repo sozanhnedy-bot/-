@@ -14,6 +14,7 @@ on:
       - ".github/scripts/picker_shot_probe.sh"
       - ".github/scripts/chat_image_probe.sh"
       - ".github/scripts/chat_panel_probe.sh"
+      - ".github/scripts/transitions_probe2.sh"
 
 permissions:
   contents: write
