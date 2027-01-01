@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:22:19Z",
+  "updated_at": "2027-01-01T13:22:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19385,6 +19385,12 @@
           "reason_ar": "الكاتب سلّم مقال «استعدادات إسرائيلية لتصعيد محتمل وتطورات متاريس المواجهة بين موسكو وواشنطن» (308 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T13:22:20Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19455,8 +19461,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0027",
       "stage": "illustrator",
-      "started_at": "2027-01-01T13:21:47Z",
-      "state": "queued",
+      "started_at": "2027-01-01T13:22:20Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19481,16 +19487,10 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:22:15Z"
+      "updated_at": "2027-01-01T13:22:20Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:53:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «تعليم إعدادي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T10:53:40Z",
       "robot": "radar",
@@ -20802,6 +20802,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0027 في 32 ثانية (كود 0).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:22:20Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0027 (المرحلة illustrator).",
       "request_id": "NR-20270101-0027"
     }
   ]
