@@ -32,6 +32,7 @@ wait_for() {
 
 note "== the call's voice and its guards =="
 note "date: $(date -u +%FT%TZ)"
+note "probe started: $(date -u +%FT%TZ) on $(adb shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r')"
 note "apk: $(wc -c < "$APK") bytes"
 adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
 adb shell settings put global worldnews_harness 1 || true
@@ -50,7 +51,7 @@ if [ -f "$WAV" ]; then note "wav: $(wc -c < "$WAV") bytes"; else note "wav: miss
 adb shell ": > $FILES/voice-guard-test.txt" || note "could not write the guard gate"
 wait_for "guard test: done" "the guard sequence"
 
-adb logcat -d -s WorldNewsEditor | grep -E "harness voice|voice call:|guard test:" | tee -a "$REPORT" || note "no voice lines in the log"
+adb logcat -d -s WorldNewsEditor | grep -E "harness voice|voice call:|voice order:|guard test:" | tee -a "$REPORT" || note "no voice lines in the log"
 
 failed=0
 need() {
