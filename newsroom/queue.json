@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:28:18Z",
+  "updated_at": "2027-01-01T01:44:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15888,29 +15888,30 @@
         },
         {
           "at": "2027-01-01T01:28:07Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T01:28:18Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         },
         {
-          "at": "2027-01-01T01:43:05Z",
-          "robot": "agent",
-          "state": "dropped_insufficient_sources",
-          "reason_ar": "قرار تحريري (1 يناير): بند «العد التنازلي» عن احتفالات رأس السنة بالألعاب النارية في الإمارات — ترفيه/كلام رأس سنة، مش خبر مهم. اترمى بدل ما يتحجز له نداء كاتب."
+          "at": "2027-01-01T01:44:48Z",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": "قرار تحريري (1 يناير): بند «العد التنازلي» عن احتفالات رأس السنة بالألعاب النارية في الإمارات — ترفيه/كلام رأس سنة، مش خبر مهم. اترمى بدل ما يتحجز له نداء كاتب.",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0004",
       "stage": "done",
+      "started_at": "2027-01-01T01:28:09Z",
       "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
@@ -15952,17 +15953,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T01:28:18Z",
-      "started_at": "2027-01-01T01:28:09Z"
+      "updated_at": "2027-01-01T01:44:48Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T22:04:39Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «عيد رأس السنة» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2026-12-31T22:04:39Z",
       "robot": "radar",
@@ -17199,6 +17193,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: 4dbefd1..7a4dc62  HEAD -> main · [git] pushed after merge (attempt 1): newsroom: الرادار حدّث الطابور · [main 76092c2] newsroom: بدء publisher على NR-20270101-0002 · 1 file changed, 17 insertions(+), 10 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-01T01:44:48Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0004 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0004"
     }
   ]
 }
