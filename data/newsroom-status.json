@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T07:48:15Z",
+  "generated_at": "2027-01-01T07:59:56Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 20 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 20 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T09:32:52+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2013.html",
@@ -15,7 +15,7 @@
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 4,
+    "blocked": 5,
     "done": 49,
     "failed": 1,
     "dropped_insufficient_sources": 43,
@@ -1620,8 +1620,19 @@
     {
       "request_id": "NR-20270101-0016",
       "state": "blocked",
+      "stage": "publisher",
+      "title": "«ميتا» تدفع 150 مليون دولار لتكساس لتسوية قضية «كامبريدج أناليتيكا»",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0017",
+      "state": "blocked",
       "stage": "writer",
-      "title": "“ميتا” ستدفع 150 مليون دولار لولاية تكساس على خلفية فضيحة “كامبريدج أناليتيكا”",
+      "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلمّح لاحتمال ضربات جديدة",
       "trend": null,
       "url": null,
       "image_ours": false,
