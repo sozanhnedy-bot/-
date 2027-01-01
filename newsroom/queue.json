@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:14Z",
+  "updated_at": "2027-01-01T22:16:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22549,7 +22549,7 @@
       },
       "attempts": {
         "illustrator": 1,
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "cover_rounds": 1,
@@ -22632,6 +22632,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:16:17Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "fact_sheet": {
@@ -22689,7 +22695,8 @@
         }
       },
       "gates": {
-        "other": 2
+        "other": 2,
+        "quotes": 1
       },
       "image": {
         "path": null,
@@ -22699,14 +22706,18 @@
         "alt": "انفجار ضخم يهز ريف درعا وتصعيد عسكري إسرائيلي مستمر في الجنوب السوري",
         "generated_at": "2027-01-01T22:16:10Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T22:18:17Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "اقتباس بدون اسم مصدره جميع الخيارات مطروحه فرجع للكاتب",
+        "count": 1
+      },
       "request_id": "NR-20270101-0043",
-      "stage": "editor",
-      "started_at": "2027-01-01T22:16:14Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T22:16:16Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22731,7 +22742,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:16:14Z",
+      "updated_at": "2027-01-01T22:16:17Z",
       "written_by": "agent"
     },
     {
@@ -23003,20 +23014,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:22Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0041 (المرحلة writer).",
-      "request_id": "NR-20270101-0041"
-    },
-    {
-      "at": "2027-01-01T21:39:28Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20270101-0041"
-    },
     {
       "at": "2027-01-01T21:39:32Z",
       "robot": "writer",
@@ -24290,6 +24287,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0043 (المرحلة editor).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:16:17Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "22 كلمة مش في القاموس ولا في المصادر (مسموحة): هائلا، ناتجا، بسقطة، الخروقات، الحواجز، جولات",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:16:17Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0043"
     }
   ]
