@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T13:22:32Z",
+  "generated_at": "2027-01-01T13:24:21Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · 25 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · 25 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T14:55:26+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 4,
+    "blocked": 5,
     "done": 54,
     "failed": 1,
     "dropped_insufficient_sources": 45,
@@ -1617,14 +1617,14 @@
     },
     {
       "request_id": "NR-20270101-0027",
-      "state": "queued",
-      "stage": "writer",
-      "title": "استعدادات إسرائيلية لتصعيد محتمل وتطورات متاريس المواجهة بين موسكو وواشنطن",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي والإيراني",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب."
+      "last_error_ar": null
     }
   ]
 }
