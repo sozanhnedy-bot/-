@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:06:06Z",
+  "updated_at": "2027-01-01T23:06:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22714,6 +22714,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "غلاف 0043 اتنزّل في assets/news-images/NR-20270101-0043.png واتربط بالبند ورجع للنشر بقرار المالك."
+        },
+        {
+          "at": "2027-01-01T23:06:10Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -22795,8 +22801,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "publisher",
-      "started_at": "2027-01-01T22:45:10Z",
-      "state": "queued",
+      "started_at": "2027-01-01T23:06:10Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22821,7 +22827,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:45:12Z",
+      "updated_at": "2027-01-01T23:06:10Z",
       "written_by": "agent"
     },
     {
@@ -23721,13 +23727,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0047: الرادار طلب خبرًا من ترند «عبد الفتاح السيسي» (ترتيب 8 في google_trends_sa، ظهر 2027-01-01T18:50:00Z) من 2 مصادر.",
-      "request_id": "NR-20270101-0047"
-    },
     {
       "at": "2027-01-01T22:30:01Z",
       "robot": "radar",
@@ -24969,6 +24968,13 @@
       "status": "not_important",
       "reason_ar": "NR-20270101-0047 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
       "request_id": "NR-20270101-0047"
+    },
+    {
+      "at": "2027-01-01T23:06:10Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
+      "request_id": "NR-20270101-0043"
     }
   ]
 }
