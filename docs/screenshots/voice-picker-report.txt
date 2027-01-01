@@ -4,16 +4,29 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5630
-WaitTime: 5825
+TotalTime: 3936
+WaitTime: 3942
 Complete
-/sdcard/row.png: 1 file pulled, 0 skipped. 27.1 MB/s (100648 bytes in 0.004s)
-/sdcard/ui.xml: 1 file pulled, 0 skipped. 0.9 MB/s (4156 bytes in 0.004s)
+/sdcard/row.png: 1 file pulled, 0 skipped. 74.1 MB/s (82886 bytes in 0.001s)
 text=""
-text="Close app"
-text="Pixel Launcher isn't responding"
-text="Wait"
+text="+"
+text="00:00 / 00:00"
+text="إنشاء وسائط"
+text="احفظ"
+text="التايم لاين فاضي · اضغط + لإضافة مقطع"
+text="الكارت"
+text="تأثيرات"
+text="تصدير"
+text="صوت"
+text="صوتيات"
+text="فيديو"
+text="ملصقات"
+text="نص"
+text="نصوص"
+text="‹"
+text="⋮"
+text="▶"
+text="⛶"
+text="✕"
 picker row bounds: not found
 ::error::the voice row was not found on the sheet
-ok: docs/screenshots/voice-picker-row.png 100648 bytes
-::error::missing docs/screenshots/voice-picker-list.png
