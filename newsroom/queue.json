@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:24:32Z",
+  "updated_at": "2027-01-01T10:24:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17949,6 +17949,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:24:34Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -18017,21 +18023,21 @@
         "quotes": 1
       },
       "image": {
-        "alt": "سقوط ضحايا بنيران غارات إسرائيلية في قطاع غزة واستمرار خروقات التهدئة",
-        "generated_at": "2027-01-01T10:22:39Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة",
+        "generated_at": "2027-01-01T10:24:34Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0021",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T10:24:32Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T10:24:34Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18056,16 +18062,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:24:32Z"
+      "updated_at": "2027-01-01T10:24:34Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:59:37Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «محمد سيحا» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T07:59:37Z",
       "robot": "radar",
@@ -19336,6 +19336,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0021 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:24:35Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0021 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0021"
     }
   ]
