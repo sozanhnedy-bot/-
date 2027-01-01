@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:44:40Z",
+  "updated_at": "2027-01-01T21:44:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21597,6 +21597,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:44:42Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -21612,8 +21618,8 @@
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "writer",
-      "started_at": "2027-01-01T21:43:53Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:44:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21638,7 +21644,7 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:44:11Z",
+      "updated_at": "2027-01-01T21:44:42Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -22462,12 +22468,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «عبد الفتاح السيسي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T20:31:55Z",
       "robot": "radar",
@@ -23779,6 +23779,13 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270101-0042 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:44:42Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0036 (المرحلة writer).",
+      "request_id": "NR-20270101-0036"
     }
   ]
 }
