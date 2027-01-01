@@ -17,4 +17,6 @@ already patched: the daily speech ceiling is in place
 + python3 scripts/patch_voice_guard3.py
 already patched: the harness is quiet and the sample log carries the reason
 + python3 scripts/patch_voice_pace.py
-EditorActivity.java: samples paced
+already patched: the samples are paced
++ python3 scripts/patch_voice_echo.py
+EditorActivity.java: the echo guard ignores short answers
