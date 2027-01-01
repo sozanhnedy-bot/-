@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T06:07:24Z",
+  "updated_at": "2027-01-01T07:32:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16597,6 +16597,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 125 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T07:32:49Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -16605,7 +16611,7 @@
       "publication": null,
       "request_id": "NR-20270101-0010",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16630,8 +16636,8 @@
         ],
         "title": "الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013"
       },
-      "updated_at": "2027-01-01T04:00:05Z",
-      "started_at": "2027-01-01T04:00:00Z",
+      "updated_at": "2027-01-01T07:32:49Z",
+      "started_at": "2027-01-01T07:32:49Z",
       "written_by": "agent"
     },
     {
@@ -17061,12 +17067,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «وزير التعليم» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T02:08:09Z",
       "robot": "radar",
@@ -18309,6 +18309,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T07:32:49Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0010 (المرحلة publisher).",
+      "request_id": "NR-20270101-0010"
     }
   ]
 }
