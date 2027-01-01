@@ -15897,15 +15897,21 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-01T01:43:05Z",
+          "robot": "agent",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "قرار تحريري (1 يناير): بند «العد التنازلي» عن احتفالات رأس السنة بالألعاب النارية في الإمارات — ترفيه/كلام رأس سنة، مش خبر مهم. اترمى بدل ما يتحجز له نداء كاتب."
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T02:28:18Z",
+      "last_error_ar": "قرار تحريري (1 يناير): بند «العد التنازلي» عن احتفالات رأس السنة بالألعاب النارية في الإمارات — ترفيه/كلام رأس سنة، مش خبر مهم. اترمى بدل ما يتحجز له نداء كاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0004",
-      "stage": "writer",
-      "state": "blocked",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
