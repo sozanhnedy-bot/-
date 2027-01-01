@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:49:48Z",
+  "updated_at": "2027-01-01T09:51:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17561,6 +17561,12 @@
           "reason_ar": "الكاتب لسه قريب من صياغة «النهار» (تشابه 26%) بعد 3 جولات تصحيح: «وصرح متحدث رسمي صيني بأن بلاده «ستتخذ تدابير مضادة حازمة لحماية السيادة الوطنية ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T09:51:00Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -17647,8 +17653,8 @@
       },
       "request_id": "NR-20270101-0019",
       "stage": "writer",
-      "started_at": "2027-01-01T09:49:22Z",
-      "state": "queued",
+      "started_at": "2027-01-01T09:51:00Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -17679,16 +17685,10 @@
         ],
         "title": "الصين تتوعّد بالردّ على حظر سياراتها في أميركا"
       },
-      "updated_at": "2027-01-01T09:49:44Z"
+      "updated_at": "2027-01-01T09:51:00Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:27:53Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «فيلم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T04:27:53Z",
       "robot": "radar",
@@ -18943,6 +18943,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T09:51:00Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0019 (المرحلة writer).",
+      "request_id": "NR-20270101-0019"
     }
   ]
 }
