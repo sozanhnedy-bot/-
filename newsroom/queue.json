@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:06:10Z",
+  "updated_at": "2027-01-01T23:06:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23000,6 +23000,18 @@
           "robot": "operator",
           "state": "queued",
           "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."
+        },
+        {
+          "at": "2027-01-01T23:06:57Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T23:06:57Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -23096,14 +23108,14 @@
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "generated_at": "2027-01-01T22:45:39Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-01T23:35:57Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0044",
       "stage": "publisher",
-      "started_at": "2027-01-01T22:48:46Z",
-      "state": "queued",
+      "started_at": "2027-01-01T23:06:57Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23134,7 +23146,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:55:58Z",
+      "updated_at": "2027-01-01T23:06:57Z",
       "written_by": "agent"
     },
     {
