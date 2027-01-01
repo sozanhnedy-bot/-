@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:58Z",
+  "updated_at": "2027-01-01T23:10:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23519,6 +23519,7 @@
         "writer": 1
       },
       "category": "صراع",
+      "claim": null,
       "created_at": "2027-01-01T22:00:19Z",
       "events": [
         {
@@ -23553,33 +23554,33 @@
         },
         {
           "at": "2027-01-01T23:09:51Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T23:09:53Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T23:09:56Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T23:09:58Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T23:09:58Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "fact_sheet": {
@@ -23688,13 +23689,14 @@
       "gates": {
         "length": 1
       },
+      "handoff_at": "2027-01-01T23:09:58Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية",
-        "generated_at": "2027-01-01T23:09:53Z"
+        "generated_at": "2027-01-01T23:09:53Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -23728,9 +23730,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:09:58Z",
-      "handoff_at": "2027-01-01T23:09:58Z",
-      "claim": null
+      "updated_at": "2027-01-01T23:09:58Z"
     },
     {
       "age_hours": 3.67,
@@ -23860,12 +23860,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «السيسي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25120,6 +25114,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "9 كلمة مش في القاموس ولا في المصادر (مسموحة): مؤهلة، غالبا، تكسير، للمدان، جهتها، الاحداث",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T23:10:01Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270101-0046 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0046"
     }
   ]
