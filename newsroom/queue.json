@@ -9,7 +9,7 @@
     "max_attempts": 3,
     "blocked_retry_seconds": 1800,
     "exhausted_retry_seconds": 21600,
-    "min_hours_between_posts": 1,
+    "min_hours_between_posts": 0.5,
     "thin_hosts": {
       "www.alarabiya.net": 1,
       "www.elwatannews.com": 1,
