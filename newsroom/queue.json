@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:49:47Z",
+  "updated_at": "2027-01-01T23:49:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23414,6 +23414,12 @@
           "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T23:49:49Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23507,8 +23513,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0045",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:09:22Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T23:49:49Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23533,7 +23539,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T23:09:23Z",
+      "updated_at": "2027-01-01T23:49:49Z",
       "written_by": "agent"
     },
     {
@@ -24033,12 +24039,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:21Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:30:21Z",
       "robot": "radar",
@@ -25309,6 +25309,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0044 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T23:49:49Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
