@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:52:23Z",
+  "updated_at": "2027-01-01T19:52:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20494,6 +20494,12 @@
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T19:52:25Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20502,8 +20508,8 @@
       "publication": null,
       "request_id": "NR-20270101-0030",
       "stage": "publisher",
-      "started_at": "2027-01-01T19:21:49Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T19:52:25Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -20540,7 +20546,7 @@
         ],
         "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل"
       },
-      "updated_at": "2027-01-01T19:21:49Z",
+      "updated_at": "2027-01-01T19:52:25Z",
       "written_by": "agent"
     },
     {
@@ -21324,12 +21330,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:43:16Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «al hilal saudi club» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T17:43:16Z",
       "robot": "radar",
@@ -22599,6 +22599,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0029 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0029"
+    },
+    {
+      "at": "2027-01-01T19:52:25Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0030 (المرحلة publisher).",
+      "request_id": "NR-20270101-0030"
     }
   ]
 }
