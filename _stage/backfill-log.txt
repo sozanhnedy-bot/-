@@ -1,33 +1,14 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/-/-/newsroom/backfill_images.py", line 218, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/home/runner/work/-/-/newsroom/backfill_images.py", line 131, in main
-    posts = list_posts(token, creds["blog_id"], args.limit)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/-/-/newsroom/backfill_images.py", line 52, in list_posts
-    page = _api(url, token)
-           ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/-/-/newsroom/backfill_images.py", line 43, in _api
-    with urllib.request.urlopen(request, timeout=60) as response:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 404: Not Found
+[backfill] بوستات منشورة: 100
+[backfill] assets/news-images/gen-d401c1ef2d49f5a0eb55.jpg → assets/news-images/gen-d401c1ef2d49f5a0eb55.webp (106KB → 18KB)
+[backfill] 8971976223657611538 — تم — الأسهم الآسيوية تحقق مكاسب محدودة وسط مخاوف م
+[backfill] assets/news-images/batch-20261230-phone.jpg → assets/news-images/batch-20261230-phone.webp (94KB → 17KB)
+[backfill] 9083202599004961055 — تم — التضامن تحذر الأسر من التنمر الرقمي: أخطر ما 
+[backfill] assets/news-images/batch-20261230-trump.jpg → assets/news-images/batch-20261230-trump.webp (551KB → 107KB)
+[backfill] 5171491164427945695 — تم — ترامب يربط تعطل الاتفاق مع إيران بالانقسام ال
+[backfill] assets/news-images/batch-20261230-gold.jpg → assets/news-images/batch-20261230-gold.webp (177KB → 45KB)
+[backfill] 6529402988737362433 — تم — الذهب يستقر قرب 3542 دولارًا ويسير نحو أسوأ ع
+[backfill] assets/news-images/batch-20261230-redsea.jpg → assets/news-images/batch-20261230-redsea.webp (258KB → 61KB)
+[backfill] 7110574238798000088 — تم — الحوثيون يعلنون استهداف منشآت طاقة سعودية ويد
+[backfill] assets/news-images/gen-0513f0559eaa704696ba.jpg → assets/news-images/gen-0513f0559eaa704696ba.webp (126KB → 26KB)
+[backfill] 8211381844762171587 — تم — كيم يدين الهجوم الأميركي على كوبا ويعتبره أخط
+{"posts": 100, "touched": 6, "touched_ids": ["8971976223657611538", "9083202599004961055", "5171491164427945695", "6529402988737362433", "7110574238798000088", "8211381844762171587"], "covered": [], "skipped": 0, "already_done": 6, "failed": []}

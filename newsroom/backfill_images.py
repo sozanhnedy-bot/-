@@ -32,13 +32,14 @@ IMAGE_PATTERN = re.compile(
     re.IGNORECASE)
 
 
-def _api(url: str, token: str, data: dict | None = None, method: str = "PUT") -> dict:
+def _api(url: str, token: str, data: dict | None = None, method: str = "GET") -> dict:
     headers = {"Authorization": f"Bearer {token}", "User-Agent": common.USER_AGENT}
     payload = None
     if data is not None:
         payload = json.dumps(data, ensure_ascii=False).encode("utf-8")
         headers["Content-Type"] = "application/json; charset=utf-8"
-        method = method if method != "GET" else "PUT"
+        if method == "GET":
+            method = "PUT"
     request = urllib.request.Request(url, data=payload, method=method, headers=headers)
     with urllib.request.urlopen(request, timeout=60) as response:
         return json.loads(response.read().decode("utf-8", "replace"))
