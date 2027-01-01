@@ -1,45 +1,20 @@
 == a picture asked for in the chat ==
-date: 2027-01-01T11:59:45Z
+date: 2027-01-01T12:17:43Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 4226
-WaitTime: 4229
+TotalTime: 3326
+WaitTime: 3446
 Complete
 the picture failed before it arrived
 picture logged: 0
-/sdcard/chat.png: 1 file pulled, 0 skipped. 62.9 MB/s (185099 bytes in 0.003s)
+01-01 12:18:01.335  5828  5828 I WorldNewsEditor: image prompt: order=ارسم صورة قطة مصرية بتشرب شاي على مقهى english=Egyptian cat drinking tea at a traditional outdoor cafe, sunny atmosphere, cinematic lighting, no text, no watermark, oil painting, visible brush ridges, warm studio light, canvas weave
+/sdcard/chat.png: 1 file pulled, 0 skipped. 115.2 MB/s (296435 bytes in 0.002s)
 text=""
-text="&#127908; اتكلم"
-text="+"
-text="00:00 / 00:00"
-text="إنشاء وسائط"
-text="ابعت"
-text="احفظ"
-text="اختيار صور وفيديوهات"
-text="ارسم صورة قطة مصرية بتشرب شاي على مقهى"
-text="اكتب اللي عايزه: صورة، سكريبت، ولا بوست. النشر من التطبيق لسه مش متاح."
-text="التايم لاين فاضي · اضغط + لإضافة مقطع"
-text="الكارت"
-text="بصمة البناء: مش متسجلة في النسخة دي · اتحطت: 01/01 11:59"
-text="تأثيرات"
-text="تصدير"
-text="صوت"
-text="صوتيات"
-text="صور جاهزة"
-text="فيديو"
-text="قوالب"
-text="ملصقات"
-text="نص"
-text="نصوص"
-text="وسائط"
-text="‹"
-text="⋮"
-text="▶"
-text="⛶"
-text="✕  إغلاق"
-text="✕"
+text="Close app"
+text="Pixel Launcher isn't responding"
+text="Wait"
 ::error::no picture arrived, so the chat could not be photographed
