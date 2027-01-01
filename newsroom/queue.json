@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:43:50Z",
+  "updated_at": "2027-01-01T21:44:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21437,7 +21437,7 @@
       },
       "attempts": {
         "illustrator": 1,
-        "writer": 3
+        "writer": 4
       },
       "category": "صراع",
       "created_at": "2027-01-01T18:17:37Z",
@@ -21591,6 +21591,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:44:11Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -21601,13 +21607,13 @@
         "alt": "حصيلة الانهيارات الثلجية في كشمير ترتفع إلى 72 قتيلًا وعشرة مفقودين",
         "generated_at": "2027-01-01T21:35:38Z"
       },
-      "last_error_ar": "المقال 129 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-01T21:43:29Z",
+      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
+      "next_attempt_at": "2027-01-01T21:44:41Z",
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "writer",
-      "started_at": "2027-01-01T21:43:50Z",
-      "state": "running",
+      "started_at": "2027-01-01T21:43:53Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21632,13 +21638,14 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:43:50Z",
+      "updated_at": "2027-01-01T21:44:11Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 2,
         "similarity": 1,
-        "length": 1
+        "length": 1,
+        "paragraphs": 1
       },
       "rejection": {
         "robot": "writer",
@@ -22419,50 +22426,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T20:02:59Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 19 دقيقة."
-    },
-    {
-      "at": "2027-01-01T20:03:02Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T20:21:52Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T20:25:56Z",
-      "robot": "publisher",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
-    {
-      "at": "2027-01-01T20:29:17Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0038"
-    },
-    {
-      "at": "2027-01-01T20:29:18Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0038 على البلوجر.",
-      "request_id": "NR-20270101-0038"
-    },
-    {
-      "at": "2027-01-01T20:29:23Z",
-      "robot": "publisher",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T20:31:44Z",
       "robot": "radar",
@@ -23720,6 +23683,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0036 (المرحلة writer).",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:43:56Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:43:56Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:02Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:05Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "قسم مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:10Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:11Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:11Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0036 في 18 ثانية (كود 1).",
       "request_id": "NR-20270101-0036"
     }
   ]
