@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T03:59:48Z",
+  "updated_at": "2027-01-01T03:59:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16373,16 +16373,22 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T03:59:56Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T03:08:23Z",
+      "next_attempt_at": "2027-01-01T04:59:56Z",
       "publication": null,
       "request_id": "NR-20270101-0009",
       "stage": "writer",
-      "started_at": "2027-01-01T03:59:48Z",
-      "state": "running",
+      "started_at": "2027-01-01T03:59:49Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -16413,7 +16419,7 @@
         ],
         "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان"
       },
-      "updated_at": "2027-01-01T03:59:48Z"
+      "updated_at": "2027-01-01T03:59:56Z"
     },
     {
       "article": null,
@@ -16631,13 +16637,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0005: الرادار طلب خبرًا من ترند «سعر الفراخ البيضاء اليوم» (ترتيب 1 في google_trends_eg، ظهر 2027-01-01T00:50:00Z) من 2 مصادر.",
-      "request_id": "NR-20270101-0005"
-    },
     {
       "at": "2027-01-01T01:45:00Z",
       "robot": "writer",
@@ -17877,6 +17876,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0009 (المرحلة writer).",
+      "request_id": "NR-20270101-0009"
+    },
+    {
+      "at": "2027-01-01T03:59:56Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0009 في 6 ثانية (كود 1).",
       "request_id": "NR-20270101-0009"
     }
   ]
