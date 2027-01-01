@@ -33,6 +33,40 @@ def _when(raw: object) -> datetime | None:
     return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
+def item_reason(item: dict) -> str:
+    """سبب التوقف بالعربي: الحقل، وإلا آخر حدث مكتوب، وإلا «سبب غير معروف»."""
+    reason = str(item.get("last_error_ar") or "").strip()
+    if reason:
+        return reason
+    for event in reversed(item.get("events") or []):
+        text = str((event or {}).get("reason_ar") or "").strip()
+        if text:
+            return text
+    return "سبب غير معروف"
+
+
+def is_waiting(item: dict, now: datetime) -> bool:
+    """بند مستني دوره بين البوستات — مش تعطّل.
+
+    قرار ١ يناير: البند اللي الناشر بيحجزه للفاصل بين البوستات كان بيتحسب «متعطل»
+    ويرفع بلوك أحمر بلا سبب. دوره معروف وموعده مكتوب، فبيتعدّ مستني مش واقف.
+    """
+    if effective_state(item) != common.STATE_BLOCKED:
+        return False
+    if str(item.get("stage")) != common.STAGE_PUBLISHER:
+        return False
+    moment = _when(item.get("next_attempt_at"))
+    return moment is not None and moment > now
+
+
+def effective_state(item: dict) -> str:
+    """الحالة اللي اللوحة تعرضها: البند اللي اتنشر = done، مهما كانت حالته المخزّنة."""
+    state = str(item.get("state") or "")
+    if (item.get("publication") or {}).get("url") and state != common.STATE_DONE:
+        return common.STATE_DONE
+    return state
+
+
 def is_due(now: datetime | None = None) -> bool:
     """التقرير مستحق؟ بعد ٢٠ ساعة، أو بعد الخامسة صباحًا UTC وآخر تقرير من يوم سابق."""
     now = now or datetime.now(timezone.utc)
@@ -54,7 +88,7 @@ def build(queue: dict, now: datetime | None = None) -> dict:
     """يبني نص status.md وبيانات status.json من الطابور."""
     now = now or datetime.now(timezone.utc)
     items = queue.get("items", [])
-    counts = Counter(str(i.get("state")) for i in items)
+    counts = Counter(effective_state(i) for i in items)
 
     published = [i for i in items if (i.get("publication") or {}).get("url")]
     latest = None
@@ -65,21 +99,41 @@ def build(queue: dict, now: datetime | None = None) -> dict:
 
     ours = [i for i in published
             if str((i.get("image") or {}).get("rights") or "") in common.RIGHTS_OURS]
+    licensed = [i for i in published
+                if str((i.get("image") or {}).get("rights") or "") in ("commons", "source_credit")]
+    no_image = [i for i in published
+                if str((i.get("image") or {}).get("rights") or "") in ("", "none")]
+    waiting = [i for i in items if is_waiting(i, now)]
+    waiting_ids = {id(i) for i in waiting}
+    # البند المنشور مش متعطل حتى لو حالته لسه blocked (حصل مع 0024)، والبند اللي
+    # اتقفل نهائيًا بقرار منسّق مش عطل حالي — الاتنين بيتشالوا من «محتاج مراجعة».
+    published_ids = {id(i) for i in published}
+    closed = [i for i in items
+              if effective_state(i) in ("failed", "needs_review")
+              and str(item_reason(i)).startswith("أُغلقت نهائيًا")]
+    closed_ids = {id(i) for i in closed}
     stuck = [i for i in items
-             if i.get("state") in ("blocked", "failed", "needs_review")]
-    stopped_for_image = [i for i in stuck if "صورة" in str(i.get("last_error_ar") or "")]
+             if effective_state(i) in ("blocked", "failed", "needs_review")
+             and id(i) not in waiting_ids and id(i) not in published_ids
+             and id(i) not in closed_ids]
+    stopped_for_image = [i for i in stuck if "صورة" in item_reason(i)]
 
     reasons = []
     for item in stuck[-5:]:
         reasons.append(f"{item.get('request_id')} {item.get('state')}: "
-                       f"{(item.get('last_error_ar') or 'بدون سبب مكتوب')[:120]}")
+                       f"{item_reason(item)[:120]}")
     if latest is None:
         reasons.append("مفيش أي خبر منشور لحد الآن.")
     elif (now - latest[0]).total_seconds() > 24 * 3600:
         hours = (now - latest[0]).total_seconds() / 3600
         reasons.append(f"آخر نشر قبل {hours:.0f} ساعة، أي أكثر من ٢٤ ساعة.")
-    if len(ours) < len(published):
-        reasons.append(f"{len(published) - len(ours)} خبر منشور بغير صورة من إنتاجنا.")
+    # صور المنشور: رقم للمعلومة مش عطل — العطل هو صورة برابط وحقوق غير معروفة.
+    unknown_rights = [i for i in published
+                      if (i.get("image") or {}).get("url")
+                      and str((i.get("image") or {}).get("rights") or "") not in
+                      set(common.RIGHTS_OURS) | {"commons", "source_credit"}]
+    if unknown_rights:
+        reasons.append(f"{len(unknown_rights)} خبر منشور بصورة حقوقها غير معروفة.")
     for entry in [e for e in queue.get("log", []) if str(e.get("status")) == "failed"][-3:]:
         reasons.append(f"جولة فاشلة {entry.get('at')}: {(entry.get('reason_ar') or '')[:120]}")
 
@@ -91,15 +145,17 @@ def build(queue: dict, now: datetime | None = None) -> dict:
                  f"{(latest[1].get('publication') or {}).get('url')}")
     stuck_line = (f"تحتاج مراجعة: {len(stuck)} شغلانة "
                   f"(blocked + failed + needs_review) · "
-                  f"queued: {counts.get('queued', 0)} · running: {counts.get('running', 0)}")
-    image_line = (f"صور من إنتاجنا: {len(ours)} من {len(published)} خبر منشور"
+                  f"queued: {counts.get('queued', 0)} · running: {counts.get('running', 0)} · "
+                  f"مستنية الدور (فاصل النشر): {len(waiting)}")
+    image_line = (f"الصور: {len(ours)} من إنتاجنا · {len(licensed)} مرخّصة ومنسوبة · "
+                  f"{len(no_image)} بدون صورة — من {len(published)} خبر منشور"
                   + (f" · أخبار اتوقفت بسبب صورة: {len(stopped_for_image)}" if stopped_for_image else ""))
 
     def row(item: dict) -> str:
         title = ((item.get("article") or {}).get("title")
                  or (item.get("topic") or {}).get("title") or "")[:70]
         url = (item.get("publication") or {}).get("url") or ""
-        reason = item.get("last_error_ar") or ""
+        reason = item_reason(item)
         gate = (item.get("image") or {}).get("gate") or {}
         gate_note = "مقبولة" if gate.get("ok") else (gate.get("reason_ar") or "")
         trend = (item.get("topic") or {}).get("trend") or {}
@@ -127,6 +183,11 @@ def build(queue: dict, now: datetime | None = None) -> dict:
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     lines += [row(i) for i in items[-30:]] or ["| — | — | — | — | لا شغلانات بعد | — | — | — |"]
+    if waiting:
+        lines += ["", "## مستنية الدور (فاصل النشر)", ""]
+        for item in waiting:
+            lines.append(f"- {item.get('request_id')} · {item_reason(item)} · "
+                         f"الدور بعد: {(item.get('next_attempt_at') or '—')}")
     if needs_attention:
         lines += ["", "## محتاج مراجعة", ""] + [f"- {r}" for r in reasons]
 
@@ -141,10 +202,18 @@ def build(queue: dict, now: datetime | None = None) -> dict:
             "title": (latest[1].get("article") or {}).get("title"),
         },
         "images_ours": len(ours),
+        "images_licensed": len(licensed),
+        "images_none": len(no_image),
+        "closed_final": [{"request_id": i.get("request_id"), "reason_ar": item_reason(i)}
+                         for i in closed],
         "published_total": len(published),
         "stopped_for_image": [{"request_id": i.get("request_id"),
                                "reason_ar": i.get("last_error_ar")} for i in stopped_for_image],
         "dropped_insufficient_sources": counts.get(common.STATE_DROPPED, 0),
+        "waiting": [{"request_id": i.get("request_id"), "reason_ar": item_reason(i),
+                     "next_attempt_at": i.get("next_attempt_at")} for i in waiting],
+        "waiting_count": len(waiting),
+        "stuck_count": len(stuck),
         "counts": {s: counts.get(s, 0) for s in STATES},
         "items": [{"request_id": i.get("request_id"), "state": i.get("state"), "stage": i.get("stage"),
                    "title": (i.get("article") or {}).get("title") or (i.get("topic") or {}).get("title"),

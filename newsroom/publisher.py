@@ -690,7 +690,19 @@ def handler(queue: dict, item: dict | None) -> None:
     wait_hours = max(queue_wait, live_wait)
     if wait_hours > 0:
         minutes = max(1, int(round(wait_hours * 60)))
+        if (item.get("publication") or {}).get("url"):
+            # البند اتنشر خلاص: مينفعش يتحوّل blocked بسبب الفاصل. (حصل مع 0024)
+            item["state"] = common.STATE_DONE
+            item["stage"] = common.STAGE_DONE
+            item["next_attempt_at"] = None
+            item["last_error_ar"] = None
+            common.save_queue(queue)
+            print(json.dumps({"request_id": item["request_id"], "already_published": True},
+                             ensure_ascii=False), flush=True)
+            return
         item["state"] = common.STATE_BLOCKED
+        # قرار ١ يناير: كل بند متعطل بيكتب سببه — اللوحة ما تقرأش «بدون سبب مكتوب».
+        item["last_error_ar"] = f"مستني الفاصل بين البوستات ({minutes} دقيقة)"
         item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(minutes=minutes))
         common.record_event(
             item, "publisher", common.STATE_BLOCKED,
