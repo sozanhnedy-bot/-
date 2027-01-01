@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:10:55Z",
+  "updated_at": "2027-01-01T15:10:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19187,6 +19187,12 @@
           "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T15:10:57Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19271,8 +19277,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0025",
       "stage": "publisher",
-      "started_at": "2027-01-01T13:57:30Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T15:10:57Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19303,7 +19309,7 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T13:57:30Z"
+      "updated_at": "2027-01-01T15:10:57Z"
     },
     {
       "article": null,
@@ -19983,13 +19989,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T12:43:45Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0025 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0025"
-    },
     {
       "at": "2027-01-01T12:43:48Z",
       "robot": "illustrator",
@@ -21286,6 +21285,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0023 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0023"
+    },
+    {
+      "at": "2027-01-01T15:10:57Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0025 (المرحلة publisher).",
+      "request_id": "NR-20270101-0025"
     }
   ]
 }
