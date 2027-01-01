@@ -1,5 +1,20 @@
-[coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
-[main 0243b7a] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 2 insertions(+), 2 deletions(-)
+[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
+[main 9e41717] newsroom: بدء illustrator على NR-20270101-0045
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+Unstaged changes after reset:
+D	assets/news-images/NR-20270101-0043.png
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+[main 2014bea] newsroom: بدء illustrator على NR-20270101-0045
+ 1 file changed, 17 insertions(+), 43 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   ba3490e..2014bea  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء illustrator على NR-20270101-0045
+[coordinator] illustrator → NR-20270101-0045
+{"request_id": "NR-20270101-0045", "image": null, "reason": "مفيش صورة حقيقية ولا مطابقة كومنز"}
+[chain] illustrator → writer (newsroom-writer.yml): تم
+[main 1a4e743] newsroom: illustrator خلّص NR-20270101-0045
+ 2 files changed, 22 insertions(+), 15 deletions(-)
+ delete mode 100644 assets/news-images/NR-20270101-0043.png
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD

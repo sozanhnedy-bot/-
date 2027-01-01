@@ -23718,12 +23718,6 @@
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -24962,6 +24956,12 @@
       "robot": "coordinator",
       "status": "failed",
       "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 2027-01-01T22:55:58Z) والدمج فشل بعد 3 محاولات: الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة."
+    },
+    {
+      "at": "2027-01-01T22:59:58Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [chain] illustrator → writer (newsroom-writer.yml): تم · [main 1a4e743] newsroom: illustrator خلّص NR-20270101-0045 · 2 files changed, 22 insertions(+), 15 deletions(-) · delete mode 100644 assets/news-images/NR-20270101-0043.png · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
