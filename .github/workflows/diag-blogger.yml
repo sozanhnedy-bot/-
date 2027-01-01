@@ -1,0 +1,101 @@
+name: Diag blogger api 1 Jan
+
+# تشخيص: ليه ماركب كارت الفيديو v2 وقع قبل ما يكتب الباك أب؟
+# بيسجّل نتيجة التوكن وقراءة البوست من الـAPI في _stage/diag-blogger.json.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: diag-blogger
+  cancel-in-progress: false
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: افحص التوكن وقراءة البوست
+        run: |
+          python - <<'PYCODE'
+          import json, os, urllib.parse, urllib.request
+          from pathlib import Path
+
+          out = {"at": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")}
+          c = {k: (os.environ.get(k) or "").strip() for k in
+               ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")}
+          out["env_present"] = {k: bool(v) for k, v in c.items()}
+          out["blog_id"] = c["BLOGGER_BLOG_ID"]
+          try:
+              body = urllib.parse.urlencode({
+                  "client_id": c["BLOGGER_CLIENT_ID"],
+                  "client_secret": c["BLOGGER_CLIENT_SECRET"],
+                  "refresh_token": c["BLOGGER_REFRESH_TOKEN"],
+                  "grant_type": "refresh_token",
+              }).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST",
+                                           headers={"Content-Type": "application/x-www-form-urlencoded"})
+              tok = json.loads(urllib.request.urlopen(req, timeout=30).read().decode()).get("access_token", "")
+              out["token_ok"] = bool(tok)
+          except Exception as exc:
+              out["token_error"] = "%s: %s" % (type(exc).__name__, exc)
+              try:
+                  out["token_error_body"] = exc.read().decode()[:400]
+              except Exception:
+                  pass
+              tok = ""
+
+          if tok:
+              url = "https://www.googleapis.com/blogger/v3/blogs/%s/posts/4847650311623081656" % c["BLOGGER_BLOG_ID"]
+              try:
+                  req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})
+                  post = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+                  content = post.get("content") or ""
+                  out.update({"post_ok": True, "title": post.get("title"), "url": post.get("url"),
+                              "status": post.get("status"), "content_bytes": len(content.encode()),
+                              "has_onclick": "onclick=" in content,
+                              "has_v1_marker": "margin:0 0 20px" in content,
+                              "first_div": content[:160]})
+              except Exception as exc:
+                  out["post_error"] = "%s: %s" % (type(exc).__name__, exc)
+                  try:
+                      out["post_error_body"] = exc.read().decode()[:400]
+                  except Exception:
+                      pass
+
+          Path("_stage").mkdir(parents=True, exist_ok=True)
+          Path("_stage/diag-blogger.json").write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(out, ensure_ascii=False, indent=2))
+          PYCODE
+      - name: ادفع النتيجة
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _stage/diag-blogger.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "مفيش ملف نتيجة"
+            exit 0
+          fi
+          git commit -m "site: نتيجة تشخيص بلوجر API"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          exit 1
