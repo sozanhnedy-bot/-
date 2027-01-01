@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:57:32Z",
+  "updated_at": "2027-01-01T13:57:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19520,6 +19520,12 @@
           "reason_ar": "استنى 31 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T13:57:34Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19601,8 +19607,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0027",
       "stage": "publisher",
-      "started_at": "2027-01-01T13:24:17Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T13:57:34Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19627,16 +19633,10 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:24:17Z"
+      "updated_at": "2027-01-01T13:57:34Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T11:06:41Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
     {
       "at": "2027-01-01T11:06:56Z",
       "robot": "radar",
@@ -20952,6 +20952,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0025 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T13:57:34Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
+      "request_id": "NR-20270101-0027"
     }
   ]
 }
