@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:51:51Z",
+  "updated_at": "2027-01-01T10:51:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17114,6 +17114,14 @@
         "word_count": 326
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T10:51:50Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.27
+      },
       "created_at": "2027-01-01T05:07:06Z",
       "events": [
         {
@@ -17160,24 +17168,25 @@
         },
         {
           "at": "2027-01-01T10:51:51Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "9073216968140426235",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "عالم"
         ],
         "published_at": "2027-01-01T12:51:51+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html"
       },
       "request_id": "NR-20270101-0015",
       "stage": "done",
@@ -17208,16 +17217,7 @@
         "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية"
       },
       "updated_at": "2027-01-01T10:51:51Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T10:51:50Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.27,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "article": {
@@ -18173,12 +18173,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T08:34:44Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «اصالة نصري» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T08:34:44Z",
       "robot": "radar",
@@ -19448,6 +19442,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0015 على البلوجر.",
+      "request_id": "NR-20270101-0015"
+    },
+    {
+      "at": "2027-01-01T10:51:56Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0015 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0015"
     }
   ]
