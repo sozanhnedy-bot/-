@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:44:14Z",
+  "updated_at": "2027-01-01T21:44:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22142,7 +22142,7 @@
       },
       "attempts": {
         "illustrator": 1,
-        "writer": 2
+        "writer": 3
       },
       "category": "صراع",
       "cover_rounds": 1,
@@ -22225,11 +22225,17 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:44:34Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 76%) بعد 3 جولات تصحيح: «وأضاف المسؤولون في تقييمهم أن «في أوائل عام 2026، طلب المسؤولون الكوبيون بإلحاح ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "gates": {
         "other": 2,
-        "similarity": 1
+        "similarity": 2
       },
       "image": {
         "alt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
@@ -22251,8 +22257,8 @@
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270101-0041.jpg",
         "width": 1200
       },
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 50%) بعد 3 جولات تصحيح: «ووقع على التقييم كل من مدير الاستخبارات الوطنية جاي كلايتون ومدير وكالة الاستخبا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2027-01-01T21:41:39Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 76%) بعد 3 جولات تصحيح: «وأضاف المسؤولون في تقييمهم أن «في أوائل عام 2026، طلب المسؤولون الكوبيون بإلحاح ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "robot": "writer",
@@ -22260,9 +22266,9 @@
         "count": 1
       },
       "request_id": "NR-20270101-0041",
-      "stage": "writer",
-      "started_at": "2027-01-01T21:44:14Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T21:44:17Z",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22287,7 +22293,7 @@
         ],
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
-      "updated_at": "2027-01-01T21:44:14Z",
+      "updated_at": "2027-01-01T21:44:34Z",
       "written_by": "agent",
       "keywords_retry": true,
       "fact_sheet": {
@@ -22432,48 +22438,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «dar e nijaat» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «burnley f.c. vs sheffield united standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T20:31:55Z",
       "robot": "radar",
@@ -23739,6 +23703,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0041 (المرحلة writer).",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:21Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:21Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (21 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:21Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 21 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:26Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:30Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:31Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الجزيرة نت 76%",
+      "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:34Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0041 في 17 ثانية (كود 1).",
       "request_id": "NR-20270101-0041"
     }
   ]
