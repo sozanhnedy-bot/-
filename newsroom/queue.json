@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:28:07Z",
+  "updated_at": "2027-01-01T01:28:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15891,15 +15891,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T01:28:18Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T02:28:18Z",
       "publication": null,
       "request_id": "NR-20270101-0004",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15940,17 +15946,11 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T01:28:07Z",
-      "started_at": "2027-01-01T01:28:07Z"
+      "updated_at": "2027-01-01T01:28:18Z",
+      "started_at": "2027-01-01T01:28:09Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T22:04:39Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سنه جديده» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2026-12-31T22:04:39Z",
       "robot": "radar",
@@ -17185,6 +17185,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0004 (المرحلة writer).",
+      "request_id": "NR-20270101-0004"
+    },
+    {
+      "at": "2027-01-01T01:28:18Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0004 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0004"
     }
   ]
