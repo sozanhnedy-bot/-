@@ -121,11 +121,60 @@ jobs:
           if [ "${ROBOT}" = "radar" ]; then
             python -m newsroom.radar
           else
-            if [ -z "${REQUEST_ID}" ]; then
-              echo "::error::الروبوت ${ROBOT} محتاج request_id"
+            RID="${REQUEST_ID}"
+            # لو مفيش request_id، الروبوت ياخد أول بند مستحق في الطابور بنفس المرحلة
+            # بدل ما يفشل، وبيسجّل السطر ده في لوج الطابور.
+            if [ -z "${RID}" ]; then
+              RID="$(python - <<'PYCODE'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          robot = (os.environ.get("ROBOT") or "").strip()
+          path = Path("newsroom/queue.json")
+          queue = json.loads(path.read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+
+
+          def is_due(item):
+              na = item.get("next_attempt_at")
+              if not na:
+                  return True
+              try:
+                  return datetime.fromisoformat(str(na).replace("Z", "+00:00")) <= now
+              except Exception:
+                  return True
+
+
+          items = [i for i in queue.get("items", []) if str(i.get("stage")) == robot]
+          ready = [i for i in items if is_due(i)]
+          ready.sort(key=lambda i: str(i.get("next_attempt_at") or ""))
+          pick = (ready or items)[:1]
+          if not pick:
+              raise SystemExit(0)
+          item = pick[0]
+          rid = str(item.get("request_id") or "")
+          if rid:
+              stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+              queue.setdefault("log", []).append({
+                  "at": stamp,
+                  "robot": robot,
+                  "status": "auto_pick",
+                  "reason_ar": "الروبوت " + robot + " اشتغل بالكود " + rid + " المختار تلقائيًا: أول بند مستحق في الطابور.",
+                  "request_id": rid,
+              })
+              queue["log"] = queue["log"][-200:]
+              path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(rid)
+          PYCODE
+          )"
+            fi
+            if [ -z "${RID}" ]; then
+              echo "::error::الروبوت ${ROBOT} محتاج request_id — ومفيش بند في الطابور على مرحلته"
               exit 1
             fi
-            python -m "newsroom.${ROBOT}" --request-id "${REQUEST_ID}"
+            echo "request_id المستخدم: ${RID}"
+            python -m "newsroom.${ROBOT}" --request-id "${RID}"
           fi
 
       - name: Run one coordinator round
