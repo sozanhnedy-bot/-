@@ -17248,13 +17248,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T02:45:33Z",
-      "robot": "coordinator",
-      "status": "not_important",
-      "reason_ar": "NR-20270101-0012 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
-      "request_id": "NR-20270101-0012"
-    },
-    {
       "at": "2027-01-01T02:45:36Z",
       "robot": "coordinator",
       "status": "restart",
@@ -18496,6 +18489,12 @@
     },
     {
       "at": "2027-01-01T08:11:18Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T08:30:34Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
