@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:44:34Z",
+  "updated_at": "2027-01-01T21:44:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22360,8 +22360,8 @@
     {
       "request_id": "NR-20270101-0042",
       "created_at": "2027-01-01T21:18:51Z",
-      "updated_at": "2027-01-01T21:18:51Z",
-      "state": "queued",
+      "updated_at": "2027-01-01T21:44:38Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
@@ -22431,19 +22431,20 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T21:44:38Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "agent_first": true,
-      "written_by": "agent"
+      "written_by": "agent",
+      "started_at": "2027-01-01T21:44:38Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «السيسي» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T20:31:55Z",
       "robot": "radar",
@@ -23753,6 +23754,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0041 في 17 ثانية (كود 1).",
       "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:44:38Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0042 (المرحلة publisher).",
+      "request_id": "NR-20270101-0042"
     }
   ]
 }
