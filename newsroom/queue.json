@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:47:19Z",
+  "updated_at": "2027-01-01T21:47:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22398,7 +22398,8 @@
         "word_count": 267
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "عام",
       "cover_rounds": 1,
@@ -22445,10 +22446,17 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:47:22Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "gates": {
-        "other": 1
+        "other": 1,
+        "similarity": 1
       },
       "image": {
         "path": null,
@@ -22458,14 +22466,18 @@
         "alt": "المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تعقب استمر سنوات",
         "generated_at": "2027-01-01T21:47:16Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T21:47:52Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب",
+        "count": 1
+      },
       "request_id": "NR-20270101-0042",
-      "stage": "editor",
-      "started_at": "2027-01-01T21:47:19Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T21:47:21Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22490,7 +22502,7 @@
         ],
         "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بتنظيم الدولة بعد ملاحقتهم سنوات"
       },
-      "updated_at": "2027-01-01T21:47:19Z",
+      "updated_at": "2027-01-01T21:47:22Z",
       "written_by": "agent"
     },
     {
@@ -22645,18 +22657,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:18:51Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T21:18:51Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T21:18:51Z",
       "robot": "radar",
@@ -23959,6 +23959,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0042 (المرحلة editor).",
+      "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:47:22Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "34 كلمة مش في القاموس ولا في المصادر (مسموحة): اعتقال، قيادات، وبإشراف، الكرخ، استخبارية، يسمها",
+      "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:47:22Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0042 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0042"
     }
   ]
