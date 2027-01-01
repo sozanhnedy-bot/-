@@ -55,6 +55,7 @@ jobs:
           python3 scripts/patch_voice_guard3.py
           python3 scripts/patch_voice_pace.py
           python3 scripts/patch_voice_echo.py
+          python3 scripts/patch_voice_picker.py
 
       - name: Commit the patch
         run: |
@@ -185,6 +186,14 @@ jobs:
           done
           echo "::error::could not push the recording"
           exit 1
+
+      - name: Keep the debug APK so it can be installed and tried
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: world-news-voice-picker-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
 
       - name: Upload the wav and the report
         if: always()
