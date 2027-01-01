@@ -748,6 +748,22 @@ public final class EditorActivity extends Activity {
         LinearLayout.LayoutParams radarParams = new LinearLayout.LayoutParams(-2, -2);
         radarParams.setMargins(dp(6), 0, 0, 0);
         quick.addView(radarChip, radarParams);
+
+        // One tap says whether our voice works, without sending a whole message first.
+        TextView voiceTest = new TextView(this);
+        voiceTest.setText("اختبار الصوت");
+        voiceTest.setTextColor(WHITE);
+        voiceTest.setTextSize(13);
+        voiceTest.setGravity(Gravity.CENTER);
+        GradientDrawable testEdge = round(0x00000000, 12);
+        testEdge.setStroke(dp(1), 0x55FFFFFF);
+        voiceTest.setBackground(testEdge);
+        voiceTest.setPadding(dp(12), dp(6), dp(12), dp(6));
+        voiceTest.setContentDescription("اختبار الصوت");
+        voiceTest.setOnClickListener(v -> runVoiceTest());
+        LinearLayout.LayoutParams testParams = new LinearLayout.LayoutParams(-2, -2);
+        testParams.setMargins(dp(6), 0, 0, 0);
+        quick.addView(voiceTest, testParams);
         for (String[] preset : presets) {
             TextView chip = new TextView(this);
             chip.setText(preset[0]);
@@ -2521,6 +2537,35 @@ public final class EditorActivity extends Activity {
         }
     }
 
+    /** «اختبار الصوت»: one short sentence through the same read a call uses, then it is played. */
+    private void runVoiceTest() {
+        final String voice = VoiceChoice.chosen(this);
+        chatAppend("اختبار الصوت: بجرب صوت " + voice + "…");
+        android.util.Log.i("WorldNewsEditor", "voice test: start voice=" + voice);
+        Thread worker = new Thread(() -> {
+            final long started = System.currentTimeMillis();
+            try {
+                final String path = GeminiSpeech.generateConversationalBlocking(
+                        getApplicationContext(), "أهلاً بيك، ده اختبار الصوت.", voice);
+                android.util.Log.i("WorldNewsEditor", "voice test: gemini ready voice=" + voice
+                        + " ms=" + (System.currentTimeMillis() - started));
+                runOnUiThread(() -> {
+                    boolean played = playVoiceFile(path, System.currentTimeMillis());
+                    chatAppend(played
+                            ? "اختبار الصوت: نجح — صوت Gemini اشتغل (" + voice + ")."
+                            : "اختبار الصوت: فشل — الملف اتولد بس مش بيتشغل.");
+                });
+            } catch (Throwable error) {
+                final String reason = error.getMessage() == null
+                        ? error.getClass().getSimpleName() : error.getMessage();
+                android.util.Log.i("WorldNewsEditor", "voice test: failed " + reason);
+                runOnUiThread(() -> chatAppend("اختبار الصوت: فشل — " + reason));
+            }
+        }, "voice-test");
+        worker.setDaemon(true);
+        worker.start();
+    }
+
     private void speakWithDevice(String text, String why, long started) {
         if (callVoice == null) {
             android.util.Log.i("WorldNewsEditor", "voice call: spoken by nobody gemini="
@@ -2532,6 +2577,9 @@ public final class EditorActivity extends Activity {
             voiceDone("nobody", started);
             return;
         }
+        // He heard the phone's voice and nothing said why: name the reason on screen.
+        chatAppend("الصوت مش متاح — بستخدم صوت الجهاز. السبب: "
+                + (why.isEmpty() ? "مفيش رد من Gemini" : why));
         callVoice.speak(text, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "call");
         android.util.Log.i("WorldNewsEditor", "voice call: spoken by device chars=" + text.length()
                 + " gemini=" + (why.isEmpty() ? "unavailable" : why));
