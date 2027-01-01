@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:45:51Z",
+  "updated_at": "2027-01-01T12:45:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18930,6 +18930,7 @@
       "attempts": {
         "writer": 1
       },
+      "claim": null,
       "created_at": "2027-01-01T12:42:11Z",
       "events": [
         {
@@ -18988,33 +18989,33 @@
         },
         {
           "at": "2027-01-01T12:45:44Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T12:45:46Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T12:45:49Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T12:45:51Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T12:45:51Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "fact_sheet": {
@@ -19084,13 +19085,14 @@
       "gates": {
         "numbers": 1
       },
+      "handoff_at": "2027-01-01T12:45:51Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واشنطن وطهران",
-        "generated_at": "2027-01-01T12:45:46Z"
+        "generated_at": "2027-01-01T12:45:46Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -19130,19 +19132,10 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T12:45:51Z",
-      "handoff_at": "2027-01-01T12:45:51Z",
-      "claim": null
+      "updated_at": "2027-01-01T12:45:51Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:22:44Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): أرواحهم، تتزايد، ميدانية، تركزتا، اضطرت، الإغاثة",
-      "request_id": "NR-20270101-0021"
-    },
     {
       "at": "2027-01-01T10:22:44Z",
       "robot": "editor",
@@ -20448,6 +20441,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): الصعاب، تعقيبا، معبرا، المحن، أبنائها، رفضته",
+      "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T12:45:54Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270101-0025 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0025"
     }
   ]
