@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:09:51Z",
+  "updated_at": "2027-01-01T01:14:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15613,7 +15613,9 @@
     },
     {
       "article": null,
-      "attempts": {},
+      "attempts": {
+        "writer": 1
+      },
       "created_at": "2027-01-01T00:56:44Z",
       "events": [
         {
@@ -15627,16 +15629,22 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T01:14:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
+      "next_attempt_at": "2027-01-01T01:15:17Z",
       "publication": null,
       "request_id": "NR-20270101-0001",
       "stage": "writer",
       "started_at": "2027-01-01T00:57:45Z",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15661,7 +15669,15 @@
         ],
         "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران"
       },
-      "updated_at": "2027-01-01T00:57:45Z"
+      "updated_at": "2027-01-01T01:14:47Z",
+      "gates": {
+        "other": 1
+      },
+      "rejection": {
+        "robot": "writer",
+        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
+        "count": 1
+      }
     },
     {
       "article": null,
