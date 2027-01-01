@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:21Z",
+  "updated_at": "2027-01-01T23:09:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23357,6 +23357,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T23:09:23Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -23444,14 +23450,14 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-01T23:36:23Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0045",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:09:21Z",
-      "state": "running",
+      "started_at": "2027-01-01T23:09:22Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23476,7 +23482,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T23:09:21Z",
+      "updated_at": "2027-01-01T23:09:23Z",
       "written_by": "agent"
     },
     {
