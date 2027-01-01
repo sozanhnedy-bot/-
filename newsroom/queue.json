@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T06:07:18Z",
+  "updated_at": "2027-01-01T06:07:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16426,6 +16426,14 @@
         "word_count": 168
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T06:07:17Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.27
+      },
       "created_at": "2027-01-01T02:08:01Z",
       "events": [
         {
@@ -16472,30 +16480,31 @@
         },
         {
           "at": "2027-01-01T06:07:15Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T06:07:18Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_806.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_806.html"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "8961327127386992847",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_806.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "اقتصاد"
         ],
         "published_at": "2027-01-01T08:07:17+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_806.html"
       },
       "request_id": "NR-20270101-0009",
       "stage": "done",
@@ -16532,16 +16541,7 @@
         "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان"
       },
       "updated_at": "2027-01-01T06:07:18Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T06:07:17Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.27,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "article": {
@@ -17061,12 +17061,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:09Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «انستجرام» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T02:08:09Z",
       "robot": "radar",
@@ -18307,6 +18301,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0009 على البلوجر.",
+      "request_id": "NR-20270101-0009"
+    },
+    {
+      "at": "2027-01-01T06:07:21Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0009 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0009"
     }
   ]
