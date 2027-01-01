@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:57:13Z",
+  "updated_at": "2027-01-01T13:57:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18369,6 +18369,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T13:57:17Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html"
         }
       ],
       "fact_sheet": {
@@ -18455,7 +18461,7 @@
       "gates": {
         "similarity": 1
       },
-      "handoff_at": "2027-01-01T10:54:25Z",
+      "handoff_at": null,
       "image": {
         "alt": "استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع",
         "generated_at": "2027-01-01T10:54:13Z",
@@ -18465,13 +18471,23 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T13:55:09Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "1893326645520763596",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-01T15:57:16+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20270101-0022",
-      "stage": "publisher",
-      "started_at": "2027-01-01T13:57:13Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T13:57:15Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18502,7 +18518,15 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T13:57:13Z"
+      "updated_at": "2027-01-01T13:57:17Z",
+      "blog_check": {
+        "checked_at": "2027-01-01T13:57:16Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.3,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "article": {
@@ -19583,18 +19607,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:55:01Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T10:55:04Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T10:56:20Z",
       "robot": "writer",
@@ -20901,6 +20913,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0022 (المرحلة publisher).",
+      "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T13:57:16Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T13:57:17Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0022 على البلوجر.",
       "request_id": "NR-20270101-0022"
     }
   ]
