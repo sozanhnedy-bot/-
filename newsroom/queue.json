@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:44:57Z",
+  "updated_at": "2027-01-01T01:45:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15965,6 +15965,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «سعر الفراخ البيضاء اليوم» (ترتيب 1 في google_trends_eg، ظهر 2027-01-01T00:50:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T01:45:00Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -15973,7 +15979,8 @@
       "publication": null,
       "request_id": "NR-20270101-0005",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2027-01-01T01:45:00Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16008,16 +16015,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T01:44:57Z"
+      "updated_at": "2027-01-01T01:45:00Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T22:06:23Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T22:27:43Z",
       "robot": "radar",
@@ -17252,6 +17253,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0005: الرادار طلب خبرًا من ترند «سعر الفراخ البيضاء اليوم» (ترتيب 1 في google_trends_eg، ظهر 2027-01-01T00:50:00Z) من 2 مصادر.",
+      "request_id": "NR-20270101-0005"
+    },
+    {
+      "at": "2027-01-01T01:45:00Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0005 (المرحلة writer).",
       "request_id": "NR-20270101-0005"
     }
   ]
