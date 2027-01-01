@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:20:28Z",
+  "generated_at": "2027-01-01T23:31:19Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (29 دقيقة) · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (27 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
@@ -19,7 +19,7 @@
   ],
   "published_total": 67,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 46,
+  "dropped_insufficient_sources": 47,
   "waiting": [
     {
       "request_id": "NR-20270101-0044",
@@ -52,12 +52,12 @@
     }
   ],
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 3,
     "done": 67,
     "failed": 1,
-    "dropped_insufficient_sources": 46,
+    "dropped_insufficient_sources": 47,
     "needs_review": 0
   },
   "items": [
@@ -1526,14 +1526,14 @@
     },
     {
       "request_id": "NR-20270101-0048",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 280 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     },
     {
       "request_id": "NR-20270101-0049",
