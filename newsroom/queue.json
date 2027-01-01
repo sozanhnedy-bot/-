@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:55:30Z",
+  "updated_at": "2027-01-01T12:55:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18351,6 +18351,12 @@
           "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T12:55:32Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18452,8 +18458,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0022",
       "stage": "publisher",
-      "started_at": "2027-01-01T11:54:55Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T12:55:32Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18484,7 +18490,7 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T11:54:56Z"
+      "updated_at": "2027-01-01T12:55:32Z"
     },
     {
       "article": {
@@ -19179,13 +19185,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:24:26Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0021"
-    },
     {
       "at": "2027-01-01T10:24:30Z",
       "robot": "writer",
@@ -20493,6 +20492,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0017 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0017"
+    },
+    {
+      "at": "2027-01-01T12:55:32Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0022 (المرحلة publisher).",
+      "request_id": "NR-20270101-0022"
     }
   ]
 }
