@@ -1,0 +1,169 @@
+name: Newsroom · نشر مقال وكيل
+
+# مسار احتياطي دائم (قرار علاء، ١ يناير ٢٠٢٧): لما الكاتب الآلي يقع على حصة الموديل (429)،
+# البند ما يستناش تجديد الحصة — الوكيل بيكتب المقال بنفسه من المصادر اللي قراها كاملة،
+# ويحطّه في _stage/agent-articles.json، والوركفلو ده بيدخّله الطابور على مرحلة النشر.
+#
+# بعد الدفع، push على newsroom/queue.json بيولّع جولة المنسّق، والمنسّق بيطلب الناشر،
+# فالنشر بيمشي على نفس البوابة والفحوصات (تكرار، صورة، فواصل النشر) زي أي بوست تاني.
+#
+# كل مقال وكيل بيتسجّل في newsroom/data/agent-written.json بالـrequest_id، عشان يبان
+# بعدين أي بوست كتبه وكيل وأي بوست كتبه الكاتب.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = اعرض اللي هيتعمل من غير ما تكتب حاجة"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: agent-publish
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+        timeout-minutes: 5
+
+      - name: ادمج مقالات الوكيل في الطابور
+        run: |
+          python - <<'PYCODE'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          dry = (os.environ.get("DRY_RUN") or "0").strip() == "1"
+          queue_path = Path("newsroom/queue.json")
+          payload_path = Path("_stage/agent-articles.json")
+          log_path = Path("newsroom/data/agent-written.json")
+
+          queue = json.loads(queue_path.read_text(encoding="utf-8"))
+          payload = json.loads(payload_path.read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+          items = {str(i.get("request_id")): i for i in queue.get("items", [])}
+
+          def event(item, state, reason):
+              item.setdefault("events", []).append({
+                  "at": stamp, "robot": "agent", "state": state, "reason_ar": reason,
+              })
+
+          applied, dropped, skipped = [], [], []
+          for entry in payload.get("articles") or []:
+              rid = str(entry.get("request_id") or "")
+              item = items.get(rid)
+              if item is None:
+                  skipped.append({"request_id": rid, "why": "البند مش في الطابور"})
+                  continue
+              if (item.get("article") or {}).get("html") or item.get("state") == "done":
+                  skipped.append({"request_id": rid, "why": "البند عنده مقال أو منشور بالفعل"})
+                  continue
+              article = entry.get("article") or {}
+              if not str(article.get("html") or "").strip() or not str(article.get("title") or "").strip():
+                  skipped.append({"request_id": rid, "why": "المقال ناقص عنوان أو متن"})
+                  continue
+              item["article"] = article
+              item["written_by"] = "agent"
+              item["stage"] = "publisher"
+              item["last_error_ar"] = None
+              delay = int(entry.get("delay_minutes") or 0)
+              if delay > 0:
+                  item["state"] = "blocked"
+                  item["next_attempt_at"] = (now + timedelta(minutes=delay)).isoformat(
+                      timespec="seconds").replace("+00:00", "Z")
+                  why = "مقال كتبه الوكيل بعد ما الكاتب وقع على حصة الموديل (429). النشر مؤجل " + str(delay) + " دقيقة احترامًا للفاصل بين البوستات."
+              else:
+                  item["state"] = "queued"
+                  item["next_attempt_at"] = None
+                  why = "مقال كتبه الوكيل بعد ما الكاتب وقع على حصة الموديل (429). جاهز للنشر على مرحلة الناشر."
+              event(item, item["state"], why)
+              applied.append({"request_id": rid, "title": article["title"], "delay_minutes": delay})
+
+          for entry in payload.get("drops") or []:
+              rid = str(entry.get("request_id") or "")
+              item = items.get(rid)
+              if item is None or item.get("state") == "done":
+                  skipped.append({"request_id": rid, "why": "البند مش في الطابور أو منشور"})
+                  continue
+              reason = str(entry.get("reason_ar") or "قرار تحريري: البند مش خبر.")
+              item["state"] = "dropped_insufficient_sources"
+              item["stage"] = "done"
+              item["last_error_ar"] = reason
+              item["next_attempt_at"] = None
+              event(item, "dropped_insufficient_sources", reason)
+              dropped.append({"request_id": rid, "reason_ar": reason})
+
+          log = {"schema_version": 1, "note": "لوج البوستات اللي كتبها الوكيل بنفسه بدل الكاتب الآلي. رابط النشر في newsroom/queue.json تحت publication.url لنفس الـrequest_id.", "entries": []}
+          if log_path.is_file():
+              try:
+                  log = json.loads(log_path.read_text(encoding="utf-8"))
+              except ValueError:
+                  pass
+          log.setdefault("entries", [])
+          for row in applied:
+              rid = row["request_id"]
+              srcs = ((items[rid].get("article") or {}).get("sources") or [])
+              log["entries"].append({
+                  "at": stamp, "request_id": rid, "title": row["title"],
+                  "written_by": "agent", "action": "published",
+                  "reason": "الكاتب الآلي وقع على حصة الموديل (429)",
+                  "sources": [s.get("url") for s in srcs],
+              })
+          for row in dropped:
+              rid = row["request_id"]
+              topic = items[rid].get("topic") or {}
+              log["entries"].append({
+                  "at": stamp, "request_id": rid, "title": topic.get("title"),
+                  "written_by": "agent", "action": "dropped", "reason": row["reason_ar"],
+              })
+          log["entries"] = log["entries"][-500:]
+
+          print(json.dumps({"applied": applied, "dropped": dropped, "skipped": skipped,
+                            "dry_run": dry}, ensure_ascii=False, indent=2))
+          if dry:
+              raise SystemExit(0)
+
+          queue_path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          log_path.parent.mkdir(parents=True, exist_ok=True)
+          log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("queue.json و agent-written.json اتكتبوا")
+          PYCODE
+
+      - name: ادفع التغيير
+        if: env.DRY_RUN != '1'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add newsroom/queue.json newsroom/data/agent-written.json
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير — البنود كانت متلمسة بالفعل"
+            exit 0
+          fi
+          git commit -m "newsroom: مقال وكيل بدل الكاتب (حصة الموديل خلصت)"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} failed"
+            sleep $((attempt * 5))
+          done
+          echo "::error::ما قدرناش ندفع بعد ثلاث محاولات"
+          exit 1
