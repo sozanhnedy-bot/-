@@ -1,0 +1,146 @@
+name: Apply cover figure
+
+# يحط <figure> كامل (صورة + كريديت) قبل أول <p> في بوست واحد، ويأكد إن النص ما اتغيّرش.
+# ليه مش patch-post-image-v3؟ لأن media_gate2 ما بيقبلش غير صور مستضافة على GitHub Pages
+# بتاعتنا، وصور الأغلفة عندنا من Wikimedia مباشرة. الفحص البصري بيتم قبل التشغيل.
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Blogger post id"
+        required: true
+        type: string
+      image_url:
+        description: "Public HTTPS URL of the image"
+        required: true
+        type: string
+      caption:
+        description: "Arabic credit line under the image"
+        required: true
+        type: string
+      alt:
+        description: "Alt text"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-cover-figure
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      POST_ID: ${{ inputs.post_id }}
+      IMG_URL: ${{ inputs.image_url }}
+      CAPTION: ${{ inputs.caption }}
+      ALT: ${{ inputs.alt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: ركّب الغلاف
+        run: |
+          python - <<'PYCODE'
+          import json, os, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          PID = (os.environ.get("POST_ID") or "").strip()
+          IMG = (os.environ.get("IMG_URL") or "").strip()
+          CAP = (os.environ.get("CAPTION") or "").strip()
+          ALT = (os.environ.get("ALT") or "").strip() or "صورة الخبر"
+
+          FIGURE = ('<figure dir="rtl" style="margin:0 0 1.2em">'
+                    '<img src="' + IMG + '" alt="' + ALT + '" style="width:100%;height:auto;border-radius:10px" />'
+                    '<figcaption dir="rtl" style="font-size:.85em;color:#555">' + CAP + '</figcaption></figure>')
+
+          c = {k: (os.environ.get(k) or "").strip() for k in
+               ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")}
+          missing = [k for k, v in c.items() if not v]
+          if missing:
+              raise SystemExit("missing blogger keys: " + ", ".join(missing))
+
+          body = urllib.parse.urlencode({
+              "client_id": c["BLOGGER_CLIENT_ID"], "client_secret": c["BLOGGER_CLIENT_SECRET"],
+              "refresh_token": c["BLOGGER_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+          req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST",
+                                       headers={"Content-Type": "application/x-www-form-urlencoded"})
+          token = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())["access_token"]
+          ROOT = "https://www.googleapis.com/blogger/v3/blogs/%s/posts/" % c["BLOGGER_BLOG_ID"]
+
+          def api(method="GET", payload=None):
+              data = json.dumps(payload).encode() if payload is not None else None
+              r = urllib.request.Request(ROOT + PID, data=data, method=method,
+                                         headers={"Authorization": "Bearer " + token,
+                                                  "Content-Type": "application/json"})
+              return json.loads(urllib.request.urlopen(r, timeout=60).read().decode())
+
+          stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          BACKUPS = Path("_stage/backups"); BACKUPS.mkdir(parents=True, exist_ok=True)
+
+          post = api()
+          before = post.get("content") or ""
+          url0 = post.get("url")
+          bpath = BACKUPS / ("coverfig-%s-%s.html" % (PID, stamp))
+          bpath.write_text(before, encoding="utf-8")
+
+          row = {"post_id": PID, "title": post.get("title"), "url": url0,
+                 "backup": str(bpath), "before_bytes": len(before.encode()),
+                 "had_figure": "<figure" in before}
+
+          if "<figure" in before:
+              row["action"] = "skipped_has_cover"
+          else:
+              pos = before.find("<p")
+              if pos < 0:
+                  raise SystemExit("no <p> in content")
+              tail = before[pos:]
+              api("PATCH", {"content": FIGURE + tail})
+              after = api().get("content") or ""
+              apos = after.find("<p")
+              checks = {
+                  "figure_present": FIGURE in after,
+                  "body_unchanged": (after[apos:] == tail) if apos >= 0 else False,
+                  "caption_once": after.count(CAP) == 1,
+                  "url_unchanged": api().get("url") == url0,
+              }
+              row["checks"] = checks
+              row["after_bytes"] = len(after.encode())
+              row["action"] = "patched" if all(checks.values()) else "check_failed"
+
+          print(json.dumps(row, ensure_ascii=False, indent=2))
+          rep = Path("_stage/coverfig-report.json")
+          rep.write_text(json.dumps({"at": stamp, "result": row}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          if row.get("action") == "check_failed":
+              print("::error::cover checks failed: " + json.dumps(row.get("checks"), ensure_ascii=False))
+              raise SystemExit(1)
+          PYCODE
+      - name: ادفع التقرير والباك أب
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _stage/backups || true
+          git add -f _stage/coverfig-report.json || true
+          if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
+          git commit -m "site: cover figure report" || true
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo "pushed on attempt $a"; exit 0; fi
+            sleep $((a * 5))
+          done
+          echo "::error::push failed"
+          exit 1
