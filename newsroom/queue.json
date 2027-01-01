@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:54:34Z",
+  "updated_at": "2027-01-01T10:54:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18373,6 +18373,12 @@
           "reason_ar": "الرادار طلب الخبر «مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\"» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T10:54:35Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -18381,7 +18387,7 @@
       "publication": null,
       "request_id": "NR-20270101-0023",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18412,16 +18418,11 @@
         ],
         "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\""
       },
-      "updated_at": "2027-01-01T10:53:40Z"
+      "updated_at": "2027-01-01T10:54:35Z",
+      "started_at": "2027-01-01T10:54:35Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T09:49:10Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
     {
       "at": "2027-01-01T09:49:15Z",
       "robot": "radar",
@@ -19691,6 +19692,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0022 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T10:54:35Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0023 (المرحلة writer).",
+      "request_id": "NR-20270101-0023"
     }
   ]
 }
