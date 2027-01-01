@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:21:56Z",
+  "updated_at": "2027-01-01T19:21:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20868,6 +20868,12 @@
           "reason_ar": "استنى 17 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T19:21:58Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20876,8 +20882,8 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "publisher",
-      "started_at": "2027-01-01T19:03:05Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T19:21:58Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20902,7 +20908,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T19:03:05Z",
+      "updated_at": "2027-01-01T19:21:58Z",
       "written_by": "agent"
     },
     {
@@ -21255,12 +21261,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:39Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «نادي ليفربول» رياضة عادية — مش خبر مهم."
-    },
     {
       "at": "2027-01-01T17:41:39Z",
       "robot": "radar",
@@ -22522,6 +22522,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0031 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T19:21:58Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0034 (المرحلة publisher).",
+      "request_id": "NR-20270101-0034"
     }
   ]
 }
