@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:50:26Z",
+  "updated_at": "2027-01-01T19:02:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21028,148 +21028,63 @@
       },
       "updated_at": "2027-01-01T18:50:22Z",
       "written_by": "agent"
+    },
+    {
+      "age_hours": 0.39,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "عام",
+      "created_at": "2027-01-01T19:02:28Z",
+      "events": [
+        {
+          "at": "2027-01-01T19:02:28Z",
+          "reason_ar": "الرادار طلب الخبر «بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً» من 3 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T19:47:28Z",
+      "publication": null,
+      "request_id": "NR-20270101-0038",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2027-01-01T19:02:28Z",
+        "primary_source": "الشرق الأوسط",
+        "primary_url": "https://aawsat.com/node/5359302",
+        "published_at": "2027-01-01T18:39:17Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2027-01-01T18:39:17Z",
+            "summary": "قالت بريطانيا، الجمعة، إنها سحبت موظفيها من إيران مؤقتاً بسبب الوضع الأمني الراهن، بعد يوم من قول الرئيس الأميركي دونالد ترمب إنه «لا شيء وشيكاً» ضد إيران.",
+            "url": "https://aawsat.com/node/5359302"
+          },
+          {
+            "name": "RT عربية",
+            "published_at": "2027-01-01T18:56:25Z",
+            "summary": "أعلنت وزارة الخارجية البريطانية سحب موظفيها من إيران مؤقتا بسبب الوضع الأمني، مؤكدة أن سفارتها في طهران تواصل عملها عن بعد.",
+            "url": "https://rtarabic.com/world/1870138-/"
+          },
+          {
+            "name": "عربي21",
+            "published_at": "2027-01-01T18:46:18Z",
+            "summary": "بريطانيا تقرر سحب موظفيها الدبلوماسيين من إيران مؤقتا، على خلفية تدهور الوضع الأمني وتصاعد التوترات الإقليمية.",
+            "url": "https://arabi21.com/story/1812585/%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7-%D8%AA%D8%B3%D8%AD%D8%A8-%D9%85%D9%88%D8%B8%D9%81%D9%8A-%D8%B3%D9%81%D8%A7%D8%B1%D8%AA%D9%87%D8%A7-%D9%85%D9%86-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B5%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D9%88%D8%AA%D8%B1%D8%A7%D8%AA-%D9%85%D8%A7%D8%B0%D8%A7-%D9%8A%D8%AD%D8%AF%D8%AB"
+          }
+        ],
+        "title": "بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً"
+      },
+      "updated_at": "2027-01-01T19:02:28Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:10:52Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0030 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0030"
-    },
-    {
-      "at": "2027-01-01T17:10:55Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T17:10:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T17:13:37Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T17:19:17Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0025 (المرحلة publisher).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T17:19:20Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T17:19:22Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0025 على البلوجر.",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T17:19:27Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0025 في 7 ثانية (كود 0).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T17:19:29Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T17:19:34Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T17:19:37Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
-      "request_id": "NR-20270101-0028"
-    },
-    {
-      "at": "2027-01-01T17:19:42Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0028 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0028"
-    },
-    {
-      "at": "2027-01-01T17:19:44Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
-      "request_id": "NR-20270101-0029"
-    },
-    {
-      "at": "2027-01-01T17:19:50Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0029"
-    },
-    {
-      "at": "2027-01-01T17:19:52Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0030 (المرحلة publisher).",
-      "request_id": "NR-20270101-0030"
-    },
-    {
-      "at": "2027-01-01T17:19:57Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0030 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0030"
-    },
-    {
-      "at": "2027-01-01T17:30:05Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 14 دقيقة."
-    },
-    {
-      "at": "2027-01-01T17:30:09Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T17:41:24Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
-    },
-    {
-      "at": "2027-01-01T17:41:31Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «al hilal saudi club» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T17:41:31Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «burnley vs sheffield united» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T17:41:31Z",
       "robot": "radar",
@@ -22289,6 +22204,133 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T19:02:17Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «رئيس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «tax» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ترتيب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «al-nassr vs al hilal sfc standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «saudi arabia 2027 borrowing plan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سي إن إن» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «أشرف زكي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «محمد صلاح» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «ترتيب الدوري السعودي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «نادي ليفربول» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «neom sc vs al-ahli saudi fc standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «robinio vaz» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «وايكومب واندررز ضد ليستر سيتي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «العشاء اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-01T19:02:28Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0038: الرادار طلب الخبر «بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً» من 3 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0038"
     }
   ]
 }
