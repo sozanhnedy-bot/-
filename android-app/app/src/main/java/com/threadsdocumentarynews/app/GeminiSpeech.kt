@@ -82,8 +82,8 @@ object GeminiSpeech {
             }
             val key = BuildConfig.AI_API_KEY
             if (key.isBlank()) throw IllegalStateException("مفتاح AI مش موجود في البناء.")
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/"
-                    + MODEL_NAME + ":generateContent?key=" + key
+            val url = "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL_NAME +
+                    ":generateContent?key=" + key
             // A video asks for a voice per scene, and a burst of them is what earns the 429. One
             // call at a time, at least 1.5 s apart, and three retries before anything is given up.
             val body = VoiceGate.serialised {
