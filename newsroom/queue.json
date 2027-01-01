@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:24:15Z",
+  "updated_at": "2027-01-01T13:24:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19460,6 +19460,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T13:24:17Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 31 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -19536,13 +19542,13 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": null,
+      "next_attempt_at": "2027-01-01T13:55:17Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0027",
       "stage": "publisher",
-      "started_at": "2027-01-01T13:24:15Z",
-      "state": "running",
+      "started_at": "2027-01-01T13:24:17Z",
+      "state": "blocked",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19567,7 +19573,7 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:24:15Z"
+      "updated_at": "2027-01-01T13:24:17Z"
     }
   ],
   "log": [
