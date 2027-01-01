@@ -8,38 +8,79 @@ REPORT=docs/screenshots/voice-picker-report.txt
 mkdir -p docs/screenshots
 : > "$REPORT"
 note() { echo "$@" | tee -a "$REPORT"; }
+
+dump() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
+  adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+}
+
+# The emulator's launcher likes to raise an "isn't responding" dialog over the app; it covers the
+# screen the proof is about, so it is dismissed before anything is read.
+dismiss_dialogs() {
+  for attempt in 1 2 3; do
+    dump
+    if grep -qiE "isn't responding|Not responding" /tmp/ui.xml; then
+      note "dismissing a system dialog on attempt $attempt"
+      if grep -q 'text="Wait"' /tmp/ui.xml; then
+        NUMS=$(grep -o 'text="Wait"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+        set -- $NUMS
+        [ $# -eq 4 ] && adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) || true
+      else
+        adb shell input keyevent KEYCODE_BACK || true
+      fi
+      sleep 3
+    else
+      return 0
+    fi
+  done
+}
+
 adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
 adb shell settings put global worldnews_harness 1 || true
+adb shell settings put global anr_show_background 0 || true
+adb shell settings put secure anr_show_background 0 || true
 adb shell am force-stop "$PKG" || true
 adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es section 'الشات'" >> "$REPORT" 2>&1 || true
-sleep 10
-adb shell input swipe 540 1700 540 700 400 || true
-sleep 2
-adb shell input swipe 540 1700 540 900 400 || true
-sleep 3
+sleep 14
+dismiss_dialogs
+
+# The row sits in the chat sheet's pick list. It is looked for down the sheet, one swipe at a time,
+# because how far it sits depends on the sheet's own content.
+NUMS=""
+for attempt in $(seq 1 8); do
+  dismiss_dialogs
+  dump
+  NUMS=$(grep -o 'text="صوت الرد"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+  if [ -n "$NUMS" ]; then note "the row appeared on attempt $attempt"; break; fi
+  adb shell input swipe 540 1500 540 1100 300 || true
+  sleep 2
+done
+
 adb shell screencap -p /sdcard/row.png
 adb pull /sdcard/row.png docs/screenshots/voice-picker-row.png >> "$REPORT" 2>&1 || true
-adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
-adb pull /sdcard/ui.xml /tmp/ui.xml >> "$REPORT" 2>&1 || true
-if [ -s /tmp/ui.xml ]; then
-  grep -o 'text="[^"]*"' /tmp/ui.xml | sort -u | tee -a "$REPORT" | head -40
-  NUMS=$(grep -o 'text="صوت الرد"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
-  note "picker row bounds: ${NUMS:-not found}"
-  if [ -n "$NUMS" ]; then
-    set -- $NUMS
-    X=$(( ($1 + $3) / 2 ))
-    Y=$(( ($2 + $4) / 2 ))
-    note "picker row centre: $X $Y"
-    adb shell input tap $X $Y || true
-    sleep 4
-    adb shell screencap -p /sdcard/list.png
-    adb pull /sdcard/list.png docs/screenshots/voice-picker-list.png >> "$REPORT" 2>&1 || true
-    adb shell uiautomator dump /sdcard/ui2.xml > /dev/null 2>&1 || true
-    adb pull /sdcard/ui2.xml /tmp/ui2.xml >> "$REPORT" 2>&1 || true
-    grep -o 'text="[^"]*"' /tmp/ui2.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -40
-  else
-    note "::error::the voice row was not found on the sheet"
-  fi
+grep -o 'text="[^"]*"' /tmp/ui.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -30
+note "picker row bounds: ${NUMS:-not found}"
+
+if [ -z "$NUMS" ]; then
+  note "::error::the voice row was not found on the sheet"
+  exit 1
+fi
+
+set -- $NUMS
+X=$(( ($1 + $3) / 2 ))
+Y=$(( ($2 + $4) / 2 ))
+note "picker row centre: $X $Y"
+adb shell input tap $X $Y || true
+sleep 5
+dismiss_dialogs
+adb shell screencap -p /sdcard/list.png
+adb pull /sdcard/list.png docs/screenshots/voice-picker-list.png >> "$REPORT" 2>&1 || true
+dump
+grep -o 'text="[^"]*"' /tmp/ui.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -30
+if grep -qE 'text="(Charon|Zubenelgenubi|Sadachbia|Sulafat|Leda)"' /tmp/ui.xml; then
+  note "voice list open: yes"
+else
+  note "::error::the voice list did not open"
 fi
 for f in docs/screenshots/voice-picker-row.png docs/screenshots/voice-picker-list.png; do
   if [ -s "$f" ]; then note "ok: $f $(wc -c < "$f") bytes"; else note "::error::missing $f"; fi
