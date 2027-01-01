@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:14:16Z",
+  "updated_at": "2027-01-01T22:14:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22811,6 +22811,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T22:14:19Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -22819,7 +22825,7 @@
       "publication": null,
       "request_id": "NR-20270101-0045",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22844,8 +22850,9 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T21:47:09Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T22:14:19Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T22:14:19Z"
     },
     {
       "age_hours": 1.62,
@@ -22897,13 +22904,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:37:40Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0034 في 18 ثانية (كود 1).",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:37:42Z",
       "robot": "writer",
@@ -24185,6 +24185,13 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:14:19Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
