@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:51:00Z",
+  "updated_at": "2027-01-01T09:51:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 3,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 6
+      "www.alquds.co.uk": 7
     },
     "idle_chain": 0
   },
@@ -17540,7 +17540,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2027-01-01T09:49:15Z",
       "events": [
@@ -17567,6 +17567,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T09:51:13Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 247 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "fact_sheet": {
@@ -17640,21 +17646,22 @@
         }
       },
       "gates": {
-        "similarity": 1
+        "similarity": 1,
+        "length": 1
       },
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «النهار» (تشابه 26%) بعد 3 جولات تصحيح: «وصرح متحدث رسمي صيني بأن بلاده «ستتخذ تدابير مضادة حازمة لحماية السيادة الوطنية ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2027-01-01T09:50:14Z",
+      "last_error_ar": "المقال 247 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T09:53:13Z",
       "publication": null,
       "rejection": {
-        "count": 1,
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه النهار تشابه # بعد # جولات تصحيح وصرح متحدث رسمي صيني بان بلاده س"
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
+        "count": 1
       },
       "request_id": "NR-20270101-0019",
       "stage": "writer",
-      "started_at": "2027-01-01T09:51:00Z",
-      "state": "running",
+      "started_at": "2027-01-01T09:51:03Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -17685,49 +17692,10 @@
         ],
         "title": "الصين تتوعّد بالردّ على حظر سياراتها في أميركا"
       },
-      "updated_at": "2027-01-01T09:51:00Z"
+      "updated_at": "2027-01-01T09:51:13Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:27:53Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-01T04:27:53Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0014: الرادار طلب الخبر «الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0014"
-    },
-    {
-      "at": "2027-01-01T04:27:56Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
-    },
-    {
-      "at": "2027-01-01T04:27:58Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0014 (المرحلة writer).",
-      "request_id": "NR-20270101-0014"
-    },
-    {
-      "at": "2027-01-01T04:28:07Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0014 في 6 ثانية (كود 1).",
-      "request_id": "NR-20270101-0014"
-    },
-    {
-      "at": "2027-01-01T04:28:10Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
     {
       "at": "2027-01-01T04:28:13Z",
       "robot": "coordinator",
@@ -18949,6 +18917,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0019 (المرحلة writer).",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T09:51:07Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 336)، www.annahar.com: جلب 0 حرف ← متصفح 3305 حرف (النهاية 3305)",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T09:51:08Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (18 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T09:51:08Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T09:51:12Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T09:51:12Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 241 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270101-0019"
+    },
+    {
+      "at": "2027-01-01T09:51:13Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0019 في 10 ثانية (كود 1).",
       "request_id": "NR-20270101-0019"
     }
   ]
