@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:51Z",
+  "updated_at": "2027-01-01T23:09:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23556,6 +23556,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T23:09:53Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -23664,15 +23670,22 @@
       "gates": {
         "length": 1
       },
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية",
+        "generated_at": "2027-01-01T23:09:53Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0046",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T23:09:51Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T23:09:53Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23697,7 +23710,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:09:51Z"
+      "updated_at": "2027-01-01T23:09:53Z"
     },
     {
       "age_hours": 3.67,
@@ -23827,12 +23840,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25084,6 +25091,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0046 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T23:09:54Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0046 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0046"
     }
   ]
