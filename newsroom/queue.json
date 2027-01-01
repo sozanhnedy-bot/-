@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:57:35Z",
+  "updated_at": "2027-01-01T13:57:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19523,15 +19523,15 @@
         },
         {
           "at": "2027-01-01T13:57:34Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T13:57:35Z",
+          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -19643,12 +19643,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T11:06:56Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «حكم قضائي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T11:06:56Z",
       "robot": "radar",
@@ -20964,6 +20958,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:57:37Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0027"
     }
   ]
