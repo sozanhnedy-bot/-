@@ -1,13 +1,13 @@
 آخر نشر: 2027-01-01T05:59+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html
-تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 1
 صور من إنتاجنا: 30 من 47 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T04:00:59Z
+آخر تحديث: 2027-01-01T04:02:14Z
 
-queued: 0 · running: 0 · blocked: 5 · done: 46 · failed: 1 · dropped_insufficient_sources: 42 · needs_review: 0
-اترمى لنقص مصادر: 42
+queued: 0 · running: 1 · blocked: 3 · done: 46 · failed: 1 · dropped_insufficient_sources: 43 · needs_review: 0
+اترمى لنقص مصادر: 43
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 94 · منشورة: 47
 
@@ -40,17 +40,16 @@ queued: 0 · running: 0 · blocked: 5 · done: 46 · failed: 1 · dropped_insuff
 | NR-20270101-0006 | dropped_insufficient_sources | done | — | ترمب يحيي قانوناً مناهضاً للشيوعية لاستهداف المتعاطفين مع كوبا | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 | NR-20270101-0007 | dropped_insufficient_sources | done | — | ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 | NR-20270101-0008 | blocked | writer | — | باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20270101-0009 | blocked | writer | — | هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0009 | running | writer | — | هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0010 | blocked | writer | — | الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0011 | blocked | writer | — | ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0012 | dropped_insufficient_sources | done | — | ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
-| NR-20270101-0013 | blocked | writer | شمخاني ايران (#4) | شمخاني ايران | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0013 | dropped_insufficient_sources | done | شمخاني ايران (#4) | شمخاني ايران | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 
 ## محتاج مراجعة
 
+- NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20270101-0009 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0010 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20270101-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 17 خبر منشور بغير صورة من إنتاجنا.
