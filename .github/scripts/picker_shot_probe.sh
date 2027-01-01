@@ -63,7 +63,7 @@ dismiss_dialogs
 NUMS=""
 for attempt in $(seq 1 8); do
   dump
-  NUMS=$(grep -o 'text="صوت الرد"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+  NUMS=$(grep -o 'text="صوت الرد[^"]*"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
   if [ -n "$NUMS" ]; then note "the row appeared on attempt $attempt"; break; fi
   if [ "$attempt" -gt 3 ]; then adb shell input swipe 540 1500 540 1200 300 || true; fi
   sleep 2
@@ -72,7 +72,7 @@ done
 adb shell screencap -p /sdcard/row.png
 adb pull /sdcard/row.png docs/screenshots/voice-picker-row.png >> "$REPORT" 2>&1 || true
 grep -o 'text="[^"]*"' /tmp/ui.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -30
-note "picker row bounds: ${NUMS:-not found}"
+note "picker row: $(grep -o 'text="صوت الرد[^"]*"' /tmp/ui.xml | head -1) bounds: ${NUMS:-not found}"
 
 if [ -z "$NUMS" ]; then
   note "::error::the voice row was not found on the sheet"
