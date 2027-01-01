@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T08:30:32Z",
+  "generated_at": "2027-01-01T08:35:08Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 20 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 21 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T09:32:52+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2013.html",
-    "request_id": "NR-20270101-0010",
-    "title": "الذهب يتجه لأكبر خسارة سنوية منذ 2013… فقد أكثر من ألفي دولار من قمته"
+    "published_at": "2027-01-01T10:34:26+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html",
+    "request_id": "NR-20270101-0011",
+    "title": "ترامب يعيّن لي زيلدين قائماً بأعمال سفير أميركا بالأمم المتحدة"
   },
   "images_ours": 30,
-  "published_total": 50,
+  "published_total": 51,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 43,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 5,
-    "done": 49,
+    "blocked": 4,
+    "done": 50,
     "failed": 1,
     "dropped_insufficient_sources": 43,
     "needs_review": 0
@@ -1557,11 +1557,11 @@
     },
     {
       "request_id": "NR-20270101-0011",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "ترامب يعيّن لي زيلدين قائماً بأعمال سفير أميركا بالأمم المتحدة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1638,6 +1638,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20270101-0018",
+      "state": "queued",
+      "stage": "writer",
+      "title": "بالصور: كيف استقبل العالم سنة 2027؟",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار جملة تجمع نحو 100 1000 شخص) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
     }
   ]
 }
