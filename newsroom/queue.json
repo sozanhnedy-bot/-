@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:07:23Z",
+  "updated_at": "2027-01-01T05:45:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16457,6 +16457,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 65 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T05:45:50Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -16465,8 +16471,8 @@
       "publication": null,
       "request_id": "NR-20270101-0009",
       "stage": "publisher",
-      "started_at": "2027-01-01T04:01:00Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T05:45:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -16497,7 +16503,7 @@
         ],
         "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان"
       },
-      "updated_at": "2027-01-01T04:01:00Z",
+      "updated_at": "2027-01-01T05:45:50Z",
       "written_by": "agent"
     },
     {
@@ -17018,13 +17024,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:01Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0009: الرادار طلب الخبر «هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان» من 3 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0009"
-    },
     {
       "at": "2027-01-01T02:08:05Z",
       "robot": "radar",
@@ -18261,6 +18260,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T05:45:50Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0009 (المرحلة publisher).",
+      "request_id": "NR-20270101-0009"
     }
   ]
 }
