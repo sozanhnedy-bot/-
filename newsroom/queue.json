@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:22:41Z",
+  "updated_at": "2027-01-01T10:22:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17916,6 +17916,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T10:22:42Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -17994,8 +18000,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0021",
       "stage": "editor",
-      "started_at": "2027-01-01T10:22:39Z",
-      "state": "queued",
+      "started_at": "2027-01-01T10:22:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18020,17 +18026,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:22:39Z"
+      "updated_at": "2027-01-01T10:22:42Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:33:25Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0016 في 9 ثانية (كود 1).",
-      "request_id": "NR-20270101-0016"
-    },
     {
       "at": "2027-01-01T07:33:29Z",
       "robot": "coordinator",
@@ -19291,6 +19290,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0021 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:22:42Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0021 (المرحلة editor).",
       "request_id": "NR-20270101-0021"
     }
   ]
