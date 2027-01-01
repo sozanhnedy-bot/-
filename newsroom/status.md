@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T11:48+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/46-2026.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 52 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T09:53:12Z
+آخر تحديث: 2027-01-01T09:57:22Z
 
-queued: 1 · running: 0 · blocked: 3 · done: 51 · failed: 1 · dropped_insufficient_sources: 44 · needs_review: 0
+queued: 0 · running: 0 · blocked: 3 · done: 51 · failed: 1 · dropped_insufficient_sources: 44 · needs_review: 0
 اترمى لنقص مصادر: 44
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 100 · منشورة: 52
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 3 · done: 51 · failed: 1 · dropped_insuff
 | NR-20270101-0016 | blocked | publisher | — | «ميتا» تدفع 150 مليون دولار لتكساس لتسوية قضية «كامبريدج أناليتيكا» | — | — | — |
 | NR-20270101-0017 | blocked | publisher | — | ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلوّح بضربات جديدة | — | — | — |
 | NR-20270101-0018 | dropped_insufficient_sources | done | — | بالصور: كيف استقبل العالم سنة 2027؟ | — | — | قرار تحريري: احتفالات رأس السنة في العالم — مش خبر مهم (مفيش قرار/أمن/ |
-| NR-20270101-0019 | queued | writer | — | الصين تتوعّد بالردّ على حظر سياراتها في أميركا | — | — | المقال 247 كلمة وأقل من الحد 250، فرجع للكاتب. |
+| NR-20270101-0019 | closed_quality_gate | done | — | الصين تتوعّد بالردّ على حظر سياراتها في أميركا | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 124 كلمة وأقل من الحد 25 |
 
 ## محتاج مراجعة
 

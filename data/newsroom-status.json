@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T09:53:12Z",
+  "generated_at": "2027-01-01T09:57:22Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 22 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 44,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
     "blocked": 3,
     "done": 51,
@@ -1652,14 +1652,14 @@
     },
     {
       "request_id": "NR-20270101-0019",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "الصين تتوعّد بالردّ على حظر سياراتها في أميركا",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 247 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 124 كلمة وأقل من الحد 250، فرجع للكاتب."
     }
   ]
 }
