@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:45:14Z",
+  "updated_at": "2027-01-01T01:46:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15977,16 +15977,22 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-01T01:46:27Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T02:45:10Z",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0005",
-      "stage": "writer",
+      "stage": "done",
       "started_at": "2027-01-01T01:45:03Z",
-      "state": "blocked",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16021,16 +16027,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T01:45:10Z"
+      "updated_at": "2027-01-01T01:46:27Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T22:27:51Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «العد التنازلي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2026-12-31T22:27:51Z",
       "robot": "radar",
@@ -17268,6 +17268,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:46:27Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0005 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0005"
     }
   ]
 }
