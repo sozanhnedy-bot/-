@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:46:00Z",
+  "updated_at": "2027-01-01T12:55:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17399,6 +17399,12 @@
           "reason_ar": "استنى 11 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T12:55:22Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -17407,8 +17413,8 @@
       "publication": null,
       "request_id": "NR-20270101-0017",
       "stage": "publisher",
-      "started_at": "2027-01-01T12:42:58Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T12:55:22Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -17439,7 +17445,7 @@
         ],
         "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلمّح لاحتمال ضربات جديدة"
       },
-      "updated_at": "2027-01-01T12:42:59Z",
+      "updated_at": "2027-01-01T12:55:22Z",
       "written_by": "agent"
     },
     {
@@ -19149,13 +19155,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T10:24:12Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0021 (المرحلة writer).",
-      "request_id": "NR-20270101-0021"
-    },
-    {
       "at": "2027-01-01T10:24:19Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -20462,6 +20461,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T12:55:22Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0017 (المرحلة publisher).",
+      "request_id": "NR-20270101-0017"
     }
   ]
 }
