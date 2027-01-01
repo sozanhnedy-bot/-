@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:22:37Z",
+  "updated_at": "2027-01-01T10:22:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17910,6 +17910,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:22:39Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -17974,15 +17980,22 @@
           ]
         }
       },
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "سقوط ضحايا بنيران غارات إسرائيلية في قطاع غزة واستمرار خروقات التهدئة",
+        "generated_at": "2027-01-01T10:22:39Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0021",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T10:22:37Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T10:22:39Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18007,17 +18020,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:22:37Z"
+      "updated_at": "2027-01-01T10:22:39Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:33:20Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 368)، www.annahar.com: جلب 0 حرف ← متصفح 4100 حرف (النهاية 4100)",
-      "request_id": "NR-20270101-0016"
-    },
     {
       "at": "2027-01-01T07:33:25Z",
       "robot": "writer",
@@ -19278,6 +19284,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0021 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:22:41Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0021 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0021"
     }
   ]
