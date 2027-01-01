@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:14Z",
+  "updated_at": "2027-01-01T18:20:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19759,6 +19759,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T18:20:20Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html"
         }
       ],
       "fact_sheet": {
@@ -19825,7 +19831,7 @@
       "gates": {
         "quotes": 1
       },
-      "handoff_at": "2027-01-01T13:24:11Z",
+      "handoff_at": null,
       "image": {
         "alt": "استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي والإيراني",
         "generated_at": "2027-01-01T13:24:06Z",
@@ -19835,13 +19841,24 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T18:19:32Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "2089616811394846606",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-01T20:20:19+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 21.99
+      },
       "rejection": null,
       "request_id": "NR-20270101-0027",
-      "stage": "publisher",
-      "started_at": "2027-01-01T18:20:14Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T18:20:17Z",
+      "state": "done",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19866,7 +19883,15 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T18:20:14Z"
+      "updated_at": "2027-01-01T18:20:20Z",
+      "blog_check": {
+        "checked_at": "2027-01-01T18:20:18Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.5,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "article": {
@@ -20814,18 +20839,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:50Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ: مفيش شغل مستحق وكل المفتوح بعيد."
-    },
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «آبولا» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T16:24:55Z",
       "robot": "radar",
@@ -22048,6 +22061,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T18:20:17Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T18:20:20Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0027 على البلوجر.",
       "request_id": "NR-20270101-0027"
     }
   ]
