@@ -17854,13 +17854,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T06:07:17Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0009"
-    },
-    {
       "at": "2027-01-01T06:07:18Z",
       "robot": "publisher",
       "status": "done",
@@ -19120,6 +19113,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T10:09:15Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
