@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:45:43Z",
+  "updated_at": "2027-01-01T22:45:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22847,7 +22847,9 @@
         "title": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "word_count": 423
       },
-      "attempts": {},
+      "attempts": {
+        "writer": 1
+      },
       "category": "صراع",
       "cover_rounds": 1,
       "created_at": "2027-01-01T21:46:57Z",
@@ -22947,6 +22949,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:45:46Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "fact_sheet": {
@@ -23030,7 +23038,9 @@
           ]
         }
       },
-      "gates": {},
+      "gates": {
+        "quotes": 1
+      },
       "image": {
         "path": null,
         "url": null,
@@ -23039,14 +23049,18 @@
         "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
         "generated_at": "2027-01-01T22:45:39Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T22:46:16Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "اقتباس بدون اسم مصدره جميع الخيارات مطروحه فرجع للكاتب",
+        "count": 1
+      },
       "request_id": "NR-20270101-0044",
-      "stage": "editor",
-      "started_at": "2027-01-01T22:45:43Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T22:45:45Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23077,7 +23091,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:45:43Z",
+      "updated_at": "2027-01-01T22:45:46Z",
       "written_by": "agent"
     },
     {
@@ -23460,18 +23474,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:16:42Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T22:16:45Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T22:18:29Z",
       "robot": "writer",
@@ -24693,6 +24695,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0044 (المرحلة editor).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:45:46Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): دولتي، نفذتها، تحركاتها، الاستخباراتي، توريد، وماناغوا",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:45:46Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
     }
   ]
