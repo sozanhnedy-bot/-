@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:22:48Z",
+  "updated_at": "2027-01-01T10:24:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17930,6 +17930,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T10:24:12Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18012,8 +18018,8 @@
       },
       "request_id": "NR-20270101-0021",
       "stage": "writer",
-      "started_at": "2027-01-01T10:22:44Z",
-      "state": "queued",
+      "started_at": "2027-01-01T10:24:12Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18038,19 +18044,13 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:22:44Z",
+      "updated_at": "2027-01-01T10:24:12Z",
       "gates": {
         "quotes": 1
       }
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:48:17Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 44 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2027-01-01T07:48:21Z",
       "robot": "coordinator",
@@ -19315,6 +19315,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T10:24:12Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0021 (المرحلة writer).",
+      "request_id": "NR-20270101-0021"
     }
   ]
 }
