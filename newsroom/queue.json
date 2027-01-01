@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:22:42Z",
+  "updated_at": "2027-01-01T10:22:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17884,7 +17884,9 @@
         "title": "سقوط ضحايا بنيران غارات إسرائيلية في قطاع غزة واستمرار خروقات التهدئة",
         "word_count": 312
       },
-      "attempts": {},
+      "attempts": {
+        "writer": 1
+      },
       "created_at": "2027-01-01T10:22:12Z",
       "events": [
         {
@@ -17922,6 +17924,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:22:44Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "fact_sheet": {
@@ -17994,14 +18002,18 @@
         "alt": "سقوط ضحايا بنيران غارات إسرائيلية في قطاع غزة واستمرار خروقات التهدئة",
         "generated_at": "2027-01-01T10:22:39Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T10:23:14Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "writer",
+        "signature": "اقتباس بدون اسم مصدره غارتين ضد ارهابيين فرجع للكاتب",
+        "count": 1
+      },
       "request_id": "NR-20270101-0021",
-      "stage": "editor",
-      "started_at": "2027-01-01T10:22:42Z",
-      "state": "running",
+      "stage": "writer",
+      "started_at": "2027-01-01T10:22:44Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18026,22 +18038,13 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:22:42Z"
+      "updated_at": "2027-01-01T10:22:44Z",
+      "gates": {
+        "quotes": 1
+      }
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:33:29Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
-    {
-      "at": "2027-01-01T07:33:32Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T07:34:45Z",
       "robot": "coordinator",
@@ -19297,6 +19300,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0021 (المرحلة editor).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:22:44Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): أرواحهم، تتزايد، ميدانية، تركزتا، اضطرت، الإغاثة",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:22:44Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0021 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0021"
     }
   ]
