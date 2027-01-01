@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:11:08Z",
+  "updated_at": "2027-01-01T15:11:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19793,6 +19793,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T15:11:10Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -19879,7 +19885,7 @@
       },
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T14:57:13Z",
+      "next_attempt_at": "2027-01-01T16:11:10Z",
       "publication": null,
       "rejection": {
         "count": 1,
@@ -19888,8 +19894,8 @@
       },
       "request_id": "NR-20270101-0028",
       "stage": "publisher",
-      "started_at": "2027-01-01T15:11:08Z",
-      "state": "running",
+      "started_at": "2027-01-01T15:11:10Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -19914,7 +19920,7 @@
         ],
         "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير"
       },
-      "updated_at": "2027-01-01T15:11:08Z",
+      "updated_at": "2027-01-01T15:11:10Z",
       "written_by": "agent"
     },
     {
