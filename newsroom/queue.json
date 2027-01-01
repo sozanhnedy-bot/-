@@ -19340,13 +19340,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T10:51:50Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0015"
-    },
-    {
       "at": "2027-01-01T10:51:51Z",
       "robot": "publisher",
       "status": "done",
@@ -20660,6 +20653,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 57 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2027-01-01T12:58:12Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
