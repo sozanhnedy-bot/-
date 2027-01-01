@@ -19943,13 +19943,6 @@
     {
       "at": "2027-01-01T12:43:20Z",
       "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270101-0024"
-    },
-    {
-      "at": "2027-01-01T12:43:20Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0024 في 14 ثانية (كود 1).",
       "request_id": "NR-20270101-0024"
@@ -21244,6 +21237,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0023 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0023"
+    },
+    {
+      "at": "2027-01-01T14:57:14Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
