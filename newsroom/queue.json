@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:28Z",
+  "updated_at": "2027-01-01T21:35:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21128,6 +21128,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T21:35:31Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -21143,8 +21149,8 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "editor",
-      "started_at": "2027-01-01T21:35:27Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:35:31Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21169,7 +21175,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:35:27Z",
+      "updated_at": "2027-01-01T21:35:31Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -21938,12 +21944,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:17Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23222,6 +23222,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0034 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:35:31Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0034 (المرحلة editor).",
       "request_id": "NR-20270101-0034"
     }
   ]
