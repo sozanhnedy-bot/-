@@ -14,7 +14,8 @@ on:
       - ".github/scripts/picker_shot_probe.sh"
       - ".github/scripts/chat_image_probe.sh"
       - ".github/scripts/chat_panel_probe.sh"
-      - ".github/scripts/transitions_probe4.sh"
+      - ".github/scripts/transitions_probe5.sh"
+      - ".github/scripts/voice_call_probe.sh"
 
 permissions:
   contents: write
@@ -51,7 +52,8 @@ jobs:
           for p in patch_voice_tts patch_voice_guard patch_voice_samples patch_voice_optin \
                    patch_voice_guard2 patch_voice_direct patch_voice_aikey patch_voice_cap \
                    patch_voice_guard3 patch_voice_pace patch_voice_echo patch_voice_picker patch_chat_image_download patch_chat_image_direct patch_chat_image_retry patch_chat_panel \
-                   patch_per_clip_transition patch_grade_sliders patch_probe_hooks; do
+                   patch_per_clip_transition patch_grade_sliders patch_probe_hooks \
+                   patch_voice_call_picker write_voice_probe; do
             python3 "scripts/$p.py" || echo "already applied: $p"
           done
 
@@ -151,7 +153,7 @@ jobs:
           # The emulator runner runs each line of this as its own `sh -c`, so variables do not
           # survive between lines: one line, and its status is the picker probe's alone. The picture
           # probe records what it saw and is not allowed to decide whether the build ships.
-          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe4.sh
+          script: bash .github/scripts/chat_image_probe.sh || true; bash .github/scripts/picker_shot_probe.sh || true; bash .github/scripts/chat_panel_probe.sh || true; bash .github/scripts/transitions_probe5.sh || true; bash .github/scripts/voice_call_probe.sh
 
       - name: Keep the pictures and the report in the repo, and fail if a probe failed
         if: always()
