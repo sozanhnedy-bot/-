@@ -5,10 +5,12 @@ name: Transitions and sliders build
 #   2. a test APK behind a plain link that opens on a phone with no sign-in, on a release,
 #      which is how every earlier build of this app was handed over.
 #   3. a picture in the chat with «تنزيل» under it, so a picture order ends in a picture.
+# Manual only: this file used to mirror picker-shot.yml and both pushed to docs/screenshots at the
+# same time, so the report commit kept dying on an unmerged file and no release was ever published.
 on:
   workflow_dispatch:
   push:
-    branches: [skills-auto]
+    branches: [never]
     paths:
       - ".github/workflows/picker-shot.yml"
       - ".github/workflows/transitions-build.yml"
