@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:34:08Z",
+  "generated_at": "2027-01-01T21:36:06Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -19,17 +19,17 @@
   ],
   "published_total": 66,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 44,
+  "dropped_insufficient_sources": 45,
   "waiting": [],
   "waiting_count": 0,
   "stuck_count": 0,
   "counts": {
-    "queued": 5,
+    "queued": 4,
     "running": 0,
     "blocked": 0,
     "done": 66,
     "failed": 1,
-    "dropped_insufficient_sources": 44,
+    "dropped_insufficient_sources": 45,
     "needs_review": 0
   },
   "items": [
@@ -1402,8 +1402,8 @@
     },
     {
       "request_id": "NR-20270101-0031",
-      "state": "queued",
-      "stage": "illustrator",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "بنك هولندي يوقف فتح الحسابات الجديدة بسبب تهديدات قرصنة متواصلة",
       "trend": {
         "appeared_at": "2027-01-01T17:00:00Z",
@@ -1416,7 +1416,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2)."
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 447 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.skynewsarabia.com، www.youm7.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     },
     {
       "request_id": "NR-20270101-0032",
@@ -1457,13 +1457,13 @@
     {
       "request_id": "NR-20270101-0034",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "writer",
       "title": "عام على سقوط مادورو: تضخم 258% والفنزويليون لم يلمسوا التحسّن",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2)."
+      "last_error_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة."
     },
     {
       "request_id": "NR-20270101-0035",
@@ -1479,13 +1479,13 @@
     {
       "request_id": "NR-20270101-0036",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "writer",
       "title": "حصيلة الانهيارات الثلجية في كشمير ترتفع إلى 72 قتيلًا وعشرة مفقودين",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2)."
+      "last_error_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة."
     },
     {
       "request_id": "NR-20270101-0037",
@@ -1541,13 +1541,13 @@
     {
       "request_id": "NR-20270101-0041",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "title": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2)."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0042",
