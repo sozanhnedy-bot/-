@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T11:11:23Z",
+  "generated_at": "2027-01-01T11:54:47Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · 23 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0017 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · 24 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T12:51:51+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html",
-    "request_id": "NR-20270101-0015",
-    "title": "مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق في القضارف السودانية"
+    "published_at": "2027-01-01T13:54:16+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/150.html",
+    "request_id": "NR-20270101-0016",
+    "title": "«ميتا» تدفع 150 مليون دولار لتكساس لتسوية قضية «كامبريدج أناليتيكا»"
   },
   "images_ours": 30,
-  "published_total": 53,
+  "published_total": 54,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 4,
-    "done": 52,
+    "blocked": 3,
+    "done": 53,
     "failed": 1,
     "dropped_insufficient_sources": 45,
     "needs_review": 0
@@ -1543,11 +1543,11 @@
     },
     {
       "request_id": "NR-20270101-0016",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "«ميتا» تدفع 150 مليون دولار لتكساس لتسوية قضية «كامبريدج أناليتيكا»",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/150.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1645,7 +1645,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 35%) بعد 3 جولات تصحيح: «عقد الرئيس الأميركي اجتماعاً في مارالاغو بحضور نائب الرئيس جي دي فانس ووزير الخا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "المقال 152 كلمة وأقل من الحد 200، فرجع للكاتب."
     }
   ]
 }
