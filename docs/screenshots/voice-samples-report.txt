@@ -1,1 +1,32 @@
-the probe produced no report
+== voice samples on the app's own model ==
+date: 2027-01-01T00:36:04Z
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
+TotalTime: 2765
+WaitTime: 2769
+Complete
+the samples finished on attempt 1
+01-01 00:36:19.691  6273  6338 I WorldNewsEditor: voice sample: voice=Charon failed ServerException ms=1647
+01-01 00:36:19.778  6273  6338 I WorldNewsEditor: voice sample: voice=Zubenelgenubi failed ServerException ms=87
+01-01 00:36:20.107  6273  6338 I WorldNewsEditor: voice sample: voice=Sadachbia failed ServerException ms=329
+01-01 00:36:20.193  6273  6338 I WorldNewsEditor: voice sample: voice=Sulafat failed ServerException ms=86
+01-01 00:36:20.279  6273  6338 I WorldNewsEditor: voice sample: voice=Leda failed ServerException ms=86
+01-01 00:36:20.353  6273  6338 I WorldNewsEditor: voice sample: voice=Zephyr failed ServerException ms=74
+01-01 00:36:20.353  6273  6338 I WorldNewsEditor: voice samples: done ok=0 of 6
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Charon.wav': No such file or directory
+missing: Charon.wav
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Zubenelgenubi.wav': No such file or directory
+missing: Zubenelgenubi.wav
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Sadachbia.wav': No such file or directory
+missing: Sadachbia.wav
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Sulafat.wav': No such file or directory
+missing: Sulafat.wav
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Leda.wav': No such file or directory
+missing: Leda.wav
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Zephyr.wav': No such file or directory
+missing: Zephyr.wav
+::error::not one voice rendered
