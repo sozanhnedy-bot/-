@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:39:40Z",
+  "updated_at": "2027-01-01T21:39:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21166,6 +21166,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 34%) بعد 3 جولات تصحيح: «سجلت الأوضاع المعيشية تراجعًا ملحوظًا رغم التغييرات السياسية؛ إذ أوضح سائق سيارة». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:39:42Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -21181,8 +21187,8 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "writer",
-      "started_at": "2027-01-01T21:37:22Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:39:42Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21207,7 +21213,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:37:40Z",
+      "updated_at": "2027-01-01T21:39:42Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -22331,12 +22337,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:13:23Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 7 دقيقة."
-    },
     {
       "at": "2027-01-01T19:13:28Z",
       "robot": "coordinator",
@@ -23632,6 +23632,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0041 في 15 ثانية (كود 1).",
       "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:39:42Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0034 (المرحلة writer).",
+      "request_id": "NR-20270101-0034"
     }
   ]
 }
