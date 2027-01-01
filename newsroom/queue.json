@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:57:20Z",
+  "updated_at": "2027-01-01T13:57:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18588,6 +18588,12 @@
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 175 min to respect the post gap.",
           "robot": "agent",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T13:57:22Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18704,8 +18710,8 @@
       },
       "request_id": "NR-20270101-0023",
       "stage": "publisher",
-      "started_at": "2027-01-01T10:56:23Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T13:57:22Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18736,7 +18742,7 @@
         ],
         "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\""
       },
-      "updated_at": "2027-01-01T10:56:36Z",
+      "updated_at": "2027-01-01T13:57:22Z",
       "written_by": "agent"
     },
     {
@@ -19607,13 +19613,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:56:26Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (23 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0023"
-    },
     {
       "at": "2027-01-01T10:56:26Z",
       "robot": "writer",
@@ -20928,6 +20927,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0022 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T13:57:22Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0023 (المرحلة publisher).",
+      "request_id": "NR-20270101-0023"
     }
   ]
 }
