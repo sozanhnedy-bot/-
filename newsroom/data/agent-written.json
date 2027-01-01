@@ -215,6 +215,18 @@
       "written_by": "agent",
       "action": "dropped",
       "reason": "قرار تحريري: خبر فني/مشاهير — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T10:58:21Z",
+      "request_id": "NR-20270101-0023",
+      "title": "13 قتيلًا في غزة في أول أيام 2027… وليبرمان يمهّل «مجلس السلام» حتى أبريل",
+      "written_by": "agent",
+      "action": "queued_for_publish",
+      "reason": "writer bot hit model quota (429)",
+      "sources": [
+        "https://www.bbc.com/arabic/articles/cwzrrv26y2vro",
+        "https://aawsat.com/node/5359008"
+      ]
     }
   ]
 }
