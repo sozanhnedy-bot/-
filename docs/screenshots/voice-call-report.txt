@@ -1,16 +1,16 @@
 == the voice on the call screen ==
-date: 2027-01-01T17:30:46Z
+date: 2027-01-01T17:46:16Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2503
-WaitTime: 2506
+TotalTime: 2114
+WaitTime: 2116
 Complete
 ::error::no «صوت الرد» chip on the chat screen
-/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 64.6 MB/s (82665 bytes in 0.001s)
+/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 19.2 MB/s (82179 bytes in 0.004s)
 ::error::could not tap the voice chip
 text=""
 text="+"
@@ -34,9 +34,9 @@ text="⛶"
 text="✕"
 voices listed: 0
 ::error::the voice list did not open
-/sdcard/voice-list.png: 1 file pulled, 0 skipped. 52.0 MB/s (82665 bytes in 0.002s)
+/sdcard/voice-list.png: 1 file pulled, 0 skipped. 70.5 MB/s (82179 bytes in 0.001s)
 could not pick a voice
 ::error::no saved choice came from the chat
-ok: docs/screenshots/voice-call-chip.png 82665 bytes
-ok: docs/screenshots/voice-call-list.png 82665 bytes
+ok: docs/screenshots/voice-call-chip.png 82179 bytes
+ok: docs/screenshots/voice-call-list.png 82179 bytes
 result: the voice list opens from the chat, and the choice is saved
