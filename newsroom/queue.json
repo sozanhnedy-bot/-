@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T20:54:19Z",
+  "updated_at": "2027-01-01T21:02:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20518,16 +20518,39 @@
           "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T21:02:24Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:02:26Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/2009.html"
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:59:01Z",
-      "publication": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "759014878473199442",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2009.html",
+        "labels": [
+          "عالم"
+        ],
+        "published_at": "2027-01-01T23:02:25+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 8.95
+      },
       "request_id": "NR-20270101-0030",
-      "stage": "publisher",
-      "started_at": "2027-01-01T20:32:01Z",
-      "state": "blocked",
+      "stage": "done",
+      "started_at": "2027-01-01T21:02:24Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -20564,8 +20587,17 @@
         ],
         "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل"
       },
-      "updated_at": "2027-01-01T20:32:01Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T21:02:26Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T21:02:25Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.33,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "age_hours": 0.69,
@@ -21637,24 +21669,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:17:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «جواو فيليكس» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T18:17:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «погода завтра» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T18:17:45Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سي إن إن» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
     {
       "at": "2027-01-01T18:17:45Z",
       "robot": "radar",
@@ -22925,6 +22939,27 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T21:02:23Z",
+      "robot": "publisher",
+      "status": "auto_pick",
+      "reason_ar": "الروبوت publisher اشتغل بالكود NR-20270101-0030 المختار تلقائيًا: أول بند مستحق في الطابور.",
+      "request_id": "NR-20270101-0030"
+    },
+    {
+      "at": "2027-01-01T21:02:24Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0030"
+    },
+    {
+      "at": "2027-01-01T21:02:26Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0030 على البلوجر.",
+      "request_id": "NR-20270101-0030"
     }
   ]
 }
