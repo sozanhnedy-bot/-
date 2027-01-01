@@ -61,8 +61,12 @@ object GeminiSpeech {
                 .setResponseModalities(listOf(ResponseModality.AUDIO))
                 .setSpeechConfig(SpeechConfig(Voice(voiceName), language))
                 .build()
-            val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-                .generativeModel(MODEL_NAME, generationConfig = generation)
+            // A preview model needs a replay-protected App Check token: with an ordinary token the
+            // server answers 403 «you must enforce Firebase App Check» and the call goes silent.
+            val model = Firebase.ai(
+                backend = GenerativeBackend.googleAI(),
+                useLimitedUseAppCheckTokens = true
+            ).generativeModel(MODEL_NAME, generationConfig = generation)
             val response = model.generateContent(prompt + safeText)
             val part = response.candidates
                 .asSequence()
