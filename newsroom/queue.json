@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:20:59Z",
+  "updated_at": "2027-01-01T18:21:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20226,25 +20226,25 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T18:20:33Z",
+          "at": "2027-01-01T18:21:59Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T18:20:35Z",
-          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T18:21:59Z",
+          "reason_ar": "استنى 28 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T18:50:35Z",
+      "next_attempt_at": "2027-01-01T18:49:59Z",
       "publication": null,
       "request_id": "NR-20270101-0029",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:20:35Z",
+      "started_at": "2027-01-01T18:21:59Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -20276,7 +20276,7 @@
         ],
         "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T18:20:35Z",
+      "updated_at": "2027-01-01T18:21:59Z",
       "written_by": "agent"
     },
     {
