@@ -4,12 +4,12 @@ Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.Home
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5514
-WaitTime: 5640
+TotalTime: 5679
+WaitTime: 5691
 Complete
 tapped the صوتيات tab
 the row appeared on attempt 1
-/sdcard/row.png: 1 file pulled, 0 skipped. 42.1 MB/s (98563 bytes in 0.002s)
+/sdcard/row.png: 1 file pulled, 0 skipped. 32.0 MB/s (98272 bytes in 0.003s)
 text=""
 text="+"
 text="00:00 / 00:00"
@@ -35,7 +35,7 @@ text="⛶"
 text="✕"
 picker row: text="صوت الرد · Charon" bounds: 259 2046 563 2136 
 picker row centre: 411 2091
-/sdcard/list.png: 1 file pulled, 0 skipped. 60.4 MB/s (121678 bytes in 0.002s)
+/sdcard/list.png: 1 file pulled, 0 skipped. 25.5 MB/s (120912 bytes in 0.005s)
 text=""
 text="إلغاء"
 text="زوبينيلجينوبي — راجل"
@@ -46,6 +46,6 @@ text="شارون — راجل"
 text="صوت الرد"
 text="ليدا — ست"
 voice list open: yes
-ok: docs/screenshots/voice-picker-row.png 98563 bytes
-ok: docs/screenshots/voice-picker-list.png 121678 bytes
-01-01 19:25:51.471  5382  5382 I WorldNewsEditor: pick row: صوت الرد
+ok: docs/screenshots/voice-picker-row.png 98272 bytes
+ok: docs/screenshots/voice-picker-list.png 120912 bytes
+01-01 19:43:42.365  4887  4887 I WorldNewsEditor: pick row: صوت الرد

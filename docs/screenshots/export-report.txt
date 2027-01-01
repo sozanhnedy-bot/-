@@ -1,24 +1,32 @@
 == a full video order with our voice ==
-date: 2027-01-01T19:27:59Z
+date: 2027-01-01T19:45:58Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2947
-WaitTime: 3013
+TotalTime: 3222
+WaitTime: 3228
 Complete
-video finished on poll: 3
-01-01 19:28:09.371  7489  7598 I WorldNewsEditor: video order: archive queries=5
-01-01 19:28:09.371  7489  7598 I WorldNewsEditor: video order: archive topic="انتشار واسع"
-01-01 19:28:09.928  7489  7598 I WorldNewsEditor: video order: subject in English="Widespread proliferation" tokens=[widespread, proliferation]
-01-01 19:28:31.822  7489  7561 I WorldNewsSpeech: tts: HTTP 200 on attempt 1
-01-01 19:28:32.010  7489  7598 I WorldNewsEditor: narration: voice=Charon tempo=1.08 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798831712001.wav
-01-01 19:28:32.011  7489  7598 I WorldNewsEditor: video order: narration silent, rendering without it
-01-01 19:28:32.124  7489  7489 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
-newest video on the device: none
-/sdcard/export.png: 1 file pulled, 0 skipped. 49.8 MB/s (123368 bytes in 0.002s)
-retries seen: 0
-the export carried our narration: narration: voice=Charon
-result: the order ran to the end and its audio was measured above
+01-01 19:46:09.230  7389  7499 I WorldNewsEditor: video order: archive queries=5
+01-01 19:46:09.230  7389  7499 I WorldNewsEditor: video order: archive topic="قرار مفاجئ"
+01-01 19:46:09.673  7389  7499 I WorldNewsEditor: video order: subject in English="Sudden decision" tokens=[sudden, decision]
+01-01 19:46:25.806  7389  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 1 — waiting 2000 ms
+01-01 19:46:27.881  7389  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 2 — waiting 5000 ms
+01-01 19:46:44.380  7389  7474 I WorldNewsSpeech: tts: HTTP 200 on attempt 3
+01-01 19:46:44.560  7389  7499 I WorldNewsEditor: narration speed failed, keeping the original: FFmpegKit failed to start on brand: google, model: sdk_gphone64_x86_64, device: emu64xa, api level: 34, abis: x86_64 arm64-v8a, 32bit abis: , 64bit abis: x86_64 arm64-v8a.
+01-01 19:46:44.560  7389  7499 I WorldNewsEditor: narration: voice=Charon tempo=1.08 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798832804552.wav
+01-01 19:46:44.589  7389  7499 I WorldNewsEditor: narration check: samples=717120 peak=26272 rms=3321
+01-01 19:46:44.693  7389  7389 I WorldNewsEditor: video order built: scenes=5 per=7 total=35 tone=normal
+01-01 19:46:59.672  7389  7554 I WorldNewsEditor: animated export: scene 1 frames=210 seconds=7.0 photo=true
+01-01 19:47:13.740  7389  7554 I WorldNewsEditor: animated export: scene 2 frames=210 seconds=7.0 photo=true
+01-01 19:47:27.267  7389  7554 I WorldNewsEditor: animated export: scene 3 frames=210 seconds=7.0 photo=true
+01-01 19:47:40.553  7389  7554 I WorldNewsEditor: animated export: scene 4 frames=210 seconds=7.0 photo=true
+01-01 19:47:54.914  7389  7554 I WorldNewsEditor: animated export: scene 5 frames=210 seconds=7.0 photo=true
+01-01 19:47:54.916  7389  7554 I WorldNewsEditor: animated export failed: com.arthenica.ffmpegkit.FFmpegKitConfig
+newest narration wav: none
+/sdcard/export.png: 1 file pulled, 0 skipped. 69.0 MB/s (123206 bytes in 0.002s)
+retries seen: 2
+::error::no video landed on the device
+result: the order ran and its audio was measured above
