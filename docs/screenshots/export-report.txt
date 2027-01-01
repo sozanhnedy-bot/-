@@ -1,32 +1,32 @@
 == a full video order with our voice ==
-date: 2027-01-01T19:45:58Z
+date: 2027-01-01T20:14:20Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3222
-WaitTime: 3228
+TotalTime: 2199
+WaitTime: 2202
 Complete
-01-01 19:46:09.230  7389  7499 I WorldNewsEditor: video order: archive queries=5
-01-01 19:46:09.230  7389  7499 I WorldNewsEditor: video order: archive topic="قرار مفاجئ"
-01-01 19:46:09.673  7389  7499 I WorldNewsEditor: video order: subject in English="Sudden decision" tokens=[sudden, decision]
-01-01 19:46:25.806  7389  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 1 — waiting 2000 ms
-01-01 19:46:27.881  7389  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 2 — waiting 5000 ms
-01-01 19:46:44.380  7389  7474 I WorldNewsSpeech: tts: HTTP 200 on attempt 3
-01-01 19:46:44.560  7389  7499 I WorldNewsEditor: narration speed failed, keeping the original: FFmpegKit failed to start on brand: google, model: sdk_gphone64_x86_64, device: emu64xa, api level: 34, abis: x86_64 arm64-v8a, 32bit abis: , 64bit abis: x86_64 arm64-v8a.
-01-01 19:46:44.560  7389  7499 I WorldNewsEditor: narration: voice=Charon tempo=1.08 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798832804552.wav
-01-01 19:46:44.589  7389  7499 I WorldNewsEditor: narration check: samples=717120 peak=26272 rms=3321
-01-01 19:46:44.693  7389  7389 I WorldNewsEditor: video order built: scenes=5 per=7 total=35 tone=normal
-01-01 19:46:59.672  7389  7554 I WorldNewsEditor: animated export: scene 1 frames=210 seconds=7.0 photo=true
-01-01 19:47:13.740  7389  7554 I WorldNewsEditor: animated export: scene 2 frames=210 seconds=7.0 photo=true
-01-01 19:47:27.267  7389  7554 I WorldNewsEditor: animated export: scene 3 frames=210 seconds=7.0 photo=true
-01-01 19:47:40.553  7389  7554 I WorldNewsEditor: animated export: scene 4 frames=210 seconds=7.0 photo=true
-01-01 19:47:54.914  7389  7554 I WorldNewsEditor: animated export: scene 5 frames=210 seconds=7.0 photo=true
-01-01 19:47:54.916  7389  7554 I WorldNewsEditor: animated export failed: com.arthenica.ffmpegkit.FFmpegKitConfig
+01-01 20:14:28.732  7384  7498 I WorldNewsEditor: video order: archive queries=5
+01-01 20:14:28.732  7384  7498 I WorldNewsEditor: video order: archive topic="قرار مفاجئ"
+01-01 20:14:29.029  7384  7498 I WorldNewsEditor: video order: subject in English="Sudden decision" tokens=[sudden, decision]
+01-01 20:14:40.529  7384  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 1 — waiting 2000 ms
+01-01 20:14:42.612  7384  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 2 — waiting 5000 ms
+01-01 20:14:47.734  7384  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 3 — waiting 10000 ms
+01-01 20:14:57.822  7384  7474 I WorldNewsSpeech: tts: HTTP 429 on attempt 4 — giving up
+01-01 20:14:57.823  7384  7498 I WorldNewsEditor: video order: tts failed: TTS HTTP 429: {
+01-01 20:14:57.823  7384  7498 I WorldNewsEditor:     "code": 429,
+01-01 20:14:57.869  7384  7384 I WorldNewsEditor: video order built: scenes=5 per=6 total=30 tone=normal
+01-01 20:15:06.642  7384  7529 I WorldNewsEditor: animated export: scene 1 frames=180 seconds=6.0 photo=true
+01-01 20:15:15.027  7384  7529 I WorldNewsEditor: animated export: scene 2 frames=180 seconds=6.0 photo=true
+01-01 20:15:23.266  7384  7529 I WorldNewsEditor: animated export: scene 3 frames=180 seconds=6.0 photo=true
+01-01 20:15:31.591  7384  7529 I WorldNewsEditor: animated export: scene 4 frames=180 seconds=6.0 photo=true
+01-01 20:15:39.976  7384  7529 I WorldNewsEditor: animated export: scene 5 frames=180 seconds=6.0 photo=true
+01-01 20:15:39.981  7384  7529 I WorldNewsEditor: animated export failed: FFmpegKit failed to start on brand: google, model: sdk_gphone64_x86_64, device: emu64xa, api level: 34, abis: x86_64 arm64-v8a, 32bit abis: , 64bit abis: x86_64 arm64-v8a.
 newest narration wav: none
-/sdcard/export.png: 1 file pulled, 0 skipped. 69.0 MB/s (123206 bytes in 0.002s)
-retries seen: 2
-::error::no video landed on the device
+/sdcard/export.png: 1 file pulled, 0 skipped. 109.0 MB/s (123799 bytes in 0.001s)
+retries seen: 3
+no video landed on the device (see the ffmpeg line above)
 result: the order ran and its audio was measured above
