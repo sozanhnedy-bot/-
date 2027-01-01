@@ -44,7 +44,21 @@ done
 note "panel opened: $opened"
 adb logcat -d -s WorldNewsEditor | grep -E "chat panel|chat order|chat replay|sheet opened" | tail -10 | tee -a "$REPORT" || true
 
-sleep 3
+# Anything the editor opened on its own (the media sheet, for one) covers the panel, so it is
+# closed before the picture: the proof is the panel on screen, not the panel underneath something.
+for attempt in 1 2 3; do
+  dump
+  if grep -q 'text="✕  إغلاق"' /tmp/ui.xml; then
+    tap_node "✕  إغلاق" && note "closed a sheet that was over the panel on attempt $attempt"
+    sleep 3
+  else
+    break
+  fi
+done
+dump
+if grep -q 'content-desc="اقفل الشات"' /tmp/ui.xml; then note "the panel is the thing on screen"; else note "::error::the panel is not the thing on screen"; fi
+
+sleep 2
 adb shell screencap -p /sdcard/panel.png
 adb pull /sdcard/panel.png docs/screenshots/chat-panel.png >> "$REPORT" 2>&1 || true
 dump
@@ -57,6 +71,15 @@ else
 fi
 
 # The keyboard: the field takes focus when the panel opens, so the keys should be up already.
+# The field takes the tap, so the keyboard in the picture is the one his thumb would raise.
+dump
+FIELD=$(grep -o 'class="android.widget.EditText"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+if [ -n "$FIELD" ]; then
+  set -- $FIELD
+  adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) || true
+  sleep 2
+  note "tapped the chat field"
+fi
 KEYBOARD=$(adb shell dumpsys input_method | grep -m1 -o 'mInputShown=[a-z]*')
 note "keyboard: $KEYBOARD"
 adb shell screencap -p /sdcard/keyboard.png
