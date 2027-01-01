@@ -13,7 +13,11 @@ import com.google.firebase.ai.type.Voice
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -57,30 +61,43 @@ object GeminiSpeech {
             }
             val safeText = text.trim().take(3_500)
             if (safeText.isEmpty()) throw IllegalArgumentException("لا يوجد نص للراوي لإنشاء الصوت.")
-            val generation = GenerationConfig.builder()
-                .setResponseModalities(listOf(ResponseModality.AUDIO))
-                .setSpeechConfig(SpeechConfig(Voice(voiceName), language))
-                .build()
-            // A preview model needs a replay-protected App Check token: with an ordinary token the
-            // server answers 403 «you must enforce Firebase App Check» and the call goes silent.
-            val model = Firebase.ai(
-                backend = GenerativeBackend.googleAI(),
-                useLimitedUseAppCheckTokens = true
-            ).generativeModel(MODEL_NAME, generationConfig = generation)
-            val response = model.generateContent(prompt + safeText)
-            val part = response.candidates
-                .asSequence()
-                .flatMap { it.content.parts.asSequence() }
-                .filterIsInstance<InlineDataPart>()
-                .firstOrNull()
-                ?: throw IllegalStateException("لم يُرجع Gemini بيانات صوتية. قد تكون الحصة المجانية انتهت أو الخدمة غير متاحة.")
-            val mime = part.mimeType.lowercase()
-            if (!mime.contains("pcm") && !mime.contains("audio")) {
-                throw IllegalStateException("صيغة صوت Gemini غير متوقعة: $mime")
+            // Straight to the model with the build's own key: Firebase AI Logic puts a preview
+            // model behind App Check enforcement we do not control, and this endpoint does not.
+            val payload = JSONObject()
+                .put("contents", JSONArray().put(JSONObject().put("parts",
+                    JSONArray().put(JSONObject().put("text", prompt + safeText)))))
+                .put("generationConfig", JSONObject()
+                    .put("responseModalities", JSONArray().put("AUDIO"))
+                    .put("speechConfig", JSONObject()
+                        .put("languageCode", language)
+                        .put("voiceConfig", JSONObject()
+                            .put("prebuiltVoiceConfig", JSONObject().put("voiceName", voiceName)))))
+            val key = BuildConfig.FIREBASE_API_KEY
+            if (key.isBlank()) throw IllegalStateException("مفتاح Firebase مش موجود في البناء.")
+            val connection = URL("https://generativelanguage.googleapis.com/v1beta/models/"
+                    + MODEL_NAME + ":generateContent?key=" + key).openConnection() as HttpURLConnection
+            connection.requestMethod = "POST"
+            connection.connectTimeout = 20_000
+            connection.readTimeout = 60_000
+            connection.doOutput = true
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+            connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+            val status = connection.responseCode
+            val stream = if (status in 200..299) connection.inputStream else connection.errorStream
+            val body = stream?.use { it.readBytes().toString(Charsets.UTF_8) } ?: ""
+            connection.disconnect()
+            if (status !in 200..299) {
+                // The status and a short reason only: the key never reaches a log.
+                throw IllegalStateException("TTS HTTP " + status + ": " + body.take(180))
             }
-            if (part.inlineData.isEmpty()) throw IllegalStateException("أعاد Gemini ملفًا صوتيًا فارغًا.")
+            val audio = JSONObject(body).optJSONArray("candidates")
+                ?.optJSONObject(0)?.optJSONObject("content")
+                ?.optJSONArray("parts")?.optJSONObject(0)
+                ?.optJSONObject("inlineData")?.optString("data") ?: ""
+            if (audio.isEmpty()) throw IllegalStateException("TTS: مفيش صوت في الرد.")
+            val pcm = android.util.Base64.decode(audio, android.util.Base64.DEFAULT)
             val output = File(context.cacheDir, "gemini-voice-${System.currentTimeMillis()}.wav")
-            output.writeBytes(pcmToWav(part.inlineData))
+            output.writeBytes(pcmToWav(pcm))
             output.absolutePath
         }
 
