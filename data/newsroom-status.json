@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T05:13:44Z",
+  "generated_at": "2027-01-01T05:45:57Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0009 blocked: بدون سبب مكتوب · NR-20270101-0010 blocked: بدون سبب مكتوب · NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0015 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 18 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0009 blocked: بدون سبب مكتوب · NR-20270101-0010 blocked: بدون سبب مكتوب · NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · 18 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T07:06:30+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/45-23.html",
@@ -1598,24 +1598,24 @@
     {
       "request_id": "NR-20270101-0014",
       "state": "blocked",
-      "stage": "writer",
-      "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026",
+      "stage": "publisher",
+      "title": "شي جين بينغ يتوقع نمو الاقتصاد الصيني 4.6% في 2026… قرب الحد الأدنى للمستهدف",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0015",
       "state": "blocked",
-      "stage": "writer",
-      "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية",
+      "stage": "publisher",
+      "title": "مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق في القضارف السودانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": null
     }
   ]
 }

@@ -4,7 +4,7 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T05:13:44Z
+آخر تحديث: 2027-01-01T05:45:57Z
 
 queued: 0 · running: 0 · blocked: 5 · done: 47 · failed: 1 · dropped_insufficient_sources: 43 · needs_review: 0
 اترمى لنقص مصادر: 43
@@ -43,14 +43,14 @@ queued: 0 · running: 0 · blocked: 5 · done: 47 · failed: 1 · dropped_insuff
 | NR-20270101-0011 | blocked | publisher | — | ترامب يعيّن لي زيلدين قائماً بأعمال سفير أميركا بالأمم المتحدة | — | — | — |
 | NR-20270101-0012 | dropped_insufficient_sources | done | — | ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 | NR-20270101-0013 | dropped_insufficient_sources | done | شمخاني ايران (#4) | شمخاني ايران | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
-| NR-20270101-0014 | blocked | writer | — | الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20270101-0015 | blocked | writer | — | مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0014 | blocked | publisher | — | شي جين بينغ يتوقع نمو الاقتصاد الصيني 4.6% في 2026… قرب الحد الأدنى لل | — | — | — |
+| NR-20270101-0015 | blocked | publisher | — | مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق في القضارف السودا | — | — | — |
 
 ## محتاج مراجعة
 
 - NR-20270101-0009 blocked: بدون سبب مكتوب
 - NR-20270101-0010 blocked: بدون سبب مكتوب
 - NR-20270101-0011 blocked: بدون سبب مكتوب
-- NR-20270101-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20270101-0015 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270101-0014 blocked: بدون سبب مكتوب
+- NR-20270101-0015 blocked: بدون سبب مكتوب
 - 18 خبر منشور بغير صورة من إنتاجنا.
