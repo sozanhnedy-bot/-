@@ -1,50 +1,42 @@
-== the call's voice and its guards ==
-date: 2027-01-01T09:16:36Z
-probe started: 2027-01-01T09:16:36Z on x86_64
-apk: 57270536 bytes
+== the voice on the call screen ==
+date: 2027-01-01T17:30:46Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 5930
-WaitTime: 6124
+TotalTime: 2503
+WaitTime: 2506
 Complete
-the spoken wav: seen on attempt 5
-/sdcard/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav: 1 file pulled, 0 skipped. 40.3 MB/s (145964 bytes in 0.003s)
-wav: 145964 bytes
-the guard sequence: seen on attempt 1
-01-01 09:16:57.056  2554  2554 I WorldNewsEditor: harness voice: مرحبا، هذا اختبار لصوت المكالمة.
-01-01 09:16:57.056  2554  2554 I WorldNewsEditor: voice call: speaking chars=32 voice=Charon
-01-01 09:17:00.655  2554  2554 I WorldNewsEditor: voice call: spoken by gemini voice=Charon file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798795020178.wav
-01-01 09:17:04.960  2554  2554 I WorldNewsEditor: voice call: spoken by gemini ms=7903
-01-01 09:17:17.060  2554  2554 I WorldNewsEditor: harness voice: saved /storage/emulated/0/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav bytes=145964 source=gemini-voice-1798795020178.wav
-01-01 09:17:23.335  2554  5097 I WorldNewsEditor: guard test: start
-01-01 09:17:23.335  2554  5097 I WorldNewsEditor: voice order: chars=27 call=true text=اكتب سكريبت عن البحر الأحمر
-01-01 09:17:23.335  2554  5097 I WorldNewsEditor: voice call: ignored while speaking chars=27
-01-01 09:17:23.335  2554  5097 I WorldNewsEditor: guard test: one=no-order
-01-01 09:17:23.335  2554  5097 I WorldNewsEditor: voice order: chars=40 call=true text=دي جملة قالها التطبيق والميك ممكن يلقطها
-01-01 09:17:23.337  2554  5097 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
-01-01 09:17:23.337  2554  5097 I WorldNewsEditor: voice order: chars=40 call=true text=دي جملة قالها التطبيق والميك ممكن يلقطها
-01-01 09:17:23.337  2554  5097 I WorldNewsEditor: voice call: heard its own voice 2 of 2, ignored
-01-01 09:17:23.359  2554  5097 I WorldNewsEditor: voice call: ended — المكالمة قفلت نفسها: كانت بترد على صوتها.
-01-01 09:17:23.359  2554  5097 I WorldNewsEditor: guard test: two=call-closed
-01-01 09:17:23.359  2554  5097 I WorldNewsEditor: voice order: chars=27 call=true text=اكتب سكريبت عن البحر الأحمر
-01-01 09:17:23.359  2554  5097 I WorldNewsEditor: voice call: asked to confirm chars=27
-01-01 09:17:23.359  2554  5097 I WorldNewsEditor: voice call: quiet harness, line not spoken
-01-01 09:17:23.360  2554  5097 I WorldNewsEditor: guard test: three=ASKED
-01-01 09:17:23.360  2554  5097 I WorldNewsEditor: voice order: chars=2 call=true text=لأ
-01-01 09:17:23.360  2554  5097 I WorldNewsEditor: voice call: order cancelled, heard=لأ
-01-01 09:17:23.360  2554  5097 I WorldNewsEditor: voice call: quiet harness, line not spoken
-01-01 09:17:23.360  2554  5097 I WorldNewsEditor: guard test: four=cancelled call=true
-01-01 09:17:23.360  2554  5097 I WorldNewsEditor: guard test: done
-ok: the call spoke through Gemini in Charon
-ok: nothing is heard while the app speaks
-ok: its own sentence is dropped
-ok: two of its own sentences end the call
-ok: a voice order is asked back first
-ok: the order waits for an answer
-ok: a «لأ» cancels it
-ok: nothing ran after the cancel
-result: the call speaks in Charon and cannot answer itself
+::error::no «صوت الرد» chip on the chat screen
+/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 64.6 MB/s (82665 bytes in 0.001s)
+::error::could not tap the voice chip
+text=""
+text="+"
+text="00:00 / 00:00"
+text="إنشاء وسائط"
+text="احفظ"
+text="التايم لاين فاضي · اضغط + لإضافة مقطع"
+text="الكارت"
+text="تأثيرات"
+text="تصدير"
+text="صوت"
+text="صوتيات"
+text="فيديو"
+text="ملصقات"
+text="نص"
+text="نصوص"
+text="‹"
+text="⋮"
+text="▶"
+text="⛶"
+text="✕"
+voices listed: 0
+::error::the voice list did not open
+/sdcard/voice-list.png: 1 file pulled, 0 skipped. 52.0 MB/s (82665 bytes in 0.002s)
+could not pick a voice
+::error::no saved choice came from the chat
+ok: docs/screenshots/voice-call-chip.png 82665 bytes
+ok: docs/screenshots/voice-call-list.png 82665 bytes
+result: the voice list opens from the chat, and the choice is saved

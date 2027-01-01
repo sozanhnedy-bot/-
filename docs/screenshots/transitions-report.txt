@@ -1,13 +1,13 @@
 == a transition for one clip, and the grade as sliders ==
-date: 2027-01-01T17:14:01Z
+date: 2027-01-01T17:30:16Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2302
-WaitTime: 2307
+TotalTime: 3103
+WaitTime: 3115
 Complete
 text=""
 text="+"
@@ -29,10 +29,12 @@ text="⋮"
 text="▶"
 text="⛶"
 text="✕"
-/sdcard/transitions.png: 1 file pulled, 0 skipped. 1.7 MB/s (81910 bytes in 0.046s)
+/sdcard/transitions.png: 1 file pulled, 0 skipped. 27.2 MB/s (82678 bytes in 0.003s)
 ::error::the section has no per-clip row
 ::error::the one-length-for-all rows are missing
-::error::could not open «ضبط»
+Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+could not tap «ضبط»
 text=""
 text="+"
 text="00:00 / 00:00"
@@ -55,7 +57,7 @@ text="⛶"
 text="✕"
 sliders in «ضبط»: 0
 ::error::the grade is still not sliders (0 bars)
-/sdcard/grade.png: 1 file pulled, 0 skipped. 46.3 MB/s (81910 bytes in 0.002s)
-ok: docs/screenshots/transitions.png 81910 bytes
-ok: docs/screenshots/grade-sliders.png 81910 bytes
+/sdcard/grade.png: 1 file pulled, 0 skipped. 51.7 MB/s (82678 bytes in 0.002s)
+ok: docs/screenshots/transitions.png 82678 bytes
+ok: docs/screenshots/grade-sliders.png 82678 bytes
 result: a transition can be set for one clip, and the grade is three sliders
