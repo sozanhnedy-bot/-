@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:14:47Z",
+  "updated_at": "2027-01-01T01:14:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30,7 +30,7 @@
       "rtarabic.com": 2,
       "daralmaref.com": 2
     },
-    "idle_chain": 2
+    "idle_chain": 0
   },
   "items": [
     {
@@ -15798,13 +15798,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T21:59:15Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "11 كلمة مش في القاموس ولا في المصادر (مسموحة): أمريكيون، اجتماعا، دفاعية، إحاطات، وتجدر، تشكيك",
-      "request_id": "NR-20261231-0011"
-    },
-    {
       "at": "2026-12-31T21:59:17Z",
       "robot": "editor",
       "status": "step_end",
@@ -17045,6 +17038,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:14:51Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
