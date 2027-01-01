@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:45:46Z",
+  "updated_at": "2027-01-01T22:45:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23193,6 +23193,12 @@
           "reason_ar": "أُعيد للكاتب بأمر المشغّل: اكتب من حقائق المصادر بأسلوبك، ومتعيدش صياغة جمل المنفذ التاني. المحرر بقى بيجيب نصوص المصادر بنفسه، فالتشابه هيتقاس فعليًا.",
           "robot": "operator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:45:49Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23283,8 +23289,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0045",
       "stage": "writer",
-      "started_at": "2027-01-01T22:19:32Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:45:49Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23309,7 +23315,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:44:55Z",
+      "updated_at": "2027-01-01T22:45:49Z",
       "written_by": "agent"
     },
     {
@@ -23474,13 +23480,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:18:29Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0043 (المرحلة writer).",
-      "request_id": "NR-20270101-0043"
-    },
     {
       "at": "2027-01-01T22:18:37Z",
       "robot": "writer",
@@ -24710,6 +24709,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:45:49Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0045 (المرحلة writer).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
