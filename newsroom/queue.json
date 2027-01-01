@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:19:42Z",
+  "updated_at": "2027-01-01T17:19:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20119,6 +20119,12 @@
           "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T17:19:44Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20127,8 +20133,8 @@
       "publication": null,
       "request_id": "NR-20270101-0029",
       "stage": "publisher",
-      "started_at": "2027-01-01T16:14:19Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T17:19:44Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -20159,7 +20165,7 @@
         ],
         "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T16:14:19Z",
+      "updated_at": "2027-01-01T17:19:44Z",
       "written_by": "agent"
     },
     {
@@ -20268,12 +20274,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «عبد الرزاق حمد الله» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T13:21:40Z",
       "robot": "radar",
@@ -21557,6 +21557,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0028 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T17:19:44Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
+      "request_id": "NR-20270101-0029"
     }
   ]
 }
