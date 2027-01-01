@@ -144,11 +144,13 @@ NEW_STOP = '''        if (callVoice != null) {
         status(why);'''
 
 OLD_FIELD = '''    private boolean callActive;
-    private android.speech.tts.TextToSpeech callVoice;'''
+    private android.speech.tts.TextToSpeech callVoice;
+    private String lastAnswerText = "";'''
 
 NEW_FIELD = '''    private boolean callActive;
     private android.speech.tts.TextToSpeech callVoice;
-    private android.media.MediaPlayer callPlayer;'''
+    private android.media.MediaPlayer callPlayer;
+    private String lastAnswerText = "";'''
 
 DOOR_CONST_OLD = '    private static final String TINYASR_FILE = "tinyasr-test.txt";'
 DOOR_CONST_NEW = ('    private static final String TINYASR_FILE = "tinyasr-test.txt";\n'
@@ -227,9 +229,15 @@ def patch(path: Path, pairs: list[tuple[str, str]]) -> None:
 
 
 def main() -> None:
+    editor_text = EDITOR.read_text(encoding="utf-8")
+    door_text = DOOR.read_text(encoding="utf-8")
+    if "private android.media.MediaPlayer callPlayer;" in editor_text and "speakAnswer(" in editor_text:
+        print("already patched: the call speaks through Gemini")
+        return
     patch(EDITOR, [(OLD_FIELD, NEW_FIELD), (OLD_CALL, NEW_CALL), (OLD_STOP, NEW_STOP)])
-    patch(DOOR, [(DOOR_CONST_OLD, DOOR_CONST_NEW), (DOOR_GATE_OLD, DOOR_GATE_NEW),
-                 (DOOR_COPY_OLD, DOOR_COPY_NEW)])
+    if "VOICE_TTS_FILE" not in door_text:
+        patch(DOOR, [(DOOR_CONST_OLD, DOOR_CONST_NEW), (DOOR_GATE_OLD, DOOR_GATE_NEW),
+                     (DOOR_COPY_OLD, DOOR_COPY_NEW)])
 
 
 if __name__ == "__main__":
