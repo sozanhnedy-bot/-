@@ -105,11 +105,13 @@ jobs:
           else:
               pos = before.find("<p")
               if pos < 0:
-                  raise SystemExit("no <p> in content")
+                  pos = 0
               tail = before[pos:]
               api("PATCH", {"content": FIGURE + tail})
               after = api().get("content") or ""
               apos = after.find("<p")
+              if apos < 0:
+                  apos = len(FIGURE)
               checks = {
                   "figure_present": FIGURE in after,
                   "body_unchanged": (after[apos:] == tail) if apos >= 0 else False,
