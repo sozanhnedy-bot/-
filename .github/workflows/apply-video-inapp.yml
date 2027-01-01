@@ -48,7 +48,7 @@ jobs:
         run: |
           set -uo pipefail
           python3 scripts/patch_video_inapp.py
-          python3 scripts/patch_video_player_ua.py || true
+          python3 scripts/patch_video_player_api.py || true
       - name: Commit the patch
         run: |
           set -euo pipefail
