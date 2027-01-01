@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:59:54Z",
+  "updated_at": "2027-01-01T07:59:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 5
     },
-    "idle_chain": 1
+    "idle_chain": 2
   },
   "items": [
     {
@@ -17248,13 +17248,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T02:42:02Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0012: الرادار طلب الخبر «ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0012"
-    },
-    {
       "at": "2027-01-01T02:43:51Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -18501,6 +18494,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0017 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0017"
+    },
+    {
+      "at": "2027-01-01T07:59:58Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
