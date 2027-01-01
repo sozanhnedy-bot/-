@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:00:48Z",
+  "updated_at": "2027-01-01T04:00:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16669,6 +16669,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «شمخاني ايران» (ترتيب 4 في google_trends_sa، ظهر 2027-01-01T03:10:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T04:00:50Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -16677,7 +16683,7 @@
       "publication": null,
       "request_id": "NR-20270101-0013",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16712,16 +16718,11 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T04:00:45Z"
+      "updated_at": "2027-01-01T04:00:50Z",
+      "started_at": "2027-01-01T04:00:50Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:46:53Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-01T01:46:55Z",
       "robot": "coordinator",
@@ -17962,6 +17963,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 30 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T04:00:50Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0013 (المرحلة writer).",
+      "request_id": "NR-20270101-0013"
     }
   ]
 }
