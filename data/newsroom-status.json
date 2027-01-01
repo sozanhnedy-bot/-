@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T10:52:23Z",
+  "generated_at": "2027-01-01T10:54:59Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 23 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · 23 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T12:51:51+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html",
@@ -15,31 +15,13 @@
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 2,
+    "blocked": 3,
     "done": 52,
     "failed": 1,
     "dropped_insufficient_sources": 45,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261226-0004",
-      "state": "done",
-      "stage": "done",
-      "title": "منافسات جديدة وأصوات واعدة في حلقات الموسم الثاني لبرنامج «دولة التلاوة»",
-      "trend": {
-        "title": "دولة التلاوة",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-26T20:40:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_225.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0001",
       "state": "done",
@@ -1652,14 +1634,25 @@
     },
     {
       "request_id": "NR-20270101-0022",
-      "state": "queued",
-      "stage": "writer",
-      "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 40%) بعد 3 جولات تصحيح: «وأوضح مسؤول في حزب الليكود أن الهدف يتمثل في منع حزب شاس من الانضمام للائتلاف، م». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0023",
+      "state": "queued",
+      "stage": "writer",
+      "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\"",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «BBC News» (تشابه 25%) بعد 3 جولات تصحيح: «أوضح وزير الدفاع الإسرائيلي في تصريحات إذاعية أن إسرائيل ستتمتع بحرية كاملة للتد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
