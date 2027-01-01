@@ -1,0 +1,145 @@
+diff --git a/data/news_sources.json b/data/news_sources.json
+index 01073d7..46c005a 100644
+--- a/data/news_sources.json
++++ b/data/news_sources.json
+@@ -96,6 +96,30 @@
+    "url": "https://www.annahar.com/rss",
+    "source_url": "https://www.annahar.com",
+    "enabled": true
++  },
++  {
++   "name": "الشرق الأوسط — اقتصاد",
++   "region": "arab",
++   "category": "economy",
++   "url": "https://aawsat.com/feed/economy",
++   "source_url": "https://aawsat.com",
++   "enabled": true
++  },
++  {
++   "name": "عرب هاردوير",
++   "region": "arab",
++   "category": "tech",
++   "url": "https://www.arabhardware.net/feed/",
++   "source_url": "https://www.arabhardware.net",
++   "enabled": true
++  },
++  {
++   "name": "البوابة العربية للأخبار التقنية",
++   "region": "arab",
++   "category": "tech",
++   "url": "https://aitnews.com/feed/",
++   "source_url": "https://aitnews.com",
++   "enabled": true
+   }
+  ],
+  "blocked_domains": [
+diff --git a/newsroom/radar.py b/newsroom/radar.py
+index 4cb3407..399f021 100644
+--- a/newsroom/radar.py
++++ b/newsroom/radar.py
+@@ -289,7 +289,27 @@ NOT_NEWS_WORDS = (
+     "برج", "أبراج", "ابراج", "حظك اليوم", "توقعات الأبراج", "الابراج", "الأبراج",
+     "فيديو", "مشاهدة", "بث مباشر", "نتائج مباريات", "لحظة بلحظة", "أسعار العملات",
+     "اسعار العملات", "سعر الدولار اليوم", "حظك",
++    # قرار ١ يناير: مواقيت الصلاة وترددات القنوات وبرامج التلفزيون مش أخبار.
++    "مواقيت", "موعد أذان", "أذان المغرب", "أذان الفجر", "أذان العشاء", "وقت الصلاة",
++    "تردد", "ترددات", "القنوات الناقلة", "ناقلة المباراة", "موعد الحلقة", "توقيت العرض",
++    "ملخص المباراة", "نتيجة مباراة",
+ )
++
++# علامات إن العنوان جملة خبرية (فعل حدث أو اسم حدث). العنوان اللي مفيش فيه حاجة منها
++# وقصير قوي (أقل من ٣ كلمات) بيرمي — زي «محمد سامي» و«نادي النجمة».
++NEWS_MARKERS = (
++    "أعلن", "اعلن", "تعلن", "قال", "قالت", "يقول", "أكد", "اكد", "يؤكد", "نفى", "ينفي",
++    "رفض", "يرفض", "وافق", "يوافق", "اتفاق", "توافق", "قرار", "توقيع", "وقعت",
++    "بحث", "يبحث", "دعا", "يدعو", "حذر", "يحذر", "هدد", "يهدد", "طالب", "يطالب",
++    "قتل", "مقتل", "قتلى", "إصابة", "اصابة", "جرحى", "وفاة", "مصرع", "اعتقال",
++    "هجوم", "ضربة", "ضربات", "غارة", "قصف", "انفجار", "حريق", "زلزال", "فيضان", "غرق",
++    "ارتفاع", "انخفاض", "زيادة", "تراجع", "نمو", "خسارة", "أرباح", "ارباح", "تضخم",
++    "إطلاق", "اطلاق", "افتتاح", "توقيف", "إغلاق", "اغلاق", "استقالة", "تعيين",
++    "انتخاب", "مفاوضات", "عقوبات", "إدانة", "ادانة", "تحذير", "إعلان", "اعلان",
++    "يفتح", "يغلق", "يصل", "وصل", "يستقبل", "استقبل", "يسجل", "سجل", "يهزم", "هزم",
++    "يفوز", "فاز", "يخسر", "خسر", "يتعادل", "تعادل", "ينتقل", "انتقال",
++)
++MIN_HEADLINE_WORDS = 3
+ NOT_NEWS_NORMALIZED = tuple(common.normalize_ar(word) for word in NOT_NEWS_WORDS)
+ 
+ 
+@@ -302,6 +322,19 @@ def not_news(text: str) -> str | None:
+     return None
+ 
+ 
++def not_a_headline(text: str) -> str | None:
++    """عنوان قصير قوي ومفيهوش فعل حدث = مش جملة خبرية (اسم شخص/نادي/برنامج).
++
++    القاعدة بتتطبق على العنوان بس، مش على الخلاصة — الخلاصة بتتقرا بكلمات مختلفة.
++    """
++    plain = common.normalize_ar(str(text or ""))
++    tokens = plain.split()
++    if len(tokens) < MIN_HEADLINE_WORDS:
++        if not any(common.normalize_ar(marker) in plain for marker in NEWS_MARKERS):
++            return "عنوان ناقص (مش جملة خبرية)"
++    return None
++
++
+ def sensitive(text: str) -> bool:
+     plain = common.normalize_ar(text)
+     return any(common.normalize_ar(word) in plain for word in SENSITIVE_WORDS)
+@@ -818,8 +851,9 @@ def pick_from_trends(queue: dict, entries: list[dict]) -> dict | None:
+         if sensitive(trend["title"]) and len(major) < 2:
+             print(f"[radar] ترند حسّاس بدون مصدرين كبار: {trend['title']}", flush=True)
+             continue
+-        not_news_word = not_news(trend["title"]) or not_news(
+-            " ".join(str(source.get("summary") or "") for source in sources))
++        not_news_word = (not_news(trend["title"]) or not_a_headline(trend["title"])
++                         or not_news(
++                             " ".join(str(source.get("summary") or "") for source in sources)))
+         if not_news_word:
+             print(f"[radar] مش خبر («{not_news_word}») — اتخطّى: {trend['title'][:60]}", flush=True)
+             common.log_run(queue, "radar", "skipped_not_news",
+@@ -929,7 +963,9 @@ def pick_from_feeds(queue: dict, entries: list[dict]) -> dict | None:
+     entries = [entry for entry in entries if entry["url"] not in seen]
+     kept_entries = []
+     for entry in entries:
+-        blocked = not_news(str(entry.get("title") or "")) or not_news(str(entry.get("summary") or ""))
++        title_text = str(entry.get("title") or "")
++        blocked = (not_news(title_text) or not_a_headline(title_text)
++                   or not_news(str(entry.get("summary") or "")))
+         if blocked:
+             print(f"[radar] مش خبر («{blocked}») — اتخطّى: {entry['title'][:60]}", flush=True)
+             continue
+diff --git a/tests/test_radar_freshness.py b/tests/test_radar_freshness.py
+index dff2183..1131dbd 100644
+--- a/tests/test_radar_freshness.py
++++ b/tests/test_radar_freshness.py
+@@ -86,5 +86,30 @@ class VideoCandidatesTest(unittest.TestCase):
+                          [0.1, 1.0, 1.8])
+ 
+ 
++class NotAHeadlineTest(unittest.TestCase):
++    """فلتر «مش خبر» (قرار ١ يناير): مواقيت/ترددات/عناوين ناقصة متوصلش للموقع."""
++
++    def test_person_name_rejected(self):
++        self.assertIsNotNone(radar.not_a_headline("محمد سامي"))
++
++    def test_short_real_headline_kept(self):
++        self.assertIsNone(radar.not_a_headline("قرار البنك المركزي"))
++        self.assertIsNone(radar.not_a_headline("مصفاة جازان السعودية"))
++
++    def test_event_word_saves_two_word_headline(self):
++        self.assertIsNone(radar.not_a_headline("زلزال تركيا"))
++
++    def test_prayer_times_rejected(self):
++        self.assertIsNotNone(radar.not_news("موعد أذان المغرب"))
++
++    def test_channel_frequency_rejected(self):
++        self.assertIsNotNone(radar.not_news("تردد قناة ام بي سي مصر كوميدي"))
++
++    def test_normal_headline_passes_both(self):
++        title = "مقتل 13 فلسطينياً في غزة وليبرمان يُمهل مجلس السلام"
++        self.assertIsNone(radar.not_news(title))
++        self.assertIsNone(radar.not_a_headline(title))
++
++
+ if __name__ == "__main__":
+     unittest.main()
