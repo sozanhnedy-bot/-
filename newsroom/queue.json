@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:10:57Z",
+  "updated_at": "2027-01-01T15:10:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19193,6 +19193,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T15:10:59Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -19272,13 +19278,13 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T14:57:30Z",
+      "next_attempt_at": "2027-01-01T16:10:59Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0025",
       "stage": "publisher",
-      "started_at": "2027-01-01T15:10:57Z",
-      "state": "running",
+      "started_at": "2027-01-01T15:10:59Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19309,7 +19315,7 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T15:10:57Z"
+      "updated_at": "2027-01-01T15:10:59Z"
     },
     {
       "article": null,
