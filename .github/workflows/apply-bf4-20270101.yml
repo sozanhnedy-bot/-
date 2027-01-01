@@ -1,0 +1,69 @@
+name: Backfill six images 1 Jan v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-bf4-20270101
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+  NEWSROOM_COMMIT: "1"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+  BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+  BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+  BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Apply the backfill options patch
+        run: |
+          tr -d ' \n' > /tmp/bf3.b64 <<'B64'
+          LS0tIGEvbmV3c3Jvb20vYmFja2ZpbGxfaW1hZ2VzLnB5CisrKyBiL25ld3Nyb29tL2JhY2tmaWxsX2ltYWdlcy5weQpAQCAtMTA3LDIwICsxMDcsNDQgQEAKICAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCItLWxpbWl0IiwgdHlwZT1pbnQsIGRlZmF1bHQ9MTAwKQogICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0td2l0aC1jb3ZlcnMiLCBhY3Rpb249InN0b3JlX3RydWUiLAogICAgICAgICAgICAgICAgICAgICAgICAgaGVscD0i2YrYr9mR2Yog2LrZhNin2YEg2YTZhNio2YjYs9iq2KfYqiDYp9mE2YTZiiDYqNmE2Kcg2LXZiNix2KkiKQorICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0taW1hZ2UtdXJscyIsIGhlbHA9ItmF2YTZgSDZgdmK2Ycg2LHZiNin2KjYtyDYtdmI2LEg2YXYrdiv2K/YqSAo2YXYsdit2YTYqSDZiNin2K3Yr9ipINio2LMpIikKKyAgICBwYXJzZXIuYWRkX2FyZ3VtZW50KCItLWJhdGNoLXNpemUiLCB0eXBlPWludCwgZGVmYXVsdD0wLAorICAgICAgICAgICAgICAgICAgICAgICAgaGVscD0i2KPZgti12Ykg2LnYr9ivINio2YjYs9iq2KfYqiDYqtiq2LnYr9mR2YQg2YHZiiDYp9mE2KrYtNi62YrZhCDYp9mE2YjYp9it2K8iKQorICAgIHBhcnNlci5hZGRfYXJndW1lbnQoIi0tc3RhdGUiLCBkZWZhdWx0PSJfc3RhZ2UvYmFja2ZpbGwtZG9uZS5qc29uIiwKKyAgICAgICAgICAgICAgICAgICAgICAgIGhlbHA9ItmF2YTZgSDYp9mE2KjZiNiz2KrYp9iqINin2YTZhNmKINin2KrYudiv2ZHZhNiqINiu2YTYp9i1ICjZhdmB2YrYtCDYqti52K/ZitmEINmF2LHYqtmK2YYpIikKICAgICBhcmdzID0gcGFyc2VyLnBhcnNlX2FyZ3MoKQogCisgICAgb25seV91cmxzOiBzZXRbc3RyXSA9IHNldCgpCisgICAgaWYgYXJncy5pbWFnZV91cmxzOgorICAgICAgICBvbmx5X3VybHMgPSB7bGluZS5zdHJpcCgpIGZvciBsaW5lIGluIFBhdGgoYXJncy5pbWFnZV91cmxzKS5yZWFkX3RleHQoCisgICAgICAgICAgICBlbmNvZGluZz0idXRmLTgiKS5zcGxpdGxpbmVzKCkgaWYgbGluZS5zdHJpcCgpfQorICAgIHN0YXRlX3BhdGggPSBjb21tb24uUk9PVCAvIGFyZ3Muc3RhdGUKKyAgICBkb25lOiBzZXRbc3RyXSA9IHNldCgpCisgICAgaWYgc3RhdGVfcGF0aC5pc19maWxlKCk6CisgICAgICAgIHRyeToKKyAgICAgICAgICAgIGRvbmUgPSBzZXQoanNvbi5sb2FkcyhzdGF0ZV9wYXRoLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKSkuZ2V0KCJkb25lIikgb3IgW10pCisgICAgICAgIGV4Y2VwdCBWYWx1ZUVycm9yOgorICAgICAgICAgICAgZG9uZSA9IHNldCgpCisKICAgICBjcmVkcyA9IGNyZWRlbnRpYWxzKCkKICAgICB0b2tlbiA9IGFjY2Vzc190b2tlbihjcmVkcykKICAgICBwb3N0cyA9IGxpc3RfcG9zdHModG9rZW4sIGNyZWRzWyJibG9nX2lkIl0sIGFyZ3MubGltaXQpCiAgICAgcHJpbnQoZiJbYmFja2ZpbGxdINio2YjYs9iq2KfYqiDZhdmG2LTZiNix2Kk6IHtsZW4ocG9zdHMpfSIsIGZsdXNoPVRydWUpCiAgICAgQkFDS1VQX0RJUi5ta2RpcihwYXJlbnRzPVRydWUsIGV4aXN0X29rPVRydWUpCi0gICAgdG91Y2hlZCwgc2tpcHBlZCwgY292ZXJlZCA9IFtdLCBbXSwgW10KKyAgICB0b3VjaGVkLCBza2lwcGVkLCBjb3ZlcmVkLCBmYWlsZWQgPSBbXSwgW10sIFtdLCBbXQogCiAgICAgZm9yIHBvc3QgaW4gcG9zdHM6CiAgICAgICAgIHBvc3RfaWQgPSBzdHIocG9zdC5nZXQoImlkIikgb3IgIiIpCiAgICAgICAgIGNvbnRlbnQgPSBzdHIocG9zdC5nZXQoImNvbnRlbnQiKSBvciAiIikKICAgICAgICAgdGl0bGUgPSBzdHIocG9zdC5nZXQoInRpdGxlIikgb3IgIiIpCisgICAgICAgIGlmIHBvc3RfaWQgaW4gZG9uZToKKyAgICAgICAgICAgIHNraXBwZWQuYXBwZW5kKHBvc3RfaWQpCisgICAgICAgICAgICBjb250aW51ZQogICAgICAgICBpbWFnZXMgPSBzb3J0ZWQoc2V0KElNQUdFX1BBVFRFUk4uZmluZGFsbChjb250ZW50KSkpCisgICAgICAgIGlmIG9ubHlfdXJsczoKKyAgICAgICAgICAgIGltYWdlcyA9IFt1cmwgZm9yIHVybCBpbiBpbWFnZXMgaWYgdXJsIGluIG9ubHlfdXJsc10KKyAgICAgICAgICAgIGlmIG5vdCBpbWFnZXM6CisgICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgbmV3X2NvbnRlbnQgPSBjb250ZW50CiAgICAgICAgIGZvciB1cmwgaW4gaW1hZ2VzOgogICAgICAgICAgICAgcmVsYXRpdmUgPSB1cmwuc3BsaXQoIi8tLyIsIDEpWy0xXQpAQCAtMTMyLDcgKzE1Niw4IEBACiAgICAgICAgICAgICAgICAgcHJpbnQoZiJbYmFja2ZpbGxdINiq2LnYsNmR2LEg2KrYrNmH2YrYsiB7cmVsYXRpdmV9OiB7dHlwZShleGMpLl9fbmFtZV9ffSIsIGZsdXNoPVRydWUpCiAgICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgIG5ld19jb250ZW50ID0gbmV3X2NvbnRlbnQucmVwbGFjZSh1cmwsIGYie2NvbW1vbi5TSVRFX1VSTH17d2VicF9yZWxhdGl2ZX0iKQotICAgICAgICBpZiBuZXdfY29udGVudCA9PSBjb250ZW50IGFuZCBhcmdzLndpdGhfY292ZXJzIGFuZCBub3QgaW1hZ2VzOgorICAgICAgICAjINin2YTYutmE2KfZgSDYqNizINmE2YTYqNmI2LPYqiDYp9mE2YTZiiDZhdmB2YrZh9mI2LQg2KPZiiDYtdmI2LHYqSDYrtin2YTYtSDigJQg2YXYtCDZhNil2LbYp9mB2Kkg2LrZhNin2YEg2LnZhNmJINio2YjYs9iqINi52YbYr9mHINmI2KfYrdivLgorICAgICAgICBpZiBuZXdfY29udGVudCA9PSBjb250ZW50IGFuZCBhcmdzLndpdGhfY292ZXJzIGFuZCBub3QgaW1hZ2VzIGFuZCAiPGltZyIgbm90IGluIGNvbnRlbnQ6CiAgICAgICAgICAgICBjb3ZlciA9IGNvdmVyX2Zvcih0aXRsZSkKICAgICAgICAgICAgIGlmIGNvdmVyOgogICAgICAgICAgICAgICAgIGJsb2NrID0gKGYnPGRpdiBzdHlsZT0idGV4dC1hbGlnbjpjZW50ZXI7bWFyZ2luOjAgMCAxOHB4OyI+JwpAQCAtMTY4LDExICsxOTMsMjEgQEAKICAgICAgICAgICAgIHByaW50KGYiW2JhY2tmaWxsXSDYqtit2LDZitixOiDZiNiz2YjZhSB7cG9zdF9pZH0g2KfYqti62YrYsdiqICIKICAgICAgICAgICAgICAgICAgIGYiKHtwb3N0LmdldCgnbGFiZWxzJyl9IOKGkiB7YWZ0ZXIuZ2V0KCdsYWJlbHMnKX0pIiwgZmx1c2g9VHJ1ZSkKICAgICAgICAgcHJpbnQoZiJbYmFja2ZpbGxdIHtwb3N0X2lkfSDigJQgeyfYqtmFJyBpZiBvayBlbHNlICfZgdi02YQg2KfZhNiq2K3ZgtmCJ30g4oCUIHt0aXRsZVs6NDVdfSIsIGZsdXNoPVRydWUpCisgICAgICAgIGlmIG5vdCBvazoKKyAgICAgICAgICAgIGZhaWxlZC5hcHBlbmQocG9zdF9pZCkKICAgICAgICAgaWYgb2s6CiAgICAgICAgICAgICB0b3VjaGVkLmFwcGVuZChwb3N0X2lkKQorICAgICAgICAgICAgZG9uZS5hZGQocG9zdF9pZCkKKyAgICAgICAgICAgIHN0YXRlX3BhdGgucGFyZW50Lm1rZGlyKHBhcmVudHM9VHJ1ZSwgZXhpc3Rfb2s9VHJ1ZSkKKyAgICAgICAgICAgIHN0YXRlX3BhdGgud3JpdGVfdGV4dChqc29uLmR1bXBzKHsiZG9uZSI6IHNvcnRlZChkb25lKX0sIGVuc3VyZV9hc2NpaT1GYWxzZSksCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZW5jb2Rpbmc9InV0Zi04IikKKyAgICAgICAgaWYgYXJncy5iYXRjaF9zaXplIGFuZCBsZW4odG91Y2hlZCkgPj0gYXJncy5iYXRjaF9zaXplOgorICAgICAgICAgICAgcHJpbnQoZiJbYmFja2ZpbGxdINmI2LXZhNmG2Kcg2K3YryDYp9mE2K/Zgdi52KkgKHthcmdzLmJhdGNoX3NpemV9KSDigJQg2KjZhtmC2YEg2YfZhtinLiIsIGZsdXNoPVRydWUpCisgICAgICAgICAgICBicmVhawogCiAgICAgc3VtbWFyeSA9IHsicG9zdHMiOiBsZW4ocG9zdHMpLCAidG91Y2hlZCI6IGxlbih0b3VjaGVkKSwgInRvdWNoZWRfaWRzIjogdG91Y2hlZCwKLSAgICAgICAgICAgICAgICJjb3ZlcmVkIjogY292ZXJlZCwgInNraXBwZWQiOiBsZW4oc2tpcHBlZCl9CisgICAgICAgICAgICAgICAiY292ZXJlZCI6IGNvdmVyZWQsICJza2lwcGVkIjogbGVuKHNraXBwZWQpLAorICAgICAgICAgICAgICAgImFscmVhZHlfZG9uZSI6IGxlbihkb25lKSwgImZhaWxlZCI6IGZhaWxlZH0KICAgICAoY29tbW9uLlJPT1QgLyAiX3N0YWdlIiAvICJiYWNrZmlsbC1yZXBvcnQuanNvbiIpLndyaXRlX3RleHQoCiAgICAgICAgIGpzb24uZHVtcHMoc3VtbWFyeSwgZW5zdXJlX2FzY2lpPUZhbHNlLCBpbmRlbnQ9MiksIGVuY29kaW5nPSJ1dGYtOCIpCiAgICAgcHJpbnQoanNvbi5kdW1wcyhzdW1tYXJ5LCBlbnN1cmVfYXNjaWk9RmFsc2UpLCBmbHVzaD1UcnVlKQo=
+          B64
+          base64 -d /tmp/bf3.b64 > /tmp/bf3.patch
+          git apply -v /tmp/bf3.patch || echo "already applied"
+          python -c "import newsroom.backfill_images as b; print('image-urls' in open('newsroom/backfill_images.py').read())"
+      - name: Write the six urls
+        run: |
+          mkdir -p _stage
+          sed 's/^ *//' > _stage/six-urls.txt <<'URLS'
+          https://sozanhnedy-bot.github.io/-/assets/news-images/gen-d401c1ef2d49f5a0eb55.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-phone.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-trump.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-gold.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-redsea.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/gen-0513f0559eaa704696ba.jpg
+          URLS
+      - name: Shrink the six images
+        run: |
+          set -o pipefail
+          python -m newsroom.backfill_images --limit 100 --image-urls _stage/six-urls.txt 2>&1 | tee /tmp/backfill-log.txt | tail -60
+      - name: Keep the log
+        if: always()
+        run: |
+          mkdir -p _stage
+          tail -200 /tmp/backfill-log.txt > _stage/backfill-log.txt || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add -A
+          git commit -m "newsroom: صور الستة على الرئيسية 800px WebP" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
