@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:13:23Z",
+  "updated_at": "2027-01-01T19:21:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20025,6 +20025,12 @@
           "reason_ar": "استنى 18 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T19:21:30Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -20120,8 +20126,8 @@
       },
       "request_id": "NR-20270101-0028",
       "stage": "publisher",
-      "started_at": "2027-01-01T19:02:35Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T19:21:30Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20146,7 +20152,7 @@
         ],
         "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير"
       },
-      "updated_at": "2027-01-01T19:02:35Z",
+      "updated_at": "2027-01-01T19:21:30Z",
       "written_by": "agent"
     },
     {
@@ -21187,13 +21193,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:31Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0031: الرادار طلب خبرًا من ترند «الهجوم السيبراني» (ترتيب 5 في google_trends_eg، ظهر 2027-01-01T17:00:00Z) من 2 مصادر.",
-      "request_id": "NR-20270101-0031"
-    },
     {
       "at": "2027-01-01T17:41:34Z",
       "robot": "radar",
@@ -22445,6 +22444,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T19:21:30Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
+      "request_id": "NR-20270101-0028"
     }
   ]
 }
