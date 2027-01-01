@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:41:44Z",
+  "updated_at": "2027-01-01T17:43:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20361,15 +20361,21 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «الجزيرة - اقتصاد» (ترتيب 6 في google_trends_sa، ظهر 2027-01-01T16:50:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T17:43:03Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T18:26:39Z",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0032",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "dropped_not_important",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20404,17 +20410,10 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T17:41:39Z"
+      "updated_at": "2027-01-01T17:43:03Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T13:57:22Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0023 (المرحلة publisher).",
-      "request_id": "NR-20270101-0023"
-    },
     {
       "at": "2027-01-01T13:57:26Z",
       "robot": "publisher",
@@ -21677,6 +21676,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T17:43:03Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0032 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0032"
     }
   ]
 }
