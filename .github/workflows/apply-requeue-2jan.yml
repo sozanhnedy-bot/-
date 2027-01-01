@@ -1,0 +1,77 @@
+name: Requeue 0043 0044 0045 (2 Jan)
+
+# يُشغَّل يدويًا من تبويب Actions بعد ما الصورة newsroom/covers/NR-20270101-0043.png تترفع للريبو.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: requeue-2jan
+  cancel-in-progress: false
+
+jobs:
+  requeue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Put the three items back in the queue
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "newsroom-bot@users.noreply.github.com"
+          cat > /tmp/requeue.py <<'PYRQ'
+          import json, datetime, pathlib
+          path = "newsroom/queue.json"
+          queue = json.load(open(path, encoding="utf-8"))
+          assert queue.get("schema_version") == 1, "طابور مش حقيقي"
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          cover = "newsroom/covers/NR-20270101-0043.png"
+          assert pathlib.Path(cover).is_file(), "صورة الغلاف مش مرفوعة على الريبو"
+
+          def reset(item, stage, note):
+              item["state"] = "queued"
+              item["stage"] = stage
+              item["attempts"] = {}
+              item["gates"] = {}
+              item["next_attempt_at"] = None
+              item["last_error_ar"] = None
+              item["rejection"] = None
+              item["updated_at"] = now
+              item["events"].append({"at": now, "robot": "operator", "state": "queued",
+                                     "reason_ar": note})
+
+          touched = []
+          for item in queue["items"]:
+              rid = item.get("request_id")
+              if rid == "NR-20270101-0043":
+                  image = item.setdefault("image", {})
+                  image["path"] = cover
+                  image["rights"] = "ai_generated"
+                  image["url"] = None
+                  image["reason"] = "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية."
+                  image["generated_at"] = now
+                  image["gate"] = {"ok": True, "reason_ar": "غلاف مولّد معتمد من المشغّل"}
+                  reset(item, "publisher",
+                        "أُعيد للنشر بغلاف مولّد بأمر المشغّل — الغلاف مش سبب يوقف خبر.")
+                  touched.append(rid)
+              elif rid in ("NR-20270101-0044", "NR-20270101-0045"):
+                  reset(item, "writer",
+                        "أُعيد للكاتب بأمر المشغّل: اكتب من حقائق المصادر بأسلوبك، ومتعيدش صياغة جمل المنفذ التاني. المحرر بقى بيجيب نصوص المصادر بنفسه، فالتشابه هيتقاس فعليًا.")
+                  touched.append(rid)
+          assert len(touched) == 3, f"متوقع 3 بنود، اتغيّر {touched}"
+          queue["updated_at"] = now
+          with open(path, "w", encoding="utf-8") as fh:
+              json.dump(queue, fh, ensure_ascii=False, indent=2)
+              fh.write("\n")
+          print("requeued", touched)
+          PYRQ
+          python3 /tmp/requeue.py
+          git add newsroom/queue.json
+          git commit -m "newsroom: إعادة 0043 بغلاف مولّد + 0044/0045 للكاتب"
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep 15
+          done
