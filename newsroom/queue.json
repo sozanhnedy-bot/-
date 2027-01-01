@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:41:05Z",
+  "updated_at": "2027-01-01T21:41:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21006,7 +21006,7 @@
       },
       "attempts": {
         "illustrator": 1,
-        "writer": 3
+        "writer": 4
       },
       "category": "اقتصاد",
       "created_at": "2027-01-01T17:45:28Z",
@@ -21184,6 +21184,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:41:15Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 162 كلمة وأقل من الحد 250، فرجع للكاتب. (محاولة 4: إعادة بعد 120 ثانية)"
         }
       ],
       "image": {
@@ -21194,13 +21200,13 @@
         "alt": "عام على سقوط مادورو: تضخم 258% والفنزويليون لم يلمسوا التحسّن",
         "generated_at": "2027-01-01T21:35:27Z"
       },
-      "last_error_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر.",
-      "next_attempt_at": "2027-01-01T21:40:22Z",
+      "last_error_ar": "المقال 162 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-01T21:43:15Z",
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "writer",
-      "started_at": "2027-01-01T21:41:05Z",
-      "state": "running",
+      "started_at": "2027-01-01T21:41:07Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21225,17 +21231,18 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:41:05Z",
+      "updated_at": "2027-01-01T21:41:15Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 2,
         "similarity": 1,
-        "paragraphs": 1
+        "paragraphs": 1,
+        "length": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه الجزيره نت تشابه # بعد # جولات تصحيح سجلت الاوضاع المعيشيه تراجعا",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       },
       "keywords_retry": true,
@@ -22350,55 +22357,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:21:52Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0031 (المرحلة publisher).",
-      "request_id": "NR-20270101-0031"
-    },
-    {
-      "at": "2027-01-01T19:21:56Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0031 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0031"
-    },
-    {
-      "at": "2027-01-01T19:21:58Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0034 (المرحلة publisher).",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T19:22:02Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0034 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0034"
-    },
-    {
-      "at": "2027-01-01T19:22:04Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0036 (المرحلة publisher).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T19:22:07Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0036 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0036"
-    },
-    {
-      "at": "2027-01-01T19:22:09Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0038 (المرحلة publisher).",
-      "request_id": "NR-20270101-0038"
-    },
     {
       "at": "2027-01-01T19:22:13Z",
       "robot": "publisher",
@@ -23650,6 +23608,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0034 (المرحلة writer).",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:10Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (19 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:10Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:15Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:15Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:15Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:15Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 161 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:41:16Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0034 في 8 ثانية (كود 1).",
       "request_id": "NR-20270101-0034"
     }
   ]
