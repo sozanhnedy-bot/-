@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:49:52Z",
+  "updated_at": "2027-01-01T01:49:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16192,6 +16192,12 @@
           "reason_ar": "الرادار طلب الخبر «باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T01:49:54Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -16200,7 +16206,7 @@
       "publication": null,
       "request_id": "NR-20270101-0008",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16225,16 +16231,11 @@
         ],
         "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين"
       },
-      "updated_at": "2027-01-01T01:49:45Z"
+      "updated_at": "2027-01-01T01:49:54Z",
+      "started_at": "2027-01-01T01:49:54Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «new year's day» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T00:56:44Z",
       "robot": "radar",
@@ -17467,6 +17468,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261231-0026 في 3 ثانية (كود 0).",
       "request_id": "NR-20261231-0026"
+    },
+    {
+      "at": "2027-01-01T01:49:54Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0008 (المرحلة writer).",
+      "request_id": "NR-20270101-0008"
     }
   ]
 }
