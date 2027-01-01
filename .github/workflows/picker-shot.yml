@@ -1,0 +1,197 @@
+name: Picker shot and a public test APK
+
+# Two things this run owes: a picture of the chat sheet with the «صوت الرد» row and its list open,
+# and a test APK behind a plain link that opens on a phone with no sign-in. The artifact page needs
+# a GitHub account, so the APK goes on a release asset, which is how every earlier build was handed over.
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - ".github/workflows/picker-shot.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
+jobs:
+  picker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+      FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+      FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+      FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          ref: skills-auto
+
+      - name: Patch the voice path, the guards and the picker
+        run: |
+          set -e
+          python3 scripts/patch_voice_tts.py
+          python3 scripts/patch_voice_guard.py
+          python3 scripts/patch_voice_samples.py
+          python3 scripts/patch_voice_optin.py
+          python3 scripts/patch_voice_guard2.py
+          python3 scripts/patch_voice_direct.py
+          python3 scripts/patch_voice_aikey.py
+          python3 scripts/patch_voice_cap.py
+          python3 scripts/patch_voice_guard3.py
+          python3 scripts/patch_voice_pace.py
+          python3 scripts/patch_voice_echo.py
+          python3 scripts/patch_voice_picker.py
+
+      - name: Commit the patch
+        continue-on-error: true
+        run: |
+          git config user.name skills-bot
+          git config user.email skills-bot@users.noreply.github.com
+          git add -A
+          git commit -m "Apply the voice picker before the picker shot" || exit 0
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git pull --rebase origin skills-auto || true
+            if git push; then exit 0; fi
+            sleep 5
+          done
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK, NDK and CMake
+        uses: android-actions/setup-android@v3
+
+      - name: Build the native library for both ABIs
+        run: |
+          set -e
+          yes | sdkmanager --install "ndk;26.1.10909125" "cmake;3.22.1" > /dev/null || true
+          cd android-app
+          ./gradlew --no-daemon :app:externalNativeBuildDebug || true
+
+      - name: Restore FFmpegKitNext Maven repository
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: ffmpegkitnext-android-build.yml
+          name: ffmpeg-kit-next-9.0.2-android-arm64
+          path: android-app/ffmpegkitnext-maven
+          if_no_artifact_found: fail
+
+      - name: Build the debug APK
+        working-directory: android-app
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee ../build.log
+
+      - name: Enable KVM for the emulator
+        run: |
+          set -euo pipefail
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Photograph the picker on the emulator
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: |
+            set -uo pipefail
+            PKG=com.worldnews.newsapp
+            APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+            REPORT=docs/screenshots/voice-picker-report.txt
+            mkdir -p docs/screenshots
+            : > "$REPORT"
+            note() { echo "$@" | tee -a "$REPORT"; }
+            adb install -r "$APK" >> "$REPORT" 2>&1 || { note "::error::the debug APK did not install"; exit 1; }
+            adb shell settings put global worldnews_harness 1 || true
+            adb shell am force-stop "$PKG" || true
+            adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es section 'الشات'" >> "$REPORT" 2>&1 || true
+            sleep 10
+            adb shell input swipe 540 1700 540 700 400 || true
+            sleep 2
+            adb shell input swipe 540 1700 540 900 400 || true
+            sleep 3
+            adb shell screencap -p /sdcard/row.png
+            adb pull /sdcard/row.png docs/screenshots/voice-picker-row.png >> "$REPORT" 2>&1 || true
+            adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
+            adb pull /sdcard/ui.xml /tmp/ui.xml >> "$REPORT" 2>&1 || true
+            if [ -s /tmp/ui.xml ]; then
+              grep -o 'text="[^"]*"' /tmp/ui.xml | sort -u | tee -a "$REPORT" | head -40
+              NUMS=$(grep -o 'text="صوت الرد"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+              note "picker row bounds: ${NUMS:-not found}"
+              if [ -n "$NUMS" ]; then
+                set -- $NUMS
+                X=$(( ($1 + $3) / 2 ))
+                Y=$(( ($2 + $4) / 2 ))
+                note "picker row centre: $X $Y"
+                adb shell input tap $X $Y || true
+                sleep 4
+                adb shell screencap -p /sdcard/list.png
+                adb pull /sdcard/list.png docs/screenshots/voice-picker-list.png >> "$REPORT" 2>&1 || true
+                adb shell uiautomator dump /sdcard/ui2.xml > /dev/null 2>&1 || true
+                adb pull /sdcard/ui2.xml /tmp/ui2.xml >> "$REPORT" 2>&1 || true
+                grep -o 'text="[^"]*"' /tmp/ui2.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -40
+              fi
+            fi
+            for f in docs/screenshots/voice-picker-row.png docs/screenshots/voice-picker-list.png; do
+              if [ -s "$f" ]; then note "ok: $f $(wc -c < "$f") bytes"; else note "::error::missing $f"; fi
+            done
+            adb logcat -d -s WorldNewsEditor | grep -E "voice picker|صوت الرد" | tee -a "$REPORT" || true
+
+      - name: Keep the pictures and the report in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          [ -s docs/screenshots/voice-picker-report.txt ] || echo "the picker probe produced no report" > docs/screenshots/voice-picker-report.txt
+          git config user.name picker-bot
+          git config user.email picker-bot@users.noreply.github.com
+          git add docs/screenshots
+          git commit -m "Record the voice picker" || exit 0
+          KEEP=$(mktemp -d)
+          cp -r docs/screenshots/. "$KEEP"/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            mkdir -p docs/screenshots
+            cp -r "$KEEP"/. docs/screenshots/ 2>/dev/null || true
+            git add docs/screenshots
+            git commit -m "Record the voice picker" || exit 0
+            if git push; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::could not push the pictures"
+          exit 1
+
+      - name: Put the test APK on a public release so the link opens without a sign-in
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          APK=android-app/app/build/outputs/apk/debug/app-debug.apk
+          [ -s "$APK" ] || { echo "::error::no APK to publish"; exit 1; }
+          cp "$APK" world-news-test.apk
+          SIZE=$(wc -c < world-news-test.apk)
+          NOTES="Test build: the chat sheet has a صوت الرد row with five voices (Charon, Zubenelgenubi, Sadachbia, Sulafat, Leda). Pick one, hear the sample, and the call uses it. Not a release, not on Play."
+          gh release view debug-test > /dev/null 2>&1 || gh release create debug-test --title "Test build - voice picker" --notes "$NOTES"
+          gh release upload debug-test world-news-test.apk --clobber
+          gh release edit debug-test --notes "$NOTES"
+          echo "size=$SIZE"
+          echo "link=https://github.com/sozanhnedy-bot/-/releases/download/debug-test/world-news-test.apk"
