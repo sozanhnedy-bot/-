@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:24:11Z",
+  "updated_at": "2027-01-01T13:24:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19368,6 +19368,7 @@
       "attempts": {
         "writer": 1
       },
+      "claim": null,
       "created_at": "2027-01-01T13:21:40Z",
       "events": [
         {
@@ -19426,33 +19427,33 @@
         },
         {
           "at": "2027-01-01T13:24:03Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T13:24:06Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T13:24:09Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T13:24:11Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T13:24:11Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "fact_sheet": {
@@ -19519,13 +19520,14 @@
       "gates": {
         "quotes": 1
       },
+      "handoff_at": "2027-01-01T13:24:11Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي والإيراني",
-        "generated_at": "2027-01-01T13:24:06Z"
+        "generated_at": "2027-01-01T13:24:06Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -19559,19 +19561,10 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:24:11Z",
-      "handoff_at": "2027-01-01T13:24:11Z",
-      "claim": null
+      "updated_at": "2027-01-01T13:24:11Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:54:29Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0022 (المرحلة publisher).",
-      "request_id": "NR-20270101-0022"
-    },
     {
       "at": "2027-01-01T10:54:34Z",
       "robot": "publisher",
@@ -20886,6 +20879,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): احتمالات، ساخنة، دبلوماسي، وإماراتية، مكثفا، استؤنفت",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:24:13Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0027"
     }
   ]
