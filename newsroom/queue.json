@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:22:07Z",
+  "updated_at": "2027-01-01T19:22:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21235,6 +21235,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T19:22:09Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -21243,7 +21249,7 @@
       "publication": null,
       "request_id": "NR-20270101-0038",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -21274,17 +21280,12 @@
         ],
         "title": "بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً"
       },
-      "updated_at": "2027-01-01T19:02:28Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T19:22:09Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T19:22:09Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:39Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «كورة مباريات اليوم مباشر» رياضة عادية — مش خبر مهم."
-    },
     {
       "at": "2027-01-01T17:41:39Z",
       "robot": "radar",
@@ -22550,6 +22551,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0036 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T19:22:09Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0038 (المرحلة publisher).",
+      "request_id": "NR-20270101-0038"
     }
   ]
 }
