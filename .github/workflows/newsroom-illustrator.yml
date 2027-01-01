@@ -65,19 +65,20 @@ jobs:
           )
           echo "REQUEST_ID=${RID}" >> "$GITHUB_ENV"
           echo "الشغلانة المستحقة: ${RID:-لا شيء}"
+      - name: بصمة الطابور قبل التشغيل
+        # التشغيلة بتدفع تعديلاتها بس فوق نسخة origin/main الحديثة، فمحتاجين نعرف
+        # الطابور كان شكله إيه قبل ما نبدأ (٢ يناير: 0044 رجع blocked بعد نشره).
+        run: python -m newsroom.commitqueue --capture-baseline
       - name: شغّل رسّام
         if: env.REQUEST_ID != ''
         run: python -m newsroom.illustrator --request-id "${REQUEST_ID}"
-      - name: ادفع الطابور
+      - name: ادفع الطابور (دمج آمن)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add newsroom/queue.json assets/news-images data/blogger-api-state.json 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -m "newsroom: رسّام حدّث الطابور"
-          for a in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; sleep $((a*5)); done
-          exit 1
+          python -m newsroom.commitqueue --message "newsroom: رسّام حدّث الطابور" \
+            --paths newsroom/queue.json assets/news-images data/blogger-api-state.json
 
       - name: اطلب جولة منسّق لو فيه شغل مستحق
         # جداول GitHub بتضيع كتير (حصل ٢٩ ديسمبر: الرادار أضاف طلب الساعة ١٤:٥٥ وفضل

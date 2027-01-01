@@ -108,6 +108,10 @@ jobs:
           python -m pip install playwright || true
           python -m playwright install --with-deps chromium || true
 
+      - name: بصمة الطابور قبل التشغيل
+        # التشغيلة بتدفع تعديلاتها بس فوق نسخة origin/main الحديثة، فمحتاجين نعرف
+        # الطابور كان شكله إيه قبل ما نبدأ (٢ يناير: 0044 رجع blocked بعد نشره).
+        run: python -m newsroom.commitqueue --capture-baseline
       - name: Run one robot by hand
         if: inputs.robot != ''
         env:
@@ -238,29 +242,13 @@ jobs:
           path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(json.dumps({"robot": robot, "status": status, "reason_ar": reason}, ensure_ascii=False))
           PYCODE
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add newsroom/queue.json
           # ملف السجل يتعمل commit وقت الفشل بس، وبآخر ٢٠٠ سطر عشان المستودع ما يتضخمش.
           if [ -f newsroom/logs/coordinator-last.log ] && [ "${ROUND_OUTCOME}" = "failure" ]; then
             tail -n 200 newsroom/logs/coordinator-last.log > newsroom/logs/coordinator-last.log.tmp
             mv newsroom/logs/coordinator-last.log.tmp newsroom/logs/coordinator-last.log
-            git add newsroom/logs/coordinator-last.log
           fi
-          if git diff --cached --quiet; then
-            echo "nothing to record"
-            exit 0
-          fi
-          git commit -m "newsroom: سجل جولة ${ROBOT:-coordinator}"
-          for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "push attempt ${attempt} failed"
-            sleep $((attempt * 5))
-          done
-          echo "::error::ما قدرناش ندفع سجل الجولة بعد ثلاث محاولات"
-          exit 1
+          python -m newsroom.commitqueue --message "newsroom: سجل جولة ${ROBOT:-coordinator}" \
+            --paths newsroom/queue.json newsroom/logs/coordinator-last.log
 
       - name: Keep the chain alive after a failed round
         # الجولة اللي بتقع قبل ما تطلب اللي بعدها كانت بتوقف السلسلة. لو لقت نفسها

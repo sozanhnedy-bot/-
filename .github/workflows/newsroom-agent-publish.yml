@@ -42,6 +42,10 @@ jobs:
           persist-credentials: true
         timeout-minutes: 5
 
+      - name: بصمة الطابور قبل التشغيل
+        # التشغيلة بتدفع تعديلاتها بس فوق نسخة origin/main الحديثة، فمحتاجين نعرف
+        # الطابور كان شكله إيه قبل ما نبدأ (٢ يناير: 0044 رجع blocked بعد نشره).
+        run: python -m newsroom.commitqueue --capture-baseline
       - name: ادمج مقالات الوكيل في الطابور
         run: |
           python - <<'PYCODE'
@@ -150,20 +154,6 @@ jobs:
         if: env.DRY_RUN != '1'
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add newsroom/queue.json newsroom/data/agent-written.json
-          if git diff --cached --quiet; then
-            echo "مفيش تغيير — البنود كانت متلمسة بالفعل"
-            exit 0
-          fi
-          git commit -m "newsroom: مقال وكيل بدل الكاتب (حصة الموديل خلصت)"
-          for attempt in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "push attempt ${attempt} failed"
-            sleep $((attempt * 5))
-          done
-          echo "::error::ما قدرناش ندفع بعد ثلاث محاولات"
-          exit 1
+          python -m newsroom.commitqueue \
+            --message "newsroom: مقال وكيل بدل الكاتب (حصة الموديل خلصت)" \
+            --paths newsroom/queue.json newsroom/data/agent-written.json
