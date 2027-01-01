@@ -1,0 +1,45 @@
+name: TTS REST probe
+
+# Asks the speech model directly with each key the project has, and prints the status and the body.
+# Two 403s from the app were not enough to tell a restricted key from a disabled model.
+on:
+  workflow_dispatch:
+  push:
+    branches: [skills-auto]
+    paths:
+      - ".github/workflows/tts-rest-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the model
+        run: |
+          python3 scripts/tts_rest_probe.py 2>&1 | tee tts-probe.txt
+      - name: Keep the answer in the repo
+        if: always()
+        run: |
+          mkdir -p docs/screenshots
+          cp tts-probe.txt docs/screenshots/tts-probe.txt
+          git config user.name tts-bot
+          git config user.email tts-bot@users.noreply.github.com
+          git add docs/screenshots/tts-probe.txt
+          git commit -m "Record the TTS probe" || exit 0
+          for attempt in 1 2 3; do
+            git fetch origin skills-auto || true
+            git reset --hard origin/skills-auto || true
+            mkdir -p docs/screenshots
+            cp tts-probe.txt docs/screenshots/tts-probe.txt
+            git add docs/screenshots/tts-probe.txt
+            git commit -m "Record the TTS probe" || exit 0
+            if git push; then exit 0; fi
+            sleep 5
+          done
