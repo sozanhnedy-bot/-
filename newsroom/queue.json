@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:31:06Z",
+  "updated_at": "2027-01-01T18:49:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20832,6 +20832,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T18:49:48Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20840,7 +20846,7 @@
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20865,8 +20871,9 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T18:17:37Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T18:49:48Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T18:49:48Z"
     },
     {
       "age_hours": 4.01,
@@ -20949,12 +20956,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:24:55Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «al ahly vs suez petrojet» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T16:24:55Z",
       "robot": "radar",
@@ -22197,6 +22198,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T18:49:48Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0036 (المرحلة publisher).",
+      "request_id": "NR-20270101-0036"
     }
   ]
 }
