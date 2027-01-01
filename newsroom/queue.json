@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:43:04Z",
+  "updated_at": "2027-01-01T22:43:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23379,13 +23379,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:14:01Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
       "at": "2027-01-01T22:14:05Z",
       "robot": "illustrator",
       "status": "step_end",
@@ -24629,6 +24622,12 @@
       "robot": "radar",
       "status": "empty",
       "reason_ar": "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر 6 ساعة؛ الطابور زي ما هو."
+    },
+    {
+      "at": "2027-01-01T22:43:06Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
