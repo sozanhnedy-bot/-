@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:54Z",
+  "updated_at": "2027-01-01T23:09:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23562,6 +23562,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T23:09:56Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23684,8 +23690,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0046",
       "stage": "editor",
-      "started_at": "2027-01-01T23:09:53Z",
-      "state": "queued",
+      "started_at": "2027-01-01T23:09:56Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23710,7 +23716,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:09:53Z"
+      "updated_at": "2027-01-01T23:09:56Z"
     },
     {
       "age_hours": 3.67,
@@ -23840,12 +23846,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25098,6 +25098,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0046 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-01T23:09:56Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0046 (المرحلة editor).",
       "request_id": "NR-20270101-0046"
     }
   ]
