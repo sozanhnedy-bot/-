@@ -4,7 +4,7 @@ name: Voice samples
 # two of those in a row end the call, and a voice order is said back and confirmed before it runs.
 # It also keeps the Charon WAV and the log that proves each guard fired.
 # One emulator session runs both probes: the guards first, then the six samples. The
-# preview API needs its opt-in on the function that touches SpeechConfig.
+# preview API needs its opt-in and a replay-protected App Check token, or the server refuses it.
 on:
   workflow_dispatch:
   push:
@@ -44,6 +44,7 @@ jobs:
           python3 scripts/patch_voice_samples.py
           python3 scripts/patch_voice_optin.py
           python3 scripts/patch_voice_guard2.py
+          python3 scripts/patch_voice_appcheck.py
 
       - name: Commit the patch
         run: |
