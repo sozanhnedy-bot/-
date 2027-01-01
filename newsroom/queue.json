@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:17:23Z",
+  "updated_at": "2027-01-01T18:17:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20677,147 +20677,57 @@
         "title": "أكسيوس: ترامب بحث مع آيزنكوت الملف الإيراني أمس"
       },
       "updated_at": "2027-01-01T18:17:23Z"
+    },
+    {
+      "age_hours": 5.21,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "صراع",
+      "created_at": "2027-01-01T18:17:37Z",
+      "events": [
+        {
+          "at": "2027-01-01T18:17:37Z",
+          "reason_ar": "الرادار طلب الخبر «عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة» من 2 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T19:02:37Z",
+      "publication": null,
+      "request_id": "NR-20270101-0036",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-01T18:17:37Z",
+        "primary_source": "الجزيرة نت",
+        "primary_url": "https://www.aljazeera.net/news/2027/1/1/%d9%83%d8%b4%d9%85%d9%8a%d8%b1-%d8%a7%d9%84%d9%87%d9%86%d8%af%d9%8a%d8%a9-%d8%a7%d9%86%d9%87%d9%8a%d8%a7%d8%b1-%d8%ab%d9%84%d8%ac%d9%8a-%d9%8a%d8%b9%d8%b2%d9%84-%d9%82%d8%b1%d9%8a%d8%a9?traffic_source=rss",
+        "published_at": "2027-01-01T13:04:55Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "published_at": "2027-01-01T13:04:55Z",
+            "summary": "أعلن الجيش الهندي انتشال 30 جثة جراء انهيار ثلجي في قرية نائية بكشمير الهندية. وقال الجيش إن 26 على الأقل من السكان المحليين لا يزالون عالقين.",
+            "url": "https://www.aljazeera.net/news/2027/1/1/%d9%83%d8%b4%d9%85%d9%8a%d8%b1-%d8%a7%d9%84%d9%87%d9%86%d8%af%d9%8a%d8%a9-%d8%a7%d9%86%d9%87%d9%8a%d8%a7%d8%b1-%d8%ab%d9%84%d8%ac%d9%8a-%d9%8a%d8%b9%d8%b2%d9%84-%d9%82%d8%b1%d9%8a%d8%a9?traffic_source=rss"
+          },
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2027-01-01T18:10:00Z",
+            "summary": "ارتفعت حصيلة ضحايا الانهيارات الثلجية في الجزء الخاضع لسيطرة الهند من كشمير إلى 72 قتيلا، وفق ما أعلنت الشرطة الجمعة، في حين يواصل عناصر الإنقاذ البحث عن 10 أشخاص آخرين على الأقل لا يزالون في عداد المفقودين.",
+            "url": "https://www.skynewsarabia.com/world/1915132-%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AB%D9%84%D8%AC%D9%8A%D8%A9-%D9%83%D8%B4%D9%85%D9%8A%D8%B1-%D8%AA%D8%AE%D9%84%D9%81-%D8%B9%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%AA%D9%84%D9%89-%D9%88%D8%A7%D9%84%D9%85%D9%81%D9%82%D9%88%D8%AF%D9%8A%D9%86"
+          }
+        ],
+        "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
+      },
+      "updated_at": "2027-01-01T18:17:37Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T14:57:00Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
-      "request_id": "NR-20270101-0029"
-    },
-    {
-      "at": "2027-01-01T14:57:04Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0029"
-    },
-    {
-      "at": "2027-01-01T14:57:06Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0023 (المرحلة publisher).",
-      "request_id": "NR-20270101-0023"
-    },
-    {
-      "at": "2027-01-01T14:57:10Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0023 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0023"
-    },
-    {
-      "at": "2027-01-01T14:57:14Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T15:10:42Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0019 (المرحلة publisher).",
-      "request_id": "NR-20270101-0019"
-    },
-    {
-      "at": "2027-01-01T15:10:45Z",
-      "robot": "publisher",
-      "status": "cover_omitted",
-      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20270101-0019"
-    },
-    {
-      "at": "2027-01-01T15:10:46Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0019 على البلوجر.",
-      "request_id": "NR-20270101-0019"
-    },
-    {
-      "at": "2027-01-01T15:10:49Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0019 في 4 ثانية (كود 0).",
-      "request_id": "NR-20270101-0019"
-    },
-    {
-      "at": "2027-01-01T15:10:51Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0023 (المرحلة publisher).",
-      "request_id": "NR-20270101-0023"
-    },
-    {
-      "at": "2027-01-01T15:10:55Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0023 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0023"
-    },
-    {
-      "at": "2027-01-01T15:10:57Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0025 (المرحلة publisher).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T15:11:00Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0025 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T15:11:02Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0027 (المرحلة publisher).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T15:11:06Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T15:11:08Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
-      "request_id": "NR-20270101-0028"
-    },
-    {
-      "at": "2027-01-01T15:11:12Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0028 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0028"
-    },
-    {
-      "at": "2027-01-01T15:11:14Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
-      "request_id": "NR-20270101-0029"
-    },
-    {
-      "at": "2027-01-01T15:11:18Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0029"
-    },
-    {
-      "at": "2027-01-01T15:11:22Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 11 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2027-01-01T15:11:25Z",
       "robot": "coordinator",
@@ -21938,6 +21848,127 @@
       "status": "not_important",
       "reason_ar": "NR-20270101-0035 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
       "request_id": "NR-20270101-0035"
+    },
+    {
+      "at": "2027-01-01T18:17:26Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «saudi arabia 2027 borrowing plan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «جواو فيليكس» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «погода завтра» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سي إن إن» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «al hilal saudi club» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «burnley vs sheffield united» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «أشرف زكي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «سيد معوض» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «محمد صلاح» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ترتيب الدوري السعودي» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «نادي ليفربول» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «neom sc vs al-ahli saudi fc standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «robinio vaz» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «وايكومب واندررز ضد ليستر سيتي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «العشاء اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-01T18:17:37Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0036: الرادار طلب الخبر «عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0036"
     }
   ]
 }
