@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:54:23Z",
+  "updated_at": "2027-01-01T10:54:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18203,6 +18203,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:54:25Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T10:54:25Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -18302,9 +18314,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0022",
-      "stage": "editor",
-      "started_at": "2027-01-01T10:54:23Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2027-01-01T10:54:24Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18335,7 +18347,9 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T10:54:23Z"
+      "updated_at": "2027-01-01T10:54:25Z",
+      "handoff_at": "2027-01-01T10:54:25Z",
+      "claim": null
     },
     {
       "article": null,
@@ -18390,13 +18404,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T09:48:56Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0014 على البلوجر.",
-      "request_id": "NR-20270101-0014"
-    },
     {
       "at": "2027-01-01T09:49:00Z",
       "robot": "publisher",
@@ -19664,6 +19671,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0022 (المرحلة editor).",
+      "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T10:54:25Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "12 كلمة مش في القاموس ولا في المصادر (مسموحة): معولا، إقرارها، واستغلال، أسبوعية، رافقها، رافقت",
       "request_id": "NR-20270101-0022"
     }
   ]
