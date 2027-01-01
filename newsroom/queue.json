@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T07:33:29Z",
+  "updated_at": "2027-01-01T07:33:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16735,14 +16735,14 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T07:32:58Z",
+          "at": "2027-01-01T07:33:39Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T07:33:00Z",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T07:33:39Z",
+          "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
@@ -16752,7 +16752,7 @@
       },
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T08:33:00Z",
+      "next_attempt_at": "2027-01-01T08:32:39Z",
       "publication": null,
       "rejection": {
         "count": 1,
@@ -16761,7 +16761,7 @@
       },
       "request_id": "NR-20270101-0011",
       "stage": "publisher",
-      "started_at": "2027-01-01T07:33:00Z",
+      "started_at": "2027-01-01T07:33:39Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -16799,7 +16799,7 @@
         ],
         "title": "ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة"
       },
-      "updated_at": "2027-01-01T07:33:00Z",
+      "updated_at": "2027-01-01T07:33:39Z",
       "written_by": "agent"
     },
     {
