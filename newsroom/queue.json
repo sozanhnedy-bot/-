@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:56:14Z",
+  "updated_at": "2027-01-01T01:56:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15799,6 +15799,12 @@
           "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T01:56:16Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -15807,8 +15813,8 @@
       "publication": null,
       "request_id": "NR-20270101-0002",
       "stage": "publisher",
-      "started_at": "2027-01-01T01:28:01Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T01:56:16Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15833,7 +15839,7 @@
         ],
         "title": "واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من كندا إلى 35%"
       },
-      "updated_at": "2027-01-01T01:28:01Z",
+      "updated_at": "2027-01-01T01:56:16Z",
       "written_by": "agent"
     },
     {
@@ -16273,12 +16279,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «العد التنازلي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T00:56:44Z",
       "robot": "radar",
@@ -17518,6 +17518,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20261231-0026 في 4 ثانية (كود 0).",
       "request_id": "NR-20261231-0026"
+    },
+    {
+      "at": "2027-01-01T01:56:16Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0002 (المرحلة publisher).",
+      "request_id": "NR-20270101-0002"
     }
   ]
 }
