@@ -113,7 +113,7 @@ jobs:
                       raise RuntimeError("أول div مش كارت فيديو")
                   new_body = before[:start] + card + before[end:]
                   report["old_card_bytes"] = len(old.encode())
-                  api("PATCH", {"body": new_body})
+                  api("PATCH", {"content": new_body})
                   report["action"] = "patched"
 
               stage = "verify"
