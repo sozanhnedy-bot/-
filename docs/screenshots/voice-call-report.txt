@@ -1,42 +1,37 @@
 == the voice on the call screen ==
-date: 2027-01-01T17:46:16Z
+date: 2027-01-01T18:16:45Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2114
-WaitTime: 2116
+TotalTime: 1430
+WaitTime: 1473
 Complete
-::error::no «صوت الرد» chip on the chat screen
-/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 19.2 MB/s (82179 bytes in 0.004s)
-::error::could not tap the voice chip
+the quick row carries «صوت الرد» (attempt 1)
+text="صوت الرد · Charon"
+the chip is on the chat screen
+/sdcard/voice-chip.png: 1 file pulled, 0 skipped. 59.0 MB/s (98743 bytes in 0.002s)
+tapped the voice chip
 text=""
-text="+"
-text="00:00 / 00:00"
-text="إنشاء وسائط"
-text="احفظ"
-text="التايم لاين فاضي · اضغط + لإضافة مقطع"
-text="الكارت"
-text="تأثيرات"
-text="تصدير"
-text="صوت"
-text="صوتيات"
-text="فيديو"
-text="ملصقات"
-text="نص"
-text="نصوص"
-text="‹"
-text="⋮"
-text="▶"
-text="⛶"
-text="✕"
-voices listed: 0
+text="إلغاء"
+text="زوبينيلجينوبي — راجل"
+text="زيفير — ست"
+text="ساداكبيا — راجل"
+text="سولافات — ست"
+text="شارون — راجل"
+text="صوت الرد"
+text="ليدا — ست"
+voices listed: 1
 ::error::the voice list did not open
-/sdcard/voice-list.png: 1 file pulled, 0 skipped. 70.5 MB/s (82179 bytes in 0.001s)
-could not pick a voice
-::error::no saved choice came from the chat
-ok: docs/screenshots/voice-call-chip.png 82179 bytes
-ok: docs/screenshots/voice-call-list.png 82179 bytes
+/sdcard/voice-list.png: 1 file pulled, 0 skipped. 71.2 MB/s (122436 bytes in 0.002s)
+picked سولافات
+01-01 18:17:00.243  7240  7240 I WorldNewsEditor: voice picker: chosen=Sulafat
+01-01 18:17:03.944  7240  7374 I WorldNewsEditor: voice picker: preview ready voice=Sulafat ms=3543 file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798827423943.wav
+the choice was saved from the chat
+text="صوت الرد بقى: Sulafat"
+text="صوت الرد · Sulafat"
+ok: docs/screenshots/voice-call-chip.png 98743 bytes
+ok: docs/screenshots/voice-call-list.png 122436 bytes
 result: the voice list opens from the chat, and the choice is saved
