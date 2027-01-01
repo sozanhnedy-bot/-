@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T21:44:55Z",
+  "generated_at": "2027-01-01T21:47:24Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -24,7 +24,7 @@
   "waiting_count": 0,
   "stuck_count": 0,
   "counts": {
-    "queued": 1,
+    "queued": 4,
     "running": 0,
     "blocked": 0,
     "done": 66,
@@ -33,60 +33,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261228-0006",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "بعد الهجوم الأمريكي على كوبا.. هل تتحرك الصين عسكريا ضد تايوان؟",
-      "trend": {
-        "title": "تايوان",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "200+",
-        "appeared_at": "2026-12-28T13:50:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تكفي لكتابة تقرير بالهيكل المطلوب وبالحد الأدنى البالغ 350 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
-    {
-      "request_id": "NR-20261228-0007",
-      "state": "done",
-      "stage": "done",
-      "title": "عبدالله السدحان يخوض تجربة عالمية جديدة بفيلم «المدينة والغريب» في مهرجان روتردام",
-      "trend": {
-        "title": "عبد الله السدحان",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-28T15:30:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_76.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
-    {
-      "request_id": "NR-20261228-0008",
-      "state": "done",
-      "stage": "done",
-      "title": "إحالة 18 متهمًا بينهم فنانون وككتّاب إلى القضاء وتحديد موعد للمحاكمة",
-      "trend": {
-        "title": "عمرو واكد",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-28T20:20:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/18.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261229-0001",
       "state": "done",
@@ -1552,13 +1498,46 @@
     {
       "request_id": "NR-20270101-0042",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "writer",
       "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تعقب استمر سنوات",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2)."
+      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب."
+    },
+    {
+      "request_id": "NR-20270101-0043",
+      "state": "queued",
+      "stage": "writer",
+      "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0044",
+      "state": "queued",
+      "stage": "writer",
+      "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0045",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
