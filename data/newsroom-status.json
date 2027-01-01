@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T12:44:09Z",
+  "generated_at": "2027-01-01T12:46:02Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0017 blocked: بدون سبب مكتوب · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · 24 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0017 blocked: بدون سبب مكتوب · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · 24 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T13:54:16+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/150.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 4,
+    "blocked": 5,
     "done": 53,
     "failed": 1,
     "dropped_insufficient_sources": 45,
@@ -1631,14 +1631,14 @@
     },
     {
       "request_id": "NR-20270101-0025",
-      "state": "queued",
-      "stage": "writer",
-      "title": "راؤول كاسترو يشدد على قدرة كوبا في تجاوز العقبات وسط تصاعد التوترات مع واشنطن",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واشنطن وطهران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "عدد مكتوب بالحروف مش موجود في نصوص المصادر: «ألف وتسعمائة» (= 1900) في «تعتبر عائلة كاسترو رمزا تاريخيا للجزيرة منذ نجاح ثورة عام ألف وتسعمائة وواحد وتسعين، حيث ت». الأعداد لازم تفضل زي المصدر."
+      "last_error_ar": null
     }
   ]
 }
