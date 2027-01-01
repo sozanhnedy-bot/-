@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:52:49Z",
+  "updated_at": "2027-01-01T19:52:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21333,16 +21333,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T19:52:51Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
       "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:51:11Z",
+      "next_attempt_at": "2027-01-01T20:21:51Z",
       "publication": null,
       "request_id": "NR-20270101-0038",
       "stage": "publisher",
-      "started_at": "2027-01-01T19:52:49Z",
-      "state": "running",
+      "started_at": "2027-01-01T19:52:51Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -21373,7 +21379,7 @@
         ],
         "title": "بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً"
       },
-      "updated_at": "2027-01-01T19:52:49Z",
+      "updated_at": "2027-01-01T19:52:51Z",
       "written_by": "agent"
     }
   ],
