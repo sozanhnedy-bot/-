@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:55:59Z",
+  "updated_at": "2027-01-01T12:56:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18353,14 +18353,14 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T12:55:32Z",
+          "at": "2027-01-01T12:56:09Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T12:55:35Z",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T12:56:09Z",
+          "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
@@ -18459,12 +18459,12 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T13:55:35Z",
+      "next_attempt_at": "2027-01-01T13:55:09Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0022",
       "stage": "publisher",
-      "started_at": "2027-01-01T12:55:34Z",
+      "started_at": "2027-01-01T12:56:09Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -18496,7 +18496,7 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T12:55:35Z"
+      "updated_at": "2027-01-01T12:56:09Z"
     },
     {
       "article": {
