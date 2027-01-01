@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:08:50Z",
+  "updated_at": "2027-01-01T10:08:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17716,6 +17716,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «دينا الشربيني» (ترتيب 9 في google_trends_eg، ظهر 2027-01-01T08:20:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T10:08:53Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -17724,7 +17730,8 @@
       "publication": null,
       "request_id": "NR-20270101-0020",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2027-01-01T10:08:53Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17759,17 +17766,10 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2027-01-01T10:08:50Z"
+      "updated_at": "2027-01-01T10:08:53Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T05:45:50Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0009 (المرحلة publisher).",
-      "request_id": "NR-20270101-0009"
-    },
     {
       "at": "2027-01-01T05:45:55Z",
       "robot": "publisher",
@@ -19028,6 +19028,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0020: الرادار طلب خبرًا من ترند «دينا الشربيني» (ترتيب 9 في google_trends_eg، ظهر 2027-01-01T08:20:00Z) من 2 مصادر.",
+      "request_id": "NR-20270101-0020"
+    },
+    {
+      "at": "2027-01-01T10:08:53Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0020 (المرحلة writer).",
       "request_id": "NR-20270101-0020"
     }
   ]
