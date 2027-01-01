@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:24:38Z",
+  "updated_at": "2027-01-01T10:24:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17886,7 +17886,7 @@
         "word_count": 464
       },
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2027-01-01T10:22:12Z",
       "events": [
@@ -17961,6 +17961,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:24:41Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب."
         }
       ],
       "fact_sheet": {
@@ -18026,7 +18032,7 @@
         }
       },
       "gates": {
-        "quotes": 1
+        "quotes": 2
       },
       "image": {
         "path": null,
@@ -18036,14 +18042,14 @@
         "alt": "سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة",
         "generated_at": "2027-01-01T10:24:34Z"
       },
-      "last_error_ar": null,
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب.",
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0021",
-      "stage": "editor",
-      "started_at": "2027-01-01T10:24:38Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T10:24:41Z",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18068,22 +18074,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:24:38Z"
+      "updated_at": "2027-01-01T10:24:41Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:59:37Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «التامينات» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T07:59:37Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «bbl» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T07:59:37Z",
       "robot": "radar",
@@ -19350,6 +19344,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0021 (المرحلة editor).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:24:41Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "25 كلمة مش في القاموس ولا في المصادر (مسموحة): تعاملت، تنفيذه، ميدانية، بالغة، أجبرتها، كثافة",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:24:41Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270101-0021 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0021"
     }
   ]
