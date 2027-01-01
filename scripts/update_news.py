@@ -40,6 +40,16 @@ class SummarizationStopped(RuntimeError):
     الاستمرار في المحاولة بيحرق الوقت وبيدفن السبب الحقيقي وسط محاولات فاشلة.
     """
 MAX_STORED_ARTICLE_CHARS = 8_000
+# نص المقال للتطبيق (قرار ١ يناير): نص عادي بفقرات، من غير HTML ولا فوتر/حقوق.
+MAX_BODY_CHARS = 3_000
+MIN_BODY_CHARS = 600
+# سطور مش من متن الخبر: دعوات القراءة، الحقوق، سطر المصدر في الآخر.
+BODY_FOOTER_MARKERS = (
+    "اقرأ التفاصيل داخل الموقع", "اقرأ المزيد", "اقرأ أيضا", "اقرأ أيضًا", "شاهد أيضا",
+    "تابعونا", "تابعنا على", "جميع الحقوق محفوظة", "حقوق النشر", "حقوق الطبع",
+    "المصدر:", "الوسوم:", "مواضيع ذات صلة", "اقرأ أيضاً", "اشترك في",
+    "هذا الخبر منشور", "أعيد نشره", "جميع الحقوق",
+)
 NEWS_RETENTION_DAYS = 7
 ALLOWED_FEED_HOSTS = {
     "news.google.com",
@@ -922,6 +932,7 @@ def build_update(
             "published_at": item.get("published_at"),
             "created_at": now_text,
             "summary_date": today,
+            **({"body": body} if (body := article_body(item)) else {}),
         })
 
     if attempted and not additions:
@@ -978,6 +989,46 @@ def _is_substantive_copy(
     if not normalized or normalized == source_normalized:
         return False
     return len(candidate) >= minimum_chars and len(words) >= minimum_words
+
+
+def _body_key(value: str) -> str:
+    """مفتاح مقارنة نصي: من غير ترقيم/علامات، عشان نطابق العنوان بنسخته في المتن."""
+    return re.sub(r"[^\w\u0600-\u06FF]+", " ", str(value or "")).strip().lower()
+
+
+def article_body(item: dict) -> str:
+    """نص المقال كامل كنص عادي للتطبيق.
+
+    قرار ١ يناير: التطبيق محتاج المتن مش العنوان. الشروط: نص عادي بفقرات، من غير
+    وسوم HTML، من غير فوتر/حقوق/«اقرأ المزيد»، بين ٦٠٠ و٣٠٠٠ حرف. ولو مفيش متن
+    كافي، بيرجّع "" — والحقل بيتشال خالص من العنصر (التطبيق بيفلت لـsummary).
+    """
+    raw = clean_article_content(item.get("article_content", ""))
+    if not raw:
+        return ""
+    title_key = _body_key(item.get("title", ""))
+    paragraphs: list[str] = []
+    for part in raw.split("\n"):
+        text = re.sub(r"\s+", " ", part).strip()
+        if not text:
+            continue
+        if any(marker in text for marker in BODY_FOOTER_MARKERS):
+            continue
+        if len(text) < 40:  # سطر قصير = عنوان/زر/حقوق، مش متن
+            continue
+        key = _body_key(text)
+        # العنوان مكرر في أول المقال ووسطه في مواقع كتير — بيتشال من المتن.
+        if title_key and (key == title_key or key.startswith(title_key)):
+            continue
+        if paragraphs and _body_key(paragraphs[-1]) == key:
+            continue
+        paragraphs.append(text)
+    body = "\n\n".join(paragraphs).strip()
+    if len(body) < MIN_BODY_CHARS:
+        return ""
+    if len(body) > MAX_BODY_CHARS:
+        body = body[:MAX_BODY_CHARS].rsplit(" ", 1)[0].rstrip("،,.") + "."
+    return body
 
 
 def _has_substantive_source_text(item: dict) -> bool:
