@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:09:28Z",
+  "updated_at": "2027-01-01T11:54:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17273,6 +17273,12 @@
           "reason_ar": "استنى 43 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T11:54:12Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -17281,8 +17287,8 @@
       "publication": null,
       "request_id": "NR-20270101-0016",
       "stage": "publisher",
-      "started_at": "2027-01-01T11:09:06Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T11:54:12Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17307,7 +17313,7 @@
         ],
         "title": "“ميتا” ستدفع 150 مليون دولار لولاية تكساس على خلفية فضيحة “كامبريدج أناليتيكا”"
       },
-      "updated_at": "2027-01-01T11:09:06Z",
+      "updated_at": "2027-01-01T11:54:12Z",
       "written_by": "agent"
     },
     {
@@ -18809,12 +18815,6 @@
     {
       "at": "2027-01-01T10:08:50Z",
       "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «هبة مجدي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T10:08:50Z",
-      "robot": "radar",
       "status": "not_important",
       "reason_ar": "ترند «الفنانة صابرين» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
     },
@@ -20089,6 +20089,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T11:54:12Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0016 (المرحلة publisher).",
+      "request_id": "NR-20270101-0016"
     }
   ]
 }
