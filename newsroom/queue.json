@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:34:09Z",
+  "updated_at": "2027-01-01T21:35:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20752,6 +20752,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:35:14Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -20760,8 +20766,8 @@
       "publication": null,
       "request_id": "NR-20270101-0031",
       "stage": "illustrator",
-      "started_at": "2027-01-01T21:33:51Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:35:14Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20796,7 +20802,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T21:33:51Z",
+      "updated_at": "2027-01-01T21:35:14Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -21890,13 +21896,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:50:15Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0034 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T18:50:17Z",
       "robot": "publisher",
@@ -23174,6 +23173,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T21:35:14Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0031 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0031"
     }
   ]
 }
