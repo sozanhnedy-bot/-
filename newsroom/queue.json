@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:57:29Z",
+  "updated_at": "2027-01-01T00:57:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15743,15 +15743,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T00:57:39Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T01:57:39Z",
       "publication": null,
       "request_id": "NR-20270101-0003",
       "stage": "writer",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15776,23 +15782,11 @@
         ],
         "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة"
       },
-      "updated_at": "2027-01-01T00:57:29Z",
-      "started_at": "2027-01-01T00:57:29Z"
+      "updated_at": "2027-01-01T00:57:39Z",
+      "started_at": "2027-01-01T00:57:31Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T21:36:09Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
-    },
-    {
-      "at": "2026-12-31T21:36:13Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T21:37:37Z",
       "robot": "coordinator",
@@ -17035,6 +17029,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0003 (المرحلة writer).",
+      "request_id": "NR-20270101-0003"
+    },
+    {
+      "at": "2027-01-01T00:57:35Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3850 حرف (النهاية 3850)",
+      "request_id": "NR-20270101-0003"
+    },
+    {
+      "at": "2027-01-01T00:57:39Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0003 في 8 ثانية (كود 1).",
       "request_id": "NR-20270101-0003"
     }
   ]
