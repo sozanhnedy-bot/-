@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T22:16:40Z",
-  "needs_attention": false,
-  "attention_reason_ar": "",
+  "generated_at": "2027-01-01T22:19:47Z",
+  "needs_attention": true,
+  "attention_reason_ar": "NR-20270101-0043 blocked: مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (oth",
   "last_publication": {
     "published_at": "2027-01-01T23:02:25+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2009.html",
@@ -18,15 +18,20 @@
     }
   ],
   "published_total": 66,
-  "stopped_for_image": [],
+  "stopped_for_image": [
+    {
+      "request_id": "NR-20270101-0043",
+      "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+    }
+  ],
   "dropped_insufficient_sources": 46,
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 0,
+  "stuck_count": 1,
   "counts": {
-    "queued": 4,
+    "queued": 1,
     "running": 0,
-    "blocked": 0,
+    "blocked": 1,
     "done": 66,
     "failed": 1,
     "dropped_insufficient_sources": 46,
@@ -1490,36 +1495,36 @@
     },
     {
       "request_id": "NR-20270101-0043",
-      "state": "queued",
-      "stage": "writer",
-      "title": "انفجار ضخم يهز ريف درعا وتصعيد عسكري إسرائيلي مستمر في الجنوب السوري",
+      "state": "blocked",
+      "stage": "illustrator",
+      "title": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «جميع الخيارات مطروحة»، فرجع للكاتب."
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20270101-0044",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير مسيّرات",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 40%) بعد 3 جولات تصحيح: «وفي هذا السياق، ورد في الوثيقة الرسمية: «من المرجح أن بكين تعدّ شحن مكونات الوحد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270101-0045",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "سوريا تُحبط مخططًا لاستهداف احتفالات رأس السنة في طرطوس وتقبض على قيادي داعشي في الجنوب",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 33%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أكد رئيس جهاز الاستخبارات العامة اللواء عبد القادر طحان أنه «لا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270101-0046",
