@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:24:30Z",
+  "updated_at": "2027-01-01T10:24:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17943,6 +17943,12 @@
           "reason_ar": "الكاتب سلّم مقال «سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة» (464 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T10:24:32Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18024,8 +18030,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0021",
       "stage": "illustrator",
-      "started_at": "2027-01-01T10:24:15Z",
-      "state": "queued",
+      "started_at": "2027-01-01T10:24:32Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18050,16 +18056,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:24:26Z"
+      "updated_at": "2027-01-01T10:24:32Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:59:37Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «اصالة نصري» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T07:59:37Z",
       "robot": "radar",
@@ -19329,6 +19329,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0021 في 14 ثانية (كود 0).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:24:32Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0021 (المرحلة illustrator).",
       "request_id": "NR-20270101-0021"
     }
   ]
