@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:49:11Z",
+  "updated_at": "2027-01-01T22:49:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23257,6 +23257,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T22:49:14Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23349,8 +23355,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0045",
       "stage": "editor",
-      "started_at": "2027-01-01T22:48:39Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:49:14Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23375,7 +23381,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:48:40Z",
+      "updated_at": "2027-01-01T22:49:14Z",
       "written_by": "agent"
     },
     {
@@ -23666,12 +23672,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24907,6 +24907,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0044 في 25 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:49:14Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0045 (المرحلة editor).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
