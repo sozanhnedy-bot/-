@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:13:49Z",
+  "updated_at": "2027-01-01T16:13:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18661,6 +18661,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T16:13:53Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html"
         }
       ],
       "fact_sheet": {
@@ -18768,17 +18774,27 @@
       },
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T16:10:35Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "7118229507324628666",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/13-2027.html",
+        "labels": [
+          "عرب"
+        ],
+        "published_at": "2027-01-01T18:13:53+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": {
         "count": 1,
         "robot": "writer",
         "signature": "الكاتب لسه قريب من صياغه bbc news تشابه # بعد # جولات تصحيح اوضح وزير الدفاع الاسراييلي في"
       },
       "request_id": "NR-20270101-0023",
-      "stage": "publisher",
-      "started_at": "2027-01-01T16:13:49Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T16:13:52Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18809,8 +18825,17 @@
         ],
         "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\""
       },
-      "updated_at": "2027-01-01T16:13:49Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T16:13:53Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T16:13:52Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.23,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": {
@@ -20037,20 +20062,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T12:45:51Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): الصعاب، تعقيبا، معبرا، المحن، أبنائها، رفضته",
-      "request_id": "NR-20270101-0025"
-    },
-    {
-      "at": "2027-01-01T12:45:54Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270101-0025 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0025"
-    },
     {
       "at": "2027-01-01T12:45:55Z",
       "robot": "publisher",
@@ -21327,6 +21338,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0023 (المرحلة publisher).",
+      "request_id": "NR-20270101-0023"
+    },
+    {
+      "at": "2027-01-01T16:13:52Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0023"
+    },
+    {
+      "at": "2027-01-01T16:13:53Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0023 على البلوجر.",
       "request_id": "NR-20270101-0023"
     }
   ]
