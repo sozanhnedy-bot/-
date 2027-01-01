@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T03:59:56Z",
+  "updated_at": "2027-01-01T03:59:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16443,6 +16443,12 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-01T03:59:58Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -16451,7 +16457,7 @@
       "publication": null,
       "request_id": "NR-20270101-0010",
       "stage": "writer",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16476,8 +16482,8 @@
         ],
         "title": "الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013"
       },
-      "updated_at": "2027-01-01T02:08:35Z",
-      "started_at": "2027-01-01T02:08:28Z"
+      "updated_at": "2027-01-01T03:59:58Z",
+      "started_at": "2027-01-01T03:59:58Z"
     },
     {
       "article": null,
@@ -16637,13 +16643,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:45:00Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0005 (المرحلة writer).",
-      "request_id": "NR-20270101-0005"
-    },
     {
       "at": "2027-01-01T01:45:10Z",
       "robot": "writer",
@@ -17884,6 +17883,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0009 في 6 ثانية (كود 1).",
       "request_id": "NR-20270101-0009"
+    },
+    {
+      "at": "2027-01-01T03:59:58Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0010 (المرحلة writer).",
+      "request_id": "NR-20270101-0010"
     }
   ]
 }
