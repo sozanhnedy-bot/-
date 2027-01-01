@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:48:35Z",
+  "updated_at": "2027-01-01T21:48:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,7 +21,7 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 7,
+      "arabi21.com": 8,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
@@ -22437,27 +22437,33 @@
         },
         {
           "at": "2027-01-01T21:47:16Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T21:47:19Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T21:47:22Z",
+          "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-01T21:48:35Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-01T21:48:42Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 386 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.aljazeera.net)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "gates": {
@@ -22465,25 +22471,25 @@
         "similarity": 1
       },
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تعقب استمر سنوات",
-        "generated_at": "2027-01-01T21:47:16Z"
+        "generated_at": "2027-01-01T21:47:16Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
-      "last_error_ar": "مفيش نسخة محفوظة من نصوص المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-01T21:47:52Z",
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 386 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.aljazeera.net)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب",
-        "count": 1
+        "signature": "مفيش نسخه محفوظه من نصوص المصادر فما ينفعش نتحقق من التشابه فرجع للكاتب"
       },
       "request_id": "NR-20270101-0042",
-      "stage": "writer",
-      "started_at": "2027-01-01T21:48:35Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T21:48:38Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22508,7 +22514,7 @@
         ],
         "title": "المخابرات العراقية تعلن اعتقال 3 قيادات بتنظيم الدولة بعد ملاحقتهم سنوات"
       },
-      "updated_at": "2027-01-01T21:48:35Z",
+      "updated_at": "2027-01-01T21:48:42Z",
       "written_by": "agent"
     },
     {
@@ -22663,12 +22669,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:18:51Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «بيرنلي ضد شيفيلد يونايتد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T21:18:51Z",
       "robot": "radar",
@@ -23980,6 +23980,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0042 (المرحلة writer).",
+      "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:48:42Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 146)",
       "request_id": "NR-20270101-0042"
     }
   ]
