@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:35Z",
+  "updated_at": "2027-01-01T21:35:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21378,16 +21378,29 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:35:38Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
-      "next_attempt_at": "2027-01-01T21:34:31Z",
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "حصيلة الانهيارات الثلجية في كشمير ترتفع إلى 72 قتيلًا وعشرة مفقودين",
+        "generated_at": "2027-01-01T21:35:38Z"
+      },
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0036",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T21:35:35Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T21:35:38Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21412,17 +21425,13 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:35:35Z",
+      "updated_at": "2027-01-01T21:35:38Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 1
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      }
+      "rejection": null
     },
     {
       "age_hours": 4.01,
@@ -21962,12 +21971,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «tax» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23249,6 +23252,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0036 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:35:39Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0036 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0036"
     }
   ]
