@@ -1,45 +1,27 @@
 {
-  "generated_at": "2027-01-01T12:53:55Z",
+  "generated_at": "2027-01-01T12:56:25Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0017 blocked: بدون سبب مكتوب · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · 24 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · 25 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T13:54:16+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/150.html",
-    "request_id": "NR-20270101-0016",
-    "title": "«ميتا» تدفع 150 مليون دولار لتكساس لتسوية قضية «كامبريدج أناليتيكا»"
+    "published_at": "2027-01-01T14:55:26+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
+    "request_id": "NR-20270101-0017",
+    "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلوّح بضربات جديدة"
   },
   "images_ours": 30,
-  "published_total": 54,
+  "published_total": 55,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 5,
-    "done": 53,
+    "blocked": 4,
+    "done": 54,
     "failed": 1,
     "dropped_insufficient_sources": 45,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261227-0003",
-      "state": "done",
-      "stage": "done",
-      "title": "مصر تستعد لموجة شديدة البرودة وانخفاض تدريجي في الحرارة يصل إلى 6 درجات",
-      "trend": {
-        "title": "درجة حرارة",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "2000+",
-        "appeared_at": "2026-12-27T06:10:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/6.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0004",
       "state": "done",
@@ -1536,11 +1518,11 @@
     },
     {
       "request_id": "NR-20270101-0017",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلوّح بضربات جديدة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1639,6 +1621,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0026",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 53%) بعد 3 جولات تصحيح: «وأوضح الجيش الإيراني أن «في الساعات الأولى من فجر الجمعة، اشتعلت النيران في ناقل». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
