@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:48:37Z",
+  "updated_at": "2027-01-01T22:48:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23238,6 +23238,12 @@
           "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T22:48:40Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -23317,21 +23323,21 @@
         "similarity": 1
       },
       "image": {
-        "alt": "سوريا تُحبط مخططًا لاستهداف احتفالات رأس السنة في طرطوس وتقبض على قيادي داعشي في الجنوب",
-        "generated_at": "2027-01-01T22:16:32Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
+        "generated_at": "2027-01-01T22:48:40Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0045",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T22:48:37Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T22:48:39Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23356,7 +23362,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:48:37Z",
+      "updated_at": "2027-01-01T22:48:40Z",
       "written_by": "agent"
     },
     {
@@ -23647,12 +23653,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:48Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24880,6 +24880,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0045 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:48:41Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0045 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
     }
   ]
