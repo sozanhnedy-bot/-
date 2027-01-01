@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T11:54:28Z",
+  "updated_at": "2027-01-01T11:54:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18715,6 +18715,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 35%) بعد 3 جولات تصحيح: «عقد الرئيس الأميركي اجتماعاً في مارالاغو بحضور نائب الرئيس جي دي فانس ووزير الخا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T11:54:30Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18815,8 +18821,8 @@
       },
       "request_id": "NR-20270101-0024",
       "stage": "writer",
-      "started_at": "2027-01-01T11:09:15Z",
-      "state": "queued",
+      "started_at": "2027-01-01T11:54:30Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18841,7 +18847,7 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T11:09:24Z",
+      "updated_at": "2027-01-01T11:54:30Z",
       "gates": {
         "numbers": 1,
         "similarity": 1
@@ -18849,12 +18855,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:08:50Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «إدوارد ميندي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T10:08:50Z",
       "robot": "radar",
@@ -20138,6 +20138,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0022 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0022"
+    },
+    {
+      "at": "2027-01-01T11:54:30Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0024 (المرحلة writer).",
+      "request_id": "NR-20270101-0024"
     }
   ]
 }
