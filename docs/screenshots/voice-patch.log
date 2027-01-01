@@ -11,6 +11,8 @@ already patched: the harness waits for the question to finish
 + python3 scripts/patch_voice_direct.py
 already patched: the read goes straight to the model
 + python3 scripts/patch_voice_aikey.py
-patched: GeminiSpeech.kt and build.gradle
+already patched: the speech call uses the AI key
 + python3 scripts/patch_voice_cap.py
-patched: the daily speech ceiling
+already patched: the daily speech ceiling is in place
++ python3 scripts/patch_voice_guard3.py
+EditorActivity.java: patched
