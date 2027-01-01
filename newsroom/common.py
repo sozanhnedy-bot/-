@@ -213,9 +213,83 @@ def _items_fingerprint(queue: dict) -> dict[str, str]:
     return fingerprints
 
 
+def queue_fingerprints(queue: dict) -> tuple[dict[str, str], dict[str, str]]:
+    """بصمة بنود الطابور وبصمة مفاتيحه العليا — للدمج بعدين (تستخدمها الوركفلوز)."""
+    return _items_fingerprint(queue), _top_fingerprint(queue)
+
+
 def _top_fingerprint(queue: dict) -> dict[str, str]:
     return {key: json.dumps(value, ensure_ascii=False, sort_keys=True)
             for key, value in queue.items() if key not in {"items", "updated_at"}}
+
+
+# ترتيب الحالات: الحالة اللي مشيت أبعد في الطريق تغلب في التعارض. النشر (done)
+# أقوى دليل موجود في البند، فما ينفعش تشغيلة بدأت قبل النشر ودفعت بعده ترجّعه.
+STATE_RANK = {
+    "queued": 0,
+    "running": 1,
+    "blocked": 2,
+    "failed": 3,
+    "closed_quality_gate": 4,
+    "dropped_not_important": 4,
+    "dropped_insufficient_sources": 4,
+    "done": 5,
+}
+
+# الحقول اللي بتتجمّع بدل ما طرف يغلب التاني.
+ADDITIVE_FIELDS = {"history", "events"}
+
+
+def _dump(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+def _pick_conflict(key: str, ours: object, theirs: object) -> object:
+    """حقل اتغيّر عند الطرفين: مين يغلب؟"""
+    if key == "state":
+        our_rank = STATE_RANK.get(str(ours), 0)
+        their_rank = STATE_RANK.get(str(theirs), 0)
+        return ours if our_rank >= their_rank else theirs
+    if key == "publication":
+        # سجل النشر ما يتمسحش أبدًا: نضم الاتنين وتعديلاتنا تغلب في نفس المفتاح.
+        merged = dict(theirs) if isinstance(theirs, dict) else {}
+        if isinstance(ours, dict):
+            merged.update(ours)
+        return merged
+    if key in ADDITIVE_FIELDS and isinstance(ours, list) and isinstance(theirs, list):
+        merged = list(theirs)
+        for entry in ours:
+            if entry not in merged:
+                merged.append(entry)
+        return merged
+    return ours
+
+
+def merge_item_fields(base_item: dict, our_item: dict, their_item: dict) -> dict:
+    """دمج بند واحد: كل حقل احنا غيّرناه بيتكتب، والباقي يفضل من نسخة الريموت.
+
+    الحادثة (٢ يناير ٢٠٢٧): 0044 اتنشر ٠١:٤٩:٤٦، وتشغيلة ناشر بدأت قبله كتبت
+    نسخته القديمة (blocked) الساعة ٠١:٥٠:١٤. القاعدة القديمة «الأحدث وقته يغلب»
+    كانت هتضيّع سجل النشر لأن التشغيلة المتأخرة أحدث وقتًا لكنها أقدم معرفة.
+    القاعدة هنا: الحقل اللي احنا غيّرناه هو اللي يتكتب، والتعارض بيحله ترتيب
+    الحالة وسجل النشر، مش الوقت.
+    """
+    merged = json.loads(json.dumps(their_item, ensure_ascii=False))
+    for key, value in our_item.items():
+        if key == "updated_at":
+            continue
+        if _dump(value) == _dump(base_item.get(key)):
+            continue  # احنا ما غيّرناهوش
+        if _dump(value) == _dump(their_item.get(key)):
+            continue  # نفس القيمة عند الاتنين
+        if _dump(their_item.get(key)) == _dump(base_item.get(key)):
+            merged[key] = json.loads(json.dumps(value, ensure_ascii=False))  # احنا بس اللي غيّرناه
+            continue
+        merged[key] = json.loads(json.dumps(_pick_conflict(key, value, their_item.get(key)),
+                                            ensure_ascii=False))
+    stamps = [str(our_item.get("updated_at") or ""), str(their_item.get("updated_at") or "")]
+    merged["updated_at"] = max(stamps)
+    return merged
 
 
 def merge_queue_onto_fresh(fresh: dict, ours: dict,
@@ -248,13 +322,18 @@ def merge_queue_onto_fresh(fresh: dict, ours: dict,
             # الحادثة (١ يناير ٢٠٢٧): جولة بدأت قبل دمج الوكيل، والكاتب جواها
             # أغلق البند بعد البداية، فحسبت البند «اتغيّر عندنا» وكتبت نسختها
             # القديمة فوق نسخة الناشر اللي الدمج رفعها (0028 ضاع كده).
-            # القاعدة: اللي اتعمل بعد كده في الزمن يغلب، مش اللي دفعه آخر واحد.
+            # والحادثة (٢ يناير ٢٠٢٧): نفس المشكلة رجعت مع 0044، لأن قاعدة «الأحدث
+            # وقته يغلب» بتخلّي التشغيلة اللي بدأت بدري ودفعت متأخر تكسب. الحل:
+            # دمج الحقول — اللي احنا غيّرناه بس هو اللي يتكتب.
             remote_item = merged["items"][position_of[request_id]]
-            ours_ts = parse_ts(payload.get("updated_at"))
-            theirs_ts = parse_ts(remote_item.get("updated_at")) if isinstance(remote_item, dict) else None
-            if ours_ts and theirs_ts and theirs_ts > ours_ts:
-                continue
-            merged["items"][position_of[request_id]] = payload
+            try:
+                base_item = json.loads(baseline_items.get(request_id) or "{}")
+            except ValueError:
+                base_item = {}
+            merged["items"][position_of[request_id]] = merge_item_fields(
+                base_item if isinstance(base_item, dict) else {},
+                payload,
+                remote_item if isinstance(remote_item, dict) else {})
         else:
             position_of[request_id] = len(merged["items"])
             merged["items"].append(payload)
@@ -866,8 +945,10 @@ def _remote_queue_updated_at() -> str:
         return ""
 
 
-# محاولات دمج الطابور لما الريموت يكون اتغيّر: أول محاولة + محاولتين إعادة.
-MERGE_ATTEMPTS = 3
+# محاولات دمج الطابور لما الريموت يكون اتغيّر.
+# ٢ يناير ٢٠٢٧: ٣ محاولات مش كفاية وقت عاصفة تشغيلات — الناشر اشتغل ٣ مرات في ٩٥
+# ثانية وكل تشغيلة بتدفع، فالدمج خسر ٣ مرات في صف واحد. ٥ محاولات بانتظار متزايد.
+MERGE_ATTEMPTS = 5
 
 
 def _remote_queue_json() -> dict | None:
@@ -903,15 +984,19 @@ def _staged_only(paths: list[str]) -> bool:
     return True
 
 
-def _merge_and_push(paths: list[str], message: str, baseline: str, remote: str) -> bool:
+def _merge_and_push(paths: list[str], message: str, baseline: str, remote: str,
+                    baseline_items: dict[str, str] | None = None,
+                    baseline_top: dict[str, str] | None = None) -> bool:
     """يعيد بناء كوميتنا فوق origin/main بمحتوى مدموج، ويدفع — بحد أقصى MERGE_ATTEMPTS.
 
     الترتيب: fetch → reset --soft على origin/main (التاريخ يبقى خط واحد) → نكتب
     النسخة المدمجة → كوميت جديد → دفع. ولو حد دفع في النص، بنعيد من الأول بنفس
     البصمة الأصلية، فتعديلاتنا تتحسب تاني على النسخة الأحدث.
     """
-    baseline_items = dict(_QUEUE_BASELINE_ITEMS.get(str(QUEUE_PATH)) or {})
-    baseline_top = dict(_QUEUE_BASELINE_TOP.get(str(QUEUE_PATH)) or {})
+    if baseline_items is None:
+        baseline_items = dict(_QUEUE_BASELINE_ITEMS.get(str(QUEUE_PATH)) or {})
+    if baseline_top is None:
+        baseline_top = dict(_QUEUE_BASELINE_TOP.get(str(QUEUE_PATH)) or {})
     for attempt in range(1, MERGE_ATTEMPTS + 1):
         subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=str(ROOT), check=False)
         fresh = _remote_queue_json()
@@ -954,9 +1039,25 @@ def _merge_and_push(paths: list[str], message: str, baseline: str, remote: str) 
     return False
 
 
-def git_commit(paths: list[str], message: str) -> bool:
-    if (os.environ.get("NEWSROOM_COMMIT") or "").strip() not in {"1", "true", "yes"}:
-        print(f"[git] skip commit (NEWSROOM_COMMIT off): {message}", flush=True)
+def commit_paths(paths: list[str], message: str, *,
+                 baseline_items: dict[str, str] | None = None,
+                 baseline_top: dict[str, str] | None = None,
+                 baseline_stamp: str = "", ours_stamp: str = "") -> bool:
+    """يحفظ الملفات في الريبو بأمان: الطابور يتقرا من origin/main وقت الكوميت.
+
+    الحادثة (٢ يناير ٢٠٢٧): خطوات «ادفع الطابور» في الوركفلوز كانت بتعمل
+    git add/commit/pull --rebase/push على النسخة اللي التشغيلة بدأت بيها. الـrebase
+    بيعيد كتابة كوميتنا كامل فوق main، فنسختنا القديمة من queue.json بتمسح اللي حصل
+    بعد بدايتنا: 0044 اتنشر ٠١:٤٩:٤٦ ونسخته رجعت blocked بعد ٢٨ ثانية، ودمج مقالات
+    الوكيل فشل ٥ مرات، وجولة المنسّق وقعت. القاعدة هنا: تعديلاتنا بس هي اللي تتكتب
+    فوق نسخة origin/main الحديثة، والباقي يفضل زي ما هو.
+
+    baseline_items/baseline_top: بصمة الطابور قبل التشغيلة (بتتحسب من ملف البصمة في
+    الوركفلوز). لو مش موجودة بنستخدم اللي العملية دي قرأته من الأول.
+    """
+    paths = [path for path in paths if (ROOT / path).exists()]
+    if not paths:
+        print(f"[git] مفيش ملفات موجودة تتحفظ: {message}", flush=True)
         return False
     commands = [
         ["git", "config", "user.name", "github-actions[bot]"],
@@ -978,12 +1079,17 @@ def git_commit(paths: list[str], message: str) -> bool:
     # على القرص وقت القراءة. الحل: قبل أي دفع نقارن نسخة origin/main بالنسخة اللي
     # العملية بدأت منها، ولو الريموت أحدث بنرفض الدفع ونرمي خطأ.
     subprocess.run(["git", "fetch", "--quiet", "origin", "main"], cwd=str(ROOT), check=False)
-    baseline = _QUEUE_BASELINE.get(str(QUEUE_PATH))
+    if baseline_items is None:
+        baseline_items = dict(_QUEUE_BASELINE_ITEMS.get(str(QUEUE_PATH)) or {})
+    if baseline_top is None:
+        baseline_top = dict(_QUEUE_BASELINE_TOP.get(str(QUEUE_PATH)) or {})
+    baseline = baseline_stamp or _QUEUE_BASELINE.get(str(QUEUE_PATH)) or ""
     remote = _remote_queue_updated_at()
-    if queue_moved_on_remote(baseline or "", remote, _QUEUE_STAMP.get(str(QUEUE_PATH)) or ""):
+    ours = ours_stamp or _QUEUE_STAMP.get(str(QUEUE_PATH)) or ""
+    if queue_moved_on_remote(baseline, remote, ours):
         # تعارض كتابة مش سبب إن الجولة تروح (٣٠ ديسمبر ١٨:٢٢: الرادار خرج بكود ١
         # وضاع شغله). بنقرا نسخة الريموت، بنطبّق تعديلاتنا عليها بند بند، وندفع تاني.
-        if not _merge_and_push(paths, message, baseline or "", remote):
+        if not _merge_and_push(paths, message, baseline, remote, baseline_items, baseline_top):
             raise Fatal(
                 "الطابور على origin/main اتغيّر بعد ما بدأت (" + baseline + " → " + remote +
                 ") والدمج فشل بعد " + str(MERGE_ATTEMPTS) + " محاولات: الدفع اتلغى بدل ما "
@@ -1021,6 +1127,13 @@ def git_commit(paths: list[str], message: str) -> bool:
     raise Fatal(
         "الدفع فشل بعد ٦ محاولات (" + message + "): الشغل مش محفوظ في الريبو، "
         "والخطوة لازم تعتبر نفسها فاشلة بدل ما تكمل كإنها نجحت.")
+
+
+def git_commit(paths: list[str], message: str) -> bool:
+    if (os.environ.get("NEWSROOM_COMMIT") or "").strip() not in {"1", "true", "yes"}:
+        print(f"[git] skip commit (NEWSROOM_COMMIT off): {message}", flush=True)
+        return False
+    return commit_paths(paths, message)
 
 
 # ----------------------------------------------------------------------------
