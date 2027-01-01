@@ -23642,13 +23642,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:19:42Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الشرق الأوسط 33%",
-      "request_id": "NR-20270101-0045"
-    },
-    {
       "at": "2027-01-01T22:19:45Z",
       "robot": "writer",
       "status": "step_failed",
@@ -24876,6 +24869,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T22:47:01Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
