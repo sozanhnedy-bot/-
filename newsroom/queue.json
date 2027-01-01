@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:49:56Z",
+  "updated_at": "2027-01-01T23:49:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23662,6 +23662,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T23:49:58Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -23779,14 +23785,14 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (26 دقيقة)",
-      "next_attempt_at": "2027-01-01T23:36:05Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:19:58Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0046",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:49:56Z",
-      "state": "running",
+      "started_at": "2027-01-01T23:49:58Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23811,7 +23817,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:49:56Z"
+      "updated_at": "2027-01-01T23:49:58Z"
     },
     {
       "age_hours": 3.67,
