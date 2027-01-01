@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:34:26Z",
+  "updated_at": "2027-01-01T08:34:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16684,6 +16684,14 @@
       "attempts": {
         "writer": 1
       },
+      "blog_check": {
+        "checked_at": "2027-01-01T08:34:25Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.35
+      },
       "created_at": "2027-01-01T02:31:37Z",
       "events": [
         {
@@ -16748,33 +16756,34 @@
         },
         {
           "at": "2027-01-01T08:34:22Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T08:34:26Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html"
+          "state": "done"
         }
       ],
       "gates": {
         "other": 1
       },
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "6210536299708840882",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2027-01-01T10:34:26+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html"
       },
       "rejection": {
         "count": 1,
@@ -16822,16 +16831,7 @@
         "title": "ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة"
       },
       "updated_at": "2027-01-01T08:34:26Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T08:34:25Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.35,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "request_id": "NR-20270101-0012",
@@ -17278,12 +17278,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:46:56Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T02:48:01Z",
       "robot": "writer",
@@ -18531,6 +18525,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0011 على البلوجر.",
+      "request_id": "NR-20270101-0011"
+    },
+    {
+      "at": "2027-01-01T08:34:29Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0011 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0011"
     }
   ]
