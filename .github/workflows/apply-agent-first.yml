@@ -1,0 +1,92 @@
+name: apply agent-first routing
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: patch common.py
+        run: |
+          python3 - <<'PY'
+          import pathlib, py_compile, sys
+
+          p = pathlib.Path("newsroom/common.py")
+          src = p.read_text(encoding="utf-8")
+
+          old_a = "def make_item(request_id: str, topic: dict) -> dict:\n    return {\n"
+          new_a = (
+              "AGENT_FIRST_MINUTES = 45\n\n\n"
+              "def make_item(request_id: str, topic: dict) -> dict:\n    item = {\n"
+          )
+          old_b = "        \"events\": [],\n    }\n\n\ndef record_event("
+          new_b = (
+              "        \"events\": [],\n    }\n"
+              "    reserve = int((topic or {}).get(\"agent_first_minutes\") or AGENT_FIRST_MINUTES or 0)\n"
+              "    if reserve > 0:\n"
+              "        item[\"agent_first\"] = True\n"
+              "        item[\"next_attempt_at\"] = iso(now_utc() + timedelta(minutes=reserve))\n"
+              "    return item\n\n\ndef record_event("
+          )
+
+          if old_a not in src:
+              sys.exit("anchor A missing")
+          if old_b not in src:
+              sys.exit("anchor B missing")
+          if "AGENT_FIRST_MINUTES = 45" in src:
+              print("already patched")
+          else:
+              src = src.replace(old_a, new_a, 1)
+              src = src.replace(old_b, new_b, 1)
+              p.write_text(src, encoding="utf-8")
+
+          py_compile.compile("newsroom/common.py", doraise=True)
+          check = p.read_text(encoding="utf-8")
+          for needle in ("AGENT_FIRST_MINUTES = 45", "item[\"agent_first\"] = True", "    return item\n\n\ndef record_event("):
+              if needle not in check:
+                  sys.exit("verify failed: " + needle)
+          print("patched ok, bytes", len(check))
+          PY
+
+      - name: commit and push
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add newsroom/common.py
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "newsroom: agent-first routing — writer is the fallback"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: verify on main
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, time, urllib.request
+
+          url = "https://api.github.com/repos/sozanhnedy-bot/-/contents/newsroom/common.py?ref=main&t=" + str(int(time.time()))
+          req = urllib.request.Request(url, headers={
+              "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+              "Accept": "application/vnd.github+json",
+          })
+          data = json.load(urllib.request.urlopen(req))
+          src = base64.b64decode(data["content"]).decode("utf-8")
+          ok = "AGENT_FIRST_MINUTES = 45" in src and "agent_first" in src
+          print("verified:", ok, "sha", data["sha"][:8])
+          if not ok:
+              raise SystemExit(1)
+          PY
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
