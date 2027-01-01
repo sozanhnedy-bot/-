@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:22:00Z",
+  "updated_at": "2027-01-01T19:22:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20871,15 +20871,15 @@
         },
         {
           "at": "2027-01-01T19:21:58Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T19:22:00Z",
+          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "image": null,
@@ -21267,12 +21267,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:39Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «هبة مجدي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T17:41:39Z",
       "robot": "radar",
@@ -22534,6 +22528,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0034 (المرحلة publisher).",
+      "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T19:22:02Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0034 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0034"
     }
   ]
