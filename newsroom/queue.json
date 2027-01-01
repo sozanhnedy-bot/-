@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:57:02Z",
+  "updated_at": "2027-01-01T00:57:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15627,16 +15627,22 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T00:57:14Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-01T01:57:14Z",
       "publication": null,
       "request_id": "NR-20270101-0001",
       "stage": "writer",
-      "started_at": "2027-01-01T00:57:02Z",
-      "state": "running",
+      "started_at": "2027-01-01T00:57:05Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15661,7 +15667,7 @@
         ],
         "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران"
       },
-      "updated_at": "2027-01-01T00:57:02Z"
+      "updated_at": "2027-01-01T00:57:14Z"
     },
     {
       "article": null,
@@ -15755,19 +15761,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T21:25:45Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 177f682] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2026-12-31T21:25:47Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0023 (المرحلة writer).",
-      "request_id": "NR-20261231-0023"
-    },
     {
       "at": "2026-12-31T21:32:03Z",
       "robot": "coordinator",
@@ -17004,6 +16997,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0001 (المرحلة writer).",
+      "request_id": "NR-20270101-0001"
+    },
+    {
+      "at": "2027-01-01T00:57:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4753 حرف (النهاية 4753)",
+      "request_id": "NR-20270101-0001"
+    },
+    {
+      "at": "2027-01-01T00:57:14Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0001 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0001"
     }
   ]
