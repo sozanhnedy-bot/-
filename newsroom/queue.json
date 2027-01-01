@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T03:59:29Z",
+  "updated_at": "2027-01-01T03:59:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15919,16 +15919,32 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T03:59:32Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T03:01:45Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "4693424042940765437",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-01T05:59:32+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "request_id": "NR-20270101-0003",
-      "stage": "publisher",
-      "started_at": "2027-01-01T03:59:29Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T03:59:31Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15953,8 +15969,17 @@
         ],
         "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة"
       },
-      "updated_at": "2027-01-01T03:59:29Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T03:59:32Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T03:59:31Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.3,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": null,
@@ -16588,18 +16613,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «وزير التعليم» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
     {
       "at": "2027-01-01T01:44:57Z",
       "robot": "radar",
@@ -17827,6 +17840,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0003 (المرحلة publisher).",
+      "request_id": "NR-20270101-0003"
+    },
+    {
+      "at": "2027-01-01T03:59:31Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0003"
+    },
+    {
+      "at": "2027-01-01T03:59:32Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0003 على البلوجر.",
       "request_id": "NR-20270101-0003"
     }
   ]
