@@ -4,18 +4,17 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T01:16:22Z
+آخر تحديث: 2027-01-01T01:28:20Z
 
-queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insufficient_sources: 36 · needs_review: 0
-اترمى لنقص مصادر: 36
+queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insufficient_sources: 37 · needs_review: 0
+اترمى لنقص مصادر: 37
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 84 · منشورة: 44
+إجمالي الشغلانات: 85 · منشورة: 44
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0018 | dropped_insufficient_sources | done | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 25 |
 | NR-20261231-0001 | done | done | aston villa vs liverpool f.c. standings (#2) | ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذه | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html | — | — |
 | NR-20261231-0002 | dropped_insufficient_sources | done | برج العقرب 2027 (#6) | توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html | — | قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة. |
 | NR-20261231-0003 | dropped_insufficient_sources | done | عمرو سعد (#10) | عمرو سعد | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ع |
@@ -42,17 +41,18 @@ queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insuff
 | NR-20261231-0024 | dropped_insufficient_sources | done | مايا دياب (#7) | مايا دياب | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محا |
 | NR-20261231-0025 | done | done | — | دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط م | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html | — | — |
 | NR-20261231-0026 | blocked | publisher | اقرارات الضريبة العقارية (#3) | المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إ | — | — | — |
-| NR-20270101-0001 | blocked | writer | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20270101-0002 | blocked | writer | — | واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20270101-0003 | blocked | writer | — | أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع ب | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0001 | dropped_insufficient_sources | done | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | مكرر: نفس خبر «ترامب لم يحسم قراره بشأن ضرب إيران» اتنشر على المدونة ا |
+| NR-20270101-0002 | blocked | publisher | — | واشنطن ترفع رسوم السيارات الكندية من 25% إلى 35%… والزيادة تطال المكون | — | — | — |
+| NR-20270101-0003 | blocked | publisher | — | أمير قطر يبحث مع ترامب خفض التصعيد… ويشدّد على تجنيب شعوب المنطقة تداع | — | — | — |
+| NR-20270101-0004 | blocked | writer | العد التنازلي (#9) | العد التنازلي | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
 - NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261231-0026 blocked: بدون سبب مكتوب
-- NR-20270101-0001 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20270101-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20270101-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270101-0002 blocked: بدون سبب مكتوب
+- NR-20270101-0003 blocked: بدون سبب مكتوب
+- NR-20270101-0004 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 14 خبر منشور بغير صورة من إنتاجنا.
 - جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
 - جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
