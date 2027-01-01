@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:24:07Z",
+  "updated_at": "2027-01-01T13:24:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19435,6 +19435,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T13:24:09Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19515,8 +19521,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0027",
       "stage": "editor",
-      "started_at": "2027-01-01T13:24:05Z",
-      "state": "queued",
+      "started_at": "2027-01-01T13:24:09Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19541,17 +19547,10 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:24:06Z"
+      "updated_at": "2027-01-01T13:24:09Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:54:25Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "12 كلمة مش في القاموس ولا في المصادر (مسموحة): معولا، إقرارها، واستغلال، أسبوعية، رافقها، رافقت",
-      "request_id": "NR-20270101-0022"
-    },
     {
       "at": "2027-01-01T10:54:27Z",
       "robot": "editor",
@@ -20866,6 +20865,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:24:09Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0027 (المرحلة editor).",
       "request_id": "NR-20270101-0027"
     }
   ]
