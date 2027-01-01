@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:35:19Z",
+  "updated_at": "2027-01-01T15:57:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20032,13 +20032,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:45:42Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0025 في 15 ثانية (كود 0).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
       "at": "2027-01-01T12:45:44Z",
       "robot": "illustrator",
       "status": "step_start",
@@ -21325,6 +21318,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T15:57:07Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 13 دقيقة."
     }
   ]
 }
