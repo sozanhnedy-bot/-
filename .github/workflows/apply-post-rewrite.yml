@@ -1,0 +1,54 @@
+name: apply post rewrite
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch posts
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, urllib.parse, urllib.request
+
+          PAYLOAD_B64 = "eyJwb3N0cyI6IFt7InBvc3RfaWQiOiAiODYzMTU4ODI2NjE1MDkwNzI2NSIsICJ0aXRsZSI6ICLYsdin2KTZiNmEINmD2KfYs9iq2LHZiCDZgdmKINij2YjZhCDYqti12LHZititINio2LnYryDYp9mE2LbYsdio2Kkg2KfZhNij2YXZitix2YPZitipOiDZg9mI2KjYpyDYs9iq2KrYrNin2YjYsiDCq9mD2YQg2KfZhNi52YLYqNin2KrCuyIsICJjb250ZW50IjogItmC2KfZhCDYp9mE2LHYptmK2LMg2KfZhNmD2YjYqNmKINin2YTYs9in2KjZgiDYsdin2KTZiNmEINmD2KfYs9iq2LHZiCDYpdmGINio2YTYp9iv2Ycg2YLYp9iv2LHYqSDYudmE2YkgwqvYqtis2KfZiNiyINmD2YQg2KfZhNi52YLYqNin2KrCu9iMINmB2Yog2KPZiNmEINiq2LXYsdmK2K0g2YTZhyDZhdmG2LAg2KfZhNi62KfYsdipINin2YTYo9mF2YrYsdmD2YrYqSDYudmE2Ykg2KfZhNi52KfYtdmF2Kkg2YfYp9mB2KfZhtin2Iwg2KjYrdiz2KggwqvYp9mE2KzYstmK2LHYqSDZhtiqwrsg2YjCq0RXINi52LHYqNmK2KnCuy5cbtmI2KPYudix2Kgg2YPYp9iz2KrYsdmIICg5NSDYudin2YXZi9inKdiMINmB2Yog2LHYs9in2YTYqSDYpdmE2Ykg2KfZhNmD2YjYqNmK2YrZhiDYqNmF2YbYp9iz2KjYqSDYp9mE2LnYp9mFINin2YTYrNiv2YrYryDZhti02LHYqtmH2Kcg2YjYs9in2KbZhCDYp9mE2KXYudmE2KfZhSDYp9mE2LHYs9mF2YrYqdiMINi52YYg2YLZhtin2LnYqtmHINio2KPZhiAyMDI3INiz2YrZg9mI2YYg2KPZgdi22YTYjCDZiNmC2KfZhDogwqvZiNin2KvZgiDZhdmGINij2YbZhtin2Iwg2YXZiNit2K/ZitmGINmB2Yog2KfZhNmI2KfYrNioINmI2KfZhNmF2KjYp9iv2KbYjCDYs9mG2YXYttmKINmC2K/ZhdmL2Kcg2YjZhtiq2KzYp9mI2LIg2YPZhCDYp9mE2LnZgtio2KfYqsK7Llxu2YXYp9iw2Kcg2YLYp9mEINiq2LHYp9mF2KhcbtmI2YHZiiDYp9it2KrZgdin2YTZhyDYqNmE2YrZhNipINix2KPYsyDYp9mE2LPZhtipINmB2Yog2YjZhNin2YrYqSDZgdmE2YjYsdmK2K/Yp9iMINin2YTYrtmF2YrYs9iMINmC2KfZhCDYp9mE2LHYptmK2LMg2KfZhNij2YXZitix2YPZiiDYr9mI2YbYp9mE2K8g2KrYsdin2YXYqCDYpdmGINi52KfYptmE2Kkg2YPYp9iz2KrYsdmIINiz2YrZg9mI2YYg2LnZhNmK2YfYpyDZhdi62KfYr9ix2Kkg2KfZhNis2LLZitix2KnYjCDZhdi22YrZgdmL2Kcg2LHYr9mL2Kcg2LnZhNmJINiz2KTYp9mEOiDCq9ij2LnYqtmC2K8g2KPZhtmH2YUg2LPZiti62KfYr9ix2YjZhsK7LiDZiNi52YbYr9mF2Kcg2LPZj9im2YQg2LnZhiDYp9it2KrZhdin2YQg2YXZh9in2KzZhdipINmD2YjYqNinINmF2KzYr9iv2YvYpyDYo9is2KfYqDogwqvZhNinINij2LHZitivINin2YTYqtit2K/YqyDYudmGINiw2YTZg8K72Iwg2YTZg9mG2Ycg2KPYttin2YEg2KPZhiDCq9mD2YQg2KfZhNiu2YrYp9ix2KfYqiDZhdi32LHZiNit2Kkg2LnZhNmJINin2YTYt9in2YjZhNipwrsuXG7ZiNis2KfYoSDYp9mE2KrYtdix2YrYrdin2YYg2KjYudiv2YXYpyDYo9mF2LEg2KrYsdin2YXYqNiMINin2YTYp9ir2YbZitmGINin2YTZhdin2LbZitiMINio2LrYp9ix2Kkg2LnZhNmJINit2YjYtiDZhNio2YbYp9ihINin2YTYs9mB2YYg2KfZhNit2LHYqNmK2Kkg2YHZiiDZh9in2YHYp9mG2KfYjCDYqNiv2LnZiNmJINin2LPYqtiu2K/Yp9mFINmF2YbYtNij2Kkg2LnYs9mD2LHZitipINmH2YbYp9mDINmE2KfYrtiq2KjYp9ixINmF2LPZitmR2LHYp9iqINmH2KzZiNmF2YrYqdiMINmI2YfZiCDZhdinINmG2YHYqtmHINmH2KfZgdin2YbYpyDZiNij2YPYr9iqINit2YLZh9inINmB2Yog2KfZhNiv2YHYp9i5INi52YYg2YbZgdiz2YfYpy5cbtmB2Yog2KfZhNmF2YLYp9io2YTYjCDYr9i52Kcg2KfZhNix2KbZitizINin2YTZg9mI2KjZiiDZhdmK2LrZitmEINiv2YrYp9iyINmD2KfZhtmK2YQg2KXZhNmJINit2YjYp9ixINmF2Lkg2YjYp9i02YbYt9mGINmK2YLZiNmFINi52YTZiSDYp9mE2KfYrdiq2LHYp9mFINmI2KfZhNis2K/ZitipINmI2KfZhNmF2LPYpNmI2YTZitip2Iwg2YjZitiz2KrZhtivINil2YTZiSDYp9mE2YLYp9mG2YjZhiDYp9mE2K/ZiNmE2Yog2YjZiti22YXZhiDYp9mE2YXYs9in2YjYp9ipINio2YrZhiDYp9mE2KzYp9mG2KjZitmG2Iwg2YXZhiDYr9mI2YYg2LTYsdmI2Lcg2YXYs9io2YLYqSDYo9mIINiq2K/YrtmEINmB2Yog2KfZhNi02KTZiNmGINin2YTYr9in2K7ZhNmK2KnYjCDZiNmC2KfZhCDYpdmG2Ycg2KrZiNin2LXZhCDZhdi5INi52K/YryDZhdmGINin2YTZgtin2K/YqSDYqNi52K8g2KfZhNmC2LXZgS5cbtmE2YXYp9iw2Kcg2YrZh9mFXG7Zg9in2LPYqtix2Ygg2YTZhSDZiti52K8g2YHZiiDYp9mE2LPZhNi32Kkg2YXZhtiwIDIwMTjYjCDZiNmE2Kcg2KrYrdiq2YHYuCDYo9iz2LHYqtmHINio2YXZhti12Kgg2LHYs9mF2Yog2YXZhtiwIDIwMjHYjCDZhNmD2YYg2LjZh9mI2LHZhyDYp9mE2KPZiNmEINio2LnYryDYttix2KjYqSDYudmE2Ykg2KfZhNi52KfYtdmF2Kkg2YrYrdmF2YQg2K/ZhNin2YTYqSDYr9in2K7ZhNmK2Kk6INix2LPYp9mE2Kkg2YjYrdiv2Kkg2YTZhNiv2KfYrtmEINmB2Yog2YXZiNin2KzZh9ipINi22LrYtyDYo9mF2YrYsdmD2Yog2KrYtdin2LnYr9mK2Iwg2YTYpyDZhdmI2YLZgdmL2Kcg2KrZgdin2YjYttmK2YvYpy4g2YjYp9mE2KPZh9mFINmF2Kcg2YLYp9mE2Ycg2KrYsdin2YXYqCDZhNinINmF2Kcg2YLYp9mE2Ycg2YPYp9iz2KrYsdmI2Jsg2YHYrNmF2YTYqSDCq9mD2YQg2KfZhNiu2YrYp9ix2KfYqiDZhdi32LHZiNit2KnCuyDYqti52YbZiiDYo9mGINin2YTYqtmH2K/ZitivINin2YTYudiz2YPYsdmKINmE2YUg2YrZj9i62YTZgtiMINmI2KPZhiDYp9mE2KPZitin2YUg2KfZhNmF2YLYqNmE2Kkg2LPYqtmP2YLYp9izINio2YXYpyDYqtmB2LnZhNmHINmI2KfYtNmG2LfZhiDZhNinINio2YXYpyDYqtmC2YjZhNmHINmH2KfZgdin2YbYpy5cbtmH2LDYpyDYqtmC2LHZitixINij2LnYr9mR2KrZhyDYutix2YHYqSDYp9mE2KPYrtio2KfYsSDYp9i52KrZhdin2K/Zi9inINi52YTZiSDZhdinINmG2LTYsdiq2Ycg2KfZhNmF2LXYp9iv2LEg2KfZhNmF2LDZg9mI2LHYqSDYo9i52YTYp9mH2Iwg2YjZhNmFINiq2Y/YttmBINil2YTZitmHINmF2LnZhNmI2YXYqSDZhdmGINiu2KfYsdis2YfYpy4g2KfZhNi12YrYp9i62Kkg2LnYsdio2YrYqdiMINmI2YPZhCDZhdi12K/YsSDZhdiw2YPZiNixINio2KfZhNin2LPZhSDZhdi5INix2KfYqNi32YcuXG7Yp9mE2YXYtdin2K/YsTogPGEgaHJlZj1cImh0dHBzOi8vd3d3LmFsamF6ZWVyYS5uZXQvbmV3cy8yMDI3LzEvMS8lZDklODElZDklOGEtJWQ4JWEzJWQ5JTg4JWQ5JTg0LSVkOCVhYSVkOCViNSVkOCViMSVkOSU4YSVkOCVhZC0lZDglYTglZDglYjklZDglYWYtJWQ4JWE3JWQ5JTg0JWQ4JWI2JWQ4JWIxJWQ4JWE4JWQ4JWE5LSVkOCVhNyVkOSU4NCVkOCVhMyVkOSU4NSVkOCViMSVkOSU4YSVkOSU4MyVkOSU4YSVkOCVhOVwiIHJlbD1cIm5vZm9sbG93IG5vb3BlbmVyXCI+2KfZhNis2LLZitix2Kkg2YbYqjwvYT4gwrcgPGEgaHJlZj1cImh0dHBzOi8vd3d3LmR3LmNvbS9hci8lRDglQUElRDglQjElRDglQTclRDklODUlRDglQTgtJUQ5JThBJUQ4JUFBJUQ5JTg4JUQ5JTgyJUQ4JUI5LSVEOCVCMSVEOCVBRCVEOSU4QSVEOSU4NC0lRDglQTIlRDklODQtJUQ5JTgzJUQ4JUE3JUQ4JUIzJUQ4JUFBJUQ4JUIxJUQ5JTg4LSVEOSU4OCVEOCVCMSVEOCVBNyVEOSU4OCVEOSU4OCVEOSU4NC0lRDklOEElRDglQjQlRDglQUYlRDglQUYtJUQ4JUI5JUQ5JTg0JUQ5JTg5LSVEOSU4MiVEOCVBRiVEOCVCMSVEOCVBOS0lRDklODMlRDklODglRDglQTglRDglQTctJUQ4JUFBJUQ4JUFDJUQ4JUE3JUQ5JTg4JUQ4JUIyLSVEOCVBNyVEOSU4NCVEOCVCOSVEOSU4MiVEOCVBOCVEOCVBNyVEOCVBQS9saXZlLTgwMzAzMTMzXCIgcmVsPVwibm9mb2xsb3cgbm9vcGVuZXJcIj5EVyDYudix2KjZitipPC9hPiJ9XX0="
+
+          def token():
+              body = urllib.parse.urlencode({
+                  "client_id": os.environ["BLOGGER_CLIENT_ID"],
+                  "client_secret": os.environ["BLOGGER_CLIENT_SECRET"],
+                  "refresh_token": os.environ["BLOGGER_REFRESH_TOKEN"],
+                  "grant_type": "refresh_token",
+              }).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body)
+              return json.load(urllib.request.urlopen(req))["access_token"]
+
+          tok = token()
+          blog = os.environ["BLOGGER_BLOG_ID"]
+          payload = json.loads(base64.b64decode(PAYLOAD_B64).decode("utf-8"))
+          for post in payload["posts"]:
+              pid = post["post_id"]
+              url = "https://www.googleapis.com/blogger/v3/blogs/" + blog + "/posts/" + pid
+              req = urllib.request.Request(url, method="PATCH",
+                                           data=json.dumps({"title": post["title"], "content": post["content"]}).encode(),
+                                           headers={"Authorization": "Bearer " + tok, "Content-Type": "application/json"})
+              res = json.load(urllib.request.urlopen(req))
+              check = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})
+              got = json.load(urllib.request.urlopen(check))
+              ok_title = got.get("title") == post["title"]
+              ok_body = "كاسترو" in got.get("content", "") and "هرمز" not in got.get("content", "")
+              print(json.dumps({"post_id": pid, "title_ok": ok_title, "body_ok": ok_body, "url": got.get("url")}, ensure_ascii=False))
+              if not (ok_title and ok_body):
+                  raise SystemExit("rewrite verify failed for " + pid)
+          PY
