@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:48:11Z",
+  "updated_at": "2027-01-01T01:48:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16103,6 +16103,12 @@
           "reason_ar": "الرادار طلب الخبر «ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا» من 4 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T01:48:14Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -16111,7 +16117,8 @@
       "publication": null,
       "request_id": "NR-20270101-0007",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2027-01-01T01:48:14Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16148,17 +16155,10 @@
         ],
         "title": "ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا"
       },
-      "updated_at": "2027-01-01T01:48:11Z"
+      "updated_at": "2027-01-01T01:48:14Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T23:44:33Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0026 في 7 ثانية (كود 1).",
-      "request_id": "NR-20261231-0026"
-    },
     {
       "at": "2026-12-31T23:44:36Z",
       "robot": "coordinator",
@@ -17383,6 +17383,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0007: الرادار طلب الخبر «ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا» من 4 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0007"
+    },
+    {
+      "at": "2027-01-01T01:48:14Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0007 (المرحلة writer).",
       "request_id": "NR-20270101-0007"
     }
   ]
