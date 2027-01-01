@@ -1,30 +1,30 @@
 == voice samples on the app's own model ==
-date: 2027-01-01T09:03:01Z
+date: 2027-01-01T09:17:27Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 2963
-WaitTime: 2991
+TotalTime: 4271
+WaitTime: 4284
 Complete
-the samples finished on attempt 25
-01-01 09:03:37.622  5781  5888 I WorldNewsEditor: voice sample: voice=Charon ok bytes=217004 ms=22823
-01-01 09:03:57.722  5781  5888 I WorldNewsEditor: voice sample: voice=Zubenelgenubi failed IllegalStateException: TTS HTTP 429: {
-01-01 09:04:17.809  5781  5888 I WorldNewsEditor: voice sample: voice=Sadachbia failed IllegalStateException: TTS HTTP 429: {
-01-01 09:04:37.889  5781  5888 I WorldNewsEditor: voice sample: voice=Sulafat failed IllegalStateException: TTS HTTP 429: {
-01-01 09:04:57.981  5781  5888 I WorldNewsEditor: voice sample: voice=Leda failed IllegalStateException: TTS HTTP 429: {
-01-01 09:05:18.070  5781  5888 I WorldNewsEditor: voice sample: voice=Zephyr failed IllegalStateException: TTS HTTP 429: {
-01-01 09:05:18.070  5781  5888 I WorldNewsEditor: voice samples: done ok=1 of 6
-/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Charon.wav: 1 file pulled, 0 skipped. 113.8 MB/s (217004 bytes in 0.002s)
+the samples finished on attempt 26
+01-01 09:18:03.221  5337  5687 I WorldNewsEditor: voice sample: voice=Charon failed IllegalStateException: TTS HTTP 429: {
+01-01 09:18:23.348  5337  5687 I WorldNewsEditor: voice sample: voice=Zubenelgenubi failed IllegalStateException: TTS HTTP 429: {
+01-01 09:18:46.439  5337  5687 I WorldNewsEditor: voice sample: voice=Sadachbia ok bytes=205484 ms=23091
+01-01 09:19:09.573  5337  5687 I WorldNewsEditor: voice sample: voice=Sulafat ok bytes=215084 ms=23131
+01-01 09:19:29.635  5337  5687 I WorldNewsEditor: voice sample: voice=Leda failed IllegalStateException: TTS HTTP 429: {
+01-01 09:19:49.714  5337  5687 I WorldNewsEditor: voice sample: voice=Zephyr failed IllegalStateException: TTS HTTP 429: {
+01-01 09:19:49.714  5337  5687 I WorldNewsEditor: voice samples: done ok=2 of 6
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Charon.wav': No such file or directory
 pulled: Charon.wav 217004 bytes
 adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Zubenelgenubi.wav': No such file or directory
 pulled: Zubenelgenubi.wav 218924 bytes
-adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Sadachbia.wav': No such file or directory
-pulled: Sadachbia.wav 209324 bytes
-adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Sulafat.wav': No such file or directory
-pulled: Sulafat.wav 205484 bytes
+/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Sadachbia.wav: 1 file pulled, 0 skipped. 124.1 MB/s (205484 bytes in 0.002s)
+pulled: Sadachbia.wav 205484 bytes
+/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Sulafat.wav: 1 file pulled, 0 skipped. 5.0 MB/s (215084 bytes in 0.041s)
+pulled: Sulafat.wav 215084 bytes
 adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Leda.wav': No such file or directory
 pulled: Leda.wav 215084 bytes
 adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Zephyr.wav': No such file or directory

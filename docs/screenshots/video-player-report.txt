@@ -1,22 +1,5 @@
 == video played inside the app ==
-date: 2027-01-01T09:13:09Z
-apk: 57269744 bytes
-channel feed: http 200 28444 bytes
-newest video id from the feed: iArhLvtheGc
-Performing Streamed Install
-Success
-Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
-Status: ok
-LaunchState: COLD
-Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 6909
-WaitTime: 6928
-Complete
-player finished loading: 1
---------- beginning of main
-01-01 09:13:29.970  2576  2576 I WorldNewsVideo: video player: open id=iArhLvtheGc
-01-01 09:13:33.846  2576  2576 I WorldNewsVideo: video player: page finished id=iArhLvtheGc
-01-01 09:13:29.275  2576  2576 I WorldNewsEditor: harness video: id=iArhLvtheGc
-screenshot: 204175 bytes
-player screen on top: yes
-result: the video opened inside the app and the page finished loading
+date: 2027-01-01T07:23:30Z
+apk: 57269316 bytes
+newest video id: none
+::error::the channel feed returned no video id

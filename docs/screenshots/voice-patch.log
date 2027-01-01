@@ -19,4 +19,6 @@ already patched: the harness is quiet and the sample log carries the reason
 + python3 scripts/patch_voice_pace.py
 already patched: the samples are paced
 + python3 scripts/patch_voice_echo.py
-EditorActivity.java: the echo guard ignores short answers
+already patched: short answers are not echoes
++ python3 scripts/patch_voice_picker.py
+EditorActivity.java: patched
