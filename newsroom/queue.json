@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T05:07:09Z",
+  "updated_at": "2027-01-01T05:07:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16922,6 +16922,12 @@
           "reason_ar": "الرادار طلب الخبر «مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T05:07:10Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -16930,7 +16936,7 @@
       "publication": null,
       "request_id": "NR-20270101-0015",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16955,16 +16961,11 @@
         ],
         "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية"
       },
-      "updated_at": "2027-01-01T05:07:06Z"
+      "updated_at": "2027-01-01T05:07:10Z",
+      "started_at": "2027-01-01T05:07:10Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:08:01Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «وصول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T02:08:01Z",
       "robot": "radar",
@@ -18200,6 +18201,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 32 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T05:07:10Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0015 (المرحلة writer).",
+      "request_id": "NR-20270101-0015"
     }
   ]
 }
