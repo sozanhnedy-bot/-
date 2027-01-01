@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:20:26Z",
+  "updated_at": "2027-01-01T23:20:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23927,12 +23927,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:30:14Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (4)."
-    },
-    {
       "at": "2027-01-01T22:30:21Z",
       "robot": "radar",
       "status": "no_event",
@@ -25192,6 +25186,12 @@
       "status": "not_important",
       "reason_ar": "NR-20270101-0049 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
       "request_id": "NR-20270101-0049"
+    },
+    {
+      "at": "2027-01-01T23:20:30Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 10 دقيقة."
     }
   ]
 }
