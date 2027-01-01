@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T01:45:12Z",
+  "generated_at": "2027-01-01T01:46:51Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0026 blocked: بدون سبب مكتوب · NR-20270101-0002 blocked: بدون سبب مكتوب · NR-20270101-0003 blocked: بدون سبب مكتوب · NR-20270101-0005 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 14 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:50:22Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0026 blocked: بدون سبب مكتوب · NR-20270101-0002 blocked: بدون سبب مكتوب · NR-20270101-0003 blocked: بدون سبب مكتوب · NR-20270101-0006 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 14 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:50:22Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'",
   "last_publication": {
     "published_at": "2027-01-01T02:55:09+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html",
@@ -11,14 +11,14 @@
   "images_ours": 30,
   "published_total": 44,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 38,
+  "dropped_insufficient_sources": 39,
   "counts": {
     "queued": 0,
     "running": 0,
     "blocked": 4,
     "done": 43,
     "failed": 1,
-    "dropped_insufficient_sources": 38,
+    "dropped_insufficient_sources": 39,
     "needs_review": 0
   },
   "items": [
@@ -1484,8 +1484,8 @@
     },
     {
       "request_id": "NR-20270101-0005",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "سعر الفراخ البيضاء اليوم",
       "trend": {
         "appeared_at": "2027-01-01T00:50:00Z",
@@ -1495,6 +1495,17 @@
         "title": "سعر الفراخ البيضاء اليوم",
         "traffic": "200+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
+    },
+    {
+      "request_id": "NR-20270101-0006",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "ترمب يحيي قانوناً مناهضاً للشيوعية لاستهداف المتعاطفين مع كوبا",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
