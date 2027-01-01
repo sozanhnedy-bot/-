@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:28:07Z",
+  "updated_at": "2027-01-01T04:28:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 4
     },
-    "idle_chain": 1
+    "idle_chain": 2
   },
   "items": [
     {
@@ -16884,13 +16884,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:49:45Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0008: الرادار طلب الخبر «باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0008"
-    },
-    {
       "at": "2027-01-01T01:49:47Z",
       "robot": "publisher",
       "status": "step_start",
@@ -18131,6 +18124,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0014 في 6 ثانية (كود 1).",
       "request_id": "NR-20270101-0014"
+    },
+    {
+      "at": "2027-01-01T04:28:10Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
