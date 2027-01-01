@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:46:37Z",
+  "updated_at": "2027-01-01T01:46:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16039,6 +16039,12 @@
           "reason_ar": "الرادار طلب الخبر «ترمب يحيي قانوناً مناهضاً للشيوعية لاستهداف المتعاطفين مع كوبا» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T01:46:40Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -16047,7 +16053,8 @@
       "publication": null,
       "request_id": "NR-20270101-0006",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2027-01-01T01:46:40Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16072,17 +16079,10 @@
         ],
         "title": "ترمب يحيي قانوناً مناهضاً للشيوعية لاستهداف المتعاطفين مع كوبا"
       },
-      "updated_at": "2027-01-01T01:46:37Z"
+      "updated_at": "2027-01-01T01:46:40Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T22:34:02Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20261231-0025 (المرحلة writer).",
-      "request_id": "NR-20261231-0025"
-    },
     {
       "at": "2026-12-31T22:34:09Z",
       "robot": "writer",
@@ -17319,6 +17319,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0006: الرادار طلب الخبر «ترمب يحيي قانوناً مناهضاً للشيوعية لاستهداف المتعاطفين مع كوبا» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0006"
+    },
+    {
+      "at": "2027-01-01T01:46:40Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0006 (المرحلة writer).",
       "request_id": "NR-20270101-0006"
     }
   ]
