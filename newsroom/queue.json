@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:37:05Z",
+  "updated_at": "2027-01-01T00:43:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15509,12 +15509,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T20:07:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2026-12-31T20:29:18Z",
       "robot": "radar",
       "status": "step_start",
@@ -16794,6 +16788,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'? · [coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · [main bdf05f1] newsroom: جولة واقعة باستثناء · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-01T00:43:50Z",
+      "robot": "coordinator",
+      "status": "failed",
+      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'"
     }
   ]
 }
