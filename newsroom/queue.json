@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:11:06Z",
+  "updated_at": "2027-01-01T15:11:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19787,6 +19787,12 @@
           "reason_ar": "استنى 12 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T15:11:08Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19882,8 +19888,8 @@
       },
       "request_id": "NR-20270101-0028",
       "stage": "publisher",
-      "started_at": "2027-01-01T14:45:13Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T15:11:08Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -19908,7 +19914,7 @@
         ],
         "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير"
       },
-      "updated_at": "2027-01-01T14:45:13Z",
+      "updated_at": "2027-01-01T15:11:08Z",
       "written_by": "agent"
     },
     {
@@ -20007,13 +20013,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T12:43:56Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0024"
-    },
     {
       "at": "2027-01-01T12:43:56Z",
       "robot": "writer",
@@ -21310,6 +21309,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0027 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T15:11:08Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
+      "request_id": "NR-20270101-0028"
     }
   ]
 }
