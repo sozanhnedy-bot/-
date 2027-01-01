@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:19:17Z",
+  "updated_at": "2027-01-01T17:19:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19248,6 +19248,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T17:19:22Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html"
         }
       ],
       "fact_sheet": {
@@ -19317,7 +19323,7 @@
       "gates": {
         "numbers": 1
       },
-      "handoff_at": "2027-01-01T12:45:51Z",
+      "handoff_at": null,
       "image": {
         "alt": "تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واشنطن وطهران",
         "generated_at": "2027-01-01T12:45:46Z",
@@ -19327,13 +19333,23 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T17:13:36Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "8631588266150907265",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_930.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-01T19:19:22+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "rejection": null,
       "request_id": "NR-20270101-0025",
-      "stage": "publisher",
-      "started_at": "2027-01-01T17:19:17Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T17:19:20Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -19364,7 +19380,15 @@
         ],
         "title": "أول تصريح بعد الضربة الأمريكية.. راؤول كاسترو يؤكد قدرة كوبا على تجاوز العقبات"
       },
-      "updated_at": "2027-01-01T17:19:17Z"
+      "updated_at": "2027-01-01T17:19:22Z",
+      "blog_check": {
+        "checked_at": "2027-01-01T17:19:21Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.51,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "article": null,
@@ -20220,18 +20244,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T12:58:12Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T13:09:25Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 46 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2027-01-01T13:09:29Z",
       "robot": "coordinator",
@@ -21501,6 +21513,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0025 (المرحلة publisher).",
+      "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T17:19:20Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T17:19:22Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0025 على البلوجر.",
       "request_id": "NR-20270101-0025"
     }
   ]
