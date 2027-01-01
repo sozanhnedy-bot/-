@@ -1,0 +1,160 @@
+name: Newsroom - agent articles merge v2
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = show the plan only"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agent-publish-v2
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+          fetch-depth: 0
+          timeout-minutes: 5
+      - name: write merge script
+        run: |
+          mkdir -p _stage
+          cat > _stage/merge_agent.py <<'PYCODE'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          dry = (os.environ.get("DRY_RUN") or "0").strip() == "1"
+          queue_path = Path("newsroom/queue.json")
+          payload_path = Path("_stage/agent-articles.json")
+          log_path = Path("newsroom/data/agent-written.json")
+
+          queue = json.loads(queue_path.read_text(encoding="utf-8"))
+          payload = json.loads(payload_path.read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          stamp = now.isoformat(timespec="seconds").replace("+00:00", "Z")
+          items = {str(i.get("request_id")): i for i in queue.get("items", [])}
+
+          def event(item, state, reason):
+              item.setdefault("events", []).append({
+                  "at": stamp, "robot": "agent", "state": state, "reason_ar": reason,
+              })
+
+          applied, dropped, skipped = [], [], []
+          for entry in payload.get("articles") or []:
+              rid = str(entry.get("request_id") or "")
+              item = items.get(rid)
+              if item is None:
+                  skipped.append({"request_id": rid, "why": "not in queue"})
+                  continue
+              if (item.get("article") or {}).get("html") or item.get("state") == "done":
+                  skipped.append({"request_id": rid, "why": "already has article or done"})
+                  continue
+              article = entry.get("article") or {}
+              if not str(article.get("html") or "").strip() or not str(article.get("title") or "").strip():
+                  skipped.append({"request_id": rid, "why": "missing title or body"})
+                  continue
+              item["article"] = article
+              item["written_by"] = "agent"
+              item["stage"] = "publisher"
+              item["last_error_ar"] = None
+              delay = int(entry.get("delay_minutes") or 0)
+              if delay > 0:
+                  item["state"] = "blocked"
+                  item["next_attempt_at"] = (now + timedelta(minutes=delay)).isoformat(
+                      timespec="seconds").replace("+00:00", "Z")
+                  why = "agent-written after writer hit model quota (429); publish delayed " + str(delay) + " min to respect the post gap."
+              else:
+                  item["state"] = "queued"
+                  item["next_attempt_at"] = None
+                  why = "agent-written after writer hit model quota (429); ready at publisher stage."
+              event(item, item["state"], why)
+              applied.append({"request_id": rid, "title": article["title"], "delay_minutes": delay})
+
+          for entry in payload.get("drops") or []:
+              rid = str(entry.get("request_id") or "")
+              item = items.get(rid)
+              if item is None or item.get("state") == "done":
+                  skipped.append({"request_id": rid, "why": "not in queue or done"})
+                  continue
+              reason = str(entry.get("reason_ar") or "editorial: not news")
+              item["state"] = "dropped_insufficient_sources"
+              item["stage"] = "done"
+              item["last_error_ar"] = reason
+              item["next_attempt_at"] = None
+              event(item, "dropped_insufficient_sources", reason)
+              dropped.append({"request_id": rid, "reason_ar": reason})
+
+          log = {"schema_version": 1, "note": "log of posts the agent wrote itself instead of the writer bot", "entries": []}
+          if log_path.is_file():
+              try:
+                  log = json.loads(log_path.read_text(encoding="utf-8"))
+              except ValueError:
+                  pass
+          log.setdefault("entries", [])
+          seen = {(e.get("request_id"), e.get("action")) for e in log["entries"]}
+          for row in applied:
+              rid = row["request_id"]
+              if (rid, "queued_for_publish") in seen:
+                  continue
+              srcs = ((items[rid].get("article") or {}).get("sources") or [])
+              log["entries"].append({
+                  "at": stamp, "request_id": rid, "title": row["title"],
+                  "written_by": "agent", "action": "queued_for_publish",
+                  "reason": "writer bot hit model quota (429)",
+                  "sources": [s.get("url") for s in srcs],
+              })
+          for row in dropped:
+              rid = row["request_id"]
+              if (rid, "dropped") in seen:
+                  continue
+              topic = items[rid].get("topic") or {}
+              log["entries"].append({
+                  "at": stamp, "request_id": rid, "title": topic.get("title"),
+                  "written_by": "agent", "action": "dropped", "reason": row["reason_ar"],
+              })
+          log["entries"] = log["entries"][-500:]
+
+          print(json.dumps({"applied": applied, "dropped": dropped, "skipped": skipped,
+                            "dry_run": dry}, ensure_ascii=False, indent=2))
+          if dry:
+              raise SystemExit(0)
+
+          queue_path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          log_path.parent.mkdir(parents=True, exist_ok=True)
+          log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("queue.json and agent-written.json written")
+          PYCODE
+          python _stage/merge_agent.py
+      - name: push
+        if: env.DRY_RUN != '1'
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python _stage/merge_agent.py || exit 1
+            git add newsroom/queue.json newsroom/data/agent-written.json
+            if git diff --cached --quiet; then echo "no change"; exit 0; fi
+            git commit -m "newsroom: agent-written articles queued at publisher stage" || true
+            if git push origin HEAD:main; then echo "pushed on attempt $attempt"; exit 0; fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::push failed after five attempts"
+          exit 1
