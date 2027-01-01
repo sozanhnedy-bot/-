@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:37:04Z",
+  "updated_at": "2027-01-01T09:48:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17029,6 +17029,12 @@
           "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T09:48:51Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -17037,8 +17043,8 @@
       "publication": null,
       "request_id": "NR-20270101-0014",
       "stage": "publisher",
-      "started_at": "2027-01-01T08:35:15Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T09:48:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17063,7 +17069,7 @@
         ],
         "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026"
       },
-      "updated_at": "2027-01-01T08:35:16Z",
+      "updated_at": "2027-01-01T09:48:51Z",
       "written_by": "agent"
     },
     {
@@ -17496,12 +17502,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:01:01Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
     {
       "at": "2027-01-01T04:01:03Z",
       "robot": "coordinator",
@@ -18746,6 +18746,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T09:48:51Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0014 (المرحلة publisher).",
+      "request_id": "NR-20270101-0014"
     }
   ]
 }
