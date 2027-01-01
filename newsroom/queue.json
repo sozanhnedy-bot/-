@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:02:28Z",
+  "updated_at": "2027-01-01T19:02:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20013,6 +20013,12 @@
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T19:02:32Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
         }
       ],
       "fact_sheet": {
@@ -20108,8 +20114,8 @@
       },
       "request_id": "NR-20270101-0028",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:20:28Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T19:02:32Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20134,7 +20140,7 @@
         ],
         "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير"
       },
-      "updated_at": "2027-01-01T18:20:29Z",
+      "updated_at": "2027-01-01T19:02:32Z",
       "written_by": "agent"
     },
     {
@@ -21085,12 +21091,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T17:41:31Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ahly» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T17:41:31Z",
       "robot": "radar",
@@ -22331,6 +22331,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0038: الرادار طلب الخبر «بريطانيا تسحب موظفي سفارتها من طهران مؤقتاً» من 3 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0038"
+    },
+    {
+      "at": "2027-01-01T19:02:32Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0028 (المرحلة publisher).",
+      "request_id": "NR-20270101-0028"
     }
   ]
 }
