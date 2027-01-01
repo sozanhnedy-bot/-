@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:44:53Z",
+  "updated_at": "2027-01-01T21:44:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22475,13 +22475,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T20:31:55Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0039: الرادار طلب خبرًا من ترند «المجلس القومي للأجور» (ترتيب 4 في google_trends_eg، ظهر 2027-01-01T19:00:00Z) من 2 مصادر.",
-      "request_id": "NR-20270101-0039"
-    },
-    {
       "at": "2027-01-01T20:31:59Z",
       "robot": "publisher",
       "status": "step_start",
@@ -23799,6 +23792,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0036 في 8 ثانية (كود 1).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:44:57Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
