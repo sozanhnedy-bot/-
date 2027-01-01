@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T15:57+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html
-تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 56 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T14:56:21Z
+آخر تحديث: 2027-01-01T14:57:12Z
 
-queued: 1 · running: 0 · blocked: 6 · done: 55 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 7 · done: 55 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 110 · منشورة: 56
@@ -44,13 +44,13 @@ queued: 1 · running: 0 · blocked: 6 · done: 55 · failed: 1 · dropped_insuff
 | NR-20270101-0026 | closed_quality_gate | done | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «س |
 | NR-20270101-0027 | blocked | publisher | — | استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي وال | — | — | — |
 | NR-20270101-0028 | blocked | publisher | — | انهيار ثلجي يدفن قرية في كشمير… 40 قتيلًا والحصيلة قد تصل إلى 65 | — | — | — |
-| NR-20270101-0029 | queued | writer | — | قتلى فلسطينيون إثر ضربات إسرائيلية في غزة | — | — | — |
+| NR-20270101-0029 | blocked | publisher | — | 15 قتيلًا في غزة في يوم واحد… والحصيلة منذ 2023 تبلغ 75 ألفًا | — | — | — |
 
 ## محتاج مراجعة
 
-- NR-20270101-0023 blocked: بدون سبب مكتوب
 - NR-20270101-0024 blocked: بدون سبب مكتوب
 - NR-20270101-0025 blocked: بدون سبب مكتوب
 - NR-20270101-0027 blocked: بدون سبب مكتوب
 - NR-20270101-0028 blocked: بدون سبب مكتوب
+- NR-20270101-0029 blocked: بدون سبب مكتوب
 - 26 خبر منشور بغير صورة من إنتاجنا.

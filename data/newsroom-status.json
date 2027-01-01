@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T14:56:21Z",
+  "generated_at": "2027-01-01T14:57:12Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · 26 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · 26 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T15:57:16+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 6,
+    "blocked": 7,
     "done": 55,
     "failed": 1,
     "dropped_insufficient_sources": 45,
@@ -1603,9 +1603,9 @@
     },
     {
       "request_id": "NR-20270101-0029",
-      "state": "queued",
-      "stage": "writer",
-      "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "15 قتيلًا في غزة في يوم واحد… والحصيلة منذ 2023 تبلغ 75 ألفًا",
       "trend": null,
       "url": null,
       "image_ours": false,
