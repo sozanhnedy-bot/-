@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:59:55Z",
+  "updated_at": "2027-01-01T23:06:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23618,15 +23618,21 @@
           "robot": "operator",
           "state": "queued",
           "reason_ar": "أُعيد للكاتب بأمر المشغّل: خبر مهم اتقفل بفلتر الأهمية، ويتكتب من جديد."
+        },
+        {
+          "at": "2027-01-01T23:06:06Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "image": null,
-      "last_error_ar": null,
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0047",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "dropped_not_important",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23661,7 +23667,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T22:55:58Z",
+      "updated_at": "2027-01-01T23:06:06Z",
       "rejection": null,
       "cover_rounds": 0
     },
@@ -23715,12 +23721,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24962,6 +24962,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [chain] illustrator → writer (newsroom-writer.yml): تم · [main 1a4e743] newsroom: illustrator خلّص NR-20270101-0045 · 2 files changed, 22 insertions(+), 15 deletions(-) · delete mode 100644 assets/news-images/NR-20270101-0043.png · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-01T23:06:06Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0047 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0047"
     }
   ]
 }
