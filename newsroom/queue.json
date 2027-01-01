@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:49:00Z",
+  "updated_at": "2027-01-01T09:49:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17139,6 +17139,12 @@
           "robot": "agent",
           "state": "blocked",
           "reason_ar": "agent-written after writer hit model quota (429); publish delayed 260 min to respect the post gap."
+        },
+        {
+          "at": "2027-01-01T09:49:02Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -17147,7 +17153,7 @@
       "publication": null,
       "request_id": "NR-20270101-0015",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17172,8 +17178,8 @@
         ],
         "title": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية"
       },
-      "updated_at": "2027-01-01T05:07:19Z",
-      "started_at": "2027-01-01T05:07:13Z",
+      "updated_at": "2027-01-01T09:49:02Z",
+      "started_at": "2027-01-01T09:49:02Z",
       "written_by": "agent"
     },
     {
@@ -17527,12 +17533,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:02:19Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T04:03:39Z",
       "robot": "coordinator",
@@ -18780,6 +18780,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0014 في 6 ثانية (كود 0).",
       "request_id": "NR-20270101-0014"
+    },
+    {
+      "at": "2027-01-01T09:49:02Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0015 (المرحلة publisher).",
+      "request_id": "NR-20270101-0015"
     }
   ]
 }
