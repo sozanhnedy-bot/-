@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:48:14Z",
+  "updated_at": "2027-01-01T02:48:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16585,12 +16585,6 @@
     {
       "at": "2027-01-01T01:44:57Z",
       "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «انستجرام» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
       "status": "not_news",
       "reason_ar": "ترند «مسلسل عالم افتراضي 10» ترفيهي أو تهاني — اتخطى قبل المصادر."
     },
@@ -17821,6 +17815,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0011 في 10 ثانية (كود 1).",
       "request_id": "NR-20270101-0011"
+    },
+    {
+      "at": "2027-01-01T02:48:17Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
