@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:35:16Z",
+  "updated_at": "2027-01-01T08:36:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17337,6 +17337,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار جملة تجمع نحو 100 1000 شخص) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T08:36:35Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -17345,7 +17351,7 @@
       "publication": null,
       "request_id": "NR-20270101-0018",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -17382,8 +17388,8 @@
         ],
         "title": "بالصور: كيف استقبل العالم سنة 2027؟"
       },
-      "updated_at": "2027-01-01T08:35:06Z",
-      "started_at": "2027-01-01T08:34:52Z",
+      "updated_at": "2027-01-01T08:36:35Z",
+      "started_at": "2027-01-01T08:36:35Z",
       "fact_sheet": {
         "block_hash": "c2e53df6c774963b",
         "sheet": {
@@ -17486,12 +17492,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:00:45Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «انستجرام» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T04:00:45Z",
       "robot": "radar",
@@ -18733,6 +18733,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T08:36:35Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0018 (المرحلة writer).",
+      "request_id": "NR-20270101-0018"
     }
   ]
 }
