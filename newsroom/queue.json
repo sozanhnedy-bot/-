@@ -15782,13 +15782,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T21:42:06Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20261231-0019 في 6 ثانية (كود 1).",
-      "request_id": "NR-20261231-0019"
-    },
-    {
       "at": "2026-12-31T21:42:09Z",
       "robot": "coordinator",
       "status": "restart",
@@ -17038,6 +17031,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-01T01:01:51Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
