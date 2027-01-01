@@ -50,6 +50,7 @@ jobs:
           python3 scripts/patch_voice_appcheck.py
           python3 scripts/patch_voice_direct.py
           python3 scripts/patch_voice_aikey.py
+          python3 scripts/patch_voice_cap.py
 
       - name: Commit the patch
         run: |
@@ -59,6 +60,7 @@ jobs:
           git add android-app/app/build.gradle \
                   android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java \
                   android-app/app/src/main/java/com/threadsdocumentarynews/app/GeminiSpeech.kt \
+                  android-app/app/src/main/java/com/threadsdocumentarynews/app/SpeechBudget.java \
                   android-app/app/src/main/java/com/threadsdocumentarynews/app/VoiceChoice.java \
                   android-app/app/src/debug/java/com/threadsdocumentarynews/app/HarnessDoor.java
           if git diff --staged --quiet; then echo "nothing to commit"; exit 0; fi
