@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:11Z",
+  "updated_at": "2027-01-01T22:16:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22626,6 +22626,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T22:16:14Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -22699,8 +22705,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "editor",
-      "started_at": "2027-01-01T22:16:09Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:16:14Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22725,7 +22731,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:16:10Z",
+      "updated_at": "2027-01-01T22:16:14Z",
       "written_by": "agent"
     },
     {
@@ -22997,12 +23003,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:38:14Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T21:39:22Z",
       "robot": "writer",
@@ -24283,6 +24283,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0043 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:16:14Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0043 (المرحلة editor).",
       "request_id": "NR-20270101-0043"
     }
   ]
