@@ -16884,13 +16884,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:50:03Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3793 حرف (النهاية 3793)",
-      "request_id": "NR-20270101-0008"
-    },
-    {
       "at": "2027-01-01T01:50:07Z",
       "robot": "writer",
       "status": "step_failed",
@@ -18124,6 +18117,12 @@
     },
     {
       "at": "2027-01-01T04:42:06Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T04:59:07Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
