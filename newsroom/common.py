@@ -245,6 +245,15 @@ def merge_queue_onto_fresh(fresh: dict, ours: dict,
             continue  # محدش لمسه — نسخة الريموت هي الصح
         payload = json.loads(fingerprint)
         if request_id in position_of:
+            # الحادثة (١ يناير ٢٠٢٧): جولة بدأت قبل دمج الوكيل، والكاتب جواها
+            # أغلق البند بعد البداية، فحسبت البند «اتغيّر عندنا» وكتبت نسختها
+            # القديمة فوق نسخة الناشر اللي الدمج رفعها (0028 ضاع كده).
+            # القاعدة: اللي اتعمل بعد كده في الزمن يغلب، مش اللي دفعه آخر واحد.
+            remote_item = merged["items"][position_of[request_id]]
+            ours_ts = parse_ts(payload.get("updated_at"))
+            theirs_ts = parse_ts(remote_item.get("updated_at")) if isinstance(remote_item, dict) else None
+            if ours_ts and theirs_ts and theirs_ts > ours_ts:
+                continue
             merged["items"][position_of[request_id]] = payload
         else:
             position_of[request_id] = len(merged["items"])
