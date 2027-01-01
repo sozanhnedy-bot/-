@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:22:20Z",
+  "updated_at": "2027-01-01T13:22:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19391,6 +19391,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T13:22:24Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -19454,15 +19460,22 @@
           ]
         }
       },
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "استعدادات إسرائيلية لتصعيد محتمل وتطورات متاريس المواجهة بين موسكو وواشنطن",
+        "generated_at": "2027-01-01T13:22:24Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0027",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T13:22:20Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T13:22:22Z",
+      "state": "queued",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19487,16 +19500,10 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:22:20Z"
+      "updated_at": "2027-01-01T13:22:24Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:53:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «abu dhabi» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T10:53:40Z",
       "robot": "radar",
@@ -20809,6 +20816,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0027 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:22:25Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0027 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0027"
     }
   ]
