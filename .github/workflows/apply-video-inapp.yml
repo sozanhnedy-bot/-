@@ -6,7 +6,8 @@ name: Video in the app
 # One emulator session runs both probes: the guards first, then the six samples. The
 # preview API needs its opt-in and a replay-protected App Check token, or the server refuses it.
 # The probe keeps a fallback video id: the channel feed answers 503 from a runner often enough
-# that a network failure would read as a player failure.
+# that a network failure would read as a player failure. A video YouTube refuses inside the WebView
+# opens in a browser tab instead, and the probe accepts either outcome but nothing else.
 on:
   workflow_dispatch:
     inputs:
