@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:59:55Z",
+  "updated_at": "2027-01-01T14:00:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19644,7 +19644,7 @@
     {
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "created_at": "2027-01-01T13:57:46Z",
       "events": [
@@ -19671,6 +19671,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T14:00:12Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «BBC News» (تشابه 45%) بعد 3 جولات تصحيح: «وقد صرح النائب نذير أحمد خان لقناة إن دي تي في أن «القرية طُمرت بأكملها تحت انهي». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "fact_sheet": {
@@ -19753,11 +19759,11 @@
         }
       },
       "gates": {
-        "similarity": 1
+        "similarity": 2
       },
       "image": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «BBC News» (تشابه 65%) بعد 3 جولات تصحيح: «من جهته، أوضح النائب نذير أحمد خان لقناة إن دي تي في أن «القرية طُمرت بأكملها تح». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
-      "next_attempt_at": "2027-01-01T13:58:41Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «BBC News» (تشابه 45%) بعد 3 جولات تصحيح: «وقد صرح النائب نذير أحمد خان لقناة إن دي تي في أن «القرية طُمرت بأكملها تحت انهي». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "rejection": {
         "count": 1,
@@ -19765,9 +19771,9 @@
         "signature": "الكاتب لسه قريب من صياغه bbc news تشابه # بعد # جولات تصحيح من جهته اوضح النايب نذير احمد "
       },
       "request_id": "NR-20270101-0028",
-      "stage": "writer",
-      "started_at": "2027-01-01T13:59:55Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T13:59:58Z",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -19792,45 +19798,10 @@
         ],
         "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير"
       },
-      "updated_at": "2027-01-01T13:59:55Z"
+      "updated_at": "2027-01-01T14:00:12Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T11:07:21Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0024 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0024"
-    },
-    {
-      "at": "2027-01-01T11:07:26Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0024 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0024"
-    },
-    {
-      "at": "2027-01-01T11:07:28Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0024 (المرحلة editor).",
-      "request_id": "NR-20270101-0024"
-    },
-    {
-      "at": "2027-01-01T11:07:30Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): متأنية، سارعت، جاهدة، تمركز، لتزويد، تزامنا",
-      "request_id": "NR-20270101-0024"
-    },
-    {
-      "at": "2027-01-01T11:07:30Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0024 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0024"
-    },
     {
       "at": "2027-01-01T11:07:34Z",
       "robot": "coordinator",
@@ -21120,6 +21091,41 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0028 (المرحلة writer).",
+      "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T14:00:01Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T14:00:01Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T14:00:09Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T14:00:10Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — BBC News 45%",
+      "request_id": "NR-20270101-0028"
+    },
+    {
+      "at": "2027-01-01T14:00:13Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0028 في 14 ثانية (كود 1).",
       "request_id": "NR-20270101-0028"
     }
   ]
