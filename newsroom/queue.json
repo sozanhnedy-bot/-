@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:42:02Z",
+  "updated_at": "2027-01-01T02:43:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 2,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 1
+      "www.alquds.co.uk": 2
     },
     "idle_chain": 1
   },
@@ -16491,12 +16491,12 @@
     {
       "request_id": "NR-20270101-0012",
       "created_at": "2027-01-01T02:42:02Z",
-      "updated_at": "2027-01-01T02:42:02Z",
-      "state": "queued",
+      "updated_at": "2027-01-01T02:43:55Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {},
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T03:43:55Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
       "topic": {
         "title": "ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية",
         "primary_url": "https://rtarabic.com/world/1869953-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AD%D9%8A%D9%8A-%D9%82%D8%A7%D9%86%D9%88%D9%86%D8%A7-%D9%85%D9%86-%D8%AD%D9%82%D8%A8%D8%A9-%D8%A3%D9%8A%D8%B2%D9%86%D9%87%D8%A7%D9%88%D8%B1-%D9%84%D8%AA%D8%B6%D9%8A%D9%8A%D9%82-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B6%D8%BA%D9%88%D8%B7-%D8%B9%D9%84%D9%89-%D9%83%D9%88%D8%A8%D8%A7/",
@@ -16530,17 +16530,24 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب الخبر «ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية» من 2 مصادر (مسار الخلاصات)."
+        },
+        {
+          "at": "2027-01-01T02:43:46Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-01T02:43:55Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
-      ]
+      ],
+      "started_at": "2027-01-01T02:43:46Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:27:56Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
-    },
     {
       "at": "2027-01-01T01:27:59Z",
       "robot": "publisher",
@@ -17773,6 +17780,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0012: الرادار طلب الخبر «ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0012"
+    },
+    {
+      "at": "2027-01-01T02:43:51Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 357)",
       "request_id": "NR-20270101-0012"
     }
   ]
