@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:47:22Z",
+  "updated_at": "2027-01-01T21:47:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22660,12 +22660,6 @@
     {
       "at": "2027-01-01T21:18:51Z",
       "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T21:18:51Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -23974,6 +23968,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0042 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0042"
+    },
+    {
+      "at": "2027-01-01T21:47:26Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
