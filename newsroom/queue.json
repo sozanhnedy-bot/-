@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:17:48Z",
+  "updated_at": "2027-01-01T18:17:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20383,16 +20383,22 @@
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
+        },
+        {
+          "at": "2027-01-01T18:17:51Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 2 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": null,
+      "next_attempt_at": "2027-01-01T18:19:51Z",
       "publication": null,
       "request_id": "NR-20270101-0031",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:17:48Z",
-      "state": "running",
+      "started_at": "2027-01-01T18:17:50Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20427,7 +20433,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T18:17:48Z",
+      "updated_at": "2027-01-01T18:17:51Z",
       "written_by": "agent"
     },
     {
