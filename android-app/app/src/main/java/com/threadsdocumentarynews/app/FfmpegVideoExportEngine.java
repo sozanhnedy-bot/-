@@ -904,6 +904,34 @@ public final class FfmpegVideoExportEngine implements VideoExportEngine {
      */
     public static boolean narrationHasSound(String path) {
         if (path == null || path.trim().isEmpty()) return false;
+        // The samples decide first. volumedetect is a filter, and a build without it answers
+        // nothing - which read as "silent" and dropped a real voice from the video.
+        try {
+            java.io.File file = new java.io.File(path);
+            if (file.exists() && file.length() > 44L) {
+                byte[] all = java.nio.file.Files.readAllBytes(file.toPath());
+                if (all.length > 44 && all[0] == 'R' && all[1] == 'I' && all[2] == 'F' && all[3] == 'F') {
+                    int peak = 0;
+                    long sum = 0L;
+                    int count = 0;
+                    for (int i = 44; i + 1 < all.length; i += 2) {
+                        int sample = (short) ((all[i] & 0xFF) | (all[i + 1] << 8));
+                        int abs = Math.abs(sample);
+                        if (abs > peak) peak = abs;
+                        sum += (long) sample * (long) sample;
+                        count++;
+                    }
+                    if (count > 0) {
+                        long rms = (long) Math.sqrt((double) sum / count);
+                        android.util.Log.i("WorldNewsEditor",
+                                "narration check: samples=" + count + " peak=" + peak + " rms=" + rms);
+                        return peak > 300;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // Not a readable PCM wav: fall through to ffmpeg.
+        }
         try {
             FFmpegSession session = FFmpegKit.execute("-hide_banner -nostats -i " + q(path)
                     + " -map 0:a:0 -af volumedetect -f null -");
