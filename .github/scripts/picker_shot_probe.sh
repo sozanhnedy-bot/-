@@ -40,11 +40,11 @@ adb shell settings put global worldnews_harness 1 || true
 adb shell settings put global anr_show_background 0 || true
 adb shell settings put secure anr_show_background 0 || true
 adb shell am force-stop "$PKG" || true
-adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es section 'الشات'" >> "$REPORT" 2>&1 || true
+adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es section 'صوتيات'" >> "$REPORT" 2>&1 || true
 sleep 14
 dismiss_dialogs
 
-# The row sits in the chat sheet's pick list. It is looked for down the sheet, one swipe at a time,
+# The row sits in the صوتيات section of the library sheet, beside «كتم التعليق الصوتي». It is looked for down the sheet, one swipe at a time,
 # because how far it sits depends on the sheet's own content.
 NUMS=""
 for attempt in $(seq 1 8); do
