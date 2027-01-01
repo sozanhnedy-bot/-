@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:20:37Z",
+  "updated_at": "2027-01-01T21:20:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21040,16 +21040,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:20:39Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 12 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:59:14Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (12 دقيقة)",
+      "next_attempt_at": "2027-01-01T21:32:39Z",
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "publisher",
-      "started_at": "2027-01-01T21:20:37Z",
-      "state": "running",
+      "started_at": "2027-01-01T21:20:39Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21074,7 +21080,7 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T21:20:37Z",
+      "updated_at": "2027-01-01T21:20:39Z",
       "written_by": "agent"
     },
     {
