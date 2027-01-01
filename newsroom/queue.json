@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T03:59:32Z",
+  "updated_at": "2027-01-01T03:59:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15888,6 +15888,14 @@
         "word_count": 214
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T03:59:31Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.3
+      },
       "created_at": "2027-01-01T00:56:59Z",
       "events": [
         {
@@ -15916,30 +15924,31 @@
         },
         {
           "at": "2027-01-01T03:59:29Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T03:59:32Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html",
           "robot": "publisher",
-          "state": "done",
-          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": {
+        "cover_omitted": "title_card",
         "id": "4693424042940765437",
-        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html",
+        "image_url": "",
+        "image_verified": true,
         "labels": [
           "سياسة"
         ],
         "published_at": "2027-01-01T05:59:32+02:00",
-        "image_url": "",
-        "image_verified": true,
-        "cover_omitted": "title_card"
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html"
       },
       "request_id": "NR-20270101-0003",
       "stage": "done",
@@ -15970,16 +15979,7 @@
         "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة"
       },
       "updated_at": "2027-01-01T03:59:32Z",
-      "written_by": "agent",
-      "blog_check": {
-        "checked_at": "2027-01-01T03:59:31Z",
-        "ok": true,
-        "posts_read": 100,
-        "seconds": 0.3,
-        "matched": false,
-        "matched_url": null
-      },
-      "handoff_at": null
+      "written_by": "agent"
     },
     {
       "article": null,
@@ -16613,12 +16613,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:44:57Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «احتفالات راس السنه» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T01:44:57Z",
       "robot": "radar",
@@ -17854,6 +17848,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0003 على البلوجر.",
+      "request_id": "NR-20270101-0003"
+    },
+    {
+      "at": "2027-01-01T03:59:36Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0003 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0003"
     }
   ]
