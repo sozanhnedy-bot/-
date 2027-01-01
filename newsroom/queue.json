@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:01:39Z",
+  "updated_at": "2027-01-01T22:12:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22545,7 +22545,9 @@
           "explosion"
         ]
       },
-      "attempts": {},
+      "attempts": {
+        "illustrator": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-01T21:46:45Z",
       "events": [
@@ -22560,14 +22562,26 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T22:12:00Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:12:00Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
+      "next_attempt_at": "2027-01-01T22:12:30Z",
       "publication": null,
       "request_id": "NR-20270101-0043",
-      "stage": "publisher",
+      "stage": "illustrator",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -22593,8 +22607,18 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T21:46:45Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T22:12:00Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T22:12:00Z",
+      "cover_rounds": 1,
+      "gates": {
+        "other": 1
+      },
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
+        "count": 1
+      }
     },
     {
       "age_hours": 5.47,
