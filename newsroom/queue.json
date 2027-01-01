@@ -15798,13 +15798,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T21:59:17Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20261231-0011 في 2 ثانية (كود 0).",
-      "request_id": "NR-20261231-0011"
-    },
-    {
       "at": "2026-12-31T21:59:19Z",
       "robot": "publisher",
       "status": "step_start",
@@ -17044,6 +17037,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T01:14:55Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
