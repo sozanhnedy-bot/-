@@ -3789,15 +3789,14 @@ public final class EditorActivity extends Activity {
                     android.util.Log.i("WorldNewsEditor", "agent turn attempt " + attempt + " failed: " + failure);
                 }
             }
-            // Conversation is the default, and that is decided here and not only in the prompt: a
-            // line that names no kind of work and no order is talk, so the agent calls the model
-            // asked for are dropped and only words come back.
-            final boolean explicitOrder = !OrderClassifier.CHAT.equals(hint) && namesAction(order);
+            // Whatever the model asked to run, runs. The gate that dropped its calls unless the
+            // sentence carried a verb from a fixed list turned «عايز فيديو عن كذا» into words with
+            // nothing behind them, and a chat that promises work is worse than one that asks.
+            final boolean explicitOrder = !OrderClassifier.CHAT.equals(hint) || namesAction(order);
             ChatAgent.Turn cleaned = turn;
-            if (cleaned != null && !explicitOrder && !cleaned.getCalls().isEmpty()) {
+            if (cleaned != null && !cleaned.getCalls().isEmpty()) {
                 android.util.Log.i("WorldNewsEditor", "agent turn: " + cleaned.getCalls().size()
-                        + " calls ignored - this is conversation, not an order");
-                cleaned = new ChatAgent.Turn(cleaned.getText(), java.util.Collections.emptyList());
+                        + " calls kept (hint=" + hint + ")");
             }
             if (cleaned != null && (cleaned.getText() == null || cleaned.getText().trim().isEmpty())) {
                 // The desk owes him a line. It answered with calls only, or with nothing at all.
@@ -3879,6 +3878,11 @@ public final class EditorActivity extends Activity {
                     // sentence is not an order; the desk decides, and the desk already answered.
                     android.util.Log.i("WorldNewsEditor",
                             "agent turn: words only, nothing runs (hint=" + hint + ")");
+                    if (explicitOrder) {
+                        // He asked for work and nothing ran: say it rather than leave him waiting.
+                        chatAppend("مقدرتش أبدأ التنفيذ: الرد جه كلام من غير أداة. جرّب تقولها بصيغة "
+                                + "أوضح زي «اعمل فيديو عن …».");
+                    }
                     return;
                 }
                 videoTurn = false;
