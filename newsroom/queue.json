@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T15:10:51Z",
+  "updated_at": "2027-01-01T15:10:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18649,6 +18649,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T15:10:53Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -18756,7 +18762,7 @@
       },
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T14:58:08Z",
+      "next_attempt_at": "2027-01-01T16:10:53Z",
       "publication": null,
       "rejection": {
         "count": 1,
@@ -18765,8 +18771,8 @@
       },
       "request_id": "NR-20270101-0023",
       "stage": "publisher",
-      "started_at": "2027-01-01T15:10:51Z",
-      "state": "running",
+      "started_at": "2027-01-01T15:10:53Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18797,7 +18803,7 @@
         ],
         "title": "مقتل 13 فلسطينياً في غزة، وليبرمان يُمهل مجلس السلام لنزع سلاح حماس قبل \"التدخل عسكرياً\""
       },
-      "updated_at": "2027-01-01T15:10:51Z",
+      "updated_at": "2027-01-01T15:10:53Z",
       "written_by": "agent"
     },
     {
