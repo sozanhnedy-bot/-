@@ -1,4 +1,5 @@
 name: Picker shot and a test build
+# one workflow writes docs: the duplicate transitions-build.yml is manual only now
 
 # Two things this run owes, and it fails if either is missing:
 #   1. a picture of the chat sheet with the «صوت الرد» row and the voice list open;
