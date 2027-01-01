@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:47:47Z",
+  "updated_at": "2027-01-01T22:48:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23244,6 +23244,24 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-01T22:48:34Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:48:34Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T22:48:34Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -23335,8 +23353,8 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0045",
-      "stage": "editor",
-      "started_at": "2027-01-01T22:47:47Z",
+      "stage": "publisher",
+      "started_at": "2027-01-01T22:48:34Z",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -23362,8 +23380,10 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:47:47Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T22:48:34Z",
+      "written_by": "agent",
+      "handoff_at": "2027-01-01T22:48:34Z",
+      "claim": null
     },
     {
       "age_hours": 1.62,
@@ -23653,13 +23673,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:19:45Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0045 في 13 ثانية (كود 1).",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-01T22:29:48Z",
       "robot": "radar",
@@ -24887,6 +24900,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T22:48:34Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): دبرته، توقيفات، وعصابات، سورية، تخريبية، محكما",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
