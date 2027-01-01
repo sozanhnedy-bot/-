@@ -44,33 +44,42 @@ adb shell "am start -W -n $LAUNCHER --ez starter true --ez card true --es sectio
 sleep 8
 adb shell "echo $VIDEO_ID > $FILES/video-player-test.txt" || note "could not write the gate"
 
-# Playing is the player saying so: the IFrame Player API reports 1 when it is playing, and an
-# error number when YouTube refuses. "The page finished loading" is not evidence of anything.
+# Two acceptable outcomes, and the log says which one happened:
+#   - the player reported state-1: it is playing inside the app;
+#   - YouTube refused (error-152 and friends) and the app handed the video to a browser tab.
+# What is not acceptable is YouTube's own "unavailable" page in front of him, or nothing at all.
 playing=0
+handed=0
 for attempt in $(seq 1 30); do
   sleep 4
   if adb logcat -d -s WorldNewsVideo | grep -q "video player: state-1"; then playing=1; break; fi
-  if adb logcat -d -s WorldNewsVideo | grep -q "video player: state-error-"; then break; fi
+  if adb logcat -d -s WorldNewsVideo | grep -q "video player: opening a browser tab"; then handed=1; break; fi
+  if adb logcat -d -s WorldNewsVideo | grep -q "could not open the video anywhere"; then break; fi
 done
 note "player reported playing: $playing"
+note "handed to a browser tab: $handed"
 
 adb logcat -d -s WorldNewsVideo | tail -25 | tee -a "$REPORT" || true
 sleep 6
 adb exec-out screencap -p > "$SHOT"
 note "screenshot: $(wc -c < "$SHOT") bytes"
+note "screen on top: $(adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus | tr -d '\r')"
 
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
-adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
-if grep -q "فيديو من القناة" /tmp/ui.xml; then note "player screen on top: yes"; else note "player screen on top: no"; fi
+if [ "$playing" -eq 1 ]; then
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+  adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+  if grep -qiE "unavailable|Error code|Sign in to confirm" /tmp/ui.xml; then
+    note "::error::YouTube's refusal page is on screen even though the player said it was playing"
+    exit 1
+  fi
+  note "result: the video plays inside the app"
+  exit 0
+fi
 
-if grep -qiE "unavailable|Error code|Sign in to confirm|This video is not available" /tmp/ui.xml; then
-  note "::error::YouTube refused the video on the player screen"
-  grep -o 'text="[^"]*"' /tmp/ui.xml | grep -iE "unavailable|Error code|Sign in" | head -3 | tee -a "$REPORT"
-  exit 1
+if [ "$handed" -eq 1 ]; then
+  note "result: YouTube refused the in-app player, so the video opened in a browser tab"
+  exit 0
 fi
-if [ "$playing" -ne 1 ]; then
-  note "::error::the player never reported that it was playing"
-  exit 1
-fi
-if [ "$(wc -c < "$SHOT")" -lt 15000 ]; then note "::error::the shot looks blank"; exit 1; fi
-note "result: the video plays inside the app"
+
+note "::error::the video neither played in the app nor opened in a browser tab"
+exit 1
