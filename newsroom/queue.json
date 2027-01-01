@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T00:57:26Z",
+  "updated_at": "2027-01-01T00:57:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15737,6 +15737,12 @@
           "reason_ar": "الرادار طلب الخبر «أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T00:57:29Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -15745,7 +15751,7 @@
       "publication": null,
       "request_id": "NR-20270101-0003",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15770,16 +15776,11 @@
         ],
         "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة"
       },
-      "updated_at": "2027-01-01T00:56:59Z"
+      "updated_at": "2027-01-01T00:57:29Z",
+      "started_at": "2027-01-01T00:57:29Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T21:34:51Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2026-12-31T21:36:09Z",
       "robot": "coordinator",
@@ -17028,6 +17029,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0002 في 8 ثانية (كود 1).",
       "request_id": "NR-20270101-0002"
+    },
+    {
+      "at": "2027-01-01T00:57:29Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0003 (المرحلة writer).",
+      "request_id": "NR-20270101-0003"
     }
   ]
 }
