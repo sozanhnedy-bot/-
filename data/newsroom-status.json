@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T23:35:56Z",
+  "generated_at": "2027-01-01T23:50:32Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (29 دقيقة) · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (27 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
+  "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (30 دقيقة) · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (30 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
     "published_at": "2027-01-02T01:06:13+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
@@ -19,7 +19,7 @@
   ],
   "published_total": 67,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 47,
+  "dropped_insufficient_sources": 46,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -60,62 +60,49 @@
   "waiting": [
     {
       "request_id": "NR-20270101-0044",
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-01T23:35:57Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:20:13Z"
     },
     {
       "request_id": "NR-20270101-0045",
-      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
-      "next_attempt_at": "2027-01-01T23:36:23Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:19:51Z"
     },
     {
       "request_id": "NR-20270101-0046",
-      "reason_ar": "مستني الفاصل بين البوستات (26 دقيقة)",
-      "next_attempt_at": "2027-01-01T23:36:05Z"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:19:58Z"
+    },
+    {
+      "request_id": "NR-20270101-0048",
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:20:07Z"
     }
   ],
-  "waiting_count": 3,
+  "waiting_count": 4,
   "stuck_count": 0,
   "looping": [
     {
       "request_id": "NR-20270101-0044",
       "loops": 2,
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0045",
       "loops": 1,
-      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
+      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     }
   ],
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 3,
+    "blocked": 4,
     "done": 67,
     "failed": 1,
-    "dropped_insufficient_sources": 47,
+    "dropped_insufficient_sources": 46,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0005",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "مواجهة مرتقبة بين طلائع الجيش وسيراميكا كليوباترا في الدوري المصري",
-      "trend": {
-        "title": "طلائع الجيش ضد سيراميكا كليوباترا",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "500+",
-        "appeared_at": "2026-12-29T14:40:00Z"
-      },
-      "url": null,
-      "image_ours": true,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار (٣٠ ديسمبر): معاينة مباراة — فئة مستبعدة بالتصميم (موعد/قناة/تشكيل مش تقرير). إعادة تشغيلها بترفض بنفس السبب، فاترمت بدل ما تحرق محاولات."
-    },
     {
       "request_id": "NR-20261229-0006",
       "state": "done",
@@ -1501,14 +1488,14 @@
     },
     {
       "request_id": "NR-20270101-0043",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
       "trend": null,
       "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
       "image_ours": true,
       "image_gate_ok": true,
-      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0044",
@@ -1519,7 +1506,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0045",
@@ -1530,7 +1517,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0046",
@@ -1541,7 +1528,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (26 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0047",
@@ -1563,14 +1550,14 @@
     },
     {
       "request_id": "NR-20270101-0048",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 280 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
+      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0049",
@@ -1582,6 +1569,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
+    },
+    {
+      "request_id": "NR-20270101-0050",
+      "state": "queued",
+      "stage": "writer",
+      "title": "انفصال ملك زاهر وشريف الليثي",
+      "trend": {
+        "appeared_at": "2027-01-01T21:20:00Z",
+        "geo": "EG",
+        "rank": 4,
+        "source": "google_trends_eg",
+        "title": "انفصال ملك زاهر وشريف الليثي",
+        "traffic": "2000+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
