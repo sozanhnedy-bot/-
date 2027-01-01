@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:54:29Z",
+  "updated_at": "2027-01-01T10:54:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18222,6 +18222,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T10:54:31Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 57 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "fact_sheet": {
@@ -18318,13 +18324,13 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": null,
+      "next_attempt_at": "2027-01-01T11:51:31Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0022",
       "stage": "publisher",
-      "started_at": "2027-01-01T10:54:29Z",
-      "state": "running",
+      "started_at": "2027-01-01T10:54:30Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18355,7 +18361,7 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T10:54:29Z"
+      "updated_at": "2027-01-01T10:54:31Z"
     },
     {
       "article": null,
