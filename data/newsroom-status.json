@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:10:24Z",
+  "generated_at": "2027-01-01T23:20:28Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (29 دقيقة) · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (27 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
@@ -52,7 +52,7 @@
     }
   ],
   "counts": {
-    "queued": 2,
+    "queued": 1,
     "running": 0,
     "blocked": 3,
     "done": 67,
@@ -1537,14 +1537,14 @@
     },
     {
       "request_id": "NR-20270101-0049",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_not_important",
+      "stage": "done",
       "title": "وكالة فارس: ترقب بدء الهجمات المضادة الإيرانية خلال دقائق",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ]
 }
