@@ -35,6 +35,9 @@ PUBLISH_VERIFY_SECONDS = int(os.environ.get("NEWSROOM_PUBLISH_VERIFY_SECONDS") o
 PUBLISH_VERIFY_POLL_SECONDS = 15
 # اسم الصورة المتولّدة جوه فيه رقم الطلب اللي اتولدت له؛ ده اللي بيربط الصورة بالخبر.
 IMAGE_NAME_RE = re.compile(r"^assets/news-images/gen-nr-(?P<rid>\d{8}-\d{4})\.(?:jpe?g|png|webp)$")
+# قرار ١ يناير: ممنوع ينشر بوست من غير صورة غلاف حقيقية. البند يستنى صورة،
+# ولو مفيش صورة مناسبة يفضل مستني في الطابور بدل ما ينشر ناقص.
+COVER_WAIT_MINUTES = int(os.environ.get("NEWSROOM_COVER_WAIT_MINUTES") or 20)
 
 
 def credentials() -> dict:
@@ -716,18 +719,29 @@ def handler(queue: dict, item: dict | None) -> None:
 
     card = cover_omitted(image) or not has_cover
     if card:
-        # الكارت مصمم، وصاحب الموقع رفض الكروت كصورة مقال: البوست ينشر من غير غلاف.
-        common.log_run(queue, "publisher", "cover_omitted",
-                       "الغلاف كارت عنوان مصمم، فالمقال بيتنشر من غير صورة غلاف."
+        # ممنوع النشر من غير غلاف: البند يستنى صورة غلاف حقيقية بدل ما يطلع ناقص.
+        item["state"] = common.STATE_BLOCKED
+        item["last_error_ar"] = "مستني صورة غلاف حقيقية (النشر من غير غلاف ممنوع)"
+        item["next_attempt_at"] = common.iso(
+            common.now_utc() + timedelta(minutes=COVER_WAIT_MINUTES))
+        common.record_event(
+            item, "publisher", common.STATE_BLOCKED,
+            f"استنى {COVER_WAIT_MINUTES} دقيقة: البند مالوش صورة غلاف حقيقية، "
+            "والنشر من غير غلاف ممنوع.")
+        common.log_run(queue, "publisher", "cover_missing",
+                       "الغلاف كارت عنوان مصمم، فالبند بيستنى صورة حقيقية."
                        if has_cover else
-                       "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+                       "مفيش صورة غلاف، فالبند بيستنى صورة بدل ما ينشر من غير غلاف.",
                        item["request_id"])
-        print("[publisher] الغلاف كارت عنوان: النشر من غير صورة غلاف", flush=True)
         common.save_queue(queue)
-    else:
-        wait_for_image(str(image.get("url") or ""))
-        media_gate(queue, item)
-        common.save_queue(queue)
+        common.git_commit(["newsroom/queue.json"],
+                          f"newsroom: {item['request_id']} بيستنى صورة غلاف")
+        print(json.dumps({"request_id": item["request_id"], "waiting_cover": True},
+                         ensure_ascii=False), flush=True)
+        return
+    wait_for_image(str(image.get("url") or ""))
+    media_gate(queue, item)
+    common.save_queue(queue)
     token = access_token(creds)
     # قبل النشر: المدونة نفسها هي الحكم. دفعة الطابور ممكن تفشل بعد نشر ناجح،
     # فالطابور يفضل فاكس الشغلانة معلّقة — هنا بنسجّلها done بدل ما ننشر نسخة تانية.
