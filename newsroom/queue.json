@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:44:22Z",
+  "updated_at": "2027-01-01T02:45:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16491,12 +16491,12 @@
     {
       "request_id": "NR-20270101-0012",
       "created_at": "2027-01-01T02:42:02Z",
-      "updated_at": "2027-01-01T02:43:55Z",
-      "state": "blocked",
-      "stage": "writer",
+      "updated_at": "2027-01-01T02:45:33Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {},
-      "next_attempt_at": "2027-01-01T03:43:55Z",
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": null,
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
       "topic": {
         "title": "ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية",
         "primary_url": "https://rtarabic.com/world/1869953-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AD%D9%8A%D9%8A-%D9%82%D8%A7%D9%86%D9%88%D9%86%D8%A7-%D9%85%D9%86-%D8%AD%D9%82%D8%A8%D8%A9-%D8%A3%D9%8A%D8%B2%D9%86%D9%87%D8%A7%D9%88%D8%B1-%D9%84%D8%AA%D8%B6%D9%8A%D9%8A%D9%82-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B6%D8%BA%D9%88%D8%B7-%D8%B9%D9%84%D9%89-%D9%83%D9%88%D8%A8%D8%A7/",
@@ -16542,19 +16542,18 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-01T02:45:33Z",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
         }
       ],
       "started_at": "2027-01-01T02:43:46Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:28:07Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0004 (المرحلة writer).",
-      "request_id": "NR-20270101-0004"
-    },
     {
       "at": "2027-01-01T01:28:18Z",
       "robot": "writer",
@@ -17786,6 +17785,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T02:45:33Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0012 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0012"
     }
   ]
 }
