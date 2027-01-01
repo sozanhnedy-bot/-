@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:49:34Z",
+  "updated_at": "2027-01-01T01:49:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16169,117 +16169,54 @@
         "title": "ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا"
       },
       "updated_at": "2027-01-01T01:49:34Z"
+    },
+    {
+      "article": null,
+      "attempts": {},
+      "created_at": "2027-01-01T01:49:45Z",
+      "events": [
+        {
+          "at": "2027-01-01T01:49:45Z",
+          "reason_ar": "الرادار طلب الخبر «باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين» من 2 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": null,
+      "request_id": "NR-20270101-0008",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-01T01:49:45Z",
+        "primary_source": "الشرق الأوسط",
+        "primary_url": "https://aawsat.com/node/5358974",
+        "published_at": "2026-12-31T16:41:08Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2026-12-31T16:41:08Z",
+            "summary": "قال الجيش الباكستاني، اليوم الخميس، إن ​45 مسلحاً قتلوا في اشتباكين منفصلين وقعا في إقليم بلوشستان بجنوب غربي البلاد، وإقليم خيبر بختون ‌خوا في ‌الشمال الغربي.",
+            "url": "https://aawsat.com/node/5358974"
+          },
+          {
+            "name": "النهار",
+            "published_at": "2026-12-31T17:23:00Z",
+            "summary": "أعلن الجيش الباكستاني، اليوم الخميس، أن 45 مسلحاً قتلوا في اشتباكين منفصلين وقعا في إقليم بلوشستان بجنوب غرب البلاد وإقليم خيبر بختون خوا في الشمال الغربي.مقتل 23 جندياً في الجيش الباكستانيوذكر الجيش أن 23 جندياً قُتلوا خلال هذه العمليات، موضحاً أن قوات الأمن قتلت 10 مسلّحاً في عمليات استندت إلى معلومات استخباراتية في منطقة نوشكي والمناطق المحيطة بها، بينما قُتل 13 مسلحاً آخرون عقب هجوم شنوه على نقطة أمنية في منطقة أني شمالي نوشكي بالقرب من الحدود مع أفغانستان.وفي عملية منفصلة في إقليم خيبر بختون خوا، قال الجيش إن قوات الأمن قتلت 22 مسلحاً خلال عمليات استندت أيضاً إلى معلومات استخباراتية في مواقع متعددة.",
+            "url": "https://www.annahar.com/international/world/379997/باكستان-تعلن-مقتل-45-مسلحا-و23-جنديا-في-اشتباكين-منفصلين"
+          }
+        ],
+        "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين"
+      },
+      "updated_at": "2027-01-01T01:49:45Z"
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T23:57:36Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T00:18:47Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 13 دقيقة."
-    },
-    {
-      "at": "2027-01-01T00:18:51Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة · [main a3c6737] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2027-01-01T00:30:20Z",
-      "robot": "coordinator",
-      "status": "failed",
-      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'"
-    },
-    {
-      "at": "2027-01-01T00:30:24Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'? · [coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · [main 0bb0772] newsroom: جولة واقعة باستثناء · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2027-01-01T00:37:05Z",
-      "robot": "coordinator",
-      "status": "failed",
-      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'"
-    },
-    {
-      "at": "2027-01-01T00:37:09Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'? · [coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · [main bdf05f1] newsroom: جولة واقعة باستثناء · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2027-01-01T00:43:50Z",
-      "robot": "coordinator",
-      "status": "failed",
-      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'"
-    },
-    {
-      "at": "2027-01-01T00:43:53Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'? · [coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · [main e7e0d0b] newsroom: جولة واقعة باستثناء · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2027-01-01T00:50:22Z",
-      "robot": "coordinator",
-      "status": "failed",
-      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'"
-    },
-    {
-      "at": "2027-01-01T00:50:25Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'. Did you mean: 'STAGE_WRITER'? · [coordinator] جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · [main 1ac460b] newsroom: جولة واقعة باستثناء · 1 file changed, 7 insertions(+), 7 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
-      "at": "2027-01-01T00:56:35Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «الحرس الوطني» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «دعاء رأس السنة الجديدة» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «بدر حامد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «فيلم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «كل الناس» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «انستجرام» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T00:56:44Z",
       "robot": "radar",
@@ -17407,6 +17344,115 @@
       "status": "not_important",
       "reason_ar": "NR-20270101-0007 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
       "request_id": "NR-20270101-0007"
+    },
+    {
+      "at": "2027-01-01T01:49:36Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «الحرس الوطني» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «بدر حامد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «فيلم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «انستجرام» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «مسلسل عالم افتراضي 10» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «عيد رأس السنة» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «new year's day» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «وزير التعليم» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «احتفالات راس السنه» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «وصول» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قرض» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «starry» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «دعاء السنة الجديدة» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «التاريخ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T01:49:44Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-01T01:49:45Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0008: الرادار طلب الخبر «باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0008"
     }
   ]
 }
