@@ -50,11 +50,28 @@ adb shell settings put global worldnews_harness 1 || true
 adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher > /dev/null 2>&1 || true
 adb shell am force-stop "$PKG" || true
 adb logcat -c || true
+# A real video the app can read: made on the runner and put in the app's own cache, so the
+# timeline gets clips without waiting for the device to encode one.
+if command -v ffmpeg > /dev/null 2>&1; then
+  ffmpeg -y -f lavfi -i testsrc=size=1280x720:rate=30:duration=3 \
+    -f lavfi -i sine=frequency=440:sample_rate=48000:duration=3 \
+    -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest /tmp/starter.mp4 >> "$REPORT" 2>&1 || note "the host ffmpeg failed"
+  if [ -s /tmp/starter.mp4 ]; then
+    adb push /tmp/starter.mp4 /data/local/tmp/starter.mp4 >> "$REPORT" 2>&1 || note "the sample clip did not push"
+    adb shell run-as $PKG mkdir -p cache/starter > /dev/null 2>&1 || true
+    adb shell run-as $PKG cp /data/local/tmp/starter.mp4 cache/starter/starter-clip.mp4 >> "$REPORT" 2>&1 || note "the sample clip did not land in the cache"
+    adb shell run-as $PKG ls -l cache/starter | tee -a "$REPORT" || true
+  else
+    note "no sample clip was made on the runner"
+  fi
+else
+  note "the runner has no ffmpeg"
+fi
 # Three sample clips, so the timeline has two joins to tell apart.
 adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez card true --ez starter true --ei starterCount 3 --es section 'انتقالات'" >> "$REPORT" 2>&1 || true
 
 clips=0
-for attempt in $(seq 1 40); do
+for attempt in $(seq 1 30); do
   sleep 5
   dump
   if grep -q 'content-desc="مقطع 3"' /tmp/ui.xml; then clips=3; note "three clips are on the timeline (attempt $attempt)"; break; fi
