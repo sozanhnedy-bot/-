@@ -12,6 +12,7 @@ on:
     paths:
       - ".github/workflows/picker-shot.yml"
       - ".github/scripts/picker_shot_probe.sh"
+      - ".github/scripts/chat_image_probe.sh"
 
 permissions:
   contents: write
