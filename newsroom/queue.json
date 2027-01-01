@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:49:18Z",
+  "updated_at": "2027-01-01T22:49:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23276,6 +23276,12 @@
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:49:21Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23369,8 +23375,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0045",
       "stage": "publisher",
-      "started_at": "2027-01-01T22:49:15Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:49:21Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23395,7 +23401,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:49:16Z",
+      "updated_at": "2027-01-01T22:49:21Z",
       "written_by": "agent"
     },
     {
@@ -23686,12 +23692,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24929,6 +24929,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20270101-0045 في 2 ثانية (كود 0).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:49:21Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
       "request_id": "NR-20270101-0045"
     }
   ]
