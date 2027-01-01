@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:17:53Z",
+  "updated_at": "2027-01-01T18:17:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20601,6 +20601,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T18:17:55Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20609,7 +20615,7 @@
       "publication": null,
       "request_id": "NR-20270101-0034",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20634,8 +20640,9 @@
         ],
         "title": "عام على سقوط مادورو.. الفنزويليون لا يزالون يعانون من تضخم جامح وحياة قاسية"
       },
-      "updated_at": "2027-01-01T17:45:28Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T18:17:55Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T18:17:55Z"
     },
     {
       "age_hours": 0.34,
@@ -20795,13 +20802,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:14:15Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0028 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0028"
-    },
     {
       "at": "2027-01-01T16:14:17Z",
       "robot": "publisher",
@@ -22030,6 +22030,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0031 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T18:17:55Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0034 (المرحلة publisher).",
+      "request_id": "NR-20270101-0034"
     }
   ]
 }
