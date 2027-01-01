@@ -90,7 +90,8 @@ adb shell screencap -p /sdcard/list.png
 adb pull /sdcard/list.png docs/screenshots/voice-picker-list.png >> "$REPORT" 2>&1 || true
 dump
 grep -o 'text="[^"]*"' /tmp/ui.xml 2>/dev/null | sort -u | tee -a "$REPORT" | head -30
-if grep -qE 'text="(Charon|Zubenelgenubi|Sadachbia|Sulafat|Leda)"' /tmp/ui.xml; then
+# The list names the voices in Arabic, with راجل / ست beside each one.
+if grep -qE 'text="(شارون|زوبينيلجينوبي|ساداكبيا|سولافات|ليدا|زيفير)' /tmp/ui.xml; then
   note "voice list open: yes"
 else
   note "::error::the voice list did not open"
