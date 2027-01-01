@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:14:19Z",
+  "updated_at": "2027-01-01T22:14:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22796,7 +22796,9 @@
           "Syrian security forces"
         ]
       },
-      "attempts": {},
+      "attempts": {
+        "illustrator": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-01T21:47:09Z",
       "events": [
@@ -22817,15 +22819,21 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:14:21Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
+      "next_attempt_at": "2027-01-01T22:14:51Z",
       "publication": null,
       "request_id": "NR-20270101-0045",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "illustrator",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22850,9 +22858,18 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:14:19Z",
+      "updated_at": "2027-01-01T22:14:21Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:14:19Z"
+      "started_at": "2027-01-01T22:14:21Z",
+      "cover_rounds": 1,
+      "gates": {
+        "other": 1
+      },
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
+        "count": 1
+      }
     },
     {
       "age_hours": 1.62,
@@ -22904,13 +22921,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:37:42Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0036 (المرحلة writer).",
-      "request_id": "NR-20270101-0036"
-    },
     {
       "at": "2027-01-01T21:37:51Z",
       "robot": "writer",
@@ -24191,6 +24201,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:14:21Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0045 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0045"
     }
   ]
