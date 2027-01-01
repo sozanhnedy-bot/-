@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:20:24Z",
+  "updated_at": "2027-01-01T21:20:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19068,7 +19068,7 @@
         "url": null
       },
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T21:14:47Z",
+      "next_attempt_at": null,
       "publication": {
         "age_hours": 15.25,
         "cover_omitted": "title_card",
@@ -19087,9 +19087,9 @@
         "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب"
       },
       "request_id": "NR-20270101-0024",
-      "stage": "publisher",
-      "started_at": "2027-01-01T21:20:24Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T21:20:26Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -19114,7 +19114,7 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T21:20:24Z",
+      "updated_at": "2027-01-01T21:20:26Z",
       "written_by": "agent"
     },
     {
@@ -21750,13 +21750,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T18:20:20Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0027 على البلوجر.",
-      "request_id": "NR-20270101-0027"
-    },
-    {
       "at": "2027-01-01T18:20:24Z",
       "robot": "publisher",
       "status": "step_end",
@@ -23034,6 +23027,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0024 (المرحلة publisher).",
+      "request_id": "NR-20270101-0024"
+    },
+    {
+      "at": "2027-01-01T21:20:27Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0024 في 0 ثانية (كود 0).",
       "request_id": "NR-20270101-0024"
     }
   ]
