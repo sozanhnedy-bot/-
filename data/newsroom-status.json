@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T00:18:45Z",
+  "generated_at": "2027-01-01T00:57:41Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0025 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20261231-0026 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 13 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0026 blocked: بدون سبب مكتوب · NR-20270101-0001 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 14 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:50:22Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'",
   "last_publication": {
-    "published_at": "2027-01-01T00:01:20+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html",
-    "request_id": "NR-20261231-0011",
-    "title": "إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة"
+    "published_at": "2027-01-01T02:55:09+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html",
+    "request_id": "NR-20261231-0025",
+    "title": "دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط مسبقة"
   },
   "images_ours": 30,
-  "published_total": 43,
+  "published_total": 44,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 32,
+  "dropped_insufficient_sources": 36,
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 6,
-    "done": 42,
+    "blocked": 4,
+    "done": 43,
     "failed": 1,
-    "dropped_insufficient_sources": 32,
+    "dropped_insufficient_sources": 36,
     "needs_review": 0
   },
   "items": [
@@ -1296,8 +1296,8 @@
     },
     {
       "request_id": "NR-20261231-0019",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "رجوة الحسين",
       "trend": {
         "appeared_at": "2026-12-31T17:10:00Z",
@@ -1310,7 +1310,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "قرار تحريري (1 يناير): البند مش خبر بالمعنى المطلوب، فاترمى من الطابور بدل ما يتكتب."
     },
     {
       "request_id": "NR-20261231-0020",
@@ -1332,8 +1332,8 @@
     },
     {
       "request_id": "NR-20261231-0021",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "كلام جميل عن بداية سنة جديدة 2027",
       "trend": {
         "appeared_at": "2026-12-31T20:50:00Z",
@@ -1346,12 +1346,12 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "قرار تحريري (1 يناير): كلام عن بداية السنة الجديدة، مش خبر، فاترمى من الطابور."
     },
     {
       "request_id": "NR-20261231-0022",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "عد تنازلي 2027",
       "trend": {
         "appeared_at": "2026-12-31T20:40:00Z",
@@ -1364,12 +1364,12 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "قرار تحريري (1 يناير): عد تنازلي لبداية السنة، مش خبر، فاترمى من الطابور."
     },
     {
       "request_id": "NR-20261231-0023",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "فيلم حدوته",
       "trend": {
         "appeared_at": "2026-12-31T21:00:00Z",
@@ -1382,7 +1382,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "قرار تحريري (1 يناير): بند ترفيهي (فيلم)، مش خبر مهم، فاترمى من الطابور."
     },
     {
       "request_id": "NR-20261231-0024",
@@ -1404,20 +1404,20 @@
     },
     {
       "request_id": "NR-20261231-0025",
-      "state": "blocked",
-      "stage": "writer",
-      "title": "الرئيس الكوبي يتعهد بأن بلاده لن \"تخضع لإمبراطورية\" الولايات المتحدة",
+      "state": "done",
+      "stage": "done",
+      "title": "دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط مسبقة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20261231-0026",
       "state": "blocked",
-      "stage": "writer",
-      "title": "اقرارات الضريبة العقارية",
+      "stage": "publisher",
+      "title": "المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إلى 30% للسكني",
       "trend": {
         "appeared_at": "2026-12-31T23:00:00Z",
         "geo": "EG",
@@ -1426,6 +1426,39 @@
         "title": "اقرارات الضريبة العقارية",
         "traffic": "500+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0001",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20270101-0002",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من كندا إلى 35%",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20270101-0003",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع بالمنطقة",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,

@@ -1,23 +1,20 @@
-آخر نشر: 2027-01-01T00:01+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html
-تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 30 من 43 خبر منشور
+آخر نشر: 2027-01-01T02:55+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 30 من 44 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T00:18:45Z
+آخر تحديث: 2027-01-01T00:57:41Z
 
-queued: 0 · running: 0 · blocked: 6 · done: 42 · failed: 1 · dropped_insufficient_sources: 32 · needs_review: 0
-اترمى لنقص مصادر: 32
+queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insufficient_sources: 36 · needs_review: 0
+اترمى لنقص مصادر: 36
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 81 · منشورة: 43
+إجمالي الشغلانات: 84 · منشورة: 44
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261230-0015 | dropped_insufficient_sources | done | عمرو قلاوة (#1) | عمرو قلاوة | — | — | قرار المشغّل (٣٠ ديسمبر): الخبر رفيع — مصدرين ومادة مش كافية. جرّب ٥ م |
-| NR-20261230-0016 | dropped_insufficient_sources | done | دندي يونايتد ضد سيلتك (#2) | دندي يونايتد ضد سيلتك | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 136 كلمة وأقل من الحد 25 |
-| NR-20261230-0017 | done | done | ليلة رأس السنة (#1) | استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا و | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_867.html | — | — |
 | NR-20261230-0018 | dropped_insufficient_sources | done | التأمينات الاجتماعية (#2) | تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027 | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 25 |
 | NR-20261231-0001 | done | done | aston villa vs liverpool f.c. standings (#2) | ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذه | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html | — | — |
 | NR-20261231-0002 | dropped_insufficient_sources | done | برج العقرب 2027 (#6) | توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني | https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html | — | قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة. |
@@ -37,20 +34,26 @@ queued: 0 · running: 0 · blocked: 6 · done: 42 · failed: 1 · dropped_insuff
 | NR-20261231-0016 | done | done | محمد عبد الناصر (#4) | الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html | — | — |
 | NR-20261231-0017 | dropped_insufficient_sources | done | مترو الإسكندرية (#5) | مترو الإسكندرية | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محا |
 | NR-20261231-0018 | dropped_insufficient_sources | done | محمود عبد المنعم كهربا (#7) | عقوبات صارمة من رابطة الأندية المصرية بعد ختام منافسات الجولة الثالثة  | — | — | مصدر الخبر اتنشر قبل كده: shorouknews.com/mobile/news/view.aspx — البن |
-| NR-20261231-0019 | blocked | writer | رجوة الحسين (#4) | رجوة الحسين | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0019 | dropped_insufficient_sources | done | رجوة الحسين (#4) | رجوة الحسين | — | — | قرار تحريري (1 يناير): البند مش خبر بالمعنى المطلوب، فاترمى من الطابور |
 | NR-20261231-0020 | done | done | نادي النجمة (#7) | رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي | https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html | — | — |
-| NR-20261231-0021 | blocked | writer | كلام جميل عن بداية سنة جديدة 2027 (#1) | كلام جميل عن بداية سنة جديدة 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0022 | blocked | writer | عد تنازلي 2027 (#2) | عد تنازلي 2027 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0023 | blocked | writer | فيلم حدوته (#2) | فيلم حدوته | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0021 | dropped_insufficient_sources | done | كلام جميل عن بداية سنة جديدة 2027 (#1) | كلام جميل عن بداية سنة جديدة 2027 | — | — | قرار تحريري (1 يناير): كلام عن بداية السنة الجديدة، مش خبر، فاترمى من  |
+| NR-20261231-0022 | dropped_insufficient_sources | done | عد تنازلي 2027 (#2) | عد تنازلي 2027 | — | — | قرار تحريري (1 يناير): عد تنازلي لبداية السنة، مش خبر، فاترمى من الطاب |
+| NR-20261231-0023 | dropped_insufficient_sources | done | فيلم حدوته (#2) | فيلم حدوته | — | — | قرار تحريري (1 يناير): بند ترفيهي (فيلم)، مش خبر مهم، فاترمى من الطابو |
 | NR-20261231-0024 | dropped_insufficient_sources | done | مايا دياب (#7) | مايا دياب | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محا |
-| NR-20261231-0025 | blocked | writer | — | الرئيس الكوبي يتعهد بأن بلاده لن "تخضع لإمبراطورية" الولايات المتحدة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20261231-0026 | blocked | writer | اقرارات الضريبة العقارية (#3) | اقرارات الضريبة العقارية | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20261231-0025 | done | done | — | دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط م | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html | — | — |
+| NR-20261231-0026 | blocked | publisher | اقرارات الضريبة العقارية (#3) | المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إ | — | — | — |
+| NR-20270101-0001 | blocked | writer | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0002 | blocked | writer | — | واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270101-0003 | blocked | writer | — | أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع ب | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
-- NR-20261231-0021 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20261231-0022 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20261231-0023 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20261231-0025 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- NR-20261231-0026 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- 13 خبر منشور بغير صورة من إنتاجنا.
+- NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
+- NR-20261231-0026 blocked: بدون سبب مكتوب
+- NR-20270101-0001 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270101-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270101-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- 14 خبر منشور بغير صورة من إنتاجنا.
+- جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
+- جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
+- جولة فاشلة 2027-01-01T00:50:22Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'
