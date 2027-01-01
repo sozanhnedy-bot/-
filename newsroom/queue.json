@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:43:02Z",
+  "updated_at": "2027-01-01T12:43:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18764,6 +18764,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 152 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-01T12:43:04Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18837,8 +18843,8 @@
       },
       "request_id": "NR-20270101-0024",
       "stage": "writer",
-      "started_at": "2027-01-01T11:54:32Z",
-      "state": "queued",
+      "started_at": "2027-01-01T12:43:04Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18863,7 +18869,7 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T11:54:45Z",
+      "updated_at": "2027-01-01T12:43:04Z",
       "gates": {
         "numbers": 1,
         "similarity": 1,
@@ -18923,13 +18929,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:10:42Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0020 (المرحلة writer).",
-      "request_id": "NR-20270101-0020"
-    },
     {
       "at": "2027-01-01T10:10:49Z",
       "robot": "writer",
@@ -20216,6 +20215,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0017 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0017"
+    },
+    {
+      "at": "2027-01-01T12:43:04Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0024 (المرحلة writer).",
+      "request_id": "NR-20270101-0024"
     }
   ]
 }
