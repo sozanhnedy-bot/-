@@ -35,9 +35,15 @@ jobs:
           git apply -v /tmp/backfill.patch
       - name: Shrink the published images and update the posts
         run: |
-          python -m newsroom.backfill_images --limit 100 --with-covers 2>&1 | tail -60
+          set -o pipefail
+          python -m newsroom.backfill_images --limit 100 --with-covers 2>&1 | tee /tmp/backfill-log.txt | tail -80
+      - name: Keep the log
+        if: always()
+        run: |
+          mkdir -p _stage
+          tail -200 /tmp/backfill-log.txt > _stage/backfill-log.txt || true
       - name: Commit the shrunk images and the backups
-        if: success()
+        if: always()
         run: |
           git config user.name 'newsroom-bot'
           git config user.email 'newsroom-bot@users.noreply.github.com'
