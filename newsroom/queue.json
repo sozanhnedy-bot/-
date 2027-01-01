@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:49:16Z",
+  "updated_at": "2027-01-01T22:49:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23153,6 +23153,7 @@
         "writer": 1
       },
       "category": "صراع",
+      "claim": null,
       "cover_rounds": 1,
       "created_at": "2027-01-01T21:47:09Z",
       "events": [
@@ -23254,27 +23255,27 @@
         },
         {
           "at": "2027-01-01T22:48:40Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T22:49:14Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T22:49:16Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T22:49:16Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         }
       ],
       "fact_sheet": {
@@ -23353,13 +23354,14 @@
       "gates": {
         "similarity": 1
       },
+      "handoff_at": "2027-01-01T22:49:16Z",
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
-        "generated_at": "2027-01-01T22:48:40Z"
+        "generated_at": "2027-01-01T22:48:40Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -23394,9 +23396,7 @@
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
       "updated_at": "2027-01-01T22:49:16Z",
-      "written_by": "agent",
-      "handoff_at": "2027-01-01T22:49:16Z",
-      "claim": null
+      "written_by": "agent"
     },
     {
       "age_hours": 1.62,
@@ -23686,12 +23686,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24928,6 +24922,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): دبرته، توقيفات، وعصابات، سورية، تخريبية، محكما",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:49:18Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270101-0045 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
     }
   ]
