@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T10:22:46Z",
+  "generated_at": "2027-01-01T10:24:44Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 22 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 44,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 1,
     "blocked": 3,
     "done": 51,
@@ -1659,14 +1659,14 @@
     },
     {
       "request_id": "NR-20270101-0021",
-      "state": "queued",
-      "stage": "writer",
-      "title": "سقوط ضحايا بنيران غارات إسرائيلية في قطاع غزة واستمرار خروقات التهدئة",
+      "state": "closed_quality_gate",
+      "stage": "done",
+      "title": "سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب."
     }
   ]
 }
