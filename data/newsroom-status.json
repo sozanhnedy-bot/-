@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T16:24:48Z",
+  "generated_at": "2027-01-01T16:26:32Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0024 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · 28 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
@@ -13,7 +13,7 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
     "blocked": 5,
     "done": 57,
@@ -22,24 +22,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261227-0007",
-      "state": "done",
-      "stage": "done",
-      "title": "النصر يستعد لمواجهة الوصل الآسيوية بقائمة بديلة وسط انتقادات حادة لموعد اللقاء",
-      "trend": {
-        "title": "النصر ضد الوصل",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "1000+",
-        "appeared_at": "2026-12-27T12:40:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_597.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0008",
       "state": "done",
@@ -1606,6 +1588,17 @@
       "state": "blocked",
       "stage": "publisher",
       "title": "15 قتيلًا في غزة في يوم واحد… والحصيلة منذ 2023 تبلغ 75 ألفًا",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0030",
+      "state": "queued",
+      "stage": "writer",
+      "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل",
       "trend": null,
       "url": null,
       "image_ours": false,
