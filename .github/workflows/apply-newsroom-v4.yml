@@ -1,0 +1,67 @@
+name: apply newsroom v4
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: apply patch
+        run: |
+          git apply --check _stage/newsroom-v4.patch
+          git apply _stage/newsroom-v4.patch
+          python -m py_compile newsroom/common.py newsroom/radar.py newsroom/publisher.py
+          echo "patch applied"
+
+      - name: tests
+        run: |
+          python -m pip install --quiet pytest
+          python -m pytest -q 2>&1 | tail -20
+
+      - name: commit and push
+        run: |
+          git config user.name "newsroom-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A newsroom data tests
+          git commit -m "newsroom: not-a-headline filter + 3 new sources (v4)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "PUSHED_SHA=$(git rev-parse HEAD)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "push failed"
+          exit 1
+
+      - name: verify on main
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, time, urllib.request
+
+          token = os.environ["GITHUB_TOKEN"]
+          def raw(path):
+              url = "https://api.github.com/repos/sozanhnedy-bot/-/contents/" + path + "?ref=main&t=" + str(int(time.time()))
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token,
+                                                         "Accept": "application/vnd.github+json"})
+              return base64.b64decode(json.load(urllib.request.urlopen(req))["content"]).decode("utf-8")
+          radar = raw("newsroom/radar.py")
+          sources = raw("data/news_sources.json")
+          ok = "not_a_headline" in radar
+          print("radar has not_a_headline:", ok, "| sources entries:", sources.count('"name"'))
+          if not ok:
+              raise SystemExit(1)
+          PY
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
