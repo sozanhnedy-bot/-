@@ -1,82 +1,59 @@
 {
-  "generated_at": "2027-01-01T20:21:50Z",
+  "generated_at": "2027-01-01T20:32:25Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
-    "published_at": "2027-01-01T21:52:20+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/15-2023-75.html",
-    "request_id": "NR-20270101-0029",
-    "title": "15 قتيلًا في غزة في يوم واحد… والحصيلة منذ 2023 تبلغ 75 ألفًا"
+    "published_at": "2027-01-01T22:29:18+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_568.html",
+    "request_id": "NR-20270101-0038",
+    "title": "بريطانيا تسحب موظفي سفارتها من طهران وتحذّر رعاياها من الاعتقال"
   },
   "images_ours": 30,
   "images_licensed": 4,
-  "images_none": 30,
+  "images_none": 31,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 64,
+  "published_total": 65,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 44,
   "waiting": [
     {
       "request_id": "NR-20270101-0030",
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:22:07Z"
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-01T20:59:01Z"
     },
     {
       "request_id": "NR-20270101-0031",
-      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:22:33Z"
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-01T20:59:08Z"
     },
     {
       "request_id": "NR-20270101-0034",
-      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:22:39Z"
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-01T20:59:14Z"
     },
     {
       "request_id": "NR-20270101-0036",
-      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:22:45Z"
-    },
-    {
-      "request_id": "NR-20270101-0038",
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:21:51Z"
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-01T20:59:21Z"
     }
   ],
-  "waiting_count": 5,
+  "waiting_count": 4,
   "stuck_count": 0,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 5,
-    "done": 64,
+    "blocked": 4,
+    "done": 65,
     "failed": 1,
     "dropped_insufficient_sources": 44,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261228-0002",
-      "state": "done",
-      "stage": "done",
-      "title": "دراسات حديثة تكشف فوائد محتملة للكرياتين في دعم الذاكرة وطاقة الدماغ",
-      "trend": {
-        "title": "كرياتين",
-        "rank": 6,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-27T20:50:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_610.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261228-0003",
       "state": "done",
@@ -1496,7 +1473,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0031",
@@ -1514,7 +1491,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0032",
@@ -1561,7 +1538,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0035",
@@ -1583,7 +1560,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0037",
@@ -1598,14 +1575,32 @@
     },
     {
       "request_id": "NR-20270101-0038",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "بريطانيا تسحب موظفي سفارتها من طهران وتحذّر رعاياها من الاعتقال",
       "trend": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_568.html",
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0039",
+      "state": "queued",
+      "stage": "writer",
+      "title": "المجلس القومي للأجور",
+      "trend": {
+        "appeared_at": "2027-01-01T19:00:00Z",
+        "geo": "EG",
+        "rank": 4,
+        "source": "google_trends_eg",
+        "title": "المجلس القومي للأجور",
+        "traffic": "200+"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "last_error_ar": null
     }
   ]
 }
