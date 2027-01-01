@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:54Z",
+  "updated_at": "2027-01-01T21:35:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20777,6 +20777,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب مطلعش كلمات إنجليزي للموضوع (keywords_en)، والبند رجع له مرة واحدة يعيد المحاولة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T21:35:56Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -20792,8 +20798,8 @@
       "publication": null,
       "request_id": "NR-20270101-0031",
       "stage": "writer",
-      "started_at": "2027-01-01T21:35:22Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:35:56Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -20828,7 +20834,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T21:35:23Z",
+      "updated_at": "2027-01-01T21:35:56Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -22016,12 +22022,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:28Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T19:02:28Z",
       "robot": "radar",
@@ -23309,6 +23309,13 @@
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0041 في 4 ثانية (كود 0).",
       "request_id": "NR-20270101-0041"
+    },
+    {
+      "at": "2027-01-01T21:35:56Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0031 (المرحلة writer).",
+      "request_id": "NR-20270101-0031"
     }
   ]
 }
