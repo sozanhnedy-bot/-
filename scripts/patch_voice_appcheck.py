@@ -28,6 +28,10 @@ def main() -> None:
     if "useLimitedUseAppCheckTokens = true" in text:
         print("already patched: limited-use App Check tokens are on")
         return
+    if "Firebase.ai(" not in text:
+        # The read goes straight to the model now, so there is no Firebase AI call to annotate.
+        print("not needed: the read no longer goes through Firebase AI")
+        return
     if text.count(OLD) != 1:
         sys.exit(f"anchor found {text.count(OLD)} times")
     SPEECH.write_text(text.replace(OLD, NEW), encoding="utf-8")
