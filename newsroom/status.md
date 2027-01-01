@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T14:55+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html
-تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 55 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T12:56:25Z
+آخر تحديث: 2027-01-01T12:58:07Z
 
-queued: 1 · running: 0 · blocked: 4 · done: 54 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 4 · done: 54 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 107 · منشورة: 55
@@ -44,7 +44,7 @@ queued: 1 · running: 0 · blocked: 4 · done: 54 · failed: 1 · dropped_insuff
 | NR-20270101-0023 | blocked | publisher | — | 13 قتيلًا في غزة في أول أيام 2027… وليبرمان يمهّل «مجلس السلام» حتى أب | — | — | — |
 | NR-20270101-0024 | closed_quality_gate | done | — | ترمب يدرس استئناف الضربات ضد إيران وإسرائيل ترفع جاهزيتها العسكرية | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 123 كلمة وأقل من الحد 20 |
 | NR-20270101-0025 | blocked | publisher | — | تصريحات لكاسترو بعد هجوم هافانا وسباحة احتجاجية بمضيق هرمز وتطورات واش | — | — | — |
-| NR-20270101-0026 | queued | writer | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 53%) بعد 3 جولات تصح |
+| NR-20270101-0026 | closed_quality_gate | done | — | إيران تعلن اصطدام ناقلتي نفط بلغم شرق مضيق هرمز | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «س |
 
 ## محتاج مراجعة
 
