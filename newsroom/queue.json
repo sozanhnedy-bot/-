@@ -16826,13 +16826,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:48:14Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0007 (المرحلة writer).",
-      "request_id": "NR-20270101-0007"
-    },
-    {
       "at": "2027-01-01T01:48:21Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -18074,6 +18067,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 44 دقيقة — جولة جديدة بدل ما السلسلة تقف."
+    },
+    {
+      "at": "2027-01-01T04:16:15Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
