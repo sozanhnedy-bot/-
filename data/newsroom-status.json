@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T04:16:11Z",
+  "generated_at": "2027-01-01T04:28:09Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0008 blocked: بدون سبب مكتوب · NR-20270101-0009 blocked: بدون سبب مكتوب · NR-20270101-0010 blocked: بدون سبب مكتوب · NR-20270101-0011 blocked: بدون سبب مكتوب · 17 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0008 blocked: بدون سبب مكتوب · NR-20270101-0009 blocked: بدون سبب مكتوب · NR-20270101-0010 blocked: بدون سبب مكتوب · NR-20270101-0011 blocked: بدون سبب مكتوب · NR-20270101-0014 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 17 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T05:59:32+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html",
@@ -15,7 +15,7 @@
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 4,
+    "blocked": 5,
     "done": 46,
     "failed": 1,
     "dropped_insufficient_sources": 43,
@@ -1594,6 +1594,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
+    },
+    {
+      "request_id": "NR-20270101-0014",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     }
   ]
 }
