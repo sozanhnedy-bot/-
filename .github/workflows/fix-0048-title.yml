@@ -1,7 +1,7 @@
-name: fix 0048 title wording before publish
+name: restore 0048 title before publish
 
-# قرار المالك: مانسبش لقب «رئيس الوزراء البريطاني» على آندي بيرنهام في بند 0048.
-# التعديل بيشيل اللقب ويسيب الاسم لوحده، في الطابور وفي ملف الستيج، قبل ما الناشر ياخد البند.
+# قرار المالك: اللقب يرجع زي ما المصدر بيقوله بالحرف — «رئيس الوزراء البريطاني آندي بيرنهام» —
+# في أول ذكر له، وبعده الاسم لوحده. التعديل على الطابور وملف الستيج قبل ما الناشر ياخد البند.
 # لو البند اتنشر خلاص، التشغيل بيقف ويقول كده من غير ما يلمس حاجة.
 
 on:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fix-0048-title
+  group: fix-0048-title-2
   cancel-in-progress: false
 
 jobs:
@@ -35,8 +35,8 @@ jobs:
           from datetime import datetime, timezone
           from pathlib import Path
 
-          OLD = "رئيس الوزراء البريطاني آندي بيرنهام"
-          NEW = "آندي بيرنهام"
+          OLD = "آندي بيرنهام"
+          NEW = "رئيس الوزراء البريطاني آندي بيرنهام"
           RID = "NR-20270101-0048"
 
           qpath = Path("newsroom/queue.json")
@@ -67,13 +67,13 @@ jobs:
               "at": stamp,
               "robot": "agent",
               "state": str(item.get("state") or ""),
-              "reason_ar": "تصحيح قبل النشر: اتشال لقب «رئيس الوزراء البريطاني» من جانب آندي بيرنهام بقرار المالك.",
+              "reason_ar": "تصحيح قبل النشر: اللقب رجع زي نص المصدر «رئيس الوزراء البريطاني آندي بيرنهام» بقرار المالك.",
           })
           queue.setdefault("log", []).append({
               "at": stamp,
               "robot": "agent",
               "status": "edit",
-              "reason_ar": "0048: شيل لقب «رئيس الوزراء البريطاني» عن آندي بيرنهام قبل النشر.",
+              "reason_ar": "0048: إرجاع لقب «رئيس الوزراء البريطاني» لآندي بيرنهام زي نص المصدر.",
           })
           queue["log"] = queue["log"][-200:]
           qpath.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -110,7 +110,7 @@ jobs:
             echo "nothing to commit"
             exit 0
           fi
-          git commit -m "newsroom: 0048 من غير لقب على آندي بيرنهام"
+          git commit -m "newsroom: 0048 باللقب زي نص المصدر"
           for a in 1 2 3; do
             git pull --rebase --autostash origin main || true
             if git push origin HEAD:main; then
