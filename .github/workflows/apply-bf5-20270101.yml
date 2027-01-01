@@ -1,0 +1,69 @@
+name: Backfill six images 1 Jan v3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apply-bf5-20270101
+  cancel-in-progress: false
+env:
+  PYTHONUNBUFFERED: "1"
+  NEWSROOM_COMMIT: "1"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+  BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+  BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+  BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: Apply the GET method fix
+        run: |
+          tr -d ' \n' > /tmp/bf5.b64 <<'B64'
+          LS0tIGEvbmV3c3Jvb20vYmFja2ZpbGxfaW1hZ2VzLnB5CisrKyBiL25ld3Nyb29tL2JhY2tmaWxsX2ltYWdlcy5weQpAQCAtMzIsMTMgKzMyLDE0IEBACiAgICAgcmUuSUdOT1JFQ0FTRSkKIAogCi1kZWYgX2FwaSh1cmw6IHN0ciwgdG9rZW46IHN0ciwgZGF0YTogZGljdCB8IE5vbmUgPSBOb25lLCBtZXRob2Q6IHN0ciA9ICJQVVQiKSAtPiBkaWN0OgorZGVmIF9hcGkodXJsOiBzdHIsIHRva2VuOiBzdHIsIGRhdGE6IGRpY3QgfCBOb25lID0gTm9uZSwgbWV0aG9kOiBzdHIgPSAiR0VUIikgLT4gZGljdDoKICAgICBoZWFkZXJzID0geyJBdXRob3JpemF0aW9uIjogZiJCZWFyZXIge3Rva2VufSIsICJVc2VyLUFnZW50IjogY29tbW9uLlVTRVJfQUdFTlR9CiAgICAgcGF5bG9hZCA9IE5vbmUKICAgICBpZiBkYXRhIGlzIG5vdCBOb25lOgogICAgICAgICBwYXlsb2FkID0ganNvbi5kdW1wcyhkYXRhLCBlbnN1cmVfYXNjaWk9RmFsc2UpLmVuY29kZSgidXRmLTgiKQogICAgICAgICBoZWFkZXJzWyJDb250ZW50LVR5cGUiXSA9ICJhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04IgotICAgICAgICBtZXRob2QgPSBtZXRob2QgaWYgbWV0aG9kICE9ICJHRVQiIGVsc2UgIlBVVCIKKyAgICAgICAgaWYgbWV0aG9kID09ICJHRVQiOgorICAgICAgICAgICAgbWV0aG9kID0gIlBVVCIKICAgICByZXF1ZXN0ID0gdXJsbGliLnJlcXVlc3QuUmVxdWVzdCh1cmwsIGRhdGE9cGF5bG9hZCwgbWV0aG9kPW1ldGhvZCwgaGVhZGVycz1oZWFkZXJzKQogICAgIHdpdGggdXJsbGliLnJlcXVlc3QudXJsb3BlbihyZXF1ZXN0LCB0aW1lb3V0PTYwKSBhcyByZXNwb25zZToKICAgICAgICAgcmV0dXJuIGpzb24ubG9hZHMocmVzcG9uc2UucmVhZCgpLmRlY29kZSgidXRmLTgiLCAicmVwbGFjZSIpKQo=
+          B64
+          base64 -d /tmp/bf5.b64 > /tmp/bf5.patch
+          git apply -v /tmp/bf5.patch || echo "already applied"
+          python -c "import newsroom.backfill_images as b; print('image-urls' in open('newsroom/backfill_images.py').read())"
+      - name: Write the six urls
+        run: |
+          mkdir -p _stage
+          sed 's/^ *//' > _stage/six-urls.txt <<'URLS'
+          https://sozanhnedy-bot.github.io/-/assets/news-images/gen-d401c1ef2d49f5a0eb55.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-phone.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-trump.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-gold.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/batch-20261230-redsea.jpg
+          https://sozanhnedy-bot.github.io/-/assets/news-images/gen-0513f0559eaa704696ba.jpg
+          URLS
+      - name: Shrink the six images
+        run: |
+          set -o pipefail
+          python -m newsroom.backfill_images --limit 100 --image-urls _stage/six-urls.txt 2>&1 | tee /tmp/backfill-log.txt | tail -60
+      - name: Keep the log
+        if: always()
+        run: |
+          mkdir -p _stage
+          tail -200 /tmp/backfill-log.txt > _stage/backfill-log.txt || true
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name 'newsroom-bot'
+          git config user.email 'newsroom-bot@users.noreply.github.com'
+          git add -A
+          git commit -m "newsroom: صور الستة على الرئيسية 800px WebP" || echo "nothing to commit"
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo 'push failed'; exit 1
