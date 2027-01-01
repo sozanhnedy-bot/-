@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:33:59Z",
+  "updated_at": "2027-01-01T21:34:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21205,7 +21205,9 @@
         "title": "حصيلة الانهيارات الثلجية في كشمير ترتفع إلى 72 قتيلًا وعشرة مفقودين",
         "word_count": 251
       },
-      "attempts": {},
+      "attempts": {
+        "illustrator": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-01T18:17:37Z",
       "events": [
@@ -21298,16 +21300,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:34:01Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (12 دقيقة)",
-      "next_attempt_at": "2027-01-01T21:32:46Z",
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
+      "next_attempt_at": "2027-01-01T21:34:31Z",
       "publication": null,
       "request_id": "NR-20270101-0036",
-      "stage": "publisher",
-      "started_at": "2027-01-01T21:33:59Z",
-      "state": "running",
+      "stage": "illustrator",
+      "started_at": "2027-01-01T21:34:01Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21332,8 +21340,17 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T21:33:59Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T21:34:01Z",
+      "written_by": "agent",
+      "cover_rounds": 1,
+      "gates": {
+        "other": 1
+      },
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
+        "count": 1
+      }
     },
     {
       "age_hours": 4.01,
@@ -21850,13 +21867,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:49:56Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0031 (المرحلة publisher).",
-      "request_id": "NR-20270101-0031"
-    },
     {
       "at": "2027-01-01T18:50:01Z",
       "robot": "publisher",
@@ -23135,6 +23145,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0036 (المرحلة publisher).",
+      "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:34:01Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0036 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0036"
     }
   ]
