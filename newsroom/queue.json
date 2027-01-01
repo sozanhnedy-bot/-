@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:06:57Z",
+  "updated_at": "2027-01-01T23:09:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22548,6 +22548,14 @@
         "word_count": 268
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T23:06:13Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.33
+      },
       "category": "صراع",
       "claim": null,
       "cover_rounds": 0,
@@ -22705,21 +22713,33 @@
         },
         {
           "at": "2027-01-01T22:45:12Z",
+          "reason_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة. (متوقّف: إعادة بعد 30 دقيقة)",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة. (متوقّف: إعادة بعد 30 دقيقة)"
+          "state": "blocked"
         },
         {
           "at": "2027-01-01T22:58:20Z",
+          "reason_ar": "غلاف 0043 اتنزّل في assets/news-images/NR-20270101-0043.png واتربط بالبند ورجع للنشر بقرار المالك.",
           "robot": "agent",
-          "state": "queued",
-          "reason_ar": "غلاف 0043 اتنزّل في assets/news-images/NR-20270101-0043.png واتربط بالبند ورجع للنشر بقرار المالك."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T23:06:10Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-01T23:09:18Z",
+          "reason_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور.",
+          "robot": "publisher",
+          "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T23:09:18Z",
+          "reason_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور. (متوقّف: إعادة بعد 30 دقيقة)",
+          "robot": "publisher",
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -22779,30 +22799,46 @@
       "gates": {},
       "handoff_at": "2027-01-01T22:18:57Z",
       "image": {
-        "path": "assets/news-images/NR-20270101-0043.png",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
-        "rights": "ai_generated",
+        "alt": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
+        "bytes": 1120593,
         "caption": "صورة تعبيرية — تصميم غرفة الأخبار",
         "credit": "صورة تعبيرية — تصميم غرفة الأخبار",
-        "alt": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
-        "generated_at": "2027-01-01T22:58:20Z",
-        "bytes": 1120593,
-        "width": 1672,
-        "height": 926,
         "gate": {
+          "checked_at": "2027-01-01T23:06:12Z",
+          "checks": {
+            "local_fallback": true
+          },
           "ok": true,
-          "reason_ar": "غلاف مولّد معتمد من المشغّل"
+          "reason_ar": "local-fallback — مقبولة بالتصميم",
+          "script": "scripts/media_gate2.py",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png"
         },
-        "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية."
+        "generated_at": "2027-01-01T22:58:20Z",
+        "height": 926,
+        "path": "assets/news-images/NR-20270101-0043.png",
+        "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية.",
+        "rights": "ai_generated",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
+        "width": 1672
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
-      "publication": null,
+      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور.",
+      "next_attempt_at": "2027-01-01T23:39:18Z",
+      "publication": {
+        "age_hours": 4.74,
+        "id": "6179670528966397397",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
+        "image_verified": false,
+        "labels": [
+          "عرب"
+        ],
+        "published_at": "2027-01-02T01:06:13+02:00",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html"
+      },
       "rejection": null,
       "request_id": "NR-20270101-0043",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:06:10Z",
-      "state": "running",
+      "started_at": "2027-01-01T23:06:12Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22827,7 +22863,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T23:06:10Z",
+      "updated_at": "2027-01-01T23:09:18Z",
       "written_by": "agent"
     },
     {
@@ -23739,12 +23775,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:01Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -24986,6 +25016,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T23:09:18Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0043 في 186 ثانية (كود 1).",
       "request_id": "NR-20270101-0043"
     }
   ]
