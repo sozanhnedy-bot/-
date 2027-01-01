@@ -1,15 +1,15 @@
-آخر نشر: 2027-01-01T15:57+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html
-تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 30 من 56 خبر منشور
+آخر نشر: 2027-01-01T17:10+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/2042.html
+تحتاج مراجعة: 7 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
+صور من إنتاجنا: 30 من 57 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T14:57:12Z
+آخر تحديث: 2027-01-01T15:11:20Z
 
-queued: 0 · running: 0 · blocked: 7 · done: 55 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
+queued: 0 · running: 0 · blocked: 6 · done: 56 · failed: 1 · dropped_insufficient_sources: 45 · needs_review: 0
 اترمى لنقص مصادر: 45
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 110 · منشورة: 56
+إجمالي الشغلانات: 110 · منشورة: 57
 
 ## الشغلانات
 
@@ -34,7 +34,7 @@ queued: 0 · running: 0 · blocked: 7 · done: 55 · failed: 1 · dropped_insuff
 | NR-20270101-0016 | done | done | — | «ميتا» تدفع 150 مليون دولار لتكساس لتسوية قضية «كامبريدج أناليتيكا» | https://ain-alkhabar-news.blogspot.com/2027/01/150.html | — | — |
 | NR-20270101-0017 | done | done | — | ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلوّح بضربات جديدة | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html | — | — |
 | NR-20270101-0018 | dropped_insufficient_sources | done | — | بالصور: كيف استقبل العالم سنة 2027؟ | — | — | قرار تحريري: احتفالات رأس السنة في العالم — مش خبر مهم (مفيش قرار/أمن/ |
-| NR-20270101-0019 | blocked | publisher | — | الصين تتوعّد بإجراءات مضادة بعد حظر واشنطن سياراتها حتى 2042 | — | — | — |
+| NR-20270101-0019 | done | done | — | الصين تتوعّد بإجراءات مضادة بعد حظر واشنطن سياراتها حتى 2042 | https://ain-alkhabar-news.blogspot.com/2027/01/2042.html | — | — |
 | NR-20270101-0020 | dropped_insufficient_sources | done | دينا الشربيني (#9) | دينا الشربيني | — | — | قرار تحريري: خبر فني/مشاهير — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة). |
 | NR-20270101-0021 | closed_quality_gate | done | — | سقوط عشرة قتلى في غارات ونيران إسرائيلية متفرقة بقطاع غزة | — | — | أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين  |
 | NR-20270101-0022 | done | done | — | استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html | — | — |
@@ -53,4 +53,4 @@ queued: 0 · running: 0 · blocked: 7 · done: 55 · failed: 1 · dropped_insuff
 - NR-20270101-0027 blocked: بدون سبب مكتوب
 - NR-20270101-0028 blocked: بدون سبب مكتوب
 - NR-20270101-0029 blocked: بدون سبب مكتوب
-- 26 خبر منشور بغير صورة من إنتاجنا.
+- 27 خبر منشور بغير صورة من إنتاجنا.
