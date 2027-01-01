@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:14:14Z",
+  "updated_at": "2027-01-01T22:14:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22686,7 +22686,9 @@
           "United States Congress"
         ]
       },
-      "attempts": {},
+      "attempts": {
+        "illustrator": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-01T21:46:57Z",
       "events": [
@@ -22707,15 +22709,21 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:14:16Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
+      "next_attempt_at": "2027-01-01T22:14:46Z",
       "publication": null,
       "request_id": "NR-20270101-0044",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "illustrator",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -22746,9 +22754,18 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:14:14Z",
+      "updated_at": "2027-01-01T22:14:16Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:14:14Z"
+      "started_at": "2027-01-01T22:14:16Z",
+      "cover_rounds": 1,
+      "gates": {
+        "other": 1
+      },
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
+        "count": 1
+      }
     },
     {
       "age_hours": 5.96,
@@ -22880,13 +22897,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:37:37Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الجزيرة نت 34%",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:37:40Z",
       "robot": "writer",
@@ -24167,6 +24177,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0044 (المرحلة publisher).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:14:16Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
     }
   ]
