@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T01:14:49Z",
+  "generated_at": "2027-01-01T01:16:22Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0026 blocked: بدون سبب مكتوب · NR-20270101-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 14 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:50:22Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20261231-0026 blocked: بدون سبب مكتوب · NR-20270101-0001 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 14 خبر منشور بغير صورة من إنتاجنا. · جولة فاشلة 2027-01-01T00:37:05Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:43:50Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR' · جولة فاشلة 2027-01-01T00:50:22Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: AttributeError: module 'newsroom.common' has no attribute 'STAGE_RADAR'",
   "last_publication": {
     "published_at": "2027-01-01T02:55:09+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html",
@@ -13,9 +13,9 @@
   "stopped_for_image": [],
   "dropped_insufficient_sources": 36,
   "counts": {
-    "queued": 1,
+    "queued": 0,
     "running": 0,
-    "blocked": 3,
+    "blocked": 4,
     "done": 43,
     "failed": 1,
     "dropped_insufficient_sources": 36,
@@ -1433,14 +1433,14 @@
     },
     {
       "request_id": "NR-20270101-0001",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     },
     {
       "request_id": "NR-20270101-0002",

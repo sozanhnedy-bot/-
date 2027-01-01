@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-01T02:55+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html
-تحتاج مراجعة: 4 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0
+تحتاج مراجعة: 5 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
 صور من إنتاجنا: 30 من 44 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T01:14:49Z
+آخر تحديث: 2027-01-01T01:16:22Z
 
-queued: 1 · running: 0 · blocked: 3 · done: 43 · failed: 1 · dropped_insufficient_sources: 36 · needs_review: 0
+queued: 0 · running: 0 · blocked: 4 · done: 43 · failed: 1 · dropped_insufficient_sources: 36 · needs_review: 0
 اترمى لنقص مصادر: 36
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 84 · منشورة: 44
@@ -42,7 +42,7 @@ queued: 1 · running: 0 · blocked: 3 · done: 43 · failed: 1 · dropped_insuff
 | NR-20261231-0024 | dropped_insufficient_sources | done | مايا دياب (#7) | مايا دياب | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محا |
 | NR-20261231-0025 | done | done | — | دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط م | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html | — | — |
 | NR-20261231-0026 | blocked | publisher | اقرارات الضريبة العقارية (#3) | المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إ | — | — | — |
-| NR-20270101-0001 | queued | writer | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. |
+| NR-20270101-0001 | blocked | writer | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0002 | blocked | writer | — | واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0003 | blocked | writer | — | أمير قطر والرئيس الأمريكي يبحثان جهود خفض التصعيد وتجنب اتساع الصراع ب | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
@@ -50,6 +50,7 @@ queued: 1 · running: 0 · blocked: 3 · done: 43 · failed: 1 · dropped_insuff
 
 - NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده 
 - NR-20261231-0026 blocked: بدون سبب مكتوب
+- NR-20270101-0001 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0002 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0003 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - 14 خبر منشور بغير صورة من إنتاجنا.
