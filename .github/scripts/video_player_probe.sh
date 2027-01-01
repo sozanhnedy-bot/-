@@ -77,8 +77,49 @@ if [ "$playing" -eq 1 ]; then
 fi
 
 if [ "$handed" -eq 1 ]; then
-  note "result: YouTube refused the in-app player, so the video opened in a browser tab"
-  exit 0
+  # A fresh emulator's Chrome opens on its first-run screens, so the tab is walked past them and
+  # then watched: the proof is the video itself on screen, not the fact that a tab was asked for.
+  playing_in_tab=0
+  for attempt in $(seq 1 24); do
+    sleep 5
+    adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+    tap_label() {
+      local label="$1"
+      local nums
+      nums=$(grep -o "text=\"$1\"[^>]*" /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+      if [ -z "$nums" ]; then return 1; fi
+      set -- $nums
+      adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) || true
+      note "tapped «$label» on attempt $attempt"
+      return 0
+    }
+    for label in "Use without an account" "No thanks" "Accept all" "Got it" "ليس الآن"; do
+      tap_label "$label" && { sleep 4; break; }
+    done
+    if grep -qE 'text="[0-9]+:[0-9][0-9]' /tmp/ui.xml; then playing_in_tab=1; note "a player clock is on screen"; break; fi
+    if grep -qiE 'text="[^"]*(watch|Share|youtube\.com)[^"]*"' /tmp/ui.xml; then note "the video page is up on attempt $attempt"; fi
+    PLAY=$(grep -o 'content-desc="[^"]*[Pp]lay[^"]*"[^>]*' /tmp/ui.xml | grep -o 'bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' | head -1 | grep -oE '[0-9]+' | tr '\n' ' ')
+    if [ -n "$PLAY" ]; then
+      set -- $PLAY
+      adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )) || true
+      note "tapped the player's play control on attempt $attempt"
+      sleep 6
+      adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+      adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+      if grep -qE 'text="[0-9]+:[0-9][0-9]' /tmp/ui.xml; then playing_in_tab=1; note "a player clock is on screen"; break; fi
+    fi
+  done
+  adb exec-out screencap -p > "$SHOT"
+  note "screenshot: $(wc -c < "$SHOT") bytes"
+  grep -o 'text="[^"]*"' /tmp/ui.xml 2>/dev/null | sort -u | head -25 | tee -a "$REPORT"
+  note "video playing in the tab: $playing_in_tab"
+  if [ "$playing_in_tab" -eq 1 ]; then
+    note "result: the video plays in a browser tab over the app"
+    exit 0
+  fi
+  note "::error::the tab opened but the video was not seen playing in it"
+  exit 1
 fi
 
 note "::error::the video neither played in the app nor opened in a browser tab"
