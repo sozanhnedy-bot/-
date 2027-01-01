@@ -20032,13 +20032,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:45:48Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0025 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0025"
-    },
-    {
       "at": "2027-01-01T12:45:49Z",
       "robot": "editor",
       "status": "step_start",
@@ -21323,6 +21316,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة · [main d84056d] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 2 insertions(+), 2 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-01T16:10:17Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
