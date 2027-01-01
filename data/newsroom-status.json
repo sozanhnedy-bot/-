@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T01:56:22Z",
+  "generated_at": "2027-01-01T02:08:37Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0002 blocked: بدون سبب مكتوب · NR-20270101-0003 blocked: بدون سبب مكتوب · NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 15 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0003 blocked: بدون سبب مكتوب · NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0009 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270101-0010 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 16 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T03:56:10+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html",
-    "request_id": "NR-20261231-0026",
-    "title": "المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إلى 30% للسكني"
+    "published_at": "2027-01-01T03:56:48+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html",
+    "request_id": "NR-20270101-0002",
+    "title": "واشنطن ترفع رسوم السيارات الكندية من 25% إلى 35%… والزيادة تطال المكونات غير الأميركية"
   },
   "images_ours": 30,
-  "published_total": 45,
+  "published_total": 46,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 41,
   "counts": {
     "queued": 0,
     "running": 0,
-    "blocked": 3,
-    "done": 44,
+    "blocked": 4,
+    "done": 45,
     "failed": 1,
     "dropped_insufficient_sources": 41,
     "needs_review": 0
@@ -1444,11 +1444,11 @@
     },
     {
       "request_id": "NR-20270101-0002",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "واشنطن ترفع رسوم السيارات الكندية من 25% إلى 35%… والزيادة تطال المكونات غير الأميركية",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1527,6 +1527,28 @@
       "state": "blocked",
       "stage": "writer",
       "title": "باكستان: مقتل 45 مسلحاً و23 جندياً في اشتباكين منفصلين",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20270101-0009",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "هيئة بريطانية: ناقلة أبلغت عن انفجار قبالة صحار بسلطنة عمان",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+    },
+    {
+      "request_id": "NR-20270101-0010",
+      "state": "blocked",
+      "stage": "writer",
+      "title": "الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013",
       "trend": null,
       "url": null,
       "image_ours": false,
