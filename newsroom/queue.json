@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:49:14Z",
+  "updated_at": "2027-01-01T22:49:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23263,6 +23263,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:49:16Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-01T22:49:16Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "fact_sheet": {
@@ -23354,9 +23366,9 @@
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0045",
-      "stage": "editor",
-      "started_at": "2027-01-01T22:49:14Z",
-      "state": "running",
+      "stage": "publisher",
+      "started_at": "2027-01-01T22:49:15Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23381,8 +23393,10 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:49:14Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T22:49:16Z",
+      "written_by": "agent",
+      "handoff_at": "2027-01-01T22:49:16Z",
+      "claim": null
     },
     {
       "age_hours": 1.62,
@@ -23672,12 +23686,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:29:58Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نادي الفيحاء"
-    },
     {
       "at": "2027-01-01T22:29:58Z",
       "robot": "radar",
@@ -24913,6 +24921,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270101-0045 (المرحلة editor).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T22:49:16Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): دبرته، توقيفات، وعصابات، سورية، تخريبية، محكما",
       "request_id": "NR-20270101-0045"
     }
   ]
