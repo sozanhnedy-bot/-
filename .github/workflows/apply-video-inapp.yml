@@ -45,8 +45,10 @@ jobs:
           ref: skills-auto
 
       - name: Patch the videos to play inside the app
-        run: python3 scripts/patch_video_inapp.py
-
+        run: |
+          set -uo pipefail
+          python3 scripts/patch_video_inapp.py
+          python3 scripts/patch_video_player_ua.py || true
       - name: Commit the patch
         run: |
           set -euo pipefail
@@ -150,9 +152,7 @@ jobs:
           emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none -camera-front none
           script: bash .github/scripts/video_player_probe.sh
         env:
-          # Temporarily a known-embeddable video, to tell "this channel video forbids embedding"
-          # apart from "the player cannot play anything". Put the input back afterwards.
-          VIDEO_ID_OVERRIDE: M7lc1UVf-VE
+          VIDEO_ID_OVERRIDE: ${{ github.event.inputs.video_id }}
 
       - name: Keep the shot and the report in the repo
         if: always()
