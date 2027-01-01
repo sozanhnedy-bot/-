@@ -24,6 +24,8 @@ import io
 import json
 import os
 import re
+import subprocess
+from pathlib import Path
 import sys
 import time
 import urllib.parse
@@ -861,8 +863,56 @@ def handler(queue: dict, item: dict | None) -> None:
                      ensure_ascii=False), flush=True)
 
 
+def snapshot_images(directory: Path | None = None) -> set[str]:
+    """أسماء الصور الموجودة قبل التشغيل — عشان نعرف إيه اللي اختفى."""
+    directory = directory or common.IMAGE_DIR
+    if not directory.is_dir():
+        return set()
+    return {entry.name for entry in directory.iterdir() if entry.is_file()}
+
+
+def restore_deleted_images(before: set[str], directory: Path | None = None,
+                           restore=None) -> list[str]:
+    """بيرجّع أي صورة كانت موجودة قبل التشغيل واختفت بعده.
+
+    قرار ٢ يناير: الرسّام بيمسح صور مش من إنتاجه (غلاف 0043 اتمسح بعد ١١ ثانية من
+    رفعه). القاعدة: التشغيل ما بيمسحش ملف مش هو اللي كتبه. اللي اتمسح بالغلط بيرجع
+    من git قبل الكوميت، فمافيش صورة حد بتضيع.
+    """
+    directory = directory or common.IMAGE_DIR
+    restore = restore or _git_restore
+    restored: list[str] = []
+    for name in sorted(before):
+        path = directory / name
+        if path.is_file():
+            continue
+        restore(path)
+        if path.is_file():
+            restored.append(name)
+    return restored
+
+
+def _git_restore(path: Path) -> None:
+    """يرجّع الملف من آخر كوميت. أي فشل بيتسجل ومش بيوقف التشغيل."""
+    try:
+        relative = path.relative_to(common.ROOT).as_posix()
+    except ValueError:
+        return
+    result = subprocess.run(["git", "-C", str(common.ROOT), "checkout", "--", relative],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"[illustrator] تعذر إرجاع {relative}: {result.stderr.strip()[:160]}", flush=True)
+
+
 def main() -> int:
-    return common.robot_main("illustrator", handler)
+    before = snapshot_images()
+    try:
+        return common.robot_main("illustrator", handler)
+    finally:
+        restored = restore_deleted_images(before)
+        if restored:
+            print(f"[illustrator] رجّعت {len(restored)} صورة مش من إنتاج التشغيل: "
+                  f"{restored[:5]}", flush=True)
 
 
 if __name__ == "__main__":
