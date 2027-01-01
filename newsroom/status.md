@@ -1,21 +1,20 @@
-آخر نشر: 2027-01-01T03:56+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html
+آخر نشر: 2027-01-01T05:59+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html
 تحتاج مراجعة: 6 شغلانة (blocked + failed + needs_review) · queued: 0 · running: 0
-صور من إنتاجنا: 30 من 46 خبر منشور
+صور من إنتاجنا: 30 من 47 خبر منشور
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-01T02:50:05Z
+آخر تحديث: 2027-01-01T04:00:59Z
 
-queued: 0 · running: 0 · blocked: 5 · done: 45 · failed: 1 · dropped_insufficient_sources: 42 · needs_review: 0
+queued: 0 · running: 0 · blocked: 5 · done: 46 · failed: 1 · dropped_insufficient_sources: 42 · needs_review: 0
 اترمى لنقص مصادر: 42
 محتاج مراجعة بشرية (رفض متكرر): 0
-إجمالي الشغلانات: 93 · منشورة: 46
+إجمالي الشغلانات: 94 · منشورة: 47
 
 ## الشغلانات
 
 | الكود | الحالة | المرحلة | الترند | العنوان | الرابط | بوابة الصورة | سبب التوقف |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| NR-20261231-0009 | dropped_insufficient_sources | done | تردد قناه ام بي سي مصر كوميدي (#3) | تردد قناه ام بي سي مصر كوميدي | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 122 كلمة وأقل من الحد 25 |
 | NR-20261231-0010 | dropped_insufficient_sources | done | صحيفة سبق الإلكترونية (#7) | صحيفة سبق الإلكترونية | — | — | أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «ا |
 | NR-20261231-0011 | done | done | — | إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html | — | — |
 | NR-20261231-0012 | done | done | — | تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج  | https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html | — | — |
@@ -35,7 +34,7 @@ queued: 0 · running: 0 · blocked: 5 · done: 45 · failed: 1 · dropped_insuff
 | NR-20261231-0026 | done | done | اقرارات الضريبة العقارية (#3) | المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إ | https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html | — | — |
 | NR-20270101-0001 | dropped_insufficient_sources | done | — | ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران | — | — | مكرر: نفس خبر «ترامب لم يحسم قراره بشأن ضرب إيران» اتنشر على المدونة ا |
 | NR-20270101-0002 | done | done | — | واشنطن ترفع رسوم السيارات الكندية من 25% إلى 35%… والزيادة تطال المكون | https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html | — | — |
-| NR-20270101-0003 | blocked | publisher | — | أمير قطر يبحث مع ترامب خفض التصعيد… ويشدّد على تجنيب شعوب المنطقة تداع | — | — | — |
+| NR-20270101-0003 | done | done | — | أمير قطر يبحث مع ترامب خفض التصعيد… ويشدّد على تجنيب شعوب المنطقة تداع | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_68.html | — | — |
 | NR-20270101-0004 | dropped_insufficient_sources | done | العد التنازلي (#9) | العد التنازلي | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 | NR-20270101-0005 | dropped_insufficient_sources | done | سعر الفراخ البيضاء اليوم (#1) | سعر الفراخ البيضاء اليوم | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 | NR-20270101-0006 | dropped_insufficient_sources | done | — | ترمب يحيي قانوناً مناهضاً للشيوعية لاستهداف المتعاطفين مع كوبا | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
@@ -45,12 +44,13 @@ queued: 0 · running: 0 · blocked: 5 · done: 45 · failed: 1 · dropped_insuff
 | NR-20270101-0010 | blocked | writer | — | الذهب يتجه لتسجيل أكبر خسارة سنوية منذ 2013 | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0011 | blocked | writer | — | ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270101-0012 | dropped_insufficient_sources | done | — | ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
+| NR-20270101-0013 | blocked | writer | شمخاني ايران (#4) | شمخاني ايران | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 
 ## محتاج مراجعة
 
-- NR-20270101-0003 blocked: بدون سبب مكتوب
 - NR-20270101-0008 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0009 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0010 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270101-0011 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
-- 16 خبر منشور بغير صورة من إنتاجنا.
+- NR-20270101-0013 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- 17 خبر منشور بغير صورة من إنتاجنا.
