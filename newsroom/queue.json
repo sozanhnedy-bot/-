@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:17Z",
+  "updated_at": "2027-01-01T22:16:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22808,6 +22808,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:16:19Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -22816,7 +22822,7 @@
       "publication": null,
       "request_id": "NR-20270101-0044",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -22847,9 +22853,9 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:14:16Z",
+      "updated_at": "2027-01-01T22:16:19Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:14:16Z",
+      "started_at": "2027-01-01T22:16:19Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -23014,13 +23020,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 21 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0041"
-    },
     {
       "at": "2027-01-01T21:39:36Z",
       "robot": "writer",
@@ -24302,6 +24301,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:16:19Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0044 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0044"
     }
   ]
 }
