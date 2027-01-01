@@ -4,6 +4,7 @@ name: Picker shot and a test build
 #   1. a picture of the chat sheet with the «صوت الرد» row and the voice list open;
 #   2. a test APK behind a plain link that opens on a phone with no sign-in, on a release,
 #      which is how every earlier build of this app was handed over.
+#   3. a picture in the chat with «تنزيل» under it, so a picture order ends in a picture.
 on:
   workflow_dispatch:
   push:
