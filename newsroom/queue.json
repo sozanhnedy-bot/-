@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:19:03Z",
+  "updated_at": "2027-01-01T22:19:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22548,12 +22548,12 @@
         "word_count": 268
       },
       "attempts": {
-        "illustrator": 1,
+        "illustrator": 2,
         "writer": 2
       },
       "category": "صراع",
       "claim": null,
-      "cover_rounds": 1,
+      "cover_rounds": 2,
       "created_at": "2027-01-01T21:46:45Z",
       "events": [
         {
@@ -22687,6 +22687,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:19:05Z",
+          "robot": "illustrator",
+          "state": "blocked",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "fact_sheet": {
@@ -22744,7 +22750,7 @@
         }
       },
       "gates": {
-        "other": 2,
+        "other": 3,
         "quotes": 1
       },
       "handoff_at": "2027-01-01T22:18:57Z",
@@ -22756,14 +22762,18 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2027-01-02T04:19:05Z",
       "publication": null,
-      "rejection": null,
+      "rejection": {
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
+        "count": 1
+      },
       "request_id": "NR-20270101-0043",
-      "stage": "publisher",
-      "started_at": "2027-01-01T22:19:03Z",
-      "state": "running",
+      "stage": "illustrator",
+      "started_at": "2027-01-01T22:19:05Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22788,7 +22798,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:19:03Z",
+      "updated_at": "2027-01-01T22:19:05Z",
       "written_by": "agent"
     },
     {
@@ -23126,13 +23136,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:41:29Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 128 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0036"
-    },
     {
       "at": "2027-01-01T21:41:29Z",
       "robot": "writer",
@@ -24413,6 +24416,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:19:05Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0043"
     }
   ]
