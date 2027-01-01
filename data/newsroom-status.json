@@ -1,45 +1,27 @@
 {
-  "generated_at": "2027-01-01T10:29:15Z",
+  "generated_at": "2027-01-01T10:52:23Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 22 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 23 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T11:48:56+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/46-2026.html",
-    "request_id": "NR-20270101-0014",
-    "title": "شي جين بينغ يتوقع نمو الاقتصاد الصيني 4.6% في 2026… قرب الحد الأدنى للمستهدف"
+    "published_at": "2027-01-01T12:51:51+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html",
+    "request_id": "NR-20270101-0015",
+    "title": "مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق في القضارف السودانية"
   },
   "images_ours": 30,
-  "published_total": 52,
+  "published_total": 53,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 44,
+  "dropped_insufficient_sources": 45,
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 3,
-    "done": 51,
+    "blocked": 2,
+    "done": 52,
     "failed": 1,
-    "dropped_insufficient_sources": 44,
+    "dropped_insufficient_sources": 45,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261226-0003",
-      "state": "done",
-      "stage": "done",
-      "title": "انطلاق عرض مسلسل هاري بوتر الجديد وسط ردود فعل متباينة",
-      "trend": {
-        "title": "مسلسل هاري بوتر الجديد",
-        "rank": 5,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-26T21:00:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_601.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261226-0004",
       "state": "done",
@@ -1586,11 +1568,11 @@
     },
     {
       "request_id": "NR-20270101-0015",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "مقتل مصور الجزيرة الطيب حسن في هجوم مسيّرات على فندق في القضارف السودانية",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_3521.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1641,8 +1623,8 @@
     },
     {
       "request_id": "NR-20270101-0020",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "دينا الشربيني",
       "trend": {
         "appeared_at": "2027-01-01T08:20:00Z",
@@ -1655,7 +1637,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
+      "last_error_ar": "قرار تحريري: خبر فني/مشاهير — مش خبر مهم (مفيش قرار/أمن/اقتصاد/كارثة)."
     },
     {
       "request_id": "NR-20270101-0021",
@@ -1667,6 +1649,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «غارتين ضد إرهابيين»، فرجع للكاتب."
+    },
+    {
+      "request_id": "NR-20270101-0022",
+      "state": "queued",
+      "stage": "writer",
+      "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 40%) بعد 3 جولات تصحيح: «وأوضح مسؤول في حزب الليكود أن الهدف يتمثل في منع حزب شاس من الانضمام للائتلاف، م». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
