@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:49:36Z",
+  "updated_at": "2027-01-01T23:49:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23061,6 +23061,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-01T23:49:39Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23163,8 +23169,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0044",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:06:57Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T23:49:39Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23195,7 +23201,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T23:06:57Z",
+      "updated_at": "2027-01-01T23:49:39Z",
       "written_by": "agent"
     },
     {
@@ -23995,12 +24001,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:21Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:30:21Z",
       "robot": "radar",
@@ -25267,6 +25267,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0043 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T23:49:39Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0044 (المرحلة publisher).",
+      "request_id": "NR-20270101-0044"
     }
   ]
 }
