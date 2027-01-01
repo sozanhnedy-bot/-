@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:50:15Z",
+  "updated_at": "2027-01-01T18:50:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20954,6 +20954,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-01T18:50:17Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20962,7 +20968,7 @@
       "publication": null,
       "request_id": "NR-20270101-0037",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -20993,17 +20999,12 @@
         ],
         "title": "السعودية تحدد احتياجاتها التمويلية بـ67.5 مليار دولار في 2027"
       },
-      "updated_at": "2027-01-01T18:17:45Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T18:50:17Z",
+      "written_by": "agent",
+      "started_at": "2027-01-01T18:50:17Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:37:53Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 47 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
     {
       "at": "2027-01-01T16:37:56Z",
       "robot": "coordinator",
@@ -22253,6 +22254,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0034 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T18:50:17Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0037 (المرحلة publisher).",
+      "request_id": "NR-20270101-0037"
     }
   ]
 }
