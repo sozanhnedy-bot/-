@@ -1,38 +1,46 @@
 == the call's voice and its guards ==
-date: 2027-01-01T08:28:08Z
-apk: 57269804 bytes
+date: 2027-01-01T08:37:08Z
+probe started: 2027-01-01T08:37:08Z on x86_64
+apk: 57269792 bytes
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 6366
-WaitTime: 6456
+TotalTime: 6368
+WaitTime: 6405
 Complete
-the spoken wav: seen on attempt 5
-/sdcard/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav: 1 file pulled, 0 skipped. 54.5 MB/s (178604 bytes in 0.003s)
+::error::the spoken wav never appeared (harness voice: saved)
+adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav': No such file or directory
+::error::could not pull the wav
 wav: 178604 bytes
 the guard sequence: seen on attempt 1
-01-01 08:28:30.000  3652  3652 I WorldNewsEditor: harness voice: مرحبا، هذا اختبار لصوت المكالمة.
-01-01 08:28:30.000  3652  3652 I WorldNewsEditor: voice call: speaking chars=32 voice=Charon
-01-01 08:28:33.595  3652  3652 I WorldNewsEditor: voice call: spoken by gemini voice=Charon file=/data/user/0/com.worldnews.newsapp/cache/gemini-voice-1798792113479.wav
-01-01 08:28:37.505  3652  3652 I WorldNewsEditor: voice call: spoken by gemini ms=7505
-01-01 08:28:50.035  3652  3652 I WorldNewsEditor: harness voice: saved /storage/emulated/0/Android/data/com.worldnews.newsapp/files/voice-call-proof.wav bytes=178604 source=gemini-voice-1798792113479.wav
-01-01 08:28:56.132  3652  5141 I WorldNewsEditor: guard test: start
-01-01 08:28:56.133  3652  5141 I WorldNewsEditor: voice call: ignored while speaking chars=27
-01-01 08:28:56.133  3652  5141 I WorldNewsEditor: guard test: one=no-order
-01-01 08:28:56.134  3652  5141 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
-01-01 08:28:56.135  3652  5141 I WorldNewsEditor: voice call: heard its own voice 2 of 2, ignored
-01-01 08:28:56.155  3652  5141 I WorldNewsEditor: voice call: ended — المكالمة قفلت نفسها: كانت بترد على صوتها.
-01-01 08:28:56.156  3652  5141 I WorldNewsEditor: guard test: two=call-closed
-01-01 08:28:56.156  3652  5141 I WorldNewsEditor: voice call: asked to confirm chars=27
-01-01 08:28:56.156  3652  5141 I WorldNewsEditor: voice call: quiet harness, line not spoken
-01-01 08:28:56.156  3652  5141 I WorldNewsEditor: guard test: three=ASKED
-01-01 08:28:56.158  3652  5141 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
-01-01 08:28:56.158  3652  5141 I WorldNewsEditor: guard test: four=STILL-PENDING call=true
-01-01 08:28:56.158  3652  5141 I WorldNewsEditor: guard test: done
-ok: the call spoke through Gemini in Charon
+01-01 08:37:27.823  2558  2558 I WorldNewsEditor: harness voice: مرحبا، هذا اختبار لصوت المكالمة.
+01-01 08:37:27.831  2558  2558 I WorldNewsEditor: voice call: speaking chars=32 voice=Charon
+01-01 08:37:28.562  2558  4133 I WorldNewsEditor: voice call: gemini tts failed - IllegalStateException: TTS HTTP 429: {
+01-01 08:37:28.564  2558  2558 I WorldNewsEditor: voice call: spoken by nobody gemini=IllegalStateException
+01-01 08:37:28.564  2558  2558 I WorldNewsEditor: voice call: spoken by nobody ms=733
+01-01 08:37:47.833  2558  2558 I WorldNewsEditor: harness voice: no wav in the cache
+01-01 08:40:52.417  2558  5841 I WorldNewsEditor: guard test: start
+01-01 08:40:52.417  2558  5841 I WorldNewsEditor: voice order: chars=27 call=true text=اكتب سكريبت عن البحر الأحمر
+01-01 08:40:52.417  2558  5841 I WorldNewsEditor: voice call: ignored while speaking chars=27
+01-01 08:40:52.417  2558  5841 I WorldNewsEditor: guard test: one=no-order
+01-01 08:40:52.418  2558  5841 I WorldNewsEditor: voice order: chars=40 call=true text=دي جملة قالها التطبيق والميك ممكن يلقطها
+01-01 08:40:52.420  2558  5841 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
+01-01 08:40:52.420  2558  5841 I WorldNewsEditor: voice order: chars=40 call=true text=دي جملة قالها التطبيق والميك ممكن يلقطها
+01-01 08:40:52.421  2558  5841 I WorldNewsEditor: voice call: heard its own voice 2 of 2, ignored
+01-01 08:40:52.427  2558  5841 I WorldNewsEditor: voice call: ended — المكالمة قفلت نفسها: كانت بترد على صوتها.
+01-01 08:40:52.427  2558  5841 I WorldNewsEditor: guard test: two=call-closed
+01-01 08:40:52.427  2558  5841 I WorldNewsEditor: voice order: chars=27 call=true text=اكتب سكريبت عن البحر الأحمر
+01-01 08:40:52.428  2558  5841 I WorldNewsEditor: voice call: asked to confirm chars=27
+01-01 08:40:52.428  2558  5841 I WorldNewsEditor: voice call: quiet harness, line not spoken
+01-01 08:40:52.428  2558  5841 I WorldNewsEditor: guard test: three=ASKED
+01-01 08:40:52.428  2558  5841 I WorldNewsEditor: voice order: chars=2 call=true text=لأ
+01-01 08:40:52.429  2558  5841 I WorldNewsEditor: voice call: heard its own voice 1 of 2, ignored
+01-01 08:40:52.429  2558  5841 I WorldNewsEditor: guard test: four=STILL-PENDING call=true
+01-01 08:40:52.429  2558  5841 I WorldNewsEditor: guard test: done
+::error::missing: the call spoke through Gemini in Charon
 ok: nothing is heard while the app speaks
 ok: its own sentence is dropped
 ok: two of its own sentences end the call
