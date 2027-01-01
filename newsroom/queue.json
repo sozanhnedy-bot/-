@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:11:15Z",
+  "updated_at": "2027-01-01T08:34:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16745,6 +16745,12 @@
           "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T08:34:22Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "gates": {
@@ -16761,8 +16767,8 @@
       },
       "request_id": "NR-20270101-0011",
       "stage": "publisher",
-      "started_at": "2027-01-01T07:33:39Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T08:34:22Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -16799,7 +16805,7 @@
         ],
         "title": "ترامب يعين زيلدين قائما بأعمال سفير أميركا بالأمم المتحدة"
       },
-      "updated_at": "2027-01-01T07:33:39Z",
+      "updated_at": "2027-01-01T08:34:22Z",
       "written_by": "agent"
     },
     {
@@ -17247,12 +17253,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T02:45:36Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-01T02:45:39Z",
       "robot": "coordinator",
@@ -18498,6 +18498,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T08:34:22Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0011 (المرحلة publisher).",
+      "request_id": "NR-20270101-0011"
     }
   ]
 }
