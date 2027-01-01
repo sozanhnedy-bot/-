@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T08:35:08Z",
+  "generated_at": "2027-01-01T08:37:02Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 21 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0014 blocked: بدون سبب مكتوب · NR-20270101-0015 blocked: بدون سبب مكتوب · NR-20270101-0016 blocked: بدون سبب مكتوب · NR-20270101-0017 blocked: بدون سبب مكتوب · 21 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
     "published_at": "2027-01-01T10:34:26+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_245.html",
@@ -1631,13 +1631,13 @@
     {
       "request_id": "NR-20270101-0017",
       "state": "blocked",
-      "stage": "writer",
-      "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلمّح لاحتمال ضربات جديدة",
+      "stage": "publisher",
+      "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلوّح بضربات جديدة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0018",
@@ -1648,7 +1648,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار جملة تجمع نحو 100 1000 شخص) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة."
+      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 89%) بعد 3 جولات تصحيح: «وكتب قائد الجيش الأوكراني ميخايلو دراباتي على مواقع التواصل الاجتماعي «في ليلة ر». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
