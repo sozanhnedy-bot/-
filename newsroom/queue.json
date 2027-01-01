@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T17:30:05Z",
+  "updated_at": "2027-01-01T17:41:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20289,127 +20289,67 @@
       },
       "updated_at": "2027-01-01T17:19:55Z",
       "written_by": "agent"
+    },
+    {
+      "age_hours": 0.69,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "تقنية",
+      "created_at": "2027-01-01T17:41:31Z",
+      "events": [
+        {
+          "at": "2027-01-01T17:41:31Z",
+          "reason_ar": "الرادار طلب خبرًا من ترند «الهجوم السيبراني» (ترتيب 5 في google_trends_eg، ظهر 2027-01-01T17:00:00Z) من 2 مصادر.",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T18:26:31Z",
+      "publication": null,
+      "request_id": "NR-20270101-0031",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-01T17:41:31Z",
+        "primary_source": "سكاي نيوز عربية",
+        "primary_url": "https://www.skynewsarabia.com/program/business_with_lubna/1914682-%D8%A3%D9%85%D9%88%D8%A7%D9%84%D9%86%D8%A7-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A2%D9%85%D9%86%D8%A9",
+        "published_at": "2027-01-01T17:00:00Z",
+        "single_source": false,
+        "source_mode": "trend",
+        "source_outlets": 3,
+        "sources": [
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2027-01-01T17:00:00Z",
+            "summary": "هل أموالنا في البنوك آمنة؟",
+            "url": "https://www.skynewsarabia.com/program/business_with_lubna/1914682-%D8%A3%D9%85%D9%88%D8%A7%D9%84%D9%86%D8%A7-%D8%A7%D9%84%D8%A8%D9%86%D9%88%D9%83-%D8%A2%D9%85%D9%86%D8%A9"
+          },
+          {
+            "name": "اليوم السابع",
+            "published_at": "2027-01-01T17:00:00Z",
+            "summary": "تهديدات القرصنة تربك بنوك أوروبا.. بنك هولندي يوقف فتح الحسابات الجديدة",
+            "url": "https://www.youm7.com/story/2026/12/31/%D8%AA%D9%87%D8%AF%D9%8A%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%B1%D8%B5%D9%86%D8%A9-%D8%AA%D8%B1%D8%A8%D9%83-%D8%A8%D9%86%D9%88%D9%83-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7-%D8%A8%D9%86%D9%83-%D9%87%D9%88%D9%84%D9%86%D8%AF%D9%8A-%D9%8A%D9%88%D9%82%D9%81-%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA/7675601"
+          }
+        ],
+        "title": "الهجوم السيبراني",
+        "trend": {
+          "appeared_at": "2027-01-01T17:00:00Z",
+          "geo": "EG",
+          "rank": 5,
+          "source": "google_trends_eg",
+          "title": "الهجوم السيبراني",
+          "traffic": "500+"
+        }
+      },
+      "updated_at": "2027-01-01T17:41:31Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «نادي الزمالك» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «مصر» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «بنيامين نتنياهو» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «هيفاء وهبي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سيموني إنزاغي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-01T13:21:40Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0027: الرادار طلب الخبر «إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:21:43Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
-    },
-    {
-      "at": "2027-01-01T13:21:45Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0027 (المرحلة writer).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:21:58Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 347)",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:05Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:19Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0027 في 32 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:20Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0027 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:25Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0027 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:28Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0027 (المرحلة editor).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:31Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "9 كلمة مش في القاموس ولا في المصادر (مسموحة): المتلاحقة، احتمالات، الخروقات، إجمالا، أنسبت، اجتماعات",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:31Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0027 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0027"
-    },
-    {
-      "at": "2027-01-01T13:22:34Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-01T13:22:38Z",
       "robot": "coordinator",
@@ -21585,6 +21525,115 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T17:41:24Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «al hilal saudi club» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «burnley vs sheffield united» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ahly» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «أشرف زكي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «سيد معوض» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ديربي كاونتي» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «محمد صلاح» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ترتيب الدوري السعودي» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «نادي ليفربول» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «هبة مجدي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «يلا قول» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «لايف» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «كورة مباريات اليوم مباشر» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «neom sc vs al-ahli saudi fc standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «robinio vaz» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «العشاء اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T17:41:31Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0031: الرادار طلب خبرًا من ترند «الهجوم السيبراني» (ترتيب 5 في google_trends_eg، ظهر 2027-01-01T17:00:00Z) من 2 مصادر.",
+      "request_id": "NR-20270101-0031"
     }
   ]
 }
