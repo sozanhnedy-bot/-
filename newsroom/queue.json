@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:44:55Z",
+  "updated_at": "2027-01-01T22:45:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23367,133 +23367,57 @@
         }
       },
       "updated_at": "2027-01-01T22:42:25Z"
+    },
+    {
+      "age_hours": 0.43,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "صراع",
+      "created_at": "2027-01-01T22:45:06Z",
+      "events": [
+        {
+          "at": "2027-01-01T22:45:06Z",
+          "reason_ar": "الرادار طلب الخبر «انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز» من 2 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-01T23:30:06Z",
+      "publication": null,
+      "request_id": "NR-20270101-0048",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-01T22:45:06Z",
+        "primary_source": "سكاي نيوز عربية",
+        "primary_url": "https://www.skynewsarabia.com/middle-east/1915152-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D9%88%D9%85%D8%B4%D9%87%D8%AF-%D9%88%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D8%BA%D8%AA%D9%8A%D8%A7%D9%84-%D9%82%D9%8A%D8%A7%D8%AF%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A-%D8%A8%D8%A7%D8%B1%D8%B2",
+        "published_at": "2027-01-01T22:19:20Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2027-01-01T22:19:20Z",
+            "summary": "أعلنت وكالات أنباء إيرانية سماع دوي انفجارات شرقي طهران وفي مدينة مشهد شمال شرقي إيران.",
+            "url": "https://www.skynewsarabia.com/middle-east/1915152-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D9%88%D9%85%D8%B4%D9%87%D8%AF-%D9%88%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D8%BA%D8%AA%D9%8A%D8%A7%D9%84-%D9%82%D9%8A%D8%A7%D8%AF%D9%8A-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A-%D8%A8%D8%A7%D8%B1%D8%B2"
+          },
+          {
+            "name": "عربي21",
+            "published_at": "2027-01-01T22:42:08Z",
+            "summary": "ضربت غارات جوية عنيفة مواقع في العاصمة الإيرانية طهران ومدينة مشهد شمال شرقي البلاد، معلنةً عودة المواجهة العسكرية المفتوحة إلى الواجهة مجددا.",
+            "url": "https://arabi21.com/story/1812620/%D8%B9%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%B9%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D9%81%D9%8A-%D8%B7%D9%87%D8%B1%D8%A7%D9%86-%D9%88%D9%85%D8%B4%D9%87%D8%AF"
+          }
+        ],
+        "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
+      },
+      "updated_at": "2027-01-01T22:45:06Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:14:08Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0043 (المرحلة editor).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:14:10Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "12 كلمة مش في القاموس ولا في المصادر (مسموحة): أعمدة، تزامنا، تحليق، ريفها، بالتحليق، تتوافر",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:14:10Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:14:14Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0044 (المرحلة publisher).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:14:16Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:14:19Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:14:21Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270101-0045 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:14:25Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T22:14:28Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T22:15:46Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0043 (المرحلة writer).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:15:55Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:04Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0043 في 16 ثانية (كود 0).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:07Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:11Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0043 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:14Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0043 (المرحلة editor).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:17Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "22 كلمة مش في القاموس ولا في المصادر (مسموحة): هائلا، ناتجا، بسقطة، الخروقات، الحواجز، جولات",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:17Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:16:19Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0044 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0044"
-    },
     {
       "at": "2027-01-01T22:16:23Z",
       "robot": "illustrator",
@@ -24619,6 +24543,115 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T22:44:58Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «انفصال ملك زاهر وشريف الليثي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين ام القرى» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «آبي أحمد علي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «dar e nijaat» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «الحسين عموتة» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نادي الفيحاء"
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-01T22:45:06Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0048: الرادار طلب الخبر «انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
