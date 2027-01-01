@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T16:25:00Z",
+  "updated_at": "2027-01-01T16:26:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20169,13 +20169,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:56:16Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0026"
-    },
-    {
       "at": "2027-01-01T12:56:19Z",
       "robot": "writer",
       "status": "similarity_repair",
@@ -21456,6 +21449,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T16:26:35Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
