@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:56:24Z",
+  "updated_at": "2027-01-01T01:56:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15762,6 +15762,14 @@
         "word_count": 249
       },
       "attempts": {},
+      "blog_check": {
+        "checked_at": "2027-01-01T01:56:48Z",
+        "matched": false,
+        "matched_url": null,
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.28
+      },
       "created_at": "2027-01-01T00:56:51Z",
       "events": [
         {
@@ -15801,26 +15809,37 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T01:56:16Z",
+          "at": "2027-01-01T01:56:47Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T01:56:18Z",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T01:56:48Z",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html",
           "robot": "publisher",
-          "state": "blocked"
+          "state": "done"
         }
       ],
+      "handoff_at": null,
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T02:56:18Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "cover_omitted": "title_card",
+        "id": "8585538844204406748",
+        "image_url": "",
+        "image_verified": true,
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2027-01-01T03:56:48+02:00",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/25-35.html"
+      },
       "request_id": "NR-20270101-0002",
-      "stage": "publisher",
-      "started_at": "2027-01-01T01:56:18Z",
-      "state": "blocked",
+      "stage": "done",
+      "started_at": "2027-01-01T01:56:47Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15845,7 +15864,7 @@
         ],
         "title": "واشنطن ترفع الرسوم الجمركية على المركبات وقطع غيار السيارات الواردة من كندا إلى 35%"
       },
-      "updated_at": "2027-01-01T01:56:18Z",
+      "updated_at": "2027-01-01T01:56:48Z",
       "written_by": "agent"
     },
     {
@@ -16285,6 +16304,37 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-01T00:56:44Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «التاريخ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-01T00:56:44Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «العد التنازلي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-01T00:56:44Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-01T00:56:44Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270101-0001: الرادار طلب الخبر «ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0001"
+    },
+    {
+      "at": "2027-01-01T00:56:48Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 2 بنود صالحة — الرادار بيضيف بند (2)."
+    },
     {
       "at": "2027-01-01T00:56:51Z",
       "robot": "radar",
@@ -17486,51 +17536,18 @@
       "request_id": "NR-20261231-0026"
     },
     {
-      "at": "2027-01-01T01:56:09Z",
+      "at": "2027-01-01T01:56:47Z",
       "robot": "publisher",
       "status": "cover_omitted",
       "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
-      "request_id": "NR-20261231-0026"
+      "request_id": "NR-20270101-0002"
     },
     {
-      "at": "2027-01-01T01:56:10Z",
+      "at": "2027-01-01T01:56:48Z",
       "robot": "publisher",
       "status": "done",
-      "reason_ar": "نشر NR-20261231-0026 على البلوجر.",
-      "request_id": "NR-20261231-0026"
-    },
-    {
-      "at": "2027-01-01T01:56:14Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20261231-0026 في 4 ثانية (كود 0).",
-      "request_id": "NR-20261231-0026"
-    },
-    {
-      "at": "2027-01-01T01:56:16Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0002 (المرحلة publisher).",
+      "reason_ar": "نشر NR-20270101-0002 على البلوجر.",
       "request_id": "NR-20270101-0002"
-    },
-    {
-      "at": "2027-01-01T01:56:20Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0002 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0002"
-    },
-    {
-      "at": "2027-01-01T01:56:24Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 53 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
-      "at": "2027-01-01T01:56:27Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
