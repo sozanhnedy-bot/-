@@ -25,6 +25,10 @@ note "apk: $(wc -c < "$APK") bytes"
 FEED_STATUS=$(curl -s -o /tmp/feed.xml -w "%{http_code}" "https://www.youtube.com/feeds/videos.xml?channel_id=$CHANNEL")
 note "channel feed: http $FEED_STATUS $(wc -c < /tmp/feed.xml) bytes"
 VIDEO_ID=$(grep -o '<yt:videoId>[^<]*' /tmp/feed.xml | head -1 | cut -d'>' -f2)
+if [ -n "${VIDEO_ID_OVERRIDE:-}" ]; then
+  VIDEO_ID="$VIDEO_ID_OVERRIDE"
+  note "video id fixed by the caller: $VIDEO_ID"
+fi
 note "newest video id from the feed: ${VIDEO_ID:-none}"
 if [ -z "${VIDEO_ID:-}" ]; then
   VIDEO_ID="${FALLBACK_VIDEO_ID:-}"
@@ -58,4 +62,20 @@ if grep -q "فيديو من القناة" /tmp/ui.xml; then note "player screen 
 
 if [ "$found" -ne 1 ]; then note "::error::the in-app player never finished loading"; exit 1; fi
 if [ "$(wc -c < "$SHOT")" -lt 15000 ]; then note "::error::the shot looks blank"; exit 1; fi
-note "result: the video opened inside the app and the page finished loading"
+
+# "page finished" only says a page loaded. YouTube's own error page loads too, so the picture and
+# the text on it decide: a refusal from YouTube is a failure, and only a running clock is a pass.
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+adb shell cat /sdcard/ui.xml > /tmp/ui.xml 2>/dev/null || true
+if grep -qiE "unavailable|Error code|Sign in to confirm|This video is not available" /tmp/ui.xml; then
+  note "::error::YouTube refused the video on the player screen"
+  grep -o 'text="[^"]*"' /tmp/ui.xml | grep -iE "unavailable|Error code|Sign in" | head -3 | tee -a "$REPORT"
+  exit 1
+fi
+if grep -qE 'text="[0-9]+:[0-9][0-9]' /tmp/ui.xml; then
+  note "player clock on screen: $(grep -oE 'text="[0-9]+:[0-9][0-9][^"]*"' /tmp/ui.xml | head -1)"
+else
+  note "::error::no player clock on screen, so nothing is playing"
+  exit 1
+fi
+note "result: the video plays inside the app"
