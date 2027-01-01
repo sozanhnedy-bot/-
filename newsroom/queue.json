@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:46:49Z",
+  "updated_at": "2027-01-01T02:46:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16571,13 +16571,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:44:48Z",
-      "robot": "coordinator",
-      "status": "not_important",
-      "reason_ar": "NR-20270101-0004 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
-      "request_id": "NR-20270101-0004"
-    },
-    {
       "at": "2027-01-01T01:44:52Z",
       "robot": "radar",
       "status": "step_start",
@@ -17807,6 +17800,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T02:46:53Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
