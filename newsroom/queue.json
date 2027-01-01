@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T09:48:51Z",
+  "updated_at": "2027-01-01T09:48:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17035,16 +17035,32 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T09:48:56Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/46-2026.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T09:34:16Z",
-      "publication": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "7311087253128893277",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/46-2026.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2027-01-01T11:48:56+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card"
+      },
       "request_id": "NR-20270101-0014",
-      "stage": "publisher",
-      "started_at": "2027-01-01T09:48:51Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-01T09:48:54Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17069,8 +17085,17 @@
         ],
         "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026"
       },
-      "updated_at": "2027-01-01T09:48:51Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-01T09:48:56Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-01T09:48:55Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.6,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     },
     {
       "article": {
@@ -17502,19 +17527,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:01:03Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T04:02:12Z",
-      "robot": "coordinator",
-      "status": "not_important",
-      "reason_ar": "NR-20270101-0013 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
-      "request_id": "NR-20270101-0013"
-    },
     {
       "at": "2027-01-01T04:02:16Z",
       "robot": "coordinator",
@@ -18752,6 +18764,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0014 (المرحلة publisher).",
+      "request_id": "NR-20270101-0014"
+    },
+    {
+      "at": "2027-01-01T09:48:54Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0014"
+    },
+    {
+      "at": "2027-01-01T09:48:56Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0014 على البلوجر.",
       "request_id": "NR-20270101-0014"
     }
   ]
