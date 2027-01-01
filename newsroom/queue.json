@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:14:25Z",
+  "updated_at": "2027-01-01T22:15:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22599,6 +22599,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "طول المقال 169 كلمة وأقل من 250، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:15:46Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -22614,7 +22620,7 @@
       "publication": null,
       "request_id": "NR-20270101-0043",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22639,9 +22645,9 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:14:10Z",
+      "updated_at": "2027-01-01T22:15:46Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:14:10Z",
+      "started_at": "2027-01-01T22:15:46Z",
       "cover_rounds": 1,
       "gates": {
         "other": 2
@@ -22921,13 +22927,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:37:59Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — الجزيرة نت 62%، سكاي نيوز عربية 30%",
-      "request_id": "NR-20270101-0036"
-    },
     {
       "at": "2027-01-01T21:38:04Z",
       "robot": "writer",
@@ -24207,6 +24206,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T22:15:46Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0043 (المرحلة writer).",
+      "request_id": "NR-20270101-0043"
     }
   ]
 }
