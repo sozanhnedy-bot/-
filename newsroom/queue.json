@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:14:51Z",
+  "updated_at": "2027-01-01T01:16:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15635,6 +15635,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T01:16:08Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -15643,8 +15649,8 @@
       "publication": null,
       "request_id": "NR-20270101-0001",
       "stage": "writer",
-      "started_at": "2027-01-01T00:57:45Z",
-      "state": "queued",
+      "started_at": "2027-01-01T01:16:08Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -15669,7 +15675,7 @@
         ],
         "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران"
       },
-      "updated_at": "2027-01-01T01:14:47Z",
+      "updated_at": "2027-01-01T01:16:08Z",
       "gates": {
         "other": 1
       },
@@ -15797,13 +15803,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-31T21:59:19Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20261231-0011 (المرحلة publisher).",
-      "request_id": "NR-20261231-0011"
-    },
     {
       "at": "2026-12-31T21:59:23Z",
       "robot": "publisher",
@@ -17043,6 +17042,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:16:08Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0001 (المرحلة writer).",
+      "request_id": "NR-20270101-0001"
     }
   ]
 }
