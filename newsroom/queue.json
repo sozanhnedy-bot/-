@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:22:13Z",
+  "updated_at": "2027-01-01T19:22:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20306,25 +20306,25 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T19:21:41Z",
+          "at": "2027-01-01T19:22:21Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T19:21:43Z",
-          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T19:22:21Z",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-01T19:51:43Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-01T19:51:21Z",
       "publication": null,
       "request_id": "NR-20270101-0029",
       "stage": "publisher",
-      "started_at": "2027-01-01T19:21:43Z",
+      "started_at": "2027-01-01T19:22:21Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -20356,7 +20356,7 @@
         ],
         "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T19:21:43Z",
+      "updated_at": "2027-01-01T19:22:21Z",
       "written_by": "agent"
     },
     {
