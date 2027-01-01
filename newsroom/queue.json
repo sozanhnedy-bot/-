@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:44:07Z",
+  "updated_at": "2027-01-01T12:44:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19099,12 +19099,6 @@
     {
       "at": "2027-01-01T10:22:12Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «غبار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T10:22:12Z",
-      "robot": "radar",
       "status": "empty",
       "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
     },
@@ -20409,6 +20403,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0025 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T12:44:11Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
