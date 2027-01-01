@@ -70,7 +70,8 @@ make_clip() {
     if [ -n "$FOUND" ]; then adb shell "cp $FOUND /data/local/tmp/starter.mp4" >> "$REPORT" 2>&1 || true; fi
   fi
   adb shell run-as $PKG mkdir -p cache/starter > /dev/null 2>&1 || true
-  adb shell run-as $PKG cp /data/local/tmp/starter.mp4 cache/starter/starter-clip.mp4 >> "$REPORT" 2>&1 || true
+  # The app user cannot read /data/local/tmp, so the shell side reads it and pipes it in.
+  adb shell "cat /data/local/tmp/starter.mp4 | run-as $PKG sh -c 'cat > cache/starter/starter-clip.mp4'" >> "$REPORT" 2>&1 || true
   adb shell run-as $PKG ls -l cache/starter | tee -a "$REPORT" || true
 }
 make_clip
