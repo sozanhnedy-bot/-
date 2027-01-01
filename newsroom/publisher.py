@@ -632,6 +632,27 @@ def publish_gap_remaining(queue: dict, item: dict) -> float:
     return max(0.0, hours - age)
 
 
+ROUNDUP_MIN_SEGMENTS = 3
+
+
+def title_is_roundup(title: str) -> bool:
+    """عنوان فيه أكتر من خبر: التقسيم على الفاصلة و«و» يطلّع ٣ مقاطع أو أكتر.
+
+    قرار المالك ١ يناير: خبر واحد في البوست. بوست 0025 نزل بثلاث أخبار في عنوان
+    واحد، فالبوابة دي بترفض العنوان قبل النشر وترجّعه للكاتب.
+    """
+    text = str(title or "").strip()
+    if not text:
+        return False
+    if len(re.findall(r"\sو\S", text)) >= 3:
+        return True
+    parts = [part.strip() for part in re.split(r"[،,]\s*", text)]
+    parts = [part for part in parts if len(part.split()) >= 2]
+    parts = [part for part in parts
+             if not part.startswith(("حسب", "بحسب", "وفق", "طبقا", "نقلا", "نقلاً"))]
+    return len(parts) >= ROUNDUP_MIN_SEGMENTS
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
@@ -641,6 +662,10 @@ def handler(queue: dict, item: dict | None) -> None:
     if not article.get("title"):
         raise common.Rejection("الناشر وصله طلب بدون مقال، فرجع للمحرر.",
                                target_stage=common.STAGE_EDITOR)
+    if title_is_roundup(article.get("title")):
+        raise common.Rejection(
+            "العنوان فيه أكتر من خبر (دمج أخبار). البند رجع للكاتب يكتب خبر واحد بعنوان مطابق.",
+            target_stage=common.STAGE_WRITER)
     if has_cover:
         check_image_binding(queue, item)
 
