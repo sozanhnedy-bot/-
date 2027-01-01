@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T23:09:23Z",
+  "updated_at": "2027-01-01T23:09:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23342,27 +23342,27 @@
         },
         {
           "at": "2027-01-01T22:49:21Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T22:55:58Z",
+          "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح.",
           "robot": "operator",
-          "state": "queued",
-          "reason_ar": "أُعيد للنشر بأمر المشغّل: النص محفوظ، والنشر من غير غلاف مسموح."
+          "state": "queued"
         },
         {
           "at": "2027-01-01T23:09:21Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T23:09:23Z",
+          "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -23787,12 +23787,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:30:07Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «انفصال ملك زاهر وشريف الليثي» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:30:07Z",
       "robot": "radar",
@@ -25036,6 +25030,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-01T23:09:26Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0045 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
     }
   ]
