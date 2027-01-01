@@ -43,6 +43,7 @@ object GeminiSpeech {
     fun generateConversationalBlocking(context: Context, text: String, voiceName: String): String =
         runBlocking { generateWav(context, text, voiceName, "ar-EG", CONVERSATIONAL_PROMPT) }
 
+    @OptIn(PublicPreviewAPI::class)
     suspend fun generateWav(
         context: Context,
         text: String,
