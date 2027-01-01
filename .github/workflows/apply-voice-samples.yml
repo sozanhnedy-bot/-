@@ -3,6 +3,7 @@ name: Voice samples
 # Stops the call answering itself: nothing listens while the app speaks, its own sentence is dropped,
 # two of those in a row end the call, and a voice order is said back and confirmed before it runs.
 # It also keeps the Charon WAV and the log that proves each guard fired.
+# One emulator session runs both probes: the guards first, then the six samples.
 on:
   workflow_dispatch:
   push:
