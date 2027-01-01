@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:50:11Z",
+  "updated_at": "2027-01-01T01:56:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -15571,6 +15571,12 @@
           "reason_ar": "استنى 5 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T01:56:06Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -15579,8 +15585,8 @@
       "publication": null,
       "request_id": "NR-20261231-0026",
       "stage": "publisher",
-      "started_at": "2027-01-01T01:49:49Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T01:56:06Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -15621,7 +15627,7 @@
           "traffic": "500+"
         }
       },
-      "updated_at": "2027-01-01T01:49:49Z",
+      "updated_at": "2027-01-01T01:56:06Z",
       "written_by": "agent"
     },
     {
@@ -16242,12 +16248,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T00:56:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قرض» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T00:56:44Z",
       "robot": "radar",
@@ -17483,6 +17483,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T01:56:06Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20261231-0026 (المرحلة publisher).",
+      "request_id": "NR-20261231-0026"
     }
   ]
 }
