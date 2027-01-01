@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:50:06Z",
+  "updated_at": "2027-01-01T18:50:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20239,15 +20239,15 @@
         },
         {
           "at": "2027-01-01T18:50:03Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T18:50:06Z",
+          "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 1 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         }
       ],
       "image": null,
@@ -20986,12 +20986,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:25:04Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T16:26:35Z",
       "robot": "coordinator",
@@ -22237,6 +22231,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
+      "request_id": "NR-20270101-0029"
+    },
+    {
+      "at": "2027-01-01T18:50:08Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0029"
     }
   ]
