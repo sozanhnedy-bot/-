@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:35:10Z",
+  "updated_at": "2027-01-01T08:35:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17019,25 +17019,25 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T08:34:31Z",
+          "at": "2027-01-01T08:35:15Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T08:34:34Z",
-          "reason_ar": "استنى 60 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T08:35:16Z",
+          "reason_ar": "استنى 59 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
       ],
       "image": null,
       "last_error_ar": null,
-      "next_attempt_at": "2027-01-01T09:34:34Z",
+      "next_attempt_at": "2027-01-01T09:34:16Z",
       "publication": null,
       "request_id": "NR-20270101-0014",
       "stage": "publisher",
-      "started_at": "2027-01-01T08:34:33Z",
+      "started_at": "2027-01-01T08:35:15Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -17063,7 +17063,7 @@
         ],
         "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026"
       },
-      "updated_at": "2027-01-01T08:34:34Z",
+      "updated_at": "2027-01-01T08:35:16Z",
       "written_by": "agent"
     },
     {
