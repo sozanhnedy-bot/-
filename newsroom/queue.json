@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T19:52:53Z",
+  "updated_at": "2027-01-01T19:53:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20496,25 +20496,25 @@
           "state": "blocked"
         },
         {
-          "at": "2027-01-01T19:52:25Z",
+          "at": "2027-01-01T19:53:07Z",
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
         },
         {
-          "at": "2027-01-01T19:52:28Z",
-          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "at": "2027-01-01T19:53:07Z",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-01T20:22:28Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-01T20:22:07Z",
       "publication": null,
       "request_id": "NR-20270101-0030",
       "stage": "publisher",
-      "started_at": "2027-01-01T19:52:28Z",
+      "started_at": "2027-01-01T19:53:07Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -20552,7 +20552,7 @@
         ],
         "title": "ممنوع مدى الحياة.. بريطانيا تحظر بيع التبغ لجيل كامل"
       },
-      "updated_at": "2027-01-01T19:52:28Z",
+      "updated_at": "2027-01-01T19:53:07Z",
       "written_by": "agent"
     },
     {
