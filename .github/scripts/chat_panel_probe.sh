@@ -44,7 +44,7 @@ adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher > /dev/
 adb shell am force-stop "$PKG" || true
 adb logcat -c || true
 # The order goes in through the recogniser's own door: it opens the chat and runs the sentence.
-adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez starter true --ez card true --es voiceOrder 'اكتب سكريبت عن البحر الأحمر'" >> "$REPORT" 2>&1 || true
+adb shell "am start -W -n $PKG/com.threadsdocumentarynews.app.HomeActivity --ez card true --es voiceOrder 'اكتب سكريبت عن البحر الأحمر'" >> "$REPORT" 2>&1 || true
 
 opened=0
 for attempt in $(seq 1 24); do
@@ -58,16 +58,23 @@ adb logcat -d -s WorldNewsEditor | grep -E "chat panel|chat order|chat replay|sh
 # closed before the picture: the proof is the panel on screen, not the panel underneath something.
 for attempt in 1 2 3 4; do
   dump
-  if grep -q 'text="[^"]*إغلاق[^"]*"' /tmp/ui.xml; then
-    tap_contains "إغلاق" && note "closed a sheet that was over the panel on attempt $attempt"
+  if grep -q 'text="[^"]*اختيار صور وفيديوهات[^"]*"' /tmp/ui.xml || grep -q 'text="[^"]*إغلاق[^"]*"' /tmp/ui.xml; then
+    # The media sheet is the editor's default panel and it lands over everything. Its own close
+    # button is the first way out; back is the second.
+    if ! tap_contains "إغلاق"; then
+      adb shell input keyevent KEYCODE_BACK || true
+      note "sent back to close the media sheet on attempt $attempt"
+    else
+      note "tapped the sheet's close on attempt $attempt"
+    fi
     sleep 3
   else
     break
   fi
 done
 dump
-if grep -q 'text="[^"]*إغلاق[^"]*"' /tmp/ui.xml; then
-  note "::error::a sheet is still over the panel"
+if grep -q 'text="[^"]*اختيار صور وفيديوهات[^"]*"' /tmp/ui.xml; then
+  note "::error::the media sheet is still over the panel"
 else
   note "no sheet on screen"
 fi
