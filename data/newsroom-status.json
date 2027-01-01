@@ -1,14 +1,14 @@
 {
-  "generated_at": "2027-01-01T22:46:57Z",
+  "generated_at": "2027-01-01T23:10:24Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0043 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة. · NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم  · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — الكاتب سلّم مقال «إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية» (264",
+  "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (29 دقيقة) · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (27 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
-    "published_at": "2027-01-01T23:02:25+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2009.html",
-    "request_id": "NR-20270101-0030",
-    "title": "بريطانيا تمنع بيع التبغ مدى الحياة لمواليد 2009 وما بعده… أول دولة في أوروبا"
+    "published_at": "2027-01-02T01:06:13+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
+    "request_id": "NR-20270101-0043",
+    "title": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال"
   },
-  "images_ours": 30,
+  "images_ours": 31,
   "images_licensed": 4,
   "images_none": 32,
   "closed_final": [
@@ -17,63 +17,50 @@
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 66,
+  "published_total": 67,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 46,
   "waiting": [
     {
-      "request_id": "NR-20270101-0043",
-      "reason_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة.",
-      "next_attempt_at": "2027-01-01T23:15:12Z"
+      "request_id": "NR-20270101-0044",
+      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-01T23:35:57Z"
+    },
+    {
+      "request_id": "NR-20270101-0045",
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-01T23:36:23Z"
+    },
+    {
+      "request_id": "NR-20270101-0046",
+      "reason_ar": "مستني الفاصل بين البوستات (26 دقيقة)",
+      "next_attempt_at": "2027-01-01T23:36:05Z"
     }
   ],
-  "waiting_count": 1,
+  "waiting_count": 3,
   "stuck_count": 0,
   "looping": [
     {
-      "request_id": "NR-20270101-0043",
-      "loops": 2,
-      "reason_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة."
-    },
-    {
       "request_id": "NR-20270101-0044",
       "loops": 2,
-      "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0045",
       "loops": 1,
-      "reason_ar": "الكاتب سلّم مقال «إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية» (264 كلمة، 2 مصادر)."
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     }
   ],
   "counts": {
-    "queued": 4,
+    "queued": 2,
     "running": 0,
-    "blocked": 1,
-    "done": 66,
+    "blocked": 3,
+    "done": 67,
     "failed": 1,
     "dropped_insufficient_sources": 46,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0004",
-      "state": "done",
-      "stage": "done",
-      "title": "زيارة وفد رسمي وإعلامي مصري إلى دمشق تثير تفاعلات واسعة وتدشن مرحلة جديدة",
-      "trend": {
-        "title": "نشأت الديهي",
-        "rank": 2,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "500+",
-        "appeared_at": "2026-12-29T11:20:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_83.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261229-0005",
       "state": "dropped_insufficient_sources",
@@ -1481,43 +1468,43 @@
       "stage": "publisher",
       "title": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
       "image_ours": true,
       "image_gate_ok": true,
-      "last_error_ar": "مسار الصورة newsroom/covers/NR-20270101-0043.png مش جوه مجلد صور الموقع، والنشر مستني مراجعة."
+      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور."
     },
     {
       "request_id": "NR-20270101-0044",
-      "state": "queued",
-      "stage": "writer",
+      "state": "blocked",
+      "stage": "publisher",
       "title": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وفي سياق متصل، أكد تقييم المخابرات الأميركية أن «من المرجح أن بكين تعدّ شحن مكون». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0045",
-      "state": "queued",
-      "stage": "illustrator",
+      "state": "blocked",
+      "stage": "publisher",
       "title": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0046",
-      "state": "queued",
-      "stage": "writer",
-      "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 170 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "مستني الفاصل بين البوستات (26 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0047",
@@ -1542,6 +1529,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0049",
+      "state": "queued",
+      "stage": "writer",
+      "title": "وكالة فارس: ترقب بدء الهجمات المضادة الإيرانية خلال دقائق",
       "trend": null,
       "url": null,
       "image_ours": false,
