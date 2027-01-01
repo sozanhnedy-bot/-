@@ -330,12 +330,38 @@ def content_without_cover(article: dict) -> str:
     return common.normalize_direction(str(article.get("html") or ""))
 
 
-def cover_gate(queue: dict, item: dict, image: dict | None, has_cover: bool) -> None:
-    """ممنوع النشر من غير غلاف حقيقي (قرار ١ يناير).
+def illustrator_gave_up(image: dict | None) -> bool:
+    """الرسّام خلّص وقال «مفيش صورة حقيقية ولا مطابقة كومنز».
 
-    البند يرجع للرسّام يجيب صورة كومونز، وبعد دورتين بدون صورة يقف بسببه المكتوب
-    بدل ما يلفّ في حلقة. الحالات اللي بتوصل هنا: مفيش صورة، أو الغلاف كارت عنوان.
+    العلامة: حقوق none/فاضية + سبب مكتوب بإن مفيش صورة. غير كده (ما اشتغلش، أو
+    كارت عنوان، أو صورة بحقوق) البوابة بتفضل شغالة زي ما هي.
     """
+    image = image or {}
+    rights = str(image.get("rights") or "").strip().lower()
+    if rights not in ("", "none"):
+        return False
+    reason = str(image.get("reason") or "")
+    return "مفيش صورة حقيقية" in reason or "مطابقة كومنز" in reason
+
+
+def cover_gate(queue: dict, item: dict, image: dict | None, has_cover: bool) -> None:
+    """ممنوع النشر من غير غلاف حقيقي (قرار ١ يناير) — إلا لو مفيش صورة متاحة أصلًا.
+
+    قرار ٢ يناير: الغلاف مش سبب يقتل خبر عدّى المحرر. لو الرسّام خلّص وقال مفيش صورة
+    حقيقية ولا كومنز، البند **بينشر من غير غلاف** بدل ما يرجع للرسّام في حلقة ويقف.
+    البوابة بتفضل بترجّع البند لما تكون فيه فرصة حقيقية لصورة (لسه ما اشتغلش، أو
+    الغلاف كارت عنوان مصمم).
+    """
+    if illustrator_gave_up(image):
+        common.log_run(queue, "publisher", "cover_skipped",
+                       "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — "
+                       "الغلاف مش سبب يوقف خبر عدّى المحرر.",
+                       item.get("request_id"))
+        common.record_event(item, "publisher", common.STATE_QUEUED,
+                            "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز.")
+        print(json.dumps({"request_id": item.get("request_id"), "publish_without_cover": True},
+                         ensure_ascii=False), flush=True)
+        return
     rounds = int(item.get("cover_rounds") or 0)
     if rounds < COVER_ROUNDS_MAX:
         item["cover_rounds"] = rounds + 1
