@@ -51,6 +51,23 @@ class PendingIdsTest(unittest.TestCase):
                            entry("222", queued_at="2027-01-02T00:10:00Z")]}
         self.assertEqual(cover_backfill.pending_ids(queue, limit=1), ["111"])
 
+    def test_a_post_published_without_a_cover_is_picked_up_without_a_flag(self):
+        """0044 نزل قبل ما الميزة تتولد: منشور بلا صورة لازم يتغطى برضه."""
+        legacy = {"request_id": "NR-20270101-0044", "state": common.STATE_DONE,
+                  "stage": common.STAGE_DONE, "events": [],
+                  "publication": {"id": "869", "url": "https://blog.example/869",
+                                  "image_url": "", "published_at": "2027-01-01T23:49:43Z"}}
+        queue = {"items": [legacy]}
+        self.assertEqual(cover_backfill.pending_ids(queue), ["869"])
+
+    def test_a_published_post_with_a_cover_is_not_selected(self):
+        covered = {"request_id": "NR-20270101-0043", "state": common.STATE_DONE,
+                   "stage": common.STAGE_DONE, "events": [],
+                   "publication": {"id": "617", "url": "https://blog.example/617",
+                                   "image_url": "https://site/img.png",
+                                   "published_at": "2027-01-02T01:06:13+02:00"}}
+        self.assertEqual(cover_backfill.pending_ids({"items": [covered]}), [])
+
     def test_items_without_a_post_id_are_skipped(self):
         queue = {"items": [entry("", queued_at="2027-01-02T00:00:00Z")]}
         self.assertEqual(cover_backfill.pending_ids(queue), [])
