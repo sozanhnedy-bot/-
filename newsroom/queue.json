@@ -16549,13 +16549,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T01:28:04Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0002 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0002"
-    },
-    {
       "at": "2027-01-01T01:28:07Z",
       "robot": "writer",
       "status": "step_start",
@@ -17787,6 +17780,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-01T02:44:25Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
