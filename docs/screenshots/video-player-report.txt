@@ -1,24 +1,23 @@
 == video played inside the app ==
-date: 2027-01-01T10:13:24Z
-apk: 57270496 bytes
+date: 2027-01-01T10:31:19Z
+apk: 57270696 bytes
 channel feed: http 200 28444 bytes
-video id fixed by the caller: M7lc1UVf-VE
-newest video id from the feed: M7lc1UVf-VE
+newest video id from the feed: iArhLvtheGc
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 6563
-WaitTime: 6594
+TotalTime: 5261
+WaitTime: 5339
 Complete
 player finished loading: 1
 --------- beginning of main
-01-01 10:13:44.211  2516  2516 I WorldNewsVideo: video player: open id=M7lc1UVf-VE
-01-01 10:13:48.996  2516  2516 I WorldNewsVideo: video player: page finished id=M7lc1UVf-VE
-01-01 10:13:43.258  2516  2516 I WorldNewsEditor: harness video: id=M7lc1UVf-VE
-screenshot: 203794 bytes
+01-01 10:31:42.124  3656  3656 I WorldNewsVideo: video player: open id=iArhLvtheGc
+01-01 10:31:46.436  3656  3656 I WorldNewsVideo: video player: page finished id=iArhLvtheGc
+01-01 10:31:40.486  3656  3656 I WorldNewsEditor: harness video: id=iArhLvtheGc
+screenshot: 204133 bytes
 player screen on top: yes
 ::error::YouTube refused the video on the player screen
 text="This video is unavailable"
