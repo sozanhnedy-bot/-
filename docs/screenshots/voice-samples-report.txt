@@ -1,22 +1,22 @@
 == voice samples on the app's own model ==
-date: 2027-01-01T07:17:04Z
+date: 2027-01-01T07:33:50Z
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.worldnews.newsapp/com.threadsdocumentarynews.app.HomeActivity (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: com.worldnews.newsapp/com.threadsdocumentarynews.app.EditorActivity
-TotalTime: 3424
-WaitTime: 3434
+TotalTime: 3060
+WaitTime: 3065
 Complete
 the samples finished on attempt 1
-01-01 07:17:19.885  6120  6240 I WorldNewsEditor: voice sample: voice=Charon failed ServerException ms=1663
-01-01 07:17:19.984  6120  6240 I WorldNewsEditor: voice sample: voice=Zubenelgenubi failed ServerException ms=99
-01-01 07:17:20.305  6120  6240 I WorldNewsEditor: voice sample: voice=Sadachbia failed ServerException ms=321
-01-01 07:17:20.579  6120  6240 I WorldNewsEditor: voice sample: voice=Sulafat failed ServerException ms=274
-01-01 07:17:20.670  6120  6240 I WorldNewsEditor: voice sample: voice=Leda failed ServerException ms=91
-01-01 07:17:20.758  6120  6240 I WorldNewsEditor: voice sample: voice=Zephyr failed ServerException ms=88
-01-01 07:17:20.758  6120  6240 I WorldNewsEditor: voice samples: done ok=0 of 6
+01-01 07:34:04.286  6163  6283 I WorldNewsEditor: voice sample: voice=Charon failed IllegalStateException ms=635
+01-01 07:34:04.341  6163  6283 I WorldNewsEditor: voice sample: voice=Zubenelgenubi failed IllegalStateException ms=55
+01-01 07:34:04.395  6163  6283 I WorldNewsEditor: voice sample: voice=Sadachbia failed IllegalStateException ms=54
+01-01 07:34:04.503  6163  6283 I WorldNewsEditor: voice sample: voice=Sulafat failed IllegalStateException ms=108
+01-01 07:34:04.558  6163  6283 I WorldNewsEditor: voice sample: voice=Leda failed IllegalStateException ms=55
+01-01 07:34:04.609  6163  6283 I WorldNewsEditor: voice sample: voice=Zephyr failed IllegalStateException ms=51
+01-01 07:34:04.609  6163  6283 I WorldNewsEditor: voice samples: done ok=0 of 6
 adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Charon.wav': No such file or directory
 missing: Charon.wav
 adb: error: failed to stat remote object '/sdcard/Android/data/com.worldnews.newsapp/files/voice-sample-Zubenelgenubi.wav': No such file or directory
