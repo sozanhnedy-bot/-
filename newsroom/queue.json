@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:18:49Z",
+  "updated_at": "2027-01-01T22:18:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22656,6 +22656,12 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T22:18:52Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
       "fact_sheet": {
@@ -22717,21 +22723,21 @@
         "quotes": 1
       },
       "image": {
-        "alt": "انفجار ضخم يهز ريف درعا وتصعيد عسكري إسرائيلي مستمر في الجنوب السوري",
-        "generated_at": "2027-01-01T22:16:10Z",
         "path": null,
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "url": null,
         "rights": "none",
-        "url": null
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
+        "generated_at": "2027-01-01T22:18:52Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0043",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T22:18:49Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T22:18:52Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22756,7 +22762,7 @@
         ],
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
-      "updated_at": "2027-01-01T22:18:49Z",
+      "updated_at": "2027-01-01T22:18:52Z",
       "written_by": "agent"
     },
     {
@@ -23094,13 +23100,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:41:18Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0036 (المرحلة writer).",
-      "request_id": "NR-20270101-0036"
-    },
     {
       "at": "2027-01-01T21:41:23Z",
       "robot": "writer",
@@ -24381,6 +24380,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270101-0043 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0043"
+    },
+    {
+      "at": "2027-01-01T22:18:53Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270101-0043 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0043"
     }
   ]
