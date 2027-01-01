@@ -406,8 +406,11 @@ def next_request_id(queue: dict) -> str:
     return f"NR-{day}-{used + 1:04d}"
 
 
+AGENT_FIRST_MINUTES = 45
+
+
 def make_item(request_id: str, topic: dict) -> dict:
-    return {
+    item = {
         "request_id": request_id,
         "created_at": iso(),
         "updated_at": iso(),
@@ -422,6 +425,11 @@ def make_item(request_id: str, topic: dict) -> dict:
         "publication": None,
         "events": [],
     }
+    reserve = int((topic or {}).get("agent_first_minutes") or AGENT_FIRST_MINUTES or 0)
+    if reserve > 0:
+        item["agent_first"] = True
+        item["next_attempt_at"] = iso(now_utc() + timedelta(minutes=reserve))
+    return item
 
 
 def record_event(item: dict, robot: str, state: str, reason_ar: str, detail: str | None = None) -> None:
