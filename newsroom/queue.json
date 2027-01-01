@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:50:17Z",
+  "updated_at": "2027-01-01T18:50:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20960,15 +20960,32 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-01T18:50:22Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html"
         }
       ],
       "image": null,
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "7696423773575312915",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html",
+        "labels": [
+          "اقتصاد"
+        ],
+        "published_at": "2027-01-01T20:50:21+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 4.55
+      },
       "request_id": "NR-20270101-0037",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "done",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -20999,24 +21016,21 @@
         ],
         "title": "السعودية تحدد احتياجاتها التمويلية بـ67.5 مليار دولار في 2027"
       },
-      "updated_at": "2027-01-01T18:50:17Z",
+      "updated_at": "2027-01-01T18:50:22Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T18:50:17Z"
+      "started_at": "2027-01-01T18:50:20Z",
+      "blog_check": {
+        "checked_at": "2027-01-01T18:50:21Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.44,
+        "matched": false,
+        "matched_url": null
+      },
+      "handoff_at": null
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:37:56Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-01T16:59:41Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 10 دقيقة."
-    },
     {
       "at": "2027-01-01T16:59:44Z",
       "robot": "coordinator",
@@ -22260,6 +22274,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0037 (المرحلة publisher).",
+      "request_id": "NR-20270101-0037"
+    },
+    {
+      "at": "2027-01-01T18:50:20Z",
+      "robot": "publisher",
+      "status": "cover_omitted",
+      "reason_ar": "مفيش صورة غلاف حقيقية، فالمقال بيتنشر من غير صورة.",
+      "request_id": "NR-20270101-0037"
+    },
+    {
+      "at": "2027-01-01T18:50:22Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0037 على البلوجر.",
       "request_id": "NR-20270101-0037"
     }
   ]
