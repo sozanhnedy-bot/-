@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:27:56Z",
+  "updated_at": "2027-01-01T04:27:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16833,6 +16833,12 @@
           "reason_ar": "الرادار طلب الخبر «الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T04:27:58Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -16841,7 +16847,7 @@
       "publication": null,
       "request_id": "NR-20270101-0014",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16866,16 +16872,11 @@
         ],
         "title": "الرئيس الصيني يتوقع نمو اقتصاد بلاده 4.6 بالمئة في 2026"
       },
-      "updated_at": "2027-01-01T04:27:53Z"
+      "updated_at": "2027-01-01T04:27:58Z",
+      "started_at": "2027-01-01T04:27:58Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T01:49:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «التاريخ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T01:49:44Z",
       "robot": "radar",
@@ -18116,6 +18117,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T04:27:58Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0014 (المرحلة writer).",
+      "request_id": "NR-20270101-0014"
     }
   ]
 }
