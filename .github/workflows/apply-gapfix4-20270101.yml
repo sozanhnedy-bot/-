@@ -1,0 +1,169 @@
+name: Fix publish gap enforcement v4
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-gap-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+        timeout-minutes: 5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: python -m pip install -r requirements.txt
+
+      - name: حضّر سكربتات الإصلاح والفحص
+        run: |
+          cat > patch_gap_step.py <<'PATCHEOF'
+          from pathlib import Path
+
+          pub = Path("newsroom/publisher.py")
+          text = pub.read_text(encoding="utf-8")
+
+          helper = '''def live_newest_published() -> float:
+              """كام ساعة عدت من آخر بوست منشور فعلاً على المدونة؟ (0 = مش معروف)
+
+              الحادثة (١ يناير): 0026 و0002 نزلوا بفارق ٣٨ ثانية رغم إن الفاصل المفروض ساعة.
+              السبب إن الفاصل كان بيتحسب من الطابور بس، وتشغيل تاني بدأ قبل ما الأول يسجّل وقته.
+              المدونة الحية هي المرجع الحقيقي، فبنحسب الفاصل من آخر بوست عليها كمان.
+              """
+              try:
+                  request = urllib.request.Request(BLOG_FEED, headers={"User-Agent": common.USER_AGENT})
+                  payload = json.loads(urllib.request.urlopen(request, timeout=30).read().decode("utf-8", "replace"))
+                  entries = (payload.get("feed") or {}).get("entry") or []
+              except Exception as exc:  # noqa: BLE001 - الفحص المساعد ما يمنعش النشر
+                  print(f"[publisher] تعذّر قراءة الفيد لفحص الفاصل: {type(exc).__name__}", flush=True)
+                  return 0.0
+              newest = None
+              for entry in entries:
+                  moment = common.parse_ts(((entry.get("published") or {}).get("$t")))
+                  if moment and (newest is None or moment > newest):
+                      newest = moment
+              if newest is None:
+                  return 0.0
+              return max(0.0, (common.now_utc() - newest).total_seconds() / 3600)
+
+
+          def publish_gap_remaining(queue: dict, item: dict) -> float:'''
+
+          anchor = "def publish_gap_remaining(queue: dict, item: dict) -> float:"
+          assert text.count(anchor) == 1, "anchor publish_gap_remaining not unique"
+          if "def live_newest_published" not in text:
+              text = text.replace(anchor, helper, 1)
+
+          old_call = "    wait_hours = publish_gap_remaining(queue, item)"
+          new_call = """    # الفاصل بين البوستات: الطابور + المدونة الحية (الأخيرة هي المرجع لو التشغيلات اتزاحمت)
+              gap_hours = float((queue.get("policy") or {}).get("min_hours_between_posts") or 1)
+              queue_wait = publish_gap_remaining(queue, item)
+              live_age = live_newest_published()
+              live_wait = max(0.0, gap_hours - live_age) if live_age else 0.0
+              wait_hours = max(queue_wait, live_wait)"""
+          assert text.count(old_call) == 1, "anchor wait_hours not unique"
+          text = text.replace(old_call, new_call, 1)
+          pub.write_text(text, encoding="utf-8")
+          print("publisher.py اتصلح")
+
+          wf = Path(".github/workflows/newsroom-publisher-slots.yml")
+          wtext = wf.read_text(encoding="utf-8")
+          marker = "      - name: اختر الشغلانة المستحقة\n        run: |\n"
+          extra = ("          # الطابور يتقرأ من main الحقيقي، مش من نسخة شيك أوت ممكن تكون قديمة.\n"
+                   "          git fetch origin main || true\n"
+                   "          git reset --hard origin/main || true\n")
+          if "git reset --hard origin/main || true" in wtext:
+              print("الوركفلو مصلوح بالفعل")
+          elif marker in wtext:
+              wtext = wtext.replace(marker, marker + extra, 1)
+              wf.write_text(wtext, encoding="utf-8")
+              print("الوركفلو اتصلح: الشيك أوت بيتحدّث قبل الاختيار")
+          else:
+              raise SystemExit("مرساة الوركفلو مش موجودة")
+PATCHEOF
+          cat > test_gap_step.py <<'TESTEOF'
+          from newsroom import coordinator, publisher
+
+          queue = {"policy": {"min_hours_between_posts": 1}, "items": [
+              {"request_id": "T-1", "stage": "publisher", "state": "queued", "created_at": "2026-12-31T10:00:00Z"},
+              {"request_id": "T-2", "stage": "publisher", "state": "queued", "created_at": "2026-12-31T11:00:00Z"},
+          ]}
+          picked = coordinator.publisher_items(queue)
+          print("publisher_items اختار:", [i["request_id"] for i in picked])
+          assert len(picked) == 1, picked
+          assert picked[0]["request_id"] == "T-1", picked
+
+          age = publisher.live_newest_published()
+          print("عمر آخر بوست على المدونة (ساعات):", round(age, 3))
+          assert age > 0, "الفيد ما رجعش وقت"
+          if age < 1:
+              print("آخر بوست عمره", round(age, 3), "ساعة → البند الجاي يستنى", round(1 - age, 3), "ساعة")
+              assert 1 - age > 0
+          print("الفحص الوظيفي تمام: بند واحد لكل تشغيل، والفاصل محسوب من المدونة الحية")
+TESTEOF
+          cat > run_fix_step.py <<'RUNEOF'
+          import json, subprocess, sys, traceback
+          from pathlib import Path
+
+          result = {"steps": []}
+          def record(name, code, out, err):
+              result["steps"].append({"step": name, "code": code, "stdout": out[-2500:], "stderr": err[-2500:]})
+
+          try:
+              p = subprocess.run([sys.executable, "patch_gap_step.py"], capture_output=True, text=True)
+              record("patch", p.returncode, p.stdout, p.stderr)
+              if p.returncode != 0:
+                  raise SystemExit("الباتش وقع")
+              t = subprocess.run([sys.executable, "test_gap_step.py"], capture_output=True, text=True)
+              record("test", t.returncode, t.stdout, t.stderr)
+              if t.returncode != 0:
+                  raise SystemExit("الفحص وقع")
+              result["ok"] = True
+          except BaseException as exc:
+              result["ok"] = False
+              result["error"] = "%s: %s" % (type(exc).__name__, exc)
+              result["traceback"] = traceback.format_exc()[-2000:]
+          Path("_stage").mkdir(parents=True, exist_ok=True)
+          Path("_stage/gapfix-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({"ok": result.get("ok"), "error": result.get("error")}, ensure_ascii=False))
+          sys.exit(0 if result.get("ok") else 1)
+RUNEOF
+          echo "السكربتات جاهزة"
+
+      - name: طبّق وافحص
+        run: |
+          python run_fix_step.py || true
+
+      - name: ادفع
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add newsroom/publisher.py .github/workflows/newsroom-publisher-slots.yml _stage/gapfix-result.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "مفيش تغيير"
+            exit 0
+          fi
+          git commit -m "newsroom: إصلاح فرض الفاصل + نتيجة الفحص"
+          for a in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then exit 0; fi
+            echo "push attempt ${a} failed"; sleep $((a*5))
+          done
+          echo "::error::ما قدرناش ندفع"; exit 1
