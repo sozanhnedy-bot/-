@@ -122,7 +122,7 @@ jobs:
               srcs = ((items[rid].get("article") or {}).get("sources") or [])
               log["entries"].append({
                   "at": stamp, "request_id": rid, "title": row["title"],
-                  "written_by": "agent", "action": "published",
+                  "written_by": "agent", "action": "queued_for_publish",
                   "reason": "الكاتب الآلي وقع على حصة الموديل (429)",
                   "sources": [s.get("url") for s in srcs],
               })
