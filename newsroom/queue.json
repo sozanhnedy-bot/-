@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T01:48:26Z",
+  "updated_at": "2027-01-01T01:48:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16167,12 +16167,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-31T23:46:03Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 58 دقيقة — جولة جديدة بدل ما السلسلة تقف."
-    },
-    {
       "at": "2026-12-31T23:46:06Z",
       "robot": "coordinator",
       "status": "success",
@@ -17400,6 +17394,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0007 في 9 ثانية (كود 1).",
       "request_id": "NR-20270101-0007"
+    },
+    {
+      "at": "2027-01-01T01:48:30Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
