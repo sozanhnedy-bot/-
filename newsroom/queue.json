@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T18:50:01Z",
+  "updated_at": "2027-01-01T18:50:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -20236,6 +20236,12 @@
           "reason_ar": "استنى 28 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T18:50:03Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -20244,8 +20250,8 @@
       "publication": null,
       "request_id": "NR-20270101-0029",
       "stage": "publisher",
-      "started_at": "2027-01-01T18:21:59Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T18:50:03Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -20276,7 +20282,7 @@
         ],
         "title": "قتلى فلسطينيون إثر ضربات إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T18:21:59Z",
+      "updated_at": "2027-01-01T18:50:03Z",
       "written_by": "agent"
     },
     {
@@ -20974,12 +20980,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T16:25:00Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-    },
     {
       "at": "2027-01-01T16:25:04Z",
       "robot": "coordinator",
@@ -22225,6 +22225,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0031 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0031"
+    },
+    {
+      "at": "2027-01-01T18:50:03Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
+      "request_id": "NR-20270101-0029"
     }
   ]
 }
