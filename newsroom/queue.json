@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:20:41Z",
+  "updated_at": "2027-01-01T21:20:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21234,6 +21234,12 @@
           "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T21:20:43Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -21242,8 +21248,8 @@
       "publication": null,
       "request_id": "NR-20270101-0036",
       "stage": "publisher",
-      "started_at": "2027-01-01T20:32:21Z",
-      "state": "blocked",
+      "started_at": "2027-01-01T21:20:43Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21268,7 +21274,7 @@
         ],
         "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة"
       },
-      "updated_at": "2027-01-01T20:32:21Z",
+      "updated_at": "2027-01-01T21:20:43Z",
       "written_by": "agent"
     },
     {
@@ -21773,13 +21779,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T18:20:37Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0029 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0029"
-    },
     {
       "at": "2027-01-01T18:20:39Z",
       "robot": "publisher",
@@ -23059,6 +23058,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0034 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0034"
+    },
+    {
+      "at": "2027-01-01T21:20:43Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0036 (المرحلة publisher).",
+      "request_id": "NR-20270101-0036"
     }
   ]
 }
