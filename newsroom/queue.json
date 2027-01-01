@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:16:28Z",
+  "updated_at": "2027-01-01T22:16:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22951,6 +22951,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T22:16:30Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -22959,7 +22965,7 @@
       "publication": null,
       "request_id": "NR-20270101-0045",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22984,9 +22990,9 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T22:14:21Z",
+      "updated_at": "2027-01-01T22:16:30Z",
       "written_by": "agent",
-      "started_at": "2027-01-01T22:14:21Z",
+      "started_at": "2027-01-01T22:16:30Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -23047,13 +23053,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T21:39:46Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (19 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0034"
-    },
     {
       "at": "2027-01-01T21:39:46Z",
       "robot": "writer",
@@ -24335,6 +24334,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:16:30Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0045 (المرحلة illustrator).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
