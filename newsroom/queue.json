@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T02:08:35Z",
+  "updated_at": "2027-01-01T02:08:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31,7 +31,7 @@
       "daralmaref.com": 2,
       "www.alquds.co.uk": 1
     },
-    "idle_chain": 0
+    "idle_chain": 1
   },
   "items": [
     {
@@ -16429,12 +16429,6 @@
     {
       "at": "2027-01-01T00:56:59Z",
       "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «العد التنازلي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T00:56:59Z",
-      "robot": "radar",
       "status": "empty",
       "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
     },
@@ -17677,6 +17671,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0010 في 7 ثانية (كود 1).",
       "request_id": "NR-20270101-0010"
+    },
+    {
+      "at": "2027-01-01T02:08:39Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
     }
   ]
 }
