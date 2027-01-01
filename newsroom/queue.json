@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:51:56Z",
+  "updated_at": "2027-01-01T10:51:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18130,6 +18130,12 @@
           "reason_ar": "الرادار طلب الخبر «سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T10:51:58Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -18138,7 +18144,7 @@
       "publication": null,
       "request_id": "NR-20270101-0022",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -18169,16 +18175,11 @@
         ],
         "title": "سي إن إن: هكذا يسعى نتنياهو لإسقاط حكومة آيزنكوت والعودة للسلطة"
       },
-      "updated_at": "2027-01-01T10:51:44Z"
+      "updated_at": "2027-01-01T10:51:58Z",
+      "started_at": "2027-01-01T10:51:58Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T08:34:44Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «bangladesh» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T08:34:44Z",
       "robot": "radar",
@@ -19450,6 +19451,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0015 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0015"
+    },
+    {
+      "at": "2027-01-01T10:51:58Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0022 (المرحلة writer).",
+      "request_id": "NR-20270101-0022"
     }
   ]
 }
