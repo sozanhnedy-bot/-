@@ -23379,13 +23379,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:14:05Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0043 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
       "at": "2027-01-01T22:14:08Z",
       "robot": "editor",
       "status": "step_start",
@@ -24628,6 +24621,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-01T22:43:10Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
