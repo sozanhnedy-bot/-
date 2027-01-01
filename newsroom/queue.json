@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:35:47Z",
+  "updated_at": "2027-01-01T21:35:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21899,16 +21899,41 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-01T21:35:50Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (87 كيلوبايت، كادر 1200x675)."
         }
       ],
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
-      "next_attempt_at": "2027-01-01T21:34:36Z",
+      "image": {
+        "path": "assets/news-images/commons-nr-20270101-0041.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270101-0041.jpg",
+        "prompt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
+        "bytes": 89154,
+        "caption": "صورة تعبيرية — صورة: TarnishedPath — CC BY-SA 4.0 — ويكيميديا كومنز",
+        "credit": "صورة تعبيرية — صورة: TarnishedPath — CC BY-SA 4.0 — ويكيميديا كومنز",
+        "alt": "رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عسكرية بمساعدة الصين",
+        "rights": "commons",
+        "licence": "CC BY-SA 4.0",
+        "artist": "TarnishedPath",
+        "source_page": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_in_Yanqing.jpg",
+        "source_image_url": null,
+        "source_name": null,
+        "has_burned_text": false,
+        "generated_at": "2027-01-01T21:35:50Z"
+      },
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0041",
-      "stage": "illustrator",
-      "started_at": "2027-01-01T21:35:47Z",
-      "state": "running",
+      "stage": "editor",
+      "started_at": "2027-01-01T21:35:49Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -21933,17 +21958,13 @@
         ],
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
-      "updated_at": "2027-01-01T21:35:47Z",
+      "updated_at": "2027-01-01T21:35:50Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
         "other": 1
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      }
+      "rejection": null
     },
     {
       "request_id": "NR-20270101-0042",
