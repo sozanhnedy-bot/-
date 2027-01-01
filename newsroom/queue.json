@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T22:45:33Z",
+  "updated_at": "2027-01-01T22:45:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22929,6 +22929,12 @@
           "reason_ar": "الكاتب سلّم مقال «الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة» (423 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T22:45:36Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23027,8 +23033,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0044",
       "stage": "illustrator",
-      "started_at": "2027-01-01T22:45:17Z",
-      "state": "queued",
+      "started_at": "2027-01-01T22:45:36Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23059,7 +23065,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-01T22:45:30Z",
+      "updated_at": "2027-01-01T22:45:36Z",
       "written_by": "agent"
     },
     {
@@ -23442,13 +23448,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:16:36Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0045 (المرحلة editor).",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-01T22:16:38Z",
       "robot": "editor",
@@ -24675,6 +24674,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0044 في 16 ثانية (كود 0).",
+      "request_id": "NR-20270101-0044"
+    },
+    {
+      "at": "2027-01-01T22:45:36Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0044 (المرحلة illustrator).",
       "request_id": "NR-20270101-0044"
     }
   ]
