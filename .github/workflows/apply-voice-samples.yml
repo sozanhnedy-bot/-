@@ -32,6 +32,8 @@ jobs:
       FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
       FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
       FIREBASE_DEBUG_TOKEN: ${{ secrets.FIREBASE_DEBUG_TOKEN }}
+      # The speech call reads this at build time; it never appears in the app's logs.
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -47,13 +49,15 @@ jobs:
           python3 scripts/patch_voice_guard2.py
           python3 scripts/patch_voice_appcheck.py
           python3 scripts/patch_voice_direct.py
+          python3 scripts/patch_voice_aikey.py
 
       - name: Commit the patch
         run: |
           set -euo pipefail
           git config user.name voice-bot
           git config user.email voice-bot@users.noreply.github.com
-          git add android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java \
+          git add android-app/app/build.gradle \
+                  android-app/app/src/main/java/com/threadsdocumentarynews/app/EditorActivity.java \
                   android-app/app/src/main/java/com/threadsdocumentarynews/app/GeminiSpeech.kt \
                   android-app/app/src/main/java/com/threadsdocumentarynews/app/VoiceChoice.java \
                   android-app/app/src/debug/java/com/threadsdocumentarynews/app/HarnessDoor.java
