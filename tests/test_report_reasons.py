@@ -70,3 +70,36 @@ class PublishedTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LoopTest(unittest.TestCase):
+    """البند اللي بيرجع للكاتب بعد المحرر لازم يرفع العلم (قرار ٢ يناير)."""
+
+    def events(self, *pairs):
+        return [{"at": f"2027-01-01T17:{i:02d}:00Z", "robot": robot, "state": "queued",
+                 "reason_ar": reason} for i, (robot, reason) in enumerate(pairs)]
+
+    def test_loop_is_counted(self):
+        it = item(state=common.STATE_QUEUED, stage=common.STAGE_WRITER,
+                  events=self.events(("radar", "طلب"), ("writer", "بدأ"),
+                                     ("editor", "رفض"), ("writer", "رجوع")))
+        self.assertEqual(report.writer_loops(it), 1)
+
+    def test_no_loop_when_writer_runs_first_only(self):
+        it = item(state=common.STATE_QUEUED, stage=common.STAGE_WRITER,
+                  events=self.events(("radar", "طلب"), ("writer", "بدأ")))
+        self.assertEqual(report.writer_loops(it), 0)
+
+    def test_looping_item_raises_attention_even_when_queued(self):
+        it = item(state=common.STATE_QUEUED, stage=common.STAGE_WRITER,
+                  events=self.events(("writer", "بدأ"), ("editor", "رفض"), ("writer", "رجوع")))
+        out = report.build({"items": [it], "log": []}, now=NOW)
+        self.assertTrue(out["json"]["needs_attention"])
+        self.assertEqual(out["json"]["looping"][0]["request_id"], "NR-T-1")
+
+    def test_closed_item_does_not_stay_red(self):
+        it = item(state=common.STATE_QUEUED, stage=common.STAGE_WRITER,
+                  events=self.events(("writer", "بدأ"), ("editor", "رفض"), ("writer", "رجوع")))
+        it["state"] = common.STATE_CLOSED
+        out = report.build({"items": [it], "log": []}, now=NOW)
+        self.assertEqual(out["json"]["looping"], [])
