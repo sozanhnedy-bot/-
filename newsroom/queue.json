@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T21:38:04Z",
+  "updated_at": "2027-01-01T21:38:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -22130,6 +22130,12 @@
           "reason_ar": "الرسّام جهّز صورة الغلاف (87 كيلوبايت، كادر 1200x675).",
           "robot": "illustrator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T21:38:05Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "gates": {
@@ -22161,8 +22167,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0041",
       "stage": "editor",
-      "started_at": "2027-01-01T21:35:49Z",
-      "state": "queued",
+      "started_at": "2027-01-01T21:38:05Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -22187,7 +22193,7 @@
         ],
         "title": "الاستخبارات الأمريكية تحذر من تنامي قدرات كوبا في المسيّرات"
       },
-      "updated_at": "2027-01-01T21:35:50Z",
+      "updated_at": "2027-01-01T21:38:05Z",
       "written_by": "agent"
     },
     {
@@ -22240,13 +22246,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T19:02:40Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0029 (المرحلة publisher).",
-      "request_id": "NR-20270101-0029"
-    },
     {
       "at": "2027-01-01T19:02:45Z",
       "robot": "publisher",
@@ -23543,6 +23542,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0036 في 19 ثانية (كود 1).",
       "request_id": "NR-20270101-0036"
+    },
+    {
+      "at": "2027-01-01T21:38:05Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270101-0041 (المرحلة editor).",
+      "request_id": "NR-20270101-0041"
     }
   ]
 }
