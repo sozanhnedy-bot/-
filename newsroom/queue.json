@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:24:01Z",
+  "updated_at": "2027-01-01T13:24:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19423,6 +19423,12 @@
           "reason_ar": "الكاتب سلّم مقال «استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي والإيراني» (323 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T13:24:03Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -19503,8 +19509,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0027",
       "stage": "illustrator",
-      "started_at": "2027-01-01T13:23:44Z",
-      "state": "queued",
+      "started_at": "2027-01-01T13:24:03Z",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19529,17 +19535,10 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:23:58Z"
+      "updated_at": "2027-01-01T13:24:03Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:54:14Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0022 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0022"
-    },
     {
       "at": "2027-01-01T10:54:23Z",
       "robot": "editor",
@@ -20854,6 +20853,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270101-0027 في 17 ثانية (كود 0).",
+      "request_id": "NR-20270101-0027"
+    },
+    {
+      "at": "2027-01-01T13:24:03Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270101-0027 (المرحلة illustrator).",
       "request_id": "NR-20270101-0027"
     }
   ]
