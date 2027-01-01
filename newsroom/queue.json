@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:34:47Z",
+  "updated_at": "2027-01-01T08:34:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17298,6 +17298,12 @@
           "reason_ar": "الرادار طلب الخبر «بالصور: كيف استقبل العالم سنة 2027؟» من 4 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T08:34:49Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -17306,7 +17312,7 @@
       "publication": null,
       "request_id": "NR-20270101-0018",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -17343,16 +17349,11 @@
         ],
         "title": "بالصور: كيف استقبل العالم سنة 2027؟"
       },
-      "updated_at": "2027-01-01T08:34:44Z"
+      "updated_at": "2027-01-01T08:34:49Z",
+      "started_at": "2027-01-01T08:34:49Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T04:00:45Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «أحمد موسى» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T04:00:45Z",
       "robot": "radar",
@@ -18588,6 +18589,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 9 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T08:34:49Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0018 (المرحلة writer).",
+      "request_id": "NR-20270101-0018"
     }
   ]
 }
