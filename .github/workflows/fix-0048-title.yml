@@ -1,0 +1,123 @@
+name: fix 0048 title wording before publish
+
+# قرار المالك: مانسبش لقب «رئيس الوزراء البريطاني» على آندي بيرنهام في بند 0048.
+# التعديل بيشيل اللقب ويسيب الاسم لوحده، في الطابور وفي ملف الستيج، قبل ما الناشر ياخد البند.
+# لو البند اتنشر خلاص، التشغيل بيقف ويقول كده من غير ما يلمس حاجة.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fix-0048-title
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: شيل اللقب من البند 0048
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json
+          import re
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          OLD = "رئيس الوزراء البريطاني آندي بيرنهام"
+          NEW = "آندي بيرنهام"
+          RID = "NR-20270101-0048"
+
+          qpath = Path("newsroom/queue.json")
+          queue = json.loads(qpath.read_text(encoding="utf-8"))
+          items = {str(i.get("request_id")): i for i in queue.get("items", [])}
+          item = items.get(RID)
+          if item is None:
+              raise SystemExit("البند " + RID + " مش موجود في الطابور.")
+
+          pub = item.get("publication") or {}
+          if pub.get("url"):
+              raise SystemExit("::error::البند اتنشر خلاص على " + str(pub.get("url")) + " — التعديل لازم يبقى على البوست نفسه، مش على الطابور.")
+
+          article = item.get("article") or {}
+          html = str(article.get("html") or "")
+          text = str(article.get("text") or "")
+          if OLD not in html and OLD not in text:
+              print("مفيش اللقب في نص البند — مفيش تعديل.")
+              raise SystemExit(0)
+
+          article["html"] = html.replace(OLD, NEW)
+          article["text"] = text.replace(OLD, NEW)
+          article["word_count"] = len(re.sub("<[^>]+>", " ", article["html"]).split())
+          item["article"] = article
+
+          stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+          item.setdefault("events", []).append({
+              "at": stamp,
+              "robot": "agent",
+              "state": str(item.get("state") or ""),
+              "reason_ar": "تصحيح قبل النشر: اتشال لقب «رئيس الوزراء البريطاني» من جانب آندي بيرنهام بقرار المالك.",
+          })
+          queue.setdefault("log", []).append({
+              "at": stamp,
+              "robot": "agent",
+              "status": "edit",
+              "reason_ar": "0048: شيل لقب «رئيس الوزراء البريطاني» عن آندي بيرنهام قبل النشر.",
+          })
+          queue["log"] = queue["log"][-200:]
+          qpath.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("الطابور: اللقب اتشال، عدد الكلمات " + str(article["word_count"]))
+
+          spath = Path("_stage/agent-articles.json")
+          if spath.is_file():
+              stage = json.loads(spath.read_text(encoding="utf-8"))
+              changed = False
+              for entry in stage.get("articles") or []:
+                  if str(entry.get("request_id")) != RID:
+                      continue
+                  art = entry.get("article") or {}
+                  for key in ("html", "text"):
+                      if OLD in str(art.get(key) or ""):
+                          art[key] = str(art[key]).replace(OLD, NEW)
+                          changed = True
+                  art["word_count"] = len(re.sub("<[^>]+>", " ", str(art.get("html") or "")).split())
+                  entry["article"] = art
+              if changed:
+                  spath.write_text(json.dumps(stage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                  print("الستيج: اتعدل كمان.")
+              else:
+                  print("الستيج: مفيش اللقب.")
+          PYCODE
+
+      - name: ادفع التعديل
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add newsroom/queue.json _stage/agent-articles.json
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "newsroom: 0048 من غير لقب على آندي بيرنهام"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $a"
+              exit 0
+            fi
+            sleep $((a * 5))
+          done
+          echo "::error::push failed"
+          exit 1
