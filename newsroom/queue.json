@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T12:43:49Z",
+  "updated_at": "2027-01-01T12:43:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -18776,6 +18776,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال أقل من أربع فقرات، فالمقال اترفض قبل النشر. (بوابة تنسيق «paragraphs»، محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-01T12:43:50Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -18849,8 +18855,8 @@
       },
       "request_id": "NR-20270101-0024",
       "stage": "writer",
-      "started_at": "2027-01-01T12:43:06Z",
-      "state": "queued",
+      "started_at": "2027-01-01T12:43:50Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -18875,7 +18881,7 @@
         ],
         "title": "إيران أمام شبح تجدد الحرب"
       },
-      "updated_at": "2027-01-01T12:43:20Z",
+      "updated_at": "2027-01-01T12:43:50Z",
       "gates": {
         "numbers": 1,
         "similarity": 1,
@@ -19063,12 +19069,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:22:12Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طيران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T10:22:12Z",
       "robot": "radar",
@@ -20365,6 +20365,13 @@
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270101-0025 في 1 ثانية (كود 0).",
       "request_id": "NR-20270101-0025"
+    },
+    {
+      "at": "2027-01-01T12:43:50Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0024 (المرحلة writer).",
+      "request_id": "NR-20270101-0024"
     }
   ]
 }
