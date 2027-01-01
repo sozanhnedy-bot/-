@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-01T18:42:19Z",
+  "generated_at": "2027-01-01T18:50:28Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0028 blocked: بدون سبب مكتوب · NR-20270101-0029 blocked: بدون سبب مكتوب · NR-20270101-0030 blocked: بدون سبب مكتوب · NR-20270101-0031 blocked: بدون سبب مكتوب · NR-20270101-0034 blocked: بدون سبب مكتوب · 31 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20270101-0029 blocked: مستني الفاصل بين البوستات (1 دقيقة) · NR-20270101-0030 blocked: بدون سبب مكتوب · NR-20270101-0031 blocked: مستني الفاصل بين البوستات (1 دقيقة) · NR-20270101-0034 blocked: مستني الفاصل بين البوستات (1 دقيقة) · NR-20270101-0036 blocked: مستني الفاصل بين البوستات (1 دقيقة) · 32 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T20:20:19+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_342.html",
-    "request_id": "NR-20270101-0027",
-    "title": "استعدادات إسرائيلية لتصعيد محتمل وتطورات متسارعة في الملفين الروسي والإيراني"
+    "published_at": "2027-01-01T20:50:21+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html",
+    "request_id": "NR-20270101-0037",
+    "title": "السعودية تحدد احتياجاتها التمويلية لـ2027 بـ67.5 مليار دولار"
   },
   "images_ours": 30,
-  "published_total": 61,
+  "published_total": 62,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 2,
+    "queued": 0,
     "running": 0,
-    "blocked": 6,
-    "done": 59,
+    "blocked": 7,
+    "done": 60,
     "failed": 1,
     "dropped_insufficient_sources": 45,
     "needs_review": 0
@@ -1466,7 +1466,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0030",
@@ -1495,7 +1495,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0032",
@@ -1542,7 +1542,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0035",
@@ -1557,22 +1557,22 @@
     },
     {
       "request_id": "NR-20270101-0036",
-      "state": "queued",
-      "stage": "writer",
-      "title": "عشرات القتلى والمفقودين بانهيار ثلجي في كشمير وجهود الإنقاذ مستمرة",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "حصيلة الانهيارات الثلجية في كشمير ترتفع إلى 72 قتيلًا وعشرة مفقودين",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (1 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0037",
-      "state": "queued",
-      "stage": "writer",
-      "title": "السعودية تحدد احتياجاتها التمويلية بـ67.5 مليار دولار في 2027",
+      "state": "done",
+      "stage": "done",
+      "title": "السعودية تحدد احتياجاتها التمويلية لـ2027 بـ67.5 مليار دولار",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/2027-675.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
