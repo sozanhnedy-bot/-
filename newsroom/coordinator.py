@@ -309,6 +309,37 @@ def top_up_queue(queue: dict) -> dict:
     return queue
 
 
+def judged_text(item: dict) -> str:
+    """النص اللي بوابة الأهمية بتحكم عليه.
+
+    ٢ يناير: البوابة كانت بتحكم على `topic.title` — وده في بنود الترندات اسم الترند
+    نفسه («عبد الفتاح السيسي»)، فخبر زي 0047 اترمى من غير ما حد يقرا عنوانه.
+    القاعدة: عنوان المقال لو موجود، وإلا عنوان الموضوع + عناوين وملخصات المصادر.
+    """
+    parts = [str((item.get("article") or {}).get("title") or "")]
+    topic = item.get("topic") or {}
+    parts.append(str(topic.get("title") or ""))
+    for source in topic.get("sources") or []:
+        if isinstance(source, dict):
+            parts.append(str(source.get("title") or ""))
+            parts.append(str(source.get("summary") or ""))
+    return " ".join(part for part in parts if part).strip()
+
+
+def preserved_sources(request_id: str) -> int:
+    """كام مصدر عنده نص محفوظ ≥150 كلمة — إشارة مادة مش إذن نشر."""
+    path = common.SOURCES_DIR / (str(request_id or "") + ".json")
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return 0
+    count = 0
+    for source in payload.get("sources") or []:
+        if isinstance(source, dict) and len(str(source.get("text") or "").split()) >= 150:
+            count += 1
+    return count
+
+
 def drop_unimportant(queue: dict) -> int:
     """تنضيف وقت الإدخال (قرار ١ يناير): البند اللي مش خبر مهم مايتحجزش له نداء كاتب.
 
@@ -325,12 +356,17 @@ def drop_unimportant(queue: dict) -> int:
             continue
         if int((item.get("attempts") or {}).get("writer", 0) or 0) > 0:
             continue
-        title = str((item.get("topic") or {}).get("title") or "")
-        important, why = importance(title)
+        text = judged_text(item)
+        important, why = importance(text)
+        if not important:
+            sources = preserved_sources(str(item.get("request_id") or ""))
+            if sources >= 2:
+                important, why = True, f"مادة محفوظة من {sources} مصادر"
         if important:
             continue
+        # النص اللي اتحكم عليه بيتسجّل مع القرار، فيبان على اللوحة كخطأ مش كقرار هادي.
         common.drop_item(queue, item, "coordinator",
-                         f"مش خبر مهم ({why}) — اترمى قبل أي نداء موديل.")
+                         f"مش خبر مهم ({why}) — النص اللي اتحكم عليه: «{text[:140]}»")
         item["state"] = common.STATE_NOT_IMPORTANT
         common.log_run(queue, "coordinator", "not_important",
                        f"{item.get('request_id')} اترمى: {why}.", item.get("request_id"))
