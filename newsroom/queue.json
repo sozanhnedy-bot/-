@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T04:01:13Z",
+  "updated_at": "2027-01-01T04:02:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -16666,24 +16666,31 @@
         },
         {
           "at": "2027-01-01T04:00:50Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-01T04:00:57Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
+        },
+        {
+          "at": "2027-01-01T04:02:12Z",
+          "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+          "robot": "coordinator",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
-      "next_attempt_at": "2027-01-01T05:00:57Z",
+      "last_error_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0013",
-      "stage": "writer",
-      "state": "blocked",
+      "stage": "done",
+      "started_at": "2027-01-01T04:00:52Z",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -16718,8 +16725,7 @@
           "traffic": "200+"
         }
       },
-      "updated_at": "2027-01-01T04:00:57Z",
-      "started_at": "2027-01-01T04:00:52Z"
+      "updated_at": "2027-01-01T04:02:12Z"
     }
   ],
   "log": [
@@ -17966,11 +17972,11 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-01T04:01:09Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 307)",
-      "request_id": "NR-20270101-0009"
+      "at": "2027-01-01T04:02:12Z",
+      "robot": "coordinator",
+      "status": "not_important",
+      "reason_ar": "NR-20270101-0013 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
+      "request_id": "NR-20270101-0013"
     }
   ]
 }
