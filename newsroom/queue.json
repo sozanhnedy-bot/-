@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T10:22:12Z",
+  "updated_at": "2027-01-01T10:22:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -17867,6 +17867,12 @@
           "reason_ar": "الرادار طلب الخبر «مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T10:22:15Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -17875,7 +17881,8 @@
       "publication": null,
       "request_id": "NR-20270101-0021",
       "stage": "writer",
-      "state": "queued",
+      "started_at": "2027-01-01T10:22:15Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -17900,16 +17907,10 @@
         ],
         "title": "مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة"
       },
-      "updated_at": "2027-01-01T10:22:12Z"
+      "updated_at": "2027-01-01T10:22:15Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T07:33:09Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «സര്ക്കാര്» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
     {
       "at": "2027-01-01T07:33:09Z",
       "robot": "radar",
@@ -19167,6 +19168,13 @@
       "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0021: الرادار طلب الخبر «مقتل عشرة أشخاص بينهم طفلان في غارات ونيران إسرائيلية في غزة» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270101-0021"
+    },
+    {
+      "at": "2027-01-01T10:22:15Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0021 (المرحلة writer).",
       "request_id": "NR-20270101-0021"
     }
   ]
