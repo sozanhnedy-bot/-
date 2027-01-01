@@ -127,13 +127,19 @@ public class HomeActivity extends Activity {
                 || (harnessVoiceOrder != null && !harnessVoiceOrder.trim().isEmpty())
                 || (harnessCallOrders != null && !harnessCallOrders.trim().isEmpty())
                 || (harnessSkillName != null && !harnessSkillName.trim().isEmpty())
-                || (harnessOrder != null && !harnessOrder.trim().isEmpty())) {
+                || (harnessOrder != null && !harnessOrder.trim().isEmpty())
+                || (harnessSection != null && !harnessSection.trim().isEmpty())) {
             Intent harnessEditor = new Intent(this, EditorActivity.class);
             if (harnessClips != null) harnessEditor.putExtra("clips", harnessClips);
             if (harnessStarter) harnessEditor.putExtra("starter", true);
             // Forwarded so a harness can photograph the card on and the overlay layer without a tap:
             // the launcher is the only entry point that is exported.
             if (harnessCard) harnessEditor.putExtra("card", true);
+            // A section on its own is a real request: the harness photographs «انتقالات» and «ضبط»
+            // without sending an order first.
+            if (harnessSection != null && !harnessSection.trim().isEmpty()) {
+                harnessEditor.putExtra("section", harnessSection);
+            }
             if (harnessLogo) harnessEditor.putExtra("logo", true);
             // The chat screen is the front door an order comes through, so the caller that asks for
             // it has to be able to say so: without this the order landed in the editor's palette
