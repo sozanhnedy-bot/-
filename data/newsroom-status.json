@@ -1,45 +1,27 @@
 {
-  "generated_at": "2027-01-01T13:53:20Z",
+  "generated_at": "2027-01-01T13:58:13Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0022 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · 25 خبر منشور بغير صورة من إنتاجنا.",
+  "attention_reason_ar": "NR-20261227-0002 failed: أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده  · NR-20270101-0019 blocked: بدون سبب مكتوب · NR-20270101-0023 blocked: بدون سبب مكتوب · NR-20270101-0025 blocked: بدون سبب مكتوب · NR-20270101-0027 blocked: بدون سبب مكتوب · 26 خبر منشور بغير صورة من إنتاجنا.",
   "last_publication": {
-    "published_at": "2027-01-01T14:55:26+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_265.html",
-    "request_id": "NR-20270101-0017",
-    "title": "ترمب يتوقع رحيل عائلة كاسترو عن كوبا ويلوّح بضربات جديدة"
+    "published_at": "2027-01-01T15:57:16+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html",
+    "request_id": "NR-20270101-0022",
+    "title": "استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع"
   },
   "images_ours": 30,
-  "published_total": 55,
+  "published_total": 56,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 45,
   "counts": {
-    "queued": 0,
+    "queued": 1,
     "running": 0,
-    "blocked": 5,
-    "done": 54,
+    "blocked": 4,
+    "done": 55,
     "failed": 1,
     "dropped_insufficient_sources": 45,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261227-0005",
-      "state": "done",
-      "stage": "done",
-      "title": "مواجهة حاسمة في اختبار الكريكيت بين جنوب إفريقيا وإنجلترا بمعقل سنتوريون",
-      "trend": {
-        "title": "dane paterson",
-        "rank": 3,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "500+",
-        "appeared_at": "2026-12-27T08:50:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_790.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261227-0006",
       "state": "done",
@@ -1562,11 +1544,11 @@
     },
     {
       "request_id": "NR-20270101-0022",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "استراتيجية نتنياهو لإسقاط حكومة آيزنكوت عبر ورقة الموازنة والشارع",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_766.html",
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
@@ -1625,6 +1607,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270101-0028",
+      "state": "queued",
+      "stage": "writer",
+      "title": "مصرع 40 شخصاً على الأقل في انهيار ثلجي يدفن قرية في كشمير",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "الكاتب لسه قريب من صياغة «BBC News» (تشابه 65%) بعد 3 جولات تصحيح: «من جهته، أوضح النائب نذير أحمد خان لقناة إن دي تي في أن «القرية طُمرت بأكملها تح». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     }
   ]
 }
