@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T13:21:43Z",
+  "updated_at": "2027-01-01T13:21:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -19347,6 +19347,12 @@
           "reason_ar": "الرادار طلب الخبر «إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-01T13:21:45Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -19355,7 +19361,7 @@
       "publication": null,
       "request_id": "NR-20270101-0027",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -19380,16 +19386,11 @@
         ],
         "title": "إعلام إسرائيلي: تل أبيب تستعد لاحتمال تصعيد جديد مع إيران"
       },
-      "updated_at": "2027-01-01T13:21:40Z"
+      "updated_at": "2027-01-01T13:21:45Z",
+      "started_at": "2027-01-01T13:21:45Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T10:53:40Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طيران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T10:53:40Z",
       "robot": "radar",
@@ -20698,6 +20699,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-01T13:21:45Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0027 (المرحلة writer).",
+      "request_id": "NR-20270101-0027"
     }
   ]
 }
