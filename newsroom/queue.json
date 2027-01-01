@@ -20215,13 +20215,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T12:58:05Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0026 في 18 ثانية (كود 1).",
-      "request_id": "NR-20270101-0026"
-    },
-    {
       "at": "2027-01-01T12:58:09Z",
       "robot": "coordinator",
       "status": "restart",
@@ -21493,6 +21486,12 @@
     },
     {
       "at": "2027-01-01T17:10:58Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T17:13:37Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
