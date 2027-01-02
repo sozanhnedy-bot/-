@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:13:09Z",
+  "updated_at": "2027-01-02T13:13:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31820,20 +31820,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T12:11:31Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 381 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
-      "request_id": "NR-20270102-0032"
-    },
-    {
-      "at": "2027-01-02T12:11:32Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0032 في 11 ثانية (كود 1).",
-      "request_id": "NR-20270102-0032"
-    },
-    {
       "at": "2027-01-02T12:11:36Z",
       "robot": "coordinator",
       "status": "restart",
@@ -33146,6 +33132,18 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:13:12Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T13:13:12Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
