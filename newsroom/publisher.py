@@ -839,7 +839,86 @@ def body_is_roundup(article: dict) -> bool:
     return cues >= 2
 
 
-def thin_sourcing(item: dict) -> str:
+# استثناء المصدر الواحد (قرار المالك ٢ يناير ٢٠٢٧): بند بمصدر واحد حقيقي **ينشر**،
+# بشرط إن المصدر مسمّى في متن المقال («وفقاً لـ…»). الشرط إن الاسم نفسه يكون في
+# المتن — مش إشارة غامضة — عشان القارئ يعرف الخبر جاي منين، والاستثناء يتسجل بالاسم.
+def readable_sources(payload: dict) -> list[dict]:
+    return [source for source in (payload.get("sources") or [])
+            if len(str(source.get("text") or "").split()) >= MIN_SOURCE_WORDS_EACH]
+
+
+# تطبيع للمقارنة بين اسم المصدر والنص: العربية بتغيّر شكل الاسم حسب موقعه
+# («وفقاً لـ» + «اليوم السابع» بتتكتب «لليوم السابع» لأن لام الجر بتدغم في لام
+# التعريف)، فالمقارنة الحرفية بتفشل على خبر منسوب صح. التطبيع: تشكيل وتطويل
+# برّه، ألف/همزة/ياء/تاء مربوطة على شكل واحد، و«ال» التعريف من أول الكلمة.
+_TASHKEEL = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]")
+ATTRIBUTION_CUES = ("وفق", "نقلا", "بحسب")
+
+
+def source_match_key(text: str) -> str:
+    plain = _TASHKEEL.sub("", str(text or ""))
+    plain = (plain.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+             .replace("ؤ", "ء").replace("ئ", "ء")
+             .replace("ى", "ي").replace("ة", "ه"))
+    words = []
+    for word in common.normalize_ar(plain).split():
+        if word.startswith("ال") and len(word) > 3:
+            word = word[2:]
+        words.append(word)
+    return " ".join(words)
+
+
+def single_source_named(payload: dict, article_text: str) -> str:
+    """اسم المصدر لو البند معاه مصدر مقروء واحد بس واسمه مذكور في المتن."""
+    sources = readable_sources(payload)
+    if len(sources) != 1:
+        return ""
+    name = str(sources[0].get("name") or "").strip()
+    key = source_match_key(name)
+    if not key:
+        return ""
+    haystack = source_match_key(article_text)
+    if key in haystack:
+        return name
+    # متسامح: إشارة نسبة (وفق/نقلاً عن/بحسب) والاسم في نفس الجملة، عشان البند
+    # المنسوب مصدره يبان، مش نتصاد على صياغة.
+    first = key.split()[0]
+    for sentence in re.split(r"[.؟!\n،؛:]", str(article_text or "")):
+        sentence_key = source_match_key(sentence)
+        if first and first in sentence_key and any(cue in sentence_key for cue in ATTRIBUTION_CUES):
+            return name
+    return ""
+
+
+def sources_payload(item: dict) -> dict | None:
+    request_id = str(item.get("request_id") or "").strip()
+    path = common.SOURCES_DIR / (request_id + ".json")
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+
+
+def note_single_source_publish(queue: dict, item: dict, article_text: str) -> None:
+    """تسجيل النشر بمصدر واحد: الاسم وعدد الكلمات المحفوظة، والشرط اللي عدّى."""
+    if str(item.get("written_by") or "") == "agent":
+        return
+    payload = sources_payload(item)
+    if not payload:
+        return
+    name = single_source_named(payload, article_text)
+    if not name:
+        return
+    words = len(str(readable_sources(payload)[0].get("text") or "").split())
+    common.log_run(queue, "publisher", "single_source_publish",
+                   f"نشر بمصدر واحد: {name} ({words} كلمة محفوظة) واسمه مذكور في المتن "
+                   "— استثناء مسجّل (قرار ٢ يناير).", item["request_id"])
+    common.save_queue(queue)
+
+
+def thin_sourcing(item: dict, article_text: str = "") -> str:
     """مصادر رقيقة = ممنوع ينشر (قرار المالك ٢ يناير).
 
     بوست 0001 نزل بمصدرين: سي إن إن ٢٦ كلمة، والقدس العربي ما اتفتحش. القاعدة:
@@ -877,6 +956,9 @@ def thin_sourcing(item: dict) -> str:
         return ("بند وكيل وكل مصادره أقل من " + str(MIN_SOURCE_WORDS_EACH) + " كلمة "
                 "(0 مصدر مقروء من " + str(len(payload.get("sources") or [])) + ") — "
                 "متوقف للمراجعة، مش مرفوض: مصدر قصير حقيقي ينفع يمشي بعد ما حد يبص.")
+    if readable == 1 and single_source_named(payload, article_text):
+        # مصدر واحد حقيقي ومسمّى في المتن: ينشر (والتسجيل في note_single_source_publish).
+        return ""
     if readable < MIN_PUBLISH_SOURCES:
         return ("مصادر رقيقة: " + str(readable) + " مصدر بنص معتبر (الحد "
                 + str(MIN_PUBLISH_SOURCES) + " مصادر، كل واحد " + str(MIN_SOURCE_WORDS_EACH)
@@ -977,7 +1059,10 @@ def handler(queue: dict, item: dict | None) -> None:
             target_stage=common.STAGE_WRITER)
     if str(item.get("written_by") or "") == "agent":
         note_agent_sourcing(queue, item)
-    thin = thin_sourcing(item)
+    article_text = common.strip_tags(str(article.get("html") or article.get("text") or ""))
+    thin = thin_sourcing(item, article_text)
+    if not thin:
+        note_single_source_publish(queue, item, article_text)
     if thin:
         if str(item.get("written_by") or "") == "agent":
             # بند الوكيل بيتوقف للمراجعة، مش يترفض: مصدر قصير حقيقي (بيان رسمي) أو
