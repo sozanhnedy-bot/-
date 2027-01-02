@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:05:25Z",
+  "updated_at": "2027-01-02T09:05:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28150,7 +28150,7 @@
       "agent_first": true,
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "created_at": "2027-01-02T08:17:07Z",
@@ -28178,15 +28178,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T09:05:41Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب."
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 407 كلمة وأقل من الحد 450، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T09:03:56Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0023",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28211,8 +28217,8 @@
         ],
         "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق"
       },
-      "updated_at": "2027-01-02T09:05:25Z",
-      "started_at": "2027-01-02T09:05:25Z",
+      "updated_at": "2027-01-02T09:05:41Z",
+      "started_at": "2027-01-02T09:05:28Z",
       "fact_sheet": {
         "block_hash": "d658121bbd8b9a8f",
         "sheet": {
@@ -28305,7 +28311,7 @@
         }
       },
       "gates": {
-        "length": 1
+        "length": 2
       },
       "rejection": {
         "robot": "writer",
@@ -28427,30 +28433,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:53:42Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:53:42Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «دجاج» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:53:42Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محمود الجزار"
-    },
-    {
-      "at": "2027-01-02T06:53:42Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نيللي وشريهان"
-    },
     {
       "at": "2027-01-02T06:53:42Z",
       "robot": "radar",
@@ -29695,6 +29677,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0023 (المرحلة writer).",
+      "request_id": "NR-20270102-0023"
+    },
+    {
+      "at": "2027-01-02T09:05:34Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0023"
+    },
+    {
+      "at": "2027-01-02T09:05:34Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0023"
+    },
+    {
+      "at": "2027-01-02T09:05:41Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 436 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270102-0023"
+    },
+    {
+      "at": "2027-01-02T09:05:41Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0023 في 13 ثانية (كود 1).",
       "request_id": "NR-20270102-0023"
     }
   ]
