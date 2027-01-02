@@ -25718,12 +25718,6 @@
       "at": "2027-01-02T01:15:41Z",
       "robot": "radar",
       "status": "no_event",
-      "reason_ar": "ترند «samsung galaxy s27 ultra» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T01:15:41Z",
-      "robot": "radar",
-      "status": "no_event",
       "reason_ar": "ترند «leeds united f.c. vs everton f.c. standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
     {
@@ -26990,6 +26984,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T02:52:22Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
