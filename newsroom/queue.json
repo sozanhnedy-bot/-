@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:53:20Z",
+  "updated_at": "2027-01-02T01:53:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24698,6 +24698,12 @@
           "reason_ar": "الكاتب سلّم مقال «تصعيد عسكري إقليمي واسع واختراق أجواء الأردن عقب ضربات أمريكية وإسرائيلية على إيران» (320 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T01:53:22Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -24706,7 +24712,7 @@
       "publication": null,
       "request_id": "NR-20270102-0002",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24731,8 +24737,8 @@
         ],
         "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي"
       },
-      "updated_at": "2027-01-02T01:53:16Z",
-      "started_at": "2027-01-02T01:53:03Z",
+      "updated_at": "2027-01-02T01:53:22Z",
+      "started_at": "2027-01-02T01:53:22Z",
       "fact_sheet": {
         "block_hash": "069b1a022fb5669c",
         "sheet": {
@@ -24908,13 +24914,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:10:20Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0049: الرادار طلب الخبر «وكالة فارس: ترقب بدء الهجمات المضادة الإيرانية خلال دقائق» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0049"
-    },
     {
       "at": "2027-01-01T23:10:22Z",
       "robot": "radar",
@@ -26191,6 +26190,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0002 في 14 ثانية (كود 0).",
+      "request_id": "NR-20270102-0002"
+    },
+    {
+      "at": "2027-01-02T01:53:22Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0002 (المرحلة illustrator).",
       "request_id": "NR-20270102-0002"
     }
   ]
