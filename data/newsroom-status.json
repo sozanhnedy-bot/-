@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T13:54:39Z",
+  "generated_at": "2027-01-02T13:56:48Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 5,
+    "queued": 6,
     "running": 0,
     "blocked": 4,
     "done": 75,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0024",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "مايا دياب",
-      "trend": {
-        "appeared_at": "2026-12-31T20:10:00Z",
-        "geo": "EG",
-        "rank": 7,
-        "source": "google_trends_eg",
-        "title": "مايا دياب",
-        "traffic": "5000+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 419 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.almasryalyoum.com، www.khabrabyad.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
-    },
     {
       "request_id": "NR-20261231-0025",
       "state": "done",
@@ -1390,8 +1372,8 @@
     {
       "request_id": "NR-20270102-0043",
       "state": "queued",
-      "stage": "writer",
-      "title": "صور فضائية تكشف.. ماذا حدث في مطار بن غوريون قبل ساعات من الهجوم على إيران؟",
+      "stage": "illustrator",
+      "title": "تحركات مكثفة لطائرات التزود بالوقود الأمريكية بمطار بن غوريون بالتزامن مع ضربات ضد إيران",
       "trend": {
         "appeared_at": "2027-01-02T12:30:00Z",
         "geo": "SA",
@@ -1403,7 +1385,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 29%) بعد 3 جولات تصحيح: «أوضحت وحدة المصادر المفتوحة في شبكة الجزيرة عبر صور القمر الأوروبي سنتنيال-2 وجو». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0044",
@@ -1443,6 +1425,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "هل تنجح العمليات العسكرية الأمريكية الإسرائيلية الجديدة في إخضاع إيران؟",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0048",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إسرائيل توقف صادرات الغاز إلى مصر",
       "trend": null,
       "url": null,
       "image_ours": false,
