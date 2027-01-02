@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:20Z",
+  "updated_at": "2027-01-02T03:39:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25975,15 +25975,28 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:39:22Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة",
+        "generated_at": "2027-01-02T03:39:22Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0009",
-      "stage": "illustrator",
-      "state": "running",
+      "stage": "editor",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26008,8 +26021,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:20Z",
-      "started_at": "2027-01-02T03:39:20Z",
+      "updated_at": "2027-01-02T03:39:22Z",
+      "started_at": "2027-01-02T03:39:22Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26073,7 +26086,8 @@
             }
           ]
         }
-      }
+      },
+      "rejection": null
     },
     {
       "age_hours": 0.12,
@@ -26125,13 +26139,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:02:05Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270102-0003 في 18 ثانية (كود 0).",
-      "request_id": "NR-20270102-0003"
-    },
     {
       "at": "2027-01-02T02:02:08Z",
       "robot": "illustrator",
@@ -27396,6 +27403,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0009 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:23Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0009 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0009"
     }
   ]
