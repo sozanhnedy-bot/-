@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:50:41Z",
+  "generated_at": "2027-01-02T02:52:17Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -19,7 +19,7 @@
   ],
   "published_total": 72,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 46,
+  "dropped_insufficient_sources": 47,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -68,12 +68,12 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
+    "queued": 2,
     "running": 0,
     "blocked": 1,
     "done": 72,
     "failed": 1,
-    "dropped_insufficient_sources": 46,
+    "dropped_insufficient_sources": 47,
     "needs_review": 0
   },
   "items": [
@@ -1475,14 +1475,14 @@
     },
     {
       "request_id": "NR-20270102-0006",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\"",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 307 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 3 مصدر مقروء، منهم 3 مستقل (arabi21.com، arabic.cnn.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     },
     {
       "request_id": "NR-20270102-0007",
