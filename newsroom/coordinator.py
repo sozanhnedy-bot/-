@@ -828,7 +828,9 @@ def summary(queue: dict) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="منسّق غرفة الأخبار")
     parser.add_argument("--once", action="store_true", help="جولة واحدة ثم خروج")
-    parser.add_argument("--max-steps", type=int, default=8, help="أقصى عدد خطوات في الجولة")
+    # قرار ٢ يناير ٢٠٢٧: جولة = بند واحد. الرقم كان ٨، والجولة كانت تحرق
+    # ٤–٨ بنود ونداءاتها في نفس الدقيقة، فالحصة تخلص والطابور مايتحركش.
+    parser.add_argument("--max-steps", type=int, default=1, help="أقصى عدد خطوات في الجولة")
     parser.add_argument("--status", action="store_true", help="اطبع حالة الطابور فقط")
     parser.add_argument("--loop", action="store_true",
                         help="جولة طويلة: نبض كل ٢٥-٣٠ دقيقة لحد ما الوقت يخلص")
