@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:11:14Z",
+  "updated_at": "2027-01-02T05:11:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25836,7 +25836,8 @@
         "word_count": 205
       },
       "attempts": {
-        "editor": 2
+        "editor": 2,
+        "writer": 1
       },
       "category": "صراع",
       "created_at": "2027-01-02T02:40:33Z",
@@ -25918,6 +25919,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T05:11:16Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: طول المقال 205 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "image": {
@@ -25928,12 +25935,12 @@
         "alt": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
         "generated_at": "2027-01-02T03:30:20Z"
       },
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2027-01-02T05:11:12Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: طول المقال 205 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0008",
-      "stage": "editor",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25958,8 +25965,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T05:11:14Z",
-      "started_at": "2027-01-02T05:11:14Z",
+      "updated_at": "2027-01-02T05:11:16Z",
+      "started_at": "2027-01-02T05:11:16Z",
       "rejection": {
         "robot": "writer",
         "signature": "طول المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -25967,7 +25974,7 @@
       },
       "gates": {
         "other": 0,
-        "length": 1
+        "length": 2
       },
       "cut_count": 1
     },
@@ -26790,18 +26797,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:15:46Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «سعر الدهب» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T03:15:46Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سعر الريال مقابل الجنيه المصري» رياضة عادية — مش خبر مهم."
-    },
     {
       "at": "2027-01-02T03:15:46Z",
       "robot": "radar",
@@ -28066,6 +28061,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T05:11:16Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): طالبت، دفاعية، مقتضب، يسمعها، اتباع، والممتلكات",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T05:11:17Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0008"
     }
   ]
