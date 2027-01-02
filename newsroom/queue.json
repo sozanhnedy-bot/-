@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:31Z",
+  "updated_at": "2027-01-02T03:39:40Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25999,6 +25999,12 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+        },
+        {
+          "at": "2027-01-02T03:39:40Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": {
@@ -26014,7 +26020,7 @@
       "publication": null,
       "request_id": "NR-20270102-0009",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26039,8 +26045,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:28Z",
-      "started_at": "2027-01-02T03:39:27Z",
+      "updated_at": "2027-01-02T03:39:40Z",
+      "started_at": "2027-01-02T03:39:40Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26159,13 +26165,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:02:17Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "15 كلمة مش في القاموس ولا في المصادر (مسموحة): تسمية، دفاعية، وصارخية، بارزين، تزامنت، تزويد",
-      "request_id": "NR-20270102-0003"
-    },
     {
       "at": "2027-01-02T02:02:17Z",
       "robot": "editor",
@@ -27430,6 +27429,13 @@
       "robot": "editor",
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20270102-0009 في 3 ثانية (كود 0).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:40Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0009 (المرحلة publisher).",
       "request_id": "NR-20270102-0009"
     }
   ]
