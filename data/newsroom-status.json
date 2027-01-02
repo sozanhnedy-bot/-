@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:45:45Z",
+  "generated_at": "2027-01-02T05:09:07Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 49,
+  "dropped_insufficient_sources": 50,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -211,11 +211,11 @@
   "looping": [],
   "counts": {
     "queued": 3,
-    "running": 1,
+    "running": 0,
     "blocked": 0,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 49,
+    "dropped_insufficient_sources": 50,
     "needs_review": 0
   },
   "items": [
@@ -1549,14 +1549,14 @@
     },
     {
       "request_id": "NR-20270102-0008",
-      "state": "running",
+      "state": "queued",
       "stage": "editor",
       "title": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
     },
     {
       "request_id": "NR-20270102-0009",
@@ -1589,7 +1589,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 235 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "الكاتب لسه قريب من صياغة «RT عربية» (تشابه 40%) بعد 3 جولات تصحيح: «على الصعيد الدولي، أكدت منظمة الطاقة الذرية الإيرانية عبر بيان رسمي أنه «لا يشكل». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270102-0012",
@@ -1600,18 +1600,18 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 187 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0013",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "ترامب بعد استهداف خامنئي: سنعرف مصيره خلال يوم أو اثنين",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 435 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     }
   ]
 }
