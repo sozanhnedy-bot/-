@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:37:45Z",
+  "updated_at": "2027-01-02T07:39:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27480,6 +27480,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T07:39:04Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27488,7 +27494,7 @@
       "publication": null,
       "request_id": "NR-20270102-0018",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27519,8 +27525,8 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T07:37:41Z",
-      "started_at": "2027-01-02T07:37:24Z",
+      "updated_at": "2027-01-02T07:39:04Z",
+      "started_at": "2027-01-02T07:39:04Z",
       "fact_sheet": {
         "block_hash": "50882d7a6d3e47f0",
         "sheet": {
@@ -27772,13 +27778,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:41:46Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0015 (المرحلة writer).",
-      "request_id": "NR-20270102-0015"
-    },
     {
       "at": "2027-01-02T06:41:51Z",
       "robot": "writer",
@@ -29007,6 +29006,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T07:39:04Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
+      "request_id": "NR-20270102-0018"
     }
   ]
 }
