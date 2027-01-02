@@ -819,6 +819,21 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
         record_event(item, robot, STATE_QUEUED,
                      f"{reason_ar} (بوابة تنسيق «{gate}»، محاولة {gates[gate]}: إعادة بعد {wait} ثانية)")
         return
+    # قرار ٢ يناير ٢٠٢٧: بند بين ٣٠٠ والأرضية ما يتقفلش. أربعة من خمسة بنود اتقفلوا
+    # على الطول في ساعة، وواحد كان ناقص ٨ كلمات — القتل عند خط النهاية أسوأ من
+    # الاستنيا. البند بيتعلّم short ويفضل في الطابور بسببه المكتوب.
+    if (gate == "length" and int(item.get("short_words") or 0) >= SHORT_GRACE_WORDS
+            and gates.get(gate, 0) < GATE_LIMIT):
+        item["short"] = True
+        wait = int(delays[min(count, len(delays)) - 1]) if delays else 30
+        item["state"] = STATE_QUEUED
+        item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+        if target_stage:
+            item["stage"] = target_stage
+        record_event(item, robot, STATE_QUEUED,
+                     f"{reason_ar} (بند short: {item['short_words']} كلمة — بيفضل في الطابور "
+                     f"بدل ما يتقفل، إعادة بعد {wait} ثانية)")
+        return
     if retryable and gate in QUALITY_GATES and gates.get(gate, 0) >= GATE_ATTEMPT_LIMIT:
         # المحاولات خلصت على بوابة محتوى: البند يتشال من الطابور بسبب مسجّل،
         # والمنسّق يكمّل على البند اللي بعده في نفس الجولة.
@@ -1003,7 +1018,13 @@ def timeout_reason(robot: str, request_id: str | None, seconds: int) -> str:
 # رقم واحد لطول المقال في المشروع كله (قرار ٢ يناير ٢٠٢٧): الكاتب بيستهدف
 # ٤٥٠–٦٠٠، والمحرر بيقيس على ٤٥٠، والبوابة على ٤٥٠. الرقم هنا عشان الكاتب
 # والمحرر ياخدوه من مكان واحد من غير import دائري بينهم.
-ARTICLE_MIN_WORDS = 450
+# الأرضية ٣٣٠ (قرار ٢ يناير ٢٠٢٧، بالأرقام): وسيط آخر ٥٠ مقال ٢٩٣ كلمة، والتسعون
+# ٣٥١، وواحد بس من ٥٠ وصل ٤٥٠. الأرضية القديمة كانت فوق ٩٠٪ من إنتاج الكاتب، فكانت
+# سقف بيرمي مش عتبة بتحمي. الحد الأدنى الصارم ٢٥٠ مهما حصل.
+ARTICLE_MIN_WORDS = 330
+ARTICLE_HARD_MIN_WORDS = 250
+# أقل عدد كلمات يعتبر «قريب من الأرضية» مش قصير فعلاً.
+SHORT_GRACE_WORDS = 300
 
 # آخر ما كتبه الروبوت على stderr/stdout: بيتحط على البند لما يخرج بكود فشل بدون سبب.
 LAST_ROBOT_TAIL = ""
