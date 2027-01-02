@@ -1,4 +1,19 @@
-[main 74250fb] newsroom: بدء writer على NR-20270102-0002
- 1 file changed, 17 insertions(+), 10 deletions(-)
+[main ef172ae] newsroom: بدء editor على NR-20270102-0002
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+Unstaged changes after reset:
+D	_stage/backups/coverfig-2096121176864128416-20270102T015451Z.html
+M	_stage/coverfig-report.json
+M	newsroom/logs/coordinator-last.log
+M	newsroom/publisher.py
+M	newsroom/queue.json
+[main e27175c] newsroom: بدء editor على NR-20270102-0002
+ 1 file changed, 54 insertions(+), 48 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   d2b1588..e27175c  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء editor على NR-20270102-0002
+[coordinator] editor → NR-20270102-0002
+::error::اقتباس بدون اسم مصدره: «يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكة»، فرجع للكاتب.
+[main 3bdf1c3] newsroom: editor خلّص NR-20270102-0002
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
