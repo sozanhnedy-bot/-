@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:08:13Z",
+  "updated_at": "2027-01-02T10:18:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29382,12 +29382,6 @@
       "at": "2027-01-02T08:50:29Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «المصرى اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T08:50:29Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «سي إن إن بالعربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -30736,6 +30730,12 @@
       "status": "requeued",
       "reason_ar": "NR-20270102-0017 رجعت للطابور في مرحلة writer (كانت blocked في writer).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T10:18:19Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
