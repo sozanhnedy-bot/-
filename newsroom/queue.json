@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:42:43Z",
+  "updated_at": "2027-01-02T11:46:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30330,13 +30330,6 @@
     {
       "at": "2027-01-02T09:51:31Z",
       "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0018"
-    },
-    {
-      "at": "2027-01-02T09:51:31Z",
-      "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270102-0018"
@@ -31668,6 +31661,12 @@
       "status": "requeued",
       "reason_ar": "NR-20270102-0028 رجعت للطابور في مرحلة publisher (كانت blocked في writer).",
       "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T11:46:54Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
