@@ -79,7 +79,8 @@ class AdaptiveSectionsTests(unittest.TestCase):
         # قرار ٣١ ديسمبر: أربع أقسام ثابتة على ورقة حقائق صغيرة = البند يرجع دايمًا.
         self.assertEqual(writer.required_sections({"facts": ["ح"] * 4}), 2)
         self.assertEqual(writer.required_sections({"facts": ["ح"] * 6}), 3)
-        self.assertEqual(writer.required_sections({"facts": ["ح"] * 10}), 4)
+        # قرار ٢ يناير: الخطة تلات أقسام بعد شيل «ليه يهمك»، فالحد الأقصى ٣.
+        self.assertEqual(writer.required_sections({"facts": ["ح"] * 10}), 3)
         self.assertEqual(writer.required_sections({}), 2)
 
 if __name__ == "__main__":
