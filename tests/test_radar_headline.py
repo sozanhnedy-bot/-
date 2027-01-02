@@ -28,6 +28,11 @@ class BareEntityTest(unittest.TestCase):
         """«مصفاة جازان السعودية» عنوان حقيقي قصير — الخبر في الكلمة التانية."""
         self.assertIsNone(radar.not_a_headline("مصفاة جازان السعودية"))
 
+    def test_a_channel_or_newspaper_name_is_not_a_headline(self):
+        """0019: الرادار طلب بند عنوانه «سكاي نيوز عربية»."""
+        self.assertIsNotNone(radar.not_a_headline("سكاي نيوز عربية"))
+        self.assertIsNotNone(radar.not_a_headline("الجزيرة مباشر"))
+
     def test_a_person_name_is_not_a_headline(self):
         self.assertIsNotNone(radar.not_a_headline("محمد سامي"))
         self.assertIsNotNone(radar.not_a_headline("شاروخان"))
