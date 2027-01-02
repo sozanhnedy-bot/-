@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:28:00Z",
+  "updated_at": "2027-01-02T02:28:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25405,13 +25405,6 @@
     {
       "at": "2027-01-02T00:36:56Z",
       "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T00:36:56Z",
-      "robot": "writer",
       "status": "similarity_repair",
       "reason_ar": "جولة تصحيح 1: 4 جملة قريبة من المصدر — CNN بالعربية 51%، CNN بالعربية 29%، CNN بالعربية 100%",
       "request_id": "NR-20270101-0050"
@@ -26687,6 +26680,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): إقدام، اهتزاز، التحلمات، الفجائية، التشريعية، الشحنة",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:03Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270102-0004 في 3 ثانية (كود 0).",
       "request_id": "NR-20270102-0004"
     }
   ]
