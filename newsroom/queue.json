@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:24:58Z",
+  "updated_at": "2027-01-02T12:26:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30932,13 +30932,6 @@
     {
       "at": "2027-01-02T10:24:43Z",
       "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T10:24:43Z",
-      "robot": "writer",
       "status": "fact_sheet_thin",
       "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
       "request_id": "NR-20270102-0028"
@@ -32258,6 +32251,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:26:51Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ],
   "usage": [
