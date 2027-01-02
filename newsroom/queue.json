@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:58:32Z",
+  "updated_at": "2027-01-02T13:58:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32462,12 +32462,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T12:56:04Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2027-01-02T12:57:11Z",
       "robot": "writer",
       "status": "step_start",
@@ -33785,6 +33779,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "23 كلمة مش في القاموس ولا في المصادر (مسموحة): فضائية، تزامنا، الاستشعار، ساحات، المأخوذة، المرصودة",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T13:58:36Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0043 في 7 ثانية (كود 0).",
       "request_id": "NR-20270102-0043"
     }
   ],
