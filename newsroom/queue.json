@@ -27424,12 +27424,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T05:21:40Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
-    },
-    {
       "at": "2027-01-02T05:21:49Z",
       "robot": "radar",
       "status": "no_subject",
@@ -28651,6 +28645,12 @@
     },
     {
       "at": "2027-01-02T06:54:04Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T07:05:18Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
