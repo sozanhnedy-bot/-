@@ -68,6 +68,9 @@ class Script:
         return self.replies.pop(0) if self.replies else "{}"
 
 
+COVERED_REPLY = __import__("json").dumps({"covered": True, "stories": [], "missing": [], "suggested_title": "", "why": ""}, ensure_ascii=False)
+
+
 class WriterOriginalityTests(unittest.TestCase):
     def run_handler(self, replies):
         item = {"request_id": "NR-TEST-0001", "state": "queued", "stage": "writer",
@@ -98,9 +101,11 @@ class WriterOriginalityTests(unittest.TestCase):
         item, script = self.run_handler([
             __import__("json").dumps(FACTS, ensure_ascii=False),
             __import__("json").dumps(article_payload(CLEAN), ensure_ascii=False),
+            COVERED_REPLY,
         ])
-        self.assertEqual(len(script.prompts), 2, "لازم مرحلتين: حقائق ثم كتابة")
-        facts_prompt, writing_prompt = script.prompts
+        # +1: نداء فحص «العنوان بيغطي المتن» بعد ما المقال يتجمّع (قرار ٢ يناير ٢٠٢٧).
+        self.assertEqual(len(script.prompts), 3, "حقائق، كتابة، وفحص العنوان")
+        facts_prompt, writing_prompt = script.prompts[:2]
         self.assertIn(COPIED, facts_prompt, "مرحلة التفكيك بتقرأ المصدر")
         self.assertIn(COPIED, writing_prompt, "المتن بيوصل للكاتب للتفاصيل والسياق")
         self.assertIn("ممنوع نسخ ٥ كلمات متتالية", writing_prompt)
@@ -114,8 +119,9 @@ class WriterOriginalityTests(unittest.TestCase):
             __import__("json").dumps(FACTS, ensure_ascii=False),
             __import__("json").dumps(article_payload(COPIED), ensure_ascii=False),
             __import__("json").dumps(article_payload(CLEAN), ensure_ascii=False),
+            COVERED_REPLY,
         ])
-        self.assertEqual(len(script.prompts), 3, "مطلوب جولة تصحيح واحدة")
+        self.assertEqual(len(script.prompts), 4, "مطلوب جولة تصحيح واحدة + فحص العنوان")
         self.assertIn("قريبة أوي من صياغة المصدر", script.prompts[2])
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
         self.assertNotIn(COPIED, item["article"]["html"])
