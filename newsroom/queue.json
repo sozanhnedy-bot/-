@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:11:26Z",
+  "updated_at": "2027-01-02T05:11:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
-      "rtarabic.com": 5,
+      "rtarabic.com": 6,
       "daralmaref.com": 2,
       "www.alquds.co.uk": 23,
       "www.youm7.com": 1
@@ -26830,12 +26830,6 @@
     {
       "at": "2027-01-02T03:15:46Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
-    },
-    {
-      "at": "2027-01-02T03:15:46Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -28110,6 +28104,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T05:11:38Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 284)",
+      "request_id": "NR-20270102-0011"
     }
   ]
 }
