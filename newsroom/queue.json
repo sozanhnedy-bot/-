@@ -24060,9 +24060,7 @@
         "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
         "word_count": 273
       },
-      "attempts": {
-        "publisher": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
       "events": [
@@ -24161,16 +24159,22 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2027-01-02T02:30:04Z",
+          "robot": "operator",
+          "state": "queued",
+          "reason_ar": "فتح يدوي بعد ما قاعدة «٥ بلدان لوحده = دمج» اتشالت: البند مش دمج، والناشر حكم على نسخة فيها ٠ علامات انتقال و٥ بلدان."
         }
       ],
       "image": null,
-      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2027-01-02T08:18:54Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
       "started_at": "2027-01-02T02:18:51Z",
-      "state": "blocked",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24195,7 +24199,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T02:18:54Z",
+      "updated_at": "2027-01-02T02:30:04Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
