@@ -1,4 +1,14 @@
-[main 20215a9] newsroom: بدء writer على NR-20270102-0018
+[coordinator] الجولة دي اتحجزت بعد 60 ثانية (طلب من الجولة اللي قبلها)
+[main 7fa15da] newsroom: بدء writer على NR-20270102-0020
  1 file changed, 17 insertions(+), 10 deletions(-)
-From https://github.com/sozanhnedy-bot/-
- * branch            main       -> FETCH_HEAD
+Unstaged changes after reset:
+M	newsroom/common.py
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/writer.py
+[main db073f1] newsroom: بدء writer على NR-20270102-0020
+ 1 file changed, 24 insertions(+), 18 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   bd4cdda..db073f1  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0020
+[coordinator] writer → NR-20270102-0020

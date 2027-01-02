@@ -29300,13 +29300,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T08:39:04Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0021 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0021"
-    },
-    {
       "at": "2027-01-02T08:39:07Z",
       "robot": "illustrator",
       "status": "step_end",
@@ -30646,6 +30639,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T10:06:04Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
