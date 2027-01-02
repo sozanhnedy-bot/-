@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:16Z",
+  "updated_at": "2027-01-02T10:25:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29711,13 +29711,6 @@
     {
       "at": "2027-01-02T09:14:52Z",
       "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:14:52Z",
-      "robot": "writer",
       "status": "too_short",
       "reason_ar": "المقال 140 كلمة والمطلوب 450 — رجع للكاتب بعد محاولة التمديد.",
       "request_id": "NR-20270102-0017"
@@ -31068,6 +31061,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0028 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:20Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0028 في 5 ثانية (كود 0).",
       "request_id": "NR-20270102-0028"
     }
   ]
