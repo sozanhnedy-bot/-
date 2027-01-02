@@ -118,5 +118,40 @@ class RoundNeverStopsTests(unittest.TestCase):
         self.assertTrue(dispatch.called, "الجولة خرجت من غير ما تطلب الجولة اللي بعدها")
 
 
+def open_item(request_id: str, minutes_from_now: float) -> dict:
+    return {"request_id": request_id, "state": common.STATE_QUEUED,
+            "stage": common.STAGE_WRITER,
+            "next_attempt_at": (common.now_utc() + timedelta(minutes=minutes_from_now))
+            .isoformat().replace("+00:00", "Z")}
+
+
+class CloseRoundTest(unittest.TestCase):
+    """قرار ٢ يناير ٢٠٢٧: الجولة اللي فيها شغل مفتوح تطلب اللي بعدها في كل الحالات.
+
+    الحادثة: جولة ٠٥:٣٦Z خلصت بنجاح وفيه ٤ بنود مستحقة، وما طلبتش جولة — فالغرفة
+    قعدت ساعة والطابور ما اتحركش.
+    """
+
+    def test_due_work_requests_the_next_round(self):
+        queue = {"items": [open_item("NR-DUE", -5)], "log": []}
+        with mock.patch.object(coordinator, "request_next_round", return_value=True) as called:
+            self.assertTrue(coordinator.close_round(queue, 0))
+        self.assertTrue(called.called)
+        self.assertEqual(called.call_args[0][2], 60,
+                         "الشغل المستحق لازم جولة بعد دقيقة، مش تأجيل طويل")
+
+    def test_future_work_requests_a_round_at_its_time(self):
+        queue = {"items": [open_item("NR-LATER", 20)], "log": []}
+        with mock.patch.object(coordinator, "request_next_round", return_value=True) as called:
+            self.assertTrue(coordinator.close_round(queue, 600))
+        self.assertTrue(called.called)
+        self.assertGreater(called.call_args[0][2], 60)
+
+    def test_an_empty_queue_does_not_request_anything(self):
+        with mock.patch.object(coordinator, "request_next_round", return_value=True) as called:
+            self.assertFalse(coordinator.close_round({"items": [], "log": []}, 0))
+        self.assertFalse(called.called)
+
+
 if __name__ == "__main__":
     unittest.main()
