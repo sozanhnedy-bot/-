@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:17Z",
+  "updated_at": "2027-01-02T02:02:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25154,12 +25154,6 @@
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
       "status": "skipped_not_news",
       "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نادي الفيحاء"
     },
@@ -26434,6 +26428,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0003 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:21Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
