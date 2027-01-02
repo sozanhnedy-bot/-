@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:49:35Z",
+  "updated_at": "2027-01-02T01:51:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24647,6 +24647,12 @@
           "reason_ar": "الرادار طلب الخبر «الأردن يتعامل مع صواريخ اخترقت مجاله الجوي» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T01:51:18Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -24655,7 +24661,7 @@
       "publication": null,
       "request_id": "NR-20270102-0002",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24680,7 +24686,8 @@
         ],
         "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي"
       },
-      "updated_at": "2027-01-02T01:05:06Z"
+      "updated_at": "2027-01-02T01:51:18Z",
+      "started_at": "2027-01-02T01:51:18Z"
     },
     {
       "age_hours": 2.29,
@@ -24786,12 +24793,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:10:20Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T23:10:20Z",
       "robot": "radar",
@@ -26060,6 +26061,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T01:51:18Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0002 (المرحلة writer).",
+      "request_id": "NR-20270102-0002"
     }
   ]
 }
