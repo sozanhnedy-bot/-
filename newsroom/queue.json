@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:05:50Z",
+  "updated_at": "2027-01-02T10:05:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,7 +21,7 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 21,
+      "arabi21.com": 22,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 10,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 30,
+      "www.alquds.co.uk": 31,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -29095,12 +29095,12 @@
     {
       "request_id": "NR-20270102-0027",
       "created_at": "2027-01-02T09:17:37Z",
-      "updated_at": "2027-01-02T10:05:50Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2027-01-02T10:05:56Z",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "attempts": {},
-      "next_attempt_at": "2027-01-02T10:02:37Z",
-      "last_error_ar": null,
+      "next_attempt_at": null,
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 31 كلمة وأقل من الحد 330 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 330 كلمة خام))",
       "topic": {
         "title": "عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات",
         "primary_url": "https://www.alquds.co.uk/breaking_news/%d8%b9%d8%a7%d8%ac%d9%84-%d8%aa%d8%b9%d8%b1%d9%91%d8%b6-%d8%a7%d9%84%d8%b3%d9%81%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7/",
@@ -29133,15 +29133,21 @@
       "events": [
         {
           "at": "2027-01-02T09:17:37Z",
+          "reason_ar": "الرادار طلب الخبر «عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
-          "state": "queued",
-          "reason_ar": "الرادار طلب الخبر «عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات» من 2 مصادر (مسار الخلاصات)."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T10:05:50Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T10:05:56Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 31 كلمة وأقل من الحد 330 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 330 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "agent_first": true,
@@ -29293,13 +29299,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T08:38:46Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0022"
-    },
     {
       "at": "2027-01-02T08:38:46Z",
       "robot": "writer",
@@ -30640,6 +30639,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0027 (المرحلة writer).",
+      "request_id": "NR-20270102-0027"
+    },
+    {
+      "at": "2027-01-02T10:05:56Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 67)",
       "request_id": "NR-20270102-0027"
     }
   ]
