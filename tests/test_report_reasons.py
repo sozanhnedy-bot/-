@@ -103,3 +103,69 @@ class LoopTest(unittest.TestCase):
         it["state"] = common.STATE_CLOSED
         out = report.build({"items": [it], "log": []}, now=NOW)
         self.assertEqual(out["json"]["looping"], [])
+
+
+class CoverStoppedCounterTest(unittest.TestCase):
+    """عدّاد الغلاف في تقرير الصبح (قرار ٢ يناير ٢٠٢٧، بعد 0009)."""
+
+    def _queue(self, items):
+        return {"items": items, "log": []}
+
+    def test_cover_stopped_item_is_counted(self):
+        it = item(request_id="NR-T-COVER", reason=(
+            "الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز، والنشر من غير غلاف ممنوع — "
+            "البند واقف لحد ما تتوفر صورة غلاف."))
+        out = report.build(self._queue([it]), now=NOW)
+        self.assertEqual(out["json"]["stopped_for_cover_count"], 1)
+        self.assertEqual(out["json"]["stopped_for_cover"][0]["request_id"], "NR-T-COVER")
+        self.assertIn("واقفين بسبب الغلاف: 1", out["markdown"])
+
+    def test_the_number_shows_even_when_it_is_zero(self):
+        it = item(request_id="NR-T-OTHER", reason="حاجة تانية خالص")
+        out = report.build(self._queue([it]), now=NOW)
+        self.assertEqual(out["json"]["stopped_for_cover_count"], 0)
+        self.assertIn("واقفين بسبب الغلاف: 0", out["markdown"])
+
+    def test_published_items_do_not_count_as_stopped(self):
+        it = item(request_id="NR-T-PUB", reason="الرسّام قال مفيش صورة غلاف",
+                  publication={"url": "https://example.invalid/p.html"})
+        out = report.build(self._queue([it]), now=NOW)
+        self.assertEqual(out["json"]["stopped_for_cover_count"], 0)
+
+    def test_published_without_cover_is_counted_historically(self):
+        """0009 اتنشر بكارت عنوان: لازم يبان في الرقم التاريخي حتى لو البند done."""
+        it = item(request_id="NR-T-0009", state=common.STATE_DONE, next_in=None,
+                  reason=None,
+                  publication={"url": "https://example.invalid/p.html",
+                               "published_at": "2027-01-02T05:57:28+02:00",
+                               "cover_omitted": "title_card"})
+        out = report.build(self._queue([it]), now=NOW)
+        self.assertEqual(out["json"]["published_without_cover_count"], 1)
+        self.assertEqual(out["json"]["published_without_cover"][0]["request_id"], "NR-T-0009")
+        self.assertIn("اتنشر بلا غلاف: 1", out["markdown"])
+
+    def test_a_normal_published_post_is_not_counted(self):
+        it = item(request_id="NR-T-OK", state=common.STATE_DONE, next_in=None, reason=None,
+                  publication={"url": "https://example.invalid/q.html",
+                               "published_at": "2027-01-02T05:00:00+02:00"})
+        out = report.build(self._queue([it]), now=NOW)
+        self.assertEqual(out["json"]["published_without_cover_count"], 0)
+        self.assertIn("اتنشر بلا غلاف: 0", out["markdown"])
+
+    def test_the_historical_number_is_split_so_it_does_not_overstate(self):
+        """٤٠ بوست «اتنشر بلا غلاف» مش معناه ٤٠ بوست على الموقع بلا صورة دلوقتي."""
+        covered = item(request_id="NR-T-A", state=common.STATE_DONE, next_in=None, reason=None,
+                       publication={"url": "https://example.invalid/a.html", "cover_omitted": "title_card"})
+        covered["cover_backfill"] = {"status": "done"}
+        open_bf = item(request_id="NR-T-B", state=common.STATE_DONE, next_in=None, reason=None,
+                       publication={"url": "https://example.invalid/b.html", "cover_omitted": "title_card"})
+        open_bf["cover_backfill"] = {"status": "pending"}
+        old = item(request_id="NR-T-C", state=common.STATE_DONE, next_in=None, reason=None,
+                   publication={"url": "https://example.invalid/c.html", "cover_omitted": "title_card"})
+        out = report.build(self._queue([covered, open_bf, old]), now=NOW)
+        payload = out["json"]
+        self.assertEqual(payload["published_without_cover_count"], 3)
+        self.assertEqual(payload["published_without_cover_backfilled"], 1)
+        self.assertEqual(payload["published_without_cover_backfill_pending"], 1)
+        self.assertEqual(payload["published_without_cover_no_backfill_record"], 1)
+        self.assertIn("اتغطّى بعدها: 1", out["markdown"])

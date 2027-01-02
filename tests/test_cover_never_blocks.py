@@ -1,4 +1,9 @@
-"""الغلاف الناقص ما يقتلش خبر عدّى المحرر (قرار ٢ يناير)."""
+"""ممنوع النشر من غير غلاف (قرار ٢ يناير ٢٠٢٧، بعد 0009).
+
+التاريخ: 0009 اتنشر الساعة ٠٥:٥٧ بكارت عنوان من غير صورة، لأن الرسّام قال «مفيش
+صورة حقيقية ولا مطابقة كومنز» والمسار القديم كان بيعتبر الكلام ده إذن للنشر بلا
+غلاف. القرار: البند يوقف ويستنى صورة. الاختبارات دي بتقفل الباب ده.
+"""
 import sys
 import unittest
 from pathlib import Path
@@ -30,12 +35,17 @@ class CoverGateTest(unittest.TestCase):
         self.mocks = patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_no_photo_available_does_not_raise_and_does_not_block(self):
-        """الحالة اللي وقفت 0043: مفيش صورة خالص — لازم تعدّي للنشر من غير غلاف."""
+    def test_illustrator_gave_up_stops_the_item(self):
+        """0009: «مفيش صورة» مش إذن للنشر — البند يقف بسبب مكتوب."""
         entry = item()
         publisher.cover_gate({"items": [entry]}, entry, dict(NO_PHOTO), has_cover=False)
-        self.assertEqual(entry["state"], common.STATE_QUEUED)
-        self.assertIsNone(entry.get("last_error_ar"))
+        self.assertEqual(entry["state"], common.STATE_BLOCKED)
+        self.assertIn("غلاف", entry["last_error_ar"])
+        self.assertTrue(entry["next_attempt_at"])
+
+    def test_gave_up_does_not_burn_rounds(self):
+        entry = item()
+        publisher.cover_gate({"items": [entry]}, entry, dict(NO_PHOTO), has_cover=False)
         self.assertNotIn("cover_rounds", entry)
 
     def test_publish_path_without_cover_has_no_figure(self):
