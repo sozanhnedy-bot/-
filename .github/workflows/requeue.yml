@@ -60,7 +60,7 @@ jobs:
 
       - name: رجّع البند للطابور
         run: |
-          set -uo pipefail
+          set -euo pipefail
           args=(python -m newsroom.requeue "$REQUEST_ID" --stage "$STAGE" --json)
           if [ -n "${NOTE:-}" ]; then args+=(--note "$NOTE"); fi
           "${args[@]}"
