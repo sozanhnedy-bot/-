@@ -953,6 +953,26 @@ class Fatal(RobotError):
 
 
 ROBOT_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_ROBOT_TIMEOUT_SECONDS") or 1500)
+# مهلة صارمة للخطوة الواحدة على بند. الحادثة (٢ يناير ٢٠٢٧): المحرر علّق على
+# NR-20270102-0012 مرتين (٠٥:١١ و٠٦:٣٩)، وكل مرة قعد ١٥-٢٢ دقيقة من غير أي كتابة
+# لحد ما حارس «الشغلانة القديمة» رجّعها للطابور — يعني هنّج = انتظار ربع ساعة.
+# دلوقتي الخطوة اللي تعدّي المدة دي بتتقفل، والفشل بيتسجّل في وقته ومعاه آخر مخرجاتها.
+STEP_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_STEP_TIMEOUT_SECONDS") or 300)
+# الناشر بيستنى صورة المقال (وفي الوركفلو الاستنى ده بيطول)، فمهلته أوسع من الخطوة
+# العادية — من غير ما المهلة الصارمة تتوسّع على الكاتب والمحرر.
+PUBLISHER_STEP_TIMEOUT_SECONDS = int(
+    os.environ.get("NEWSROOM_PUBLISHER_STEP_TIMEOUT_SECONDS") or 600)
+
+
+def robot_timeout_seconds(request_id: str | None = None) -> int:
+    """مهلة الخطوة: للبند الواحد المهلة الصارمة، وللرادار (بلا بند) السقف القديم."""
+    return STEP_TIMEOUT_SECONDS if request_id else ROBOT_TIMEOUT_SECONDS
+
+
+def timeout_reason(robot: str, request_id: str | None, seconds: int) -> str:
+    """سبب عربي واضح لخطوة عدّت المدة."""
+    where = f" على {request_id}" if request_id else ""
+    return f"{robot} عدّى المهلة ({max(1, seconds // 60)} دقيقة){where} واتقفل"
 
 # رقم واحد لطول المقال في المشروع كله (قرار ٢ يناير ٢٠٢٧): الكاتب بيستهدف
 # ٤٥٠–٦٠٠، والمحرر بيقيس على ٤٥٠، والبوابة على ٤٥٠. الرقم هنا عشان الكاتب
@@ -961,6 +981,8 @@ ARTICLE_MIN_WORDS = 450
 
 # آخر ما كتبه الروبوت على stderr/stdout: بيتحط على البند لما يخرج بكود فشل بدون سبب.
 LAST_ROBOT_TAIL = ""
+# مهلة الخطوة اللي اتقتل عندها (٠ = ما اتقتلش).
+LAST_ROBOT_TIMEOUT = 0
 
 
 def robot_output_tail(lines: int = 3, limit: int = 400) -> str:
@@ -1022,24 +1044,33 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
     env = dict(os.environ)
     # المنسّق هو اللي بيمشي على الخطوات بالترتيب، فمايحتاجش الروبوت يدفع اللي بعده
     env["NEWSROOM_IN_PASS"] = "1"
+    global LAST_ROBOT_TAIL, LAST_ROBOT_TIMEOUT
+    LAST_ROBOT_TIMEOUT = 0
+    limit = robot_timeout_seconds(request_id)
+    if (robot or "").strip() == "publisher":
+        limit = PUBLISHER_STEP_TIMEOUT_SECONDS
     try:
         completed = subprocess.run(command, cwd=str(ROOT), env=env,
-                                   timeout=ROBOT_TIMEOUT_SECONDS,
+                                   timeout=limit,
                                    capture_output=True, text=True)
         # الحادثة (٢ يناير ٢٠٢٧): المحرر خرج بكود ١ مرتين على نفس البند، وسبب الانهيار
         # كان في لوج Actions بس — الطابور فضل من غير سبب. بنمسك آخر ١٥٠٠ حرف من
         # المخرجات ونحطها على البند، وبنطبعها في اللوج زي الأول.
-        global LAST_ROBOT_TAIL
         LAST_ROBOT_TAIL = ((completed.stderr or "") + (completed.stdout or ""))[-1500:]
         if completed.stdout:
             print(completed.stdout, end="", flush=True)
         if completed.stderr:
             print(completed.stderr, end="", file=sys.stderr, flush=True)
         return completed.returncode
-    except subprocess.TimeoutExpired:
-        LAST_ROBOT_TAIL = ""
-        print(f"[pass] {robot} اتعلّق أكتر من {ROBOT_TIMEOUT_SECONDS // 60} دقيقة واتقفل",
-              flush=True)
+    except subprocess.TimeoutExpired as expired:
+        # المخرجات اللي طلعت قبل القتل هي الدليل الوحيد على فين علّق.
+        LAST_ROBOT_TIMEOUT = limit
+        raw = (expired.stderr or b"") + (expired.stdout or b"")
+        if isinstance(raw, str):
+            LAST_ROBOT_TAIL = raw[-1500:]
+        else:
+            LAST_ROBOT_TAIL = raw.decode("utf-8", "replace")[-1500:]
+        print(f"[pass] {timeout_reason(robot, request_id, limit)}", flush=True)
         return 124
 
 
