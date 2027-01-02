@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:56:17Z",
+  "updated_at": "2027-01-02T02:01:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24960,129 +24960,57 @@
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
       "updated_at": "2027-01-02T01:39:27Z"
+    },
+    {
+      "age_hours": 4.38,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "صراع",
+      "created_at": "2027-01-02T02:01:41Z",
+      "events": [
+        {
+          "at": "2027-01-02T02:01:41Z",
+          "reason_ar": "الرادار طلب الخبر «تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟» من 2 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-02T02:46:41Z",
+      "publication": null,
+      "request_id": "NR-20270102-0005",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-02T02:01:41Z",
+        "primary_source": "الجزيرة نت",
+        "primary_url": "https://www.aljazeera.net/ebusiness/2027/1/2/%d8%aa%d8%ac%d8%af%d8%af-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d8%b9%d9%84%d9%89-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%87%d9%84-%d9%8a%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-%d8%a7%d9%84%d9%86%d9%81%d8%b7-100?traffic_source=rss",
+        "published_at": "2027-01-01T21:39:11Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "published_at": "2027-01-01T21:39:11Z",
+            "summary": "بعد ارتفاع خام برنت إلى أكثر من 90 دولارا، يهدد تجدد الحرب على إيران بتقويض توقعات تراجع أسعار النفط في 2027، وسط مخاوف من اضطراب إمدادات الخليج.",
+            "url": "https://www.aljazeera.net/ebusiness/2027/1/2/%d8%aa%d8%ac%d8%af%d8%af-%d8%a7%d9%84%d8%ad%d8%b1%d8%a8-%d8%b9%d9%84%d9%89-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%87%d9%84-%d9%8a%d8%aa%d8%ac%d8%a7%d9%88%d8%b2-%d8%a7%d9%84%d9%86%d9%81%d8%b7-100?traffic_source=rss"
+          },
+          {
+            "name": "RT عربية",
+            "published_at": "2027-01-02T01:42:31Z",
+            "summary": "دعا النائب الديمقراطي في الكونغرس الأمريكي رو خانا إلى بدء إجراءات عزل الرئيس دونالد ترامب، على خلفية الحرب ضد إيران، التي وصفها بأنها \"غير قانونية\".",
+            "url": "https://rtarabic.com/world/1870195-/"
+          }
+        ],
+        "title": "تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟"
+      },
+      "updated_at": "2027-01-02T02:01:41Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:49:34Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "NR-20270101-0043 كان منشور بالفعل على المدونة، اتسجّل done.",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T23:49:36Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0043 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T23:49:39Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0044 (المرحلة publisher).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T23:49:41Z",
-      "robot": "publisher",
-      "status": "cover_skipped",
-      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T23:49:43Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0044 على البلوجر.",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T23:49:47Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0044 في 5 ثانية (كود 0).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T23:49:49Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T23:49:54Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0045 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T23:49:56Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:50:02Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0046 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:50:04Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
-      "request_id": "NR-20270101-0048"
-    },
-    {
-      "at": "2027-01-01T23:50:09Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0048 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0048"
-    },
-    {
-      "at": "2027-01-01T23:50:11Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «العربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26249,6 +26177,115 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:01:26Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محسن رضائي"
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اخبار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الخرج» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الذهب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «cnn» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «wizards vs spurs» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الجزيرة نت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-02T02:01:41Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270102-0005: الرادار طلب الخبر «تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270102-0005"
     }
   ]
 }
