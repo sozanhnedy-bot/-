@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:15:45Z",
+  "updated_at": "2027-01-02T01:37:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24123,6 +24123,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-02T01:37:47Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -24131,8 +24137,8 @@
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T01:02:20Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T01:37:47Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24157,7 +24163,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T01:02:20Z",
+      "updated_at": "2027-01-02T01:37:47Z",
       "written_by": "agent"
     },
     {
@@ -24653,13 +24659,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:49:16Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "18 كلمة مش في القاموس ولا في المصادر (مسموحة): دبرته، توقيفات، وعصابات، سورية، تخريبية، محكما",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-01T22:49:18Z",
       "robot": "editor",
@@ -25942,6 +25941,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T01:37:47Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
