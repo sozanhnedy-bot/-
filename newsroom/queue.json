@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:18:51Z",
+  "updated_at": "2027-01-02T02:18:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24061,7 +24061,7 @@
         "word_count": 273
       },
       "attempts": {
-        "publisher": 1
+        "publisher": 2
       },
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
@@ -24155,16 +24155,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:18:54Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-02T02:07:43Z",
+      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2027-01-02T08:18:54Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
       "started_at": "2027-01-02T02:18:51Z",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24189,11 +24195,11 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T02:18:51Z",
+      "updated_at": "2027-01-02T02:18:54Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
-        "other": 2
+        "other": 4
       },
       "rejection": {
         "robot": "publisher",
@@ -25236,12 +25242,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:12:34Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
-    },
     {
       "at": "2027-01-02T00:19:51Z",
       "robot": "publisher",
@@ -26521,6 +26521,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T02:18:54Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
     }
   ]
