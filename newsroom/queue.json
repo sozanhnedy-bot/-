@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:00:05Z",
+  "updated_at": "2027-01-02T04:00:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24294,8 +24294,8 @@
         },
         "normalized_at": "2027-01-02T03:26:42Z"
       },
-      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور.",
-      "next_attempt_at": "2027-01-02T03:59:51Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": {
         "id": "6813752045681065084",
         "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html",
@@ -24308,9 +24308,9 @@
         "age_hours": 5.12
       },
       "request_id": "NR-20270101-0048",
-      "stage": "publisher",
-      "started_at": "2027-01-02T04:00:05Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-02T04:00:07Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24335,7 +24335,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T04:00:05Z",
+      "updated_at": "2027-01-02T04:00:07Z",
       "written_by": "agent",
       "cover_rounds": 0,
       "gates": {
@@ -26284,20 +26284,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:27:49Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0004 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0004"
-    },
-    {
-      "at": "2027-01-02T02:27:53Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270102-0004 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270102-0004"
-    },
-    {
       "at": "2027-01-02T02:27:57Z",
       "robot": "editor",
       "status": "step_start",
@@ -27549,6 +27535,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T04:00:07Z",
+      "robot": "publisher",
+      "status": "agent_thin_sources",
+      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T04:00:08Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 0 ثانية (كود 0).",
       "request_id": "NR-20270101-0048"
     }
   ]
