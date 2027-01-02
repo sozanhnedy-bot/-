@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:39:21Z",
+  "updated_at": "2027-01-02T07:39:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27785,13 +27785,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T06:42:04Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 68)",
-      "request_id": "NR-20270102-0016"
-    },
-    {
       "at": "2027-01-02T06:42:08Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -29019,6 +29012,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0018 في 15 ثانية (كود 1).",
       "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:25Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "كله بعيد والرادار لسه في فترته: فاضل 54 دقيقة — جولة جديدة بدل ما السلسلة تقف."
     }
   ]
 }
