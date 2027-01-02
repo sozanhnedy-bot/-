@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:52Z",
+  "updated_at": "2027-01-02T01:02:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24403,6 +24403,12 @@
           "reason_ar": "الكاتب سلّم مقال «تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران» (295 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T01:02:54Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -24411,7 +24417,7 @@
       "publication": null,
       "request_id": "NR-20270102-0001",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24436,8 +24442,8 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:02:49Z",
-      "started_at": "2027-01-02T01:02:37Z",
+      "updated_at": "2027-01-02T01:02:54Z",
+      "started_at": "2027-01-02T01:02:54Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
         "sheet": {
@@ -24493,12 +24499,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «طهران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T22:45:06Z",
       "robot": "radar",
@@ -25808,6 +25808,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0001 في 13 ثانية (كود 0).",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:02:54Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0001 (المرحلة illustrator).",
       "request_id": "NR-20270102-0001"
     }
   ]
