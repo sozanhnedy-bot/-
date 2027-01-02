@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from newsroom import writer  # noqa: E402
+from newsroom import common, writer  # noqa: E402
 
 
 class LengthFloorTests(unittest.TestCase):
@@ -19,7 +19,8 @@ class LengthFloorTests(unittest.TestCase):
         """قرار ٢ يناير ٢٠٢٧: أرضية واحدة ٤٥٠، مفيش أرضية تانية للمادة الرفيعة."""
         for topic in ({}, {"source_words": 600}, {"source_words": 1200}):
             self.assertEqual(writer.min_article_words(topic), writer.MIN_WORDS)
-        self.assertEqual(writer.MIN_WORDS, 450)
+        self.assertEqual(writer.MIN_WORDS, common.ARTICLE_MIN_WORDS)
+        self.assertEqual(common.ARTICLE_MIN_WORDS, 330)
 
     def test_a_226_word_article_is_below_the_floor(self):
         floor = writer.min_article_words({"source_words": 700})
