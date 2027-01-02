@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:36:05Z",
+  "generated_at": "2027-01-02T06:40:17Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -8,8 +8,8 @@
     "request_id": "NR-20270102-0009",
     "title": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة"
   },
-  "images_ours": 31,
-  "images_licensed": 4,
+  "images_ours": 30,
+  "images_licensed": 5,
   "images_none": 38,
   "closed_final": [
     {
@@ -21,8 +21,8 @@
   "stopped_for_image": [],
   "stopped_for_cover_count": 0,
   "published_without_cover_count": 40,
-  "published_without_cover_backfilled": 2,
-  "published_without_cover_backfill_pending": 3,
+  "published_without_cover_backfilled": 5,
+  "published_without_cover_backfill_pending": 0,
   "published_without_cover_no_backfill_record": 35,
   "published_without_cover": [
     {
@@ -142,21 +142,21 @@
       "cover_omitted": "title_card",
       "published_at": "2027-01-02T03:02:12+02:00",
       "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
-      "backfill_status": "pending"
+      "backfill_status": "done"
     },
     {
       "request_id": "NR-20270102-0001",
       "cover_omitted": "title_card",
       "published_at": "2027-01-02T03:37:59+02:00",
       "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
-      "backfill_status": "pending"
+      "backfill_status": "done"
     },
     {
       "request_id": "NR-20270102-0004",
       "cover_omitted": "title_card",
       "published_at": "2027-01-02T04:28:10+02:00",
       "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
-      "backfill_status": "pending"
+      "backfill_status": "done"
     },
     {
       "request_id": "NR-20270102-0009",
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 50,
+  "dropped_insufficient_sources": 51,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -210,12 +210,12 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 4,
-    "running": 0,
+    "queued": 2,
+    "running": 1,
     "blocked": 0,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 50,
+    "dropped_insufficient_sources": 51,
     "needs_review": 0
   },
   "items": [
@@ -1321,7 +1321,7 @@
       "title": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
       "trend": null,
       "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html",
-      "image_ours": true,
+      "image_ours": false,
       "image_gate_ok": true,
       "last_error_ar": null
     },
@@ -1539,7 +1539,7 @@
     },
     {
       "request_id": "NR-20270102-0012",
-      "state": "queued",
+      "state": "running",
       "stage": "editor",
       "title": "إدانة سعودية واسعة للضربات الإيرانية وتصعيد عسكري متسارع في المنطقة",
       "trend": null,
@@ -1561,8 +1561,8 @@
     },
     {
       "request_id": "NR-20270102-0014",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "الإمارات العربية المتحدة",
       "trend": {
         "appeared_at": "2027-01-02T04:00:00Z",
@@ -1575,7 +1575,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر غير كافية للكتابة: الحقائق المتاحة في المصادر حول التهديد الصاروخي في الإمارات محدودة للغاية ولا تكفي لكتابة تقرير بالحد الأدنى المطلوب 450 كلمة دون حشو معلومات غير مرتبطة. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20270102-0015",
@@ -1586,7 +1586,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 315 كلمة وأقل من الحد 450، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0016",
@@ -1597,7 +1597,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 338 كلمة وأقل من الحد 450، فرجع للكاتب."
     }
   ]
 }
