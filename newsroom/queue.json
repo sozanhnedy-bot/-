@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:18:59Z",
+  "updated_at": "2027-01-02T02:24:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25097,6 +25097,12 @@
           "reason_ar": "الرادار طلب الخبر «لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:24:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -25105,7 +25111,7 @@
       "publication": null,
       "request_id": "NR-20270102-0004",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25136,7 +25142,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T01:39:27Z"
+      "updated_at": "2027-01-02T02:24:27Z",
+      "started_at": "2027-01-02T02:24:27Z"
     },
     {
       "age_hours": 4.38,
@@ -25242,13 +25249,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:19:55Z",
-      "robot": "publisher",
-      "status": "cover_backfill_queued",
-      "reason_ar": "البوست نزل بلا غلاف — NR-20270101-0045 دخل طابور الباك-فيل.",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-02T00:19:55Z",
       "robot": "publisher",
@@ -26527,6 +26527,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:24:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0004 (المرحلة writer).",
+      "request_id": "NR-20270102-0004"
     }
   ]
 }
