@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:16Z",
+  "updated_at": "2027-01-02T01:02:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24111,6 +24111,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-02T01:02:18Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -24119,8 +24125,8 @@
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T00:20:11Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T01:02:18Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24145,7 +24151,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T00:20:12Z",
+      "updated_at": "2027-01-02T01:02:18Z",
       "written_by": "agent"
     },
     {
@@ -24377,12 +24383,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:43:04Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
     {
       "at": "2027-01-01T22:43:04Z",
       "robot": "radar",
@@ -25682,6 +25682,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0046 في 5 ثانية (كود 0).",
       "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-02T01:02:18Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
