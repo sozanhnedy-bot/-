@@ -390,25 +390,16 @@ def mark_cover_backfill(item: dict) -> None:
 
 
 def cover_gate(queue: dict, item: dict, image: dict | None, has_cover: bool) -> None:
-    """ممنوع النشر من غير غلاف حقيقي (قرار ١ يناير) — إلا لو مفيش صورة متاحة أصلًا.
+    """ممنوع النشر من غير غلاف (قرار ٢ يناير ٢٠٢٧، بعد 0009).
 
-    قرار ٢ يناير: الغلاف مش سبب يقتل خبر عدّى المحرر. لو الرسّام خلّص وقال مفيش صورة
-    حقيقية ولا كومنز، البند **بينشر من غير غلاف** بدل ما يرجع للرسّام في حلقة ويقف.
-    البوابة بتفضل بترجّع البند لما تكون فيه فرصة حقيقية لصورة (لسه ما اشتغلش، أو
-    الغلاف كارت عنوان مصمم).
+    0009 اتنشر بكارت عنوان من غير غلاف لأن الرسّام قال «مفيش صورة حقيقية ولا مطابقة
+    كومنز»، والمسار القديم كان بيعتبر الكلام ده سبب كافي للنشر بلا صورة. القرار
+    الجديد: البند يوقف ويستنى صورة. الرسّام بياخد دورتين، ولو خلّص وقال مفيش صورة
+    البند بيتوقف فورًا بسبب مكتوب بدل ما يفضل يلف في دورات على الفاضي.
     """
-    if illustrator_gave_up(image):
-        common.log_run(queue, "publisher", "cover_skipped",
-                       "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — "
-                       "الغلاف مش سبب يوقف خبر عدّى المحرر.",
-                       item.get("request_id"))
-        common.record_event(item, "publisher", common.STATE_QUEUED,
-                            "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز.")
-        print(json.dumps({"request_id": item.get("request_id"), "publish_without_cover": True},
-                         ensure_ascii=False), flush=True)
-        return
     rounds = int(item.get("cover_rounds") or 0)
-    if rounds < COVER_ROUNDS_MAX:
+    gave_up = illustrator_gave_up(image)
+    if not gave_up and rounds < COVER_ROUNDS_MAX:
         item["cover_rounds"] = rounds + 1
         common.save_queue(queue)
         raise common.Rejection(
@@ -416,17 +407,21 @@ def cover_gate(queue: dict, item: dict, image: dict | None, has_cover: bool) -> 
             f"(دورة {rounds + 1} من {COVER_ROUNDS_MAX}).",
             target_stage=common.STAGE_ILLUSTRATOR)
     item["state"] = common.STATE_BLOCKED
-    item["last_error_ar"] = ("مفيش صورة غلاف بعد دورتين من الرسّام — "
-                             "النشر من غير غلاف ممنوع، ومحتاج صورة من حد.")
+    if gave_up:
+        item["last_error_ar"] = ("الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز، والنشر من "
+                                 "غير غلاف ممنوع — البند واقف لحد ما تتوفر صورة غلاف.")
+        event = "الرسّام قال مفيش صورة، والبند وقف: ممنوع النشر من غير غلاف."
+        run_reason = "الرسّام قال مفيش صورة متاحة، والبند وقف — محتاج صورة من حد."
+    else:
+        item["last_error_ar"] = ("مفيش صورة غلاف بعد دورتين من الرسّام — "
+                                 "النشر من غير غلاف ممنوع، ومحتاج صورة من حد.")
+        event = f"استنى 30 دقيقة: مفيش صورة غلاف بعد {COVER_ROUNDS_MAX} دورات من الرسّام."
+        run_reason = ("الغلاف كارت عنوان مصمم، ومفيش صورة حقيقية بعد دورتين."
+                      if has_cover else
+                      "مفيش صورة غلاف بعد دورتين من الرسّام، والبند وقف.")
     item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(minutes=30))
-    common.record_event(
-        item, "publisher", common.STATE_BLOCKED,
-        f"استنى 30 دقيقة: مفيش صورة غلاف بعد {COVER_ROUNDS_MAX} دورات من الرسّام.")
-    common.log_run(queue, "publisher", "cover_missing",
-                   "الغلاف كارت عنوان مصمم، ومفيش صورة حقيقية بعد دورتين."
-                   if has_cover else
-                   "مفيش صورة غلاف بعد دورتين من الرسّام، والبند وقف.",
-                   item["request_id"])
+    common.record_event(item, "publisher", common.STATE_BLOCKED, event)
+    common.log_run(queue, "publisher", "cover_missing", run_reason, item["request_id"])
     common.save_queue(queue)
     common.git_commit(["newsroom/queue.json"],
                       f"newsroom: {item['request_id']} وقف بسبب غلاف ناقص")
@@ -699,13 +694,21 @@ def mark_already_published(queue: dict, item: dict, article: dict, image: dict,
                            post: dict) -> str:
     """تسجيل بوست موجود بالفعل كـdone من غير نشر تاني."""
     post_url = str(post.get("url") or "")
+    # البوست اللي بنلقاه منشور بالفعل بنتحقق من صورته من رابطها هنا كمان. قبل كده كان
+    # بيتسجّل image_verified: false دايمًا، فسجل 0048 فضل يقول «الصورة مش متحققة» وهي
+    # متحققة وشغالة — وسجل بيكدب بيخلّي أي مراجعة بعدين تشك فيه (٢ يناير ٢٠٢٧).
+    image_url = str(image.get("url") or "")
+    image_ok, image_detail = (False, "مفيش رابط صورة")
+    if image_url:
+        image_ok, image_detail = probe_image(image_url)
     item["publication"] = {
         "id": post.get("id"),
         "url": post_url,
         "labels": [label for label in (post.get("labels") or article.get("labels") or [])],
         "published_at": post.get("published") or common.iso(),
-        "image_url": str(image.get("url") or ""),
-        "image_verified": False,
+        "image_url": image_url,
+        "image_verified": bool(image_ok),
+        "image_check": image_detail,
         "found_on_blog": True,
     }
     common.note_publish_age(item)

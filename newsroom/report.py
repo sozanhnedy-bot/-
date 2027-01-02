@@ -55,6 +55,10 @@ def is_waiting(item: dict, now: datetime) -> bool:
         return False
     if str(item.get("stage")) != common.STAGE_PUBLISHER:
         return False
+    # لازم السبب يقول إنه فاصل نشر. بند واقف على الغلاف عنده موعد إعادة محاولة كمان،
+    # وكان بيتحسب «مستني دوره» فيختفي من عدّاد الغلاف (٢ يناير ٢٠٢٧).
+    if "الفاصل" not in item_reason(item):
+        return False
     moment = _when(item.get("next_attempt_at"))
     return moment is not None and moment > now
 
@@ -138,6 +142,21 @@ def build(queue: dict, now: datetime | None = None) -> dict:
              and id(i) not in waiting_ids and id(i) not in published_ids
              and id(i) not in closed_ids]
     stopped_for_image = [i for i in stuck if "صورة" in item_reason(i)]
+    # عدّاد الغلاف (قرار ٢ يناير ٢٠٢٧، بعد 0009): البند اللي واقف عشان مفيش صورة غلاف
+    # رقم لوحده، عشان نعرف نفرّق بين مشكلة صور ومشكلة أخبار.
+    stopped_for_cover = [i for i in stuck if "غلاف" in item_reason(i)]
+    # الرقم التاريخي (قرار ٢ يناير ٢٠٢٧): كام بوست اتنشر بلا غلاف فعلًا. العدّاد
+    # التاني بيقيس الواقفين دلوقتي؛ ده بيقيس اللي عدّى، عشان نعرف المشكلة بتتكرر ولا لأ.
+    published_no_cover = [i for i in published
+                          if str((i.get("publication") or {}).get("cover_omitted") or "").strip()]
+    # تفصيل الرقم: مش كلهم لسه بلا غلاف. فيه بوستات اترجّع لها غلاف بعد النشر، وفيه
+    # باك-فيل لسه مفتوح، وفيه بوستات أقدم من وجود الباك-فيل أصلًا. الرقم الكبير لوحده
+    # كان هيوحي إن ٤٠ بوست على الموقع بلا صورة، وده مش صحيح.
+    cover_backfill_status = {str(i.get("request_id")): str((i.get("cover_backfill") or {}).get("status") or "")
+                             for i in published_no_cover}
+    backfilled_done = sum(1 for v in cover_backfill_status.values() if v == "done")
+    backfill_pending = sum(1 for v in cover_backfill_status.values() if v == "pending")
+    backfill_unknown = len(published_no_cover) - backfilled_done - backfill_pending
 
     # بند بيلف: رجع للكاتب بعد المحرر/الرسّام مرة أو أكتر.
     # بس البنود اللي لسه في السكة: المقفولة/المترمية تاريخها مش عطل حالي.
@@ -180,7 +199,11 @@ def build(queue: dict, now: datetime | None = None) -> dict:
                   f"مستنية الدور (فاصل النشر): {len(waiting)}")
     image_line = (f"الصور: {len(ours)} من إنتاجنا · {len(licensed)} مرخّصة ومنسوبة · "
                   f"{len(no_image)} بدون صورة — من {len(published)} خبر منشور"
-                  + (f" · أخبار اتوقفت بسبب صورة: {len(stopped_for_image)}" if stopped_for_image else ""))
+                  + (f" · أخبار اتوقفت بسبب صورة: {len(stopped_for_image)}" if stopped_for_image else "")
+                  + f" · واقفين بسبب الغلاف: {len(stopped_for_cover)}"
+                  + f" · اتنشر بلا غلاف: {len(published_no_cover)}"
+                  + f" (اتغطّى بعدها: {backfilled_done} · باك-فيل مفتوح: {backfill_pending}"
+                  + f" · من غير سجل باك-فيل: {backfill_unknown})")
 
     def row(item: dict) -> str:
         title = ((item.get("article") or {}).get("title")
@@ -246,6 +269,22 @@ def build(queue: dict, now: datetime | None = None) -> dict:
         "published_total": len(published),
         "stopped_for_image": [{"request_id": i.get("request_id"),
                                "reason_ar": i.get("last_error_ar")} for i in stopped_for_image],
+        "stopped_for_cover_count": len(stopped_for_cover),
+        "published_without_cover_count": len(published_no_cover),
+        "published_without_cover_backfilled": backfilled_done,
+        "published_without_cover_backfill_pending": backfill_pending,
+        "published_without_cover_no_backfill_record": backfill_unknown,
+        "published_without_cover": [{"request_id": i.get("request_id"),
+                                     "cover_omitted": (i.get("publication") or {}).get("cover_omitted"),
+                                     "published_at": (i.get("publication") or {}).get("published_at"),
+                                     "url": (i.get("publication") or {}).get("url"),
+                                     "backfill_status": (i.get("cover_backfill") or {}).get("status")}
+                                    for i in published_no_cover[-20:]],
+        "stopped_for_cover": [{"request_id": i.get("request_id"),
+                               "reason_ar": item_reason(i),
+                               "cover_rounds": i.get("cover_rounds") or 0,
+                               "next_attempt_at": i.get("next_attempt_at")}
+                              for i in stopped_for_cover],
         "dropped_insufficient_sources": counts.get(common.STATE_DROPPED, 0),
         "dropped_not_important": [{"request_id": i.get("request_id"),
                                    "reason_ar": item_reason(i),
