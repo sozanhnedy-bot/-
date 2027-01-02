@@ -481,40 +481,65 @@ def check_image_binding(queue: dict, item: dict) -> None:
                 "فمينفعش تتنشر في خبرين. رجع للرسّام.", target_stage=common.STAGE_ILLUSTRATOR)
 
 
-def verify_published_image(post_url: str, image_url: str) -> None:
-    """بعد النشر: يتأكد إن البوست بيعرض صورة الخبر نفسه فعلًا.
+IMAGE_MIN_BYTES = 5000
+NEWS_IMAGE_RE = re.compile(r"assets/news-images/([^\"'?#\s<>]+)")
 
-    بيفتح صفحة البوست المنشورة ويدوّر على رابط الصورة (أو اسم ملفها، لأن البلوجر
-    بيلفّ الروابط أحيانًا). لو ما لقهاش، البوست بيتسجّل blocked مع رابطه عشان
-    يتراجع، بدل ما يعدّي وهو شايل صورة غلط.
+
+def probe_image(url: str) -> tuple[bool, str]:
+    """الصورة نفسها هي الدليل: نطلبها ونتأكد إن اللي رجع ملف صورة فعلي."""
+    if not str(url or "").strip():
+        return False, "مفيش رابط صورة"
+    try:
+        payload, ctype = common.http_get_image(url)
+    except Exception as exc:  # noqa: BLE001 - أي فشل طلب معناه الصورة مش متاحة
+        return False, f"طلب الصورة فشل ({type(exc).__name__})"
+    ctype = str(ctype or "").lower()
+    if not ctype.startswith("image/"):
+        return False, f"الرابط رجّع «{ctype or 'نوع غير معروف'}» مش صورة"
+    if len(payload) < IMAGE_MIN_BYTES:
+        return False, f"الملف صغير بشكل غير معقول ({len(payload)} بايت)"
+    return True, f"{ctype} · {len(payload)} بايت"
+
+
+def verify_published_image(post_url: str, image_url: str) -> None:
+    """بعد النشر: رابط الصورة هو الحكم، وقراءة صفحة البوست إشارة مساعدة بس.
+
+    ٢ يناير ٢٠٢٧ (0048): الناشر قرا صفحة البوست من الـrunner وخد HTTPError،
+    فسجّل البند blocked بحجة «الصفحة مش بتعرض صورة الخبر» — والصورة كانت شغالة
+    (200 · 225,559 بايت) والبوست بيعرضها بالكابشن. قراءة صفحة بلوجر مش موثوقة،
+    فما ينفعش تكون هي اللي بتحجب بند اتنشر فعلًا.
     """
-    name = image_url.rsplit("/", 1)[-1]
-    # الصورة لازم تكون متاحة على دومين الموقع قبل ما نحكم على الصفحة.
-    # ٢ يناير ٢٠٢٧: 0043 اتنشر والصورة كانت لسه على deploy، فالفحص شاف صفحة
-    # من غير صورة ووقف البند blocked ٣٣ دقيقة بحجة كاذبة، والصورة كانت موجودة
-    # في البوست فعلًا. الانتظار هنا أرخص من إنذار كاذب بيشبه العطل الحقيقي.
-    if image_url:
-        image_deadline = time.time() + IMAGE_WAIT_SECONDS
-        while not common.http_head_ok(image_url) and time.time() < image_deadline:
-            print(f"[publisher] الصورة لسه مش متاحة قبل فحص البوست: {image_url}", flush=True)
-            time.sleep(IMAGE_POLL_SECONDS)
-    problem = "الصفحة ما اتقرتش"
     deadline = time.time() + PUBLISH_VERIFY_SECONDS
+    detail = "الصورة لسه مش متاحة"
     while True:
-        try:
-            page = common.http_get(post_url, timeout=30).decode("utf-8", "replace")
-        except Exception as exc:  # noqa: BLE001 - أي فشل قراءة معناه إن التحقق ما تمّش
-            problem = f"قراءة البوست فشلت ({type(exc).__name__})"
-        else:
-            if image_url and (image_url in page or (name and name in page)):
-                return
-            problem = "الصفحة ظهرت بس من غير صورة الخبر"
-        if time.time() >= deadline:
+        ok, detail = probe_image(image_url)
+        if ok:
             break
+        if time.time() >= deadline:
+            raise common.Blocked(
+                f"صورة المقال مش متاحة على {image_url} — {detail}. "
+                "النشر بيستنى الصورة تطلع على الموقع قبل ما يتحسب منشور.")
+        print(f"[publisher] الصورة لسه مش متاحة: {detail}", flush=True)
         time.sleep(PUBLISH_VERIFY_POLL_SECONDS)
-    raise common.Blocked(
-        f"البوست اتنشر ({post_url}) بس الصفحة مش بتعرض صورة الخبر {image_url} — {problem}. "
-        "محتاج مراجعة قبل ما يتحسب منشور.")
+
+    name = image_url.rsplit("/", 1)[-1]
+    try:
+        page = common.http_get(post_url, timeout=30).decode("utf-8", "replace")
+    except Exception as exc:  # noqa: BLE001 - القراءة المساعدة ما بتحجبش
+        print(f"[publisher] صفحة البوست ما اتقرتش ({type(exc).__name__}) — "
+              f"الصورة متحققة من رابطها: {detail}", flush=True)
+        return
+    if image_url and (image_url in page or (name and name in page)):
+        print(f"[publisher] البوست بيعرض الصورة، والصورة متحققة: {detail}", flush=True)
+        return
+    # الصفحة اتقرت فعلًا وفيها صورة تانية من صور الموقع: ده دليل حقيقي على غلاف غلط.
+    others = [found for found in NEWS_IMAGE_RE.findall(page) if name and name not in found]
+    if others:
+        raise common.Blocked(
+            f"البوست اتنشر ({post_url}) بيعرض صورة تانية ({others[0]}) مش صورة الخبر "
+            f"({image_url}). محتاج مراجعة قبل ما يتحسب منشور.")
+    print(f"[publisher] تحذير: الصورة متحققة من رابطها ({detail}) بس مش لاقيها "
+          "في نص صفحة البوست — إشارة مساعدة، مش حجب.", flush=True)
 
 
 def recent_posts(creds: dict, token: str, limit: int = 100) -> list[dict]:
