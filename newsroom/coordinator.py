@@ -266,6 +266,25 @@ def resume_stalled(queue: dict) -> int:
     return 0
 
 
+def close_round(queue: dict, waited_seconds: int = 0) -> bool:
+    """يقفل الجولة: أي شغل مفتوح = طلب الجولة اللي بعدها، من غير استثناء.
+
+    الحادثة (٢ يناير ٢٠٢٧): جولة ٠٥:٣٦Z خلصت بنجاح وفيه أربع بنود مستحقة (0012،
+    0014، 0015، 0016)، وما طلبتش اللي بعدها. الغرفة قعدت ساعة كاملة والبنود واقفة.
+    المسار اللي كان بيسيب الحالة دي هو «فيه شغل مستحق» — كان بيخرج من غير ما يطلب
+    جولة، لأن الفرع اللي بيطلب كان مشروط بـ«مفيش شغل مستحق».
+    """
+    if not open_items(queue):
+        return False
+    if common.due_items(queue):
+        return request_next_round(queue, "شغل لسه مستحق بعد الجولة — طلب جولة جديدة.", 60)
+    wait = int(open_wait_seconds(queue) or 0)
+    minutes = max(1, int(round(wait / 60)))
+    reason = (f"الشغل المفتوح لسه مش مستحق بعد {waited_seconds // 60} دقايق انتظار — "
+              f"الجولة الجاية بعد {minutes} دقيقة.")
+    return request_next_round(queue, reason, min(wait, NEXT_ROUND_MAX_DELAY_SECONDS))
+
+
 def request_next_round(queue: dict, reason: str, delay_seconds: int | None = None) -> bool:
     """تخلّف الجولة نفسها: تسجّل السبب، تدفع الطابور، وتطلب التشغيل اللي بعده بتأجيل.
 
@@ -884,13 +903,9 @@ def main() -> int:
             time.sleep(nap)
             final = run_pass(common.load_queue(), max(1, args.max_steps))
             print(summary(final), flush=True)
-        if open_items(final) and not common.due_items(final):
-            minutes = max(1, int(round((open_wait_seconds(final) or 0) / 60)))
-            reason = (f"الشغل المفتوح لسه مش مستحق بعد {nap // 60} دقايق انتظار — "
-                      f"الجولة الجاية بعد {minutes} دقيقة.")
-            print(f"[coordinator] {reason}", flush=True)
-            request_next_round(common.load_queue(), reason, min(int(open_wait_seconds(final) or 0),
-                                                               NEXT_ROUND_MAX_DELAY_SECONDS))
+        # قرار ٢ يناير ٢٠٢٧: أي جولة تخلص وفيه شغل مفتوح تطلب اللي بعدها، حتى لو الشغل
+        # مستحق دلوقتي — مش بس لما يكون بعيد.
+        close_round(common.load_queue(), nap)
         return 0
 
     # الطابور فاضي: نستنى لحد ما الرادار يبقى مسموح له (حد الساعة بين النشرات)،
@@ -916,7 +931,7 @@ def main() -> int:
         common.run_robot("radar")
         final = run_pass(common.load_queue(), max(1, args.max_steps))
         print(summary(final), flush=True)
-        if not open_items(final):
+        if not close_round(common.load_queue(), nap):
             request_next_round(final, "لسه فاضي بعد الرادار: طلب جولة جديدة.")
     return 0
 
