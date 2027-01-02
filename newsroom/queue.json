@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:23:06Z",
+  "updated_at": "2027-01-02T13:24:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31692,14 +31692,14 @@
     {
       "request_id": "NR-20270102-0042",
       "created_at": "2027-01-02T12:34:44Z",
-      "updated_at": "2027-01-02T13:23:06Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2027-01-02T13:24:25Z",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T13:22:17Z",
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 60%) بعد 3 جولات تصحيح: «وشددت الوزارة على موقف المملكة القاضي بأن «السعودية تعبّر عن تضامنها الكامل مع ا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «النهار» (تشابه 47%) بعد 3 جولات تصحيح: «أعلنت وزارة الخارجية الإماراتية أن الهجمات الإيرانية على أراضيها أسفرت عن خسائر ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "topic": {
         "title": "إدانات خليجية وعربية للهجمات الإيرانية وتحذيرات من اتساع التصعيد",
         "primary_url": "https://aawsat.com/node/5359423",
@@ -31759,10 +31759,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T13:24:25Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «النهار» (تشابه 47%) بعد 3 جولات تصحيح: «أعلنت وزارة الخارجية الإماراتية أن الهجمات الإيرانية على أراضيها أسفرت عن خسائر ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:23:06Z",
+      "started_at": "2027-01-02T13:23:10Z",
       "fact_sheet": {
         "block_hash": "d94ccb05a2187b2d",
         "sheet": {
@@ -31815,7 +31821,7 @@
         }
       },
       "gates": {
-        "similarity": 1
+        "similarity": 2
       },
       "rejection": {
         "robot": "writer",
@@ -31979,36 +31985,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:24:55Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 7 دقايق انتظار — الجولة الجاية بعد 2 دقيقة."
-    },
-    {
-      "at": "2027-01-02T12:24:57Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T12:24:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T12:26:51Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T12:26:54Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
     {
       "at": "2027-01-02T12:26:54Z",
       "robot": "coordinator",
@@ -33303,6 +33279,41 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0042 (المرحلة writer).",
       "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:23:14Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:23:15Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:23:15Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:24:01Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 2 جملة قريبة من المصدر — النهار 47%، الشرق الأوسط 35%",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:24:25Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0042 في 76 ثانية (كود 1).",
+      "request_id": "NR-20270102-0042"
     }
   ],
   "usage": [
@@ -34312,6 +34323,46 @@
       "status": "ok",
       "prompt_tokens": 1265,
       "completion_tokens": 1769,
+      "json_mode": true,
+      "label": "إعادة الكتابة",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:23:20Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 6260,
+      "completion_tokens": 1848,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:23:40Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error:InternalServerError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:24:01Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error:InternalServerError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "كثافة الفقرات",
+      "request_id": "NR-20270102-0042"
+    },
+    {
+      "at": "2027-01-02T13:24:25Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1243,
+      "completion_tokens": 1681,
       "json_mode": true,
       "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0042"
