@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:37:55Z",
+  "updated_at": "2027-01-02T01:37:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24486,6 +24486,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T01:37:57Z",
+          "robot": "publisher",
+          "state": "queued",
+          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز."
+        },
+        {
+          "at": "2027-01-02T01:37:59Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html"
         }
       ],
       "image": {
@@ -24496,12 +24508,23 @@
         "alt": "تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران",
         "generated_at": "2027-01-02T01:02:57Z"
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-02T01:32:08Z",
-      "publication": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "2096121176864128416",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-02T03:37:59+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 1.47
+      },
       "request_id": "NR-20270102-0001",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "done",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24526,8 +24549,8 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:37:55Z",
-      "started_at": "2027-01-02T01:37:55Z",
+      "updated_at": "2027-01-02T01:37:59Z",
+      "started_at": "2027-01-02T01:37:57Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
         "sheet": {
@@ -24581,8 +24604,23 @@
         }
       },
       "rejection": null,
-      "handoff_at": "2027-01-02T01:03:02Z",
-      "claim": null
+      "handoff_at": null,
+      "claim": null,
+      "blog_check": {
+        "checked_at": "2027-01-02T01:37:58Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.55,
+        "matched": false,
+        "matched_url": null
+      },
+      "cover_backfill": {
+        "status": "pending",
+        "post_id": "2096121176864128416",
+        "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
+        "queued_at": "2027-01-02T01:37:59Z",
+        "attempts": 0
+      }
     },
     {
       "age_hours": 0.07,
@@ -24682,26 +24720,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:49:22Z",
-      "robot": "publisher",
-      "status": "cover_skipped",
-      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:59:23Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270101-0045 في 601 ثانية (كود 1).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:59:55Z",
-      "robot": "coordinator",
-      "status": "failed",
-      "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 2027-01-01T22:55:58Z) والدمج فشل بعد 3 محاولات: الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة."
-    },
     {
       "at": "2027-01-01T22:59:58Z",
       "robot": "coordinator",
@@ -25970,6 +25988,27 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270102-0001 (المرحلة publisher).",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:37:57Z",
+      "robot": "publisher",
+      "status": "cover_skipped",
+      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:37:59Z",
+      "robot": "publisher",
+      "status": "cover_backfill_queued",
+      "reason_ar": "البوست نزل بلا غلاف — NR-20270102-0001 دخل طابور الباك-فيل.",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:37:59Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270102-0001 على البلوجر.",
       "request_id": "NR-20270102-0001"
     }
   ]
