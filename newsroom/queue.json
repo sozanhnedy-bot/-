@@ -29849,13 +29849,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:25:04Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 381 كلمة والمطلوب 450 — رجع للكاتب بعد محاولة التمديد.",
-      "request_id": "NR-20270102-0024"
-    },
-    {
       "at": "2027-01-02T09:25:05Z",
       "robot": "writer",
       "status": "step_failed",
@@ -31218,6 +31211,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T10:40:58Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
