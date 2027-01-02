@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:28:14Z",
+  "updated_at": "2027-01-02T02:28:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25258,8 +25258,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:28:10Z",
-      "started_at": "2027-01-02T02:28:08Z",
+      "updated_at": "2027-01-02T02:28:54Z",
+      "started_at": "2027-01-02T02:28:53Z",
       "fact_sheet": {
         "block_hash": "09c5abe5d2637583",
         "sheet": {
@@ -25321,9 +25321,14 @@
         }
       },
       "gates": {
+        "other": 1,
         "similarity": 1
       },
-      "rejection": null,
+      "rejection": {
+        "count": 1,
+        "robot": "radar",
+        "signature": "عنوان المقال مكرر لعنوان منشور فرجع للرادار"
+      },
       "handoff_at": null,
       "claim": null,
       "blog_check": {
