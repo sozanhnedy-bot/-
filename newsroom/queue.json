@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:29:42Z",
+  "updated_at": "2027-01-02T07:29:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26621,6 +26621,12 @@
           "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T07:29:44Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -26636,7 +26642,7 @@
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26661,8 +26667,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T07:29:42Z",
-      "started_at": "2027-01-02T07:29:42Z",
+      "updated_at": "2027-01-02T07:29:44Z",
+      "started_at": "2027-01-02T07:29:44Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -27486,13 +27492,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T05:21:50Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0016: الرادار طلب الخبر «السعودية تعلن اعتراض وتدمير 5 صواريخ إيرانية» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0016"
-    },
     {
       "at": "2027-01-02T05:21:54Z",
       "robot": "coordinator",
@@ -28719,6 +28718,13 @@
       "robot": "editor",
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
+      "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T07:29:44Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0012 (المرحلة editor).",
       "request_id": "NR-20270102-0012"
     }
   ]
