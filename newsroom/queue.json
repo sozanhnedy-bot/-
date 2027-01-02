@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:46Z",
+  "updated_at": "2027-01-02T10:25:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29222,7 +29222,7 @@
     {
       "request_id": "NR-20270102-0028",
       "created_at": "2027-01-02T09:36:41Z",
-      "updated_at": "2027-01-02T10:25:25Z",
+      "updated_at": "2027-01-02T10:25:51Z",
       "state": "running",
       "stage": "editor",
       "attempts": {
@@ -29285,24 +29285,24 @@
         "words_floor": 330
       },
       "image": {
-        "path": "assets/news-images/commons-nr-20270102-0028.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0028.jpg",
-        "prompt": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
-        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
-        "width": 1200,
-        "height": 675,
+        "alt": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
+        "artist": "Çınar Civan",
         "bytes": 90194,
         "caption": "صورة: Çınar Civan — CC BY-SA 4.0 — ويكيميديا كومنز",
         "credit": "صورة: Çınar Civan — CC BY-SA 4.0 — ويكيميديا كومنز",
-        "alt": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
-        "rights": "commons",
+        "generated_at": "2027-01-02T10:25:51Z",
+        "has_burned_text": false,
+        "height": 675,
         "licence": "CC BY-SA 4.0",
-        "artist": "Çınar Civan",
-        "source_page": "https://commons.wikimedia.org/wiki/File:A_Workplace_in_Varosha,_Cyprus.jpg",
+        "path": "assets/news-images/commons-nr-20270102-0028.jpg",
+        "prompt": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
+        "rights": "commons",
         "source_image_url": null,
         "source_name": null,
-        "has_burned_text": false,
-        "generated_at": "2027-01-02T10:25:16Z"
+        "source_page": "https://commons.wikimedia.org/wiki/File:A_Workplace_in_Varosha,_Cyprus.jpg",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0028.jpg",
+        "width": 1200
       },
       "publication": null,
       "events": [
@@ -29365,10 +29365,22 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T10:25:49Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
+          "robot": "illustrator",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T10:25:51Z",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675).",
+          "robot": "illustrator",
+          "state": "queued"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T10:25:25Z",
+      "started_at": "2027-01-02T10:25:49Z",
       "fact_sheet": {
         "block_hash": "a915b280d8756c20",
         "sheet": {
