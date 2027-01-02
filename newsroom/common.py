@@ -1716,11 +1716,15 @@ def ai_client():
         from openai import OpenAI
     except ModuleNotFoundError:
         raise Fatal("حزمة openai مش متثبتة على السيرفر؛ لازم requirements.txt تتثبت قبل التشغيل.")
-    return OpenAI(api_key=api_key, base_url=base_url or None), model
+    # قرار ٢ يناير ٢٠٢٧: أي نداء موديل أطول من دقيقتين يتقطع ويرجع خطأ، بدل ما
+    # الخطوة تعلّق والجولة كلها تستنى رد مش جاي (ده اللي بيخلي run يفضل in_progress).
+    return OpenAI(api_key=api_key, base_url=base_url or None, timeout=MODEL_CALL_TIMEOUT_SECONDS,
+                  max_retries=0), model
 
 
 # قرار ٢ يناير ٢٠٢٧: 503 «الموديل في ضغط» عطل مؤقت مش فشل شغلانة. محاولة تانية
 # واحدة بعد ٢٠ ثانية قبل ما البند يرجع للطابور — اتنين بس عشان التكلفة ما تتضاعفش.
+MODEL_CALL_TIMEOUT_SECONDS = 120
 TRANSIENT_ATTEMPTS = 2
 TRANSIENT_DELAY_SECONDS = 20
 TRANSIENT_MARKERS = ("503", "502", "504", "unavailable", "high demand", "overloaded",
