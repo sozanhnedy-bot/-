@@ -102,7 +102,9 @@ class JsonSalvageTests(unittest.TestCase):
             GARBAGE,
             markdown_article(),
         ])
-        self.assertEqual(len(script.prompts), 5)
+        # ٧ مش ٥: المقال بعد الاستخراج بيطلع ٣٦٤ كلمة، فبوابة الكثافة (تحت ٤٠٠) بقت
+        # بتتنفذ — قبل شيل «ليه يهمك» كان المقال بيعدّي ٤٠٠ فالبوابة ما كانتش بتشتغل.
+        self.assertEqual(len(script.prompts), 7)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الشغلانة ما وقفتش")
         for heading in writer.REQUIRED_HEADINGS:
             self.assertIn(heading, item["article"]["html"])
