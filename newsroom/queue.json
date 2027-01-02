@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:11:18Z",
+  "updated_at": "2027-01-02T14:11:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32590,10 +32590,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار ذكر مقتل سعيد جليلي) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T14:10:33Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T14:10:56Z",
+      "started_at": "2027-01-02T14:10:33Z",
       "sources_record": [
         {
           "name": "BBC News",
@@ -32899,6 +32905,20 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T13:11:01Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0041 (المرحلة writer).",
+      "request_id": "NR-20270102-0041"
+    },
+    {
+      "at": "2027-01-02T13:11:09Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
+      "request_id": "NR-20270102-0041"
+    },
     {
       "at": "2027-01-02T13:11:09Z",
       "robot": "writer",
@@ -34174,52 +34194,38 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T14:10:52Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0045 (المرحلة writer).",
-      "request_id": "NR-20270102-0045"
-    },
-    {
-      "at": "2027-01-02T14:11:01Z",
+      "at": "2027-01-02T14:10:39Z",
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:11:01Z",
+      "at": "2027-01-02T14:10:39Z",
       "robot": "writer",
       "status": "sources_dropped",
       "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:11:06Z",
+      "at": "2027-01-02T14:10:47Z",
       "robot": "writer",
       "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:11:13Z",
+      "at": "2027-01-02T14:10:55Z",
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:11:18Z",
+      "at": "2027-01-02T14:10:56Z",
       "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار ذكر مقتل سعيد جليلي) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20270102-0045"
-    },
-    {
-      "at": "2027-01-02T14:11:18Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0045 في 22 ثانية (كود 1).",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 4 جملة قريبة من المصدر — BBC News 64%، BBC News 45%، BBC News 19%",
       "request_id": "NR-20270102-0045"
     }
   ],
@@ -35665,33 +35671,43 @@
       "request_id": "NR-20270102-0044"
     },
     {
-      "at": "2027-01-02T14:11:06Z",
+      "at": "2027-01-02T14:10:46Z",
       "model": "gemini-3.5-flash-lite",
       "status": "ok",
       "prompt_tokens": 2223,
-      "completion_tokens": 928,
+      "completion_tokens": 996,
       "json_mode": true,
       "label": "ورقة الحقائق",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:11:13Z",
+      "at": "2027-01-02T14:10:55Z",
       "model": "gemini-3.5-flash-lite",
       "status": "ok",
-      "prompt_tokens": 4245,
-      "completion_tokens": 2400,
+      "prompt_tokens": 4281,
+      "completion_tokens": 1967,
       "json_mode": true,
       "label": "المقال",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:11:18Z",
+      "at": "2027-01-02T14:10:56Z",
       "model": "gemini-3.5-flash-lite",
       "status": "ok",
-      "prompt_tokens": 1310,
-      "completion_tokens": 52,
+      "prompt_tokens": 1094,
+      "completion_tokens": 10,
       "json_mode": true,
       "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0045"
+    },
+    {
+      "at": "2027-01-02T14:11:23Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1356,
+      "completion_tokens": 1723,
+      "json_mode": true,
+      "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0045"
     }
   ]
