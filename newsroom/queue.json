@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:27:17Z",
+  "updated_at": "2027-01-02T08:36:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27938,6 +27938,12 @@
           "reason_ar": "الرادار طلب الخبر «البيت الأبيض: الحرس الثوري يخطط لاغتيال ترامب» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T08:36:55Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27946,7 +27952,7 @@
       "publication": null,
       "request_id": "NR-20270102-0022",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -27971,7 +27977,8 @@
         ],
         "title": "البيت الأبيض: الحرس الثوري يخطط لاغتيال ترامب"
       },
-      "updated_at": "2027-01-02T07:50:52Z"
+      "updated_at": "2027-01-02T08:36:55Z",
+      "started_at": "2027-01-02T08:36:55Z"
     },
     {
       "age_hours": 2.55,
@@ -28023,12 +28030,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:19Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سعر الريال السعودي مقابل الجنيه المصري» رياضة عادية — مش خبر مهم."
-    },
     {
       "at": "2027-01-02T06:50:19Z",
       "robot": "radar",
@@ -29266,6 +29267,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T08:36:55Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0022 (المرحلة writer).",
+      "request_id": "NR-20270102-0022"
     }
   ]
 }
