@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:07:04Z",
+  "updated_at": "2027-01-02T08:07:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27884,12 +27884,6 @@
     {
       "at": "2027-01-02T06:50:01Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «موسم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:50:01Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «وزارة النقل» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -29113,6 +29107,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270102-0021 (المرحلة publisher).",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:07:06Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0021 في 2 ثانية (كود 0).",
       "request_id": "NR-20270102-0021"
     }
   ]
