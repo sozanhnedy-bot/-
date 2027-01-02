@@ -1,41 +1,5 @@
-[coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
-[main 17decee] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 10 insertions(+), 10 deletions(-)
-Unstaged changes after reset:
-D	_stage/backups/coverfig-8428571079983050176-20270102T002206Z.html
-M	_stage/coverfig-report.json
-M	data/blogger-api-state.json
-M	data/newsroom-status.json
-M	newsroom/backfill_images.py
-M	newsroom/cover_backfill.py
-M	newsroom/logs/coordinator-last.log
-M	newsroom/queue.json
-M	newsroom/status.md
-M	tests/test_cover_backfill_queue.py
-D	tests/test_every_test_file_runs.py
-M	tests/test_newer_wins_queue.py
-M	tests/test_publish_image_wait.py
-M	tests/test_roundup_title.py
-[main b13bbe5] newsroom: تحديث الطابور بعد الجولة
- 4 files changed, 30 insertions(+), 11 deletions(-)
-To https://github.com/sozanhnedy-bot/-
-   2a34b50..b13bbe5  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: تحديث الطابور بعد الجولة
-الطابور: 132 شغلانة · queued: 2 · blocked: 2 · done: 68 · failed: 1 · dropped_insufficient_sources: 47 · dropped_not_important: 7 · queued: 2
-NR-20270101-0040 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
-NR-20270101-0041 · closed_quality_gate · done · رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عس أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 76%) بعد 3 جولات تصحيح: «وأضاف المسؤولون في تقييمهم أن «في أوائل عام 2026، طلب المسؤولون الكوبيون بإلحاح ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
-NR-20270101-0042 · dropped_insufficient_sources · done · المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تع مصادر ناقصة (مادة خام): نصوص المصادر 386 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.aljazeera.net)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))
-NR-20270101-0043 · done · done · انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html
-NR-20270101-0044 · done · done · الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتط https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html
-NR-20270101-0045 · done · done · إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتق https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html
-NR-20270101-0046 · blocked · publisher · إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية  مستني الفاصل بين البوستات (30 دقيقة)
-NR-20270101-0047 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
-NR-20270101-0048 · blocked · publisher · إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران مستني الفاصل بين البوستات (30 دقيقة)
-NR-20270101-0049 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
-NR-20270101-0050 · queued · writer ·
-NR-20270102-0001 · queued · writer ·
-[coordinator] فيه شغل مفتوح مستحق بعد 227 ثانية: نستنى 227 ثانية
-[main 00942fa] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 19 insertions(+), 32 deletions(-)
+[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
+[main 361709c] newsroom: بدء publisher على NR-20270101-0046
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
