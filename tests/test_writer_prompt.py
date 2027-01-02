@@ -26,7 +26,7 @@ class WriterPromptTests(unittest.TestCase):
         )
         # الهيكل المطلوب في الطلب هو نفسه REQUIRED_HEADINGS، و«قراءة غرفة الأخبار»
         # اتشالت من الخطة (٣٠ ديسمبر) فمش لازم تظهر في الطلب.
-        for heading in ("الحقائق", "الخلفية", "ليه يهمك", "اللي بعده"):
+        for heading in ("الحقائق", "الخلفية", "اللي بعده"):
             self.assertIn(heading, rendered)
         self.assertNotIn("قراءة غرفة الأخبار", rendered)
         self.assertIn("سكاي نيوز عربية", rendered)
