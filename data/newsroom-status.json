@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:53:33Z",
+  "generated_at": "2027-01-02T01:56:15Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -68,7 +68,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
+    "queued": 2,
     "running": 0,
     "blocked": 1,
     "done": 71,
@@ -1503,14 +1503,14 @@
     },
     {
       "request_id": "NR-20270102-0002",
-      "state": "queued",
-      "stage": "editor",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "تصعيد عسكري إقليمي واسع واختراق أجواء الأردن عقب ضربات أمريكية وإسرائيلية على إيران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكة»، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0003",
