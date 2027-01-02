@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:58:43Z",
+  "updated_at": "2027-01-02T13:59:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32214,6 +32214,12 @@
           "reason_ar": "الرادار طلب الخبر «مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T13:59:51Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -32222,7 +32228,7 @@
       "publication": null,
       "request_id": "NR-20270102-0044",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -32247,7 +32253,8 @@
         ],
         "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني"
       },
-      "updated_at": "2027-01-02T13:03:34Z"
+      "updated_at": "2027-01-02T13:59:51Z",
+      "started_at": "2027-01-02T13:59:51Z"
     },
     {
       "request_id": "NR-20270102-0045",
@@ -32461,13 +32468,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:57:50Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "محاولة تمديد واحدة: 324 كلمة والمطلوب 330.",
-      "request_id": "NR-20270102-0037"
-    },
     {
       "at": "2027-01-02T12:57:58Z",
       "robot": "writer",
@@ -33784,6 +33784,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:59:51Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0044 (المرحلة writer).",
+      "request_id": "NR-20270102-0044"
     }
   ],
   "usage": [
