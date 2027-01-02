@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:51:57Z",
+  "updated_at": "2027-01-02T12:52:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30432,9 +30432,9 @@
     {
       "request_id": "NR-20270102-0036",
       "created_at": "2027-01-02T10:41:58Z",
-      "updated_at": "2027-01-02T12:51:47Z",
+      "updated_at": "2027-01-02T12:52:35Z",
       "state": "queued",
-      "stage": "illustrator",
+      "stage": "editor",
       "attempts": {
         "writer": 3
       },
@@ -30509,7 +30509,26 @@
         "word_count": 330,
         "words_floor": 330
       },
-      "image": null,
+      "image": {
+        "alt": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
+        "artist": "Safa.daneshvar",
+        "bytes": 130292,
+        "caption": "صورة: Safa.daneshvar — CC0 — ويكيميديا كومنز",
+        "credit": "صورة: Safa.daneshvar — CC0 — ويكيميديا كومنز",
+        "generated_at": "2027-01-02T12:52:35Z",
+        "has_burned_text": false,
+        "height": 675,
+        "licence": "CC0",
+        "path": "assets/news-images/commons-nr-20270102-0036.jpg",
+        "prompt": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
+        "rights": "commons",
+        "source_image_url": null,
+        "source_name": null,
+        "source_page": "https://commons.wikimedia.org/wiki/File:040523-Rasanan-IMG_8669-2.jpg",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0036.jpg",
+        "width": 1200
+      },
       "publication": null,
       "events": [
         {
@@ -30577,10 +30596,22 @@
           "reason_ar": "الكاتب سلّم مقال «استئناف الهجمات العسكرية على إيران يرفع أسعار النفط» (330 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T12:52:34Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
+          "robot": "illustrator",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T12:52:35Z",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (127 كيلوبايت، كادر 1200x675).",
+          "robot": "illustrator",
+          "state": "queued"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:49:59Z",
+      "started_at": "2027-01-02T12:52:34Z",
       "extension_tried": true,
       "short_words": 312,
       "short_floor": 330,
