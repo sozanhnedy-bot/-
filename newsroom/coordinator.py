@@ -13,6 +13,7 @@ import os
 import time
 import sys
 import traceback
+import urllib.request
 from collections import Counter
 from datetime import timedelta
 
@@ -288,6 +289,43 @@ def close_round(queue: dict, waited_seconds: int = 0) -> bool:
     return request_next_round(queue, reason, min(wait, NEXT_ROUND_MAX_DELAY_SECONDS))
 
 
+def live_run_exists() -> bool:
+    """فيه تشغيل newsroom حي (شغال أو منتظر) غير التشغيل الحالي؟
+
+    الحادثة (٢ يناير ٢٠٢٧): كل جولة كانت بتعمل كوميت على الطابور (بيولّع جولة من
+    الـpush) وكمان بتبعت dispatch، فبيبقى عندنا تشغيلين لنفس الشغل. جيت هَب بيلغي
+    التشغيل **المنتظر** في نفس مجموعة الـconcurrency، فجولة كاملة تموت قبل ما تبدأ
+    (run 817 وrun 820 اترموا كده)، والبند اللي كان شغال عليها يفضل `running` من غير
+    تشغيل حي لحد ما recover_stale يلمّه. الحل: ما نبعتش جولة والتشغيل اللي قبلها
+    لسه حي.
+    """
+    token = (os.environ.get("GITHUB_TOKEN") or "").strip()
+    repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+    if not token or not repo:
+        return False
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/newsroom.yml/runs?per_page=10"
+    request = urllib.request.Request(url, headers={
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": common.USER_AGENT,
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد: فشله ما يمنعش الجولة
+        print(f"[coordinator] فحص التشغيلات الحية ما اشتغلش ({type(exc).__name__})", flush=True)
+        return False
+    current = str(os.environ.get("GITHUB_RUN_ID") or "").strip()
+    for run in payload.get("workflow_runs") or []:
+        if str(run.get("id")) == current:
+            continue
+        if str(run.get("status")) in {"in_progress", "queued", "waiting", "requested", "pending"}:
+            print(f"[coordinator] فيه تشغيل حي (#{run.get('run_number')} {run.get('status')}) — "
+                  "مش هبعت جولة تانية", flush=True)
+            return True
+    return False
+
+
 def request_next_round(queue: dict, reason: str, delay_seconds: int | None = None) -> bool:
     """تخلّف الجولة نفسها: تسجّل السبب، تدفع الطابور، وتطلب التشغيل اللي بعده بتأجيل.
 
@@ -302,6 +340,11 @@ def request_next_round(queue: dict, reason: str, delay_seconds: int | None = Non
     # في الحالة دي ما نطلبش تشغيل تاني بالـAPI عشان ما يبقاش عندنا جولتين لنفس الشغل.
     if committed and (os.environ.get("GITHUB_EVENT_NAME") or "").strip() == "push":
         print("[coordinator] الكوميت ولّع الجولة الجاية — مش محتاج dispatch", flush=True)
+        return True
+    if live_run_exists():
+        common.log_run(queue, "coordinator", "restart_skip",
+                       "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش.")
+        common.save_queue(queue)
         return True
     inputs = {"delay_seconds": str(delay)} if delay else None
     pushed = common.dispatch_workflow("newsroom.yml", inputs)
