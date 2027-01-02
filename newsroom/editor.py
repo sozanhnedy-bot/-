@@ -223,21 +223,57 @@ def ensure_source_texts(item: dict) -> list[dict]:
     return record
 
 
+# قرار ٢ يناير ٢٠٢٧: التشابه المحصور في سطر أو اتنين مش سبب يقفل بند كامل بعد ما
+# اتعمل عليه شغل. القاعدة بقت: سطر أو اتنين وبحد أقصى ربع جمل المقال → يرجع للكاتب
+# بالسطر نفسه ويتكتب من جديد والبند يكمّل. التشابه المنتشر (أكتر من سطرين أو أكتر من
+# ربع المقال) هو اللي يقفل البند. الرقمين دول هما الحد، مش تقدير لحظي.
+SIMILARITY_MAX_SENTENCES = 2
+SIMILARITY_MAX_ARTICLE_SHARE = 0.25
+# علامة في نص الرفض بتقول للنظام إن ده تشابه سطر مش مقال، فالرفض ما يستهلكش بوابة
+# الإغلاق. النص نفسه مفهوم للقارئ في الطابور.
+SENTENCE_ONLY_MARKER = "إعادة سطر محدود"
+
+
+def similarity_is_narrow(violations: list[dict], article_sentences: int) -> bool:
+    """التشابه محصور في سطر/اتنين وبجزء صغير من المقال؟"""
+    if not violations:
+        return False
+    if len(violations) > SIMILARITY_MAX_SENTENCES:
+        return False
+    total = max(1, int(article_sentences or 0))
+    return (len(violations) / total) <= SIMILARITY_MAX_ARTICLE_SHARE
+
+
 def check_similarity(item: dict) -> None:
-    """الكتابة لازم تكون كتابتنا: أي جملة قريبة أوي من نص مصدر ترجع للكاتب."""
+    """الكتابة لازم تكون كتابتنا: السطر القريب من المصدر يرجع للكاتب بعينه.
+
+    الحادثة (٢ يناير ٢٠٢٧، NR-20270102-0021): سطر واحد بتشابه ١٩٪ مع «الشرق الأوسط»
+    قفل البند بعد محاولتين، والمقال كله كان مكتوب بأسلوبنا. الإغلاق للكتابة المنسوخة،
+    مش لسطر.
+    """
     article = item.get("article") or {}
     sources = ensure_source_texts(item)
     if not sources:
         raise common.Rejection("مفيش نصوص مصادر متاحة للمقارنة: ولا محفوظة ولا اتجابت من "
                                "روابط المصادر، فما ينفعش نتحقق من التشابه، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
-    violations = similarity_violations(article.get("html") or "", sources, limit=1)
-    if violations:
-        worst = violations[0]
+    html = article.get("html") or ""
+    violations = similarity_violations(html, sources, limit=0)
+    if not violations:
+        return
+    article_sentences = len(sentences_of(html))
+    listed = " · ".join(
+        f"«{entry['sentence'][:90]}» (تشابه {entry['share']:.0%} مع «{entry['source']}»)"
+        for entry in violations[:SIMILARITY_MAX_SENTENCES])
+    if similarity_is_narrow(violations, article_sentences):
         raise common.Rejection(
-            f"جملة قريبة أوي من نص «{worst['source']}» (تشابه {worst['share']:.0%}): "
-            f"«{worst['sentence'][:90]}». لازم تتكتب من جديد بأسلوبنا.",
+            f"{SENTENCE_ONLY_MARKER}: أعد كتابة السطر ده بأسلوبنا بنفس المعلومة، "
+            f"وسيب باقي المقال زي ما هو — {listed}",
             target_stage=common.STAGE_WRITER)
+    raise common.Rejection(
+        f"تشابه منتشر مع المصادر ({len(violations)} سطر من {article_sentences}): {listed}. "
+        "المقال محتاج يتكتب من جديد بأسلوبنا، مش سطر واحد.",
+        target_stage=common.STAGE_WRITER)
 
 
 def mask_outlet_names(text: str, names: list[str]) -> str:
