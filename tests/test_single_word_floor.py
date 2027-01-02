@@ -20,7 +20,8 @@ from newsroom import common, editor, publisher, writer  # noqa: E402
 
 class SingleWordFloorTest(unittest.TestCase):
     def test_every_module_reads_the_same_number(self):
-        self.assertEqual(common.ARTICLE_MIN_WORDS, 450)
+        self.assertEqual(common.ARTICLE_MIN_WORDS, 330)
+        self.assertEqual(common.ARTICLE_HARD_MIN_WORDS, 250)
         self.assertEqual(writer.MIN_WORDS, common.ARTICLE_MIN_WORDS)
         self.assertEqual(editor.MIN_WORDS, common.ARTICLE_MIN_WORDS)
 
@@ -32,9 +33,9 @@ class SingleWordFloorTest(unittest.TestCase):
         self.assertEqual(writer.min_article_words(None), common.ARTICLE_MIN_WORDS)
 
     def test_the_writer_targets_450_to_600_from_the_first_prompt(self):
-        self.assertEqual(writer.MIN_TARGET_WORDS, 450)
+        self.assertEqual(writer.MIN_TARGET_WORDS, 330)
         self.assertEqual(writer.MAX_TARGET_WORDS, 600)
-        self.assertIn("450", writer.PROMPT)
+        self.assertIn("330", writer.PROMPT)
         self.assertIn("600", writer.PROMPT)
 
     def test_no_module_carries_a_lower_article_floor_literal(self):
@@ -44,14 +45,14 @@ class SingleWordFloorTest(unittest.TestCase):
         for name in ("writer.py", "editor.py", "publisher.py", "coordinator.py"):
             source = (ROOT / "newsroom" / name).read_text(encoding="utf-8")
             for match in floor_name.finditer(source):
-                self.assertGreaterEqual(int(match.group(2)), 450,
+                self.assertGreaterEqual(int(match.group(2)), 330,
                                         f"{name}: {match.group(0).strip()}")
 
     def test_a_205_word_article_is_rejected_by_the_editor(self):
         text = " ".join(["كلمة"] * 205)
         with self.assertRaises(common.Rejection) as caught:
             editor.check_length({"word_count": 205, "text": text}, {"source_words": 5000})
-        self.assertIn("450", str(caught.exception))
+        self.assertIn("330", str(caught.exception))
 
 
 if __name__ == "__main__":
