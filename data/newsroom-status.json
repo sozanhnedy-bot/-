@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T13:41:33Z",
+  "generated_at": "2027-01-02T13:44:41Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · NR-20270102-0041 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 9 (كلام عام وترقب يخلو من معلومات أو أرقام جديدة) — البند رجع للكاتب يشيل الحشو أو · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T14:22:20+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
@@ -212,7 +212,7 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 5,
+  "stuck_count": 4,
   "looping": [
     {
       "request_id": "NR-20270102-0036",
@@ -221,33 +221,15 @@
     }
   ],
   "counts": {
-    "queued": 4,
+    "queued": 6,
     "running": 0,
-    "blocked": 5,
+    "blocked": 4,
     "done": 75,
     "failed": 1,
     "dropped_insufficient_sources": 61,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0023",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "فيلم حدوته",
-      "trend": {
-        "appeared_at": "2026-12-31T21:00:00Z",
-        "geo": "EG",
-        "rank": 2,
-        "source": "google_trends_eg",
-        "title": "فيلم حدوته",
-        "traffic": "200+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار تحريري (1 يناير): بند ترفيهي (فيلم)، مش خبر مهم، فاترمى من الطابور."
-    },
     {
       "request_id": "NR-20261231-0024",
       "state": "dropped_insufficient_sources",
@@ -1385,14 +1367,14 @@
     },
     {
       "request_id": "NR-20270102-0041",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "3 وفيات و3 إصابات في الكويت جراء هجمات إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 9 (كلام عام وترقب يخلو من معلومات أو أرقام جديدة) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر."
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
     },
     {
       "request_id": "NR-20270102-0042",
@@ -1450,6 +1432,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "من سيقود إيران في حال تأكد مقتل خامنئي؟",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0047",
+      "state": "queued",
+      "stage": "writer",
+      "title": "هل تنجح العمليات العسكرية الأمريكية الإسرائيلية الجديدة في إخضاع إيران؟",
       "trend": null,
       "url": null,
       "image_ours": false,
