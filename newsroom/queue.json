@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:15:18Z",
+  "updated_at": "2027-01-02T13:15:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31833,12 +31833,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T12:13:11Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2027-01-02T12:13:14Z",
       "robot": "coordinator",
       "status": "restart_skip",
@@ -33159,6 +33153,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0040 في 24 ثانية (كود 1).",
       "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:21Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
