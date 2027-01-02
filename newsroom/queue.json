@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:50:16Z",
+  "updated_at": "2027-01-02T13:52:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31930,6 +31930,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «مطار بن غوريون» (ترتيب 5 في google_trends_sa، ظهر 2027-01-02T12:30:00Z) من 2 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T13:52:01Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -31938,7 +31944,7 @@
       "publication": null,
       "request_id": "NR-20270102-0043",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -31973,7 +31979,8 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2027-01-02T13:01:45Z"
+      "updated_at": "2027-01-02T13:52:01Z",
+      "started_at": "2027-01-02T13:52:01Z"
     },
     {
       "age_hours": 5.26,
@@ -32181,13 +32188,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:50:10Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0036"
-    },
     {
       "at": "2027-01-02T12:51:02Z",
       "robot": "writer",
@@ -33502,6 +33502,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:52:01Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0043 (المرحلة writer).",
+      "request_id": "NR-20270102-0043"
     }
   ],
   "usage": [
