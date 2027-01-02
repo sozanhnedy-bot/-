@@ -1,0 +1,64 @@
+name: apply image verify tests and unstick 0008
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: apply-tests-unstick
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the requirements
+        run: python -m pip install --quiet -r requirements.txt
+      - name: اكتب تستات فحص الصورة وفكّ 0008
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib
+          from newsroom import common
+
+          payload = json.loads(pathlib.Path("_stage/payload_tests_unstick.json").read_text())
+          for name, blob in payload["files"].items():
+              pathlib.Path(name).write_bytes(base64.b64decode(blob))
+              print("wrote", name, os.path.getsize(name))
+
+          queue = common.load_queue()
+          item = common.get_item(queue, "NR-20270102-0008")
+          if item is not None and item.get("state") == common.STATE_RUNNING:
+              stamp = common.iso()
+              item.setdefault("events", []).append({
+                  "at": stamp, "robot": "operator", "state": common.STATE_QUEUED,
+                  "reason_ar": "البند كان running على المحرر من غير نتيجة — رجع للطابور يدويًا (٢ يناير).",
+              })
+              item["last_error_ar"] = ("المحرر خرج بكود 1 من غير ما يسجّل سببه، والبند فضل running — "
+                                       "رجّعناه للطابور يدويًا عشان مايفضلش واقف.")
+              item["next_attempt_at"] = stamp
+              item["state"] = common.STATE_QUEUED
+              item["updated_at"] = stamp
+              common.save_queue(queue)
+              print("0008 -> queued")
+          else:
+              print("0008 مش running، سيبناه زي ما هو")
+          PY
+      - name: Commit
+        env:
+          NEWSROOM_COMMIT: "1"
+        run: |
+          python3 - <<'PY'
+          from newsroom import common
+          ok = common.git_commit(
+              ['tests/test_publish_image_wait.py', 'tests/test_publisher_image_binding.py',
+               'newsroom/queue.json'],
+              "publisher: فحص الصورة من رابطها — تستات، وفكّ 0008 من running")
+          print('pushed' if ok else 'nothing to push')
+          PY
