@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:06:43Z",
+  "updated_at": "2027-01-02T14:06:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32320,27 +32320,39 @@
           "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T14:06:46Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T14:06:47Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (44 كيلوبايت، كادر 1200x675)."
         }
       ],
       "image": {
-        "alt": "تقارير متطابقة عن مقتل المرشد الإيراني مجتبى خامنئي بضربات مشتركة وغياب رسمي للتعليق",
-        "artist": "Unknown author",
+        "path": "assets/news-images/commons-nr-20270102-0044.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0044.jpg",
+        "prompt": "تقارير متطابقة عن مقتل المرشد الإيراني مجتبى خامنئي بضربات مشتركة وغياب رسمي للتعليق",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
         "bytes": 45810,
         "caption": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
         "credit": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
-        "generated_at": "2027-01-02T14:06:18Z",
-        "has_burned_text": false,
-        "height": 675,
-        "licence": "Public domain",
-        "path": "assets/news-images/commons-nr-20270102-0044.jpg",
-        "prompt": "تقارير متطابقة عن مقتل المرشد الإيراني مجتبى خامنئي بضربات مشتركة وغياب رسمي للتعليق",
+        "alt": "تقارير متطابقة عن مقتل المرشد الإيراني مجتبى خامنئي بضربات مشتركة وغياب رسمي للتعليق",
         "rights": "commons",
+        "licence": "Public domain",
+        "artist": "Unknown author",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mojtaba_Khamenei_wanted_poster.jpg",
         "source_image_url": null,
         "source_name": null,
-        "source_page": "https://commons.wikimedia.org/wiki/File:Mojtaba_Khamenei_wanted_poster.jpg",
-        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0044.jpg",
-        "width": 1200
+        "has_burned_text": false,
+        "generated_at": "2027-01-02T14:06:47Z"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -32372,8 +32384,8 @@
         ],
         "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني"
       },
-      "updated_at": "2027-01-02T14:06:43Z",
-      "started_at": "2027-01-02T14:06:43Z",
+      "updated_at": "2027-01-02T14:06:47Z",
+      "started_at": "2027-01-02T14:06:46Z",
       "sources_record": [
         {
           "domain": "aljazeera.net",
