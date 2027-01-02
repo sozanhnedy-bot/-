@@ -74,8 +74,22 @@ class SpellingGuardTests(unittest.TestCase):
         spelling.inspect(f"<p>{words}</p>", SOURCES)
         self.assertLess(time.perf_counter() - start, 0.5)
 
+    def test_a_suffixed_word_is_not_a_typo(self):
+        """«عسكريين» = عسكري + ين: القاموس فيه «عسكري»، واللاحقة لوحدها مش غلطة.
+
+        الحادثة (٢ يناير ٢٠٢٧): المحرر وقف 0028 على «عسكريين» وسمّاها «غلطة إملائية
+        محتملة» لأن المصادر فيها «عسكريتين»، والبند فضل يلف بين المحرر والكاتب ساعات.
+        """
+        report = spelling.inspect("<p>دفعت قوات عسكريين إلى الحدود.</p>",
+                                  [{"name": "أ", "url": "https://a.example/1",
+                                    "text": "نشرت قوات عسكريتين على الحدود."}])
+        self.assertEqual(report["suspects"], [])
+        self.assertEqual(spelling.blocking_reason(report), "")
+
     def test_strict_mode_blocks_unknown_words(self):
-        report = spelling.inspect(GOOD_TEXT, SOURCES)
+        # الكلمة الغريبة هنا مقصودة: «المنطقة» بقت معروفة بعد ما اللاحقة بقت بتتشال
+        # من غير سابقة، فما ينفعش نعتمد على نقص القاموس عشان نختبر الوضع المتشدد.
+        report = spelling.inspect(GOOD_TEXT + "<p>وقال الحنجفور إن الأمر انتهى.</p>", SOURCES)
         self.assertTrue(report["unknown"])
         with mock.patch.dict("os.environ", {"NEWSROOM_SPELL_STRICT": "1"}):
             self.assertIn("مش في القاموس", spelling.blocking_reason(report))
