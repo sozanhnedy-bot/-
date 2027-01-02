@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:53:22Z",
+  "updated_at": "2027-01-02T12:53:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31282,20 +31282,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T11:23:11Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0035"
-    },
-    {
-      "at": "2027-01-02T11:24:34Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0035 في 118 ثانية (كود 1).",
-      "request_id": "NR-20270102-0035"
-    },
-    {
       "at": "2027-01-02T11:24:37Z",
       "robot": "publisher",
       "status": "step_start",
@@ -32607,6 +32593,18 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T12:53:24Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T12:53:25Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
