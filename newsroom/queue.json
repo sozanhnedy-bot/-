@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:28:48Z",
+  "updated_at": "2027-01-02T12:28:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30956,12 +30956,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T10:27:13Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
-    },
-    {
       "at": "2027-01-02T10:27:17Z",
       "robot": "coordinator",
       "status": "success",
@@ -32283,6 +32277,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0035 في 18 ثانية (كود 1).",
       "request_id": "NR-20270102-0035"
+    },
+    {
+      "at": "2027-01-02T12:28:51Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
