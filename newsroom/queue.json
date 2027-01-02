@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:04:09Z",
+  "updated_at": "2027-01-02T10:04:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28940,6 +28940,12 @@
           "reason_ar": "الرادار طلب الخبر «قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T10:04:11Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -28948,7 +28954,7 @@
       "publication": null,
       "request_id": "NR-20270102-0026",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28973,7 +28979,8 @@
         ],
         "title": "قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة"
       },
-      "updated_at": "2027-01-02T09:16:01Z"
+      "updated_at": "2027-01-02T10:04:11Z",
+      "started_at": "2027-01-02T10:04:11Z"
     },
     {
       "request_id": "NR-20270102-0027",
@@ -29169,12 +29176,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: حفر الباطن"
-    },
     {
       "at": "2027-01-02T08:17:07Z",
       "robot": "radar",
@@ -30510,6 +30511,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0018 في 13 ثانية (كود 1).",
       "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:11Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0026 (المرحلة writer).",
+      "request_id": "NR-20270102-0026"
     }
   ]
 }
