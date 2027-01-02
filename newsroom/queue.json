@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:07:06Z",
+  "updated_at": "2027-01-02T08:14:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27693,6 +27693,12 @@
           "reason_ar": "الرادار طلب الخبر «إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T08:14:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27701,7 +27707,7 @@
       "publication": null,
       "request_id": "NR-20270102-0020",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -27726,7 +27732,8 @@
         ],
         "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية"
       },
-      "updated_at": "2027-01-02T07:29:36Z"
+      "updated_at": "2027-01-02T08:14:36Z",
+      "started_at": "2027-01-02T08:14:36Z"
     },
     {
       "age_hours": 0.18,
@@ -27881,12 +27888,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:01Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «وزارة النقل» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-02T06:50:01Z",
       "robot": "radar",
@@ -29115,6 +29116,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270102-0021 في 2 ثانية (كود 0).",
       "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:14:36Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0020 (المرحلة writer).",
+      "request_id": "NR-20270102-0020"
     }
   ]
 }
