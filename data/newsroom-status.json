@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:14:58Z",
+  "generated_at": "2027-01-02T08:17:12Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0021 blocked: بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير). · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0017",
-      "state": "done",
-      "stage": "done",
-      "title": "استنفار أمني مصري لاحتفالات رأس السنة وهجمات متبادلة تسبق هدنة روسيا وأوكرانيا",
-      "trend": {
-        "appeared_at": "2026-12-30T21:10:00Z",
-        "geo": "SA",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "title": "ليلة رأس السنة",
-        "traffic": "1000+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_867.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261230-0018",
       "state": "dropped_insufficient_sources",
@@ -1544,14 +1526,14 @@
     },
     {
       "request_id": "NR-20270102-0020",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 320 كلمة وأقل من الحد 450، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0021",
@@ -1569,6 +1551,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "البيت الأبيض: الحرس الثوري يخطط لاغتيال ترامب",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0023",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق",
       "trend": null,
       "url": null,
       "image_ours": false,
