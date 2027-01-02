@@ -1,64 +1,41 @@
 [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
-[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
-[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار
-[radar] المصري اليوم: خلاصة مش XML صالح
-[radar] البوابة العربية للأخبار التقنية: خلاصة مش XML صالح
-[radar] خلاصات: 15 · مرشّح: 189
-[radar] ترندات: 19
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): العربية
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): zara
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): flightradar24
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): iran
-[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: راؤول كاسترو
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): ايران
-[radar] ترند بلا حدث: samsung galaxy s27 ultra
-[radar] ترند بلا حدث: leeds united f.c. vs everton f.c. standings
-[radar] ترند بلا حدث: iulia vantur salman khan
-[radar] ترند بلا حدث: ربع النهائي
-[radar] ترند مكرر على خبر موجود: آرثر ساليس
-[radar] ترند ترفيهي/تهاني: قواعد تكريم الشهداء والمصابين ام القرى
-[radar] ترند بلا حدث: الحسين عموتة
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): طهران
-[radar] شيلنا 1 مصدر مش مقروء (محجوب أو فاضي): نادي الفيحاء
-[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: نادي الفيحاء
-[radar] ترند بلا حدث: ليدز ضد إيفرتون
-[radar] ترند بلا حدث: how is new year's day celebrated
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): نفق
-[radar] مش خبر («فيديو») — اتخطّى: فيديو.. مباراة تتحول إلى "نزال مصارعة" ليلة رأس السنة
-[radar] مش خبر («فيديو») — اتخطّى: كيف تفاعلت جورجينا مع عرض جماهيري لفريق النصر في "ديربي الري
-[radar] مش خبر («لحظه بلحظه») — اتخطّى: لحظة بلحظة.. الولايات المتحدة وإسرائيل تستأنفان الحرب على إي
-[radar] مش خبر («فيديو») — اتخطّى: شوبير وزوجته يخطفان الأضواء في المدرجات (فيديو)
-[radar] مش خبر («فيديو») — اتخطّى: بعد نشر فيديو.. العثور على بطل بولندي للفنون القتالية المختل
-[radar] مش خبر («لحظه بلحظه») — اتخطّى: أميركا - إيران... الحرب الثالثة | تابعوا لحظة بلحظة عبر واتس
-[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة نهضة بركان ضد الوداد في الدوري المغربي والقنوات 
-[radar] مش خبر («فيديو») — اتخطّى: جماهير الهلال تستفز كريستيانو رونالدو بهتافات ميسي (فيديو)
-[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة ريال مدريد ضد خيتافي في الدوري الإسباني والقنوات
-[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة برشلونة ضد إسبانيول في الدوري الإسباني والقنوات 
-[radar] رياضة عادية — اتخطّى: الدوري السعودي للسيدات: «النصر» للدفاع عن لقب «تحدي الشتاء»
-[radar] رياضة عادية — اتخطّى: طهران: جميع الأصول الأمريكية والإسرائيلية باتت أهدافا لنا ول
-[main 4a9cd4e] newsroom: رادار أضاف الطلب NR-20270102-0001
- 1 file changed, 170 insertions(+), 121 deletions(-)
+[main 17decee] newsroom: تحديث الطابور بعد الجولة
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 Unstaged changes after reset:
+D	_stage/backups/coverfig-8428571079983050176-20270102T002206Z.html
+M	_stage/coverfig-report.json
+M	data/blogger-api-state.json
+M	data/newsroom-status.json
+M	newsroom/backfill_images.py
+M	newsroom/cover_backfill.py
 M	newsroom/logs/coordinator-last.log
 M	newsroom/queue.json
-[main c42234e] newsroom: رادار أضاف الطلب NR-20270102-0001
- 1 file changed, 170 insertions(+), 121 deletions(-)
+M	newsroom/status.md
+M	tests/test_cover_backfill_queue.py
+D	tests/test_every_test_file_runs.py
+M	tests/test_newer_wins_queue.py
+M	tests/test_publish_image_wait.py
+M	tests/test_roundup_title.py
+[main b13bbe5] newsroom: تحديث الطابور بعد الجولة
+ 4 files changed, 30 insertions(+), 11 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   cac8b4a..c42234e  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: رادار أضاف الطلب NR-20270102-0001
-{"request_id": "NR-20270102-0001", "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران", "mode": "feed", "trend": null, "rank": null, "sources": ["CNN بالعربية", "القدس العربي"]}
-[main eb14572] newsroom: الرادار حدّث الطابور
- 1 file changed, 7 insertions(+), 7 deletions(-)
-Unstaged changes after reset:
-M	newsroom/logs/coordinator-last.log
-M	newsroom/queue.json
-[main eb14572] newsroom: الرادار حدّث الطابور
- 1 file changed, 7 insertions(+), 7 deletions(-)
-To https://github.com/sozanhnedy-bot/-
-   c42234e..eb14572  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: الرادار حدّث الطابور
-[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
-[main 2fd2b2b] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 18 insertions(+), 25 deletions(-)
+   2a34b50..b13bbe5  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: تحديث الطابور بعد الجولة
+الطابور: 132 شغلانة · queued: 2 · blocked: 2 · done: 68 · failed: 1 · dropped_insufficient_sources: 47 · dropped_not_important: 7 · queued: 2
+NR-20270101-0040 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
+NR-20270101-0041 · closed_quality_gate · done · رسالة استخبارات أميركية مرفوعة السرية: كوبا تطوّر مسيّرات عس أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 76%) بعد 3 جولات تصحيح: «وأضاف المسؤولون في تقييمهم أن «في أوائل عام 2026، طلب المسؤولون الكوبيون بإلحاح ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
+NR-20270101-0042 · dropped_insufficient_sources · done · المخابرات العراقية تعلن اعتقال 3 قيادات بارزة في داعش بعد تع مصادر ناقصة (مادة خام): نصوص المصادر 386 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.aljazeera.net)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))
+NR-20270101-0043 · done · done · انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_02.html
+NR-20270101-0044 · done · done · الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتط https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html
+NR-20270101-0045 · done · done · إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتق https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html
+NR-20270101-0046 · blocked · publisher · إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية  مستني الفاصل بين البوستات (30 دقيقة)
+NR-20270101-0047 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
+NR-20270101-0048 · blocked · publisher · إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران مستني الفاصل بين البوستات (30 دقيقة)
+NR-20270101-0049 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
+NR-20270101-0050 · queued · writer ·
+NR-20270102-0001 · queued · writer ·
+[coordinator] فيه شغل مفتوح مستحق بعد 227 ثانية: نستنى 227 ثانية
+[main 00942fa] newsroom: تحديث الطابور بعد الجولة
+ 2 files changed, 19 insertions(+), 32 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
