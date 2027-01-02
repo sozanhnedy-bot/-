@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:58:26Z",
+  "updated_at": "2027-01-02T13:58:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31960,7 +31960,7 @@
         "words_floor": 330
       },
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "created_at": "2027-01-02T13:01:45Z",
@@ -32018,6 +32018,18 @@
           "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T13:58:21Z",
+          "reason_ar": "بدأ editor التنفيذ.",
+          "robot": "editor",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T13:58:22Z",
+          "reason_ar": "رقم مش موجود في نصوص المصادر: «4» في «رصدت صور فضائية حديثة وجود 4 عشرة طائرة ضخمة داكنة اللون داخل مطار بن غوريون الإسرائيلي، و». الأرقام لازم تفضل زي المصدر. (محاولة 2: إعادة بعد 120 ثانية)",
+          "robot": "writer",
+          "state": "queued"
         }
       ],
       "image": {
@@ -32040,11 +32052,11 @@
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0043.jpg",
         "width": 1200
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "رقم مش موجود في نصوص المصادر: «4» في «رصدت صور فضائية حديثة وجود 4 عشرة طائرة ضخمة داكنة اللون داخل مطار بن غوريون الإسرائيلي، و». الأرقام لازم تفضل زي المصدر.",
+      "next_attempt_at": "2027-01-02T14:00:22Z",
       "publication": null,
       "request_id": "NR-20270102-0043",
-      "stage": "editor",
+      "stage": "writer",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -32081,7 +32093,7 @@
         }
       },
       "updated_at": "2027-01-02T13:58:26Z",
-      "started_at": "2027-01-02T13:58:26Z",
+      "started_at": "2027-01-02T13:58:21Z",
       "fact_sheet": {
         "block_hash": "9bfba9efc9e21012",
         "sheet": {
@@ -32155,9 +32167,14 @@
         }
       },
       "gates": {
+        "numbers": 1,
         "similarity": 1
       },
-      "rejection": null,
+      "rejection": {
+        "count": 1,
+        "robot": "writer",
+        "signature": "رقم مش موجود في نصوص المصادر # في رصدت صور فضاييه حديثه وجود # عشره طايره ضخمه داكنه اللون"
+      },
       "title_body_note": {
         "missing": [
           "إخلاء قاعدة العديد وتصدي دول خليجية لهجمات"
@@ -33752,10 +33769,10 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T13:58:26Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0043 (المرحلة illustrator).",
+      "at": "2027-01-02T13:58:22Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "23 كلمة مش في القاموس ولا في المصادر (مسموحة): فضائية، تزامنا، الاستشعار، ساحات، المأخوذة، المرصودة",
       "request_id": "NR-20270102-0043"
     }
   ],
