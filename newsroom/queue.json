@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:17:32Z",
+  "updated_at": "2027-01-02T14:17:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32692,7 +32692,7 @@
     {
       "request_id": "NR-20270102-0046",
       "created_at": "2027-01-02T13:25:42Z",
-      "updated_at": "2027-01-02T14:17:32Z",
+      "updated_at": "2027-01-02T14:17:37Z",
       "state": "queued",
       "stage": "editor",
       "attempts": {},
@@ -32759,24 +32759,24 @@
         "words_floor": 330
       },
       "image": {
-        "alt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
-        "artist": "Unknown author",
+        "path": "assets/news-images/commons-nr-20270102-0046.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
+        "prompt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
         "bytes": 45810,
         "caption": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
         "credit": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
-        "generated_at": "2027-01-02T14:17:05Z",
-        "has_burned_text": false,
-        "height": 675,
-        "licence": "Public domain",
-        "path": "assets/news-images/commons-nr-20270102-0046.jpg",
-        "prompt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
+        "alt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
         "rights": "commons",
+        "licence": "Public domain",
+        "artist": "Unknown author",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mojtaba_Khamenei_wanted_poster.jpg",
         "source_image_url": null,
         "source_name": null,
-        "source_page": "https://commons.wikimedia.org/wiki/File:Mojtaba_Khamenei_wanted_poster.jpg",
-        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
-        "width": 1200
+        "has_burned_text": false,
+        "generated_at": "2027-01-02T14:17:37Z"
       },
       "publication": null,
       "events": [
@@ -32821,10 +32821,22 @@
           "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T14:17:36Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T14:17:37Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (44 كيلوبايت، كادر 1200x675)."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T14:17:32Z",
+      "started_at": "2027-01-02T14:17:36Z",
       "fact_sheet": {
         "block_hash": "9c878615da4e26bb",
         "sheet": {
@@ -32911,7 +32923,8 @@
         ],
         "suggested_title": "إيران: خطة سرية لإدارة البلاد واغتيال قيادي بحزب الله",
         "why": "العنوان لم يذكر اغتيال قيادي حزب الله."
-      }
+      },
+      "rejection": null
     },
     {
       "request_id": "NR-20270102-0047",
