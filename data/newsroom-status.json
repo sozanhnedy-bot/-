@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:09:07Z",
+  "generated_at": "2027-01-02T05:11:28Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -210,8 +210,8 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
-    "running": 0,
+    "queued": 1,
+    "running": 1,
     "blocked": 0,
     "done": 74,
     "failed": 1,
@@ -219,24 +219,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0008",
-      "state": "done",
-      "stage": "done",
-      "title": "الدفاع المدني السعودي يعلن زوال الخطر عن منطقة جازان",
-      "trend": {
-        "title": "دفاع مدني",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "200+",
-        "appeared_at": "2026-12-30T05:40:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_961.html",
-      "image_ours": true,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261230-0009",
       "state": "dropped_insufficient_sources",
@@ -1549,14 +1531,14 @@
     },
     {
       "request_id": "NR-20270102-0008",
-      "state": "queued",
-      "stage": "editor",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: طول المقال 205 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0009",
@@ -1582,25 +1564,25 @@
     },
     {
       "request_id": "NR-20270102-0011",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «RT عربية» (تشابه 40%) بعد 3 جولات تصحيح: «على الصعيد الدولي، أكدت منظمة الطاقة الذرية الإيرانية عبر بيان رسمي أنه «لا يشكل». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «RT عربية» (تشابه 38%) بعد 3 جولات تصحيح: «وأوضحت التقارير الرسمية طمأنة السكان المحليين بأن الحادث «لا يشكل أي خطر من حيث ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270102-0012",
-      "state": "queued",
-      "stage": "writer",
-      "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها",
+      "state": "running",
+      "stage": "editor",
+      "title": "إدانة سعودية واسعة للضربات الإيرانية وتصعيد عسكري متسارع في المنطقة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 187 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0013",
@@ -1612,6 +1594,24 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 435 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
+    },
+    {
+      "request_id": "NR-20270102-0014",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الإمارات العربية المتحدة",
+      "trend": {
+        "appeared_at": "2027-01-02T04:00:00Z",
+        "geo": "SA",
+        "rank": 2,
+        "source": "google_trends_sa",
+        "title": "الإمارات العربية المتحدة",
+        "traffic": "100+"
+      },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
