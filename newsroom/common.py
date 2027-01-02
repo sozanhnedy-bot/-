@@ -1704,19 +1704,43 @@ def ai_client():
     return OpenAI(api_key=api_key, base_url=base_url or None), model
 
 
+# قرار ٢ يناير ٢٠٢٧: 503 «الموديل في ضغط» عطل مؤقت مش فشل شغلانة. محاولة تانية
+# واحدة بعد ٢٠ ثانية قبل ما البند يرجع للطابور — اتنين بس عشان التكلفة ما تتضاعفش.
+TRANSIENT_ATTEMPTS = 2
+TRANSIENT_DELAY_SECONDS = 20
+TRANSIENT_MARKERS = ("503", "502", "504", "unavailable", "high demand", "overloaded",
+                     "temporarily", "timeout", "timed out")
+
+
+def is_transient(exc: BaseException) -> bool:
+    """عطل مؤقت في الموديل (ضغط/انقطاع) مش عيب في الشغلانة؟"""
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(marker in text for marker in TRANSIENT_MARKERS)
+
+
 def ai_text(client, model: str, system: str, prompt: str, *, temperature: float = 0.4,
             max_tokens: int = 4096) -> str:
-    try:
-        response = client.chat.completions.create(
-            model=model,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-            temperature=temperature,
-            max_tokens=max_tokens,
-        )
-    except Exception as exc:  # noqa: BLE001 - الحصة بتتميّز عن العطل هنا
-        if is_rate_limit(exc):
-            raise RateLimit(f"حصة الموديل خلصت ({type(exc).__name__}): {str(exc)[:160]}")
-        raise
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            response = client.chat.completions.create(
+                model=model,
+                messages=[{"role": "system", "content": system},
+                          {"role": "user", "content": prompt}],
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+            break
+        except Exception as exc:  # noqa: BLE001 - الحصة بتتميّز عن العطل هنا
+            if is_rate_limit(exc):
+                raise RateLimit(f"حصة الموديل خلصت ({type(exc).__name__}): {str(exc)[:160]}")
+            if attempt < TRANSIENT_ATTEMPTS and is_transient(exc):
+                print(f"[common] عطل مؤقت في الموديل ({type(exc).__name__}) — "
+                      f"إعادة بعد {TRANSIENT_DELAY_SECONDS} ثانية", flush=True)
+                time.sleep(TRANSIENT_DELAY_SECONDS)
+                continue
+            raise
     choices = getattr(response, "choices", None) or []
     message = getattr(choices[0], "message", None) if choices else None
     return str(getattr(message, "content", "") or "")
