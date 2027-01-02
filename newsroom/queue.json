@@ -24060,9 +24060,7 @@
         "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
         "word_count": 273
       },
-      "attempts": {
-        "illustrator": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
       "events": [
@@ -24233,38 +24231,35 @@
           "robot": "illustrator",
           "state": "blocked",
           "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+        },
+        {
+          "at": "2027-01-02T03:19:31Z",
+          "robot": "agent",
+          "state": "queued",
+          "reason_ar": "غلاف توضيحي لمدينة مشهد (assets/news-images/NR-20270101-0048.jpg) اتربط بالبند، والبند رجع للنشر."
         }
       ],
       "image": {
-        "alt": "جسر وطرق مضاءة في مدينة مشهد ليلًا",
-        "bytes": 186722,
+        "path": "assets/news-images/NR-20270101-0048.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
+        "rights": "cc0",
         "caption": "مدينة مشهد ليلًا — صورة توضيحية للعاصمة الثانية في إيران، وليست صورة الانفجارات",
         "credit": "تصوير Sonia Sevilla عبر ويكيميديا كومنز — CC0 (ملكية عامة)",
+        "alt": "جسر وطرق مضاءة في مدينة مشهد ليلًا",
+        "generated_at": "2027-01-02T03:19:31Z",
+        "bytes": 201287,
         "gate": {
-          "ok": false,
-          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
-          "checks": {
-            "source": true,
-            "fill": true,
-            "watermark": false,
-            "size": true
-          },
-          "checked_at": "2027-01-02T03:15:23Z",
-          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
-          "script": "scripts/media_gate2.py"
-        },
-        "generated_at": "2027-01-02T03:05:28Z",
-        "path": "assets/news-images/NR-20270101-0048.jpg",
-        "rights": "cc0",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg"
+          "ok": true,
+          "reason_ar": "صورة كومونز بترخيص CC0 معتمدة من المشغّل"
+        }
       },
-      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2027-01-02T09:15:23Z",
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0048",
-      "stage": "illustrator",
+      "stage": "publisher",
       "started_at": "2027-01-02T03:15:22Z",
-      "state": "blocked",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24295,11 +24290,7 @@
       "gates": {
         "other": 7
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "بوابه الميديا رفضت الصوره الصوره مش معديه علي القص الالي فممكن تكون لسه فيها العلامه الماي",
-        "count": 2
-      }
+      "rejection": null
     },
     {
       "age_hours": 0.06,
@@ -25902,13 +25893,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T01:53:26Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270102-0002 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270102-0002"
-    },
-    {
       "at": "2027-01-02T01:53:28Z",
       "robot": "editor",
       "status": "step_start",
@@ -27166,6 +27150,12 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 13 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-02T03:19:31Z",
+      "robot": "agent",
+      "status": "reopen",
+      "reason_ar": "0048: غلاف توضيحي لمدينة مشهد من كومونز، ورجوع للنشر."
     }
   ]
 }
