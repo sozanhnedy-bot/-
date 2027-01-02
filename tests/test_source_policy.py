@@ -68,6 +68,24 @@ class EvaluateTest(unittest.TestCase):
         self.assertFalse(verdict["ok"])
         self.assertEqual(verdict["allowed_origins"], [source_policy.OFFICIAL_ORIGIN])
 
+    def test_a_top_tier_source_replaces_the_wire_requirement(self):
+        """0021: ثلاثة مصادر مسموحة من تلات أصول، واحدة منها دويتشه فيله — تعدّي."""
+        verdict = source_policy.evaluate(
+            [src("الشرق الأوسط", "https://aawsat.com/node/1", "بيزشكيان اتهم واشنطن"),
+             src("دويتشه فيله عربية", "https://www.dw.com/ar/x", "ضربات على إيران"),
+             src("CNN بالعربية", "https://arabic.cnn.com/x", "غارات")],
+            STRIKE_TITLE)
+        self.assertTrue(verdict["needed"])
+        self.assertTrue(verdict["ok"], verdict["reason_ar"])
+
+    def test_two_allowed_sources_without_a_top_tier_still_fail(self):
+        verdict = source_policy.evaluate(
+            [src("الشرق الأوسط", "https://aawsat.com/node/1", "بيان"),
+             src("النهار", "https://www.annahar.com/x", "بيان")],
+            STRIKE_TITLE)
+        self.assertFalse(verdict["ok"])
+        self.assertIn("أول-درجة", verdict["reason_ar"])
+
     def test_an_ordinary_story_is_not_gated(self):
         verdict = source_policy.evaluate(
             [src("النهار", "https://www.annahar.com/a", "افتتاح معرض الكتاب")],
