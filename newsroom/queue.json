@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:30:12Z",
+  "updated_at": "2027-01-02T03:30:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25987,13 +25987,6 @@
     {
       "at": "2027-01-02T01:56:13Z",
       "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "16 كلمة مش في القاموس ولا في المصادر (مسموحة): متسارعا، مقذوفات، عواصم، الموم، قادتها، وواست",
-      "request_id": "NR-20270102-0002"
-    },
-    {
-      "at": "2027-01-02T01:56:13Z",
-      "robot": "editor",
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0002 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0002"
@@ -27248,6 +27241,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 123)",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:30:16Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0008 في 20 ثانية (كود 0).",
       "request_id": "NR-20270102-0008"
     }
   ]
