@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-02T12:16:31Z",
+  "generated_at": "2027-01-02T12:24:53Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (روي · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0038 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئ · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0038 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئ · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
-    "published_at": "2027-01-02T05:57:28+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
-    "request_id": "NR-20270102-0009",
-    "title": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة"
+    "published_at": "2027-01-02T14:22:20+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
+    "request_id": "NR-20270102-0028",
+    "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً"
   },
   "images_ours": 30,
-  "images_licensed": 6,
+  "images_licensed": 7,
   "images_none": 37,
   "closed_final": [
     {
@@ -17,7 +17,7 @@
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 74,
+  "published_total": 75,
   "stopped_for_image": [],
   "stopped_for_cover_count": 0,
   "published_without_cover_count": 40,
@@ -212,47 +212,24 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 9,
+  "stuck_count": 7,
   "looping": [
     {
       "request_id": "NR-20270102-0012",
       "loops": 1,
       "reason_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعتداءات»). المقال رجع للكاتب للتصحيح. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
-    },
-    {
-      "request_id": "NR-20270102-0028",
-      "loops": 2,
-      "reason_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (رويترز/أسوشيتد برس/فرانس برس/بي بي سي/سي إن إن/نيويورك تايمز/الجارديان/فايننشال تايمز/فرانس ٢٤/دويتشه فيله). المصادر: سكاي نيوز عربية، عربي21 (مش في قايمة المسموح)"
     }
   ],
   "counts": {
-    "queued": 1,
+    "queued": 3,
     "running": 0,
-    "blocked": 9,
-    "done": 74,
+    "blocked": 7,
+    "done": 75,
     "failed": 1,
     "dropped_insufficient_sources": 61,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0017",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "مترو الإسكندرية",
-      "trend": {
-        "appeared_at": "2026-12-31T16:30:00Z",
-        "geo": "EG",
-        "rank": 5,
-        "source": "google_trends_eg",
-        "title": "مترو الإسكندرية",
-        "traffic": "100+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 390 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261231-0018",
       "state": "dropped_insufficient_sources",
@@ -1348,14 +1325,14 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
       "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (رويترز/أسوشيتد برس/فرانس برس/بي بي سي/سي إن إن/نيويورك تايمز/الجارديان/فايننشال تايمز/فرانس ٢٤/دويتشه فيله). المصادر: سكاي نيوز عربية، عربي21 (مش في قايمة المسموح)"
+      "image_gate_ok": true,
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0029",
@@ -1425,14 +1402,14 @@
     },
     {
       "request_id": "NR-20270102-0035",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · اللي بعده."
     },
     {
       "request_id": "NR-20270102-0036",
@@ -1490,6 +1467,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "اتصالات عربية وخليجية مع فيصل بن فرحان لبحث تطورات المنطقة",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0041",
+      "state": "queued",
+      "stage": "writer",
+      "title": "3 وفيات و3 إصابات في الكويت جراء هجمات إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
