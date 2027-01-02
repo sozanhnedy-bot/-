@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:07:42Z",
+  "generated_at": "2027-01-02T02:18:57Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -60,8 +60,8 @@
   "waiting": [
     {
       "request_id": "NR-20270101-0048",
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-02T02:07:43Z"
+      "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2027-01-02T08:18:54Z"
     }
   ],
   "waiting_count": 1,
@@ -1423,7 +1423,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20270101-0049",
