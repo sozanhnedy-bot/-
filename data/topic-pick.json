@@ -1,115 +1,35 @@
 {
   "schema_version": 1,
   "picked_at": "2027-01-01T02:09:32Z",
-  "trend_note": "الرادار أنتج 31 موضوعًا خلال 12 ساعة (طابور غرفة الأخبار)",
-  "considered": 103,
+  "trend_note": "الرادار أنتج 40 موضوعًا خلال 12 ساعة (طابور غرفة الأخبار)",
+  "considered": 110,
   "rejected": {
+    "مستبعد: موضوع سياسة — الكلمة المطابقة: «نووي»": 3,
+    "مستبعد: موضوع سياسة — الكلمة المطابقة: «إسرائيل»": 5,
+    "مستبعد: موضوع سياسة — الكلمة المطابقة: «معارض»": 1,
+    "مستبعد: موضوع سياسة — الكلمة المطابقة: «دبلوماس»": 2,
+    "لا يرقى إلى الحد الوثائقي (0 من 2 كلمات وثائقية)": 5,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «رئيس»": 9,
     "مستبعد: موضوع جرائم وعنف — الكلمة المطابقة: «هجمات»": 1,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «سياس»": 4,
-    "مستبعد: موضوع سياسة — الكلمة المطابقة: «نووي»": 2,
-    "مستبعد: موضوع سياسة — الكلمة المطابقة: «إسرائيل»": 2,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «جيش»": 2,
-    "نُشر أو كُتب عنه من قبل": 5,
+    "نُشر أو كُتب عنه من قبل": 4,
     "مستبعد: موضوع رياضة — الكلمة المطابقة: «دوري»": 1,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «حرب»": 1,
-    "لا يرقى إلى الحد الوثائقي (0 من 2 كلمات وثائقية)": 5,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «عسكر»": 1,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «قصف»": 1,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «عقوبات»": 1,
-    "رُفض في الفحص من قبل": 2,
-    "أقدم من 36 ساعة": 66
+    "أقدم من 36 ساعة": 67,
+    "رُفض في الفحص من قبل": 2
   },
   "radar_log": {
-    "tracked": 107,
-    "entered_today": 12,
-    "exited_today": 3,
+    "tracked": 115,
+    "entered_today": 20,
+    "exited_today": 4,
     "video_window_hours": 2,
-    "video_ready": 9
+    "video_ready": 0
   },
-  "video_candidates": [
-    {
-      "id": "7d102befae645b895c5a",
-      "title": "فانس يكتفي بالدعاء للقوات الأمريكية ويتجنب تأييد استئناف الضربات على إيران",
-      "url": "https://www.alquds.co.uk/%d9%81%d8%a7%d9%86%d8%b3-%d9%8a%d9%83%d8%aa%d9%81%d9%8a-%d8%a8%d8%a7%d9%84%d8%af%d8%b9%d8%a7%d8%a1-%d9%84%d9%84%d9%82%d9%88%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d9%8a%d8%a9-%d9%88/",
-      "source_name": "القدس العربي",
-      "published_at": "2027-01-02T03:14:43Z",
-      "age_hours": 0.15,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "a8ae661893b1cfa7a470",
-      "title": "تحديث مباشر.. ضربات جديدة تهز إيران وطهران تبدأ ردها بالمنطقة",
-      "url": "https://arabic.cnn.com/middle-east/article/2027/01/02/iran-strikes-update-video-photos",
-      "source_name": "CNN بالعربية",
-      "published_at": "2027-01-02T03:13:42Z",
-      "age_hours": 0.16,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "3c7490069d30d58e1ef5",
-      "title": "قطر تعلن التصدي لهجمات جوية معادية",
-      "url": "https://www.skynewsarabia.com/middle-east/1915182-%D9%82%D8%B7%D8%B1-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D8%AA%D8%B5%D8%AF%D9%8A-%D9%84%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%AC%D9%88%D9%8A%D8%A9-%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%A9",
-      "source_name": "سكاي نيوز عربية",
-      "published_at": "2027-01-02T03:08:19Z",
-      "age_hours": 0.25,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "930e620f60098cb7b853",
-      "title": "مع الأنباء عن مقتله... من هو سعيد جليلي؟",
-      "url": "https://www.annahar.com/annahar-pedia/380334/مع-الأنبا-عن-مقتله-من-هو-سعيد-جليلي",
-      "source_name": "النهار",
-      "published_at": "2027-01-02T02:15:00Z",
-      "age_hours": 1.14,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "a06577ba5b70a3d0eaaa",
-      "title": "مقتل كبير المفاوضين النوويين الإيرانيين السابق وأسرته",
-      "url": "https://www.skynewsarabia.com/middle-east/1915176-%D9%85%D9%82%D8%AA%D9%84-%D9%83%D8%A8%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%81%D8%A7%D9%88%D8%B6%D9%8A%D9%86-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D9%8A%D9%86-%D8%A7%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D9%82-%D9%88%D8%A3%D8%B3%D8%B1%D8%AA%D9%87",
-      "source_name": "سكاي نيوز عربية",
-      "published_at": "2027-01-02T02:14:02Z",
-      "age_hours": 1.16,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "ee57a133cab6a21f1e9f",
-      "title": "المرشد الأعلى الإيراني ضمن أهداف الضربات الإسرائيلية.. وتساؤلات بشأن دوره",
-      "url": "https://arabic.cnn.com/middle-east/video/2027/01/02/v208052-supreme-leader-role-sadjadpour-cnni-fast",
-      "source_name": "CNN بالعربية",
-      "published_at": "2027-01-02T02:12:13Z",
-      "age_hours": 1.19,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "c356cb0e45891d60bba6",
-      "title": "مجتبى خامنئي.. ماذا نعرف عن مرشد إيران الذي تشير مصادر إلى \"استهدافه\"؟",
-      "url": "https://arabic.cnn.com/middle-east/article/2027/01/02/what-we-know-about-mojtaba-khamenei-irans-leader-who-sources",
-      "source_name": "CNN بالعربية",
-      "published_at": "2027-01-02T01:51:18Z",
-      "age_hours": 1.54,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "ded8e1736c708ced2a2c",
-      "title": "واشنطن تستخدم \"أم القنابل\" ضد إيران... وتستهدف جبل الفأس",
-      "url": "https://www.annahar.com/international/iran/380322/واشنطن-تستخدم-أم-القنابل-ضد-إيران-وتستهدف-جبل-الفأس",
-      "source_name": "النهار",
-      "published_at": "2027-01-02T01:51:00Z",
-      "age_hours": 1.54,
-      "covered_in_arabic": false
-    },
-    {
-      "id": "baeecf84b607c05e56f8",
-      "title": "أسعار النفط ترتفع بعد التصعيد في الشرق الأوسط... أي مسار لبرميل النفط؟",
-      "url": "https://www.annahar.com/international/world/380321/أسعار-النفط-ترتفع-بعد-التصعيد-في-الشرق-الأوسط-أي-مسار-لبرميل-النفط",
-      "source_name": "النهار",
-      "published_at": "2027-01-02T01:50:00Z",
-      "age_hours": 1.56,
-      "covered_in_arabic": false
-    }
-  ],
+  "video_candidates": [],
   "chosen": null,
   "reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
   "shortlist": [],
