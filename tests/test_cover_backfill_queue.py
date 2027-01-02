@@ -94,6 +94,17 @@ class ApplyReportTest(unittest.TestCase):
         self.assertEqual(flag["attempts"], 1)
         self.assertIn("last_error_ar", flag)
 
+    def test_a_post_that_already_has_an_image_closes_the_flag(self):
+        """مسار تاني حط الغلاف الأول: العلامة تتقفل، مش تفضل pending للأبد."""
+        queue = {"items": [entry("111")]}
+        changed = cover_backfill.apply_report(
+            queue, {"touched_ids": [], "covered": [], "failed": [],
+                    "already_covered": ["111"]})
+        self.assertTrue(changed)
+        flag = queue["items"][0]["cover_backfill"]
+        self.assertEqual(flag["status"], "done")
+        self.assertTrue(flag["covered"])
+
     def test_unrelated_post_is_left_alone(self):
         queue = {"items": [entry("111")]}
         changed = cover_backfill.apply_report(
