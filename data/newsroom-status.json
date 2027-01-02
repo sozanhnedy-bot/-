@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:41:13Z",
+  "generated_at": "2027-01-02T03:51:17Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -68,8 +68,8 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 1,
-    "running": 1,
+    "queued": 2,
+    "running": 0,
     "blocked": 1,
     "done": 73,
     "failed": 1,
@@ -1461,14 +1461,14 @@
     },
     {
       "request_id": "NR-20270102-0008",
-      "state": "running",
+      "state": "queued",
       "stage": "editor",
       "title": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
     },
     {
       "request_id": "NR-20270102-0009",
