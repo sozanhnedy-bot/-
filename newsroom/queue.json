@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:57:25Z",
+  "updated_at": "2027-01-02T03:57:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26031,6 +26031,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:57:28Z",
+          "robot": "publisher",
+          "state": "queued",
+          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز."
+        },
+        {
+          "at": "2027-01-02T03:57:29Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html"
         }
       ],
       "image": {
@@ -26041,12 +26053,23 @@
         "alt": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة",
         "generated_at": "2027-01-02T03:39:22Z"
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
-      "next_attempt_at": "2027-01-02T03:56:41Z",
-      "publication": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "8751974509663669771",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-02T05:57:28+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 4.85
+      },
       "request_id": "NR-20270102-0009",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "done",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26071,8 +26094,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:57:25Z",
-      "started_at": "2027-01-02T03:57:25Z",
+      "updated_at": "2027-01-02T03:57:29Z",
+      "started_at": "2027-01-02T03:57:28Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26138,8 +26161,23 @@
         }
       },
       "rejection": null,
-      "handoff_at": "2027-01-02T03:39:28Z",
-      "claim": null
+      "handoff_at": null,
+      "claim": null,
+      "blog_check": {
+        "checked_at": "2027-01-02T03:57:28Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.22,
+        "matched": false,
+        "matched_url": null
+      },
+      "cover_backfill": {
+        "status": "pending",
+        "post_id": "8751974509663669771",
+        "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
+        "queued_at": "2027-01-02T03:57:29Z",
+        "attempts": 0
+      }
     },
     {
       "age_hours": 0.12,
@@ -26191,24 +26229,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:05:54Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «cnn» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T02:05:54Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T02:05:54Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «wizards vs spurs» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-02T02:05:54Z",
       "robot": "radar",
@@ -27463,6 +27483,27 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270102-0009 (المرحلة publisher).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:57:28Z",
+      "robot": "publisher",
+      "status": "cover_skipped",
+      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:57:29Z",
+      "robot": "publisher",
+      "status": "cover_backfill_queued",
+      "reason_ar": "البوست نزل بلا غلاف — NR-20270102-0009 دخل طابور الباك-فيل.",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:57:29Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270102-0009 على البلوجر.",
       "request_id": "NR-20270102-0009"
     }
   ]
