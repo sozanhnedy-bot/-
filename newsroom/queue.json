@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:18Z",
+  "updated_at": "2027-01-02T01:02:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24117,16 +24117,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T01:02:20Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
       "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:50:12Z",
+      "next_attempt_at": "2027-01-02T01:32:20Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T01:02:18Z",
-      "state": "running",
+      "started_at": "2027-01-02T01:02:20Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24151,7 +24157,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T01:02:18Z",
+      "updated_at": "2027-01-02T01:02:20Z",
       "written_by": "agent"
     },
     {
