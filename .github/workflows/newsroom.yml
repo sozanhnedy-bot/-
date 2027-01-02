@@ -193,7 +193,33 @@ jobs:
               exit 1
             fi
             echo "request_id المستخدم: ${RID}"
+            # قرار ٢ يناير ٢٠٢٧: أي مسار بيغيّر حالة بند لازم يكتبها في الطابور.
+            # المسار اليدوي نشر 0028 والطابور فضل بيقول queued — انحراف أخطر من
+            # الفشل لأن الفشل بيبان والانحراف ما بيبانش.
+            state_of() {
+              python - "${RID}" <<'PYSTATE'
+          import json, sys
+          queue = json.load(open("newsroom/queue.json", encoding="utf-8"))
+          rid = sys.argv[1]
+          for entry in queue.get("items", []):
+              if str(entry.get("request_id")) == rid:
+                  print(str(entry.get("state")) + "/" + str(entry.get("stage")))
+                  break
+          PYSTATE
+            }
+            state_before="$(state_of)"
+            echo "الحالة قبل: ${state_before:-غير موجود}"
+            set +e
             python -m "newsroom.${ROBOT}" --request-id "${RID}"
+            robot_exit=$?
+            set -e
+            state_after="$(state_of)"
+            echo "الحالة بعد: ${state_after:-غير موجود}"
+            if [ "${robot_exit}" = "0" ] && [ "${state_before}" = "${state_after}" ]; then
+              echo "::error::${ROBOT} خلّص بنجاح والبند ${RID} حالته ما اتغيرتش (${state_before})"
+              exit 1
+            fi
+            exit "${robot_exit}"
           fi
 
       - name: Run one coordinator round
