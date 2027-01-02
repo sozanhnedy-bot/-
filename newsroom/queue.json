@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:59:49Z",
+  "updated_at": "2027-01-02T13:00:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30821,14 +30821,14 @@
     {
       "request_id": "NR-20270102-0037",
       "created_at": "2027-01-02T11:01:52Z",
-      "updated_at": "2027-01-02T12:59:49Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2027-01-02T13:00:07Z",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T12:58:57Z",
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 28%) بعد 3 جولات تصحيح: «تأثرت نحو 46 منشأة جوية تجارية في الإقليم بقرارات التعليق والإغلاق الشامل، وذلك ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 55%) بعد 3 جولات تصحيح: «ودفع هذا الوضع شركة الخطوط الجوية العراقية لإيقاف رحلاتها، مؤكدة أن «الإجراء يأت». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "topic": {
         "title": "شركة مصر للطيران القابضة",
         "primary_url": "https://www.aljazeera.net/news/2027/1/2/%D8%B4%D9%84%D9%84-%D8%AC%D9%88%D9%8A-%D8%A8%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA",
@@ -30910,10 +30910,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T13:00:07Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 55%) بعد 3 جولات تصحيح: «ودفع هذا الوضع شركة الخطوط الجوية العراقية لإيقاف رحلاتها، مؤكدة أن «الإجراء يأت». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:59:49Z",
+      "started_at": "2027-01-02T12:59:52Z",
       "fact_sheet": {
         "block_hash": "a9fc45a6cf0d0bc2",
         "sheet": {
@@ -31007,7 +31013,7 @@
       },
       "extension_tried": true,
       "gates": {
-        "similarity": 1
+        "similarity": 2
       },
       "rejection": {
         "robot": "writer",
@@ -31456,37 +31462,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T11:36:31Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T11:36:35Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T11:38:21Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T11:38:25Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T11:41:29Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0036 (المرحلة writer).",
-      "request_id": "NR-20270102-0036"
-    },
     {
       "at": "2027-01-02T11:41:36Z",
       "robot": "writer",
@@ -32778,6 +32753,41 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0037 (المرحلة writer).",
       "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T12:59:55Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (25 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T12:59:55Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:00:02Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:00:03Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الجزيرة نت 55%",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:00:07Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0037 في 15 ثانية (كود 1).",
+      "request_id": "NR-20270102-0037"
     }
   ],
   "usage": [
@@ -33407,6 +33417,36 @@
       "status": "ok",
       "prompt_tokens": 1487,
       "completion_tokens": 2058,
+      "json_mode": true,
+      "label": "إعادة الكتابة",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:00:02Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 5585,
+      "completion_tokens": 2165,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:00:03Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1193,
+      "completion_tokens": 10,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:00:07Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1278,
+      "completion_tokens": 1845,
       "json_mode": true,
       "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0037"
