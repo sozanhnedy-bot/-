@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:33:39Z",
+  "updated_at": "2027-01-02T07:35:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27686,12 +27686,6 @@
       "at": "2027-01-02T06:41:42Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «جمرك» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:41:42Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «weather» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -28913,6 +28907,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T07:35:02Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
