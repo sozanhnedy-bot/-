@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:28:54Z",
+  "updated_at": "2027-01-02T02:28:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25448,135 +25448,57 @@
         "title": "وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\""
       },
       "updated_at": "2027-01-02T02:05:54Z"
+    },
+    {
+      "age_hours": 3.94,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "صراع",
+      "created_at": "2027-01-02T02:28:58Z",
+      "events": [
+        {
+          "at": "2027-01-02T02:28:58Z",
+          "reason_ar": "الرادار طلب الخبر «ما الذي نعرفه حتى الآن عن الهجوم الأمريكي الإسرائيلي على إيران؟» من 2 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-02T03:13:58Z",
+      "publication": null,
+      "request_id": "NR-20270102-0007",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-02T02:28:58Z",
+        "primary_source": "الجزيرة نت",
+        "primary_url": "https://www.aljazeera.net/news/2027/1/2/%d9%85%d8%a7-%d8%a7%d9%84%d8%b0%d9%8a-%d9%86%d8%b9%d8%b1%d9%81%d9%87-%d8%ad%d8%aa%d9%89-%d8%a7%d9%84%d8%a2%d9%86-%d8%b9%d9%86-%d8%a7%d9%84%d9%87%d8%ac%d9%88%d9%85?traffic_source=rss",
+        "published_at": "2027-01-01T22:32:47Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "published_at": "2027-01-01T22:32:47Z",
+            "summary": "استأنفت واشنطن وتل أبيب هجماتهما على إيران التي أعلنت بدء الرد، وسط تهديدات أمريكية بتدمير منشآت الطاقة الإيرانية، وإغلاق مجالات جوية بالمنطقة، وتحركات ديمقراطية في الكونغرس لإنهاء الحرب.",
+            "url": "https://www.aljazeera.net/news/2027/1/2/%d9%85%d8%a7-%d8%a7%d9%84%d8%b0%d9%8a-%d9%86%d8%b9%d8%b1%d9%81%d9%87-%d8%ad%d8%aa%d9%89-%d8%a7%d9%84%d8%a2%d9%86-%d8%b9%d9%86-%d8%a7%d9%84%d9%87%d8%ac%d9%88%d9%85?traffic_source=rss"
+          },
+          {
+            "name": "القدس العربي",
+            "published_at": "2027-01-02T02:04:54Z",
+            "summary": "",
+            "url": "https://www.alquds.co.uk/breaking_news/%d8%b9%d8%a7%d8%ac%d9%84-%d9%85%d9%82%d8%aa%d9%84-%d9%83%d8%a8%d9%8a%d8%b1-%d8%a7%d9%84%d9%85%d9%81%d8%a7%d9%88%d8%b6%d9%8a%d9%86-%d8%a7%d9%84%d9%86%d9%88%d9%88%d9%8a%d9%8a%d9%86-%d8%a7%d9%84%d8%b3/"
+          }
+        ],
+        "title": "ما الذي نعرفه حتى الآن عن الهجوم الأمريكي الإسرائيلي على إيران؟"
+      },
+      "updated_at": "2027-01-02T02:28:58Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:02:12Z",
-      "robot": "publisher",
-      "status": "cover_backfill_queued",
-      "reason_ar": "البوست نزل بلا غلاف — NR-20270101-0046 دخل طابور الباك-فيل.",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-02T01:02:12Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270101-0046 على البلوجر.",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-02T01:02:16Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0046 في 5 ثانية (كود 0).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-02T01:02:18Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
-      "request_id": "NR-20270101-0048"
-    },
-    {
-      "at": "2027-01-02T01:02:23Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0048 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0048"
-    },
-    {
-      "at": "2027-01-02T01:02:25Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0050 (المرحلة writer).",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T01:02:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T01:02:35Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T01:02:35Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 221 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T01:02:35Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0050 في 8 ثانية (كود 1).",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T01:02:37Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0001 (المرحلة writer).",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:02:42Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 815 حرف (النهاية 815)",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:02:44Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:02:52Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270102-0001 في 13 ثانية (كود 0).",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:02:54Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0001 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:02:58Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270102-0001 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:03:00Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270102-0001 (المرحلة editor).",
-      "request_id": "NR-20270102-0001"
-    },
-    {
-      "at": "2027-01-02T01:03:02Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "22 كلمة مش في القاموس ولا في المصادر (مسموحة): تزامنا، وأجبرت، الحكومات، متصاعدة، المصالح، أقدمت",
-      "request_id": "NR-20270102-0001"
-    },
     {
       "at": "2027-01-02T01:03:04Z",
       "robot": "editor",
@@ -26738,6 +26660,115 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270102-0004 في 5 ثانية (كود 0).",
       "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:16Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محسن رضائي"
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اخبار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الخرج» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «cnn» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الجزيرة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «wizards vs spurs» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «عاجل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الجزيرة نت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «leeds united f.c. vs everton f.c. standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-02T02:28:58Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270102-0007: الرادار طلب الخبر «ما الذي نعرفه حتى الآن عن الهجوم الأمريكي الإسرائيلي على إيران؟» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270102-0007"
     }
   ]
 }
