@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:53:22Z",
+  "updated_at": "2027-01-02T03:53:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25922,15 +25922,15 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:53:22Z",
-      "started_at": "2027-01-02T03:53:22Z",
+      "updated_at": "2027-01-02T03:53:24Z",
+      "started_at": "2027-01-02T03:53:24Z",
       "rejection": {
-        "robot": "editor",
-        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
+        "robot": "writer",
+        "signature": "طول المقال # كلمه واقل من # فرجع للكاتب",
         "count": 1
       },
       "gates": {
-        "other": 2
+        "other": 3
       }
     },
     {
@@ -26185,18 +26185,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:03:43Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T02:03:46Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T02:05:44Z",
       "robot": "radar",
@@ -27454,6 +27442,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:53:24Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): طالبت، دفاعية، مقتضب، يسمعها، اتباع، والممتلكات",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:53:24Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0008"
     }
   ]
