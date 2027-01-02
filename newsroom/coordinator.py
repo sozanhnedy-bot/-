@@ -485,22 +485,10 @@ def run_pass(queue: dict, max_steps: int) -> dict:
             # قرار ٣١ ديسمبر: التباعد بين النشرين مابقاش يمنع الرادار من تغذية
             # الطابور — المنسّق بيمنع النشر نفسه (publish_allowed)، والرادار بيقف
             # على عمق الطابور (MAX_QUEUE_DEPTH) مش على آخر نشر.
-            if not active_soon(queue) and not radar_recent(queue):
-                print("[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار", flush=True)
-                common.log_run(queue, "radar", "step_start",
-                               "الرادار بدأ يقرا الترند والخلاصات.")
-                common.save_queue(queue)
-                began = time.monotonic()
-                radar_code = common.run_robot("radar")
-                took = int(time.monotonic() - began)
-                queue = common.load_queue()
-                common.log_run(queue, "radar", "step_end" if radar_code == 0 else "step_failed",
-                               f"الرادار خلّص في {took} ثانية (كود {radar_code}).")
-                slow_note(queue, "radar", took)
-                common.save_queue(queue)
-                common.git_commit(["newsroom/queue.json"], "newsroom: الرادار حدّث الطابور")
-                steps += 1
-                continue
+            # قرار ٢ يناير ٢٠٢٧: الرادار مش جوه جولة المنسّق. كان بياخد الـ٢٠ دقيقة
+            # كلها والجولة تتقفل على السقف قبل ما توصل للناشر — فالناشر عمره ما
+            # اتطلب. بقى وركفلو مستقل بجدوله (radar.yml)، والجولة دي بتشتغل على
+            # الطابور بس.
             break
 
         request_id = str(item["request_id"])
@@ -864,40 +852,11 @@ def main() -> int:
     wait = open_wait_seconds(final)
     if wait is not None:
         if wait > OPEN_WAIT_MAX_SECONDS:
-            # كل المفتوح بعيد: مش هنستنى حد، بس الموقع لازم يفضل بينشر.
-            # الرادار ممكن يكون اشتغل خلاص جوه الجولة العادية (run_pass بيشغّله لما
-            # مفيش شغل مستحق)، فما نكررش النداء في نفس الجولة.
-            last_radar = common._last_robot_log(final, "radar")
-            ran_now = last_radar is not None and last_radar >= round_start
-            if not ran_now:
-                if not radar_allowed(final):
-                    left = max(0, RADAR_MIN_GAP_SECONDS - int(
-                        (common.now_utc() - (last_radar or common.now_utc())).total_seconds()))
-                    reason = (f"كله بعيد والرادار لسه في فترته: فاضل {left // 60} دقيقة — "
-                              "جولة جديدة بدل ما السلسلة تقف.")
-                    print(f"[coordinator] {reason}", flush=True)
-                    request_next_round(final, reason, min(int(wait), left))
-                    return 0
-                final = run_radar_round(final, args.max_steps)
-                print(summary(final), flush=True)
-            if not common.due_items(final):
-                reason = "الرادار ما لاقاش موضوع جديد — الجولة الجاية بعد ٣٠–٦٠ دقيقة."
-                print(f"[coordinator] {reason}", flush=True)
-                queue_now = common.load_queue()
-                chain = int((queue_now.get("policy") or {}).get("idle_chain") or 0) + 1
-                if chain <= IDLE_CHAIN_MAX:
-                    queue_now.setdefault("policy", {})["idle_chain"] = chain
-                    print(f"[coordinator] رادار فاضي — جولة جديدة ({chain}/{IDLE_CHAIN_MAX})", flush=True)
-                    request_next_round(queue_now, reason)
-                else:
-                    # السلسلة الطويلة مش سبب للتوقف: بنبطّئ الإيقاع بدل ما نسيب الجولة للـcron،
-                    # لأن الـcron مش مضمون وساعتها الغرفة تقف لحد ما حد يشغّلها.
-                    queue_now.setdefault("policy", {})["idle_chain"] = 0
-                    print("[coordinator] السلسلة وصلت حدها: جولة أبطأ بدل التوقف", flush=True)
-                    request_next_round(queue_now, "السلسلة وصلت حدها — جولة أبطأ.",
-                                       NEXT_ROUND_MAX_DELAY_SECONDS)
-            else:
-                common.save_queue(final)
+            # كل المفتوح بعيد: مفيش نوم، بس الجولة ما تقفش — نطلب اللي بعدها بالوقت.
+            reason = (f"كله بعيد ({wait // 60} دقيقة) — جولة جديدة في وقته، "
+                      "والرادار له وركفلو لوحده.")
+            print(f"[coordinator] {reason}", flush=True)
+            request_next_round(final, reason, min(int(wait), NEXT_ROUND_MAX_DELAY_SECONDS))
             return 0
         nap = max(0, min(wait, MAX_IDLE_SLEEP_SECONDS))
         if nap:
@@ -911,31 +870,14 @@ def main() -> int:
         close_round(common.load_queue(), nap)
         return 0
 
-    # الطابور فاضي: نستنى لحد ما الرادار يبقى مسموح له (حد الساعة بين النشرات)،
-    # وبعدين نشغّله في نفس الجولة. كده الغرفة بتلف لوحدها حتى لو الcron ما اشتغلش.
+    # الطابور فاضي: مفيش شغل. الرادار بقى وركفلو مستقل، فالجولة بتقفل وتطلب اللي
+    # بعدها بعد فترة — بدل ما تحجز الـ٢٠ دقيقة كلها وهي مستنية الرادار.
     if not open_items(final):
-        wait = radar_wait_seconds(final)
-        if wait is None:
-            print("[coordinator] مفيش شغل ولا انتظار: الجولة خلصت", flush=True)
-            return 0
-        nap = max(0, min(int(wait), MAX_IDLE_SLEEP_SECONDS))
-        print(f"[coordinator] الطابور فاضي: نستنى {nap} ثانية وبعدها الرادار", flush=True)
-        time.sleep(nap)
-        # بعد النومة: لو الرادار لسه مش مسموح له، ما نكملش نستنى جوه الخطوة.
-        # نخرج بنجاح (exit 0) ونطلب الجولة اللي بعدها بدل ما نضرب سقف الخطوة.
-        still = radar_wait_seconds(common.load_queue())
-        if still:
-            minutes = max(1, int(round(still / 60)))
-            reason = (f"مفيش شغل مستحق بعد {nap // 60} دقايق انتظار — "
-                      f"الجولة الجاية بعد {minutes} دقيقة.")
-            print(f"[coordinator] {reason}", flush=True)
-            request_next_round(common.load_queue(), reason, min(int(still), NEXT_ROUND_MAX_DELAY_SECONDS))
-            return 0
-        common.run_robot("radar")
-        final = run_pass(common.load_queue(), max(1, args.max_steps))
-        print(summary(final), flush=True)
-        if not close_round(common.load_queue(), nap):
-            request_next_round(final, "لسه فاضي بعد الرادار: طلب جولة جديدة.")
+        reason = "الطابور فاضي — الرادار له وركفلو لوحده، والجولة الجاية بعد ٢٠ دقيقة."
+        print(f"[coordinator] {reason}", flush=True)
+        queue_now = common.load_queue()
+        common.log_run(queue_now, "coordinator", "restart", reason)
+        request_next_round(queue_now, reason, min(1200, NEXT_ROUND_MAX_DELAY_SECONDS))
     return 0
 
 
