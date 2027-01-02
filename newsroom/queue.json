@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:25:50Z",
+  "updated_at": "2027-01-02T09:26:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28386,30 +28386,36 @@
         },
         {
           "at": "2027-01-02T09:24:45Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T09:25:04Z",
+          "reason_ar": "المقال 387 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 387 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T09:25:49Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T09:26:14Z",
+          "reason_ar": "مصادر غير كافية للكتابة: المصادر المقدمة غير مكتملة النص وتقع في منتصف الجمل، مما يمنع استيفاء الحد الأدنى للكلمات والحصول على حقائق كافية. — الخبر اترمى، ومفيش كتابة من ملخص.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 387 كلمة وأقل من الحد 450، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T09:25:34Z",
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المقدمة غير مكتملة النص وتقع في منتصف الجمل، مما يمنع استيفاء الحد الأدنى للكلمات والحصول على حقائق كافية. — الخبر اترمى، ومفيش كتابة من ملخص.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0024",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28444,7 +28450,7 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2027-01-02T09:25:49Z",
+      "updated_at": "2027-01-02T09:26:14Z",
       "started_at": "2027-01-02T09:25:49Z",
       "fact_sheet": {
         "block_hash": "f8f4c90401d18aad",
@@ -28683,24 +28689,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «bbc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «جمرك» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «weather» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T07:29:36Z",
       "robot": "radar",
@@ -29974,6 +29962,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0024 (المرحلة writer).",
+      "request_id": "NR-20270102-0024"
+    },
+    {
+      "at": "2027-01-02T09:25:55Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0024"
+    },
+    {
+      "at": "2027-01-02T09:25:55Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0024"
+    },
+    {
+      "at": "2027-01-02T09:25:56Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
       "request_id": "NR-20270102-0024"
     }
   ]
