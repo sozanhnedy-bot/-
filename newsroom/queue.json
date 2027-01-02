@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:45:59Z",
+  "updated_at": "2027-01-02T12:46:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31185,12 +31185,6 @@
       "at": "2027-01-02T11:01:52Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «grok 5» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «ملكية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -32502,6 +32496,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0036 في 23 ثانية (كود 1).",
       "request_id": "NR-20270102-0036"
+    },
+    {
+      "at": "2027-01-02T12:46:03Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
