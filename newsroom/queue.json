@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:03:38Z",
+  "updated_at": "2027-01-02T02:03:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25177,13 +25177,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0050: الرادار طلب خبرًا من ترند «انفصال ملك زاهر وشريف الليثي» (ترتيب 4 في google_trends_eg، ظهر 2027-01-01T21:20:00Z) من 2 مصادر.",
-      "request_id": "NR-20270101-0050"
-    },
-    {
       "at": "2027-01-01T23:50:29Z",
       "robot": "radar",
       "status": "step_end",
@@ -26462,6 +26455,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0003 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:03:43Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
