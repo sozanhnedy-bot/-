@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:21:58Z",
+  "updated_at": "2027-01-02T11:22:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29919,7 +29919,7 @@
     {
       "request_id": "NR-20270102-0035",
       "created_at": "2027-01-02T10:35:30Z",
-      "updated_at": "2027-01-02T11:20:38Z",
+      "updated_at": "2027-01-02T11:22:33Z",
       "state": "queued",
       "stage": "writer",
       "attempts": {
@@ -29959,25 +29959,31 @@
       "events": [
         {
           "at": "2027-01-02T10:35:30Z",
+          "reason_ar": "الرادار طلب الخبر «التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
-          "state": "queued",
-          "reason_ar": "الرادار طلب الخبر «التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط» من 2 مصادر (مسار الخلاصات)."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T11:20:30Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T11:20:38Z",
+          "reason_ar": "عطل غير متوقع في writer: TypeError: ai_text() got an unexpected keyword argument 'json_object' (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "عطل غير متوقع في writer: TypeError: ai_text() got an unexpected keyword argument 'json_object' (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
+        },
+        {
+          "at": "2027-01-02T11:22:33Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T11:20:33Z",
+      "started_at": "2027-01-02T11:22:33Z",
       "gates": {
         "other": 1
       },
@@ -30155,6 +30161,116 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T09:43:12Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0025 في 13 ثانية (كود 1).",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:16Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 2 دقيقة."
+    },
+    {
+      "at": "2027-01-02T09:43:19Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T09:46:37Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:46:49Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:46:53Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:46:58Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:46:59Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:46:59Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 121 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:46:59Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0017 في 20 ثانية (كود 1).",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:47:02Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:47:10Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:47:10Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:47:10Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:47:15Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:47:16Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0025"
+    },
     {
       "at": "2027-01-02T09:47:16Z",
       "robot": "writer",
@@ -31389,107 +31505,11 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «تل ابيب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «zimbabwe national cricket team» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «محمد باقر قاليباف» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «king khalid international airport» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «عمان» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سعر» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبرص» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «yashasvi jaiswal» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ईरान» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «grok 5» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ملكية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «الامارات» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سعر الريال السعودي» رياضة عادية — مش خبر مهم."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «bbc news» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «قراءة الغاز» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-02T11:21:58Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0038: الرادار طلب الخبر «وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0038"
+      "at": "2027-01-02T11:22:33Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0035 (المرحلة writer).",
+      "request_id": "NR-20270102-0035"
     }
   ]
 }
