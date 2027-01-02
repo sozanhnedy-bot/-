@@ -25,7 +25,8 @@ def pending_ids(queue: dict, limit: int = MAX_PER_RUN) -> list[str]:
     البنود اللي نزلت قبل ما الميزة تتولد (زي 0044) مالهاش علامة `cover_backfill`،
     فبنعامل المنشور بلا صورة كأنه مستحق — وإلا البوست يفضل عريان للأبد.
     """
-    rows: list[tuple[str, str]] = []
+    flagged: list[tuple[str, str]] = []
+    legacy: list[tuple[str, str]] = []
     for item in queue.get("items") or []:
         flag = item.get("cover_backfill") or {}
         status = str(flag.get("status") or "")
@@ -34,15 +35,17 @@ def pending_ids(queue: dict, limit: int = MAX_PER_RUN) -> list[str]:
         if not post_id:
             continue
         if status == "pending":
-            rows.append((str(flag.get("queued_at") or ""), post_id))
+            flagged.append((str(flag.get("queued_at") or ""), post_id))
             continue
         if status:
             continue
         if (str(publication.get("url") or "").strip()
                 and not str(publication.get("image_url") or "").strip()
                 and str(item.get("state") or "") == common.STATE_DONE):
-            rows.append((str(publication.get("published_at") or ""), post_id))
-    rows.sort()
+            legacy.append((str(publication.get("published_at") or ""), post_id))
+    # البنود اللي الناشر سجّلها صريحة بتيجي الأول. البوستات القديمة (اللي نزلت قبل
+    # الميزة) بتملأ الدفعة كلها لو خلّيناها تتنافس معاهم، فالبند الجديد مايتغطاش أبدًا.
+    rows = sorted(flagged) if flagged else sorted(legacy)
     return [post_id for _, post_id in rows[:limit]]
 
 
