@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:30:22Z",
+  "updated_at": "2027-01-02T03:30:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25862,6 +25862,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-02T03:30:24Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -25877,7 +25883,7 @@
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25902,8 +25908,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:30:20Z",
-      "started_at": "2027-01-02T03:30:20Z",
+      "updated_at": "2027-01-02T03:30:24Z",
+      "started_at": "2027-01-02T03:30:24Z",
       "rejection": null
     },
     {
@@ -26004,12 +26010,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:56:20Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T02:01:26Z",
       "robot": "radar",
@@ -27269,6 +27269,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270102-0008 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:30:24Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
       "request_id": "NR-20270102-0008"
     }
   ]
