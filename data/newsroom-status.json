@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T12:14:55Z",
+  "generated_at": "2027-01-02T12:16:31Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (روي · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0038 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئ · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (روي · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0038 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئ · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T05:57:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
@@ -212,7 +212,7 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 8,
+  "stuck_count": 9,
   "looping": [
     {
       "request_id": "NR-20270102-0012",
@@ -228,31 +228,13 @@
   "counts": {
     "queued": 1,
     "running": 0,
-    "blocked": 8,
+    "blocked": 9,
     "done": 74,
     "failed": 1,
     "dropped_insufficient_sources": 61,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0016",
-      "state": "done",
-      "stage": "done",
-      "title": "الأهلي يعلن رسمياً ضم محمد عبد الناصر ويحسم مستقبل أحمد عيد",
-      "trend": {
-        "appeared_at": "2026-12-31T15:10:00Z",
-        "geo": "EG",
-        "rank": 4,
-        "source": "google_trends_eg",
-        "title": "محمد عبد الناصر",
-        "traffic": "1000+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_285.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0017",
       "state": "dropped_insufficient_sources",
@@ -1410,14 +1392,14 @@
     },
     {
       "request_id": "NR-20270102-0032",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "«قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسيعيد",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب."
+      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20270102-0033",
@@ -1502,6 +1484,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 28%) بعد 3 جولات تصحيح: «شدد ناريندرا مودي على شعور بلاده بـ«قلق عميق» حيال الموقف الراهن، ودعا مختلف الأ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+    },
+    {
+      "request_id": "NR-20270102-0040",
+      "state": "queued",
+      "stage": "writer",
+      "title": "اتصالات عربية وخليجية مع فيصل بن فرحان لبحث تطورات المنطقة",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
