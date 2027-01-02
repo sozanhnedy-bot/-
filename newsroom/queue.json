@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:15:25Z",
+  "updated_at": "2027-01-02T03:15:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 5,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 20,
+      "www.alquds.co.uk": 21,
       "www.youm7.com": 1
     },
     "idle_chain": 0
@@ -25710,18 +25710,24 @@
         },
         {
           "at": "2027-01-02T03:15:25Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T03:15:30Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 189 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.aljazeera.net، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-02T03:13:58Z",
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 189 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.aljazeera.net، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0007",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25746,7 +25752,7 @@
         ],
         "title": "ما الذي نعرفه حتى الآن عن الهجوم الأمريكي الإسرائيلي على إيران؟"
       },
-      "updated_at": "2027-01-02T03:15:25Z",
+      "updated_at": "2027-01-02T03:15:30Z",
       "started_at": "2027-01-02T03:15:25Z"
     },
     {
@@ -25847,12 +25853,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T01:39:27Z",
       "robot": "radar",
@@ -27120,6 +27120,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0007 (المرحلة writer).",
+      "request_id": "NR-20270102-0007"
+    },
+    {
+      "at": "2027-01-02T03:15:30Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
       "request_id": "NR-20270102-0007"
     }
   ]
