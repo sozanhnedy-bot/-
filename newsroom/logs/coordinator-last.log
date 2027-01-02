@@ -1,5 +1,30 @@
-[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
-[main 19a345d] newsroom: تحديث الطابور بعد الجولة
+[main 2877d06] newsroom: تحديث الطابور بعد الجولة
  2 files changed, 2 insertions(+), 2 deletions(-)
+Unstaged changes after reset:
+M	data/newsroom-status.json
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/status.md
+[main 56194c2] newsroom: تحديث الطابور بعد الجولة
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   54d90fc..56194c2  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: تحديث الطابور بعد الجولة
+الطابور: 140 شغلانة · queued: 3 · running: 1 · done: 71 · failed: 1 · dropped_insufficient_sources: 48 · dropped_not_important: 7 · queued: 3
+NR-20270101-0048 · running · illustrator · إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.
+NR-20270101-0049 · dropped_not_important · done ·  مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.
+NR-20270101-0050 · closed_quality_gate · done ·  أُغلق بعد محاولتين على بوابة «length»: المقال 236 كلمة وأقل من الحد 250، فرجع للكاتب.
+NR-20270102-0001 · done · done · تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استه https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html
+NR-20270102-0002 · closed_quality_gate · done · تصعيد عسكري إقليمي واسع واختراق أجواء الأردن عقب ضربات أمريك أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكة»، فرجع للكاتب.
+NR-20270102-0003 · closed_quality_gate · done · إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحال أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «العدو سيفاجأ بقوة وقدرة هجومية جديدة لم يختبرها من قبل»، فرجع للكاتب.
+NR-20270102-0004 · done · done · استخدام أم القنابل لأول مرة ضد إيران وسط تحركات سياسية مكثفة https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html
+NR-20270102-0005 · closed_quality_gate · done ·  أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «RT عربية» (تشابه 53%) بعد 3 جولات تصحيح: «وفي هذه الأثناء، أفاد موقع أكسيوس نقلا عن مصادر مطلعة بأن إسرائيل حاولت اغتيال ا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
+NR-20270102-0006 · dropped_insufficient_sources · done ·  مصادر ناقصة (مادة خام): نصوص المصادر 307 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 3 مصدر مقروء، منهم 3 مستقل (arabi21.com، arabic.cnn.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))
+NR-20270102-0007 · queued · writer ·
+NR-20270102-0008 · queued · writer ·
+NR-20270102-0009 · queued · writer ·
+[coordinator] فيه شغل مفتوح مستحق بعد 838 ثانية: نستنى 600 ثانية
+[main 45e79f0] newsroom: تحديث الطابور بعد الجولة
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
