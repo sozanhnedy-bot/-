@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:07:06Z",
+  "updated_at": "2027-01-02T11:11:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29736,12 +29736,12 @@
     {
       "request_id": "NR-20270102-0032",
       "created_at": "2027-01-02T10:19:30Z",
-      "updated_at": "2027-01-02T11:07:06Z",
-      "state": "running",
+      "updated_at": "2027-01-02T11:11:16Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {},
-      "next_attempt_at": "2027-01-02T11:04:30Z",
-      "last_error_ar": null,
+      "next_attempt_at": "2027-01-02T12:11:16Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
       "topic": {
         "title": "«قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسيعيد",
         "primary_url": "https://aawsat.com/node/5359440",
@@ -29783,10 +29783,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T11:11:16Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T11:07:06Z"
+      "started_at": "2027-01-02T11:07:09Z"
     },
     {
       "request_id": "NR-20270102-0033",
@@ -30052,20 +30058,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:42:28Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 202)",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:42:32Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0017"
-    },
     {
       "at": "2027-01-02T09:42:38Z",
       "robot": "writer",
@@ -31402,6 +31394,20 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0032 (المرحلة writer).",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T11:08:16Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T11:11:16Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0032 في 246 ثانية (كود 1).",
       "request_id": "NR-20270102-0032"
     }
   ]
