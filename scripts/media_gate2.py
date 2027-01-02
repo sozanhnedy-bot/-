@@ -10,7 +10,8 @@ What it checks on an image:
   * source     - the URL is one of our own published files, not a stock or third-party image
   * fill       - no flat empty band along any edge, and no single flat colour covering
                  most of the frame (that is the "empty sky" and the navy text card)
-  * watermark  - no bright logo-like marks in the bottom-right corner
+  * watermark  - the file carries our crop stamp, or the gate crops and stamps it
+                 itself; a raw file is normalized, never blamed on a watermark
   * size       - a real image, wide enough for a card
 
 What it checks on a video:
@@ -26,6 +27,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 # صورنا بتتقدّم من GitHub Pages بس: raw.githubusercontent مش بيمشي على كارت
 # البوست (بروكسي lh3 بيقطعه)، فالبوابة ما تقبلش غير دومين Pages.
@@ -46,6 +48,10 @@ WATERMARK_BRIGHT_MAX = 0.004
 # without it was uploaded raw and may still carry the mark.
 CROP_MARKER = "WorldNewsIllustration/1.0"
 EXIF_SOFTWARE = 0x0131
+# البوابة بتطبّع الصورة الخام بنفسها بدل ما ترفضها: نفس سكربت الريبو اللي الرسّام بيستخدمه
+# (قص الحواف وشريط العلامة، مقاس الكارت، وختم EXIF).
+NORMALIZE_SCRIPT = Path(__file__).resolve().parent / "normalize_illustration.py"
+NORMALIZE_TIMEOUT = 120
 
 
 def result(ok: bool, reason: str, checks: dict) -> dict:
@@ -66,6 +72,48 @@ def fetch(url: str, timeout: int = 60) -> bytes:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=timeout) as response:
         return response.read()
+
+
+def decode_image(payload: bytes):
+    try:
+        from PIL import Image
+        import io
+        return Image.open(io.BytesIO(payload)).convert("RGB")
+    except Exception:
+        return None
+
+
+def crop_stamped(image) -> bool:
+    """الختم مش علامة مائية: هو إثبات إن الصورة عدّت على القص الآلي بتاعنا."""
+    try:
+        return CROP_MARKER in str(image.getexif().get(EXIF_SOFTWARE, ""))
+    except Exception:
+        return False
+
+
+def normalize_image(payload: bytes) -> bytes | None:
+    """تقص الصورة على مقاس الكارت وتختمها بنفس سكربت الريبو.
+
+    None معناها إن التطبيع فشل، وساعتها الرفض بيقول الحقيقة («محتاجة قص/تطبيع»)
+    بدل ما يخمّن إن فيها علامة مائية.
+    """
+    if not NORMALIZE_SCRIPT.is_file():
+        return None
+    import subprocess
+    import tempfile
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "raw.jpg"
+            out = Path(tmp) / "out.jpg"
+            raw.write_bytes(payload)
+            subprocess.run([sys.executable, str(NORMALIZE_SCRIPT),
+                            "--input", str(raw), "--output", str(out)],
+                           cwd=str(NORMALIZE_SCRIPT.parent.parent), check=True,
+                           capture_output=True, timeout=NORMALIZE_TIMEOUT)
+            data = out.read_bytes()
+        return data or None
+    except Exception:
+        return None
 
 
 def flat_area_is_empty(image) -> tuple[bool, float]:
@@ -131,7 +179,7 @@ def watermark_in_corner(image) -> float:
     return sum(1 for value in pixels if value > 235) / len(pixels)
 
 
-def check_image(url: str) -> dict:
+def check_image(url: str, normalize_out: str | None = None) -> dict:
     checks = {"source": False, "fill": False, "watermark": False, "size": False}
     if not is_own_source(url):
         return result(False, "المصدر مش مصدرنا: الصورة لازم تكون من ملفاتنا المنشورة.", checks)
@@ -140,11 +188,8 @@ def check_image(url: str) -> dict:
         payload = fetch(url)
     except Exception as exc:
         return result(False, f"تعذر تنزيل الصورة ({type(exc).__name__}).", checks)
-    try:
-        from PIL import Image
-        import io
-        image = Image.open(io.BytesIO(payload)).convert("RGB")
-    except Exception:
+    image = decode_image(payload)
+    if image is None:
         return result(False, "الملف مش صورة صالحة.", checks)
     width, height = image.size
     if width < MIN_WIDTH or width < height:
@@ -156,18 +201,43 @@ def check_image(url: str) -> dict:
     if empty:
         return result(False, f"لون مسطح بلا تفاصيل يغطي {share:.0%} من الكادر: كارت نص أو صورة فاضية.", checks)
 
+    # الختم كان بيتقرأ غلط: صورة كومونز سليمة من غير ختم كانت بتترفض برسالة
+    # «ممكن تكون لسه فيها العلامة المائية» وهي مالهاش علامة (٧ محاولات على 0048).
+    # القاعدة الجديدة: نطبّعها هنا ونحفظ النسخة المطبّعة، ولو مقدرناش نقول السبب الحقيقي.
+    if crop_stamped(image):
+        checks["watermark"] = True
+        return result(True, "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.", checks)
+
+    prepared = normalize_image(payload)
+    if prepared is None:
+        return result(False, "الصورة محتاجة قص/تطبيع: مفيش عليها ختم القص الآلي، "
+                             "والبوابة ما قدرتش تطبّعها بنفسها.", checks)
+    prepared_image = decode_image(prepared)
+    if prepared_image is None:
+        return result(False, "الصورة محتاجة قص/تطبيع: النسخة المطبّعة طلعت مش صورة صالحة.", checks)
+    width, height = prepared_image.size
+    if width < MIN_WIDTH or width < height:
+        return result(False, f"الصورة محتاجة قص/تطبيع: النسخة المطبّعة أبعادها ما تنفعش "
+                             f"للكارت ({width}x{height}).", checks)
+    empty, share = flat_area_is_empty(prepared_image)
+    if empty:
+        return result(False, f"الصورة محتاجة قص/تطبيع: بعد التطبيع لسه فيه لون مسطح يغطي "
+                             f"{share:.0%} من الكادر.", checks)
+    if not normalize_out:
+        return result(False, "الصورة محتاجة قص/تطبيع: البوابة تقدر تطبّعها، بس لازم مسار حفظ "
+                             "(--normalize-out) عشان المنشور ما يفضلش على النسخة الخام.", checks)
     try:
-        software = str(image.getexif().get(EXIF_SOFTWARE, ""))
-    except Exception:
-        software = ""
-    if CROP_MARKER not in software:
-        return result(False, "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.", checks)
-    # The stamp is the watermark guarantee: the crop that removes the mark is what writes
-    # it, so an unstamped file is the only way a mark survives. A pixel test for the mark
-    # itself was measured against bright subjects (white pills, wheat) and fired on them,
-    # so it is deliberately not used here.
+        target = Path(normalize_out)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(prepared)
+    except Exception as exc:
+        return result(False, f"الصورة محتاجة قص/تطبيع: ما قدرناش نحفظ النسخة المطبّعة "
+                             f"({type(exc).__name__}).", checks)
     checks["watermark"] = True
-    return result(True, "الصورة مالية الكادر، بدون علامة، ومن مصدرنا.", checks)
+    outcome = result(True, "الصورة كانت خام من غير ختم قص، فالبوابة قصّتها وختمتها وحفظتها قبل النشر.", checks)
+    outcome["normalized"] = True
+    outcome["normalized_path"] = str(normalize_out)
+    return outcome
 
 
 def check_youtube(video_id: str) -> dict:
@@ -203,6 +273,8 @@ def check_video(url: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image-url")
+    parser.add_argument("--normalize-out",
+                        help="مسار حفظ النسخة المطبّعة لما الصورة تيجي خام من غير ختم القص")
     parser.add_argument("--local-fallback", action="store_true",
                         help="الصورة بديل محلي متولّد (كابشن صادق) — مقبولة بالتصميم")
     parser.add_argument("--video-url")
@@ -214,7 +286,7 @@ def main() -> int:
         outcome = result(True, "local-fallback — مقبولة بالتصميم",
                          {"local_fallback": True})
     elif args.image_url:
-        outcome = check_image(args.image_url)
+        outcome = check_image(args.image_url, args.normalize_out)
     elif args.youtube_id:
         outcome = check_youtube(args.youtube_id)
     elif args.video_url:
