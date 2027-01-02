@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:03:02Z",
+  "updated_at": "2027-01-02T14:03:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32585,13 +32585,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:00:02Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0037"
-    },
-    {
       "at": "2027-01-02T13:00:03Z",
       "robot": "writer",
       "status": "similarity_repair",
@@ -33910,6 +33903,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0043 في 78 ثانية (كود 1).",
       "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:03:06Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
