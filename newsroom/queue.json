@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:29:51Z",
+  "updated_at": "2027-01-02T03:29:53Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25812,6 +25812,12 @@
           "reason_ar": "الرادار طلب الخبر «الجيش الكويتي يعلن التصدي لهجمات إيرانية» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T03:29:53Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -25820,7 +25826,7 @@
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25845,7 +25851,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T02:40:33Z"
+      "updated_at": "2027-01-02T03:29:53Z",
+      "started_at": "2027-01-02T03:29:53Z"
     },
     {
       "age_hours": 3.79,
@@ -25945,12 +25952,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:53:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T01:56:09Z",
       "robot": "editor",
@@ -27209,6 +27210,13 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270101-0048 في 189 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T03:29:53Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0008 (المرحلة writer).",
+      "request_id": "NR-20270102-0008"
     }
   ]
 }
