@@ -1,8 +1,8 @@
 """Pick the one story worth posting today, and say why.
 
 Runs inside the repository's own GitHub Actions (.github/workflows/publish-social.yml).
-No network: it reads data/news.json, and data/trending.json when the trend radar
-has produced one, then writes data/topic-pick.json.
+No network: it reads data/news.json and the newsroom queue (where the radar writes),
+then writes data/topic-pick.json.
 
 Hard exclusions come from his standing rules: politics, sectarian material and
 football/sport do not go on this account unless he names that piece himself.
@@ -22,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 NEWS_PATH = DATA / "news.json"
-TRENDS_PATH = DATA / "trending.json"
+# طابور غرفة الأخبار: المكان اللي الرادار بيكتب فيه فعلاً (٢ يناير ٢٠٢٧).
+QUEUE_PATH = ROOT / "newsroom" / "queue.json"
 REPORTS_PATH = DATA / "reports.json"
 STATE_PATH = DATA / "social-publish-state.json"
 PICK_PATH = DATA / "topic-pick.json"
@@ -288,6 +289,52 @@ def item_text(item: dict) -> str:
     return " ".join(str(item.get(key) or "") for key in ("title", "summary", "excerpt"))
 
 
+def live_trends(now: datetime, queue_path: Path | None = None,
+                news_path: Path | None = None) -> tuple[list[dict], str]:
+    """مواضيع الرادار الحيّة خلال نافذة الحداثة، ومصدرها الحقيقي.
+
+    ٢ يناير ٢٠٢٧: كانت بتقرا data/trending.json — ملف آخر كوميت عليه ٣ نوفمبر
+    وفيه صفر بنود، فالسلسلة كانت بتقول «الرادار لم ينتج ملفًا حديثًا» وتقف من
+    شهرين. المصدر الحقيقي هو طابور غرفة الأخبار اللي الرادار بيكتب فيه؛ ولو
+    الطابور مش موجود أو فاضي بنرجع لأرشيف data/news.json.
+    """
+    cutoff = now - timedelta(hours=TREND_FRESH_HOURS)
+
+    def fresh_entries(rows: object, title_keys: tuple[str, ...]) -> list[dict]:
+        found: list[dict] = []
+        for row in rows if isinstance(rows, list) else []:
+            if not isinstance(row, dict):
+                continue
+            topic = row.get("topic") if isinstance(row.get("topic"), dict) else {}
+            title = ""
+            for key in title_keys:
+                title = str(topic.get(key) or row.get(key) or "").strip()
+                if title:
+                    break
+            moment = (parse_date(row.get("created_at"))
+                      or parse_date(topic.get("picked_at"))
+                      or parse_date(row.get("published_at")))
+            if not title or moment is None or moment <= cutoff:
+                continue
+            found.append({"title": title,
+                          "published_at": moment.isoformat(timespec="seconds").replace("+00:00", "Z")})
+        return found
+
+    queue = load_json(queue_path or QUEUE_PATH, {})
+    fresh = fresh_entries(queue.get("items"), ("title",))
+    if fresh:
+        note = (f"الرادار أنتج {len(fresh)} موضوعًا خلال {TREND_FRESH_HOURS} ساعة "
+                "(طابور غرفة الأخبار)")
+        return fresh, note
+    news = load_json(news_path or NEWS_PATH, {"items": []})
+    fresh = fresh_entries(news.get("items"), ("title", "headline"))
+    if fresh:
+        note = (f"الرادار أنتج {len(fresh)} موضوعًا خلال {TREND_FRESH_HOURS} ساعة "
+                "(أرشيف الأخبار)")
+        return fresh, note
+    return [], f"مفيش موضوع جديد خلال {TREND_FRESH_HOURS} ساعة في الطابور ولا الأرشيف"
+
+
 def score_item(item: dict, now: datetime, recent_categories: list[str], trend_tokens: set[str]) -> tuple[int, list[str], str | None]:
     """Return (score, Arabic reasons, rejection reason)."""
     title = str(item.get("title") or "").strip()
@@ -406,14 +453,9 @@ def main() -> int:
         return 0
 
     trend_tokens: set[str] = set()
-    trend_note = "الرادار لم ينتج ملفًا حديثًا"
-    trends = load_json(TRENDS_PATH, {"items": []})
-    trend_items = [entry for entry in trends.get("items", []) if isinstance(entry, dict)]
-    fresh_trends = [entry for entry in trend_items if (parse_date(entry.get("published_at")) or now) > now - timedelta(hours=TREND_FRESH_HOURS)]
-    if fresh_trends:
-        trend_note = f"الرادار أنتج {len(fresh_trends)} موضوعًا رائجًا خلال {TREND_FRESH_HOURS} ساعة"
-        for entry in fresh_trends:
-            trend_tokens.update(token for token in normalize(entry.get("title")).split() if len(token) > 2)
+    fresh_trends, trend_note = live_trends(now)
+    for entry in fresh_trends:
+        trend_tokens.update(token for token in normalize(entry.get("title")).split() if len(token) > 2)
 
     rejected: dict[str, int] = {}
     candidates: list[dict] = []
