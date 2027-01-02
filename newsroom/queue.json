@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:53:24Z",
+  "updated_at": "2027-01-02T03:53:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26186,12 +26186,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:05:44Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
-    {
       "at": "2027-01-02T02:05:54Z",
       "robot": "radar",
       "status": "skipped_not_news",
@@ -27457,6 +27451,12 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:53:28Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
