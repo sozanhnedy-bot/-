@@ -1,11 +1,13 @@
-[main abd298c] newsroom: بدء writer على NR-20270102-0020
- 1 file changed, 17 insertions(+), 11 deletions(-)
+[coordinator] الجولة دي اتحجزت بعد 60 ثانية (طلب من الجولة اللي قبلها)
+[main 1d9b091] newsroom: بدء writer على NR-20270102-0017
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 Unstaged changes after reset:
+M	.github/workflows/requeue.yml
 M	newsroom/logs/coordinator-last.log
 M	newsroom/queue.json
-[main 5b788a6] newsroom: بدء writer على NR-20270102-0020
- 1 file changed, 127 insertions(+), 118 deletions(-)
+[main 8e103bf] newsroom: بدء writer على NR-20270102-0017
+ 1 file changed, 133 insertions(+), 116 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   8dad5d5..5b788a6  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0020
-[coordinator] writer → NR-20270102-0020
+   2d9655f..8e103bf  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0017
+[coordinator] writer → NR-20270102-0017
