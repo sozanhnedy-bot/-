@@ -25516,12 +25516,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T01:03:13Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2027-01-02T01:03:16Z",
       "robot": "coordinator",
       "status": "success",
@@ -26783,6 +26777,12 @@
       "robot": "coordinator",
       "status": "failed",
       "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-02T02:29:01Z → 2027-01-02T02:31:35Z) والدمج فشل بعد 5 محاولات: الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة."
+    },
+    {
+      "at": "2027-01-02T02:40:27Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 24 ثانية (طلب من الجولة اللي قبلها) · [coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم · [main a5511c9] newsroom: بدء writer على NR-20270102-0004 · 1 file changed, 17 insertions(+), 11 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
