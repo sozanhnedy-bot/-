@@ -122,6 +122,33 @@ jobs:
               row["after_bytes"] = len(after.encode())
               row["action"] = "patched" if all(checks.values()) else "check_failed"
 
+          # اقفل الباك-فيل في الطابور: رقم بيقول «مفتوح» وهو متغطّي بيخلّي كل الأرقام
+          # بعده مش موثوقة (قرار ٢ يناير ٢٠٢٧، بعد 0004 و0009).
+          queue_path = Path("newsroom/queue.json")
+          queue_note = "queue_not_found"
+          if queue_path.is_file() and row.get("action") in ("patched", "skipped_has_cover"):
+              queue = json.loads(queue_path.read_text(encoding="utf-8"))
+              queue_note = "no_item_for_post"
+              for entry in queue.get("items") or []:
+                  pub = entry.get("publication") or {}
+                  if str(pub.get("id") or "") != PID:
+                      continue
+                  backfill = dict(entry.get("cover_backfill") or {})
+                  backfill["status"] = "done"
+                  backfill["done_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+                  backfill["done_image_url"] = IMG
+                  backfill["attempts"] = int(backfill.get("attempts") or 0) + 1
+                  backfill["closed_by"] = "apply-cover-figure"
+                  if row.get("action") == "skipped_has_cover":
+                      backfill["note"] = "already_had_cover"
+                  entry["cover_backfill"] = backfill
+                  queue_note = "closed:" + str(entry.get("request_id"))
+                  break
+              if queue_note.startswith("closed:"):
+                  queue_path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
+                                        encoding="utf-8")
+          row["cover_backfill"] = queue_note
+
           print(json.dumps(row, ensure_ascii=False, indent=2))
           rep = Path("_stage/coverfig-report.json")
           rep.write_text(json.dumps({"at": stamp, "result": row}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -137,6 +164,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A _stage/backups || true
           git add -f _stage/coverfig-report.json || true
+          git add newsroom/queue.json || true
           if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
           git commit -m "site: cover figure report" || true
           for a in 1 2 3; do
