@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:23:34Z",
+  "updated_at": "2027-01-02T12:24:33Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30156,7 +30156,7 @@
     {
       "request_id": "NR-20270102-0035",
       "created_at": "2027-01-02T10:35:30Z",
-      "updated_at": "2027-01-02T11:24:33Z",
+      "updated_at": "2027-01-02T12:24:33Z",
       "state": "blocked",
       "stage": "writer",
       "attempts": {
@@ -30229,10 +30229,16 @@
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T12:24:33Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T11:22:35Z",
+      "started_at": "2027-01-02T12:24:33Z",
       "gates": {
         "other": 1
       },
@@ -30788,6 +30794,141 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T10:22:49Z",
+      "robot": "writer",
+      "status": "extend_recheck",
+      "reason_ar": "التمديد طلّع 320 كلمة (كان 289) — إعادة تحقق بدل رفض.",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:22:49Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 289 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:22:49Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0028 في 15 ثانية (كود 1).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:22:52Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T10:22:55Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T10:24:28Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0028 (المرحلة writer).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:24:37Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 225)",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:24:43Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 14 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:24:43Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:24:50Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:02Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0028 في 30 ثانية (كود 0).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:04Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0028 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:20Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0028 في 5 ثانية (كود 0).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:22Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0028 (المرحلة editor).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:25Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0028 في 0 ثانية (كود 1).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0029 (المرحلة writer).",
+      "request_id": "NR-20270102-0029"
+    },
+    {
+      "at": "2027-01-02T10:25:41Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0029 في 12 ثانية (كود 0).",
+      "request_id": "NR-20270102-0029"
+    },
+    {
+      "at": "2027-01-02T10:25:46Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T10:25:49Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T10:27:13Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
+    },
     {
       "at": "2027-01-02T10:27:17Z",
       "robot": "coordinator",
@@ -31978,134 +32119,11 @@
       "request_id": "NR-20270102-0032"
     },
     {
-      "at": "2027-01-02T12:19:51Z",
-      "robot": "requeue",
-      "status": "requeued",
-      "reason_ar": "NR-20270102-0028 رجعت للطابور في مرحلة publisher (كانت blocked في publisher).",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T12:22:17Z",
-      "robot": "publisher",
-      "status": "single_source_publish",
-      "reason_ar": "نشر بمصدر واحد: سكاي نيوز عربية (351 كلمة محفوظة) واسمه مذكور في المتن — استثناء مسجّل (قرار ٢ يناير).",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T12:22:21Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "نشر NR-20270102-0028 على البلوجر.",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T12:22:26Z",
-      "robot": "publisher",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «رايو فاليكانو ضد أتلتيكو مدريد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «rayo vs atlético» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «brighton vs man utd» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «مالية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «sydney thunder vs perth scorchers standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: حسين لبيب"
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «الخطوط الجوية القطرية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «zimbabwe national cricket team» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «عباس عراقجي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «تل ابيب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «king khalid international airport» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «পতাকা» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «عمان» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «محمد باقر قاليباف» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «قبرص» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-02T12:23:34Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0041: الرادار طلب الخبر «3 وفيات و3 إصابات في الكويت جراء هجمات إيرانية» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0041"
+      "at": "2027-01-02T12:24:33Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0035 (المرحلة writer).",
+      "request_id": "NR-20270102-0035"
     }
   ],
   "usage": [
