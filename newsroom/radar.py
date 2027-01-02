@@ -114,7 +114,10 @@ def feed_entries(feed: dict) -> list[dict]:
         url = link or fields.get("guid", "").strip() or fields.get("id", "").strip()
         if not title or not url.startswith("http"):
             continue
-        summary = fields.get("description") or fields.get("summary") or fields.get("content") or ""
+        # content:encoded أولاً (قرار ٢ يناير ٢٠٢٧): الوصف في الـRSS كتير منه سطرين،
+        # واللي بيتحسب مصدر لازم يبقى نص حقيقي.
+        summary = (fields.get("encoded") or fields.get("content")
+                   or fields.get("description") or fields.get("summary") or "")
         published = common.parse_ts(fields.get("pubdate") or fields.get("published")
                                     or fields.get("updated") or fields.get("date"))
         entries.append({
