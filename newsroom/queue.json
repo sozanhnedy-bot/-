@@ -32759,50 +32759,52 @@
         "words_floor": 330
       },
       "image": {
-        "path": "assets/news-images/commons-nr-20270102-0046.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
-        "prompt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
-        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
-        "width": 1200,
-        "height": 675,
+        "alt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
+        "artist": "Unknown author",
         "bytes": 124633,
         "caption": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
         "credit": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
-        "alt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
-        "rights": "commons",
-        "licence": "Public domain",
-        "artist": "Unknown author",
-        "source_page": "https://commons.wikimedia.org/wiki/File:Mojtaba_Khamenei_wanted_poster.jpg",
-        "source_image_url": null,
-        "source_name": null,
-        "has_burned_text": false,
-        "generated_at": "2027-01-02T14:17:37Z",
         "gate": {
+          "checked_at": "2027-01-02T14:25:06Z",
+          "checks": {
+            "fill": true,
+            "size": true,
+            "source": true,
+            "watermark": true
+          },
+          "normalized": true,
           "ok": true,
           "reason_ar": "الصورة كانت خام من غير ختم قص، فالبوابة قصّتها وختمتها وحفظتها قبل النشر.",
-          "checks": {
-            "source": true,
-            "fill": true,
-            "watermark": true,
-            "size": true
-          },
-          "checked_at": "2027-01-02T14:25:04Z",
-          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
           "script": "scripts/media_gate2.py",
-          "normalized": true
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg"
         },
-        "normalized_at": "2027-01-02T14:25:04Z"
+        "generated_at": "2027-01-02T14:17:37Z",
+        "has_burned_text": false,
+        "height": 675,
+        "licence": "Public domain",
+        "normalized_at": "2027-01-02T14:25:06Z",
+        "path": "assets/news-images/commons-nr-20270102-0046.jpg",
+        "prompt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
+        "rights": "commons",
+        "source_image_url": null,
+        "source_name": null,
+        "source_page": "https://commons.wikimedia.org/wiki/File:Mojtaba_Khamenei_wanted_poster.jpg",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
+        "width": 1200
       },
       "publication": {
-        "id": "2011807728272264192",
+        "id": null,
         "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_316.html",
         "labels": [
           "سياسة"
         ],
-        "published_at": "2027-01-02T16:25:06+02:00",
+        "published_at": "2027-01-02T14:25:07Z",
         "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
         "image_verified": true,
-        "age_hours": 1.4
+        "age_hours": 1.4,
+        "found_on_blog": true,
+        "image_check": "image/jpeg · 45810 بايت"
       },
       "events": [
         {
@@ -32912,10 +32914,22 @@
           "robot": "publisher",
           "state": "done",
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_316.html"
+        },
+        {
+          "at": "2027-01-02T14:20:02Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T14:25:07Z",
+          "reason_ar": "البوست كان منشور على المدونة بالفعل: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_316.html — اتسجّل done بدون نشر تاني.",
+          "robot": "publisher",
+          "state": "done"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T14:20:42Z",
+      "started_at": "2027-01-02T14:20:02Z",
       "fact_sheet": {
         "block_hash": "9c878615da4e26bb",
         "sheet": {
@@ -33007,12 +33021,12 @@
       "handoff_at": null,
       "claim": null,
       "blog_check": {
-        "checked_at": "2027-01-02T14:25:05Z",
+        "checked_at": "2027-01-02T14:25:06Z",
+        "matched": false,
+        "matched_url": null,
         "ok": true,
         "posts_read": 100,
-        "seconds": 0.7,
-        "matched": false,
-        "matched_url": null
+        "seconds": 0.49
       }
     },
     {
@@ -33237,6 +33251,41 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T13:19:27Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:19:27Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:19:28Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "محاولة تمديد واحدة: 286 كلمة والمطلوب 330.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:19:53Z",
+      "robot": "writer",
+      "status": "extended",
+      "reason_ar": "التمديد وصل 447 كلمة (كان 286).",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:19:57Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الخلفية» و«اللي بعده» (تكرار موعد اجتماع المجلس الأعلى) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20270102-0040"
+    },
     {
       "at": "2027-01-02T13:19:57Z",
       "robot": "writer",
@@ -34517,42 +34566,10 @@
       "request_id": "NR-20270102-0046"
     },
     {
-      "at": "2027-01-02T14:19:13Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270102-0046 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270102-0046"
-    },
-    {
-      "at": "2027-01-02T14:19:16Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T14:19:19Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T14:19:19Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T14:20:39Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270102-0046 (المرحلة publisher).",
-      "request_id": "NR-20270102-0046"
-    },
-    {
       "at": "2027-01-02T14:25:07Z",
       "robot": "publisher",
       "status": "done",
-      "reason_ar": "نشر NR-20270102-0046 على البلوجر.",
+      "reason_ar": "NR-20270102-0046 كان منشور بالفعل على المدونة، اتسجّل done.",
       "request_id": "NR-20270102-0046"
     }
   ],
