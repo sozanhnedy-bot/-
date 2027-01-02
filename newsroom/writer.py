@@ -686,6 +686,56 @@ SECTIONS_REPEAT_PROMPT = """اقرا أقسام المقال دي، وحدد ا�
 b رقم القسم الثاني، why سبب مختصر في ٥ كلمات). لو مفيش تكرار: {{"repeats": []}}."""
 
 
+TITLE_BODY_PROMPT = """اقرا عنوان المقال ده والمتن بتاعه، وقول لي هل العنوان بيغطي كل حاجة في المتن.
+
+القرار على العنوان مش على عدد المواضيع (قرار ٢ يناير ٢٠٢٧): لو العنوان بيسّمى كل حاجة في
+المتن صريح، المقال سليم حتى لو فيه مكانين أو تلاتة. «رصد صواريخ إيرانية قرب قبرص واعتراض
+أخرى سعودياً» عنوان بيغطي خبرين في مكانين، وده سليم — القارئ مش هيتفاجئ بحاجة.
+
+المشكلة بس لما العنوان يقول حاجة والمتن فيه حاجة تانية مش مذكورة فيه.
+
+العنوان: {title}
+
+المتن:
+{sections}
+
+أعد JSON بالمفاتيح دي حصرًا: covered (true لو العنوان بيغطي المتن، false لو لأ)،
+stories (قائمة قصيرة بأخبار المتن كل واحد في ٦ كلمات)، missing (الأخبار اللي العنوان
+مش بيسمّيها)، suggested_title (عنوان بيغطي المتن كله، أو فاضي لو covered)،
+why (سبب مختصر في ٨ كلمات)."""
+
+
+def title_body_mismatch(client, model: str, html: str, title: str, queue: dict,
+                        item: dict) -> dict | None:
+    """العنوان بيغطي المتن؟ فحص مساعد: بيسجّل ومش بيرمي البند (قرار ٢ يناير ٢٠٢٧).
+
+    السبب: بوابة الدمج اللفظية (ROUNDUP_CUES) طلعت صفر علامات على 0028 اللي فيه خبرين
+    حقيقيين، ولو زوّدنا العلامات الشائعة («وفي السياق»، «وعلى صعيد») كانت هتفلاج ٧ من ٧٤
+    بوست منشور سليم. القرار الحكم على العنوان مش على عدد المواضيع، والفحص بيسجّل بس.
+    """
+    sections = article_sections(html)
+    if not sections:
+        return None
+    listing = "\n\n".join(
+        f"[{index}] {section['heading'] or 'المقدمة'}: {section['text']}"
+        for index, section in enumerate(sections, start=1))
+    try:
+        reply = call_model_json(client, model,
+                                TITLE_BODY_PROMPT.format(title=title, sections=listing),
+                                temperature=0.1, max_tokens=700, queue=queue, item=item,
+                                label="العنوان والمتن")
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد: فشله ما يمنعش النشر
+        print(f"[writer] فحص العنوان والمتن ما اشتغلش ({type(exc).__name__})", flush=True)
+        return None
+    if not isinstance(reply, dict) or reply.get("covered") is not False:
+        return None
+    stories = [str(one).strip()[:80] for one in (reply.get("stories") or []) if str(one).strip()][:4]
+    missing = [str(one).strip()[:80] for one in (reply.get("missing") or []) if str(one).strip()][:3]
+    return {"stories": stories, "missing": missing,
+            "suggested_title": str(reply.get("suggested_title") or "").strip()[:140],
+            "why": str(reply.get("why") or "").strip()[:120]}
+
+
 def article_sections(html: str) -> list[dict]:
     """أقسام المقال: كل قسم بعنوانه ونصه، من غير وسوم."""
     parts = [part for part in re.split(r"(?=<h2)", str(html or "")) if part.strip()]
@@ -1873,6 +1923,22 @@ def handler(queue: dict, item: dict | None) -> None:
         common.log_run(queue, "writer", "quotes_repaired",
                        f"اقتباسات من غير اسم مصدر: {named} اتسمى من نص المصدر، "
                        f"و{indirect} اتحوّل كلام غير مباشر قبل المحرر.", item["request_id"])
+        common.save_queue(queue)
+
+    # العنوان بيغطي المتن؟ الفحص مساعد وبيسجّل بس — البند بينشر حتى لو لقى خبر تاني
+    # مش مذكور في العنوان، والمحرر بيشوف الملاحظة ويصلّح العنوان لو حب (قرار ٢ يناير ٢٠٢٧).
+    mismatch = title_body_mismatch(client, model, article["html"], article["title"],
+                                   queue, item)
+    if mismatch:
+        stories = " · ".join(mismatch["stories"]) or "أخبار متعددة"
+        note = (f"العنوان «{article['title']}» مش بيغطي كل المتن: {stories}"
+                + (f" — مش مذكور في العنوان: {' · '.join(mismatch['missing'])}"
+                   if mismatch["missing"] else "")
+                + (f" — عنوان مقترح: «{mismatch['suggested_title']}»"
+                   if mismatch["suggested_title"] else "")
+                + " — البند نشر زي ما هو، دي ملاحظة للمحرر.")
+        item["title_body_note"] = mismatch
+        common.log_run(queue, "writer", "title_body_mismatch", note, item["request_id"])
         common.save_queue(queue)
 
     src_line = ""
