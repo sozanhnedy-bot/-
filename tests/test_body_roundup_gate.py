@@ -57,10 +57,11 @@ class BodyRoundupGateTest(unittest.TestCase):
                 "فيما قالت بريطانيا إنها تتابع الوضع، وأعلنت العراق إغلاق مجالها الجوي.</p>")
         self.assertFalse(publisher.body_is_roundup(art(html)))
 
-    def test_one_cue_and_three_countries_is_a_roundup(self):
+    def test_one_cue_alone_is_not_a_roundup(self):
+        """قرار ٢ يناير: علامة انتقال واحدة مش كفاية — الحكم على علامتين أو أكتر."""
         html = ("<p>دوت صفارات الإنذار في إسرائيل بعد إطلاق صاروخ من إيران.</p>"
                 "<p>وفي شأن منفصل، أعلنت سوريا إغلاق معبرها الحدودي مع العراق.</p>")
-        self.assertTrue(publisher.body_is_roundup(art(html)))
+        self.assertFalse(publisher.body_is_roundup(art(html)))
 
     def test_two_cues_are_a_roundup_even_without_countries(self):
         html = ("<p>أعلنت الشركة نتائجها الفصلية.</p>"
