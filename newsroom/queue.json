@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:15:46Z",
+  "updated_at": "2027-01-02T03:15:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25902,13 +25902,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T01:53:22Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0002 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0002"
-    },
-    {
       "at": "2027-01-02T01:53:26Z",
       "robot": "illustrator",
       "status": "step_end",
@@ -27167,6 +27160,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270102-0010: الرادار طلب الخبر «قطر تعلن التصدي لهجمات جوية معادية» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270102-0010"
+    },
+    {
+      "at": "2027-01-02T03:15:48Z",
+      "robot": "radar",
+      "status": "step_end",
+      "reason_ar": "الرادار خلّص في 13 ثانية (كود 0)."
     }
   ]
 }
