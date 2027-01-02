@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:03:09Z",
+  "updated_at": "2027-01-02T14:04:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32581,15 +32581,73 @@
         }
       ],
       "agent_first": true
+    },
+    {
+      "request_id": "NR-20270102-0049",
+      "created_at": "2027-01-02T14:04:08Z",
+      "updated_at": "2027-01-02T14:04:08Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": "2027-01-02T14:49:08Z",
+      "last_error_ar": null,
+      "topic": {
+        "title": "الفيصلي ضد الرياض",
+        "primary_url": "https://www.almasryalyoum.com/news/details/4455123",
+        "primary_source": "المصري اليوم",
+        "category": "arab",
+        "published_at": "2027-01-02T13:40:00Z",
+        "sources": [
+          {
+            "name": "المصري اليوم",
+            "url": "https://www.almasryalyoum.com/news/details/4455123",
+            "summary": "تأجيل مباراتين في الدوري السعودي نظرًا للتطورات الراهنة في الشرق الأوسط",
+            "published_at": "2027-01-02T13:40:00Z"
+          },
+          {
+            "name": "صحيفة عاجل",
+            "url": "https://ajel.sa/sports/pt0sp616d",
+            "summary": "تغطية مباشرة لمباراة الفيصلي والرياض في دوري روشن السعودي",
+            "published_at": "2027-01-02T13:40:00Z"
+          },
+          {
+            "name": "صحيفة الخليج",
+            "url": "https://www.alkhaleej.ae/2027-01-02/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9/%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/3-%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA-%D8%AA%D8%AE%D8%AA%D8%AA%D9%85-%D8%A7%D9%84%D8%AC%D9%88%D9%84%D8%A9-%D8%A7%D9%8417-%D9%85%D9%86-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A",
+            "summary": "3 مواجهات تختتم الجولة الـ17 من الدوري السعودي",
+            "published_at": "2027-01-02T13:40:00Z"
+          }
+        ],
+        "cluster_size": 3,
+        "single_source": false,
+        "source_outlets": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "الفيصلي ضد الرياض",
+          "rank": 1,
+          "source": "google_trends_eg",
+          "geo": "EG",
+          "traffic": "200+",
+          "appeared_at": "2027-01-02T13:40:00Z"
+        },
+        "picked_at": "2027-01-02T14:04:08Z"
+      },
+      "age_hours": 0.4,
+      "category": "عام",
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2027-01-02T14:04:08Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «الفيصلي ضد الرياض» (ترتيب 1 في google_trends_eg، ظهر 2027-01-02T13:40:00Z) من 3 مصادر."
+        }
+      ],
+      "agent_first": true
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:00:12Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-02T13:00:17Z",
       "robot": "coordinator",
@@ -33907,6 +33965,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T14:04:08Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270102-0049: الرادار طلب خبرًا من ترند «الفيصلي ضد الرياض» (ترتيب 1 في google_trends_eg، ظهر 2027-01-02T13:40:00Z) من 3 مصادر.",
+      "request_id": "NR-20270102-0049"
     }
   ],
   "usage": [
