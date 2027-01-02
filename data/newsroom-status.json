@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T11:37:36Z",
+  "generated_at": "2027-01-02T11:38:20Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — بدأ publisher التنفيذ. · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقف · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0028 blocked: مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقفت بعد 5 محاولات فاشل · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T05:57:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
@@ -212,7 +212,7 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 5,
+  "stuck_count": 6,
   "looping": [
     {
       "request_id": "NR-20270102-0012",
@@ -221,14 +221,14 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "loops": 1,
-      "reason_ar": "بدأ publisher التنفيذ."
+      "loops": 2,
+      "reason_ar": "مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     }
   ],
   "counts": {
     "queued": 4,
-    "running": 1,
-    "blocked": 5,
+    "running": 0,
+    "blocked": 6,
     "done": 74,
     "failed": 1,
     "dropped_insufficient_sources": 61,
@@ -1366,14 +1366,14 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "state": "running",
-      "stage": "publisher",
+      "state": "blocked",
+      "stage": "writer",
       "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20270102-0029",
