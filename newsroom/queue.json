@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:02:09Z",
+  "updated_at": "2027-01-02T04:03:47Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26212,6 +26212,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 198 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T04:03:47Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -26220,7 +26226,7 @@
       "publication": null,
       "request_id": "NR-20270102-0010",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26245,8 +26251,8 @@
         ],
         "title": "قطر تعلن التصدي لهجمات جوية معادية"
       },
-      "updated_at": "2027-01-02T04:02:04Z",
-      "started_at": "2027-01-02T04:01:54Z",
+      "updated_at": "2027-01-02T04:03:47Z",
+      "started_at": "2027-01-02T04:03:47Z",
       "gates": {
         "length": 1
       },
@@ -26354,13 +26360,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:31:34Z",
-      "robot": "publisher",
-      "status": "agent_thin_sources",
-      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
-      "request_id": "NR-20270101-0048"
-    },
     {
       "at": "2027-01-02T02:40:33Z",
       "robot": "radar",
@@ -27617,6 +27616,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T04:03:47Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0010 (المرحلة writer).",
+      "request_id": "NR-20270102-0010"
     }
   ]
 }
