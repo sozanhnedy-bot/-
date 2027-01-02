@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:05:36Z",
+  "updated_at": "2027-01-02T10:05:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28957,30 +28957,36 @@
         },
         {
           "at": "2027-01-02T10:04:11Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T10:05:06Z",
+          "reason_ar": "المقال 267 كلمة وأقل من الحد 330، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 267 كلمة وأقل من الحد 330، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T10:05:36Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T10:05:45Z",
+          "reason_ar": "مصادر غير كافية للكتابة: المعلومات الواردة في النصوص لا تكفي لبناء مقال بالهيكل المطلوب وبالطول المحدد بين 330 و600 كلمة دون حشو أو تكرار. — الخبر اترمى، ومفيش كتابة من ملخص.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 267 كلمة وأقل من الحد 330، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T10:05:36Z",
+      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات الواردة في النصوص لا تكفي لبناء مقال بالهيكل المطلوب وبالطول المحدد بين 330 و600 كلمة دون حشو أو تكرار. — الخبر اترمى، ومفيش كتابة من ملخص.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0026",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -29005,7 +29011,7 @@
         ],
         "title": "قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة"
       },
-      "updated_at": "2027-01-02T10:05:36Z",
+      "updated_at": "2027-01-02T10:05:45Z",
       "started_at": "2027-01-02T10:05:36Z",
       "fact_sheet": {
         "block_hash": "f8d4e34bc813d057",
@@ -29280,12 +29286,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T08:37:21Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T08:38:39Z",
       "robot": "writer",
@@ -30626,6 +30626,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0026 (المرحلة writer).",
+      "request_id": "NR-20270102-0026"
+    },
+    {
+      "at": "2027-01-02T10:05:41Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3933 حرف (النهاية 3933)",
       "request_id": "NR-20270102-0026"
     }
   ]
