@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:14Z",
+  "updated_at": "2027-01-02T02:02:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24889,7 +24889,9 @@
         "title": "إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحالف الصادق",
         "word_count": 285
       },
-      "attempts": {},
+      "attempts": {
+        "editor": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-02T01:15:41Z",
       "events": [
@@ -24928,6 +24930,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:02:17Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "editor فشل بكود 1 بعد 0 ثانية — العملية ماسجّلتش سببًا تفصيليًا."
+        },
+        {
+          "at": "2027-01-02T02:02:17Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -24938,12 +24952,12 @@
         "alt": "إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحالف الصادق",
         "generated_at": "2027-01-02T02:02:10Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
+      "next_attempt_at": "2027-01-02T02:02:47Z",
       "publication": null,
       "request_id": "NR-20270102-0003",
       "stage": "editor",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24968,8 +24982,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T02:02:14Z",
-      "started_at": "2027-01-02T02:02:14Z",
+      "updated_at": "2027-01-02T02:02:17Z",
+      "started_at": "2027-01-02T02:02:16Z",
       "fact_sheet": {
         "block_hash": "561afe98f9f99fa4",
         "sheet": {
@@ -25023,7 +25037,15 @@
           ]
         }
       },
-      "rejection": null
+      "rejection": {
+        "robot": "editor",
+        "signature": "editor خرج بكود # بدون ما يسجل حالته فاتحسبت محاوله فاشله",
+        "count": 1
+      },
+      "gates": {
+        "quotes": 1,
+        "other": 1
+      }
     },
     {
       "age_hours": 0.08,
@@ -25129,18 +25151,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «آبي أحمد علي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «الحسين عموتة» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26409,6 +26419,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0003 (المرحلة editor).",
+      "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:17Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "15 كلمة مش في القاموس ولا في المصادر (مسموحة): تسمية، دفاعية، وصارخية، بارزين، تزامنت، تزويد",
+      "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:17Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0003 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0003"
     }
   ]
