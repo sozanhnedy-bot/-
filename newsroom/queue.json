@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:25Z",
+  "updated_at": "2027-01-02T10:25:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29442,6 +29442,12 @@
           "reason_ar": "الرادار طلب الخبر «إسرائيل تؤكد استهداف مجتبى خامنئي وتنتظر نتائج العملية» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T10:25:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -29450,7 +29456,7 @@
       "publication": null,
       "request_id": "NR-20270102-0029",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -29475,7 +29481,8 @@
         ],
         "title": "إسرائيل تؤكد استهداف مجتبى خامنئي وتنتظر نتائج العملية"
       },
-      "updated_at": "2027-01-02T09:39:59Z"
+      "updated_at": "2027-01-02T10:25:27Z",
+      "started_at": "2027-01-02T10:25:27Z"
     },
     {
       "request_id": "NR-20270102-0030",
@@ -29719,12 +29726,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:16:01Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اسعار الذهب اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T09:16:01Z",
       "robot": "radar",
@@ -31081,6 +31082,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0028 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0029 (المرحلة writer).",
+      "request_id": "NR-20270102-0029"
     }
   ]
 }
