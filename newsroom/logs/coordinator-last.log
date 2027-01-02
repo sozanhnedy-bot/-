@@ -1,4 +1,23 @@
-[main c5bd7e4] newsroom: بدء editor على NR-20270102-0021
- 1 file changed, 17 insertions(+), 10 deletions(-)
-From https://github.com/sozanhnedy-bot/-
- * branch            main       -> FETCH_HEAD
+[coordinator] الجولة دي اتحجزت بعد 433 ثانية (طلب من الجولة اللي قبلها)
+[main 317c7fd] newsroom: بدء writer على NR-20270102-0024
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+Unstaged changes after reset:
+D	.github/workflows/requeue.yml
+M	newsroom/common.py
+M	newsroom/editor.py
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/writer.py
+D	tests/test_density_gate.py
+M	tests/test_gate_loosen.py
+M	tests/test_length_floor.py
+D	tests/test_short_grace.py
+M	tests/test_single_word_floor.py
+M	tests/test_thin_source_floor.py
+M	tests/test_writer_extend.py
+[main 14cc702] newsroom: بدء writer على NR-20270102-0024
+ 1 file changed, 116 insertions(+), 111 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   29b1781..14cc702  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0024
+[coordinator] writer → NR-20270102-0024

@@ -28694,13 +28694,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T07:29:42Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0012"
-    },
-    {
       "at": "2027-01-02T07:29:44Z",
       "robot": "editor",
       "status": "step_start",
@@ -29988,6 +29981,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T09:35:34Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
