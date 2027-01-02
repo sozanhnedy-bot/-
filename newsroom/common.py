@@ -1233,6 +1233,21 @@ def http_get_final(url: str, *, timeout: int = 25) -> tuple[bytes, str]:
         return response.read(), str(response.geturl() or url)
 
 
+def http_get_image(url: str, *, timeout: int = 30) -> tuple[bytes, str]:
+    """بتطلب الصورة نفسها وترجّع (البايتات، نوع المحتوى).
+
+    محتاجين نوع المحتوى عشان نعرف إن الرابط رجّع صورة فعلية مش صفحة خطأ
+    بترجع 200. الحكم على الصورة يبقى من هنا، مش من قراءة صفحة بلوجر.
+    """
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "image/*,*/*;q=0.8",
+        "Cache-Control": "no-cache",
+    })
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        return response.read(), str(response.headers.get("Content-Type") or "")
+
+
 def trigger_pages_deploy() -> bool:
     """يطلب بناء الموقع، لأن دفعة من GITHUB_TOKEN لا تشغّل سير النشر تلقائيًا.
 
