@@ -29933,13 +29933,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:25:44Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 292)",
-      "request_id": "NR-20270102-0023"
-    },
-    {
       "at": "2027-01-02T09:25:47Z",
       "robot": "writer",
       "status": "step_end",
@@ -31298,6 +31291,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-02T10:48:40Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
