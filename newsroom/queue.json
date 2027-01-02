@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:30:44Z",
+  "updated_at": "2027-01-02T07:31:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27287,15 +27287,21 @@
         },
         {
           "at": "2027-01-02T07:29:48Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T07:30:08Z",
+          "reason_ar": "المقال 334 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 334 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
+        },
+        {
+          "at": "2027-01-02T07:31:45Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -27341,8 +27347,8 @@
         ],
         "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم"
       },
-      "updated_at": "2027-01-02T07:30:08Z",
-      "started_at": "2027-01-02T07:29:51Z",
+      "updated_at": "2027-01-02T07:31:45Z",
+      "started_at": "2027-01-02T07:31:45Z",
       "fact_sheet": {
         "block_hash": "7585db934d2d0acc",
         "sheet": {
@@ -27610,13 +27616,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:39:21Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.reuters.com: جلب 0 حرف ← متصفح 0 حرف (النهاية 30)",
-      "request_id": "NR-20270102-0014"
-    },
     {
       "at": "2027-01-02T06:39:24Z",
       "robot": "writer",
@@ -28847,6 +28846,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T07:31:45Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
     }
   ]
 }
