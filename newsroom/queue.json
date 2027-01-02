@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:28:04Z",
+  "updated_at": "2027-01-02T14:29:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 13,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 52,
+      "www.alquds.co.uk": 53,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -33032,41 +33032,35 @@
     {
       "request_id": "NR-20270102-0047",
       "created_at": "2027-01-02T13:38:10Z",
-      "updated_at": "2027-01-02T14:28:02Z",
+      "updated_at": "2027-01-02T14:28:43Z",
       "state": "dropped_insufficient_sources",
       "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": "مصادر غير كافية للكتابة: المصدر لا يحتوي على حقائق كافية لتغطية هيكل التقرير المطلوب بالكامل. — الخبر اترمى، ومفيش كتابة من ملخص.",
       "topic": {
-        "title": "هل تنجح العمليات العسكرية الأمريكية الإسرائيلية الجديدة في إخضاع إيران؟",
-        "primary_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20270102-%D9%87%D9%84-%D8%AA%D9%86%D8%AC%D8%AD-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A5%D8%AE%D8%B6%D8%A7%D8%B9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86",
-        "primary_source": "فرانس 24 عربي",
         "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2027-01-02T13:38:10Z",
+        "primary_source": "فرانس 24 عربي",
+        "primary_url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20270102-%D9%87%D9%84-%D8%AA%D9%86%D8%AC%D8%AD-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A5%D8%AE%D8%B6%D8%A7%D8%B9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86",
         "published_at": "2027-01-02T12:41:57Z",
+        "source_mode": "feed",
         "sources": [
           {
             "name": "فرانس 24 عربي",
-            "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20270102-%D9%87%D9%84-%D8%AA%D9%86%D8%AC%D8%AD-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A5%D8%AE%D8%B6%D8%A7%D8%B9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86",
+            "published_at": "2027-01-02T12:41:57Z",
             "summary": "قال رئيس الوزراء الإسرائيلي غادي آيزنكوت السبت إن الولايات المتحدة خلصت إلى أن الدبلوماسية مع إيران استنفدت قبل شن ضربات مشتركة على الجمهورية الإسلامية.",
-            "published_at": "2027-01-02T12:41:57Z"
-          },
-          {
-            "name": "RT عربية",
-            "url": "https://rtarabic.com/world/1870297-%D8%A3%D9%86%D9%82%D8%B1%D8%A9-%D8%AA%D9%86%D9%81%D9%8A-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A3%D8%AC%D9%88%D8%A7%D8%A6%D9%87%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86/",
-            "summary": "نفى مصدر في وزارة الدفاع التركية الأنباء حول استخدام طائرات أمريكية وإسرائيلية المجال الجوي التركي في الهجمات على إيران.",
-            "published_at": "2027-01-02T11:17:46Z"
+            "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20270102-%D9%87%D9%84-%D8%AA%D9%86%D8%AC%D8%AD-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A5%D8%AE%D8%B6%D8%A7%D8%B9-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86"
           },
           {
             "name": "القدس العربي",
-            "url": "https://www.alquds.co.uk/breaking_news/%d8%b9%d8%a7%d8%ac%d9%84-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d9%82%d8%aa%d9%84-%d8%a7%d9%84%d8%af%d8%a8%d9%84%d9%88%d9%85%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a8%d8%a7%d8%b1%d8%b2-%d8%a8%d8%a7%d9%82/",
+            "published_at": "2027-01-02T13:14:29Z",
             "summary": "",
-            "published_at": "2027-01-02T13:14:29Z"
+            "url": "https://www.alquds.co.uk/breaking_news/%d8%b9%d8%a7%d8%ac%d9%84-%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d9%82%d8%aa%d9%84-%d8%a7%d9%84%d8%af%d8%a8%d9%84%d9%88%d9%85%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d8%a8%d8%a7%d8%b1%d8%b2-%d8%a8%d8%a7%d9%82/"
           }
         ],
-        "cluster_size": 3,
-        "source_mode": "feed",
-        "picked_at": "2027-01-02T13:38:10Z"
+        "title": "هل تنجح العمليات العسكرية الأمريكية الإسرائيلية الجديدة في إخضاع إيران؟"
       },
       "age_hours": 0.94,
       "category": "صراع",
@@ -33097,10 +33091,23 @@
           "reason_ar": "مصادر غير كافية للكتابة: المصدر لا يحتوي على حقائق كافية لتغطية هيكل التقرير المطلوب بالكامل. — الخبر اترمى، ومفيش كتابة من ملخص.",
           "robot": "writer",
           "state": "dropped_insufficient_sources"
+        },
+        {
+          "at": "2027-01-02T14:28:43Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T14:27:18Z"
+      "started_at": "2027-01-02T14:28:43Z",
+      "sources_record": [
+        {
+          "domain": "france24.com",
+          "name": "فرانس 24 عربي",
+          "words": 373
+        }
+      ]
     },
     {
       "request_id": "NR-20270102-0048",
@@ -33324,33 +33331,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:21:56Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T13:23:06Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0042 (المرحلة writer).",
-      "request_id": "NR-20270102-0042"
-    },
-    {
-      "at": "2027-01-02T13:23:14Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20270102-0042"
-    },
-    {
-      "at": "2027-01-02T13:23:15Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0042"
-    },
     {
       "at": "2027-01-02T13:23:15Z",
       "robot": "writer",
@@ -34596,50 +34576,80 @@
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     },
     {
-      "at": "2027-01-02T14:25:37Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T14:25:37Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T14:27:18Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0047 (المرحلة writer).",
-      "request_id": "NR-20270102-0047"
-    },
-    {
-      "at": "2027-01-02T14:27:21Z",
+      "at": "2027-01-02T14:27:06Z",
       "robot": "writer",
       "status": "banned_source_dropped",
       "reason_ar": "مصادر من قايمة الممنوع اتشالت قبل بناء البند: RT عربية (rtarabic.com). فضل 2 مصدر مسموح.",
       "request_id": "NR-20270102-0047"
     },
     {
-      "at": "2027-01-02T14:27:25Z",
+      "at": "2027-01-02T14:27:10Z",
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
       "request_id": "NR-20270102-0047"
     },
     {
-      "at": "2027-01-02T14:27:25Z",
+      "at": "2027-01-02T14:27:10Z",
       "robot": "writer",
       "status": "sources_dropped",
       "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
       "request_id": "NR-20270102-0047"
     },
     {
-      "at": "2027-01-02T14:28:04Z",
+      "at": "2027-01-02T14:28:43Z",
       "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270102-0047 في 43 ثانية (كود 0).",
+      "status": "banned_source_dropped",
+      "reason_ar": "مصادر من قايمة الممنوع اتشالت قبل بناء البند: RT عربية (rtarabic.com). فضل 2 مصدر مسموح.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:28:47Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:28:47Z",
+      "robot": "writer",
+      "status": "sources_dropped",
+      "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:28:51Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:29:20Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:29:20Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "محاولة تمديد واحدة: 316 كلمة والمطلوب 330.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:29:48Z",
+      "robot": "writer",
+      "status": "extend_recheck",
+      "reason_ar": "التمديد طلّع 321 كلمة (كان 316) — إعادة تحقق بدل رفض.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:29:48Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 316 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
       "request_id": "NR-20270102-0047"
     }
   ],
@@ -36212,6 +36222,36 @@
       "completion_tokens": 39,
       "json_mode": true,
       "label": "المقال",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:28:51Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1763,
+      "completion_tokens": 819,
+      "json_mode": true,
+      "label": "ورقة الحقائق",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:29:20Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4036,
+      "completion_tokens": 2304,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:29:48Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 3851,
+      "completion_tokens": 2014,
+      "json_mode": true,
+      "label": "التمديد",
       "request_id": "NR-20270102-0047"
     }
   ]
