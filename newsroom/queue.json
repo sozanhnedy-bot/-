@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:10:01Z",
+  "updated_at": "2027-01-02T03:14:01Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24060,7 +24060,9 @@
         "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
         "word_count": 273
       },
-      "attempts": {},
+      "attempts": {
+        "illustrator": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
       "events": [
@@ -24150,39 +24152,39 @@
         },
         {
           "at": "2027-01-02T02:18:51Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T02:18:54Z",
+          "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T02:30:04Z",
+          "reason_ar": "فتح يدوي بعد ما قاعدة «٥ بلدان لوحده = دمج» اتشالت: البند مش دمج، والناشر حكم على نسخة فيها ٠ علامات انتقال و٥ بلدان.",
           "robot": "operator",
-          "state": "queued",
-          "reason_ar": "فتح يدوي بعد ما قاعدة «٥ بلدان لوحده = دمج» اتشالت: البند مش دمج، والناشر حكم على نسخة فيها ٠ علامات انتقال و٥ بلدان."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T02:31:35Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T02:31:35Z",
+          "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T02:58:35Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T02:58:56Z",
@@ -24198,32 +24200,53 @@
         },
         {
           "at": "2027-01-02T03:05:28Z",
+          "reason_ar": "غلاف توضيحي لمدينة مشهد (assets/news-images/NR-20270101-0048.jpg) اتربط بالبند، والبند رجع للنشر.",
           "robot": "agent",
-          "state": "queued",
-          "reason_ar": "غلاف توضيحي لمدينة مشهد (assets/news-images/NR-20270101-0048.jpg) اتربط بالبند، والبند رجع للنشر."
+          "state": "queued"
+        },
+        {
+          "at": "2027-01-02T03:06:38Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T03:14:01Z",
+          "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 6 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
+          "robot": "illustrator",
+          "state": "blocked"
         }
       ],
       "image": {
-        "path": "assets/news-images/NR-20270101-0048.jpg",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
-        "rights": "cc0",
+        "alt": "جسر وطرق مضاءة في مدينة مشهد ليلًا",
+        "bytes": 186722,
         "caption": "مدينة مشهد ليلًا — صورة توضيحية للعاصمة الثانية في إيران، وليست صورة الانفجارات",
         "credit": "تصوير Sonia Sevilla عبر ويكيميديا كومنز — CC0 (ملكية عامة)",
-        "alt": "جسر وطرق مضاءة في مدينة مشهد ليلًا",
-        "generated_at": "2027-01-02T03:05:28Z",
-        "bytes": 186722,
         "gate": {
-          "ok": true,
-          "reason_ar": "صورة كومونز بترخيص CC0 معتمدة من المشغّل"
-        }
+          "checked_at": "2027-01-02T03:14:01Z",
+          "checks": {
+            "fill": true,
+            "size": true,
+            "source": true,
+            "watermark": false
+          },
+          "ok": false,
+          "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
+          "script": "scripts/media_gate2.py",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg"
+        },
+        "generated_at": "2027-01-02T03:05:28Z",
+        "path": "assets/news-images/NR-20270101-0048.jpg",
+        "rights": "cc0",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 6 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2027-01-02T09:14:01Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
-      "stage": "publisher",
-      "started_at": "2027-01-02T02:58:56Z",
-      "state": "queued",
+      "stage": "illustrator",
+      "started_at": "2027-01-02T03:06:38Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24248,13 +24271,17 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T02:58:57Z",
+      "updated_at": "2027-01-02T03:14:01Z",
       "written_by": "agent",
       "cover_rounds": 0,
       "gates": {
-        "other": 5
+        "other": 6
       },
-      "rejection": null
+      "rejection": {
+        "count": 1,
+        "robot": "illustrator",
+        "signature": "بوابه الميديا رفضت الصوره الصوره مش معديه علي القص الالي فممكن تكون لسه فيها العلامه الماي"
+      }
     },
     {
       "age_hours": 0.06,
@@ -25799,6 +25826,12 @@
       "at": "2027-01-02T01:39:27Z",
       "robot": "radar",
       "status": "no_event",
+      "reason_ar": "ترند «wizards vs spurs» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_event",
       "reason_ar": "ترند «الجزيرة مباشر» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
     {
@@ -27055,16 +27088,11 @@
       "reason_ar": "0048: غلاف توضيحي لمدينة مشهد من كومونز، ورجوع للنشر."
     },
     {
-      "at": "2027-01-02T03:10:01Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 4 دقيقة."
-    },
-    {
-      "at": "2027-01-02T03:10:05Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+      "at": "2027-01-02T03:06:38Z",
+      "robot": "publisher",
+      "status": "agent_thin_sources",
+      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
