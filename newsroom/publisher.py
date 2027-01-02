@@ -800,7 +800,7 @@ def thin_sourcing(item: dict) -> str:
     if str(item.get("written_by") or "") == "agent":
         return ""
     request_id = str(item.get("request_id") or "").strip()
-    path = common.ROOT / "newsroom" / "sources" / (request_id + ".json")
+    path = common.SOURCES_DIR / (request_id + ".json")
     if not path.is_file():
         return "مفيش ملف نصوص مصادر للبند (" + request_id + ")، والنشر مستني مراجعة."
     try:
@@ -817,6 +817,44 @@ def thin_sourcing(item: dict) -> str:
                 + str(MIN_PUBLISH_SOURCES) + " مصادر، كل واحد " + str(MIN_SOURCE_WORDS_EACH)
                 + " كلمة على الأقل)، والنشر مستني مراجعة.")
     return ""
+
+
+def agent_source_counts(item: dict) -> tuple[int, int, int]:
+    """(عدد المصادر في الملف، عدد المصادر المقروءة، مجموع الكلمات) لبند الوكيل."""
+    request_id = str(item.get("request_id") or "").strip()
+    path = common.SOURCES_DIR / (request_id + ".json")
+    if not path.is_file():
+        return 0, 0, 0
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return 0, 0, 0
+    sources = payload.get("sources") or []
+    readable = sum(1 for source in sources
+                   if len(str(source.get("text") or "").split()) >= MIN_SOURCE_WORDS_EACH)
+    words = sum(len(str(source.get("text") or "").split()) for source in sources)
+    return len(sources), readable, words
+
+
+def note_agent_sourcing(queue: dict, item: dict) -> None:
+    """بند الوكيل مستثنى من بوابة المصادر الرقيقة — وكل استثناء بيتسجل بعدده.
+
+    القرار (٢ يناير ٢٠٢٧): الاستثناء سايبه شغال، بس محتاجين نشوف بالأرقام إذا كان
+    بيحمي شغل حقيقي ولا بيفتح باب. السطر ده هو اللي بيخلي الأرقام تبان من غير ما
+    حد يفتح لوج تشغيل. مش رفض — تسجيل.
+    """
+    total, readable, words = agent_source_counts(item)
+    if readable >= MIN_PUBLISH_SOURCES:
+        return
+    if not total:
+        reason = ("بند وكيل اتخطّى بوابة المصادر الرقيقة ومفيش ملف نصوص مصادر للبند "
+                  "خالص (0 مصدر محفوظ) — الاستثناء شغّال، ومفيش أثر للمراجعة.")
+    else:
+        reason = (f"بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري {readable} مصدر مقروء من {total} "
+                  f"({words} كلمة محفوظة، والحد {MIN_PUBLISH_SOURCES} مصادر × "
+                  f"{MIN_SOURCE_WORDS_EACH} كلمة) — الاستثناء مقصود ومسجّل، مش رفض.")
+    common.log_run(queue, "publisher", "agent_thin_sources", reason, item["request_id"])
+    common.save_queue(queue)
 
 
 def handler(queue: dict, item: dict | None) -> None:
@@ -837,6 +875,8 @@ def handler(queue: dict, item: dict | None) -> None:
             "المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). "
             "البند رجع للكاتب يكتب خبر واحد على نفس الحدث.",
             target_stage=common.STAGE_WRITER)
+    if str(item.get("written_by") or "") == "agent":
+        note_agent_sourcing(queue, item)
     thin = thin_sourcing(item)
     if thin:
         raise common.Rejection(thin, target_stage=common.STAGE_WRITER)
