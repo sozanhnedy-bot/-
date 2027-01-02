@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:07:17Z",
+  "updated_at": "2027-01-02T12:09:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30401,6 +30401,12 @@
           "reason_ar": "الرادار طلب الخبر «أميركا تعلق دعمها لعمليات العبور في مضيق هرمز» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T12:09:49Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -30409,7 +30415,7 @@
       "publication": null,
       "request_id": "NR-20270102-0039",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -30440,17 +30446,11 @@
         ],
         "title": "أميركا تعلق دعمها لعمليات العبور في مضيق هرمز"
       },
-      "updated_at": "2027-01-02T11:23:32Z"
+      "updated_at": "2027-01-02T12:09:49Z",
+      "started_at": "2027-01-02T12:09:49Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:05:09Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0020 (المرحلة writer).",
-      "request_id": "NR-20270102-0020"
-    },
     {
       "at": "2027-01-02T10:05:16Z",
       "robot": "writer",
@@ -31778,6 +31778,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:09:49Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0039 (المرحلة writer).",
+      "request_id": "NR-20270102-0039"
     }
   ],
   "usage": [
