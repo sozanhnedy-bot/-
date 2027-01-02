@@ -24654,13 +24654,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:49:14Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0045 (المرحلة editor).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
       "at": "2027-01-01T22:49:16Z",
       "robot": "editor",
       "status": "spelling_unknown",
@@ -25940,6 +25933,12 @@
     },
     {
       "at": "2027-01-02T01:15:48Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T01:32:09Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
