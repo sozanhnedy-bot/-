@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-02T05:57+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html
-بيلفّوا: 2 · تحتاج مراجعة: 9 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0 · مستنية الدور (فاصل النشر): 0
+بيلفّوا: 2 · تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0 · مستنية الدور (فاصل النشر): 0
 الصور: 30 من إنتاجنا · 6 مرخّصة ومنسوبة · 37 بدون صورة — من 74 خبر منشور · واقفين بسبب الغلاف: 0 · اتنشر بلا غلاف: 40 (اتغطّى بعدها: 5 · باك-فيل مفتوح: 0 · من غير سجل باك-فيل: 35)
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-02T12:10:09Z
+آخر تحديث: 2027-01-02T12:11:34Z
 
-queued: 1 · running: 0 · blocked: 9 · done: 74 · failed: 1 · dropped_insufficient_sources: 61 · needs_review: 0
+queued: 2 · running: 0 · blocked: 8 · done: 74 · failed: 1 · dropped_insufficient_sources: 61 · needs_review: 0
 اترمى لنقص مصادر: 61
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 170 · منشورة: 74
@@ -37,7 +37,7 @@ queued: 1 · running: 0 · blocked: 9 · done: 74 · failed: 1 · dropped_insuff
 | NR-20270102-0029 | dropped_insufficient_sources | done | — | إسرائيل تؤكد استهداف مجتبى خامنئي وتنتظر نتائج العملية | — | — | مصادر غير كافية للكتابة: النص غير كافٍ لتغطية الحد الأدنى من الطول الم |
 | NR-20270102-0030 | blocked | writer | — | عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270102-0031 | dropped_insufficient_sources | done | — | تعليق جميع العمليات في موانئ قطر للطاقة | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 189 كلمة وأقل من الحد 330 بعد محا |
-| NR-20270102-0032 | blocked | writer | — | «قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسي | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
+| NR-20270102-0032 | queued | writer | — | «قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسي | — | — | المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. |
 | NR-20270102-0033 | dropped_insufficient_sources | done | — | الإمارات تدين العدوان الإيراني وتحتفظ بحق الرد | — | — | مصادر غير كافية للكتابة: المصادر المتاحة تتضمن تفاصيل محدودة تدور فقط  |
 | NR-20270102-0034 | dropped_insufficient_sources | done | — | الجيش الأمريكي يعلن إسقاط "أم القنابل" على جزيرة إيرانية | — | — | مصادر ناقصة (مادة خام): نصوص المصادر 137 كلمة وأقل من الحد 330 بعد محا |
 | NR-20270102-0035 | blocked | writer | — | التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
@@ -61,7 +61,7 @@ queued: 1 · running: 0 · blocked: 9 · done: 74 · failed: 1 · dropped_insuff
 
 - NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص
 - NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (روي
-- NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
