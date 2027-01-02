@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:12:54Z",
+  "updated_at": "2027-01-02T12:13:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29819,13 +29819,13 @@
     {
       "request_id": "NR-20270102-0032",
       "created_at": "2027-01-02T10:19:30Z",
-      "updated_at": "2027-01-02T12:12:53Z",
-      "state": "running",
+      "updated_at": "2027-01-02T12:13:06Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T12:12:01Z",
+      "next_attempt_at": "2027-01-02T12:15:06Z",
       "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب.",
       "topic": {
         "title": "«قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسيعيد",
@@ -29892,10 +29892,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:13:06Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:12:53Z",
+      "started_at": "2027-01-02T12:12:56Z",
       "fact_sheet": {
         "block_hash": "3f8778c84119940c",
         "sheet": {
@@ -29945,15 +29951,15 @@
           ]
         }
       },
-      "short_words": 381,
+      "short_words": 377,
       "short_floor": 330,
       "gates": {
-        "other": 1
+        "other": 2
       },
       "rejection": {
         "robot": "writer",
         "signature": "المقال ما استندش لمصدرين معروفين مع روابطهما فرجع للكاتب",
-        "count": 1
+        "count": 2
       }
     },
     {
@@ -30605,41 +30611,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:08:03Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T10:08:08Z",
-      "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، اللي بعده",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T10:08:09Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T10:08:09Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "محاولة تمديد واحدة: 171 كلمة والمطلوب 330.",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T10:08:13Z",
-      "robot": "writer",
-      "status": "extend_recheck",
-      "reason_ar": "التمديد طلّع 323 كلمة (كان 171) — إعادة تحقق بدل رفض.",
-      "request_id": "NR-20270102-0020"
-    },
     {
       "at": "2027-01-02T10:08:13Z",
       "robot": "writer",
@@ -31937,6 +31908,41 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0032 (المرحلة writer).",
       "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:13:00Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:13:00Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:13:06Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:13:06Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 377 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:13:07Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0032 في 10 ثانية (كود 1).",
+      "request_id": "NR-20270102-0032"
     }
   ],
   "usage": [
@@ -32066,6 +32072,16 @@
       "status": "ok",
       "prompt_tokens": 4830,
       "completion_tokens": 2036,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:13:06Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4797,
+      "completion_tokens": 1985,
       "json_mode": true,
       "label": "المقال",
       "request_id": "NR-20270102-0032"
