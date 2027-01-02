@@ -32906,27 +32906,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:11:01Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0041 (المرحلة writer).",
-      "request_id": "NR-20270102-0041"
-    },
-    {
-      "at": "2027-01-02T13:11:09Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
-      "request_id": "NR-20270102-0041"
-    },
-    {
-      "at": "2027-01-02T13:11:09Z",
-      "robot": "writer",
-      "status": "sources_dropped",
-      "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
-      "request_id": "NR-20270102-0041"
-    },
-    {
       "at": "2027-01-02T13:11:17Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -34194,39 +34173,59 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T14:10:39Z",
+      "at": "2027-01-02T14:10:52Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0045 (المرحلة writer).",
+      "request_id": "NR-20270102-0045"
+    },
+    {
+      "at": "2027-01-02T14:11:01Z",
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:10:39Z",
+      "at": "2027-01-02T14:11:01Z",
       "robot": "writer",
       "status": "sources_dropped",
       "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:10:47Z",
+      "at": "2027-01-02T14:11:06Z",
       "robot": "writer",
       "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 19 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:10:55Z",
+      "at": "2027-01-02T14:11:13Z",
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
       "request_id": "NR-20270102-0045"
     },
     {
-      "at": "2027-01-02T14:10:56Z",
+      "at": "2027-01-02T14:11:18Z",
       "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 4 جملة قريبة من المصدر — BBC News 64%، BBC News 45%، BBC News 19%",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «المقدمة» و«الحقائق» (تكرار ذكر مقتل سعيد جليلي) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
       "request_id": "NR-20270102-0045"
+    },
+    {
+      "at": "2027-01-02T14:11:18Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0045 في 22 ثانية (كود 1).",
+      "request_id": "NR-20270102-0045"
+    },
+    {
+      "at": "2027-01-02T14:11:23Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
