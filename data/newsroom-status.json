@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:42:00Z",
+  "generated_at": "2027-01-02T09:43:14Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 6,
+    "queued": 7,
     "running": 0,
     "blocked": 1,
     "done": 74,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0006",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "منتخب السويس بتروجيت",
-      "trend": {
-        "appeared_at": "2026-12-31T11:40:00Z",
-        "geo": "EG",
-        "rank": 5,
-        "source": "google_trends_eg",
-        "title": "منتخب السويس بتروجيت",
-        "traffic": "200+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «يلاكورة» (تشابه 22%) بعد 3 جولات تصحيح: «كما شارك زميله أحمد سيد زيزو في المران الجماعي ليؤكد تعافيه من إصابة العضلة الخل». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
-    },
     {
       "request_id": "NR-20261231-0007",
       "state": "dropped_insufficient_sources",
@@ -1385,7 +1367,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «الحقائق» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
+      "last_error_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وتحليل لتأثير القرارات على الأسواق العالمية والمعيشة دون تفاصيل أو أرقام جديدة.)، فقرة 6 (فقرة ختامية تحمل كلاماً عاماً حول ترقب الأسواق ومخاوف تفاقم أزمة سلاسل الإمداد دون معلومات أو أرقام جديدة.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر."
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1487,7 +1469,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
+      "last_error_ar": "المقال 153 كلمة وأقل من الحد 330، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0026",
@@ -1527,6 +1509,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "إسرائيل تؤكد استهداف مجتبى خامنئي وتنتظر نتائج العملية",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0030",
+      "state": "queued",
+      "stage": "writer",
+      "title": "عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة",
       "trend": null,
       "url": null,
       "image_ours": false,
