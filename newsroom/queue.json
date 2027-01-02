@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:58:54Z",
+  "updated_at": "2027-01-02T03:58:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26278,13 +26278,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:27:28Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0004 (المرحلة writer).",
-      "request_id": "NR-20270102-0004"
-    },
-    {
       "at": "2027-01-02T02:27:37Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -27546,6 +27539,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270102-0011: الرادار طلب الخبر «إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270102-0011"
+    },
+    {
+      "at": "2027-01-02T03:58:59Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
