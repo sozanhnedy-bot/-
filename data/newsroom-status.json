@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:11:28Z",
+  "generated_at": "2027-01-02T05:21:52Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -210,7 +210,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 1,
+    "queued": 3,
     "running": 1,
     "blocked": 0,
     "done": 74,
@@ -219,42 +219,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0009",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "مباحثات حكومية لمتابعة مشروعات قطاع الكهرباء وزيادة الطاقات المتجددة",
-      "trend": {
-        "title": "الشركة القابضة لكهرباء مصر",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-30T10:20:00Z"
-      },
-      "url": null,
-      "image_ours": true,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 116 كلمة وأقل من الحد 200، فرجع للكاتب."
-    },
-    {
-      "request_id": "NR-20261230-0010",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "جنيه مصري",
-      "trend": {
-        "title": "جنيه مصري",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-30T11:10:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات المتوفرة في النصوص المصدرية قصيرة للغاية ولا تتيح كتابة تقرير بالحد الأدنى المطلوب للطول وهو 450 كلمة. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261230-0011",
       "state": "done",
@@ -1608,6 +1572,28 @@
         "title": "الإمارات العربية المتحدة",
         "traffic": "100+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0015",
+      "state": "queued",
+      "stage": "writer",
+      "title": "\"حلف حقيقي\".. مسميات العملية الأمريكية والإسرائيلية ضد إيران ودلالاتها",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0016",
+      "state": "queued",
+      "stage": "writer",
+      "title": "السعودية تعلن اعتراض وتدمير 5 صواريخ إيرانية",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
