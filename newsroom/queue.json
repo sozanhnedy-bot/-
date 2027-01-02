@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:40:48Z",
+  "updated_at": "2027-01-02T10:40:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29222,14 +29222,14 @@
     {
       "request_id": "NR-20270102-0028",
       "created_at": "2027-01-02T09:36:41Z",
-      "updated_at": "2027-01-02T10:25:51Z",
-      "state": "running",
+      "updated_at": "2027-01-02T10:40:51Z",
+      "state": "queued",
       "stage": "editor",
       "attempts": {
         "writer": 1
       },
-      "next_attempt_at": null,
-      "last_error_ar": null,
+      "next_attempt_at": "2027-01-02T10:43:51Z",
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
       "topic": {
         "title": "إعلام قبرصي: 3 صواريخ إيرانية أُطلقت باتجاه البلاد",
         "primary_url": "https://www.skynewsarabia.com/world/1915250-%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D9%82%D8%A8%D8%B1%D8%B5%D9%8A-3-%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D8%A3%D8%B7%D9%84%D9%82%D8%AA-%D8%A8%D8%A7%D8%AA%D8%AC%D8%A7%D9%87-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF",
@@ -29377,6 +29377,12 @@
           "reason_ar": "الرسّام جهّز صورة الغلاف (88 كيلوبايت، كادر 1200x675).",
           "robot": "illustrator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T10:40:51Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)"
         }
       ],
       "agent_first": true,
@@ -29439,7 +29445,8 @@
         "robot": "writer",
         "signature": "غلطه املاييه محتمله كلمات مش متطابقه مع اي كلمه في المصادر وفيها حرف ساقط او زايد عسكريين ",
         "count": 1
-      }
+      },
+      "cut_count": 1
     },
     {
       "age_hours": 0.82,
