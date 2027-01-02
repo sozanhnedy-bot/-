@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:23Z",
+  "updated_at": "2027-01-02T03:39:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25981,6 +25981,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-02T03:39:25Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -25996,7 +26002,7 @@
       "publication": null,
       "request_id": "NR-20270102-0009",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26021,8 +26027,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:22Z",
-      "started_at": "2027-01-02T03:39:22Z",
+      "updated_at": "2027-01-02T03:39:25Z",
+      "started_at": "2027-01-02T03:39:25Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26139,13 +26145,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:02:08Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0003 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0003"
-    },
     {
       "at": "2027-01-02T02:02:12Z",
       "robot": "illustrator",
@@ -27410,6 +27409,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270102-0009 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:25Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0009 (المرحلة editor).",
       "request_id": "NR-20270102-0009"
     }
   ]
