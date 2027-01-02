@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:03:54Z",
+  "updated_at": "2027-01-02T10:04:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27550,7 +27550,9 @@
       "age_hours": 1.36,
       "agent_first": true,
       "article": null,
-      "attempts": {},
+      "attempts": {
+        "writer": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-02T06:50:01Z",
       "events": [
@@ -27625,15 +27627,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T10:04:09Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 253 كلمة وأقل من الحد 330، فرجع للكاتب."
         }
       ],
       "image": null,
-      "last_error_ar": null,
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 253 كلمة وأقل من الحد 330، فرجع للكاتب.",
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0018",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27664,8 +27672,8 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T10:03:54Z",
-      "started_at": "2027-01-02T10:03:54Z",
+      "updated_at": "2027-01-02T10:04:09Z",
+      "started_at": "2027-01-02T10:03:56Z",
       "fact_sheet": {
         "block_hash": "79fd83b3b0e2b9b1",
         "sheet": {
@@ -27769,7 +27777,7 @@
         }
       },
       "gates": {
-        "length": 3,
+        "length": 4,
         "other": 1
       },
       "rejection": {
@@ -27778,7 +27786,7 @@
         "count": 1
       },
       "extension_tried": true,
-      "short_words": 293,
+      "short_words": 249,
       "short_floor": 330
     },
     {
@@ -29164,42 +29172,6 @@
     {
       "at": "2027-01-02T08:17:07Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «al jazeera» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: حركة الطيران"
-    },
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «emirates» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «دجاج» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «al jazeera news» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T08:17:07Z",
-      "robot": "radar",
       "status": "skipped_not_news",
       "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: حفر الباطن"
     },
@@ -30495,6 +30467,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:03Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4321 حرف (النهاية 4321)",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:04Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:04Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:09Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:09Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 249 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T10:04:09Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0018 في 13 ثانية (كود 1).",
       "request_id": "NR-20270102-0018"
     }
   ]
