@@ -1,0 +1,65 @@
+name: rewrite 0046 as one story
+
+# قرار المالك: البوست المدمج يتعاد كتابته خبر واحد على نفس اللينك.
+# البوست 412 كان فيه تلات مواضيع: انفجار مانهاتن + قضية داسي في ويسكونسن + استعدادات
+# ضربة كوبا. النسخة دي خبر واحد بس: انفجار شاحنة الغاز في مانهاتن، بمصدرين مقروءين.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+    steps:
+      - name: patch the post
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import base64, json, os, urllib.parse, urllib.request
+
+          PAYLOAD_B64 = "eyJwb3N0cyI6IFt7InBvc3RfaWQiOiAiNjI0MzUxOTQ1MjQ4MjA3ODg3MiIsICJ0aXRsZSI6ICLYpdi12KfYqNipINir2YXYp9mG2YrYqSDYo9i02K7Yp9i1INio2KfZhtmB2KzYp9ixINi02KfYrdmG2Kkg2LXYutmK2LHYqSDZgdmKINmF2KfZhtmH2KfYqtmGINmI2KfZhNiz2YTYt9in2Kog2KrZgtmI2YQg2KXZhtmHINit2KfYr9irINi52LHYttmKIiwgImNvbnRlbnQiOiAiPGgyIGRpcj1cInJ0bFwiPtin2YTYrdmC2KfYptmCPC9oMj48cCBkaXI9XCJydGxcIj7Yo9i12YrYqCDYq9mF2KfZhtmK2Kkg2KPYtNiu2KfYtdiMINio2YrZhtmH2YUg2K7Zhdiz2Kkg2YbZj9mC2YTZiNinINil2YTZiSDYp9mE2YXYs9iq2LTZgdmJ2Iwg2KXYq9ixINin2YbZgdis2KfYsSDYtNin2K3ZhtipINi12LrZitix2Kkg2YHZiiDYrdmKINmF2KfZhtmH2KfYqtmGINio2YXYr9mK2YbYqSDZhtmK2YjZitmI2LHZg9iMINin2YTYrNmF2LnYqdiMINio2K3Ys9ioINmF2Kcg2KPYudmE2YbYqtmHINil2K/Yp9ix2Kkg2KfZhNil2LfZgdin2KEg2YHZiiDYp9mE2YXYr9mK2YbYqSDZiNi02LHYt9iq2YfYpy48L3A+PHAgZGlyPVwicnRsXCI+2YjZgtin2YTYqiDYtNix2LfYqSDZhtmK2YjZitmI2LHZgyDZgdmKINio2YrYp9mGINi52YTZiSDZhdmG2LXYqSDCq9il2YPYs8K7INil2YYg2KfZhNiq2K3ZgtmK2YLYp9iqINin2YTYo9mI2YTZitipINiq2LTZitixINil2YTZiSDYo9mGINin2YTYp9mG2YHYrNin2LEg2YbYrNmFINi52YYgwqvZgtin2LHZiNix2Kkg2LrYp9iyINio2LHZiNio2KfZhiDZhdmI2LXZiNmE2Kkg2KjZhdmI2YLYryDYqNiv2KfYptmKINiv2KfYrtmEINin2YTYtNin2K3ZhtipwrvYjCDZiNil2YbZhyDCq9mB2Yog2KfZhNmI2YLYqiDYp9mE2LHYp9mH2YYg2YrYqNiv2Ygg2KfZhNin2YbZgdis2KfYsSDYudix2LbZitmL2KfCuyDYpdiwINmE2Kcg2YrZiNis2K8g2YXYpyDZiti02YrYsSDYpdmE2YkgwqvZhtmK2Kkg2KzYsdmF2YrYqcK7LjwvcD48cCBkaXI9XCJydGxcIj7ZiNij2LjZh9ix2Kog2LXZiNixINmG2LTYsdmH2Kcg2KzZh9in2LIg2KfZhNil2LPYudin2YEg2KjZgtin2YrYpyDYp9mE2LTYp9it2YbYqSDZhdit2KfYt9ipINio2K3Yt9in2YUg2YXYqNi52KvYsSDZgdmKINin2YTYtNin2LHYudiMINmI2KPZgdin2K8g2LHYrNin2YQg2KfZhNil2LfZgdin2KEg2KjYo9mGINi52LXZgSDYp9mE2KfZhtmB2KzYp9ixINit2LfZkdmFINmG2YjYp9mB2LAg2YHZiiDYp9mE2LfYp9io2YLZitmGINin2YTYo9mI2YQg2YjYp9mE2KvYp9mG2Yog2YXZhiDZhdio2KfZhtmNINmF2KzYp9mI2LHYqS4g2YjZhtmC2YTYqiDZiNmD2KfZhNipIMKr2KPYs9mI2LTZitmK2KrYryDYqNix2LPCuyDYudmGINil2K/Yp9ix2Kkg2KfZhNil2LfZgdin2KEg2KPZhiDYudiv2K8g2KfZhNmF2LXYp9io2YrZhiDYqNmE2Log2KvZhdin2YbZitip2Iwg2K/ZiNmGINij2YYg2KrZg9i02YEg2LnZhNmJINin2YTZgdmI2LEg2LnZhiDYrdin2YTYqtmH2YUuPC9wPjxwIGRpcj1cInJ0bFwiPtmI2KrYr9in2YjZhCDZhdiz2KrYrtiv2YXZiNmGINi52YTZiSDZhdmG2LXYp9iqINin2YTYqtmI2KfYtdmEINi12YjYsdmL2Kcg2YjZhdmC2KfYt9i5INmF2YYg2YXZiNmC2Lkg2KfZhNit2KfYr9irINmC2KjZhCDYo9mGINiq2LXYr9ixINin2YTYtNix2LfYqSDYqNmK2KfZhtmH2Kcg2KfZhNix2LPZhdmK2Iwg2YjZhdmG2YfYpyDZhdmC2LfYuSDZg9iq2Kgg2LXYp9it2KjZhyDYo9mGINi02KfYrdmG2Kkg2KfZhtmB2KzYsdiqINmB2Yog2K3ZiiDYpdmK2LPYqiDZgdmK2YTZitiv2Kwg2YHZiiDZhdin2YbZh9in2KrZhi48L3A+PHAgZGlyPVwicnRsXCI+2YjZgtin2YQg2LHYptmK2LMg2KjZhNiv2YrYqSDZhtmK2YjZitmI2LHZgyDYstmH2LHYp9mGINmF2YXYr9in2YbZitiMINmB2Yog2YjZgtiqINmF2KjZg9ixINmF2YYg2KjYudivINin2YTYuNmH2LHYjCDYpdmGIMKr2KPZgdmD2KfYsdmKINmF2Lkg2KfZhNmF2LXYp9io2YrZhtiMINmI2KPYqtmF2YbZiSDZhNmH2YUg2KfZhNi02YHYp9ihINin2YTYudin2KzZhMK72Iwg2YjYtNmD2LEg2YHYsdmCINin2YTYpdiz2LnYp9mBINmI2KfZhNil2YbZgtin2LAg2LnZhNmJIMKr2KrYr9iu2YTZh9mFINin2YTYs9ix2YrYucK72Iwg2KjYrdiz2KggwqvYp9mE2YbZh9in2LHCuy48L3A+PGgyIGRpcj1cInJ0bFwiPtin2YTYrtmE2YHZitipPC9oMj48cCBkaXI9XCJydGxcIj7ZiNmC2Lkg2KfZhNin2YbZgdis2KfYsSDZgdmKINi02KfYsdi5INmF2LLYr9it2YUg2YjYs9i3INmF2KfZhtmH2KfYqtmG2Iwg2YjZhtmC2YTYqiDCq9ij2LPZiNi02YrZitiq2K8g2KjYsdizwrsg2KfZhNiq2YHYp9i12YrZhCDYp9mE2KPZiNmE2Ykg2LnZhiDYpdiv2KfYsdipINin2YTYpdi32YHYp9ihLiDZiNmE2YUg2KrYudmE2YYg2KfZhNiz2YTYt9in2Kog2K3YqtmJINin2YTYotmGINij2Yog2LXZhNipINio2YrZhiDYp9mE2KfZhtmB2KzYp9ixINmI2YXZhNmBINij2YXZhtmKINii2K7YsdiMINmI2KfZg9iq2YHYqiDYqNmI2LXZgdmHINit2KfYr9ir2YvYpyDYudix2LbZitmL2Kcg2YbYp9iq2KzZi9inINi52YYg2KPYs9i32YjYp9mG2Kkg2LrYp9iyINiv2KfYrtmEINmF2LHZg9io2KkuPC9wPjxoMiBkaXI9XCJydGxcIj7ZhNmK2Ycg2YrZh9mF2YM8L2gyPjxwIGRpcj1cInJ0bFwiPtin2YTZgdin2LHZgiDYqNmK2YYg2K3Yp9iv2Ksg2LnYsdi22Yog2YjYudmF2YQg2YXYqti52YXYryDZh9mIINin2YTZgdin2LHZgiDYqNmK2YYg2K7YqNixINmF2K3ZhNmKINmI2LDYudixINi52KfZhSDZgdmKINmF2K/ZitmG2Kkg2KjYrdis2YUg2YbZitmI2YrZiNix2YPYjCDZiNmE2YfYsNinINmD2KfZhiDYqNmK2KfZhiDYp9mE2LTYsdi32Kkg2LnZhiDYutmK2KfYqCDCq9in2YTZhtmK2Kkg2KfZhNis2LHZhdmK2KnCuyDZh9mIINin2YTZhdi52YTZiNmF2Kkg2KfZhNij2YfZhSDZgdmKINin2YTZiNin2YLYudip2Iwg2YTYpyDYudiv2K8g2KfZhNmF2LXYp9io2YrZhiDZiNit2K/Zhy48L3A+PHAgZGlyPVwicnRsXCI+2YjZgdmKINmF2K/ZitmG2Kkg2YrYqtiz2Lkg2YHZitmH2Kcg2KfZhNiw2KfZg9ix2Kkg2YTZhNit2YjYp9iv2Ksg2KfZhNij2YXZhtmK2KnYjCDYp9mE2KrZgdi12YrZhCDYp9mE2KrZgtmG2Yog2KfZhNi12LrZitixIOKAlCDYo9iz2LfZiNin2YbYqSDYutin2LIg2YHZiiDYtNin2K3ZhtipIOKAlCDZh9mIINmF2Kcg2YrYrdmI2ZHZhCDYrtio2LHZi9inINmF2YLZhNmC2YvYpyDYpdmE2Ykg2KrYrdiw2YrYsSDZitmI2YXZiiDZitmF2YPZhiDYp9mE2KrYrdmC2YIg2YXZhtmHLjwvcD48cCBkaXI9XCJydGxcIiBjbGFzcz1cInNyYy1saW5lXCI+PHNtYWxsPtin2YTZhdi12KfYr9ixOiA8YSBocmVmPVwiaHR0cHM6Ly9hYXdzYXQuY29tL25vZGUvNTM1OTMxOFwiIHJlbD1cIm5vZm9sbG93IG5vb3BlbmVyXCI+2KfZhNi02LHZgiDYp9mE2KPZiNiz2Lc8L2E+IMK3IDxhIGhyZWY9XCJodHRwczovL3d3dy5hbm5haGFyLmNvbS9pbnRlcm5hdGlvbmFsL3VuaXRlZC1zdGF0ZXMvMzgwMjIyLyVEOCVBNSVEOCVCNSVEOCVBNyVEOCVBOCVEOCVBOS04LSVEOCVBMyVEOCVCNCVEOCVBRSVEOCVBNyVEOCVCNS0lRDglQTglRDglQTclRDklODYlRDklODElRDglQUMlRDglQTclRDglQjEtJUQ4JUI0JUQ4JUE3JUQ4JUFEJUQ5JTg2JUQ4JUE5LSVEOSU4MSVEOSU4QS0lRDklODYlRDklOEElRDklODglRDklOEElRDklODglRDglQjElRDklODNcIiByZWw9XCJub2ZvbGxvdyBub29wZW5lclwiPtin2YTZhtmH2KfYsTwvYT48L3NtYWxsPjwvcD4ifV19"
+
+          def token():
+              body = urllib.parse.urlencode({
+                  "client_id": os.environ["BLOGGER_CLIENT_ID"],
+                  "client_secret": os.environ["BLOGGER_CLIENT_SECRET"],
+                  "refresh_token": os.environ["BLOGGER_REFRESH_TOKEN"],
+                  "grant_type": "refresh_token",
+              }).encode()
+              req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body)
+              return json.load(urllib.request.urlopen(req))["access_token"]
+
+          tok = token()
+          blog = os.environ["BLOGGER_BLOG_ID"]
+          payload = json.loads(base64.b64decode(PAYLOAD_B64).decode("utf-8"))
+          for post in payload["posts"]:
+              pid = post["post_id"]
+              url = "https://www.googleapis.com/blogger/v3/blogs/" + blog + "/posts/" + pid
+              req = urllib.request.Request(url, method="PATCH",
+                                           data=json.dumps({"title": post["title"], "content": post["content"]}).encode(),
+                                           headers={"Authorization": "Bearer " + tok,
+                                                    "Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=60) as resp:
+                  done = json.loads(resp.read().decode("utf-8", "replace"))
+              print("patched", done.get("id"), "|", done.get("url"), "| chars", len(done.get("content") or ""))
+
+              check = urllib.request.Request(url + "?fields=content", headers={"Authorization": "Bearer " + tok})
+              with urllib.request.urlopen(check, timeout=60) as resp:
+                  back = json.loads(resp.read().decode("utf-8", "replace"))
+              body = back.get("content") or ""
+              for bad in ("داسي", "ويسكونسن", "كوبا"):
+                  if bad in body:
+                      raise SystemExit("::error::لسه فيه موضوع تاني في البوست: " + bad)
+              if "بروبان" not in body:
+                  raise SystemExit("::error::النسخة الجديدة مش موجودة على البوست")
+              print("read-back ok: خبر واحد بس، وذكر قارورة البروبان موجود")
+          PYCODE
