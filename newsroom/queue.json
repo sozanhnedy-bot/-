@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:08:15Z",
+  "updated_at": "2027-01-02T14:09:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32374,6 +32374,12 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+        },
+        {
+          "at": "2027-01-02T14:09:23Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": {
@@ -32401,7 +32407,7 @@
       "publication": null,
       "request_id": "NR-20270102-0044",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -32426,8 +32432,8 @@
         ],
         "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني"
       },
-      "updated_at": "2027-01-02T14:08:05Z",
-      "started_at": "2027-01-02T14:08:05Z",
+      "updated_at": "2027-01-02T14:09:23Z",
+      "started_at": "2027-01-02T14:09:23Z",
       "sources_record": [
         {
           "domain": "aljazeera.net",
@@ -32796,12 +32802,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:08:07Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-02T13:08:11Z",
       "robot": "coordinator",
@@ -34117,6 +34117,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T14:09:23Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0044 (المرحلة publisher).",
+      "request_id": "NR-20270102-0044"
     }
   ],
   "usage": [
