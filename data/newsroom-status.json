@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T13:08:06Z",
+  "generated_at": "2027-01-02T13:09:46Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,8 +221,8 @@
     }
   ],
   "counts": {
-    "queued": 5,
-    "running": 1,
+    "queued": 6,
+    "running": 0,
     "blocked": 4,
     "done": 75,
     "failed": 1,
@@ -1359,14 +1359,14 @@
     },
     {
       "request_id": "NR-20270102-0036",
-      "state": "running",
+      "state": "queued",
       "stage": "publisher",
       "title": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
     },
     {
       "request_id": "NR-20270102-0037",
@@ -1417,7 +1417,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
+      "last_error_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 49%) بعد 3 جولات تصحيح: «أعلن المتحدث الرسمي باسم وزارة الدفاع السعودية، اللواء الركن تركي المالكي، عن تع». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270102-0041",
