@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:35Z",
+  "updated_at": "2027-01-02T01:02:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24365,6 +24365,12 @@
           "reason_ar": "الرادار طلب الخبر «صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T01:02:37Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -24373,7 +24379,7 @@
       "publication": null,
       "request_id": "NR-20270102-0001",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24398,16 +24404,11 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T00:12:31Z"
+      "updated_at": "2027-01-02T01:02:37Z",
+      "started_at": "2027-01-02T01:02:37Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين ام القرى» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T22:45:06Z",
       "robot": "radar",
@@ -25714,6 +25715,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0050 في 8 ثانية (كود 1).",
       "request_id": "NR-20270101-0050"
+    },
+    {
+      "at": "2027-01-02T01:02:37Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0001 (المرحلة writer).",
+      "request_id": "NR-20270102-0001"
     }
   ]
 }
