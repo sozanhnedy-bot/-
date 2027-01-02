@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:58:50Z",
+  "updated_at": "2027-01-02T11:00:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29530,14 +29530,14 @@
     {
       "request_id": "NR-20270102-0030",
       "created_at": "2027-01-02T09:42:12Z",
-      "updated_at": "2027-01-02T10:58:50Z",
-      "state": "running",
+      "updated_at": "2027-01-02T11:00:34Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
         "writer": 3
       },
-      "next_attempt_at": "2027-01-02T10:49:16Z",
-      "last_error_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
+      "next_attempt_at": "2027-01-02T12:00:34Z",
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
       "topic": {
         "title": "عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة",
         "primary_url": "https://www.skynewsarabia.com/middle-east/1915225-%D8%B9%D9%88%D9%86-%D9%8A%D8%AD%D8%B0%D8%B1-%D8%AA%D9%88%D8%B1%D9%8A%D8%B7-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
@@ -29633,10 +29633,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T11:00:34Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T10:58:50Z",
+      "started_at": "2027-01-02T10:58:53Z",
       "extension_tried": true,
       "gates": {
         "other": 2,
@@ -29950,26 +29956,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:35:34Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T09:37:46Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:37:55Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 202)",
-      "request_id": "NR-20270102-0017"
-    },
     {
       "at": "2027-01-02T09:37:59Z",
       "robot": "writer",
@@ -31315,6 +31301,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0030 (المرحلة writer).",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T10:59:34Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T11:00:34Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "المقال مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T11:00:34Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0030 في 101 ثانية (كود 1).",
       "request_id": "NR-20270102-0030"
     }
   ]
