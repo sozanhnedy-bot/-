@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:05:18Z",
+  "updated_at": "2027-01-02T09:05:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27856,7 +27856,8 @@
         "prepared_at": "2027-01-02T07:55:19Z"
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 1,
+        "writer": 1
       },
       "category": "صراع",
       "created_at": "2027-01-02T07:33:34Z",
@@ -27932,6 +27933,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T09:05:22Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 19%): «وكانت الولايات المتحدة وإسرائيل قد شنّتا غارات فجر السبت، استُخدمت فيها أكبر قنبلة غير نوو». لازم تتكتب من جديد بأسلوبنا."
         }
       ],
       "image": {
@@ -27942,12 +27949,12 @@
         "alt": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران",
         "generated_at": "2027-01-02T08:39:06Z"
       },
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2027-01-02T09:04:57Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: جملة قريبة أوي من نص «الشرق الأوسط» (تشابه 19%): «وكانت الولايات المتحدة وإسرائيل قد شنّتا غارات فجر السبت، استُخدمت فيها أكبر قنبلة غير نوو». لازم تتكتب من جديد بأسلوبنا.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0021",
-      "stage": "editor",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27978,13 +27985,13 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T09:05:18Z",
+      "updated_at": "2027-01-02T09:05:22Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T09:05:18Z",
+      "started_at": "2027-01-02T09:05:22Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1,
-        "similarity": 1
+        "similarity": 2
       },
       "rejection": {
         "robot": "writer",
@@ -28414,18 +28421,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:53:11Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر 6 ساعة؛ الطابور زي ما هو."
-    },
-    {
-      "at": "2027-01-02T06:53:11Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
-    },
     {
       "at": "2027-01-02T06:53:42Z",
       "robot": "radar",
@@ -29679,6 +29674,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0021 (المرحلة editor).",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T09:05:22Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): الاثني، دويتشه، القدس، قراءتها، تأطير، تفاوض",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T09:05:22Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0021 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0021"
     }
   ]
