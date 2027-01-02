@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:10:48Z",
+  "updated_at": "2027-01-02T05:10:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26337,6 +26337,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «RT عربية» (تشابه 40%) بعد 3 جولات تصحيح: «على الصعيد الدولي، أكدت منظمة الطاقة الذرية الإيرانية عبر بيان رسمي أنه «لا يشكل». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T05:10:50Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -26345,7 +26351,7 @@
       "publication": null,
       "request_id": "NR-20270102-0011",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26370,8 +26376,8 @@
         ],
         "title": "إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي"
       },
-      "updated_at": "2027-01-02T05:08:33Z",
-      "started_at": "2027-01-02T05:08:17Z",
+      "updated_at": "2027-01-02T05:10:50Z",
+      "started_at": "2027-01-02T05:10:50Z",
       "fact_sheet": {
         "block_hash": "8129bcc9f059b963",
         "sheet": {
@@ -26772,12 +26778,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:10:05Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T03:15:20Z",
       "robot": "publisher",
@@ -28047,6 +28047,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0012 في 13 ثانية (كود 0).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T05:10:50Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0011 (المرحلة writer).",
+      "request_id": "NR-20270102-0011"
     }
   ]
 }
