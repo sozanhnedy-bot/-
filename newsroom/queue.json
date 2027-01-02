@@ -31184,12 +31184,6 @@
     {
       "at": "2027-01-02T11:01:52Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ملكية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «embassy of the united states, riyadh» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -32502,6 +32496,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T12:46:07Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
