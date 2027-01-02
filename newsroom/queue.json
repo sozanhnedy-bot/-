@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:03:00Z",
+  "updated_at": "2027-01-02T01:03:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24421,6 +24421,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T01:03:02Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-02T01:03:02Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "image": {
@@ -24435,8 +24447,8 @@
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0001",
-      "stage": "editor",
-      "state": "running",
+      "stage": "publisher",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24461,8 +24473,8 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:03:00Z",
-      "started_at": "2027-01-02T01:03:00Z",
+      "updated_at": "2027-01-02T01:03:02Z",
+      "started_at": "2027-01-02T01:03:02Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
         "sheet": {
@@ -24515,16 +24527,12 @@
           "quotes": []
         }
       },
-      "rejection": null
+      "rejection": null,
+      "handoff_at": "2027-01-02T01:03:02Z",
+      "claim": null
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:45:06Z",
       "robot": "radar",
@@ -25837,6 +25845,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0001 (المرحلة editor).",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:03:02Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "22 كلمة مش في القاموس ولا في المصادر (مسموحة): تزامنا، وأجبرت، الحكومات، متصاعدة، المصالح، أقدمت",
       "request_id": "NR-20270102-0001"
     }
   ]
