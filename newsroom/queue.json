@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:53:11Z",
+  "updated_at": "2027-01-02T12:53:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30432,7 +30432,7 @@
     {
       "request_id": "NR-20270102-0036",
       "created_at": "2027-01-02T10:41:58Z",
-      "updated_at": "2027-01-02T12:53:11Z",
+      "updated_at": "2027-01-02T12:53:15Z",
       "state": "queued",
       "stage": "editor",
       "attempts": {
@@ -30510,24 +30510,24 @@
         "words_floor": 330
       },
       "image": {
-        "alt": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
-        "artist": "Safa.daneshvar",
+        "path": "assets/news-images/commons-nr-20270102-0036.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0036.jpg",
+        "prompt": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "width": 1200,
+        "height": 675,
         "bytes": 130292,
         "caption": "صورة: Safa.daneshvar — CC0 — ويكيميديا كومنز",
         "credit": "صورة: Safa.daneshvar — CC0 — ويكيميديا كومنز",
-        "generated_at": "2027-01-02T12:52:35Z",
-        "has_burned_text": false,
-        "height": 675,
-        "licence": "CC0",
-        "path": "assets/news-images/commons-nr-20270102-0036.jpg",
-        "prompt": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
+        "alt": "استئناف الهجمات العسكرية على إيران يرفع أسعار النفط",
         "rights": "commons",
+        "licence": "CC0",
+        "artist": "Safa.daneshvar",
+        "source_page": "https://commons.wikimedia.org/wiki/File:040523-Rasanan-IMG_8669-2.jpg",
         "source_image_url": null,
         "source_name": null,
-        "source_page": "https://commons.wikimedia.org/wiki/File:040523-Rasanan-IMG_8669-2.jpg",
-        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0036.jpg",
-        "width": 1200
+        "has_burned_text": false,
+        "generated_at": "2027-01-02T12:53:15Z"
       },
       "publication": null,
       "events": [
@@ -30614,10 +30614,22 @@
           "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T12:53:14Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:53:15Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (127 كيلوبايت، كادر 1200x675)."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:53:11Z",
+      "started_at": "2027-01-02T12:53:14Z",
       "extension_tried": true,
       "short_words": 312,
       "short_floor": 330,
