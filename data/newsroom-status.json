@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:02:07Z",
+  "generated_at": "2027-01-02T04:04:18Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -19,7 +19,7 @@
   ],
   "published_total": 74,
   "stopped_for_image": [],
-  "dropped_insufficient_sources": 48,
+  "dropped_insufficient_sources": 49,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -62,12 +62,12 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
+    "queued": 2,
     "running": 1,
     "blocked": 0,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 48,
+    "dropped_insufficient_sources": 49,
     "needs_review": 0
   },
   "items": [
@@ -1441,14 +1441,14 @@
     },
     {
       "request_id": "NR-20270102-0010",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "قطر تعلن التصدي لهجمات جوية معادية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 198 كلمة وأقل من الحد 200، فرجع للكاتب."
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تحتوي على معلومات كافية لكتابة تقرير خبري بالكلمات المطلوبة. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20270102-0011",
