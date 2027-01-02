@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:13:04Z",
+  "updated_at": "2027-01-02T11:13:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30087,13 +30087,6 @@
     {
       "at": "2027-01-02T09:43:03Z",
       "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:43:03Z",
-      "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270102-0025"
@@ -31434,6 +31427,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 267)",
+      "request_id": "NR-20270102-0034"
+    },
+    {
+      "at": "2027-01-02T11:13:06Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0034 في 11 ثانية (كود 0).",
       "request_id": "NR-20270102-0034"
     }
   ]
