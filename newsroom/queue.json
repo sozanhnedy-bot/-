@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:08:01Z",
+  "updated_at": "2027-01-02T14:08:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32356,6 +32356,24 @@
           "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T14:08:05Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T14:08:05Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-02T14:08:05Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "image": {
@@ -32408,8 +32426,8 @@
         ],
         "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني"
       },
-      "updated_at": "2027-01-02T14:08:01Z",
-      "started_at": "2027-01-02T14:08:01Z",
+      "updated_at": "2027-01-02T14:08:05Z",
+      "started_at": "2027-01-02T14:08:05Z",
       "sources_record": [
         {
           "domain": "aljazeera.net",
@@ -32499,7 +32517,8 @@
         "suggested_title": "تقارير عن مقتل المرشد مجتبى خامنئي وقادة إيرانيين وغياب التعليق",
         "why": "العنوان تجاهل مقتل القادة الآخرين وتفاصيل الهجمات."
       },
-      "handoff_at": "2027-01-02T14:07:55Z"
+      "handoff_at": "2027-01-02T14:08:05Z",
+      "claim": null
     },
     {
       "request_id": "NR-20270102-0045",
@@ -32777,12 +32796,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:05:01Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T13:06:08Z",
       "robot": "writer",
@@ -34099,6 +34112,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0044 (المرحلة editor).",
+      "request_id": "NR-20270102-0044"
+    },
+    {
+      "at": "2027-01-02T14:08:05Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "7 كلمة مش في القاموس ولا في المصادر (مسموحة): إيفاد، للقيادات، مقدرا، تواجد، بتمتع، ومتابعته",
       "request_id": "NR-20270102-0044"
     }
   ],
