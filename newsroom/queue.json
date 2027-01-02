@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:35:02Z",
+  "updated_at": "2027-01-02T07:37:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27466,6 +27466,12 @@
           "reason_ar": "الرادار طلب الخبر «إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T07:37:21Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27474,7 +27480,7 @@
       "publication": null,
       "request_id": "NR-20270102-0018",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27505,7 +27511,8 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T06:50:01Z"
+      "updated_at": "2027-01-02T07:37:21Z",
+      "started_at": "2027-01-02T07:37:21Z"
     },
     {
       "age_hours": 2.9,
@@ -27682,12 +27689,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:41:42Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «emirates» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T06:41:42Z",
       "robot": "radar",
@@ -28913,6 +28914,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T07:37:21Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
+      "request_id": "NR-20270102-0018"
     }
   ]
 }
