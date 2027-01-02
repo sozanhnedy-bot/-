@@ -798,7 +798,9 @@ def thin_sourcing(item: dict) -> str:
     لأنه عمل فحصه القبلي بنفسه وسجّل مصادره في المقال.
 
     تعديل ٢ يناير بعد الأرقام: ٤ بنود وكيل نشروا بـ**صفر ملف مصادر** — شغل بلا أثر
-    للمراجعة. الاستثناء بقى بشرط وجود ملف مصادر؛ من غيره البند يتوقف.
+    للمراجعة. الاستثناء بقى بشرط وجود ملف مصادر، ومصدر واحد مقروء على الأقل.
+    اللي ما يستوفيش الشرط بيتوقف **للمراجعة** مش بيترفض: مصدر قصير لكن حقيقي
+    (بيان رسمي قصير مثلًا) ينفع يمشي بعد ما حد يبص.
     """
     request_id = str(item.get("request_id") or "").strip()
     agent_written = str(item.get("written_by") or "") == "agent"
@@ -806,7 +808,7 @@ def thin_sourcing(item: dict) -> str:
     if not path.is_file():
         if agent_written:
             return ("بند وكيل من غير ملف نصوص مصادر (" + request_id + "): مفيش أثر "
-                    "للمراجعة، والبند ما ينشرش (قرار ٢ يناير).")
+                    "للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير).")
         return "مفيش ملف نصوص مصادر للبند (" + request_id + ")، والنشر مستني مراجعة."
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -818,8 +820,14 @@ def thin_sourcing(item: dict) -> str:
         if words >= MIN_SOURCE_WORDS_EACH:
             readable += 1
     if agent_written:
-        # ملف المصادر موجود: الاستثناء شغال (والتسجيل في note_agent_sourcing).
-        return ""
+        if readable:
+            # فيه مصدر مقروء واحد على الأقل: الاستثناء شغال (والتسجيل في note_agent_sourcing).
+            return ""
+        # كل المصادر أقل من الحد: بلوك للمراجعة مش رفض — مصدر قصير لكن حقيقي
+        # (بيان رسمي قصير مثلًا) ينفع يمشي بعد ما حد يبص عليه.
+        return ("بند وكيل وكل مصادره أقل من " + str(MIN_SOURCE_WORDS_EACH) + " كلمة "
+                "(0 مصدر مقروء من " + str(len(payload.get("sources") or [])) + ") — "
+                "متوقف للمراجعة، مش مرفوض: مصدر قصير حقيقي ينفع يمشي بعد ما حد يبص.")
     if readable < MIN_PUBLISH_SOURCES:
         return ("مصادر رقيقة: " + str(readable) + " مصدر بنص معتبر (الحد "
                 + str(MIN_PUBLISH_SOURCES) + " مصادر، كل واحد " + str(MIN_SOURCE_WORDS_EACH)
@@ -886,6 +894,14 @@ def handler(queue: dict, item: dict | None) -> None:
         note_agent_sourcing(queue, item)
     thin = thin_sourcing(item)
     if thin:
+        if str(item.get("written_by") or "") == "agent":
+            # بند الوكيل بيتوقف للمراجعة، مش يترفض: مصدر قصير حقيقي (بيان رسمي) أو
+            # ملف مصادر ناقص بيتحل بمراجعة بشرية، مش بإعادة كتابة.
+            common.block_item(queue, item, "publisher", thin)
+            common.save_queue(queue)
+            common.git_commit(["newsroom/queue.json"],
+                              f"newsroom: {item['request_id']} وقف للمراجعة — مصادر ناقصة")
+            return
         raise common.Rejection(thin, target_stage=common.STAGE_WRITER)
     if has_cover:
         check_image_binding(queue, item)
