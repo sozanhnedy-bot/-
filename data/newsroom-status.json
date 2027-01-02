@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:37:24Z",
+  "generated_at": "2027-01-02T03:39:45Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -57,14 +57,20 @@
       "judged_text": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ],
-  "waiting": [],
-  "waiting_count": 0,
+  "waiting": [
+    {
+      "request_id": "NR-20270102-0009",
+      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
+      "next_attempt_at": "2027-01-02T03:56:41Z"
+    }
+  ],
+  "waiting_count": 1,
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 1,
     "running": 1,
-    "blocked": 0,
+    "blocked": 1,
     "done": 73,
     "failed": 1,
     "dropped_insufficient_sources": 48,
@@ -1466,14 +1472,14 @@
     },
     {
       "request_id": "NR-20270102-0009",
-      "state": "queued",
-      "stage": "writer",
-      "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
     },
     {
       "request_id": "NR-20270102-0010",
