@@ -24953,13 +24953,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T23:31:15Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 159)",
-      "request_id": "NR-20270101-0048"
-    },
-    {
       "at": "2027-01-01T23:31:17Z",
       "robot": "writer",
       "status": "step_end",
@@ -26238,6 +26231,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T01:53:39Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
