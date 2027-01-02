@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:03:28Z",
+  "updated_at": "2027-01-02T02:03:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24954,6 +24954,12 @@
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:03:36Z",
+          "reason_ar": "بدأ editor التنفيذ.",
+          "robot": "editor",
+          "state": "running"
         }
       ],
       "image": {
@@ -24969,7 +24975,7 @@
       "publication": null,
       "request_id": "NR-20270102-0003",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24994,8 +25000,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T02:03:28Z",
-      "started_at": "2027-01-02T02:03:28Z",
+      "updated_at": "2027-01-02T02:03:36Z",
+      "started_at": "2027-01-02T02:03:36Z",
       "fact_sheet": {
         "block_hash": "561afe98f9f99fa4",
         "sheet": {
@@ -25163,12 +25169,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26446,6 +26446,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:03:36Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0003 (المرحلة editor).",
+      "request_id": "NR-20270102-0003"
     }
   ]
 }
