@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:00:52Z",
+  "updated_at": "2027-01-02T11:04:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30046,12 +30046,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:40:43Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2027-01-02T09:40:46Z",
       "robot": "coordinator",
       "status": "success",
@@ -31396,6 +31390,12 @@
       "robot": "editor",
       "status": "failure",
       "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
+    },
+    {
+      "at": "2027-01-02T11:04:31Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
