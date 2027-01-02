@@ -56,26 +56,27 @@ class BodyRoundupGateTest(unittest.TestCase):
 
 
     def _root(self, payload):
+        """مجلد مصادر مؤقت — بيتحط في common.SOURCES_DIR مش في مسار مبني بالإيد."""
         import json, tempfile
         from pathlib import Path as _P
         from unittest import mock
-        tmp = _P(tempfile.mkdtemp())
-        (tmp / "newsroom" / "sources").mkdir(parents=True)
+        sources = _P(tempfile.mkdtemp()) / "sources"
+        sources.mkdir(parents=True)
         if payload is not None:
-            (tmp / "newsroom" / "sources" / "NR-X.json").write_text(
+            (sources / "NR-X.json").write_text(
                 json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-        return tmp, mock
+        return sources, mock
 
     def test_thin_sourcing_blocks_a_single_short_source(self):
         tmp, mock = self._root({"sources": [{"name": "سي إن إن", "text": "كلمة " * 26}]})
-        with mock.patch.object(publisher.common, "ROOT", tmp):
+        with mock.patch.object(publisher.common, "SOURCES_DIR", tmp):
             reason = publisher.thin_sourcing({"request_id": "NR-X"})
         self.assertIn("مصادر رقيقة", reason)
 
     def test_two_solid_sources_pass(self):
         tmp, mock = self._root({"sources": [{"name": "أ", "text": "كلمة " * 120},
                                             {"name": "ب", "text": "كلمة " * 90}]})
-        with mock.patch.object(publisher.common, "ROOT", tmp):
+        with mock.patch.object(publisher.common, "SOURCES_DIR", tmp):
             self.assertEqual(publisher.thin_sourcing({"request_id": "NR-X"}), "")
 
     def test_agent_written_item_is_exempt(self):
@@ -84,7 +85,7 @@ class BodyRoundupGateTest(unittest.TestCase):
 
     def test_missing_sources_file_blocks(self):
         tmp, mock = self._root(None)
-        with mock.patch.object(publisher.common, "ROOT", tmp):
+        with mock.patch.object(publisher.common, "SOURCES_DIR", tmp):
             self.assertIn("مفيش ملف نصوص مصادر",
                           publisher.thin_sourcing({"request_id": "NR-X"}))
 
