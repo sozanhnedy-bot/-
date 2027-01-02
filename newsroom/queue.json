@@ -32090,12 +32090,6 @@
     {
       "at": "2027-01-02T12:34:44Z",
       "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «king khalid international airport» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T12:34:44Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «পতাকা» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
     },
@@ -33417,6 +33411,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:36:36Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
