@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:41Z",
+  "updated_at": "2027-01-02T03:39:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26172,13 +26172,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:02:17Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270102-0003 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0003"
-    },
-    {
       "at": "2027-01-02T02:02:21Z",
       "robot": "coordinator",
       "status": "restart",
@@ -27442,6 +27435,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270102-0009 (المرحلة publisher).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:43Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0009 في 2 ثانية (كود 0).",
       "request_id": "NR-20270102-0009"
     }
   ]
