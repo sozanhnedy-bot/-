@@ -31835,13 +31835,6 @@
     {
       "at": "2027-01-02T12:14:41Z",
       "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 90)",
-      "request_id": "NR-20270102-0039"
-    },
-    {
-      "at": "2027-01-02T12:14:41Z",
-      "robot": "writer",
       "status": "sources_dropped",
       "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (arabi21.com) — مش مصادر ومش محسوبة مقروءة.",
       "request_id": "NR-20270102-0039"
@@ -33158,6 +33151,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-02T13:17:12Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
