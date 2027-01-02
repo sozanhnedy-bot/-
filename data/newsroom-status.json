@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:16:03Z",
+  "generated_at": "2027-01-02T09:26:20Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 53,
+  "dropped_insufficient_sources": 55,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -226,28 +226,10 @@
     "blocked": 1,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 53,
+    "dropped_insufficient_sources": 55,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0003",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "عمرو سعد",
-      "trend": {
-        "appeared_at": "2026-12-30T23:10:00Z",
-        "geo": "EG",
-        "rank": 10,
-        "source": "google_trends_eg",
-        "title": "عمرو سعد",
-        "traffic": "100+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «عكاظ» (تشابه 55%) بعد 3 جولات تصحيح: «كشف الفنان المصري عمرو سعد عن ملامح الشخصية التي يجسدها في مسلسل «تمكين»، المقرر». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
-    },
     {
       "request_id": "NR-20261231-0004",
       "state": "dropped_insufficient_sources",
@@ -1439,7 +1421,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 141 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1505,19 +1487,19 @@
     },
     {
       "request_id": "NR-20270102-0023",
-      "state": "closed_quality_gate",
+      "state": "dropped_insufficient_sources",
       "stage": "done",
       "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 234 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (rtarabic.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))"
     },
     {
       "request_id": "NR-20270102-0024",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "الخطوط الجوية العربية السعودية",
       "trend": {
         "appeared_at": "2027-01-02T07:50:00Z",
@@ -1530,7 +1512,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المقدمة غير مكتملة النص وتقع في منتصف الجمل، مما يمنع استيفاء الحد الأدنى للكلمات والحصول على حقائق كافية. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20270102-0025",
@@ -1548,6 +1530,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0027",
+      "state": "queued",
+      "stage": "writer",
+      "title": "عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات",
       "trend": null,
       "url": null,
       "image_ours": false,
