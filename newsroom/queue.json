@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:02Z",
+  "updated_at": "2027-01-02T02:02:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25107,12 +25107,6 @@
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
       "status": "no_event",
-      "reason_ar": "ترند «leeds united f.c. vs everton f.c. standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
       "reason_ar": "ترند «iulia vantur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
     {
@@ -26379,6 +26373,13 @@
       "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:05Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0003 في 18 ثانية (كود 0).",
       "request_id": "NR-20270102-0003"
     }
   ]
