@@ -79,9 +79,20 @@ class BodyRoundupGateTest(unittest.TestCase):
         with mock.patch.object(publisher.common, "SOURCES_DIR", tmp):
             self.assertEqual(publisher.thin_sourcing({"request_id": "NR-X"}), "")
 
-    def test_agent_written_item_is_exempt(self):
-        self.assertEqual(
-            publisher.thin_sourcing({"request_id": "NR-X", "written_by": "agent"}), "")
+    def test_agent_written_item_is_exempt_when_it_has_a_sources_file(self):
+        # قرار ٢ يناير: الاستثناء شغال طول ما فيه ملف مصادر، حتى لو مصدر واحد مقروء.
+        tmp, mock = self._root({"sources": [{"name": "أ", "text": "كلمة " * 26}]})
+        with mock.patch.object(publisher.common, "SOURCES_DIR", tmp):
+            self.assertEqual(
+                publisher.thin_sourcing({"request_id": "NR-X", "written_by": "agent"}), "")
+
+    def test_agent_written_item_without_a_sources_file_is_blocked(self):
+        # ٤ بنود وكيل نشروا بصفر ملف مصادر — الشغل بلا أثر للمراجعة بقى يتوقف.
+        tmp, mock = self._root(None)
+        with mock.patch.object(publisher.common, "SOURCES_DIR", tmp):
+            self.assertIn("بند وكيل من غير ملف نصوص مصادر",
+                          publisher.thin_sourcing({"request_id": "NR-X",
+                                                   "written_by": "agent"}))
 
     def test_missing_sources_file_blocks(self):
         tmp, mock = self._root(None)

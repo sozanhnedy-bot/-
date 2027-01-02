@@ -47,12 +47,22 @@ class SourcesDirTest(unittest.TestCase):
             with mock.patch.object(common, "SOURCES_DIR", empty):
                 self.assertIn("مفيش ملف نصوص مصادر", publisher.thin_sourcing(item))
 
-    def test_agent_items_stay_exempt_from_the_thin_gate(self):
+    def test_agent_item_with_a_sources_file_stays_exempt(self):
         item = {"request_id": "T-2", "stage": "publisher", "state": "queued",
                 "written_by": "agent"}
         with tempfile.TemporaryDirectory() as folder:
+            sources_file(Path(folder), "T-2", ["قصير"])
             with mock.patch.object(common, "SOURCES_DIR", Path(folder)):
                 self.assertEqual(publisher.thin_sourcing(item), "")
+
+    def test_agent_item_without_any_sources_file_is_blocked(self):
+        """قرار ٢ يناير: ٤ بنود وكيل نشروا بصفر ملف مصادر — صفر بقى بلوك."""
+        item = {"request_id": "T-8", "stage": "publisher", "state": "queued",
+                "written_by": "agent"}
+        with tempfile.TemporaryDirectory() as folder:
+            with mock.patch.object(common, "SOURCES_DIR", Path(folder)):
+                reason = publisher.thin_sourcing(item)
+        self.assertIn("بند وكيل من غير ملف نصوص مصادر", reason)
 
 
 class AgentSourceNoteTest(unittest.TestCase):
@@ -85,7 +95,8 @@ class AgentSourceNoteTest(unittest.TestCase):
         self.assertIn("0 مصدر مقروء من 1", entries[0]["reason_ar"])
         self.assertEqual(entries[0]["request_id"], "T-5")
 
-    def test_missing_sources_file_is_logged_as_zero(self):
+    def test_missing_sources_file_is_not_logged_because_the_item_is_blocked(self):
+        # من غير ملف، البند بيتوقف في thin_sourcing قبل ما يوصل هنا، فمفيش سطر تسجيل.
         item = {"request_id": "T-6", "stage": "publisher", "state": "queued",
                 "written_by": "agent"}
         queue = queue_with(item)
@@ -93,9 +104,7 @@ class AgentSourceNoteTest(unittest.TestCase):
             with mock.patch.object(common, "SOURCES_DIR", Path(folder)), \
                     mock.patch.object(common, "save_queue"):
                 publisher.note_agent_sourcing(queue, item)
-        entries = [e for e in queue["log"] if e.get("status") == "agent_thin_sources"]
-        self.assertEqual(len(entries), 1)
-        self.assertIn("مفيش ملف نصوص مصادر", entries[0]["reason_ar"])
+        self.assertEqual([e for e in queue["log"] if e.get("status") == "agent_thin_sources"], [])
 
     def test_well_sourced_agent_item_is_not_logged(self):
         item = {"request_id": "T-7", "stage": "publisher", "state": "queued",
