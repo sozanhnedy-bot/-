@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T03:57:34Z",
+  "generated_at": "2027-01-02T03:58:56Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -62,7 +62,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 1,
+    "queued": 2,
     "running": 1,
     "blocked": 0,
     "done": 74,
@@ -71,24 +71,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0005",
-      "state": "done",
-      "stage": "done",
-      "title": "نادي القادسية يعلن وفاة زوجة مهاجمه المكسيكي خوليان كينيونيس",
-      "trend": {
-        "title": "خوليان كينيونيس",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-30T00:40:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_892.html",
-      "image_ours": true,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261230-0006",
       "state": "dropped_insufficient_sources",
@@ -1480,6 +1462,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "قطر تعلن التصدي لهجمات جوية معادية",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0011",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي",
       "trend": null,
       "url": null,
       "image_ours": false,
