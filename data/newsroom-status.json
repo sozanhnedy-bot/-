@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:52:17Z",
+  "generated_at": "2027-01-02T02:53:46Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -68,7 +68,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 0,
     "blocked": 1,
     "done": 72,
@@ -77,24 +77,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0003",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "hull city vs leeds united f.c. standings",
-      "trend": {
-        "title": "hull city vs leeds united f.c. standings",
-        "rank": 4,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "2000+",
-        "appeared_at": "2026-12-29T21:50:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: الحقائق المتاحة في النصوص لا تكفي لببلغ الحد الأدنى للطول المطلوب. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261230-0004",
       "state": "dropped_insufficient_sources",
@@ -1500,6 +1482,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0009",
+      "state": "queued",
+      "stage": "writer",
+      "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟",
       "trend": null,
       "url": null,
       "image_ours": false,
