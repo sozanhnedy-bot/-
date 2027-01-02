@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:11:38Z",
+  "updated_at": "2027-01-02T13:13:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30492,8 +30492,8 @@
     {
       "request_id": "NR-20270102-0036",
       "created_at": "2027-01-02T10:41:58Z",
-      "updated_at": "2027-01-02T13:09:21Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T13:13:03Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {
         "writer": 3
@@ -30740,10 +30740,16 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-02T13:13:03Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:55:55Z",
+      "started_at": "2027-01-02T13:13:03Z",
       "extension_tried": true,
       "short_words": 312,
       "short_floor": 330,
@@ -31813,13 +31819,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:11:18Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0032 (المرحلة writer).",
-      "request_id": "NR-20270102-0032"
-    },
     {
       "at": "2027-01-02T12:11:26Z",
       "robot": "writer",
@@ -33141,6 +33140,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:13:03Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0036 (المرحلة publisher).",
+      "request_id": "NR-20270102-0036"
     }
   ],
   "usage": [
