@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:36:41Z",
+  "updated_at": "2027-01-02T09:37:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27303,51 +27303,57 @@
         },
         {
           "at": "2027-01-02T07:31:48Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T07:32:06Z",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 439 كلمة وأقل من الحد 450، فرجع للكاتب.",
           "robot": "writer",
-          "state": "dropped_insufficient_sources",
-          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 439 كلمة وأقل من الحد 450، فرجع للكاتب."
+          "state": "dropped_insufficient_sources"
         },
         {
           "at": "2027-01-02T09:14:29Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T09:14:52Z",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 141 كلمة وأقل من الحد 450، فرجع للكاتب.",
           "robot": "writer",
-          "state": "dropped_insufficient_sources",
-          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 141 كلمة وأقل من الحد 450، فرجع للكاتب."
+          "state": "dropped_insufficient_sources"
         },
         {
           "at": "2027-01-02T09:22:26Z",
+          "reason_ar": "رجع للطابور بأمر المشغّل ٢ يناير بعد نزول أرضية ٣٣٠: المقال ٤٣٩ كلمة، كان هيعدّي من غير أي تمديد.",
           "robot": "requeue",
-          "state": "queued",
-          "reason_ar": "رجع للطابور بأمر المشغّل ٢ يناير بعد نزول أرضية ٣٣٠: المقال ٤٣٩ كلمة، كان هيعدّي من غير أي تمديد."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T09:25:07Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T09:25:31Z",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب.",
           "robot": "writer",
-          "state": "dropped_insufficient_sources",
-          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب."
+          "state": "dropped_insufficient_sources"
         },
         {
           "at": "2027-01-02T09:32:58Z",
+          "reason_ar": "إعادة تانية بعد ما الأرضية ٣٣٠ نزلت: الجولة اللي قفلته كانت شغالة بكود ٤٥٠ القديم.",
           "robot": "requeue",
-          "state": "queued",
-          "reason_ar": "إعادة تانية بعد ما الأرضية ٣٣٠ نزلت: الجولة اللي قفلته كانت شغالة بكود ٤٥٠ القديم."
+          "state": "queued"
+        },
+        {
+          "at": "2027-01-02T09:37:46Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -27393,8 +27399,8 @@
         ],
         "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم"
       },
-      "updated_at": "2027-01-02T09:32:58Z",
-      "started_at": "2027-01-02T09:25:10Z",
+      "updated_at": "2027-01-02T09:37:46Z",
+      "started_at": "2027-01-02T09:37:46Z",
       "fact_sheet": {
         "block_hash": "2ab41fbd6a99fac6",
         "sheet": {
@@ -28742,6 +28748,102 @@
   ],
   "log": [
     {
+      "at": "2027-01-02T07:29:47Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
+      "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T07:29:48Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:29:58Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 202)",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:30:01Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:30:08Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 328 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:30:08Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0017 في 17 ثانية (كود 1).",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:30:13Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T07:30:16Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T07:31:45Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:31:54Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 202)",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:31:55Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (18 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:31:55Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:32:06Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:32:06Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 433 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
       "at": "2027-01-02T07:32:06Z",
       "robot": "writer",
       "status": "step_failed",
@@ -29934,95 +30036,11 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «عمان» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «embassy of the united states, riyadh» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «pakistan cricket saim ayub» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «travel warning» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «സൗദി അറേബ്യ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «bbc news» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ഇറാന്» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اسعار الذهب اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سعر الريال السعودي» رياضة عادية — مش خبر مهم."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «bbc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «قراءة الغاز» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «dubai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «المصرى اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-02T09:36:41Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0028: الرادار طلب الخبر «إعلام قبرصي: 3 صواريخ إيرانية أُطلقت باتجاه البلاد» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0028"
+      "at": "2027-01-02T09:37:46Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
     }
   ]
 }
