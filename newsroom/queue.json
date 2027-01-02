@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:38:43Z",
+  "updated_at": "2027-01-02T01:39:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24729,139 +24729,63 @@
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
       "updated_at": "2027-01-02T01:15:41Z"
+    },
+    {
+      "age_hours": 0.08,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "صراع",
+      "created_at": "2027-01-02T01:39:27Z",
+      "events": [
+        {
+          "at": "2027-01-02T01:39:27Z",
+          "reason_ar": "الرادار طلب الخبر «لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"» من 3 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-02T02:24:27Z",
+      "publication": null,
+      "request_id": "NR-20270102-0004",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 3,
+        "picked_at": "2027-01-02T01:39:27Z",
+        "primary_source": "سكاي نيوز عربية",
+        "primary_url": "https://www.skynewsarabia.com/middle-east/1915172-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%82%D8%B5%D9%81-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A8-%D8%A3%D9%85-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A8%D9%84",
+        "published_at": "2027-01-02T01:34:41Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "سكاي نيوز عربية",
+            "published_at": "2027-01-02T01:34:41Z",
+            "summary": "لأول مرة منذ بدء الصراع، استخدم الجيش الأميركي القنبلة التي يطلق عليها اسم \"أم القنابل\"، في قصف موقع إيراني، مع تجدد الضربات الأميركية الإسرائيلية، السبت.",
+            "url": "https://www.skynewsarabia.com/middle-east/1915172-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A-%D9%8A%D9%82%D8%B5%D9%81-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A8-%D8%A3%D9%85-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A8%D9%84"
+          },
+          {
+            "name": "CNN بالعربية",
+            "published_at": "2027-01-02T01:01:29Z",
+            "summary": "كشف مسؤول أمريكي، لشبكة CNN، أن قاذفات قنابل أمريكية من طراز (B-1) كانت تحمل شحنات ضخمة، من بينها ما يُعرف بـ \"أم القنابل\" استهدفت مواقع إيرانية، الجمعة، وذلك في إطار العمليات المشتركة الجارية مع إسرائيل.",
+            "url": "https://arabic.cnn.com/middle-east/article/2027/01/02/us-drops-mother-of-all-bombs-on-iran-for-the-first-time-in-the-conflict"
+          },
+          {
+            "name": "RT عربية",
+            "published_at": "2027-01-02T01:16:10Z",
+            "summary": "نقلت شبكة \"سي إن إن\" عن مسؤول أمريكي أن قاذفات أمريكية من طراز \"بي-1\" استخدمت ما يعرف بـ \"أم القنابل\" لاستهداف مواقع إيرانية.",
+            "url": "https://rtarabic.com/world/1870206-%D8%B3%D9%8A-%D8%A5%D9%86-%D8%A5%D9%86-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D8%AA-%D8%A3%D9%85-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A8%D9%84-%D8%B9%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9/"
+          }
+        ],
+        "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
+      },
+      "updated_at": "2027-01-02T01:39:27Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:09:18Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270101-0043 في 186 ثانية (كود 1).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T23:09:21Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T23:09:26Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0045 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T23:09:28Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0046 (المرحلة writer).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:34Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3905 حرف (النهاية 3905)",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:34Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (18 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:34Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:41Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:48Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0046 في 18 ثانية (كود 0).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:51Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0046 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:54Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0046 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:56Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0046 (المرحلة editor).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:09:58Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "9 كلمة مش في القاموس ولا في المصادر (مسموحة): مؤهلة، غالبا، تكسير، للمدان، جهتها، الاحداث",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:10:01Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270101-0046 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:10:03Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:10:06Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0046 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T23:10:08Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
-    {
-      "at": "2027-01-01T23:10:20Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
-    },
-    {
-      "at": "2027-01-01T23:10:20Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ايران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T23:10:20Z",
       "robot": "radar",
@@ -26021,6 +25945,121 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T01:39:15Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محسن رضائي"
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «اخبار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الذهب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «wizards vs spurs» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «الجزيرة مباشر» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «عاجل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الجزيرة نت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ايران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «leeds united f.c. vs everton f.c. standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-02T01:39:27Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270102-0004: الرادار طلب الخبر «لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"» من 3 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270102-0004"
     }
   ]
 }
