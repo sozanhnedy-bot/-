@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:36:00Z",
+  "updated_at": "2027-01-02T10:40:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29505,14 +29505,14 @@
     {
       "request_id": "NR-20270102-0030",
       "created_at": "2027-01-02T09:42:12Z",
-      "updated_at": "2027-01-02T10:36:00Z",
+      "updated_at": "2027-01-02T10:40:47Z",
       "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T10:34:54Z",
-      "last_error_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
+      "next_attempt_at": "2027-01-02T10:41:17Z",
+      "last_error_ar": "ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.",
       "topic": {
         "title": "عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة",
         "primary_url": "https://www.skynewsarabia.com/middle-east/1915225-%D8%B9%D9%88%D9%86-%D9%8A%D8%AD%D8%B0%D8%B1-%D8%AA%D9%88%D8%B1%D9%8A%D8%B7-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
@@ -29572,13 +29572,26 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T10:36:03Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T10:40:47Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل. (بوابة تنسيق «format»، محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T10:36:00Z",
+      "started_at": "2027-01-02T10:36:03Z",
       "extension_tried": true,
       "gates": {
-        "other": 1
+        "other": 1,
+        "format": 1
       },
       "rejection": {
         "robot": "writer",
@@ -29828,27 +29841,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:16:01Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0026: الرادار طلب الخبر «قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0026"
-    },
-    {
-      "at": "2027-01-02T09:24:41Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0024 (المرحلة writer).",
-      "request_id": "NR-20270102-0024"
-    },
-    {
-      "at": "2027-01-02T09:24:59Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0024"
-    },
     {
       "at": "2027-01-02T09:25:04Z",
       "robot": "writer",
@@ -31198,6 +31190,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0030 (المرحلة writer).",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T10:36:56Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T10:39:09Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "المقال مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T10:40:48Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0030 في 285 ثانية (كود 1).",
       "request_id": "NR-20270102-0030"
     }
   ]
