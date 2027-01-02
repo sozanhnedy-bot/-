@@ -25,13 +25,12 @@ on:
 permissions:
   contents: write
 
-# مجموعة الـconcurrency هي نفس مجموعة جولات newsroom (قرار ٢ يناير ٢٠٢٧):
-# كانت «newsroom-manual» لوحدها، فالإعادة كانت بتشتغل **في نفس وقت** جولة شغالة،
-# والجولة كانت بتحفظ نسخة قديمة من الطابور فوق الإعادة. النتيجة: الإعادة تطلع
-# خضرا وما تسيبش أثر (0017 و0025 اتعادوا ٣ مرات كده). نفس المجموعة = استنى
-# الجولة تخلص، وبعدها الإعادة تكتب على آخر نسخة.
+# مجموعة الـconcurrency بتاعتنا لوحدنا (قرار ٢ يناير ٢٠٢٧): لما حطيناها «newsroom»
+# جيت هَب بقى يلغي تشغيل الإعادة وهو مستني (run 16 و17 اتلغوا)، لأن أي جولة جديدة
+# بتاخد مكان المنتظر في نفس المجموعة. فالإعادة ترجع لمجموعتها، والانتظار بقى في
+# خطوة صريحة تحت: الإعادة تستنى أي جولة شغالة تخلص قبل ما تلمس الطابور.
 concurrency:
-  group: newsroom
+  group: newsroom-manual
   cancel-in-progress: false
 
 jobs:
@@ -62,6 +61,19 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+
+      - name: استنى أي جولة شغالة تخلص
+        # الجولة اللي شغالة بتحمل نسخة من الطابور في الذاكرة وبتحفظها في الآخر،
+        # فلو الإعادة كتبت في نص الجولة الجولة بتمسح الإعادة. بنستنى بدل ما نتخانق.
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 40); do
+            active=$(curl -s "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/newsroom.yml/runs?status=in_progress&per_page=1" | grep -c '"id"' || true)
+            if [ "$active" = "0" ]; then echo "مفيش جولة شغالة"; exit 0; fi
+            echo "فيه جولة شغالة — استنى ١٥ ثانية (محاولة $attempt)"
+            sleep 15
+          done
+          echo "::warning::لسه فيه جولة شغالة بعد ١٠ دقايق — هنحاول نكتب الطابور برضه"
 
       - name: رجّع البند للطابور
         run: |
