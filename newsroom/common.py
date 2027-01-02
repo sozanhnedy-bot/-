@@ -954,6 +954,11 @@ class Fatal(RobotError):
 
 ROBOT_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_ROBOT_TIMEOUT_SECONDS") or 1500)
 
+# رقم واحد لطول المقال في المشروع كله (قرار ٢ يناير ٢٠٢٧): الكاتب بيستهدف
+# ٤٥٠–٦٠٠، والمحرر بيقيس على ٤٥٠، والبوابة على ٤٥٠. الرقم هنا عشان الكاتب
+# والمحرر ياخدوه من مكان واحد من غير import دائري بينهم.
+ARTICLE_MIN_WORDS = 450
+
 # آخر ما كتبه الروبوت على stderr/stdout: بيتحط على البند لما يخرج بكود فشل بدون سبب.
 LAST_ROBOT_TAIL = ""
 

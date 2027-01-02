@@ -16,7 +16,8 @@ BLOGGER_STATE = common.ROOT / "data" / "blogger-api-state.json"
 # المرجع الحقيقي لكشف التكرار: آخر بوستات المدونة نفسها، مش ملف حالة مشترك.
 BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=20"
 MIN_IMAGE_BYTES = 30000
-MIN_WORDS = 450
+# أرضية واحدة في المشروع كله، ومن مكان واحد (٢ يناير ٢٠٢٧).
+MIN_WORDS = common.ARTICLE_MIN_WORDS
 MAX_WORDS = 1000
 
 
@@ -942,7 +943,8 @@ def check_length(article: dict, topic: dict | None = None) -> None:
     لفّ ٤ مرات واتقفل ٧ ساعات بسبب «other»). الرقم المسجّل وقت القبول هو المرجع.
     """
     words = int(article.get("word_count") or common.word_count(article.get("text") or ""))
-    floor = int(article.get("words_floor") or writer.min_article_words(topic))
+    # حتى لو المقال محفوظ بأرضية قديمة (٢٥٠/٢٠٠)، المحرر بيقيس على الأرضية الحالية.
+    floor = max(int(article.get("words_floor") or 0), writer.MIN_WORDS)
     if words < floor:
         raise common.Rejection(f"طول المقال {words} كلمة وأقل من الحد {floor}، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
