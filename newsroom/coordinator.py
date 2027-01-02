@@ -542,9 +542,12 @@ def run_pass(queue: dict, max_steps: int) -> dict:
         # وساب الحقل فاضي، فماكانش فيه طريقة نعرف إيه اللي حصل غير إننا نسأل.
         if (code != 0 and updated is not None
                 and not str(updated.get("last_error_ar") or "").strip()):
-            note = f"{robot} فشل بكود {code} بعد {took} ثانية"
-            if code == 124:
-                note += f" (اتقفل على حد الوقت {common.ROBOT_TIMEOUT_SECONDS // 60} دقيقة)"
+            if code == 124 and common.LAST_ROBOT_TIMEOUT:
+                note = common.timeout_reason(robot, request_id, common.LAST_ROBOT_TIMEOUT)
+            else:
+                note = f"{robot} فشل بكود {code} بعد {took} ثانية"
+                if code == 124:
+                    note += f" (اتقفل على حد الوقت {common.ROBOT_TIMEOUT_SECONDS // 60} دقيقة)"
             tail = common.robot_output_tail()
             if tail:
                 note += " — آخر ما كتبه: " + tail
