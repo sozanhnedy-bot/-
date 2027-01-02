@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:27:25Z",
+  "updated_at": "2027-01-02T12:28:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30162,7 +30162,7 @@
     {
       "request_id": "NR-20270102-0035",
       "created_at": "2027-01-02T10:35:30Z",
-      "updated_at": "2027-01-02T12:27:11Z",
+      "updated_at": "2027-01-02T12:28:26Z",
       "state": "queued",
       "stage": "writer",
       "attempts": {
@@ -30259,10 +30259,16 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T12:28:26Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:27:11Z",
+      "started_at": "2027-01-02T12:28:26Z",
       "gates": {
         "headings": 1,
         "other": 1
@@ -30935,6 +30941,13 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T10:25:04Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0028 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0028"
+    },
     {
       "at": "2027-01-02T10:25:20Z",
       "robot": "illustrator",
@@ -32249,17 +32262,10 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T12:27:18Z",
+      "at": "2027-01-02T12:28:26Z",
       "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0035"
-    },
-    {
-      "at": "2027-01-02T12:27:25Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 535 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0035 (المرحلة writer).",
       "request_id": "NR-20270102-0035"
     }
   ],
