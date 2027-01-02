@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:08Z",
+  "updated_at": "2027-01-02T02:02:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24916,15 +24916,28 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:02:10Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحالف الصادق",
+        "generated_at": "2027-01-02T02:02:10Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0003",
-      "stage": "illustrator",
-      "state": "running",
+      "stage": "editor",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24949,8 +24962,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T02:02:08Z",
-      "started_at": "2027-01-02T02:02:08Z",
+      "updated_at": "2027-01-02T02:02:10Z",
+      "started_at": "2027-01-02T02:02:10Z",
       "fact_sheet": {
         "block_hash": "561afe98f9f99fa4",
         "sheet": {
@@ -25003,7 +25016,8 @@
             }
           ]
         }
-      }
+      },
+      "rejection": null
     },
     {
       "age_hours": 0.08,
@@ -25109,12 +25123,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26387,6 +26395,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0003 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:12Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0003 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0003"
     }
   ]
