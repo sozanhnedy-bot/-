@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:15:48Z",
+  "updated_at": "2027-01-02T03:26:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24243,6 +24243,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "غلاف توضيحي لمدينة مشهد (assets/news-images/NR-20270101-0048.jpg) اتربط بالبند، والبند رجع للنشر."
+        },
+        {
+          "at": "2027-01-02T03:26:39Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": {
@@ -24264,8 +24270,8 @@
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T03:15:22Z",
-      "state": "queued",
+      "started_at": "2027-01-02T03:26:39Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24290,7 +24296,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T03:15:23Z",
+      "updated_at": "2027-01-02T03:26:39Z",
       "written_by": "agent",
       "cover_rounds": 0,
       "gates": {
@@ -25901,13 +25907,6 @@
     {
       "at": "2027-01-02T01:53:31Z",
       "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "16 كلمة مش في القاموس ولا في المصادر (مسموحة): متسارعا، مقذوفات، عواصم، الموم، قادتها، وواست",
-      "request_id": "NR-20270102-0002"
-    },
-    {
-      "at": "2027-01-02T01:53:31Z",
-      "robot": "editor",
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0002 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0002"
@@ -27161,6 +27160,13 @@
       "robot": "agent",
       "status": "reopen",
       "reason_ar": "0048: غلاف توضيحي لمدينة مشهد من كومونز، ورجوع للنشر."
+    },
+    {
+      "at": "2027-01-02T03:26:39Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
