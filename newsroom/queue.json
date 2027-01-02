@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:37:47Z",
+  "updated_at": "2027-01-02T01:37:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24060,7 +24060,9 @@
         "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
         "word_count": 273
       },
-      "attempts": {},
+      "attempts": {
+        "publisher": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
       "events": [
@@ -24129,16 +24131,22 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T01:37:51Z",
+          "robot": "publisher",
+          "state": "queued",
+          "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T01:32:20Z",
+      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
+      "next_attempt_at": "2027-01-02T01:38:21Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T01:37:47Z",
-      "state": "running",
+      "started_at": "2027-01-02T01:37:51Z",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24163,8 +24171,17 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T01:37:47Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-02T01:37:51Z",
+      "written_by": "agent",
+      "cover_rounds": 1,
+      "gates": {
+        "other": 2
+      },
+      "rejection": {
+        "robot": "publisher",
+        "signature": "publisher خرج بكود # بدون ما يسجل حالته فاتحسبت محاوله فاشله",
+        "count": 1
+      }
     },
     {
       "age_hours": 0.06,
@@ -24659,13 +24676,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:49:18Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270101-0045 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-01T22:49:21Z",
       "robot": "publisher",
@@ -25947,6 +25957,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T01:37:51Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
     }
   ]
