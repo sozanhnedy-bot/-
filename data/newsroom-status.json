@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:03:05Z",
+  "generated_at": "2027-01-02T14:05:21Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 5,
+    "queued": 6,
     "running": 0,
     "blocked": 4,
     "done": 75,
@@ -230,17 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0025",
-      "state": "done",
-      "stage": "done",
-      "title": "دياز كانيل: كوبا لن تخضع لإمبراطورية… ودعوة لحوار مع واشنطن بلا شروط مسبقة",
-      "trend": null,
-      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_01.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0026",
       "state": "done",
@@ -1390,13 +1379,13 @@
     {
       "request_id": "NR-20270102-0044",
       "state": "queued",
-      "stage": "writer",
-      "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني",
+      "stage": "illustrator",
+      "title": "تقارير متطابقة عن مقتل المرشد الإيراني مجتبى خامنئي بضربات مشتركة وغياب رسمي للتعليق",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 19%) بعد 3 جولات تصحيح: «أفادت وكالة فارس الإيرانية بسماع دوي 3 انفجارات في مدينة مشهد خلال الساعات الأول». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0045",
@@ -1437,6 +1426,24 @@
       "stage": "writer",
       "title": "إسرائيل توقف صادرات الغاز إلى مصر",
       "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0049",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الفيصلي ضد الرياض",
+      "trend": {
+        "title": "الفيصلي ضد الرياض",
+        "rank": 1,
+        "source": "google_trends_eg",
+        "geo": "EG",
+        "traffic": "200+",
+        "appeared_at": "2027-01-02T13:40:00Z"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
