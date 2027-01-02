@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:50:14Z",
+  "updated_at": "2027-01-02T12:00:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30365,13 +30365,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T10:03:52Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0020 في 23 ثانية (كود 1).",
-      "request_id": "NR-20270102-0020"
-    },
-    {
       "at": "2027-01-02T10:03:54Z",
       "robot": "writer",
       "status": "step_start",
@@ -31705,6 +31698,12 @@
       "status": "too_short",
       "reason_ar": "المقال 474 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
       "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T12:00:23Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
     }
   ]
 }
