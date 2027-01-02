@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:40Z",
+  "updated_at": "2027-01-02T03:39:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26005,6 +26005,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:39:41Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 17 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": {
@@ -26015,12 +26021,12 @@
         "alt": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة",
         "generated_at": "2027-01-02T03:39:22Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
+      "next_attempt_at": "2027-01-02T03:56:41Z",
       "publication": null,
       "request_id": "NR-20270102-0009",
       "stage": "publisher",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26045,8 +26051,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:40Z",
-      "started_at": "2027-01-02T03:39:40Z",
+      "updated_at": "2027-01-02T03:39:41Z",
+      "started_at": "2027-01-02T03:39:41Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
