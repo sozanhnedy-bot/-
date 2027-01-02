@@ -1,0 +1,241 @@
+name: Local cover from Commons
+
+# قرار المالك (٢ يناير ٢٠٢٧): أي صورة بتربط على سيرفر برّه بتتحط عندنا في الريبو،
+# ومفيش كارت نص بيتنشر كغلاف. الوركفلو ده بينزّل صورة كومونز، يجهّزها بمقاس الكارت
+# (1200×675) بختم القص الآلي، يرفعها في assets/news-images/، يستنى الموقع يبنيها،
+# وبعدين يستبدل <figure> البوست بالصورة المحلية. صورة واحدة، بوست واحد.
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Blogger post id"
+        required: true
+        type: string
+      request_id:
+        description: "Newsroom request id (NR-...)، لو البوست ليه بند في الطابور"
+        required: false
+        type: string
+      commons_url:
+        description: "رابط الصورة على ويكيميديا كومنز (upload.wikimedia.org)"
+        required: true
+        type: string
+      asset_path:
+        description: "مسار الملف عندنا، مثال assets/news-images/NR-20270101-0043.jpg"
+        required: true
+        type: string
+      caption:
+        description: "سطر الكابشن بالعربي (فيه الكريديت والرخصة)"
+        required: true
+        type: string
+      alt:
+        description: "Alt text"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: local-cover
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: "1"
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+      POST_ID: ${{ inputs.post_id }}
+      REQUEST_ID: ${{ inputs.request_id }}
+      SRC_URL: ${{ inputs.commons_url }}
+      ASSET: ${{ inputs.asset_path }}
+      CAPTION: ${{ inputs.caption }}
+      ALT: ${{ inputs.alt }}
+      SITE_BASE: https://sozanhnedy-bot.github.io/-
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: نزّل الصورة وجهّزها عندنا
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          mkdir -p "$(dirname "$ASSET")"
+          curl -fsSL -A "newsroom-cover/1.0 (newsroom bot)" "$SRC_URL" -o /tmp/raw.jpg
+          python3 scripts/prepare_commons_cover.py --input /tmp/raw.jpg --output "$ASSET"
+          python3 - <<'PYCHK'
+          import os
+          from pathlib import Path
+          from PIL import Image
+          p = Path(os.environ["ASSET"])
+          raw = p.read_bytes()
+          if not raw.startswith(b"\xff\xd8"):
+              raise SystemExit("::error::الملف مش JPEG صالح: " + str(p))
+          im = Image.open(p)
+          if im.size != (1200, 675):
+              raise SystemExit("::error::المقاس غلط: " + str(im.size))
+          software = str(im.getexif().get(0x0131, ""))
+          if "WorldNewsIllustration/1.0" not in software:
+              raise SystemExit("::error::الختم مش موجود: " + software)
+          print("جاهزة: %s بايت — %s" % (len(raw), im.size))
+          PYCHK
+
+      - name: ارفع الصورة
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$ASSET"
+          if git diff --cached --quiet; then echo "الصورة موجودة بنفس المحتوى"; exit 0; fi
+          git commit -m "site: cover asset $ASSET"
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo "اترفعت (محاولة $a)"; exit 0; fi
+            sleep $((a * 5))
+          done
+          echo "::error::فشل رفع الصورة"
+          exit 1
+
+      - name: استنى الموقع يعرض الصورة
+        run: |
+          set -euo pipefail
+          LOCAL_URL="$SITE_BASE/$ASSET"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -A "newsroom-cover/1.0" "$LOCAL_URL?cb=$(date +%s)")
+            if [ "$code" = "200" ]; then echo "الصورة متاحة: $LOCAL_URL"; exit 0; fi
+            echo "لسه ($code) — محاولة $i"
+            sleep 20
+          done
+          echo "::error::الصورة مش متاحة على الموقع بعد 10 دقايق"
+          exit 1
+
+      - name: استبدل الغلاف في البوست
+        run: |
+          python - <<'PYCODE'
+          import json, os, re, urllib.parse, urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          PID = (os.environ.get("POST_ID") or "").strip()
+          ASSET = (os.environ.get("ASSET") or "").strip()
+          CAP = (os.environ.get("CAPTION") or "").strip()
+          ALT = (os.environ.get("ALT") or "").strip() or "صورة الخبر"
+          BASE = (os.environ.get("SITE_BASE") or "").rstrip("/")
+          LOCAL_URL = BASE + "/" + ASSET
+
+          c = {k: (os.environ.get(k) or "").strip() for k in
+               ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN", "BLOGGER_BLOG_ID")}
+          missing = [k for k, v in c.items() if not v]
+          if missing:
+              raise SystemExit("missing blogger keys: " + ", ".join(missing))
+
+          body = urllib.parse.urlencode({
+              "client_id": c["BLOGGER_CLIENT_ID"], "client_secret": c["BLOGGER_CLIENT_SECRET"],
+              "refresh_token": c["BLOGGER_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+          req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST",
+                                       headers={"Content-Type": "application/x-www-form-urlencoded"})
+          token = json.loads(urllib.request.urlopen(req, timeout=30).read().decode())["access_token"]
+          ROOT = "https://www.googleapis.com/blogger/v3/blogs/%s/posts/" % c["BLOGGER_BLOG_ID"]
+
+          def api(method="GET", payload=None):
+              data = json.dumps(payload).encode() if payload is not None else None
+              r = urllib.request.Request(ROOT + PID, data=data, method=method,
+                                         headers={"Authorization": "Bearer " + token,
+                                                  "Content-Type": "application/json"})
+              return json.loads(urllib.request.urlopen(r, timeout=60).read().decode())
+
+          stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+          BACKUPS = Path("_stage/backups"); BACKUPS.mkdir(parents=True, exist_ok=True)
+
+          post = api()
+          before = post.get("content") or ""
+          url0 = post.get("url")
+          bpath = BACKUPS / ("localcover-%s-%s.html" % (PID, stamp))
+          bpath.write_text(before, encoding="utf-8")
+
+          FIGURE = ('<figure dir="rtl" style="margin:0 0 1.2em">'
+                    '<img src="' + LOCAL_URL + '" alt="' + ALT + '" style="width:100%;height:auto;border-radius:10px" />'
+                    '<figcaption dir="rtl" style="font-size:.85em;color:#555">' + CAP + '</figcaption></figure>')
+
+          had_figure = "<figure" in before
+          body_only = re.sub(r"(?s)<figure.*?</figure>", "", before).strip()
+          pos = body_only.find("<p")
+          if pos < 0:
+              pos = 0
+          new_body = body_only[:pos] + FIGURE + body_only[pos:]
+
+          api("PATCH", {"content": new_body})
+          after = api().get("content") or ""
+          after_body = re.sub(r"(?s)<figure.*?</figure>", "", after).strip()
+
+          checks = {
+              "figure_present": FIGURE in after,
+              "body_unchanged": after_body == body_only,
+              "caption_once": after.count(CAP) == 1,
+              "local_url_only": "upload.wikimedia.org" not in after,
+              "url_unchanged": api().get("url") == url0,
+          }
+          row = {"post_id": PID, "url": url0, "had_figure": had_figure, "action": "patched",
+                 "local_url": LOCAL_URL, "checks": checks, "backup": str(bpath),
+                 "before_bytes": len(before.encode()), "after_bytes": len(after.encode())}
+
+          # اقفل الباك-فيل في الطابور لو البوست عنده بند.
+          RID = (os.environ.get("REQUEST_ID") or "").strip()
+          queue_path = Path("newsroom/queue.json")
+          row["queue"] = "skipped"
+          if RID and queue_path.is_file():
+              queue = json.loads(queue_path.read_text(encoding="utf-8"))
+              for entry in queue.get("items") or []:
+                  if str(entry.get("request_id") or "") != RID:
+                      continue
+                  image = dict(entry.get("image") or {})
+                  image.update({"path": ASSET, "url": LOCAL_URL, "rights": "commons",
+                                "caption": CAP, "credit": CAP, "alt": ALT})
+                  entry["image"] = image
+                  backfill = dict(entry.get("cover_backfill") or {})
+                  backfill.update({"status": "done",
+                                   "done_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                   "done_image_url": LOCAL_URL,
+                                   "attempts": int(backfill.get("attempts") or 0) + 1,
+                                   "closed_by": "local-cover"})
+                  entry["cover_backfill"] = backfill
+                  row["queue"] = "updated:" + RID
+                  break
+              if str(row["queue"]).startswith("updated:"):
+                  queue_path.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
+                                        encoding="utf-8")
+
+          print(json.dumps(row, ensure_ascii=False, indent=2))
+          rep = Path("_stage/localcover-report.json")
+          rep.write_text(json.dumps({"at": stamp, "result": row}, ensure_ascii=False, indent=2) + "\n",
+                         encoding="utf-8")
+          if not all(checks.values()):
+              print("::error::cover checks failed: " + json.dumps(checks, ensure_ascii=False))
+              raise SystemExit(1)
+          PYCODE
+
+      - name: ادفع التقرير
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A _stage/backups || true
+          git add -f _stage/localcover-report.json || true
+          git add newsroom/queue.json || true
+          if git diff --cached --quiet; then echo "nothing to push"; exit 0; fi
+          git commit -m "site: local cover report" || true
+          for a in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo "pushed on attempt $a"; exit 0; fi
+            sleep $((a * 5))
+          done
+          echo "::error::push failed"
+          exit 1
