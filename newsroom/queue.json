@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:47Z",
+  "updated_at": "2027-01-02T03:51:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25829,7 +25829,9 @@
         "title": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
         "word_count": 205
       },
-      "attempts": {},
+      "attempts": {
+        "editor": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-02T02:40:33Z",
       "events": [
@@ -25868,6 +25870,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:51:15Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
         }
       ],
       "image": {
@@ -25878,12 +25886,12 @@
         "alt": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
         "generated_at": "2027-01-02T03:30:20Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
+      "next_attempt_at": "2027-01-02T03:51:45Z",
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25908,15 +25916,15 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:30:26Z",
+      "updated_at": "2027-01-02T03:51:15Z",
       "started_at": "2027-01-02T03:30:25Z",
       "rejection": {
-        "robot": "writer",
-        "signature": "طول المقال # كلمه واقل من # فرجع للكاتب",
+        "robot": "editor",
+        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
         "count": 1
       },
       "gates": {
-        "other": 1
+        "other": 2
       }
     },
     {
