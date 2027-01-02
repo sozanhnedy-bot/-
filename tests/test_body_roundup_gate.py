@@ -50,6 +50,24 @@ class BodyRoundupGateTest(unittest.TestCase):
         assert publisher.body_is_roundup(art(html)) is False
 
 
+    def test_five_countries_without_transition_cues_pass(self):
+        """0048: إيران وإسرائيل والعراق وأميركا وبريطانيا — خبر واحد، صفر علامات انتقال."""
+        html = ("<p>نقلت «إندبندنت عربية» عن «إرنا» سماع دوي انفجارات في مشهد الإيرانية.</p>"
+                "<p>ولم تؤكد إيران ولا الولايات المتحدة ولا إسرائيل أي معلومة عن القصف، "
+                "فيما قالت بريطانيا إنها تتابع الوضع، وأعلنت العراق إغلاق مجالها الجوي.</p>")
+        self.assertFalse(publisher.body_is_roundup(art(html)))
+
+    def test_one_cue_and_three_countries_is_a_roundup(self):
+        html = ("<p>دوت صفارات الإنذار في إسرائيل بعد إطلاق صاروخ من إيران.</p>"
+                "<p>وفي شأن منفصل، أعلنت سوريا إغلاق معبرها الحدودي مع العراق.</p>")
+        self.assertTrue(publisher.body_is_roundup(art(html)))
+
+    def test_two_cues_are_a_roundup_even_without_countries(self):
+        html = ("<p>أعلنت الشركة نتائجها الفصلية.</p>"
+                "<p>وفي سياق متصل، ارتفع سعر السهم في بورصة لندن.</p>"
+                "<p>في غضون ذلك، قال المحللون إن التوقعات إيجابية.</p>")
+        self.assertTrue(publisher.body_is_roundup(art(html)))
+
     def test_empty_body_is_not_a_roundup(self):
         assert publisher.body_is_roundup(art("")) is False
         assert publisher.body_is_roundup({}) is False
