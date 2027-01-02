@@ -29,17 +29,26 @@ class IntroBriefTests(unittest.TestCase):
         self.assertNotIn("من الزاوية اللي تهم القارئ", brief)
         self.assertNotIn("٣ إلى ٤ جمل", brief)
 
-    def test_the_plan_has_four_sections_with_the_required_headings(self):
+    def test_the_plan_has_three_sections_with_the_required_headings(self):
+        # قرار ٢ يناير ٢٠٢٧: «ليه يهمك» اتشال. بريفه كان بيطلب قسم «من غير أي معلومة
+        # جديدة»، وبوابة الكثافة بترفض أي فقرة «من غير معلومة جديدة» — يعني القسم ده
+        # كان بيضمن الرفض. نفس سبب شيل «قراءة غرفة الأخبار» في ٣٠ ديسمبر.
         headings = [heading for heading, _ in writer.SECTION_PLAN]
-        self.assertEqual(len(writer.SECTION_PLAN), 4)
+        self.assertEqual(len(writer.SECTION_PLAN), 3)
+        self.assertNotIn("ليه يهمك", headings)
         for required in writer.REQUIRED_HEADINGS:
             self.assertIn(required, headings)
+
+    def test_no_section_asks_for_text_without_information(self):
+        # التناقض اللي وقّع البنود: قسم مطلوب منه صريح إنه بلا معلومة، وبوابة بترفض
+        # الفقرة اللي بلا معلومة. مفيش بريف يقول «من غير معلومة» تاني.
+        for heading, brief in writer.SECTION_PLAN:
+            self.assertNotIn("من غير أي معلومة", brief)
 
     def test_the_other_briefs_still_carry_their_own_job(self):
         briefs = {heading: brief for heading, brief in writer.SECTION_PLAN}
         self.assertIn("الأرقام والأسماء والتفاصيل", briefs["الحقائق"])
         self.assertIn("السياق", briefs["الخلفية"])
-        self.assertIn("من غير أي معلومة جديدة", briefs["ليه يهمك"])
 
 
 if __name__ == "__main__":
