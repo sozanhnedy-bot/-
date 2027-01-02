@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:29:04Z",
+  "generated_at": "2027-01-02T02:46:38Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -60,15 +60,15 @@
   "waiting": [
     {
       "request_id": "NR-20270101-0048",
-      "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2027-01-02T08:18:54Z"
+      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-02T02:58:35Z"
     }
   ],
   "waiting_count": 1,
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
+    "queued": 4,
     "running": 0,
     "blocked": 1,
     "done": 72,
@@ -77,24 +77,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0002",
-      "state": "done",
-      "stage": "done",
-      "title": "الأهلي المصري ينفي مفاوضات التعاقد مع البرازيلي جوان بيزيرا",
-      "trend": {
-        "title": "بيزيرا",
-        "rank": 6,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-29T21:20:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_481.html",
-      "image_ours": false,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261230-0003",
       "state": "dropped_insufficient_sources",
@@ -1405,7 +1387,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في publisher، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0049",
@@ -1507,6 +1489,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "ما الذي نعرفه حتى الآن عن الهجوم الأمريكي الإسرائيلي على إيران؟",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0008",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
