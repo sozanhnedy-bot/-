@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:01:41Z",
+  "updated_at": "2027-01-02T02:01:45Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24872,6 +24872,12 @@
           "reason_ar": "الرادار طلب الخبر «إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:01:45Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -24880,7 +24886,7 @@
       "publication": null,
       "request_id": "NR-20270102-0003",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24905,7 +24911,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T01:15:41Z"
+      "updated_at": "2027-01-02T02:01:45Z",
+      "started_at": "2027-01-02T02:01:45Z"
     },
     {
       "age_hours": 0.08,
@@ -25011,12 +25018,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ايران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26286,6 +26287,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270102-0005: الرادار طلب الخبر «تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270102-0005"
+    },
+    {
+      "at": "2027-01-02T02:01:45Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0003 (المرحلة writer).",
+      "request_id": "NR-20270102-0003"
     }
   ]
 }
