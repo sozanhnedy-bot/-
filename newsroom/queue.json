@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:58:35Z",
+  "updated_at": "2027-01-02T02:58:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24191,7 +24191,7 @@
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T02:58:35Z",
+      "started_at": "2027-01-02T02:58:38Z",
       "state": "running",
       "topic": {
         "category": "arab",
@@ -24217,15 +24217,15 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T02:58:35Z",
+      "updated_at": "2027-01-02T02:58:38Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
-        "other": 4
+        "other": 5
       },
       "rejection": {
-        "robot": "publisher",
-        "signature": "publisher خرج بكود # بدون ما يسجل حالته فاتحسبت محاوله فاشله",
+        "robot": "illustrator",
+        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
         "count": 1
       }
     },
@@ -25772,18 +25772,6 @@
       "at": "2027-01-02T01:39:27Z",
       "robot": "radar",
       "status": "no_event",
-      "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
-      "status": "no_event",
       "reason_ar": "ترند «wizards vs spurs» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
     {
@@ -27037,6 +27025,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T02:58:38Z",
+      "robot": "publisher",
+      "status": "agent_thin_sources",
+      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T02:58:38Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
     }
   ]
