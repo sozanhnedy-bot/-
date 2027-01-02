@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:29:01Z",
+  "updated_at": "2027-01-02T02:31:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24165,16 +24165,28 @@
           "robot": "operator",
           "state": "queued",
           "reason_ar": "فتح يدوي بعد ما قاعدة «٥ بلدان لوحده = دمج» اتشالت: البند مش دمج، والناشر حكم على نسخة فيها ٠ علامات انتقال و٥ بلدان."
+        },
+        {
+          "at": "2027-01-02T02:31:35Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:31:35Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
+      "next_attempt_at": "2027-01-02T02:58:35Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T02:18:51Z",
-      "state": "queued",
+      "started_at": "2027-01-02T02:31:35Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24199,7 +24211,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T02:30:04Z",
+      "updated_at": "2027-01-02T02:31:35Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -25504,13 +25516,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T01:03:06Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270102-0001 (المرحلة publisher).",
-      "request_id": "NR-20270102-0001"
-    },
-    {
       "at": "2027-01-02T01:03:09Z",
       "robot": "publisher",
       "status": "step_end",
@@ -26772,6 +26777,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 45 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-02T02:31:34Z",
+      "robot": "publisher",
+      "status": "agent_thin_sources",
+      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
