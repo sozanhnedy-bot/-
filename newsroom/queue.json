@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:04:12Z",
+  "updated_at": "2027-01-02T04:04:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26369,12 +26369,6 @@
     {
       "at": "2027-01-02T02:40:33Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محسن رضائي"
-    },
-    {
-      "at": "2027-01-02T02:40:33Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «اخبار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -27629,6 +27623,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
+      "request_id": "NR-20270102-0010"
+    },
+    {
+      "at": "2027-01-02T04:04:15Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0010 في 25 ثانية (كود 0).",
       "request_id": "NR-20270102-0010"
     }
   ]
