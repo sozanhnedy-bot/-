@@ -108,10 +108,9 @@ class JsonSalvageTests(unittest.TestCase):
             markdown_article(),
             COVERED_REPLY,
         ])
-        # ٧ مش ٥: المقال بعد الاستخراج بيطلع ٣٦٤ كلمة، فبوابة الكثافة (تحت ٤٠٠) بقت
-        # بتتنفذ — قبل شيل «ليه يهمك» كان المقال بيعدّي ٤٠٠ فالبوابة ما كانتش بتشتغل.
-        # +١: نداء فحص «العنوان بيغطي المتن».
-        self.assertEqual(len(script.prompts), 8)
+        # ٦: ورقة حقائق + مقال + إعادة مقال + فحص تكرار (وإعادته) + فحص العنوان/المتن.
+        # بوابة الكثافة ما اشتغلتش: المقال ٣٦٤ كلمة والفحص بقى تحت ٣٦٠ (قرار الحصة).
+        self.assertEqual(len(script.prompts), 6)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الشغلانة ما وقفتش")
         for heading in writer.REQUIRED_HEADINGS:
             self.assertIn(heading, item["article"]["html"])
