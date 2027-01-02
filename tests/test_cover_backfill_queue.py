@@ -46,6 +46,15 @@ class PendingIdsTest(unittest.TestCase):
                            entry("333", status="done")]}
         self.assertEqual(cover_backfill.pending_ids(queue), ["111", "222"])
 
+    def test_flagged_items_come_before_legacy_posts(self):
+        """بند الناشر الجديد مايتزاحمش مع بوستات قديمة على نفس الدفعة."""
+        legacy = {"request_id": "NR-OLD", "state": common.STATE_DONE,
+                  "stage": common.STAGE_DONE, "events": [],
+                  "publication": {"id": "old-1", "url": "https://blog.example/old-1",
+                                  "image_url": "", "published_at": "2026-12-26T00:00:00Z"}}
+        queue = {"items": [legacy, entry("842", queued_at="2027-01-02T00:19:55Z")]}
+        self.assertEqual(cover_backfill.pending_ids(queue, limit=1), ["842"])
+
     def test_limit_is_respected(self):
         queue = {"items": [entry("111", queued_at="2027-01-02T00:00:00Z"),
                            entry("222", queued_at="2027-01-02T00:10:00Z")]}
