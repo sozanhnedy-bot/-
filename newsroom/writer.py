@@ -55,6 +55,7 @@ def label_conflict(title: str, label: str) -> bool:
 # قرار ٢ يناير ٢٠٢٧: رقم واحد لكل الطريق. الكاتب بيستهدف ٤٥٠–٦٠٠ من الأول،
 # والمحرر بيقيس على ٤٥٠، والبوابة على ٤٥٠. قبل كده الكاتب كان بياخد ٢٥٠ والمحرر
 # بيقيس على ٢٥٠ والبوابة الحقيقية ٤٥٠ — فكل مقال كان بيتكتب مرتين (0008 نموذج).
+DENSITY_CHECK_UNDER = 400
 MIN_WORDS = common.ARTICLE_MIN_WORDS
 MAX_WORDS = 1000
 # الخبر الرفيع حدّه ٤٠٠ كلمة: قرار ٣٠ ديسمبر. البند اللي مصادره أقل من ٣ بيتضخّم بكلام
@@ -688,6 +689,56 @@ def shares_six_words(first: str, second: str) -> bool:
              for index in range(len(left) - SIX_WORD_OVERLAP + 1)}
     return any(tuple(right[index:index + SIX_WORD_OVERLAP]) in grams
                for index in range(len(right) - SIX_WORD_OVERLAP + 1))
+
+
+DENSITY_PROMPT = """المقال ده قصير ({words} كلمة)، فكل فقرة فيه لازم تحمل معلومة.
+
+اقرأ الفقرات تحت، وحدّد اللي **مفيهاش معلومة جديدة**: كلام عام، تمهيد، إعادة صياغة
+للفقرة اللي قبلها، أو سطر بلا اسم ولا رقم ولا تفصيل.
+
+رجّع JSON: {{"empty": [{{"n": رقم الفقرة, "why": "سبب مختصر"}}]}}
+ولو كل فقرة فيها معلومة، رجّع {{"empty": []}}.
+
+الفقرات:
+{sections}
+"""
+
+
+def thin_paragraphs(client, model: str, html: str, queue: dict, item: dict,
+                    words: int) -> list[dict]:
+    """فقرات بلا معلومة في مقال قصير — نداء واحد.
+
+    قرار ٢ يناير ٢٠٢٧: نزّلنا الأرضية لـ٣٣٠، والشرط اللي بيحمي الجودة إن المقال القصير
+    يبقى **كثيف مش مخفف**. الطول لوحده مش مقياس: ٣٣٠ كلمة كل فقرة فيها معلومة أحسن من
+    ٤٥٠ فيها فقرتين حشو، و«المحتوى ضعيف القيمة» هو اللي بيرفضه أدسنس مش عدد الكلمات.
+    """
+    if words >= DENSITY_CHECK_UNDER:
+        return []
+    paragraphs = [block for block in re.findall(r"(?s)<p[^>]*>(.*?)</p>", html)
+                  if common.strip_tags(block).strip()]
+    if len(paragraphs) < 2:
+        return []
+    listing = "\n\n".join(f"[{index}] {common.strip_tags(text).strip()[:600]}"
+                           for index, text in enumerate(paragraphs, start=1))
+    try:
+        reply = call_model_json(client, model,
+                                DENSITY_PROMPT.format(words=words, sections=listing),
+                                temperature=0.1, max_tokens=500, queue=queue, item=item,
+                                label="كثافة الفقرات")
+    except Exception as exc:  # noqa: BLE001 - الفحص مساعد: فشله ما يمنعش النشر
+        print(f"[writer] فحص الكثافة ما اشتغلش ({type(exc).__name__})", flush=True)
+        return []
+    empty = []
+    for entry in (reply or {}).get("empty") or []:
+        if not isinstance(entry, dict):
+            continue
+        try:
+            number = int(entry.get("n"))
+        except (TypeError, ValueError):
+            continue
+        if 1 <= number <= len(paragraphs):
+            empty.append({"n": number, "why": str(entry.get("why") or "").strip()[:120]})
+    return empty
 
 
 def repeated_sections(client, model: str, html: str, queue: dict,
@@ -1734,6 +1785,10 @@ def handler(queue: dict, item: dict | None) -> None:
     if article is None or article["word_count"] < required:
         before = article["word_count"] if article else common.word_count(
             common.strip_tags(str(payload.get("html") or "")) or str(payload.get("text") or ""))
+        # رقم القصير بيتسجل على البند عشان apply_failure تفرّق بين بند ناقص شوية
+        # (٣٠٠–الأرضية) وبند قصير فعلاً: الأول يتعلّم short ويفضل في الطابور.
+        item["short_words"] = int(before or 0)
+        item["short_floor"] = int(required or 0)
         common.log_run(queue, "writer", "too_short",
                        f"المقال {before} كلمة والمطلوب {required} — رجع للكاتب بعد محاولة التمديد.",
                        item["request_id"])
@@ -1754,6 +1809,16 @@ def handler(queue: dict, item: dict | None) -> None:
         reason = (f"أقسام بتقول نفس الحكاية مرتين: {detail} — البند رجع للكاتب يكتب كل "
                   "قسم بمعلومة جديدة مش بإعادة صياغة.")
         common.log_run(queue, "writer", "repeated_sections", reason, item["request_id"])
+        common.save_queue(queue)
+        raise common.Rejection(reason, target_stage=common.STAGE_WRITER)
+    empty_paragraphs = thin_paragraphs(client, model, article["html"], queue, item,
+                                       article["word_count"])
+    if empty_paragraphs:
+        detail = "، ".join(f"فقرة {entry['n']}" + (f" ({entry['why']})" if entry["why"] else "")
+                           for entry in empty_paragraphs[:4])
+        reason = ("مقال قصير وفيه فقرات بلا معلومة: " + detail
+                  + " — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر.")
+        common.log_run(queue, "writer", "thin_paragraphs", reason, item["request_id"])
         common.save_queue(queue)
         raise common.Rejection(reason, target_stage=common.STAGE_WRITER)
     check_padding(article["title"], article["text"])
