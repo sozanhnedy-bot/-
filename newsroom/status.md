@@ -4,7 +4,7 @@
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-02T03:58:56Z
+آخر تحديث: 2027-01-02T04:00:10Z
 
 queued: 2 · running: 1 · blocked: 0 · done: 74 · failed: 1 · dropped_insufficient_sources: 48 · needs_review: 0
 اترمى لنقص مصادر: 48
@@ -31,7 +31,7 @@ queued: 2 · running: 1 · blocked: 0 · done: 74 · failed: 1 · dropped_insuff
 | NR-20270101-0045 | done | done | — | إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر ت | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html | — | غلاف البوست 8428571079983050176 اتحط بعد النشر. |
 | NR-20270101-0046 | done | done | — | إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أم | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html | — | اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog |
 | NR-20270101-0047 | dropped_not_important | done | عبد الفتاح السيسي (#8) | عبد الفتاح السيسي | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
-| NR-20270101-0048 | blocked | publisher | — | إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html | مقبولة | البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post |
+| NR-20270101-0048 | done | done | — | إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html | مقبولة | بدأ publisher التنفيذ. |
 | NR-20270101-0049 | dropped_not_important | done | — | وكالة فارس: ترقب بدء الهجمات المضادة الإيرانية خلال دقائق | — | — | مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي ند |
 | NR-20270101-0050 | closed_quality_gate | done | انفصال ملك زاهر وشريف الليثي (#4) | انفصال ملك زاهر وشريف الليثي | — | — | أُغلق بعد محاولتين على بوابة «length»: المقال 236 كلمة وأقل من الحد 25 |
 | NR-20270102-0001 | done | done | — | تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران | https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html | — | اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog |
