@@ -23,7 +23,7 @@ class LengthFloorTest(unittest.TestCase):
         with self.assertRaises(common.Rejection) as caught:
             editor.check_length({"word_count": 205, "text": TEXT, "words_floor": 200},
                                 {"source_words": 5000})
-        self.assertIn("450", str(caught.exception))
+        self.assertIn("330", str(caught.exception))
 
     def test_without_a_recorded_floor_the_editor_still_gates(self):
         with self.assertRaises(common.Rejection) as caught:
