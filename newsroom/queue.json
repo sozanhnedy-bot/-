@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:50:42Z",
+  "updated_at": "2027-01-02T02:52:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25562,6 +25562,12 @@
           "reason_ar": "الرادار طلب الخبر «وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\"» من 3 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:52:06Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -25570,7 +25576,7 @@
       "publication": null,
       "request_id": "NR-20270102-0006",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25601,7 +25607,8 @@
         ],
         "title": "وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\""
       },
-      "updated_at": "2027-01-02T02:05:54Z"
+      "updated_at": "2027-01-02T02:52:06Z",
+      "started_at": "2027-01-02T02:52:06Z"
     },
     {
       "age_hours": 3.94,
@@ -25701,12 +25708,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:15:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T01:15:41Z",
       "robot": "radar",
@@ -26974,6 +26975,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:52:06Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0006 (المرحلة writer).",
+      "request_id": "NR-20270102-0006"
     }
   ]
 }
