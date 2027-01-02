@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:51Z",
+  "updated_at": "2027-01-02T10:27:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29748,12 +29748,6 @@
       "at": "2027-01-02T09:16:01Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «സൗദി അറേബ്യ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T09:16:01Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «ഇറാന്» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
     },
     {
@@ -31108,6 +31102,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T10:27:13Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
