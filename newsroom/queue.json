@@ -23097,6 +23097,12 @@
           "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T00:25:53Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "البوست كان منشور على المدونة بالفعل: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html — اتسجّل done بدون نشر تاني."
         }
       ],
       "fact_sheet": {
@@ -23193,14 +23199,25 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:49:34Z",
-      "publication": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "5670499143761464463",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-02T01:49:43+02:00",
+        "image_url": "",
+        "image_verified": false,
+        "found_on_blog": true,
+        "age_hours": 7.52
+      },
       "rejection": null,
       "request_id": "NR-20270101-0044",
-      "stage": "publisher",
+      "stage": "done",
       "started_at": "2027-01-02T00:20:34Z",
-      "state": "blocked",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -23231,7 +23248,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-02T00:20:34Z",
+      "updated_at": "2027-01-02T00:25:53Z",
       "written_by": "agent"
     },
     {
@@ -24241,12 +24258,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:43:04Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين ام القرى» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T22:43:04Z",
       "robot": "radar",
@@ -25535,6 +25546,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T00:25:53Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "NR-20270101-0044 كان منشور بالفعل على المدونة، اتسجّل done.",
+      "request_id": "NR-20270101-0044"
     }
   ]
 }
