@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:58:12Z",
+  "generated_at": "2027-01-02T02:58:40Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -57,20 +57,14 @@
       "judged_text": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ],
-  "waiting": [
-    {
-      "request_id": "NR-20270101-0048",
-      "reason_ar": "مستني الفاصل بين البوستات (27 دقيقة)",
-      "next_attempt_at": "2027-01-02T02:58:35Z"
-    }
-  ],
-  "waiting_count": 1,
+  "waiting": [],
+  "waiting_count": 0,
   "stuck_count": 0,
   "looping": [],
   "counts": {
     "queued": 3,
-    "running": 0,
-    "blocked": 1,
+    "running": 1,
+    "blocked": 0,
     "done": 72,
     "failed": 1,
     "dropped_insufficient_sources": 47,
@@ -1362,7 +1356,7 @@
     },
     {
       "request_id": "NR-20270101-0048",
-      "state": "blocked",
+      "state": "running",
       "stage": "publisher",
       "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
       "trend": null,
