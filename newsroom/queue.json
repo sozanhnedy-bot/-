@@ -29111,13 +29111,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T08:14:55Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0020 في 16 ثانية (كود 1).",
-      "request_id": "NR-20270102-0020"
-    },
-    {
       "at": "2027-01-02T08:15:00Z",
       "robot": "coordinator",
       "status": "restart",
@@ -30437,6 +30430,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T09:49:54Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
