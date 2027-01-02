@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:39:59Z",
+  "updated_at": "2027-01-02T12:40:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 12,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 38,
+      "www.alquds.co.uk": 39,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -30616,14 +30616,14 @@
     {
       "request_id": "NR-20270102-0038",
       "created_at": "2027-01-02T11:21:58Z",
-      "updated_at": "2027-01-02T12:39:59Z",
-      "state": "running",
+      "updated_at": "2027-01-02T12:40:29Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T12:37:13Z",
-      "last_error_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئي.)، فقرة 8 (كلام عام وتلخيص للسياق العام دون إضافة تفاصيل جديدة لم تذكر في الفقرات السابقة.)، فقرة 9 (تكرار للمعلومات المتعلقة بالترقب والمدة الزمنية التي ذكرت سابقاً في الفقرة السادسة.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر.",
+      "next_attempt_at": "2027-01-02T12:42:29Z",
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
       "topic": {
         "title": "وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي",
         "primary_url": "https://www.skynewsarabia.com/world/1915256-%D9%88%D8%B3%D8%A7%D8%A6%D9%84-%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D9%85%D9%82%D8%AA%D9%84-%D9%85%D8%AC%D8%AA%D8%A8%D9%89-%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A",
@@ -30677,10 +30677,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:40:29Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:39:59Z",
+      "started_at": "2027-01-02T12:40:02Z",
       "fact_sheet": {
         "block_hash": "17318575a3092194",
         "sheet": {
@@ -30732,7 +30738,13 @@
         }
       },
       "gates": {
-        "density": 1
+        "density": 1,
+        "other": 1
+      },
+      "rejection": {
+        "robot": "writer",
+        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i",
+        "count": 1
       }
     },
     {
@@ -31029,34 +31041,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:59:34Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0030"
-    },
-    {
-      "at": "2027-01-02T11:00:34Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "المقال مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0030"
-    },
-    {
-      "at": "2027-01-02T11:00:34Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0030 في 101 ثانية (كود 1).",
-      "request_id": "NR-20270102-0030"
-    },
-    {
-      "at": "2027-01-02T11:00:39Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0031 (المرحلة writer).",
-      "request_id": "NR-20270102-0031"
-    },
     {
       "at": "2027-01-02T11:00:46Z",
       "robot": "writer",
@@ -32344,6 +32328,34 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0038 (المرحلة writer).",
       "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:40:06Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 369)",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:40:07Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:40:07Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:40:29Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0038 في 27 ثانية (كود 1).",
+      "request_id": "NR-20270102-0038"
     }
   ],
   "usage": [
@@ -32726,6 +32738,16 @@
       "json_mode": true,
       "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0035"
+    },
+    {
+      "at": "2027-01-02T12:40:29Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error:InternalServerError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0038"
     }
   ]
 }
