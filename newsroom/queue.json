@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:50:29Z",
+  "updated_at": "2027-01-02T09:01:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27869,27 +27869,27 @@
         },
         {
           "at": "2027-01-02T07:58:14Z",
+          "reason_ar": "agent-written; ready at publisher stage.",
           "robot": "agent",
-          "state": "queued",
-          "reason_ar": "agent-written; ready at publisher stage."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T08:07:02Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T08:07:04Z",
+          "reason_ar": "بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير). (متوقّف: إعادة بعد 30 دقيقة)",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير). (متوقّف: إعادة بعد 30 دقيقة)"
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T08:37:11Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T08:37:44Z",
@@ -27905,21 +27905,27 @@
         },
         {
           "at": "2027-01-02T08:39:04Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T08:39:06Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T08:39:10Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T09:01:57Z",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)",
+          "robot": "coordinator",
+          "state": "queued"
         }
       ],
       "image": {
@@ -27930,12 +27936,12 @@
         "alt": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران",
         "generated_at": "2027-01-02T08:39:06Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
+      "next_attempt_at": "2027-01-02T09:04:57Z",
       "publication": null,
       "request_id": "NR-20270102-0021",
       "stage": "editor",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27966,7 +27972,7 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:39:12Z",
+      "updated_at": "2027-01-02T09:01:57Z",
       "written_by": "agent",
       "started_at": "2027-01-02T08:39:12Z",
       "cover_rounds": 1,
@@ -27978,7 +27984,8 @@
         "robot": "writer",
         "signature": "جمله قريبه اوي من نص الشرق الاوسط تشابه # وكانت الولايات المتحده واسراييل قد شنتا غارات فج",
         "count": 1
-      }
+      },
+      "cut_count": 1
     },
     {
       "age_hours": 0.82,
