@@ -1,5 +1,13 @@
-[coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة
-[main cbcfc4c] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 2 insertions(+), 2 deletions(-)
-From https://github.com/sozanhnedy-bot/-
- * branch            main       -> FETCH_HEAD
+[main a2c6f6b] newsroom: بدء writer على NR-20270102-0035
+ 1 file changed, 17 insertions(+), 11 deletions(-)
+Unstaged changes after reset:
+M	data/blogger-api-state.json
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/sources/NR-20270102-0035.json
+[main 12dd441] newsroom: بدء writer على NR-20270102-0035
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   ac24d24..12dd441  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0035
+[coordinator] writer → NR-20270102-0035
