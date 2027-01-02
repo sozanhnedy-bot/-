@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:00:48Z",
+  "updated_at": "2027-01-02T11:00:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29976,13 +29976,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:38:20Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20270102-0025"
-    },
-    {
       "at": "2027-01-02T09:38:24Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -31342,6 +31335,12 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0031 في 6 ثانية (كود 0).",
       "request_id": "NR-20270102-0031"
+    },
+    {
+      "at": "2027-01-02T11:00:52Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
