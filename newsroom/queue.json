@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:42:54Z",
+  "updated_at": "2027-01-02T09:42:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28575,8 +28575,8 @@
     {
       "request_id": "NR-20270102-0025",
       "created_at": "2027-01-02T08:50:29Z",
-      "updated_at": "2027-01-02T09:40:39Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T09:42:56Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -28648,10 +28648,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T09:42:56Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T09:40:25Z",
+      "started_at": "2027-01-02T09:42:56Z",
       "fact_sheet": {
         "block_hash": "6d72381d3bf460e1",
         "sheet": {
@@ -29005,12 +29011,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:33:33Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
     {
       "at": "2027-01-02T07:33:34Z",
       "robot": "radar",
@@ -30313,6 +30313,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0017 في 32 ثانية (كود 1).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:42:56Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
+      "request_id": "NR-20270102-0025"
     }
   ]
 }
