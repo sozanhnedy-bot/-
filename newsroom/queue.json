@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:26:54Z",
+  "updated_at": "2027-01-02T12:27:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30162,7 +30162,7 @@
     {
       "request_id": "NR-20270102-0035",
       "created_at": "2027-01-02T10:35:30Z",
-      "updated_at": "2027-01-02T12:24:50Z",
+      "updated_at": "2027-01-02T12:27:11Z",
       "state": "queued",
       "stage": "writer",
       "attempts": {
@@ -30253,10 +30253,16 @@
           "reason_ar": "المقال مافيهوش الأقسام الإلزامية: «اللي بعده» — الهيكل لازم يكون: الحقائق · الخلفية · اللي بعده. (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T12:27:11Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:24:36Z",
+      "started_at": "2027-01-02T12:27:11Z",
       "gates": {
         "headings": 1,
         "other": 1
@@ -30929,20 +30935,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:25:02Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270102-0028 في 30 ثانية (كود 0).",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T10:25:04Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0028 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0028"
-    },
     {
       "at": "2027-01-02T10:25:20Z",
       "robot": "illustrator",
@@ -32255,6 +32247,20 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:27:18Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0035"
+    },
+    {
+      "at": "2027-01-02T12:27:25Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 535 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0035"
     }
   ],
   "usage": [
@@ -32484,6 +32490,26 @@
       "status": "ok",
       "prompt_tokens": 5979,
       "completion_tokens": 2727,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0035"
+    },
+    {
+      "at": "2027-01-02T12:27:18Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 3605,
+      "completion_tokens": 1164,
+      "json_mode": true,
+      "label": "ورقة الحقائق",
+      "request_id": "NR-20270102-0035"
+    },
+    {
+      "at": "2027-01-02T12:27:25Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 5998,
+      "completion_tokens": 2765,
       "json_mode": true,
       "label": "المقال",
       "request_id": "NR-20270102-0035"
