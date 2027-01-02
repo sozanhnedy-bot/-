@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:26:39Z",
+  "updated_at": "2027-01-02T03:29:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24249,6 +24249,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:29:51Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور."
+        },
+        {
+          "at": "2027-01-02T03:29:51Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور. (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
       "image": {
@@ -24259,19 +24271,40 @@
         "credit": "تصوير Sonia Sevilla عبر ويكيميديا كومنز — CC0 (ملكية عامة)",
         "alt": "جسر وطرق مضاءة في مدينة مشهد ليلًا",
         "generated_at": "2027-01-02T03:21:34Z",
-        "bytes": 225559,
+        "bytes": 220357,
         "gate": {
           "ok": true,
-          "reason_ar": "صورة كومونز بترخيص CC0 معتمدة من المشغّل"
-        }
+          "reason_ar": "الصورة كانت خام من غير ختم قص، فالبوابة قصّتها وختمتها وحفظتها قبل النشر.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2027-01-02T03:26:42Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
+          "script": "scripts/media_gate2.py",
+          "normalized": true
+        },
+        "normalized_at": "2027-01-02T03:26:42Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
-      "publication": null,
+      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور.",
+      "next_attempt_at": "2027-01-02T03:59:51Z",
+      "publication": {
+        "id": "6813752045681065084",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html",
+        "labels": [
+          "إيران"
+        ],
+        "published_at": "2027-01-02T05:26:43+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
+        "image_verified": false,
+        "age_hours": 5.12
+      },
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T03:26:39Z",
-      "state": "running",
+      "started_at": "2027-01-02T03:26:41Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24296,13 +24329,21 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T03:26:39Z",
+      "updated_at": "2027-01-02T03:29:51Z",
       "written_by": "agent",
       "cover_rounds": 0,
       "gates": {
         "other": 7
       },
-      "rejection": null
+      "rejection": null,
+      "blog_check": {
+        "checked_at": "2027-01-02T03:26:43Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.28,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "age_hours": 0.06,
@@ -25905,19 +25946,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T01:53:31Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270102-0002 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0002"
-    },
-    {
-      "at": "2027-01-02T01:53:35Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2027-01-02T01:53:39Z",
       "robot": "coordinator",
       "status": "success",
@@ -27166,6 +27194,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T03:26:41Z",
+      "robot": "publisher",
+      "status": "agent_thin_sources",
+      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T03:29:51Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 189 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
     }
   ]
