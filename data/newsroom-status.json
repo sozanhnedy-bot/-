@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:38:39Z",
+  "generated_at": "2027-01-02T09:40:41Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 5,
+    "queued": 6,
     "running": 0,
     "blocked": 1,
     "done": 74,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0005",
-      "state": "done",
-      "stage": "done",
-      "title": "الحكومة تمد مهلة التصالح في مخالفات البناء والبرلمان يحيل تعديلات جديدة للجان المختصة",
-      "trend": {
-        "appeared_at": "2026-12-31T12:10:00Z",
-        "geo": "EG",
-        "rank": 3,
-        "source": "google_trends_eg",
-        "title": "قانون التصالح",
-        "traffic": "200+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_524.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0006",
       "state": "dropped_insufficient_sources",
@@ -1403,7 +1385,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
+      "last_error_ar": "المقال مافيهوش الأقسام الإلزامية: «الحقائق» — الهيكل لازم يكون: الحقائق · الخلفية · ليه يهمك · اللي بعده."
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1505,7 +1487,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب."
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
     },
     {
       "request_id": "NR-20270102-0026",
@@ -1534,6 +1516,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "إعلام قبرصي: 3 صواريخ إيرانية أُطلقت باتجاه البلاد",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0029",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إسرائيل تؤكد استهداف مجتبى خامنئي وتنتظر نتائج العملية",
       "trend": null,
       "url": null,
       "image_ours": false,
