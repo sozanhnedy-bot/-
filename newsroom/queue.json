@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:29:43Z",
+  "updated_at": "2027-01-02T04:45:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25900,6 +25900,12 @@
           "robot": "operator",
           "state": "queued",
           "reason_ar": "البند واقف على عدّاد بوابة other من غير رفض محتوى — التشغيل كان بيتقطع. صفّرنا العدّاد ورجّعناه للمحرر بقرار علاء (٢ يناير)."
+        },
+        {
+          "at": "2027-01-02T04:45:25Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -25915,7 +25921,7 @@
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25940,8 +25946,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T04:36:00Z",
-      "started_at": "2027-01-02T03:53:24Z",
+      "updated_at": "2027-01-02T04:45:25Z",
+      "started_at": "2027-01-02T04:45:25Z",
       "rejection": {
         "robot": "editor",
         "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
@@ -26430,12 +26436,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:50:42Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-02T02:50:46Z",
       "robot": "coordinator",
@@ -27685,6 +27685,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T04:45:25Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
+      "request_id": "NR-20270102-0008"
     }
   ]
 }
