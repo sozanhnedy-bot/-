@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:00:36Z",
+  "updated_at": "2027-01-02T11:00:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29663,8 +29663,8 @@
     {
       "request_id": "NR-20270102-0031",
       "created_at": "2027-01-02T10:07:09Z",
-      "updated_at": "2027-01-02T10:07:09Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T11:00:39Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": "2027-01-02T10:52:09Z",
@@ -29704,9 +29704,16 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب الخبر «تعليق جميع العمليات في موانئ قطر للطاقة» من 2 مصادر (مسار الخلاصات)."
+        },
+        {
+          "at": "2027-01-02T11:00:39Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "agent_first": true
+      "agent_first": true,
+      "started_at": "2027-01-02T11:00:39Z"
     },
     {
       "request_id": "NR-20270102-0032",
@@ -29962,13 +29969,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:37:59Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0017"
-    },
     {
       "at": "2027-01-02T09:38:12Z",
       "robot": "writer",
@@ -31329,6 +31329,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0030 في 101 ثانية (كود 1).",
       "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T11:00:39Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0031 (المرحلة writer).",
+      "request_id": "NR-20270102-0031"
     }
   ]
 }
