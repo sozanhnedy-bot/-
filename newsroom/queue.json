@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:24:40Z",
+  "updated_at": "2027-01-02T11:24:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30253,13 +30253,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:46:49Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)",
-      "request_id": "NR-20270102-0017"
-    },
-    {
       "at": "2027-01-02T09:46:53Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -31603,6 +31596,12 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270102-0028 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T11:24:44Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
