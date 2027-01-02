@@ -1758,9 +1758,40 @@ def _json_mode_rejected(exc: BaseException) -> bool:
     return any(marker in text for marker in JSON_MODE_MARKERS)
 
 
+# سجل استخدام الموديل (قرار ٢ يناير ٢٠٢٧): من غير أرقام من عندنا، أي كلام عن
+# «الحصة خلصت» بيبقى تخمين. كل نداء بيتسجل بموديله وتوكنزه ونتيجته في الطابور.
+USAGE_LIMIT = 400
+# موديلات بديلة عند 429: الحصص منفصلة لكل موديل، فبلوك البند على أول 429 بيوقف
+# الغرفة كلها. الافتراضي flash بعد flash-lite، ويتغيّر بـAI_MODEL_FALLBACKS.
+MODEL_FALLBACKS = [name.strip() for name in
+                   (os.environ.get("AI_MODEL_FALLBACKS") or "gemini-3.5-flash").split(",")
+                   if name.strip()]
+# الموديل اللي نجح بعد 429 بيتحفظ لكل موديل أصلي، فالنداءات الجاية تروح عليه مباشرة.
+_MODEL_PREFERENCE: dict[str, str] = {}
+
+
+def record_usage(queue: dict | None, request_id: str | None, model: str, status: str, *,
+                 prompt_tokens: int = 0, completion_tokens: int = 0, label: str = "",
+                 json_mode: bool = False) -> None:
+    """سطر استخدام لكل نداء: الموديل، التوكنز، النتيجة، والبند."""
+    if queue is None:
+        return
+    rows = queue.setdefault("usage", [])
+    rows.append({"at": iso(), "model": model, "status": status,
+                 "prompt_tokens": int(prompt_tokens or 0),
+                 "completion_tokens": int(completion_tokens or 0),
+                 "json_mode": bool(json_mode), "label": label,
+                 "request_id": request_id})
+    if len(rows) > USAGE_LIMIT:
+        del rows[: len(rows) - USAGE_LIMIT]
+
+
 def ai_text(client, model: str, system: str, prompt: str, *, temperature: float = 0.4,
-            max_tokens: int = 4096, json_object: bool = False) -> str:
+            max_tokens: int = 4096, json_object: bool = False, queue: dict | None = None,
+            request_id: str | None = None, label: str = "") -> str:
     global _JSON_MODE_SUPPORTED
+    requested = model
+    model = _MODEL_PREFERENCE.get(model, model)
     attempt = 0
     while True:
         attempt += 1
@@ -1786,15 +1817,37 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
                       flush=True)
                 continue
             if is_rate_limit(exc):
+                record_usage(queue, request_id, model, "rate_limit", label=label,
+                             json_mode=bool(extra))
+                fallback = next((name for name in MODEL_FALLBACKS
+                                 if name not in (model, requested)), "")
+                if fallback:
+                    print(f"[common] {model} ردّ 429 — بنجرب {fallback} بدل ما نبلوك البند",
+                          flush=True)
+                    if queue is not None:
+                        log_run(queue, "ai", "model_fallback",
+                                f"{model} خلصت حصته (429) — جرّبنا {fallback} على نفس النداء.",
+                                request_id)
+                    model = fallback
+                    continue
                 raise RateLimit(f"حصة الموديل خلصت ({type(exc).__name__}): {str(exc)[:160]}")
             if attempt < TRANSIENT_ATTEMPTS and is_transient(exc):
                 print(f"[common] عطل مؤقت في الموديل ({type(exc).__name__}) — "
                       f"إعادة بعد {TRANSIENT_DELAY_SECONDS} ثانية", flush=True)
                 time.sleep(TRANSIENT_DELAY_SECONDS)
                 continue
+            record_usage(queue, request_id, model, f"error:{type(exc).__name__}", label=label,
+                         json_mode=bool(extra))
             raise
     choices = getattr(response, "choices", None) or []
     message = getattr(choices[0], "message", None) if choices else None
+    usage = getattr(response, "usage", None)
+    record_usage(queue, request_id, model, "ok",
+                 prompt_tokens=getattr(usage, "prompt_tokens", 0) or 0,
+                 completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
+                 label=label, json_mode=bool(extra))
+    if model != requested:
+        _MODEL_PREFERENCE[requested] = model
     return str(getattr(message, "content", "") or "")
 
 
