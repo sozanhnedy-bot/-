@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:03:04Z",
+  "updated_at": "2027-01-02T12:06:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30275,8 +30275,8 @@
     {
       "request_id": "NR-20270102-0038",
       "created_at": "2027-01-02T11:21:58Z",
-      "updated_at": "2027-01-02T11:21:58Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T12:06:58Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": "2027-01-02T12:06:58Z",
@@ -30316,9 +30316,16 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب الخبر «وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي» من 2 مصادر (مسار الخلاصات)."
+        },
+        {
+          "at": "2027-01-02T12:06:58Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "agent_first": true
+      "agent_first": true,
+      "started_at": "2027-01-02T12:06:58Z"
     },
     {
       "age_hours": 0.49,
@@ -30376,13 +30383,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:04:09Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0018 في 13 ثانية (كود 1).",
-      "request_id": "NR-20270102-0018"
-    },
     {
       "at": "2027-01-02T10:04:11Z",
       "robot": "writer",
@@ -31712,6 +31712,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:06:58Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0038 (المرحلة writer).",
+      "request_id": "NR-20270102-0038"
     }
   ],
   "usage": [
