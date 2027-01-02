@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:40:20Z",
+  "updated_at": "2027-01-02T09:40:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28570,8 +28570,8 @@
     {
       "request_id": "NR-20270102-0025",
       "created_at": "2027-01-02T08:50:29Z",
-      "updated_at": "2027-01-02T09:38:36Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T09:40:22Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -28631,10 +28631,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T09:40:22Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T09:38:17Z",
+      "started_at": "2027-01-02T09:40:22Z",
       "fact_sheet": {
         "block_hash": "6d72381d3bf460e1",
         "sheet": {
@@ -28940,12 +28946,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:33:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «rinku singh» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-02T07:33:33Z",
       "robot": "radar",
@@ -30237,6 +30237,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0017 في 19 ثانية (كود 1).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:40:22Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
+      "request_id": "NR-20270102-0025"
     }
   ]
 }
