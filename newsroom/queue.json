@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:19:51Z",
+  "updated_at": "2027-01-02T00:19:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23406,6 +23406,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T00:19:54Z",
+          "robot": "publisher",
+          "state": "queued",
+          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز."
+        },
+        {
+          "at": "2027-01-02T00:19:55Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html"
         }
       ],
       "fact_sheet": {
@@ -23484,7 +23496,7 @@
       "gates": {
         "similarity": 1
       },
-      "handoff_at": "2027-01-01T22:49:16Z",
+      "handoff_at": null,
       "image": {
         "alt": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية",
         "generated_at": "2027-01-01T22:48:40Z",
@@ -23493,14 +23505,25 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:19:51Z",
-      "publication": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "8428571079983050176",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-02T02:19:55+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 8.5
+      },
       "rejection": null,
       "request_id": "NR-20270101-0045",
-      "stage": "publisher",
-      "started_at": "2027-01-02T00:19:51Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-02T00:19:53Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23525,8 +23548,23 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-02T00:19:51Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-02T00:19:55Z",
+      "written_by": "agent",
+      "blog_check": {
+        "checked_at": "2027-01-02T00:19:54Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.42,
+        "matched": false,
+        "matched_url": null
+      },
+      "cover_backfill": {
+        "status": "pending",
+        "post_id": "8428571079983050176",
+        "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html",
+        "queued_at": "2027-01-02T00:19:55Z",
+        "attempts": 0
+      }
     },
     {
       "age_hours": 1.62,
@@ -24155,24 +24193,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «leeds vs everton» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:42:56Z",
       "robot": "radar",
@@ -25438,6 +25458,27 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-02T00:19:54Z",
+      "robot": "publisher",
+      "status": "cover_skipped",
+      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-02T00:19:55Z",
+      "robot": "publisher",
+      "status": "cover_backfill_queued",
+      "reason_ar": "البوست نزل بلا غلاف — NR-20270101-0045 دخل طابور الباك-فيل.",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-02T00:19:55Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0045 على البلوجر.",
       "request_id": "NR-20270101-0045"
     }
   ]
