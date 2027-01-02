@@ -1688,12 +1688,25 @@ def handler(queue: dict, item: dict | None) -> None:
         print(f"[writer] محاولة المتصفح: {detail}", flush=True)
     if thin or tried:
         common.save_queue(queue)
+    # المصدر اللي نصه أقل من SOURCE_MIN_USABLE_CHARS اتشال من البلوك، فلازم يتشال من
+    # العد كمان (قرار ٢ يناير ٢٠٢٧): كان بيتحسب «مقروء»، فسطر الرفض يقول «اتلقى ٢
+    # مصدر مقروء» وهو واحد، وبوابة المصدر الرسمي الواحد تتقفل بمصدر فاضي على دومين تاني.
+    dropped = [info for info in infos
+               if (info.get("final") or 0) < SOURCE_MIN_USABLE_CHARS]
+    if dropped:
+        hosts = sorted({host_of(str(info.get("url") or "")) for info in dropped})
+        common.log_run(queue, "writer", "sources_dropped",
+                       f"شيلنا {len(dropped)} مصدر نصه أقل من {SOURCE_MIN_USABLE_CHARS} حرف "
+                       f"({('، '.join(hosts) or 'مفيش')}) — مش مصادر ومش محسوبة مقروءة.",
+                       item["request_id"])
+        common.save_queue(queue)
     source_words = len(block.split())
     # الأرضية بتعرف مادة الخبر: أقل من ٩٠٠ كلمة مادة = خبر رفيع، وأرضيته ٢٠٠
     # مش ٢٥٠ (قرار ٣١ ديسمبر).
     topic = {**topic, "source_words": source_words}
     single_source = bool((item.get("topic") or {}).get("single_source"))
-    readable = [info for info in infos if (info.get("final") or 0) > 0]
+    readable = [info for info in infos
+                if (info.get("final") or 0) >= SOURCE_MIN_USABLE_CHARS]
     readable_hosts = sorted({host_of(str(info.get("url") or "")) for info in readable})
     official_single = (
         len(readable_hosts) == 1
@@ -1844,7 +1857,10 @@ def handler(queue: dict, item: dict | None) -> None:
             sources = list(sources) + [extra]
             topic = {**topic, "sources": list(topic.get("sources") or []) + [extra]}
             item["topic"] = topic
-            block, urls = build_sources_block(sources, str(item.get("request_id") or ""))
+            # الدالة بترجّع ٣ قيم؛ فكّها لقيمتين كان بيرمي ValueError وقت
+            # مسار «مصدر إضافي قبل الرمي» — يعني المحاولة اللي المفروض تنقذ البند
+            # كانت بتوقع الشغلانة بدل ما تعيد الطلب.
+            block, _thin, _infos = build_sources_block(sources, str(item.get("request_id") or ""))
             common.log_run(queue, "writer", "extra_source",
                            f"مصدر إضافي قبل الرمي: {extra['name']} — {extra['url']}",
                            item["request_id"])
