@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:58:33Z",
+  "updated_at": "2027-01-02T12:59:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30821,8 +30821,8 @@
     {
       "request_id": "NR-20270102-0037",
       "created_at": "2027-01-02T11:01:52Z",
-      "updated_at": "2027-01-02T12:58:27Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T12:59:49Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -30904,10 +30904,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 28%) بعد 3 جولات تصحيح: «تأثرت نحو 46 منشأة جوية تجارية في الإقليم بقرارات التعليق والإغلاق الشامل، وذلك ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T12:59:49Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:57:14Z",
+      "started_at": "2027-01-02T12:59:49Z",
       "fact_sheet": {
         "block_hash": "a9fc45a6cf0d0bc2",
         "sheet": {
@@ -31450,13 +31456,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T11:36:27Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270102-0028 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0028"
-    },
     {
       "at": "2027-01-02T11:36:31Z",
       "robot": "coordinator",
@@ -32772,6 +32771,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:59:49Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0037 (المرحلة writer).",
+      "request_id": "NR-20270102-0037"
     }
   ],
   "usage": [
