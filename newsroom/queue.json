@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:25:56Z",
+  "updated_at": "2027-01-02T13:30:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26639,6 +26639,12 @@
           "reason_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعتداءات»). المقال رجع للكاتب للتصحيح. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "writer",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T13:30:44Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": {
@@ -26654,7 +26660,7 @@
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "writer",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26679,8 +26685,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T07:30:44Z",
-      "started_at": "2027-01-02T07:30:44Z",
+      "updated_at": "2027-01-02T13:30:44Z",
+      "started_at": "2027-01-02T13:30:44Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -32048,13 +32054,6 @@
     {
       "at": "2027-01-02T12:33:09Z",
       "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (17 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0035"
-    },
-    {
-      "at": "2027-01-02T12:33:09Z",
-      "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 17 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270102-0035"
@@ -33365,6 +33364,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:30:44Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0012 (المرحلة writer).",
+      "request_id": "NR-20270102-0012"
     }
   ],
   "usage": [
