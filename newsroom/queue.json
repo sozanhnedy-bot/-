@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:07:14Z",
+  "updated_at": "2027-01-02T04:08:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25836,7 +25836,7 @@
         "word_count": 205
       },
       "attempts": {
-        "editor": 1
+        "editor": 2
       },
       "category": "صراع",
       "created_at": "2027-01-02T02:40:33Z",
@@ -25888,6 +25888,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T04:08:24Z",
+          "robot": "editor",
+          "state": "blocked",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في editor، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "image": {
@@ -25898,12 +25904,12 @@
         "alt": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
         "generated_at": "2027-01-02T03:30:20Z"
       },
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2027-01-02T03:51:45Z",
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في editor، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2027-01-02T10:08:24Z",
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25928,15 +25934,15 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:53:24Z",
+      "updated_at": "2027-01-02T04:08:24Z",
       "started_at": "2027-01-02T03:53:24Z",
       "rejection": {
-        "robot": "writer",
-        "signature": "طول المقال # كلمه واقل من # فرجع للكاتب",
+        "robot": "editor",
+        "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
         "count": 1
       },
       "gates": {
-        "other": 3
+        "other": 4
       }
     },
     {
