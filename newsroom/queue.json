@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:27Z",
+  "updated_at": "2027-01-02T10:25:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29445,18 +29445,24 @@
         },
         {
           "at": "2027-01-02T10:25:27Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T10:25:39Z",
+          "reason_ar": "مصادر غير كافية للكتابة: النص غير كافٍ لتغطية الحد الأدنى من الطول المطلوب بأسلوب خبري متكامل. — الخبر اترمى، ومفيش كتابة من ملخص.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-02T10:24:59Z",
+      "last_error_ar": "مصادر غير كافية للكتابة: النص غير كافٍ لتغطية الحد الأدنى من الطول المطلوب بأسلوب خبري متكامل. — الخبر اترمى، ومفيش كتابة من ملخص.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0029",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -29481,7 +29487,7 @@
         ],
         "title": "إسرائيل تؤكد استهداف مجتبى خامنئي وتنتظر نتائج العملية"
       },
-      "updated_at": "2027-01-02T10:25:27Z",
+      "updated_at": "2027-01-02T10:25:39Z",
       "started_at": "2027-01-02T10:25:27Z"
     },
     {
