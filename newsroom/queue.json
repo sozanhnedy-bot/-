@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:03:47Z",
+  "updated_at": "2027-01-02T04:04:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 5,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 22,
+      "www.alquds.co.uk": 23,
       "www.youm7.com": 1
     },
     "idle_chain": 0
@@ -26209,24 +26209,30 @@
         },
         {
           "at": "2027-01-02T04:02:04Z",
+          "reason_ar": "المقال 198 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 198 كلمة وأقل من الحد 200، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T04:03:47Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T04:04:12Z",
+          "reason_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تحتوي على معلومات كافية لكتابة تقرير خبري بالكلمات المطلوبة. — الخبر اترمى، ومفيش كتابة من ملخص.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 198 كلمة وأقل من الحد 200، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T04:02:34Z",
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة لا تحتوي على معلومات كافية لكتابة تقرير خبري بالكلمات المطلوبة. — الخبر اترمى، ومفيش كتابة من ملخص.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0010",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26251,7 +26257,7 @@
         ],
         "title": "قطر تعلن التصدي لهجمات جوية معادية"
       },
-      "updated_at": "2027-01-02T04:03:47Z",
+      "updated_at": "2027-01-02T04:04:12Z",
       "started_at": "2027-01-02T04:03:47Z",
       "gates": {
         "length": 1
@@ -26360,12 +26366,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:40:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «سعر الدهب» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-02T02:40:33Z",
       "robot": "radar",
@@ -27622,6 +27622,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0010 (المرحلة writer).",
+      "request_id": "NR-20270102-0010"
+    },
+    {
+      "at": "2027-01-02T04:03:54Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
       "request_id": "NR-20270102-0010"
     }
   ]
