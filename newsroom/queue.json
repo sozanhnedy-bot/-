@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:27:49Z",
+  "updated_at": "2027-01-02T02:27:54Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25159,15 +25159,28 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:27:52Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "استخدام أم القنابل لأول مرة ضد إيران وسط تحركات سياسية مكثفة",
+        "generated_at": "2027-01-02T02:27:52Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0004",
-      "stage": "illustrator",
-      "state": "running",
+      "stage": "editor",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25198,8 +25211,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:27:49Z",
-      "started_at": "2027-01-02T02:27:49Z",
+      "updated_at": "2027-01-02T02:27:52Z",
+      "started_at": "2027-01-02T02:27:52Z",
       "fact_sheet": {
         "block_hash": "09c5abe5d2637583",
         "sheet": {
@@ -25369,12 +25382,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:35:28Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T00:36:39Z",
       "robot": "writer",
@@ -26653,6 +26660,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0004 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:27:53Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0004 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0004"
     }
   ]
