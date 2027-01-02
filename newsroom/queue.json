@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:46:40Z",
+  "updated_at": "2027-01-02T02:48:17Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25376,6 +25376,12 @@
           "reason_ar": "الرادار طلب الخبر «تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:48:17Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -25384,7 +25390,7 @@
       "publication": null,
       "request_id": "NR-20270102-0005",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25409,7 +25415,8 @@
         ],
         "title": "تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟"
       },
-      "updated_at": "2027-01-02T02:01:41Z"
+      "updated_at": "2027-01-02T02:48:17Z",
+      "started_at": "2027-01-02T02:48:17Z"
     },
     {
       "age_hours": 3.39,
@@ -25563,12 +25570,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:05:05Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
     {
       "at": "2027-01-02T01:05:06Z",
       "robot": "radar",
@@ -26831,6 +26832,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:48:17Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0005 (المرحلة writer).",
+      "request_id": "NR-20270102-0005"
     }
   ]
 }
