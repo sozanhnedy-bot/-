@@ -72,8 +72,9 @@ class CheckPaddingTests(unittest.TestCase):
 class MaterialRatioTests(unittest.TestCase):
     def test_a_thin_source_is_rejected_for_being_thin(self):
         # النسبة بقت فحص على المادة نفسها، مش مضاعف يرفع المطلوب (قرار ٣٠ ديسمبر).
+        # قرار ٢ يناير ٢٠٢٧: أرضية المادة ٢٢٠ كلمة، فـ١٥٠ كلمة مادة تترفض.
         with self.assertRaises(common.RobotError) as caught:
-            writer.check_material_ratio(450, 300)
+            writer.check_material_ratio(450, 150)
         self.assertIn("رقيقة", str(caught.exception))
 
     def test_a_short_article_from_a_rich_source_is_not_a_ratio_failure(self):
@@ -98,8 +99,11 @@ class SourceFloorTests(unittest.TestCase):
         # أقل بند حقيقي في آخر ١٦ بند كان ٥٧٧ كلمة مادة خام.
         self.assertLess(writer.MIN_SOURCE_WORDS, 577)
 
-    def test_floor_can_carry_the_required_article_length(self):
-        self.assertGreaterEqual(writer.MIN_SOURCE_WORDS, writer.MIN_WORDS)
+    def test_floor_is_its_own_number_not_the_article_floor(self):
+        # قرار ٢ يناير ٢٠٢٧: أرضية المادة ٢٢٠، وأرضية المقال ٣٣٠. مش نفس الرقم:
+        # بند بمصدر واحد حقيقي ٢٥٠ كلمة مادة لازم يتكتب مش يترمي.
+        self.assertEqual(writer.MIN_SOURCE_WORDS, 220)
+        self.assertLess(writer.MIN_SOURCE_WORDS, writer.MIN_WORDS)
 
 
 if __name__ == "__main__":
