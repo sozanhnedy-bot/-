@@ -1061,8 +1061,6 @@ def handler(queue: dict, item: dict | None) -> None:
         note_agent_sourcing(queue, item)
     article_text = common.strip_tags(str(article.get("html") or article.get("text") or ""))
     thin = thin_sourcing(item, article_text)
-    if not thin:
-        note_single_source_publish(queue, item, article_text)
     if thin:
         if str(item.get("written_by") or "") == "agent":
             # بند الوكيل بيتوقف للمراجعة، مش يترفض: مصدر قصير حقيقي (بيان رسمي) أو
@@ -1075,6 +1073,10 @@ def handler(queue: dict, item: dict | None) -> None:
         raise common.Rejection(thin, target_stage=common.STAGE_WRITER)
     if sourcing_policy_gate(queue, item, article):
         return
+    # السطر ده بعد كل البوابات (قرار ٢ يناير ٢٠٢٧): قبل كده كان بيتسجل قبل
+    # sourcing_policy_gate، فـ0028 اتسجل «نشر بمصدر واحد» مرتين وهو في الحقيقة
+    # متبلوك على بوابة الضربات. سطر بيقول «نشر» وهو ما نشرش أسوأ من مفيش سطر.
+    note_single_source_publish(queue, item, article_text)
     if has_cover:
         check_image_binding(queue, item)
 
