@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:56:01Z",
+  "updated_at": "2027-01-02T12:56:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31337,20 +31337,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T11:30:30Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0036"
-    },
-    {
-      "at": "2027-01-02T11:32:38Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "محاولة تمديد واحدة: 72 كلمة والمطلوب 330.",
-      "request_id": "NR-20270102-0036"
-    },
-    {
       "at": "2027-01-02T11:32:38Z",
       "robot": "writer",
       "status": "too_short",
@@ -32661,6 +32647,18 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T12:56:04Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T12:56:04Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
