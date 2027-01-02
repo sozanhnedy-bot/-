@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:48:37Z",
+  "updated_at": "2027-01-02T12:49:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30432,8 +30432,8 @@
     {
       "request_id": "NR-20270102-0036",
       "created_at": "2027-01-02T10:41:58Z",
-      "updated_at": "2027-01-02T12:45:58Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T12:49:59Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -30535,10 +30535,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» («رئيس وزراء الهند ناريندرا مودي»)، «الحقائق» و«اللي بعده» («وزارة الصناعة في كوريا الجنوبية») — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 3: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T12:49:59Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:45:35Z",
+      "started_at": "2027-01-02T12:49:59Z",
       "extension_tried": true,
       "short_words": 312,
       "short_floor": 330,
@@ -31194,13 +31200,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T11:08:16Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0032"
-    },
     {
       "at": "2027-01-02T11:11:16Z",
       "robot": "writer",
@@ -32521,6 +32520,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:49:59Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0036 (المرحلة writer).",
+      "request_id": "NR-20270102-0036"
     }
   ],
   "usage": [
