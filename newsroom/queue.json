@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:20:00Z",
+  "updated_at": "2027-01-02T00:20:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23686,6 +23686,12 @@
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T00:20:02Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23809,8 +23815,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0046",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:49:58Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T00:20:02Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23835,7 +23841,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-01T23:49:58Z"
+      "updated_at": "2027-01-02T00:20:02Z"
     },
     {
       "age_hours": 3.67,
@@ -24193,12 +24199,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:42:56Z",
       "robot": "radar",
@@ -25481,6 +25481,13 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270101-0045 في 6 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-02T00:20:02Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
+      "request_id": "NR-20270101-0046"
     }
   ]
 }
