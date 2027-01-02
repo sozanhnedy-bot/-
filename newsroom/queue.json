@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:47:00Z",
+  "updated_at": "2027-01-02T09:47:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28622,8 +28622,8 @@
     {
       "request_id": "NR-20270102-0025",
       "created_at": "2027-01-02T08:50:29Z",
-      "updated_at": "2027-01-02T09:43:12Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T09:47:02Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -28707,10 +28707,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 153 كلمة وأقل من الحد 330، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T09:47:02Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T09:42:59Z",
+      "started_at": "2027-01-02T09:47:02Z",
       "fact_sheet": {
         "block_hash": "6d72381d3bf460e1",
         "sheet": {
@@ -29065,13 +29071,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:39:21Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 323 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270102-0018"
-    },
     {
       "at": "2027-01-02T07:39:21Z",
       "robot": "writer",
@@ -30378,6 +30377,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0017 في 20 ثانية (كود 1).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:47:02Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
+      "request_id": "NR-20270102-0025"
     }
   ]
 }
