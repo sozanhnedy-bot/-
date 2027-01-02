@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T04:43:53Z",
+  "generated_at": "2027-01-02T04:45:45Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0008 blocked: التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في editor،  · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T05:57:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
@@ -207,12 +207,12 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 1,
+  "stuck_count": 0,
   "looping": [],
   "counts": {
     "queued": 3,
-    "running": 0,
-    "blocked": 1,
+    "running": 1,
+    "blocked": 0,
     "done": 74,
     "failed": 1,
     "dropped_insufficient_sources": 49,
@@ -1549,14 +1549,14 @@
     },
     {
       "request_id": "NR-20270102-0008",
-      "state": "blocked",
+      "state": "running",
       "stage": "editor",
       "title": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في editor، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0009",
@@ -1589,7 +1589,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 235 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0012",
