@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:19:10Z",
+  "updated_at": "2027-01-02T14:19:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -33195,13 +33195,6 @@
     {
       "at": "2027-01-02T13:19:27Z",
       "robot": "writer",
-      "status": "sections_partial",
-      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق",
-      "request_id": "NR-20270102-0040"
-    },
-    {
-      "at": "2027-01-02T13:19:27Z",
-      "robot": "writer",
       "status": "sections",
       "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
       "request_id": "NR-20270102-0040"
@@ -34511,6 +34504,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "16 كلمة مش في القاموس ولا في المصادر (مسموحة): مطلعة، مكونة، مقاليد، يكتنف، تواجده، رفيعو",
+      "request_id": "NR-20270102-0046"
+    },
+    {
+      "at": "2027-01-02T14:19:13Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270102-0046 في 2 ثانية (كود 0).",
       "request_id": "NR-20270102-0046"
     }
   ],
