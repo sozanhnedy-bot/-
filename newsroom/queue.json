@@ -25177,12 +25177,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T23:50:29Z",
-      "robot": "radar",
-      "status": "step_end",
-      "reason_ar": "الرادار خلّص في 17 ثانية (كود 0)."
-    },
-    {
       "at": "2027-01-02T00:00:37Z",
       "robot": "coordinator",
       "status": "restart",
@@ -26461,6 +26455,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T02:03:46Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
