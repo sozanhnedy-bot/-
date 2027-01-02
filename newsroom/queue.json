@@ -23200,12 +23200,14 @@
         "similarity": 1
       },
       "image": {
-        "alt": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
+        "alt": "شارع في هافانا بمبنى قديم وسيارات ودراجات نارية",
         "generated_at": "2027-01-01T22:45:39Z",
-        "path": null,
+        "path": "assets/news-images/NR-20270101-0044.jpg",
         "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
-        "rights": "none",
-        "url": null
+        "rights": "commons",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0044.jpg",
+        "caption": "شارع في العاصمة الكوبية هافانا — تصوير UnifiedFunctionality عبر ويكيميديا كومنز — CC BY-SA 4.0",
+        "credit": "شارع في العاصمة الكوبية هافانا — تصوير UnifiedFunctionality عبر ويكيميديا كومنز — CC BY-SA 4.0"
       },
       "last_error_ar": null,
       "next_attempt_at": null,
@@ -23257,7 +23259,14 @@
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
       "updated_at": "2027-01-02T00:25:53Z",
-      "written_by": "agent"
+      "written_by": "agent",
+      "cover_backfill": {
+        "status": "done",
+        "done_at": "2027-01-02T07:05:59+00:00",
+        "done_image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0044.jpg",
+        "attempts": 1,
+        "closed_by": "local-cover"
+      }
     },
     {
       "age_hours": 5.96,
