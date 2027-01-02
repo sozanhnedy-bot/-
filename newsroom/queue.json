@@ -26931,13 +26931,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T03:39:23Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270102-0009 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270102-0009"
-    },
-    {
       "at": "2027-01-02T03:39:25Z",
       "robot": "editor",
       "status": "step_start",
@@ -28194,6 +28187,12 @@
     },
     {
       "at": "2027-01-02T05:33:13Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T05:36:06Z",
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
