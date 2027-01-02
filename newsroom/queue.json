@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:47:12Z",
+  "updated_at": "2027-01-02T12:48:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 12,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 40,
+      "www.alquds.co.uk": 41,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -30756,14 +30756,14 @@
     {
       "request_id": "NR-20270102-0038",
       "created_at": "2027-01-02T11:21:58Z",
-      "updated_at": "2027-01-02T12:47:12Z",
-      "state": "running",
+      "updated_at": "2027-01-02T12:48:34Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2027-01-02T12:42:29Z",
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
+      "next_attempt_at": "2027-01-02T12:50:34Z",
+      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار تصريح ترامب والنسب المئوية)، «الحقائق» و«اللي بعده» (تكرار نفس الاقتباس المباشر لترامب)، «الخلفية» و«اللي بعده» (تكرار تصريحات ترامب ونسب القتل) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
       "topic": {
         "title": "وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي",
         "primary_url": "https://www.skynewsarabia.com/world/1915256-%D9%88%D8%B3%D8%A7%D8%A6%D9%84-%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D9%85%D9%82%D8%AA%D9%84-%D9%85%D8%AC%D8%AA%D8%A8%D9%89-%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A",
@@ -30829,10 +30829,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:48:34Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار تصريح ترامب والنسب المئوية)، «الحقائق» و«اللي بعده» (تكرار نفس الاقتباس المباشر لترامب)، «الخلفية» و«اللي بعده» (تكرار تصريحات ترامب ونسب القتل) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 3: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:47:12Z",
+      "started_at": "2027-01-02T12:47:14Z",
       "fact_sheet": {
         "block_hash": "17318575a3092194",
         "sheet": {
@@ -30885,11 +30891,12 @@
       },
       "gates": {
         "density": 1,
-        "other": 1
+        "other": 1,
+        "repetition": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i",
+        "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار تصريح ترامب والنسب الميويه الحقايق و",
         "count": 1
       }
     },
@@ -31187,49 +31194,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سعر الريال السعودي» رياضة عادية — مش خبر مهم."
-    },
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «bbc news» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «قراءة الغاز» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «dubai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T11:01:52Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0037: الرادار طلب خبرًا من ترند «شركة مصر للطيران القابضة» (ترتيب 1 في google_trends_sa، ظهر 2027-01-02T10:50:00Z) من 2 مصادر.",
-      "request_id": "NR-20270102-0037"
-    },
-    {
-      "at": "2027-01-02T11:03:48Z",
-      "robot": "editor",
-      "status": "failure",
-      "reason_ar": "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
-    },
-    {
-      "at": "2027-01-02T11:04:31Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
-    },
     {
       "at": "2027-01-02T11:04:35Z",
       "robot": "coordinator",
@@ -32509,6 +32473,55 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0038 (المرحلة writer).",
       "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:47:18Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 369)",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:47:18Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:47:18Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:12Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:12Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:34Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار تصريح ترامب والنسب المئوية)، «الحقائق» و«اللي بعده» (تكرار نفس الاقتباس المباشر لترامب)، «الخلفية» و«اللي بعده» (تكرار تصريحات ترامب ونسب القتل) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:34Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0038 في 80 ثانية (كود 1).",
+      "request_id": "NR-20270102-0038"
     }
   ],
   "usage": [
@@ -32971,6 +32984,56 @@
       "json_mode": true,
       "label": "تكرار الأقسام (إعادة)",
       "request_id": "NR-20270102-0036"
+    },
+    {
+      "at": "2027-01-02T12:47:43Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2818,
+      "completion_tokens": 1098,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:09Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2947,
+      "completion_tokens": 933,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:11Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 3090,
+      "completion_tokens": 591,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:12Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2519,
+      "completion_tokens": 96,
+      "json_mode": true,
+      "label": "العنوان",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T12:48:34Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1609,
+      "completion_tokens": 139,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0038"
     }
   ]
 }
