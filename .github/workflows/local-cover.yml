@@ -88,37 +88,6 @@ jobs:
           print("جاهزة: %s بايت — %s" % (len(raw), im.size))
           PYCHK
 
-      - name: اقرأ بيانات الصورة من كومونز (الفنان والرخصة وصفحة المصدر)
-        run: |
-          set -euo pipefail
-          python3 - <<'PYMETA'
-          import json, os, re, urllib.parse, urllib.request
-          url = os.environ["SRC_URL"]
-          name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
-          title = "File:" + re.sub(r"^\d+px-", "", name)
-          q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json"
-               "&prop=imageinfo&iiprop=extmetadata|url&titles=" + urllib.parse.quote(title))
-          req = urllib.request.Request(q, headers={"User-Agent": "newsroom-cover/1.0 (newsroom bot)"})
-          data = json.loads(urllib.request.urlopen(req, timeout=45).read().decode())
-          pages = ((data.get("query") or {}).get("pages") or {})
-          info = {}
-          for page in pages.values():
-              info = (page.get("imageinfo") or [{}])[0] or {}
-          md = info.get("extmetadata") or {}
-          def val(key):
-              v = (md.get(key) or {}).get("value") or ""
-              return " ".join(re.sub(r"<[^>]+>", "", str(v)).split())
-          artist = val("Artist")
-          licence = val("LicenseShortName") or val("License")
-          page_url = info.get("descriptionurl") or ""
-          if not page_url:
-              page_url = "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
-          print("البيانات:", artist, "|", licence, "|", page_url)
-          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
-              fh.write("COMMONS_ARTIST=" + artist + "\n")
-              fh.write("COMMONS_LICENCE=" + licence + "\n")
-              fh.write("COMMONS_PAGE=" + page_url + "\n")
-          PYMETA
 
       - name: ارفع الصورة
         run: |
@@ -223,6 +192,55 @@ jobs:
                                                   "Content-Type": "application/json"})
               return json.loads(urllib.request.urlopen(r, timeout=60).read().decode())
 
+          # بيانات الرخصة من كومونز نفسها (قرار ٢ يناير ٢٠٢٧): سجل الحقوق كان بيفضل
+          # من الصورة القديمة — بعد استبدال غلاف 0028 بقيت الصورة لـRüdiger Stehn
+          # CC BY-SA 2.0 والسجل لسه بيقول Çınar Civan وCC BY-SA 4.0. سجل حقوق غلط
+          # على بوست منشور مش تفصيلة، ده التزام قانوني.
+          SRC = (os.environ.get("SRC_URL") or "").strip()
+
+          def commons_meta(url):
+              """licence/artist/source_page/bytes من API ويكيميديا للصورة دي."""
+              import html as _html
+              from urllib.parse import unquote, urlparse
+              parts = [part for part in urlparse(url).path.split("/") if part]
+              name = ""
+              if "thumb" in parts:
+                  index = parts.index("thumb")
+                  if len(parts) > index + 3:
+                      name = parts[index + 3]
+              elif parts:
+                  name = parts[-1]
+              name = unquote(name)
+              if not name:
+                  return {}
+              query = urllib.parse.urlencode({
+                  "action": "query", "format": "json",
+                  "titles": "File:" + name,
+                  "prop": "imageinfo", "iiprop": "url|extmetadata|size"})
+              request = urllib.request.Request(
+                  "https://commons.wikimedia.org/w/api.php?" + query,
+                  headers={"User-Agent": "newsroom-cover/1.0 (newsroom bot)"})
+              try:
+                  data = json.loads(urllib.request.urlopen(request, timeout=30).read().decode())
+              except Exception as exc:  # noqa: BLE001 - الفحص مساعد: فشله مايوقفش الغلاف
+                  print("تحذير: بيانات كومونز مش متاحة (%s)" % type(exc).__name__)
+                  return {}
+              pages = (data.get("query") or {}).get("pages") or {}
+              for page in pages.values():
+                  info = (page.get("imageinfo") or [{}])[0]
+                  meta = info.get("extmetadata") or {}
+                  def field(key):
+                      value = str((meta.get(key) or {}).get("value") or "")
+                      return _html.unescape(re.sub(r"<[^>]+>", "", value)).strip()
+                  licence = field("LicenseShortName") or field("License")
+                  return {"licence": licence, "artist": field("Artist"),
+                          "source_page": info.get("descriptionurl") or "",
+                          "bytes": int(info.get("size") or 0),
+                          "file_title": name}
+              return {}
+
+          META = commons_meta(SRC) if SRC else {}
+
           stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
           BACKUPS = Path("_stage/backups"); BACKUPS.mkdir(parents=True, exist_ok=True)
 
@@ -256,6 +274,8 @@ jobs:
           }
           row = {"post_id": PID, "url": url0, "had_figure": had_figure, "action": "patched",
                  "local_url": LOCAL_URL, "checks": checks, "backup": str(bpath),
+                 "commons": {key: META.get(key) for key in
+                             ("licence", "artist", "source_page")},
                  "before_bytes": len(before.encode()), "after_bytes": len(after.encode())}
 
           # اقفل الباك-فيل في الطابور لو البوست عنده بند.
@@ -270,29 +290,18 @@ jobs:
                   image = dict(entry.get("image") or {})
                   image.update({"path": ASSET, "url": LOCAL_URL, "rights": "commons",
                                 "caption": CAP, "credit": CAP, "alt": ALT})
-                  # حقول الصورة الجديدة: لازم السجل يطابق البوست، مش يسيب بيانات غلاف قديم.
-                  artist = (os.environ.get("COMMONS_ARTIST") or "").strip()
-                  licence = (os.environ.get("COMMONS_LICENCE") or "").strip()
-                  page_url = (os.environ.get("COMMONS_PAGE") or "").strip()
-                  if artist:
-                      image["artist"] = artist
-                  if licence:
-                      image["licence"] = licence
-                  if page_url:
-                      image["source_page"] = page_url
-                  image["source_image_url"] = (os.environ.get("SRC_URL") or "").strip()
-                  image["width"], image["height"] = 1200, 675
-                  asset_file = Path(ASSET)
-                  if asset_file.is_file():
-                      image["bytes"] = asset_file.stat().st_size
-                  image["normalized_at"] = stamp
-                  image["local_cover"] = {"ok": all(checks.values()), "asset": ASSET,
-                                          "checks": checks, "at": stamp}
+                  if META:
+                      image.update({key: META[key] for key in
+                                    ("licence", "artist", "source_page")
+                                    if META.get(key)})
+                  # بايتات الملف اللي عندنا مش الأصل: ده اللي بيتقدّم للقارئ.
+                  if Path(ASSET).is_file():
+                      image["bytes"] = Path(ASSET).stat().st_size
                   entry["image"] = image
+                  # رابط الغلاف في سجل النشر كان بيفضل على الملف القديم بعد الاستبدال.
                   publication = dict(entry.get("publication") or {})
                   if publication:
                       publication["image_url"] = LOCAL_URL
-                      publication["image_verified"] = True
                       entry["publication"] = publication
                   backfill = dict(entry.get("cover_backfill") or {})
                   backfill.update({"status": "done",
