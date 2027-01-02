@@ -1,23 +1,23 @@
 {
-  "generated_at": "2027-01-02T02:25:03Z",
+  "generated_at": "2027-01-02T02:29:04Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
-    "published_at": "2027-01-02T03:37:59+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
-    "request_id": "NR-20270102-0001",
-    "title": "تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران"
+    "published_at": "2027-01-02T04:28:10+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
+    "request_id": "NR-20270102-0004",
+    "title": "استخدام أم القنابل لأول مرة ضد إيران وسط تحركات سياسية مكثفة"
   },
   "images_ours": 31,
   "images_licensed": 4,
-  "images_none": 36,
+  "images_none": 37,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 71,
+  "published_total": 72,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 46,
   "dropped_not_important": [
@@ -71,30 +71,12 @@
     "queued": 3,
     "running": 0,
     "blocked": 1,
-    "done": 71,
+    "done": 72,
     "failed": 1,
     "dropped_insufficient_sources": 46,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0001",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "بوسي",
-      "trend": {
-        "title": "بوسي",
-        "rank": 5,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-29T21:50:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار (٣٠ ديسمبر): المادة نفسها مش كفاية — الخبر رجع ٤٣٤ كلمة بعد محاولتين على الكود الحالي. ده حكم على المادة مش عيب في الكاتب، وإعادة المحاولة هدر."
-    },
     {
       "request_id": "NR-20261230-0002",
       "state": "done",
@@ -1489,14 +1471,14 @@
     },
     {
       "request_id": "NR-20270102-0004",
-      "state": "queued",
-      "stage": "writer",
-      "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"",
+      "state": "done",
+      "stage": "done",
+      "title": "استخدام أم القنابل لأول مرة ضد إيران وسط تحركات سياسية مكثفة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 63%) بعد 3 جولات تصحيح: «أكد مسؤول عسكري أميركي أن «القوات الجوية الأميركية استخدمت قنبلة \"جي بي يو 43\"، ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0005",
@@ -1514,6 +1496,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\"",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0007",
+      "state": "queued",
+      "stage": "writer",
+      "title": "ما الذي نعرفه حتى الآن عن الهجوم الأمريكي الإسرائيلي على إيران؟",
       "trend": null,
       "url": null,
       "image_ours": false,
