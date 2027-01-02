@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:49:16Z",
+  "generated_at": "2027-01-02T09:02:00Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,8 +221,8 @@
     }
   ],
   "counts": {
-    "queued": 2,
-    "running": 1,
+    "queued": 4,
+    "running": 0,
     "blocked": 1,
     "done": 74,
     "failed": 1,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0001",
-      "state": "done",
-      "stage": "done",
-      "title": "ليفربول يقلب الطاولة على أستون فيلا بخماسية وينتزع مقعداً بالمربع الذهبي",
-      "trend": {
-        "appeared_at": "2026-12-30T22:40:00Z",
-        "geo": "SA",
-        "rank": 2,
-        "source": "google_trends_sa",
-        "title": "aston villa vs liverpool f.c. standings",
-        "traffic": "2000+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_31.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0002",
       "state": "dropped_insufficient_sources",
@@ -1519,14 +1501,14 @@
     },
     {
       "request_id": "NR-20270102-0021",
-      "state": "running",
+      "state": "queued",
       "stage": "editor",
       "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
     },
     {
       "request_id": "NR-20270102-0022",
@@ -1563,6 +1545,17 @@
         "title": "الخطوط الجوية العربية السعودية",
         "traffic": "2000+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0025",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الاقتصاد الأميركي بين رهانات الذكاء الاصطناعي وعبء الدين في 2027",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
