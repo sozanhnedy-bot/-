@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:11:23Z",
+  "updated_at": "2027-01-02T14:11:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32906,20 +32906,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:11:17Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 12 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0041"
-    },
-    {
-      "at": "2027-01-02T13:11:21Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0041"
-    },
-    {
       "at": "2027-01-02T13:11:22Z",
       "robot": "writer",
       "status": "extend_try",
@@ -34226,6 +34212,18 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T14:11:34Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T14:11:35Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
