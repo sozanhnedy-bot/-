@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:54:40Z",
+  "updated_at": "2027-01-02T12:55:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30432,8 +30432,8 @@
     {
       "request_id": "NR-20270102-0036",
       "created_at": "2027-01-02T10:41:58Z",
-      "updated_at": "2027-01-02T12:54:30Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T12:55:55Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {
         "writer": 3
@@ -30668,10 +30668,16 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+        },
+        {
+          "at": "2027-01-02T12:55:55Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:54:30Z",
+      "started_at": "2027-01-02T12:55:55Z",
       "extension_tried": true,
       "short_words": 312,
       "short_floor": 330,
@@ -31325,12 +31331,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T11:27:03Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T11:29:16Z",
       "robot": "writer",
@@ -32650,6 +32650,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:55:55Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0036 (المرحلة publisher).",
+      "request_id": "NR-20270102-0036"
     }
   ],
   "usage": [
