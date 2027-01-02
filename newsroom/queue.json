@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:21Z",
+  "updated_at": "2027-01-02T02:03:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24942,15 +24942,27 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T02:03:28Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
+          "robot": "illustrator",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T02:03:28Z",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.",
+          "robot": "illustrator",
+          "state": "queued"
         }
       ],
       "image": {
-        "path": null,
-        "url": null,
-        "rights": "none",
-        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
         "alt": "إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحالف الصادق",
-        "generated_at": "2027-01-02T02:02:10Z"
+        "generated_at": "2027-01-02T02:03:28Z",
+        "path": null,
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "rights": "none",
+        "url": null
       },
       "last_error_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
       "next_attempt_at": "2027-01-02T02:02:47Z",
@@ -24982,8 +24994,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T02:02:17Z",
-      "started_at": "2027-01-02T02:02:16Z",
+      "updated_at": "2027-01-02T02:03:28Z",
+      "started_at": "2027-01-02T02:03:28Z",
       "fact_sheet": {
         "block_hash": "561afe98f9f99fa4",
         "sheet": {
