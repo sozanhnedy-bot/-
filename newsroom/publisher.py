@@ -749,6 +749,76 @@ def title_is_roundup(title: str) -> bool:
     return len(parts) >= ROUNDUP_MIN_SEGMENTS
 
 
+ROUNDUP_CUES = (
+    "في شأن منفصل", "في شأن قضائي", "وفي شأن", "على صعيد منفصل", "على صعيد آخر",
+    "في سياق منفصل", "في السياق ذاته", "وفي سياق متصل", "في تطور منفصل",
+    "وفي تطور منفصل", "على الصعيد العسكري", "على الصعيد القضائي", "على صعيد الدول",
+    "من جهتها", "من جهته", "في غضون ذلك", "وفي الأثناء", "بالتزامن مع ذلك",
+    "في الوقت نفسه، أعلن", "وعلى صعيد متصل",
+)
+
+COUNTRY_NAMES = (
+    "إيران", "إسرائيل", "سوريا", "العراق", "الأردن", "الإمارات", "لبنان", "مصر",
+    "السعودية", "تركيا", "اليمن", "قطر", "الكويت", "البحرين", "عمان", "ليبيا",
+    "السودان", "أميركا", "الولايات المتحدة", "بريطانيا", "فرنسا", "روسيا", "الصين",
+    "باكستان", "أفغانستان", "غزة", "أوكرانيا", "كوبا", "فنزويلا",
+)
+
+MIN_PUBLISH_SOURCES = 2
+MIN_SOURCE_WORDS_EACH = 60
+
+
+def body_is_roundup(article: dict) -> bool:
+    """المتن فيه أكتر من خبر؟ (٢ يناير ٢٠٢٧)
+
+    بوستين مدمجين نزلوا في ليلة واحدة: 0046 (انفجار مانهاتن + قضية داسي +
+    استعدادات كوبا) و0001 (صفارات إسرائيل + إيران + الإمارات + العراق + الأردن
+    + سوريا). البوابة القديمة كانت بتحكم على العنوان بس، فعنوان عام زي
+    «تصعيد إقليمي واسع» عدّى. الفحص هنا على المتن: علامات انتقال لموضوع تاني،
+    وعدد البلدان اللي النص بيتكلم عنها كأطراف في الحدث.
+    """
+    text = re.sub(r"<[^>]+>", " ", str((article or {}).get("html") or ""))
+    text = re.sub(r"\s+", " ", text)
+    if not text.strip():
+        return False
+    cues = sum(1 for cue in ROUNDUP_CUES if cue in text)
+    countries = {name for name in COUNTRY_NAMES if name in text}
+    if cues >= 2:
+        return True
+    if cues >= 1 and len(countries) >= 3:
+        return True
+    return len(countries) >= 5
+
+
+def thin_sourcing(item: dict) -> str:
+    """مصادر رقيقة = ممنوع ينشر (قرار المالك ٢ يناير).
+
+    بوست 0001 نزل بمصدرين: سي إن إن ٢٦ كلمة، والقدس العربي ما اتفتحش. القاعدة:
+    أي بند مالوش مصدرين مقروءين بنص محفوظ معتبر ما ينشرش. بند الوكيل مستثنى
+    لأنه عمل فحصه القبلي بنفسه وسجّل مصادره في المقال.
+    """
+    if str(item.get("written_by") or "") == "agent":
+        return ""
+    request_id = str(item.get("request_id") or "").strip()
+    path = common.ROOT / "newsroom" / "sources" / (request_id + ".json")
+    if not path.is_file():
+        return "مفيش ملف نصوص مصادر للبند (" + request_id + ")، والنشر مستني مراجعة."
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return "ملف نصوص المصادر مش مقروء، والنشر مستني مراجعة."
+    readable = 0
+    for source in payload.get("sources") or []:
+        words = len(str(source.get("text") or "").split())
+        if words >= MIN_SOURCE_WORDS_EACH:
+            readable += 1
+    if readable < MIN_PUBLISH_SOURCES:
+        return ("مصادر رقيقة: " + str(readable) + " مصدر بنص معتبر (الحد "
+                + str(MIN_PUBLISH_SOURCES) + " مصادر، كل واحد " + str(MIN_SOURCE_WORDS_EACH)
+                + " كلمة على الأقل)، والنشر مستني مراجعة.")
+    return ""
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
@@ -762,6 +832,14 @@ def handler(queue: dict, item: dict | None) -> None:
         raise common.Rejection(
             "العنوان فيه أكتر من خبر (دمج أخبار). البند رجع للكاتب يكتب خبر واحد بعنوان مطابق.",
             target_stage=common.STAGE_WRITER)
+    if body_is_roundup(article):
+        raise common.Rejection(
+            "المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). "
+            "البند رجع للكاتب يكتب خبر واحد على نفس الحدث.",
+            target_stage=common.STAGE_WRITER)
+    thin = thin_sourcing(item)
+    if thin:
+        raise common.Rejection(thin, target_stage=common.STAGE_WRITER)
     if has_cover:
         check_image_binding(queue, item)
 
