@@ -51,6 +51,9 @@ def apply_report(queue: dict, report: dict) -> bool:
     touched = {str(value) for value in (report.get("touched_ids") or [])}
     covered = {str(value) for value in (report.get("covered") or [])}
     failed = {str(value) for value in (report.get("failed") or [])}
+    # البوست اللي لقيناه وعليه صورة خلاص (مسار تاني سبق الباك-فيل): الشغل خلص برضه.
+    touched |= {str(value) for value in (report.get("already_covered") or [])}
+    covered |= {str(value) for value in (report.get("already_covered") or [])}
     changed = False
     for item in queue.get("items") or []:
         flag = item.get("cover_backfill") or {}

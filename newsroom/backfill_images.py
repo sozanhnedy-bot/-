@@ -136,6 +136,7 @@ def main() -> int:
     print(f"[backfill] بوستات منشورة: {len(posts)}", flush=True)
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
     touched, skipped, covered, failed = [], [], [], []
+    already_covered: list[str] = []
 
     for post in posts:
         post_id = str(post.get("id") or "")
@@ -174,6 +175,10 @@ def main() -> int:
                 new_content = block + content
                 covered.append(post_id)
         if new_content == content:
+            if only_ids and "<img" in content:
+                # البوست عنده صورة خلاص (مسار تاني سبقنا): الباك-فيل بتاعه خلص،
+                # والعلامة في الطابور لازم تتقفل بدل ما تتكرر كل تشغيل.
+                already_covered.append(post_id)
             skipped.append(post_id)
             continue
         if args.dry_run:
@@ -212,7 +217,8 @@ def main() -> int:
             break
 
     summary = {"posts": len(posts), "touched": len(touched), "touched_ids": touched,
-               "covered": covered, "skipped": len(skipped),
+               "covered": covered, "already_covered": already_covered,
+               "skipped": len(skipped),
                "already_done": len(done), "failed": failed}
     (common.ROOT / "_stage" / "backfill-report.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
