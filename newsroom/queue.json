@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:11:17Z",
+  "updated_at": "2027-01-02T05:11:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26538,6 +26538,12 @@
           "reason_ar": "الكاتب سلّم مقال «إدانة سعودية واسعة للضربات الإيرانية وتصعيد عسكري متسارع في المنطقة» (266 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T05:11:18Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -26546,7 +26552,7 @@
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26571,8 +26577,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T05:10:45Z",
-      "started_at": "2027-01-02T05:10:32Z",
+      "updated_at": "2027-01-02T05:11:18Z",
+      "started_at": "2027-01-02T05:11:18Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -26797,12 +26803,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:15:46Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محسن رضائي"
-    },
     {
       "at": "2027-01-02T03:15:46Z",
       "robot": "radar",
@@ -28076,6 +28076,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T05:11:18Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0012 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0012"
     }
   ]
 }
