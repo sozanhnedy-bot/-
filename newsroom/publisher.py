@@ -1012,10 +1012,21 @@ def sourcing_policy_gate(queue: dict, item: dict, article: dict) -> bool:
     """
     topic = item.get("topic") or {}
     sources = topic.get("sources") or article.get("sources") or []
+    # عدد كلمات كل مصدر محفوظ لازم يعدّي للسياسة: «مصدر أول-درجة» بقى شرطه نص
+    # مقروء مش اسم في قايمة (قرار ٢ يناير ٢٠٢٧).
+    payload = sources_payload(item) or {}
+    words_by_url = {str(one.get("url") or ""): len(str(one.get("text") or "").split())
+                    for one in (payload.get("sources") or [])}
+    enriched = [{**one, "words": words_by_url.get(str(one.get("url") or ""), 0)}
+                for one in sources]
+    # المتن من الـhtml مش من text: سطر «المصدر: …» بيتضاف للـhtml بعد ما text بيتحسب،
+    # فالنسبة بالاسم كانت بتضيع والسياسة ترفض خبر منسوب صح (0028، ٢ يناير ٢٠٢٧).
+    body = (common.strip_tags(str(article.get("html") or ""))
+            or str(article.get("text") or ""))
     verdict = source_policy.evaluate(
-        sources,
+        enriched,
         title=str(article.get("title") or topic.get("title") or ""),
-        body=str(article.get("text") or ""))
+        body=body)
     if not verdict["needed"] or verdict["ok"]:
         return False
     common.block_item(queue, item, "publisher", verdict["reason_ar"])
