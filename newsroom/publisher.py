@@ -796,12 +796,17 @@ def thin_sourcing(item: dict) -> str:
     بوست 0001 نزل بمصدرين: سي إن إن ٢٦ كلمة، والقدس العربي ما اتفتحش. القاعدة:
     أي بند مالوش مصدرين مقروءين بنص محفوظ معتبر ما ينشرش. بند الوكيل مستثنى
     لأنه عمل فحصه القبلي بنفسه وسجّل مصادره في المقال.
+
+    تعديل ٢ يناير بعد الأرقام: ٤ بنود وكيل نشروا بـ**صفر ملف مصادر** — شغل بلا أثر
+    للمراجعة. الاستثناء بقى بشرط وجود ملف مصادر؛ من غيره البند يتوقف.
     """
-    if str(item.get("written_by") or "") == "agent":
-        return ""
     request_id = str(item.get("request_id") or "").strip()
+    agent_written = str(item.get("written_by") or "") == "agent"
     path = common.SOURCES_DIR / (request_id + ".json")
     if not path.is_file():
+        if agent_written:
+            return ("بند وكيل من غير ملف نصوص مصادر (" + request_id + "): مفيش أثر "
+                    "للمراجعة، والبند ما ينشرش (قرار ٢ يناير).")
         return "مفيش ملف نصوص مصادر للبند (" + request_id + ")، والنشر مستني مراجعة."
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -812,6 +817,9 @@ def thin_sourcing(item: dict) -> str:
         words = len(str(source.get("text") or "").split())
         if words >= MIN_SOURCE_WORDS_EACH:
             readable += 1
+    if agent_written:
+        # ملف المصادر موجود: الاستثناء شغال (والتسجيل في note_agent_sourcing).
+        return ""
     if readable < MIN_PUBLISH_SOURCES:
         return ("مصادر رقيقة: " + str(readable) + " مصدر بنص معتبر (الحد "
                 + str(MIN_PUBLISH_SOURCES) + " مصادر، كل واحد " + str(MIN_SOURCE_WORDS_EACH)
@@ -844,15 +852,14 @@ def note_agent_sourcing(queue: dict, item: dict) -> None:
     حد يفتح لوج تشغيل. مش رفض — تسجيل.
     """
     total, readable, words = agent_source_counts(item)
+    if not total:
+        # مفيش ملف مصادر خالص: البند بيتوقف في thin_sourcing، فمفيش استثناء يتسجل.
+        return
     if readable >= MIN_PUBLISH_SOURCES:
         return
-    if not total:
-        reason = ("بند وكيل اتخطّى بوابة المصادر الرقيقة ومفيش ملف نصوص مصادر للبند "
-                  "خالص (0 مصدر محفوظ) — الاستثناء شغّال، ومفيش أثر للمراجعة.")
-    else:
-        reason = (f"بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري {readable} مصدر مقروء من {total} "
-                  f"({words} كلمة محفوظة، والحد {MIN_PUBLISH_SOURCES} مصادر × "
-                  f"{MIN_SOURCE_WORDS_EACH} كلمة) — الاستثناء مقصود ومسجّل، مش رفض.")
+    reason = (f"بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري {readable} مصدر مقروء من "
+              f"{total} ({words} كلمة محفوظة، والحد {MIN_PUBLISH_SOURCES} مصادر × "
+              f"{MIN_SOURCE_WORDS_EACH} كلمة) — الاستثناء مقصود ومسجّل، مش رفض.")
     common.log_run(queue, "publisher", "agent_thin_sources", reason, item["request_id"])
     common.save_queue(queue)
 
