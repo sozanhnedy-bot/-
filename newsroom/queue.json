@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:39:13Z",
+  "updated_at": "2027-01-02T06:39:15Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26811,6 +26811,12 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «الإمارات العربية المتحدة» (ترتيب 2 في google_trends_sa، ظهر 2027-01-02T04:00:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T06:39:15Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -26819,7 +26825,7 @@
       "publication": null,
       "request_id": "NR-20270102-0014",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -26860,7 +26866,8 @@
           "traffic": "100+"
         }
       },
-      "updated_at": "2027-01-02T05:10:28Z"
+      "updated_at": "2027-01-02T06:39:15Z",
+      "started_at": "2027-01-02T06:39:15Z"
     },
     {
       "age_hours": 4.89,
@@ -26960,13 +26967,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:39:31Z",
-      "robot": "editor",
-      "status": "step_end",
-      "reason_ar": "editor خلّص على NR-20270102-0009 في 3 ثانية (كود 0).",
-      "request_id": "NR-20270102-0009"
-    },
     {
       "at": "2027-01-02T03:39:40Z",
       "robot": "publisher",
@@ -28226,6 +28226,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T06:39:15Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0014 (المرحلة writer).",
+      "request_id": "NR-20270102-0014"
     }
   ]
 }
