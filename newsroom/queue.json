@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:05Z",
+  "updated_at": "2027-01-02T02:02:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24910,6 +24910,12 @@
           "reason_ar": "الكاتب سلّم مقال «إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحالف الصادق» (285 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:02:08Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -24918,7 +24924,7 @@
       "publication": null,
       "request_id": "NR-20270102-0003",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24943,8 +24949,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T02:02:02Z",
-      "started_at": "2027-01-02T02:01:45Z",
+      "updated_at": "2027-01-02T02:02:08Z",
+      "started_at": "2027-01-02T02:02:08Z",
       "fact_sheet": {
         "block_hash": "561afe98f9f99fa4",
         "sheet": {
@@ -25103,12 +25109,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «iulia vantur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26380,6 +26380,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0003 في 18 ثانية (كود 0).",
+      "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:08Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0003 (المرحلة illustrator).",
       "request_id": "NR-20270102-0003"
     }
   ]
