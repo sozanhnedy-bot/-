@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:57:29Z",
+  "updated_at": "2027-01-02T13:58:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32012,6 +32012,12 @@
           "reason_ar": "الرسّام جهّز صورة الغلاف (37 كيلوبايت، كادر 1200x675).",
           "robot": "illustrator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T13:58:26Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
+          "robot": "illustrator",
+          "state": "running"
         }
       ],
       "image": {
@@ -32074,8 +32080,8 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2027-01-02T13:57:29Z",
-      "started_at": "2027-01-02T13:57:26Z",
+      "updated_at": "2027-01-02T13:58:26Z",
+      "started_at": "2027-01-02T13:58:26Z",
       "fact_sheet": {
         "block_hash": "9bfba9efc9e21012",
         "sheet": {
@@ -32426,12 +32432,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:56:04Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
     {
       "at": "2027-01-02T12:56:04Z",
       "robot": "coordinator",
@@ -33750,6 +33750,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:58:26Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0043 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0043"
     }
   ],
   "usage": [
