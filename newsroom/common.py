@@ -740,6 +740,9 @@ GATE_LIMIT = 3
 # مرة كان بيرجع بعد ٦ ساعات — لفّ مش مثابرة، والغرفة قعدت عاطلة والموقع ما نشرش.
 QUALITY_GATES = {"repetition", "similarity", "length", "numbers", "quotes", "headings"}
 GATE_ATTEMPT_LIMIT = 2
+# قرار ٢ يناير ٢٠٢٧: سطر واحد أو اتنين قريبين من المصدر ليهم ٣ إعادات مخصّصة قبل
+# ما البند يتقفل — الإغلاق للكتابة المنسوخة، مش لسطر.
+SENTENCE_RETRY_LIMIT = 3
 
 
 def gate_of(reason_ar: object) -> str:
@@ -780,9 +783,32 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
     attempts[robot] = int(attempts.get(robot, 0)) + 1
     count = attempts[robot]
     gate = gate_of(reason_ar)
+    # قرار ٢ يناير ٢٠٢٧: تشابه سطر محدود مش زي تشابه منتشر. الرفض اللي جاي من المحرر
+    # وعليه علامة «إعادة سطر محدود» ما بيستهلكش بوابة الإغلاق، وله عدّاد لوحده
+    # (SENTENCE_RETRY_LIMIT) عشان البند ما يلفّش للأبد على نفس السطر.
+    sentence_only = "إعادة سطر محدود" in str(reason_ar)
     gates = item.setdefault("gates", {})
-    gates[gate] = int(gates.get(gate, 0)) + 1
+    if not sentence_only:
+        gates[gate] = int(gates.get(gate, 0)) + 1
     item["last_error_ar"] = reason_ar
+    if sentence_only:
+        soft = int(item.get("sentence_retries") or 0) + 1
+        item["sentence_retries"] = soft
+        if soft <= SENTENCE_RETRY_LIMIT:
+            wait = int(delays[min(count, len(delays)) - 1])
+            item["state"] = STATE_QUEUED
+            item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
+            if target_stage:
+                item["stage"] = target_stage
+            record_event(item, robot, STATE_QUEUED,
+                         f"{reason_ar} (إعادة السطر {soft} من {SENTENCE_RETRY_LIMIT}: "
+                         f"رجع للكاتب بعد {wait} ثانية، من غير ما تحرق بوابة similarity)")
+            return
+        # السطر فضل زي ما هو بعد الإعادات: البند يتقفل بسبب مكتوب بدل ما يلفّ.
+        drop_item(queue, item, robot,
+                  f"أُغلق بعد {SENTENCE_RETRY_LIMIT} إعادات على نفس السطر: {reason_ar}")
+        item["state"] = STATE_CLOSED
+        return
     if gate in FORMAT_GATES:
         # بوابة تنسيق: البند مايتقفلش. بنعيد المحاولة بهدوء لحد ما الشكل يتصلّح.
         wait = int(delays[min(gates[gate], len(delays)) - 1]) if delays else 30
@@ -793,7 +819,7 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
         record_event(item, robot, STATE_QUEUED,
                      f"{reason_ar} (بوابة تنسيق «{gate}»، محاولة {gates[gate]}: إعادة بعد {wait} ثانية)")
         return
-    if retryable and gate in QUALITY_GATES and gates[gate] >= GATE_ATTEMPT_LIMIT:
+    if retryable and gate in QUALITY_GATES and gates.get(gate, 0) >= GATE_ATTEMPT_LIMIT:
         # المحاولات خلصت على بوابة محتوى: البند يتشال من الطابور بسبب مسجّل،
         # والمنسّق يكمّل على البند اللي بعده في نفس الجولة.
         drop_item(queue, item, robot,
@@ -810,7 +836,7 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
     # كان فيه هنا «نفس الرفض مرتين ورا بعض → مراجعة بشرية». اتشال (٣٠ ديسمبر): البند
     # بيتقفل بعد ٣ مرات في نفس البوابة بس، مش بعد مرتين — وإلا أي شكل كتابة بيتكرر
     # بيقتل البند قبل ما حد يصلّحه.
-    if retryable and gates[gate] < GATE_LIMIT:
+    if retryable and gates.get(gate, 0) < GATE_LIMIT:
         wait = int(delays[min(count, len(delays)) - 1])
         item["state"] = STATE_QUEUED
         item["next_attempt_at"] = iso(now_utc() + timedelta(seconds=wait))
@@ -823,7 +849,7 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
     # وبتظهر في التقرير اليومي؛ failed كان بيخلّي الشغلانة تختفي من غير ما حد ياخد باله.
     wait = int(policy.get("exhausted_retry_seconds")
                or DEFAULT_POLICY["exhausted_retry_seconds"])
-    final_reason = (f"{reason_ar} — توقفت بعد {gates[gate]} محاولات فاشلة في نفس البوابة "
+    final_reason = (f"{reason_ar} — توقفت بعد {gates.get(gate, 0)} محاولات فاشلة في نفس البوابة "
                     f"({gate}) في {robot}، "
                     f"ومحتاجة مراجعة بشرية قبل ما تحاول تاني.")
     item["state"] = STATE_BLOCKED
