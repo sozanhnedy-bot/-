@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:25:07Z",
+  "updated_at": "2027-01-02T14:25:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32765,7 +32765,7 @@
         "caption": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
         "credit": "صورة: Unknown author — Public domain — ويكيميديا كومنز",
         "gate": {
-          "checked_at": "2027-01-02T14:25:06Z",
+          "checked_at": "2027-01-02T14:25:04Z",
           "checks": {
             "fill": true,
             "size": true,
@@ -32782,7 +32782,7 @@
         "has_burned_text": false,
         "height": 675,
         "licence": "Public domain",
-        "normalized_at": "2027-01-02T14:25:06Z",
+        "normalized_at": "2027-01-02T14:25:04Z",
         "path": "assets/news-images/commons-nr-20270102-0046.jpg",
         "prompt": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
         "rights": "commons",
@@ -32794,12 +32794,12 @@
         "width": 1200
       },
       "publication": {
-        "id": null,
+        "id": "2011807728272264192",
         "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_316.html",
         "labels": [
           "سياسة"
         ],
-        "published_at": "2027-01-02T14:25:07Z",
+        "published_at": "2027-01-02T16:25:06+02:00",
         "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0046.jpg",
         "image_verified": true,
         "age_hours": 1.4,
@@ -32929,7 +32929,7 @@
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T14:20:02Z",
+      "started_at": "2027-01-02T14:20:42Z",
       "fact_sheet": {
         "block_hash": "9c878615da4e26bb",
         "sheet": {
@@ -33021,12 +33021,12 @@
       "handoff_at": null,
       "claim": null,
       "blog_check": {
-        "checked_at": "2027-01-02T14:25:06Z",
+        "checked_at": "2027-01-02T14:25:05Z",
         "matched": false,
         "matched_url": null,
         "ok": true,
         "posts_read": 100,
-        "seconds": 0.49
+        "seconds": 0.7
       }
     },
     {
@@ -33251,48 +33251,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:19:27Z",
-      "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270102-0040"
-    },
-    {
-      "at": "2027-01-02T13:19:27Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0040"
-    },
-    {
-      "at": "2027-01-02T13:19:28Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "محاولة تمديد واحدة: 286 كلمة والمطلوب 330.",
-      "request_id": "NR-20270102-0040"
-    },
-    {
-      "at": "2027-01-02T13:19:53Z",
-      "robot": "writer",
-      "status": "extended",
-      "reason_ar": "التمديد وصل 447 كلمة (كان 286).",
-      "request_id": "NR-20270102-0040"
-    },
-    {
-      "at": "2027-01-02T13:19:57Z",
-      "robot": "writer",
-      "status": "repeated_sections",
-      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الخلفية» و«اللي بعده» (تكرار موعد اجتماع المجلس الأعلى) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
-      "request_id": "NR-20270102-0040"
-    },
-    {
-      "at": "2027-01-02T13:19:57Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0040 في 86 ثانية (كود 1).",
-      "request_id": "NR-20270102-0040"
-    },
     {
       "at": "2027-01-02T13:20:01Z",
       "robot": "coordinator",
@@ -34566,10 +34524,49 @@
       "request_id": "NR-20270102-0046"
     },
     {
+      "at": "2027-01-02T14:19:13Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270102-0046 في 2 ثانية (كود 0).",
+      "request_id": "NR-20270102-0046"
+    },
+    {
+      "at": "2027-01-02T14:19:16Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T14:19:19Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T14:19:19Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T14:20:39Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0046 (المرحلة publisher).",
+      "request_id": "NR-20270102-0046"
+    },
+    {
       "at": "2027-01-02T14:25:07Z",
       "robot": "publisher",
       "status": "done",
-      "reason_ar": "NR-20270102-0046 كان منشور بالفعل على المدونة، اتسجّل done.",
+      "reason_ar": "نشر NR-20270102-0046 على البلوجر.",
+      "request_id": "NR-20270102-0046"
+    },
+    {
+      "at": "2027-01-02T14:25:12Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0046 في 270 ثانية (كود 0).",
       "request_id": "NR-20270102-0046"
     }
   ],
