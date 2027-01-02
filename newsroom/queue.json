@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:39Z",
+  "updated_at": "2027-01-02T10:25:42Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29735,12 +29735,6 @@
     {
       "at": "2027-01-02T09:16:01Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اسعار الذهب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T09:16:01Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «pakistan cricket saim ayub» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -31094,6 +31088,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0029 (المرحلة writer).",
+      "request_id": "NR-20270102-0029"
+    },
+    {
+      "at": "2027-01-02T10:25:41Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0029 في 12 ثانية (كود 0).",
       "request_id": "NR-20270102-0029"
     }
   ]
