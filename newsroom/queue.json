@@ -29320,20 +29320,20 @@
       },
       "image": {
         "alt": "ميناء ليماسول بخليج أكروتيري ومراكب على البحر",
-        "artist": "Çınar Civan",
-        "bytes": 246696,
-        "caption": "صورة توضيحية: خليج أكروتيري في مدينة ليماسول بقبرص — تصوير Rüdiger Stehn عبر ويكيميديا كومنز — CC BY-SA 2.0",
-        "credit": "صورة توضيحية: خليج أكروتيري في مدينة ليماسول بقبرص — تصوير Rüdiger Stehn عبر ويكيميديا كومنز — CC BY-SA 2.0",
+        "artist": "Rüdiger Stehn from Kiel, Deutschland",
+        "bytes": 216774,
+        "caption": "خليج أكروتيري في ليماسول بقبرص — تصوير Rüdiger Stehn عبر ويكيميديا كومنز — CC BY-SA 2.0",
+        "credit": "خليج أكروتيري في ليماسول بقبرص — تصوير Rüdiger Stehn عبر ويكيميديا كومنز — CC BY-SA 2.0",
         "generated_at": "2027-01-02T10:25:51Z",
         "has_burned_text": false,
         "height": 675,
-        "licence": "CC BY-SA 4.0",
+        "licence": "CC BY-SA 2.0",
         "path": "assets/news-images/NR-20270102-0028.jpg",
         "prompt": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
         "rights": "commons",
-        "source_image_url": null,
+        "source_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/020Zypern_Limassol_Akrotiri_Bay_%2814038629316%29.jpg/1280px-020Zypern_Limassol_Akrotiri_Bay_%2814038629316%29.jpg",
         "source_name": null,
-        "source_page": "https://commons.wikimedia.org/wiki/File:A_Workplace_in_Varosha,_Cyprus.jpg",
+        "source_page": "https://commons.wikimedia.org/wiki/File:020Zypern_Limassol_Akrotiri_Bay_(14038629316).jpg",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270102-0028.jpg",
         "width": 1200,
@@ -29351,7 +29351,19 @@
           "script": "scripts/media_gate2.py",
           "normalized": true
         },
-        "normalized_at": "2027-01-02T12:22:19Z"
+        "normalized_at": "20270102T133452Z",
+        "local_cover": {
+          "ok": true,
+          "asset": "assets/news-images/NR-20270102-0028.jpg",
+          "checks": {
+            "figure_present": true,
+            "body_unchanged": true,
+            "caption_once": true,
+            "local_url_only": true,
+            "url_unchanged": true
+          },
+          "at": "20270102T133452Z"
+        }
       },
       "publication": {
         "id": "1336037613564058723",
@@ -29360,7 +29372,7 @@
           "عالم"
         ],
         "published_at": "2027-01-02T14:22:20+02:00",
-        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0028.jpg",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270102-0028.jpg",
         "image_verified": true,
         "age_hours": 2.94
       },
@@ -29637,9 +29649,9 @@
       },
       "cover_backfill": {
         "status": "done",
-        "done_at": "2027-01-02T13:07:18+00:00",
+        "done_at": "2027-01-02T13:34:54+00:00",
         "done_image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270102-0028.jpg",
-        "attempts": 2,
+        "attempts": 3,
         "closed_by": "local-cover",
         "note": "already_had_cover"
       }
