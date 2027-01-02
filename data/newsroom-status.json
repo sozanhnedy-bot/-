@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T11:02:02Z",
+  "generated_at": "2027-01-02T11:04:29Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 6,
+    "queued": 7,
     "running": 0,
     "blocked": 3,
     "done": 74,
@@ -230,17 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0013",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "3 أيام بلا اغتيالات في غزة... وإسرائيل تقترح خطة تجريبية لنزع سلاح «حماس»",
-      "trend": null,
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: النص مقتطع ولا يوفر حقائق كافية لتغطية هيكل التقرير الإخباري المطلوب بالكامل. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261231-0014",
       "state": "dropped_insufficient_sources",
@@ -1493,6 +1482,24 @@
       "stage": "writer",
       "title": "توقعات بارتفاع أسعار النفط إلى 100 دولار بعد استئناف الحرب",
       "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0037",
+      "state": "queued",
+      "stage": "writer",
+      "title": "شركة مصر للطيران القابضة",
+      "trend": {
+        "title": "شركة مصر للطيران القابضة",
+        "rank": 1,
+        "source": "google_trends_sa",
+        "geo": "SA",
+        "traffic": "500+",
+        "appeared_at": "2027-01-02T10:50:00Z"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
