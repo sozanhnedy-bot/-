@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:39:04Z",
+  "updated_at": "2027-01-02T07:39:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
-      "rtarabic.com": 7,
+      "rtarabic.com": 8,
       "daralmaref.com": 2,
       "www.alquds.co.uk": 25,
       "www.youm7.com": 1,
@@ -27458,7 +27458,7 @@
       "agent_first": true,
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "created_at": "2027-01-02T06:50:01Z",
@@ -27486,15 +27486,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T07:39:21Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 328 كلمة وأقل من الحد 450، فرجع للكاتب."
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 362 كلمة وأقل من الحد 450، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T07:38:11Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 328 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0018",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27525,8 +27531,8 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T07:39:04Z",
-      "started_at": "2027-01-02T07:39:04Z",
+      "updated_at": "2027-01-02T07:39:21Z",
+      "started_at": "2027-01-02T07:39:07Z",
       "fact_sheet": {
         "block_hash": "50882d7a6d3e47f0",
         "sheet": {
@@ -27595,7 +27601,7 @@
         }
       },
       "gates": {
-        "length": 1
+        "length": 2
       },
       "rejection": {
         "robot": "writer",
@@ -27778,48 +27784,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:41:51Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (13 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:41:51Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 13 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:41:57Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:41:57Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 367 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:41:57Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0015 في 8 ثانية (كود 1).",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:41:59Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0016 (المرحلة writer).",
-      "request_id": "NR-20270102-0016"
-    },
     {
       "at": "2027-01-02T06:42:04Z",
       "robot": "writer",
@@ -29012,6 +28976,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:14Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 270)، www.annahar.com: جلب 0 حرف ← متصفح 4342 حرف (النهاية 4342)",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:15Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:15Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:21Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:21Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 323 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T07:39:21Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0018 في 15 ثانية (كود 1).",
       "request_id": "NR-20270102-0018"
     }
   ]
