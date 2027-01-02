@@ -27871,12 +27871,6 @@
     {
       "at": "2027-01-02T06:50:01Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «emirates» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:50:01Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «hava durumu» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -29100,6 +29094,12 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270102-0022: الرادار طلب الخبر «البيت الأبيض: الحرس الثوري يخطط لاغتيال ترامب» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270102-0022"
+    },
+    {
+      "at": "2027-01-02T08:00:50Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: To https://github.com/sozanhnedy-bot/- · b95beb6..63ba51c  HEAD -> main · [main e1c47ac] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 19 insertions(+), 27 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
     }
   ]
 }
