@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T00:31:37Z",
+  "generated_at": "2027-01-02T00:35:26Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (29 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
+  "attention_reason_ar": "جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
     "published_at": "2027-01-02T02:19:55+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html",
@@ -10,14 +10,14 @@
   },
   "images_ours": 31,
   "images_licensed": 4,
-  "images_none": 33,
+  "images_none": 34,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 68,
+  "published_total": 69,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 46,
   "dropped_not_important": [
@@ -59,11 +59,6 @@
   ],
   "waiting": [
     {
-      "request_id": "NR-20270101-0044",
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:49:34Z"
-    },
-    {
       "request_id": "NR-20270101-0046",
       "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
       "next_attempt_at": "2027-01-02T00:50:04Z"
@@ -74,20 +69,14 @@
       "next_attempt_at": "2027-01-02T00:50:12Z"
     }
   ],
-  "waiting_count": 3,
+  "waiting_count": 2,
   "stuck_count": 0,
-  "looping": [
-    {
-      "request_id": "NR-20270101-0044",
-      "loops": 2,
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
-    }
-  ],
+  "looping": [],
   "counts": {
     "queued": 2,
     "running": 0,
-    "blocked": 3,
-    "done": 68,
+    "blocked": 2,
+    "done": 69,
     "failed": 1,
     "dropped_insufficient_sources": 46,
     "needs_review": 0
@@ -1471,14 +1460,14 @@
     },
     {
       "request_id": "NR-20270101-0044",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "الاستخبارات الأميركية: كوبا ونيكاراغوا تعتمدان على الصين لتطوير طائرات مسيّرة وسط توترات متصاعدة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_869.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0045",
