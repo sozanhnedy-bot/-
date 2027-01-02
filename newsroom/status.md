@@ -1,12 +1,12 @@
 آخر نشر: 2027-01-02T05:57+02:00 · https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html
-بيلفّوا: 2 · تحتاج مراجعة: 8 شغلانة (blocked + failed + needs_review) · queued: 2 · running: 0 · مستنية الدور (فاصل النشر): 0
+بيلفّوا: 2 · تحتاج مراجعة: 9 شغلانة (blocked + failed + needs_review) · queued: 1 · running: 0 · مستنية الدور (فاصل النشر): 0
 الصور: 30 من إنتاجنا · 6 مرخّصة ومنسوبة · 37 بدون صورة — من 74 خبر منشور · واقفين بسبب الغلاف: 0 · اتنشر بلا غلاف: 40 (اتغطّى بعدها: 5 · باك-فيل مفتوح: 0 · من غير سجل باك-فيل: 35)
 
 # حالة غرفة الأخبار
 
-آخر تحديث: 2027-01-02T12:04:09Z
+آخر تحديث: 2027-01-02T12:07:15Z
 
-queued: 2 · running: 0 · blocked: 8 · done: 74 · failed: 1 · dropped_insufficient_sources: 61 · needs_review: 0
+queued: 1 · running: 0 · blocked: 9 · done: 74 · failed: 1 · dropped_insufficient_sources: 61 · needs_review: 0
 اترمى لنقص مصادر: 61
 محتاج مراجعة بشرية (رفض متكرر): 0
 إجمالي الشغلانات: 170 · منشورة: 74
@@ -43,7 +43,7 @@ queued: 2 · running: 0 · blocked: 8 · done: 74 · failed: 1 · dropped_insuff
 | NR-20270102-0035 | blocked | writer | — | التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270102-0036 | blocked | writer | — | توقعات بارتفاع أسعار النفط إلى 100 دولار بعد استئناف الحرب | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
 | NR-20270102-0037 | blocked | writer | شركة مصر للطيران القابضة (#1) | شركة مصر للطيران القابضة | — | — | حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code |
-| NR-20270102-0038 | queued | writer | — | وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي | — | — | الرادار طلب الخبر «وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي» من 2 مصاد |
+| NR-20270102-0038 | blocked | writer | — | وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي | — | — | مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في  |
 | NR-20270102-0039 | queued | writer | — | أميركا تعلق دعمها لعمليات العبور في مضيق هرمز | — | — | الرادار طلب الخبر «أميركا تعلق دعمها لعمليات العبور في مضيق هرمز» من 3 |
 
 ## اترمى كـ«مش مهم» (بابه النص اللي اتحكم عليه)
@@ -61,9 +61,9 @@ queued: 2 · running: 0 · blocked: 8 · done: 74 · failed: 1 · dropped_insuff
 
 - NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص
 - NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (روي
-- NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
 - NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot
+- NR-20270102-0038 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئ
 - 1 خبر منشور بصورة حقوقها غير معروفة.
