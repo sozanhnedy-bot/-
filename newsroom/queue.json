@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:14:51Z",
+  "updated_at": "2027-01-02T13:15:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31404,14 +31404,14 @@
     {
       "request_id": "NR-20270102-0040",
       "created_at": "2027-01-02T12:16:11Z",
-      "updated_at": "2027-01-02T13:14:50Z",
-      "state": "running",
+      "updated_at": "2027-01-02T13:15:18Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2027-01-02T13:11:44Z",
-      "last_error_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 49%) بعد 3 جولات تصحيح: «أعلن المتحدث الرسمي باسم وزارة الدفاع السعودية، اللواء الركن تركي المالكي، عن تع». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": "2027-01-02T13:17:18Z",
+      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار مكالمات وزير الخارجية السعودي)، «الحقائق» و«الخلفية» (استهداف القيادي بلال أبو عيسى)، «الخلفية» و«اللي بعده» (اتصالات وزير الخارجية مع باكتسان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
       "topic": {
         "title": "اتصالات عربية وخليجية مع فيصل بن فرحان لبحث تطورات المنطقة",
         "primary_url": "https://aawsat.com/node/5359452",
@@ -31477,10 +31477,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T13:15:18Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار مكالمات وزير الخارجية السعودي)، «الحقائق» و«الخلفية» (استهداف القيادي بلال أبو عيسى)، «الخلفية» و«اللي بعده» (اتصالات وزير الخارجية مع باكتسان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 3: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:14:50Z",
+      "started_at": "2027-01-02T13:14:53Z",
       "fact_sheet": {
         "block_hash": "6598d6804f796693",
         "sheet": {
@@ -31554,11 +31560,12 @@
       },
       "gates": {
         "other": 1,
-        "similarity": 1
+        "similarity": 1,
+        "repetition": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "الكاتب لسه قريب من صياغه الشرق الاوسط تشابه # بعد # جولات تصحيح اعلن المتحدث الرسمي باسم و",
+        "signature": "اقسام بتقول نفس الحكايه مرتين الحقايق و الخلفيه تكرار مكالمات وزير الخارجيه السعودي الحقاي",
         "count": 1
       }
     },
@@ -31825,54 +31832,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:11:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T12:12:53Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0032 (المرحلة writer).",
-      "request_id": "NR-20270102-0032"
-    },
-    {
-      "at": "2027-01-02T12:13:00Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0032"
-    },
-    {
-      "at": "2027-01-02T12:13:00Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0032"
-    },
-    {
-      "at": "2027-01-02T12:13:06Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0032"
-    },
-    {
-      "at": "2027-01-02T12:13:06Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 377 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
-      "request_id": "NR-20270102-0032"
-    },
-    {
-      "at": "2027-01-02T12:13:07Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0032 في 10 ثانية (كود 1).",
-      "request_id": "NR-20270102-0032"
-    },
     {
       "at": "2027-01-02T12:13:11Z",
       "robot": "coordinator",
@@ -33151,6 +33110,55 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0040 (المرحلة writer).",
       "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:14:56Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3967 حرف (النهاية 3967)",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:14:57Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:14:57Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:14Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:14Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:17Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار مكالمات وزير الخارجية السعودي)، «الحقائق» و«الخلفية» (استهداف القيادي بلال أبو عيسى)، «الخلفية» و«اللي بعده» (اتصالات وزير الخارجية مع باكتسان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:18Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0040 في 24 ثانية (كود 1).",
+      "request_id": "NR-20270102-0040"
     }
   ],
   "usage": [
@@ -34013,6 +34021,56 @@
       "json_mode": true,
       "label": "كثافة الفقرات",
       "request_id": "NR-20270102-0041"
+    },
+    {
+      "at": "2027-01-02T13:15:02Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 5194,
+      "completion_tokens": 965,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:08Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 5315,
+      "completion_tokens": 708,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:13Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 5445,
+      "completion_tokens": 623,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:14Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4895,
+      "completion_tokens": 84,
+      "json_mode": true,
+      "label": "العنوان",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:15:17Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1435,
+      "completion_tokens": 127,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0040"
     }
   ]
 }
