@@ -26284,13 +26284,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:28:00Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): إقدام، اهتزاز، التحلمات، الفجائية، التشريعية، الشحنة",
-      "request_id": "NR-20270102-0004"
-    },
-    {
       "at": "2027-01-02T02:28:03Z",
       "robot": "editor",
       "status": "step_end",
@@ -27549,6 +27542,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T04:00:15Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
