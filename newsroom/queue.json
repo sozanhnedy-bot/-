@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:27:58Z",
+  "updated_at": "2027-01-02T02:28:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25171,6 +25171,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:28:00Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-02T02:28:00Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "image": {
@@ -25185,8 +25197,8 @@
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0004",
-      "stage": "editor",
-      "state": "running",
+      "stage": "publisher",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25217,8 +25229,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:27:57Z",
-      "started_at": "2027-01-02T02:27:57Z",
+      "updated_at": "2027-01-02T02:28:00Z",
+      "started_at": "2027-01-02T02:28:00Z",
       "fact_sheet": {
         "block_hash": "09c5abe5d2637583",
         "sheet": {
@@ -25282,7 +25294,9 @@
       "gates": {
         "similarity": 1
       },
-      "rejection": null
+      "rejection": null,
+      "handoff_at": "2027-01-02T02:28:00Z",
+      "claim": null
     },
     {
       "age_hours": 4.38,
@@ -25388,13 +25402,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:36:50Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0050"
-    },
     {
       "at": "2027-01-02T00:36:56Z",
       "robot": "writer",
@@ -26673,6 +26680,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0004 (المرحلة editor).",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:00Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): إقدام، اهتزاز، التحلمات، الفجائية، التشريعية، الشحنة",
       "request_id": "NR-20270102-0004"
     }
   ]
