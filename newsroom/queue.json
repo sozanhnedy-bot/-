@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:30:16Z",
+  "updated_at": "2027-01-02T03:30:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25850,6 +25850,12 @@
           "reason_ar": "الكاتب سلّم مقال «الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية» (205 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T03:30:18Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -25858,7 +25864,7 @@
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25883,8 +25889,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:30:12Z",
-      "started_at": "2027-01-02T03:29:53Z"
+      "updated_at": "2027-01-02T03:30:18Z",
+      "started_at": "2027-01-02T03:30:18Z"
     },
     {
       "age_hours": 3.79,
@@ -25984,13 +25990,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:56:13Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270102-0002 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0002"
-    },
     {
       "at": "2027-01-02T01:56:17Z",
       "robot": "coordinator",
@@ -27248,6 +27247,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0008 في 20 ثانية (كود 0).",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:30:18Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0008 (المرحلة illustrator).",
       "request_id": "NR-20270102-0008"
     }
   ]
