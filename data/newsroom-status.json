@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T07:32:08Z",
+  "generated_at": "2027-01-02T07:33:37Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة. · جولة فاشلة 2027-01-02T06:43:37Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-02T06:41:59Z → 202",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 0,
     "blocked": 1,
     "done": 74,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0015",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "عمرو قلاوة",
-      "trend": {
-        "title": "عمرو قلاوة",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "500+",
-        "appeared_at": "2026-12-30T15:50:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار المشغّل (٣٠ ديسمبر): الخبر رفيع — مصدرين ومادة مش كافية. جرّب ٥ محاولات: ٢٧٤ و٣٣٣ و٢٥٤ كلمة، وكل مرة قرب من الحد اتقال إنه بيكرر الأقسام. الحد ٤٠٠ مابينزلش لبند واحد. مش خبر يتكتب، والقرار نهائي."
-    },
     {
       "request_id": "NR-20261230-0016",
       "state": "dropped_insufficient_sources",
@@ -1583,6 +1565,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0021",
+      "state": "queued",
+      "stage": "writer",
+      "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران",
       "trend": null,
       "url": null,
       "image_ours": false,
