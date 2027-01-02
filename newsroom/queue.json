@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:04:56Z",
+  "updated_at": "2027-01-02T13:06:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31391,8 +31391,8 @@
     {
       "request_id": "NR-20270102-0040",
       "created_at": "2027-01-02T12:16:11Z",
-      "updated_at": "2027-01-02T12:16:11Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T13:06:08Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": "2027-01-02T13:01:11Z",
@@ -31432,9 +31432,16 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب الخبر «اتصالات عربية وخليجية مع فيصل بن فرحان لبحث تطورات المنطقة» من 2 مصادر (مسار الخلاصات)."
+        },
+        {
+          "at": "2027-01-02T13:06:08Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "agent_first": true
+      "agent_first": true,
+      "started_at": "2027-01-02T13:06:08Z"
     },
     {
       "request_id": "NR-20270102-0041",
@@ -31640,13 +31647,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T11:53:52Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0037"
-    },
     {
       "at": "2027-01-02T11:53:52Z",
       "robot": "writer",
@@ -32965,6 +32965,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:06:08Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0040 (المرحلة writer).",
+      "request_id": "NR-20270102-0040"
     }
   ],
   "usage": [
