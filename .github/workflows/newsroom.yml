@@ -323,3 +323,24 @@ jobs:
           except Exception as exc:  # noqa: BLE001 - الحارس نفسه ما يفشّلش التشغيل
               print(f"تعذّر فحص news.json: {type(exc).__name__}: {exc}", flush=True)
           PYCODE
+
+      - name: شغّل الرادار — dispatch، مش استدعاء داخلي
+        # قرار ٢ يناير ٢٠٢٧: الرادار بره الجولة، بس بيفضل بيتغذى من هنا كمان عشان
+        # جدولة الملفات الجديدة في GitHub بتتأخر ساعات. dispatch بيرجع فورًا، فالجولة
+        # ما بتستناش الرادار ولا بتدفع من وقتها. مجموعة `newsroom-radar` بتصفّ النسخ.
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          code=$(curl -s -o /tmp/radar-dispatch.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/radar.yml/dispatches" \
+            -d '{"ref":"main"}')
+          if [ "$code" = "204" ]; then
+            echo "طلبنا الرادار (dispatch)"
+          else
+            echo "::warning::dispatch الرادار رد HTTP $code — الجولة مش هتفشل بسببه"
+            cat /tmp/radar-dispatch.json || true
+          fi
