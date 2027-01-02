@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:02:12Z",
+  "updated_at": "2027-01-02T02:02:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24922,6 +24922,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-02T02:02:14Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -24937,7 +24943,7 @@
       "publication": null,
       "request_id": "NR-20270102-0003",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24962,8 +24968,8 @@
         ],
         "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران"
       },
-      "updated_at": "2027-01-02T02:02:10Z",
-      "started_at": "2027-01-02T02:02:10Z",
+      "updated_at": "2027-01-02T02:02:14Z",
+      "started_at": "2027-01-02T02:02:14Z",
       "fact_sheet": {
         "block_hash": "561afe98f9f99fa4",
         "sheet": {
@@ -25123,12 +25129,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:50:27Z",
-      "robot": "radar",
-      "status": "not_news",
-      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين ام القرى» ترفيهي أو تهاني — اتخطى قبل المصادر."
-    },
     {
       "at": "2027-01-01T23:50:27Z",
       "robot": "radar",
@@ -26402,6 +26402,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270102-0003 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270102-0003"
+    },
+    {
+      "at": "2027-01-02T02:02:14Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0003 (المرحلة editor).",
       "request_id": "NR-20270102-0003"
     }
   ]
