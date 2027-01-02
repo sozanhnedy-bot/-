@@ -324,7 +324,18 @@ BARE_ENTITIES = (
     "طهران", "بغداد", "دمشق", "بيروت", "القدس", "واشنطن", "موسكو", "الرياض", "دبي",
     "أبوظبي", "الدوحة", "الكويت العاصمة", "القاهرة", "أنقرة", "لندن", "باريس",
 )
+# أسماء قنوات وصحف: ترند اسمه «سكاي نيوز عربية» أو «الجزيرة» اسم موضوع مش خبر.
+# الحادثة (٢ يناير ٢٠٢٧): الرادار طلب بند NR-20270102-0019 عنوانه «سكاي نيوز عربية».
+MEDIA_NAMES = (
+    "سكاي نيوز عربية", "سكاي نيوز", "الجزيرة", "الجزيرة مباشر", "العربية", "الحدث",
+    "سي إن إن", "سي ان ان", "بي بي سي", "بي بي سي عربي", "فرانس ٢٤", "فرانس 24",
+    "روسيا اليوم", "آر تي", "ار تي", "سبوتنيك", "تاس", "رويترز", "أسوشيتد برس",
+    "فرانس برس", "سي سي تي في", "شينخوا", "إرنا", "فارس", "تسنيم", "الميادين",
+    "المنار", "العربية الحدث", "الشرق", "الشرق الأوسط", "النهار", "عربي21", "سبق",
+    "القدس العربي", "الغد", "المصري اليوم", "الوطن", "اليوم السابع",
+)
 NOT_NEWS_NORMALIZED = tuple(common.normalize_ar(word) for word in NOT_NEWS_WORDS)
+MEDIA_NAMES_NORMALIZED = tuple(common.normalize_ar(word) for word in MEDIA_NAMES)
 BARE_ENTITIES_NORMALIZED = tuple(common.normalize_ar(word) for word in BARE_ENTITIES)
 BARE_TOKENS = {token for entry in BARE_ENTITIES_NORMALIZED for token in entry.split()}
 BARE_TOKENS |= {"دولة", "جمهورية", "مملكة", "العربية", "المتحدة", "الإسلامية", "الجمهورية"}
@@ -351,6 +362,8 @@ def not_a_headline(text: str) -> str | None:
     has_marker = any(common.normalize_ar(marker) in plain for marker in NEWS_MARKERS)
     if plain in BARE_ENTITIES_NORMALIZED:
         return "اسم موضوع مش جملة خبرية"
+    if plain in MEDIA_NAMES_NORMALIZED:
+        return "اسم قناة/صحيفة مش جملة خبرية"
     if len(tokens) < MIN_HEADLINE_WORDS and not has_marker:
         return "عنوان ناقص (مش جملة خبرية)"
     # عنوان كل كلماته اسم مكان/جهة = اسم موضوع برضه («دولة الإمارات»). عنوان فيه
