@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:09:02Z",
+  "updated_at": "2027-01-02T05:09:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26671,12 +26671,6 @@
       "at": "2027-01-02T02:53:43Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T02:53:43Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -27936,6 +27930,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 137)",
+      "request_id": "NR-20270102-0013"
+    },
+    {
+      "at": "2027-01-02T05:09:04Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0013 في 6 ثانية (كود 0).",
       "request_id": "NR-20270102-0013"
     }
   ]
