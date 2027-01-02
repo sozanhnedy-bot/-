@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:08:54Z",
+  "updated_at": "2027-01-02T05:08:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26617,6 +26617,12 @@
           "reason_ar": "الرادار طلب الخبر «ترامب بعد استهداف خامنئي: سنعرف مصيره خلال يوم أو اثنين» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T05:08:56Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -26625,7 +26631,7 @@
       "publication": null,
       "request_id": "NR-20270102-0013",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26650,16 +26656,11 @@
         ],
         "title": "ترامب بعد استهداف خامنئي: سنعرف مصيره خلال يوم أو اثنين"
       },
-      "updated_at": "2027-01-02T04:05:55Z"
+      "updated_at": "2027-01-02T05:08:56Z",
+      "started_at": "2027-01-02T05:08:56Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:53:43Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «عاجل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
     {
       "at": "2027-01-02T02:53:43Z",
       "robot": "radar",
@@ -27922,6 +27923,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0012 في 15 ثانية (كود 1).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T05:08:56Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0013 (المرحلة writer).",
+      "request_id": "NR-20270102-0013"
     }
   ]
 }
