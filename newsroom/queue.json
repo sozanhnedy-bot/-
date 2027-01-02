@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:28:54Z",
+  "updated_at": "2027-01-02T12:30:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30956,13 +30956,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T10:30:00Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0030"
-    },
-    {
       "at": "2027-01-02T10:32:19Z",
       "robot": "writer",
       "status": "json_retry",
@@ -32282,6 +32275,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:30:48Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ],
   "usage": [
