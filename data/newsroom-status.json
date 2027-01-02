@@ -1,23 +1,23 @@
 {
-  "generated_at": "2027-01-02T00:37:03Z",
+  "generated_at": "2027-01-02T01:03:11Z",
   "needs_attention": true,
   "attention_reason_ar": "جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
-    "published_at": "2027-01-02T02:19:55+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html",
-    "request_id": "NR-20270101-0045",
-    "title": "إحباط مخطط إرهابي لاستهداف احتفالات رأس السنة في طرطوس واعتقال عناصر تخريبية"
+    "published_at": "2027-01-02T03:02:12+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
+    "request_id": "NR-20270101-0046",
+    "title": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية"
   },
   "images_ours": 31,
   "images_licensed": 4,
-  "images_none": 34,
+  "images_none": 35,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 69,
+  "published_total": 70,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 46,
   "dropped_not_important": [
@@ -59,24 +59,24 @@
   ],
   "waiting": [
     {
-      "request_id": "NR-20270101-0046",
-      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:50:04Z"
-    },
-    {
       "request_id": "NR-20270101-0048",
       "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:50:12Z"
+      "next_attempt_at": "2027-01-02T01:32:20Z"
+    },
+    {
+      "request_id": "NR-20270102-0001",
+      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-02T01:32:08Z"
     }
   ],
   "waiting_count": 2,
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 1,
     "running": 0,
     "blocked": 2,
-    "done": 69,
+    "done": 70,
     "failed": 1,
     "dropped_insufficient_sources": 46,
     "needs_review": 0
@@ -1482,14 +1482,14 @@
     },
     {
       "request_id": "NR-20270101-0046",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270101-0047",
@@ -1547,18 +1547,18 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "الكاتب لسه قريب من صياغة «CNN بالعربية» (تشابه 51%) بعد 3 جولات تصحيح: «نشرت ملك زاهر تدوينة عبر خاصية القصص الرقمية أوضحت فيها أن «تم الانفصال بيني وبي». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
+      "last_error_ar": "المقال 227 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0001",
-      "state": "queued",
-      "stage": "writer",
-      "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران",
+      "state": "blocked",
+      "stage": "publisher",
+      "title": "تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
     }
   ]
 }
