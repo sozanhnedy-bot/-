@@ -32184,13 +32184,6 @@
     {
       "at": "2027-01-02T12:50:10Z",
       "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0036"
-    },
-    {
-      "at": "2027-01-02T12:50:10Z",
-      "robot": "writer",
       "status": "fact_sheet",
       "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
       "request_id": "NR-20270102-0036"
@@ -33503,6 +33496,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:50:20Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
