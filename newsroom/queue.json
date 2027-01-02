@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:02:01Z",
+  "updated_at": "2027-01-02T09:03:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28145,6 +28145,12 @@
           "reason_ar": "الرادار طلب الخبر «الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T09:03:10Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -28153,7 +28159,7 @@
       "publication": null,
       "request_id": "NR-20270102-0023",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28178,7 +28184,8 @@
         ],
         "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق"
       },
-      "updated_at": "2027-01-02T08:17:07Z"
+      "updated_at": "2027-01-02T09:03:10Z",
+      "started_at": "2027-01-02T09:03:10Z"
     },
     {
       "age_hours": 0.81,
@@ -28294,12 +28301,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:53:11Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «weather» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T06:53:11Z",
       "robot": "radar",
@@ -29555,6 +29556,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T09:03:10Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0023 (المرحلة writer).",
+      "request_id": "NR-20270102-0023"
     }
   ]
 }
