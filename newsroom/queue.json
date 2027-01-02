@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:54:00Z",
+  "updated_at": "2027-01-02T06:55:16Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26600,6 +26600,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T06:55:16Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 2: رجع للطابور بعد 10 دقيقة، من غير احتساب محاولة)"
         }
       ],
       "image": {
@@ -26611,11 +26617,11 @@
         "generated_at": "2027-01-02T05:11:21Z"
       },
       "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
-      "next_attempt_at": "2027-01-02T05:36:05Z",
+      "next_attempt_at": "2027-01-02T07:05:16Z",
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "editor",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26640,7 +26646,7 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T06:39:13Z",
+      "updated_at": "2027-01-02T06:55:16Z",
       "started_at": "2027-01-02T06:39:13Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
@@ -26743,7 +26749,7 @@
         "signature": "غلطه املاييه محتمله كلمات مش متطابقه مع اي كلمه في المصادر وفيها حرف ساقط او زايد الاعتداا",
         "count": 2
       },
-      "cut_count": 1
+      "cut_count": 2
     },
     {
       "age_hours": 1.57,
