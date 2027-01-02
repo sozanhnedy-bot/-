@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:38:07Z",
+  "updated_at": "2027-01-02T01:38:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24104,49 +24104,61 @@
         },
         {
           "at": "2027-01-02T00:20:09Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T00:20:12Z",
+          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T01:02:18Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T01:02:20Z",
+          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
-          "state": "blocked",
-          "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T01:37:47Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T01:37:51Z",
+          "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "publisher",
-          "state": "queued",
-          "reason_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
+        },
+        {
+          "at": "2027-01-02T01:38:42Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T01:38:43Z",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "robot": "publisher",
+          "state": "blocked"
         }
       ],
       "image": null,
-      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
-      "next_attempt_at": "2027-01-02T01:38:21Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-02T02:07:43Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T01:37:51Z",
-      "state": "queued",
+      "started_at": "2027-01-02T01:38:42Z",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24171,7 +24183,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T01:37:51Z",
+      "updated_at": "2027-01-02T01:38:43Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
