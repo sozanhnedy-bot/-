@@ -1,30 +1,5 @@
-[coordinator] الطابور فيه 3 بنود — طلب بند جديد من الرادار
-[radar] المصري اليوم: خلاصة مش XML صالح
-[radar] خلاصات: 15 · مرشّح: 184
-[radar] ترندات: 20
-[radar] ترند مستخدم قبل كده (blog · 2026-12-29): سعر الذهب
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): الشروق
-[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): weather
-[main a52c302] newsroom: رادار أضاف الطلب NR-20270102-0014
- 1 file changed, 90 insertions(+), 26 deletions(-)
-Unstaged changes after reset:
-M	newsroom/logs/coordinator-last.log
-M	newsroom/queue.json
-[main d20d5b3] newsroom: رادار أضاف الطلب NR-20270102-0014
- 1 file changed, 90 insertions(+), 26 deletions(-)
-[git] pushed after merge (attempt 1): newsroom: رادار أضاف الطلب NR-20270102-0014
-{"request_id": "NR-20270102-0014", "title": "الإمارات العربية المتحدة", "mode": "trend", "trend": "الإمارات العربية المتحدة", "rank": 2, "sources": ["صحيفة سبق الإلكترونية", "Reuters", "جريدة الشرق"]}
-[chain] radar → writer (newsroom-writer.yml): تم
-To https://github.com/sozanhnedy-bot/-
-   f3a1c3a..d20d5b3  HEAD -> main
-[main b52a62f] newsroom: بدء writer على NR-20270102-0012
- 1 file changed, 17 insertions(+), 10 deletions(-)
-Unstaged changes after reset:
-M	newsroom/logs/coordinator-last.log
-M	newsroom/queue.json
-[main 2155e60] newsroom: بدء writer على NR-20270102-0012
- 1 file changed, 20 insertions(+), 13 deletions(-)
-To https://github.com/sozanhnedy-bot/-
-   d20d5b3..2155e60  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0012
-[coordinator] writer → NR-20270102-0012
+[coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
+[main af48253] newsroom: استرجاع شغلانة متوقفة
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+From https://github.com/sozanhnedy-bot/-
+ * branch            main       -> FETCH_HEAD
