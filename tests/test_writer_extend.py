@@ -63,9 +63,11 @@ class RequiredWordsTests(unittest.TestCase):
         self.assertEqual(writer.min_article_words({"sources": SOURCES}), 450)
         self.assertEqual(writer.min_article_words({"sources": SOURCES * 3}), 450)
 
-    def test_the_extension_path_is_gone(self):
+    def test_the_extension_is_one_explicit_attempt_not_a_loop(self):
+        """قرار ٢ يناير ٢٠٢٧: مسار التمديد القديم (حلقة) اتشال، ومحلّه محاولة واحدة صريحة."""
         self.assertFalse(hasattr(writer, "extend_article"))
-        self.assertFalse(hasattr(writer, "EXTEND_PROMPT"))
+        self.assertTrue(hasattr(writer, "extend_article_once"))
+        self.assertTrue(hasattr(writer, "EXTEND_PROMPT"))
 
 
 if __name__ == "__main__":
