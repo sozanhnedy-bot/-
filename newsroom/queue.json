@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:09:24Z",
+  "updated_at": "2027-01-02T13:09:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31398,14 +31398,14 @@
     {
       "request_id": "NR-20270102-0040",
       "created_at": "2027-01-02T12:16:11Z",
-      "updated_at": "2027-01-02T13:09:24Z",
-      "state": "running",
+      "updated_at": "2027-01-02T13:09:44Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T13:08:33Z",
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
+      "next_attempt_at": "2027-01-02T13:11:44Z",
+      "last_error_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 49%) بعد 3 جولات تصحيح: «أعلن المتحدث الرسمي باسم وزارة الدفاع السعودية، اللواء الركن تركي المالكي، عن تع». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
       "topic": {
         "title": "اتصالات عربية وخليجية مع فيصل بن فرحان لبحث تطورات المنطقة",
         "primary_url": "https://aawsat.com/node/5359452",
@@ -31459,10 +31459,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T13:09:44Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 49%) بعد 3 جولات تصحيح: «أعلن المتحدث الرسمي باسم وزارة الدفاع السعودية، اللواء الركن تركي المالكي، عن تع». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:09:24Z",
+      "started_at": "2027-01-02T13:09:27Z",
       "fact_sheet": {
         "block_hash": "6598d6804f796693",
         "sheet": {
@@ -31535,11 +31541,12 @@
         }
       },
       "gates": {
-        "other": 1
+        "other": 1,
+        "similarity": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i",
+        "signature": "الكاتب لسه قريب من صياغه الشرق الاوسط تشابه # بعد # جولات تصحيح اعلن المتحدث الرسمي باسم و",
         "count": 1
       }
     },
@@ -31747,45 +31754,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:03:02Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T12:03:04Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T12:03:04Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T12:06:58Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0038 (المرحلة writer).",
-      "request_id": "NR-20270102-0038"
-    },
-    {
-      "at": "2027-01-02T12:07:04Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 369)",
-      "request_id": "NR-20270102-0038"
-    },
-    {
-      "at": "2027-01-02T12:07:05Z",
-      "robot": "ai",
-      "status": "model_fallback",
-      "reason_ar": "gemini-3.5-flash خلصت حصته (429) — جرّبنا gemini-3.1-flash-lite على نفس النداء.",
-      "request_id": "NR-20270102-0038"
-    },
     {
       "at": "2027-01-02T12:07:07Z",
       "robot": "writer",
@@ -33072,6 +33040,48 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0040 (المرحلة writer).",
       "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:31Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3967 حرف (النهاية 3967)",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:31Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:31Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:36Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:37Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 3 جملة قريبة من المصدر — الشرق الأوسط 49%، الشرق الأوسط 24%، النهار 38%",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:44Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0040 في 18 ثانية (كود 1).",
+      "request_id": "NR-20270102-0040"
     }
   ],
   "usage": [
@@ -33853,6 +33863,36 @@
       "completion_tokens": 0,
       "json_mode": true,
       "label": "المقال",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:36Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 6131,
+      "completion_tokens": 1974,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:37Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1160,
+      "completion_tokens": 10,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0040"
+    },
+    {
+      "at": "2027-01-02T13:09:44Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1360,
+      "completion_tokens": 1880,
+      "json_mode": true,
+      "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0040"
     }
   ]
