@@ -226,8 +226,12 @@ def _top_fingerprint(queue: dict) -> dict[str, str]:
 # ترتيب الحالات: الحالة اللي مشيت أبعد في الطريق تغلب في التعارض. النشر (done)
 # أقوى دليل موجود في البند، فما ينفعش تشغيلة بدأت قبل النشر ودفعت بعده ترجّعه.
 STATE_RANK = {
+    # «running» أقل من «queued» عن قصد: الحادثة (٢ يناير ٢٠٢٧) — المحرر وقع على
+    # NR-20270102-0008 وساب نسخته running، والمنسّق سجّل الفشل ورجّع البند queued.
+    # الدمج كان بيعتبر running أعلى، فنسخة التشغيلة الميتة كانت بترجّع البند running
+    # من غير سبب كل مرة. النسخة اللي شايفاها «شغالة» هي أقل نسخة تستحق الثقة.
+    "running": -1,
     "queued": 0,
-    "running": 1,
     "blocked": 2,
     "failed": 3,
     "closed_quality_gate": 4,
@@ -280,6 +284,11 @@ def merge_item_fields(base_item: dict, our_item: dict, their_item: dict) -> dict
             continue
         if _dump(value) == _dump(base_item.get(key)):
             continue  # احنا ما غيّرناهوش
+        if (key == "state" and str(value) == STATE_RUNNING
+                and their_item.get("state") not in (None, STATE_RUNNING)):
+            # نسختنا بتقول «شغالة» والنسخة التانية لأ: تشغيلتنا دي أقدم أو ماتت،
+            # وكتابة running فوق نسخة أحدث بترجّع البند العالق من غير سبب (٢ يناير).
+            continue
         if _dump(value) == _dump(their_item.get(key)):
             continue  # نفس القيمة عند الاتنين
         if _dump(their_item.get(key)) == _dump(base_item.get(key)):
@@ -944,6 +953,18 @@ class Fatal(RobotError):
 
 
 ROBOT_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_ROBOT_TIMEOUT_SECONDS") or 1500)
+
+# آخر ما كتبه الروبوت على stderr/stdout: بيتحط على البند لما يخرج بكود فشل بدون سبب.
+LAST_ROBOT_TAIL = ""
+
+
+def robot_output_tail(lines: int = 3, limit: int = 400) -> str:
+    """آخر سطور من مخرجات الروبوت اللي وقع، جاهزة تتحط في سبب الفشل."""
+    text = (LAST_ROBOT_TAIL or "").strip()
+    if not text:
+        return ""
+    tail = [line.strip() for line in text.splitlines() if line.strip()][-lines:]
+    return " · ".join(tail)[:limit]
 # حد أدنى لانتظار بند شغّال (running) من غير next_attempt_at. الحادثة (٢ يناير ٢٠٢٧):
 # المحرر خرج بكود ١ على NR-20270102-0008 وسابه running من غير سبب، والمنسّق حسب
 # الانتظار صفر فطلب جولة كل دقيقة — ٥ جولات في ٥ دقايق بتحرق دقايق Actions وتمسح
@@ -998,9 +1019,20 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
     env["NEWSROOM_IN_PASS"] = "1"
     try:
         completed = subprocess.run(command, cwd=str(ROOT), env=env,
-                                   timeout=ROBOT_TIMEOUT_SECONDS)
+                                   timeout=ROBOT_TIMEOUT_SECONDS,
+                                   capture_output=True, text=True)
+        # الحادثة (٢ يناير ٢٠٢٧): المحرر خرج بكود ١ مرتين على نفس البند، وسبب الانهيار
+        # كان في لوج Actions بس — الطابور فضل من غير سبب. بنمسك آخر ١٥٠٠ حرف من
+        # المخرجات ونحطها على البند، وبنطبعها في اللوج زي الأول.
+        global LAST_ROBOT_TAIL
+        LAST_ROBOT_TAIL = ((completed.stderr or "") + (completed.stdout or ""))[-1500:]
+        if completed.stdout:
+            print(completed.stdout, end="", flush=True)
+        if completed.stderr:
+            print(completed.stderr, end="", file=sys.stderr, flush=True)
         return completed.returncode
     except subprocess.TimeoutExpired:
+        LAST_ROBOT_TAIL = ""
         print(f"[pass] {robot} اتعلّق أكتر من {ROBOT_TIMEOUT_SECONDS // 60} دقيقة واتقفل",
               flush=True)
         return 124

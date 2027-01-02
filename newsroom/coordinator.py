@@ -526,7 +526,11 @@ def run_pass(queue: dict, max_steps: int) -> dict:
             note = f"{robot} فشل بكود {code} بعد {took} ثانية"
             if code == 124:
                 note += f" (اتقفل على حد الوقت {common.ROBOT_TIMEOUT_SECONDS // 60} دقيقة)"
-            note += " — العملية ماسجّلتش سببًا تفصيليًا."
+            tail = common.robot_output_tail()
+            if tail:
+                note += " — آخر ما كتبه: " + tail
+            else:
+                note += " — العملية ماسجّلتش سببًا تفصيليًا."
             updated["last_error_ar"] = note
             common.record_event(updated, robot, str(updated.get("state") or common.STATE_QUEUED),
                                 note)
