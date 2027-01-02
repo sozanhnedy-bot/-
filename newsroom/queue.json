@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:03:13Z",
+  "updated_at": "2027-01-02T01:03:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 4,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 18,
+      "www.alquds.co.uk": 19,
       "www.youm7.com": 1
     },
     "idle_chain": 0
@@ -24548,12 +24548,6 @@
     {
       "at": "2027-01-01T22:45:06Z",
       "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270101-0048: الرادار طلب الخبر «انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270101-0048"
@@ -25868,6 +25862,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T01:03:31Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
+      "request_id": "NR-20270102-0001"
     }
   ]
 }
