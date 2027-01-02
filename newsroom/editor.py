@@ -883,7 +883,7 @@ def check(queue: dict, item: dict) -> None:
                 "فرجع للكاتب يختار الليبل من محتوى الخبر.",
                 target_stage=common.STAGE_WRITER)
 
-    check_length(article, topic)
+    check_length(article, topic, str(item.get("written_by") or ""))
 
     named = [source for source in (article.get("sources") or []) if source.get("url")]
     named_hosts = {host_of(source["url"]) for source in named}
@@ -935,7 +935,10 @@ def check(queue: dict, item: dict) -> None:
     check_quotes(item)
 
 
-def check_length(article: dict, topic: dict | None = None) -> None:
+AGENT_MIN_WORDS = 150
+
+
+def check_length(article: dict, topic: dict | None = None, written_by: str = "") -> None:
     """طول المقال مقابل الأرضية اللي الكاتب قبل بيها المقال.
 
     إعادة حساب الأرضية هنا من topic.source_words بترفض مقال قبلناه بنفسنا (٢ يناير
@@ -943,8 +946,14 @@ def check_length(article: dict, topic: dict | None = None) -> None:
     لفّ ٤ مرات واتقفل ٧ ساعات بسبب «other»). الرقم المسجّل وقت القبول هو المرجع.
     """
     words = int(article.get("word_count") or common.word_count(article.get("text") or ""))
-    # حتى لو المقال محفوظ بأرضية قديمة (٢٥٠/٢٠٠)، المحرر بيقيس على الأرضية الحالية.
-    floor = max(int(article.get("words_floor") or 0), writer.MIN_WORDS)
+    if str(written_by or "").strip() == "agent":
+        # بند الوكيل طوله بيقيسه مصدره مش عدّاد كلمات (قرار ٢ يناير ٢٠٢٧). أرضية ٤٥٠
+        # للكاتب الآلي بس؛ مقالات الوكيل ٢٠٠–٢٧٥ كلمة، فلو اتطبقت عليها كلها هتترفض.
+        # الأرضية ١٥٠ هنا عشان ما ينشرش سطرين.
+        floor = AGENT_MIN_WORDS
+    else:
+        # حتى لو المقال محفوظ بأرضية قديمة (٢٥٠/٢٠٠)، المحرر بيقيس على الأرضية الحالية.
+        floor = max(int(article.get("words_floor") or 0), writer.MIN_WORDS)
     if words < floor:
         raise common.Rejection(f"طول المقال {words} كلمة وأقل من الحد {floor}، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
