@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:37:26Z",
+  "updated_at": "2027-01-02T03:38:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25932,6 +25932,12 @@
           "reason_ar": "الرادار طلب الخبر «أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T03:38:59Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -25940,7 +25946,7 @@
       "publication": null,
       "request_id": "NR-20270102-0009",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25965,7 +25971,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T02:53:43Z"
+      "updated_at": "2027-01-02T03:38:59Z",
+      "started_at": "2027-01-02T03:38:59Z"
     },
     {
       "age_hours": 0.12,
@@ -26017,12 +26024,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:01:41Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
-    },
     {
       "at": "2027-01-02T02:01:41Z",
       "robot": "radar",
@@ -27286,6 +27287,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T03:38:59Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0009 (المرحلة writer).",
+      "request_id": "NR-20270102-0009"
     }
   ]
 }
