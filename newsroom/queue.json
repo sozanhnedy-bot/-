@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:25:04Z",
+  "updated_at": "2027-01-02T02:27:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25111,6 +25111,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 63%) بعد 3 جولات تصحيح: «أكد مسؤول عسكري أميركي أن «القوات الجوية الأميركية استخدمت قنبلة \"جي بي يو 43\"، ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T02:27:28Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -25119,7 +25125,7 @@
       "publication": null,
       "request_id": "NR-20270102-0004",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25150,8 +25156,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:24:59Z",
-      "started_at": "2027-01-02T02:24:29Z",
+      "updated_at": "2027-01-02T02:27:28Z",
+      "started_at": "2027-01-02T02:27:28Z",
       "fact_sheet": {
         "block_hash": "6aa698a960229d67",
         "sheet": {
@@ -25319,13 +25325,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:20:22Z",
-      "robot": "publisher",
-      "status": "step_end",
-      "reason_ar": "publisher خلّص على NR-20270101-0044 في 2 ثانية (كود 0).",
-      "request_id": "NR-20270101-0044"
-    },
     {
       "at": "2027-01-02T00:20:26Z",
       "robot": "coordinator",
@@ -26602,6 +26601,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:27:28Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0004 (المرحلة writer).",
+      "request_id": "NR-20270102-0004"
     }
   ]
 }
