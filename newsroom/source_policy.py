@@ -57,6 +57,12 @@ BANNED_PRIMARY = {
 # الطبقة اللي لازم واحد منها يكون موجود في أي خبر حساس.
 WIRE_TIER = {"reuters.com", "apnews.com", "afp.com", "bbc.com", "bbc.co.uk"}
 
+# مصدر أول-الدرجة: بيسدّ مكان الوكالة لما الوكالات الأربعة مش في الخلاصة العربية.
+# قرار ٢ يناير ٢٠٢٧: الشرط كان محصور في الوكالات، فقفل 0021 وهو بخبر من ثلاثة مصادر
+# مسموحة من تلات أصول مختلفة. الشرط بقى «وكالة أو أول-درجة».
+TOP_TIER = {"bbc.com", "bbc.co.uk", "cnn.com", "arabic.cnn.com", "nytimes.com",
+            "theguardian.com", "ft.com", "france24.com", "dw.com"}
+
 # الأخبار اللي عليها الشرط ده: ضربات/نووي/اغتيال/مقتل.
 TRIGGER_WORDS = (
     "ضربة", "ضربات", "هجوم", "هجمات", "قصف", "صاروخ", "صاروخي", "صاروخية",
@@ -164,7 +170,8 @@ def evaluate(sources: list[dict], title: str = "", body: str = "") -> dict:
             unknown.append(entry)
 
     allowed_origins = {entry["origin"] for entry in allowed}
-    has_wire = any(domain_key(host_of(entry["url"])) in WIRE_TIER for entry in allowed)
+    has_wire = any(domain_key(host_of(entry["url"])) in (WIRE_TIER | TOP_TIER)
+                   for entry in allowed)
     needed = needs_two_sources(title, body)
     ok = True
     reason = ""
@@ -175,7 +182,8 @@ def evaluate(sources: list[dict], title: str = "", body: str = "") -> dict:
         if len(allowed_origins) < 2:
             missing.append(f"أصلين مختلفين (فيه {len(allowed_origins)})")
         if not has_wire:
-            missing.append("واحد من رويترز/أسوشيتد برس/فرانس برس/بي بي سي")
+            missing.append("مصدر أول-درجة (رويترز/أسوشيتد برس/فرانس برس/بي بي سي/"
+                           "سي إن إن/نيويورك تايمز/الجارديان/فايننشال تايمز/فرانس ٢٤/دويتشه فيله)")
         if missing:
             ok = False
             listed = "، ".join(
