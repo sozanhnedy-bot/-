@@ -376,6 +376,17 @@ def extend_article_once(client, model: str, article: dict | None, material: str,
     try:
         extended = validate(payload, topic, min_headings)
     except common.RobotError:
+        # قرار ٢ يناير ٢٠٢٧: التمديد ممكن يصلّح أقسام ناقصة أو عنوان، فمش بنرمي الناتج
+        # لمجرد إن الفحص رفضه. بنرجّع النص الأطول والمسار الرئيسي يتحقق منه تاني.
+        html = str((payload or {}).get("html") or "") if isinstance(payload, dict) else ""
+        words = common.word_count(common.strip_tags(html))
+        if html and words > have:
+            common.log_run(queue, "writer", "extend_recheck",
+                           f"التمديد طلّع {words} كلمة (كان {have}) — إعادة تحقق بدل رفض.",
+                           item["request_id"])
+            common.save_queue(queue)
+            return {"html": html, "text": common.strip_tags(html), "word_count": words,
+                    "title": str((article or {}).get("title") or "")}
         return None
     if extended["word_count"] >= required:
         common.log_run(queue, "writer", "extended",
@@ -388,6 +399,38 @@ def extend_article_once(client, model: str, article: dict | None, material: str,
                    item["request_id"])
     common.save_queue(queue)
     return None
+
+
+def ensure_floor(payload: dict | None, article: dict | None, required: int, *,
+                 client, model: str, material: str, queue: dict, item: dict,
+                 topic: dict | None = None, min_headings=None,
+                 error: Exception | None = None) -> tuple[dict | None, Exception | None]:
+    """القاعدة المكتوبة (قرار ٢ يناير ٢٠٢٧): أي مقال تحت الأرضية يعدّي على التمديد قبل
+    أي رفض تاني.
+
+    الأقسام الناقصة والعناوين مش سبب لرمي مقال قصير — التمديد ممكن يصلّحهم كمان.
+    قبل كده كان أي رفض غير «أقل من الحد» بيطلع `raise` فورًا، والتمديد عمره ما اتندى
+    في الحالة دي (ده اللي خلّى بنود كتير تتقفل على الطول الليلة).
+
+    بيرجّع (المقال، الخطأ): لو التمديد نجح بيرجّع مقال متحقق منه وخطأ None.
+    """
+    payload = payload or {}
+    words = int((article or {}).get("word_count") or common.word_count(
+        common.strip_tags(str(payload.get("html") or "")) or str(payload.get("text") or "")))
+    if article is not None and words >= required:
+        return article, error
+    seed = article or {"html": str(payload.get("html") or ""), "word_count": words}
+    extended = extend_article_once(client, model, seed, material, required, queue, item,
+                                   topic=topic, min_headings=min_headings)
+    if extended is None:
+        return article, error
+    merged = dict(payload)
+    merged["html"] = extended.get("html") or merged.get("html")
+    merged["text"] = extended.get("text") or merged.get("text")
+    try:
+        return validate(merged, topic, min_headings), None
+    except common.RobotError as exc:
+        return None, exc
 
 
 def call_model_json(client, model: str, prompt: str, *, temperature: float, max_tokens: int,
@@ -1768,20 +1811,17 @@ def handler(queue: dict, item: dict | None) -> None:
     article = None
     short_error = None
     min_headings = required_sections(fact_sheet) if isinstance(payload, dict) and payload.get("sections") else None
+    # قرار ٢ يناير ٢٠٢٧ (القاعدة المكتوبة): أي مقال تحت الأرضية يعدّي على التمديد قبل
+    # أي رفض تاني. الأقسام الناقصة والعناوين مش سبب لرمي مقال قصير — التمديد ممكن
+    # يصلّحهم كمان. قبل كده كان أي رفض غير «أقل من الحد» بيطلع `raise` فورًا،
+    # والتمديد عمره ما اتندى في الحالة دي.
     try:
         article = validate(payload, topic, min_headings)
     except common.RobotError as exc:
-        if "أقل من الحد" not in str(exc):
-            raise
-        short_error = exc
-    if article is None or article["word_count"] < required:
-        # محاولة تمديد واحدة من نفس المادة قبل ما البند يرجع (قرار ٢ يناير ٢٠٢٧).
-        # الكاتب بيطلع ٣٢٠–٤٠٦ كلمة والأرضية ٤٥٠، فالإغلاق على أول قياس كان بيقتل
-        # بنود سليمة. التمديد من المادة نفسها، وممنوع كلام من برّه.
-        extended = extend_article_once(client, model, article, writing_block, required,
-                                       queue, item, topic=topic, min_headings=min_headings)
-        if extended is not None and extended["word_count"] >= required:
-            article = extended
+        article, short_error = None, exc
+    article, short_error = ensure_floor(payload, article, required, client=client, model=model,
+                                        material=writing_block, queue=queue, item=item,
+                                        topic=topic, min_headings=min_headings, error=short_error)
     if article is None or article["word_count"] < required:
         before = article["word_count"] if article else common.word_count(
             common.strip_tags(str(payload.get("html") or "")) or str(payload.get("text") or ""))
