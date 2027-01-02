@@ -47,22 +47,33 @@ class SourcesDirTest(unittest.TestCase):
             with mock.patch.object(common, "SOURCES_DIR", empty):
                 self.assertIn("مفيش ملف نصوص مصادر", publisher.thin_sourcing(item))
 
-    def test_agent_item_with_a_sources_file_stays_exempt(self):
+    def test_agent_item_with_a_readable_source_stays_exempt(self):
         item = {"request_id": "T-2", "stage": "publisher", "state": "queued",
                 "written_by": "agent"}
         with tempfile.TemporaryDirectory() as folder:
-            sources_file(Path(folder), "T-2", ["قصير"])
+            sources_file(Path(folder), "T-2", ["كلمة " * 80])
             with mock.patch.object(common, "SOURCES_DIR", Path(folder)):
                 self.assertEqual(publisher.thin_sourcing(item), "")
 
-    def test_agent_item_without_any_sources_file_is_blocked(self):
-        """قرار ٢ يناير: ٤ بنود وكيل نشروا بصفر ملف مصادر — صفر بقى بلوك."""
+    def test_agent_item_without_any_sources_file_is_blocked_for_review(self):
+        """قرار ٢ يناير: ٤ بنود وكيل نشروا بصفر ملف مصادر — صفر بقى بلوك للمراجعة."""
         item = {"request_id": "T-8", "stage": "publisher", "state": "queued",
                 "written_by": "agent"}
         with tempfile.TemporaryDirectory() as folder:
             with mock.patch.object(common, "SOURCES_DIR", Path(folder)):
                 reason = publisher.thin_sourcing(item)
         self.assertIn("بند وكيل من غير ملف نصوص مصادر", reason)
+        self.assertIn("متوقف للمراجعة، مش مرفوض", reason)
+
+    def test_agent_item_with_only_short_sources_is_blocked_for_review(self):
+        item = {"request_id": "T-9", "stage": "publisher", "state": "queued",
+                "written_by": "agent"}
+        with tempfile.TemporaryDirectory() as folder:
+            sources_file(Path(folder), "T-9", ["قصير", "أقصر"])
+            with mock.patch.object(common, "SOURCES_DIR", Path(folder)):
+                reason = publisher.thin_sourcing(item)
+        self.assertIn("متوقف للمراجعة", reason)
+        self.assertIn("0 مصدر مقروء من 2", reason)
 
 
 class AgentSourceNoteTest(unittest.TestCase):
@@ -96,7 +107,7 @@ class AgentSourceNoteTest(unittest.TestCase):
         self.assertEqual(entries[0]["request_id"], "T-5")
 
     def test_missing_sources_file_is_not_logged_because_the_item_is_blocked(self):
-        # من غير ملف، البند بيتوقف في thin_sourcing قبل ما يوصل هنا، فمفيش سطر تسجيل.
+        # من غير ملف، البند بيتوقف في thin_sourcing، فمفيش استثناء يتسجل.
         item = {"request_id": "T-6", "stage": "publisher", "state": "queued",
                 "written_by": "agent"}
         queue = queue_with(item)
@@ -116,6 +127,22 @@ class AgentSourceNoteTest(unittest.TestCase):
                     mock.patch.object(common, "save_queue"):
                 publisher.note_agent_sourcing(queue, item)
         self.assertEqual([e for e in queue["log"] if e.get("status") == "agent_thin_sources"], [])
+
+
+class HandlerBlocksInsteadOfRejectingTest(unittest.TestCase):
+    def test_agent_item_without_sources_is_blocked_not_rejected(self):
+        item = {"request_id": "T-10", "stage": "publisher", "state": "queued",
+                "written_by": "agent", "attempts": {}, "events": [],
+                "article": {"title": "خبر تجريبي بعنوان واضح", "html": "<p>متن الخبر</p>"}}
+        queue = queue_with(item)
+        with tempfile.TemporaryDirectory() as folder:
+            with mock.patch.object(common, "SOURCES_DIR", Path(folder)), \
+                    mock.patch.object(common, "save_queue"), \
+                    mock.patch.object(common, "git_commit"):
+                publisher.handler(queue, item)   # مش المفروض يرمي Rejection
+        self.assertEqual(item["state"], common.STATE_BLOCKED)
+        self.assertEqual(item["stage"], "publisher")
+        self.assertIn("متوقف للمراجعة", item["last_error_ar"])
 
 
 if __name__ == "__main__":
