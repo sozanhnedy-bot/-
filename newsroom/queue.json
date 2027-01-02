@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:30:18Z",
+  "updated_at": "2027-01-02T03:30:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25856,15 +25856,28 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:30:20Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
+        "generated_at": "2027-01-02T03:30:20Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0008",
-      "stage": "illustrator",
-      "state": "running",
+      "stage": "editor",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25889,8 +25902,9 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:30:18Z",
-      "started_at": "2027-01-02T03:30:18Z"
+      "updated_at": "2027-01-02T03:30:20Z",
+      "started_at": "2027-01-02T03:30:20Z",
+      "rejection": null
     },
     {
       "age_hours": 3.79,
@@ -25990,12 +26004,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:56:17Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-02T01:56:20Z",
       "robot": "coordinator",
@@ -27254,6 +27262,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0008 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:30:22Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0008 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0008"
     }
   ]
