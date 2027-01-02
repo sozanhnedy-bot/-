@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:53:48Z",
+  "updated_at": "2027-01-02T02:58:35Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24177,6 +24177,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 27 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-02T02:58:35Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -24185,8 +24191,8 @@
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T02:31:35Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T02:58:35Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24211,7 +24217,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T02:31:35Z",
+      "updated_at": "2027-01-02T02:58:35Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -25765,12 +25771,6 @@
     {
       "at": "2027-01-02T01:39:27Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
-    },
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -27031,6 +27031,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:58:35Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
