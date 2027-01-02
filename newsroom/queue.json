@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:24:50Z",
+  "updated_at": "2027-01-02T10:25:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29678,13 +29678,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:14:42Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0017"
-    },
-    {
       "at": "2027-01-02T09:14:52Z",
       "robot": "writer",
       "status": "sections_partial",
@@ -31037,6 +31030,13 @@
       "robot": "writer",
       "status": "digits",
       "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T10:25:02Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0028 في 30 ثانية (كود 0).",
       "request_id": "NR-20270102-0028"
     }
   ]
