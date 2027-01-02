@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:20Z",
+  "updated_at": "2027-01-02T01:02:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24390,12 +24390,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:43:04Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر 6 ساعة؛ الطابور زي ما هو."
-    },
-    {
       "at": "2027-01-01T22:43:06Z",
       "robot": "coordinator",
       "status": "restart",
@@ -25694,6 +25688,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T01:02:23Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 3 ثانية (كود 0).",
       "request_id": "NR-20270101-0048"
     }
   ]
