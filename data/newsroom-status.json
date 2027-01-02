@@ -1,23 +1,23 @@
 {
-  "generated_at": "2027-01-02T03:55:45Z",
+  "generated_at": "2027-01-02T03:57:34Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
-    "published_at": "2027-01-02T05:26:43+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html",
-    "request_id": "NR-20270101-0048",
-    "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران"
+    "published_at": "2027-01-02T05:57:28+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
+    "request_id": "NR-20270102-0009",
+    "title": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة"
   },
   "images_ours": 31,
   "images_licensed": 4,
-  "images_none": 37,
+  "images_none": 38,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 73,
+  "published_total": 74,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 48,
   "dropped_not_important": [
@@ -57,21 +57,15 @@
       "judged_text": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ],
-  "waiting": [
-    {
-      "request_id": "NR-20270102-0009",
-      "reason_ar": "مستني الفاصل بين البوستات (17 دقيقة)",
-      "next_attempt_at": "2027-01-02T03:56:41Z"
-    }
-  ],
-  "waiting_count": 1,
+  "waiting": [],
+  "waiting_count": 0,
   "stuck_count": 0,
   "looping": [],
   "counts": {
     "queued": 1,
     "running": 1,
-    "blocked": 1,
-    "done": 73,
+    "blocked": 0,
+    "done": 74,
     "failed": 1,
     "dropped_insufficient_sources": 48,
     "needs_review": 0
@@ -1472,14 +1466,14 @@
     },
     {
       "request_id": "NR-20270102-0009",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (17 دقيقة)"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0010",
