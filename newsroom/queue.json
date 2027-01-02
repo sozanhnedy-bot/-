@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:13:14Z",
+  "updated_at": "2027-01-02T12:14:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30500,6 +30500,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 33%) بعد 3 جولات تصحيح: «أعرب رئيس وزراء الهند ناريندرا مودي عن شعور بلاده بـ«قلق عميق» حيال التطورات الع». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T12:14:30Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -30508,7 +30514,7 @@
       "publication": null,
       "request_id": "NR-20270102-0039",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -30539,8 +30545,8 @@
         ],
         "title": "أميركا تعلق دعمها لعمليات العبور في مضيق هرمز"
       },
-      "updated_at": "2027-01-02T12:10:07Z",
-      "started_at": "2027-01-02T12:09:51Z",
+      "updated_at": "2027-01-02T12:14:30Z",
+      "started_at": "2027-01-02T12:14:30Z",
       "fact_sheet": {
         "block_hash": "5d9348fc57e7bbbc",
         "sheet": {
@@ -30611,13 +30617,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:08:24Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0020"
-    },
     {
       "at": "2027-01-02T10:08:31Z",
       "robot": "writer",
@@ -31940,6 +31939,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:14:30Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0039 (المرحلة writer).",
+      "request_id": "NR-20270102-0039"
     }
   ],
   "usage": [
