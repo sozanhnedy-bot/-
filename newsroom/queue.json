@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:28:06Z",
+  "updated_at": "2027-01-02T02:28:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25189,6 +25189,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T02:28:08Z",
+          "robot": "publisher",
+          "state": "queued",
+          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز."
+        },
+        {
+          "at": "2027-01-02T02:28:10Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html"
         }
       ],
       "image": {
@@ -25201,10 +25213,21 @@
       },
       "last_error_ar": null,
       "next_attempt_at": null,
-      "publication": null,
+      "publication": {
+        "id": "928266894844894871",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
+        "labels": [
+          "سياسة"
+        ],
+        "published_at": "2027-01-02T04:28:10+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 0.89
+      },
       "request_id": "NR-20270102-0004",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "done",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25235,8 +25258,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:28:06Z",
-      "started_at": "2027-01-02T02:28:06Z",
+      "updated_at": "2027-01-02T02:28:10Z",
+      "started_at": "2027-01-02T02:28:08Z",
       "fact_sheet": {
         "block_hash": "09c5abe5d2637583",
         "sheet": {
@@ -25301,8 +25324,23 @@
         "similarity": 1
       },
       "rejection": null,
-      "handoff_at": "2027-01-02T02:28:00Z",
-      "claim": null
+      "handoff_at": null,
+      "claim": null,
+      "blog_check": {
+        "checked_at": "2027-01-02T02:28:09Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.41,
+        "matched": false,
+        "matched_url": null
+      },
+      "cover_backfill": {
+        "status": "pending",
+        "post_id": "928266894844894871",
+        "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
+        "queued_at": "2027-01-02T02:28:10Z",
+        "attempts": 0
+      }
     },
     {
       "age_hours": 4.38,
@@ -25408,26 +25446,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:37:00Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0050 في 19 ثانية (كود 1).",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T00:37:06Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T01:02:08Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
-      "request_id": "NR-20270101-0046"
-    },
     {
       "at": "2027-01-02T01:02:11Z",
       "robot": "publisher",
@@ -26693,6 +26711,27 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270102-0004 (المرحلة publisher).",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:08Z",
+      "robot": "publisher",
+      "status": "cover_skipped",
+      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:10Z",
+      "robot": "publisher",
+      "status": "cover_backfill_queued",
+      "reason_ar": "البوست نزل بلا غلاف — NR-20270102-0004 دخل طابور الباك-فيل.",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:10Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270102-0004 على البلوجر.",
       "request_id": "NR-20270102-0004"
     }
   ]
