@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:03:34Z",
+  "updated_at": "2027-01-02T13:04:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29684,14 +29684,14 @@
     {
       "request_id": "NR-20270102-0030",
       "created_at": "2027-01-02T09:42:12Z",
-      "updated_at": "2027-01-02T13:03:26Z",
-      "state": "running",
+      "updated_at": "2027-01-02T13:04:51Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
-      "next_attempt_at": "2027-01-02T13:02:58Z",
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
+      "next_attempt_at": "2027-01-02T19:04:51Z",
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة",
         "primary_url": "https://www.skynewsarabia.com/middle-east/1915225-%D8%B9%D9%88%D9%86-%D9%8A%D8%AD%D8%B0%D8%B1-%D8%AA%D9%88%D8%B1%D9%8A%D8%B7-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
@@ -29772,58 +29772,112 @@
         },
         {
           "at": "2027-01-02T10:42:16Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T10:47:16Z",
+          "reason_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 3: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة. (محاولة 3: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T10:58:50Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T11:00:34Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T12:02:06Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T12:02:58Z",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T13:03:26Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T13:04:51Z",
+          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
+          "robot": "writer",
+          "state": "blocked"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:03:26Z",
+      "started_at": "2027-01-02T13:03:29Z",
       "extension_tried": true,
       "gates": {
-        "other": 2,
-        "format": 1
+        "format": 1,
+        "other": 3
       },
       "rejection": {
+        "count": 1,
         "robot": "writer",
-        "signature": "writer خرج بكود # بدون ما يسجل حالته فاتحسبت محاوله فاشله",
-        "count": 2
+        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i"
+      },
+      "fact_sheet": {
+        "block_hash": "6eddbc9795189ac3",
+        "sheet": {
+          "facts": [
+            "دعا الرئيس اللبناني جوزاف عون السبت إلى عدم توريط لبنان في تداعيات المواجهة العسكرية المتجددة بالمنطقة.",
+            "حذر الرئيس اللبناني جوزاف عون من جر البلاد إلى ساحات صراع لا تخدم مصالحها الوطنية.",
+            "أدان الرئيس اللبناني جوزاف عون الاعتداءات التي طالت دول الخليج العربي والعراق والأردن.",
+            "تجددت المواجهة العسكرية السبت مع استئناف واشنطن وتل أبيب هجماتهما المشتركة على أهداف داخل الأراضي الإيرانية.",
+            "ردت إيران بإطلاق موجات من الصواريخ باتجاه إسرائيل وأعلنت بدء عمليات عسكرية ضد أهداف مرتبطة بالولايات المتحدة وإسرائيل.",
+            "أعلن رئيسا الجمهورية والحكومة اللبنانيان السبت تحييد لبنان عن الحرب المستأنفة في الشرق الأوسط.",
+            "قال رئيس الحكومة نواف سلام في منشور على منصة إكس إنه يجب تحييد لبنان عن مخاطر الحروب لحماية الأهل وتحصين الوطن.",
+            "اندلعت حرب في لبنان خلال شهر مارس بين إسرائيل وحزب الله بعد إطلاق صواريخ على الدولة العبرية إثر بدء الحرب الأميركية الإسرائيلية.",
+            "أعلنت قوة الأمم المتحدة المؤقتة في لبنان يونيفيل بدء عملية تقليص قوام قواتها والانسحاب بصورة آمنة ومنظمة عقب انتهاء ولايتها.",
+            "تتجه القوات اللبنانية إلى تصعيد ضغوطها السياسية والنيابية على السلطة التنفيذية بسبب ما تعده تراخيا رسميا مع حزب الله.",
+            "عكست مواقف البطريرك الماروني بشارة الراعي والمفتي الجعفري الممتاز الشيخ أحمد قبلان تبينا واضحا في مقاربة التحديات اللبنانية.",
+            "وصلت الاستهدافات الإسرائيلية في لبنان إلى طرابلس شمال البلاد بعد تركزها سابقا في الجنوب والبقاع وضواحي بيروت.",
+            "أدان حزب الله العدوان الأميركي الإسرائيلي على إيران معتبرا أن الهجمات تشعل المنطقة وتجر العالم إلى الفوضى والدمار.",
+            "أشار حزب الله إلى أن الهجمات الأميركية الإسرائيلية تعد خرقا فاضحا للقانون الدولي وميثاق الأمم المتحدة واستنادا لافتراءات كاذبة.",
+            "شنت الولايات المتحدة وإسرائيل غارات جوية في أنحاء إيران استخدمت فيها أكبر قنبلة غير نووية في الترسانة الأميركية.",
+            "أحبطت فرق الهندسة وقوى الأمن الداخلي في سوريا السبت محاولة تفجير استهدفت الطريق الدولي إم 5 في معرة النعمان.",
+            "تألفت العبوة الناسفة التي استهدفت الطريق الدولي في إدلب من ثلاث قنابل موصولة بمؤقت زمني تعاملت معها الوحدات دون أضرار.",
+            "يعد الطريق الدولي إم 5 شريان النقل والتجارة الرئيسي الذي يربط شمال سوريا بجنوبها بين حلب وحماة وحمص ودمشق."
+          ],
+          "names": [
+            "جوزاف عون",
+            "نواف سلام",
+            "بشارة الراعي",
+            "أحمد قبلان",
+            "علي خامنئي"
+          ],
+          "numbers": [
+            "10",
+            "3",
+            "5",
+            "2"
+          ],
+          "quotes": [
+            {
+              "source": "الشرق الأوسط",
+              "text": "فلنتحد جميعاً لتحييد لبنان عن مخاطر هذه الحروب من أجل حماية أهلنا، وتحصين وطننا."
+            },
+            {
+              "source": "سكاي نيوز عربية",
+              "text": "لقد آن الأوان لأن تكون إرادتنا الوطنية الجامعة هي الحصن الذي يحمي لبنان، وأن نتمسك بقرارنا الوطني المستقل"
+            }
+          ]
+        }
       }
     },
     {
@@ -31587,6 +31641,67 @@
   ],
   "log": [
     {
+      "at": "2027-01-02T11:50:14Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:50:14Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0037 في 41 ثانية (كود 1).",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:53:52Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:53:52Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "محاولة تمديد واحدة: 474 كلمة والمطلوب 330.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:53:52Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 474 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T12:00:23Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-02T12:00:27Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T12:02:06Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0030 (المرحلة writer).",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T12:02:58Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0030 في 50 ثانية (كود 1).",
+      "request_id": "NR-20270102-0030"
+    },
+    {
       "at": "2027-01-02T12:03:02Z",
       "robot": "coordinator",
       "status": "restart",
@@ -32826,83 +32941,32 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «دبي يونايتد ضد العين» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:03:26Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0030 (المرحلة writer).",
+      "request_id": "NR-20270102-0030"
     },
     {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «വിമാനത്താവളം» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+      "at": "2027-01-02T13:03:56Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0030"
     },
     {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «iulia vântur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:04:27Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق، الخلفية، اللي بعده",
+      "request_id": "NR-20270102-0030"
     },
     {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «rayo vs atlético» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «رايو فاليكانو ضد أتلتيكو مدريد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «brighton vs man utd» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «مالية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: حسين لبيب"
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «sydney thunder vs perth scorchers standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «احمد وحيدي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «الخطوط الجوية القطرية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:03:33Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-02T13:03:34Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0044: الرادار طلب الخبر «مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0044"
+      "at": "2027-01-02T13:04:51Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0030 في 83 ثانية (كود 1).",
+      "request_id": "NR-20270102-0030"
     }
   ],
   "usage": [
@@ -33615,6 +33679,56 @@
       "json_mode": true,
       "label": "تكرار الأقسام",
       "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T13:03:56Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2983,
+      "completion_tokens": 903,
+      "json_mode": true,
+      "label": "ورقة الحقائق",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T13:03:57Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4242,
+      "completion_tokens": 61,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T13:04:21Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error:InternalServerError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T13:04:27Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4211,
+      "completion_tokens": 80,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T13:04:51Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error:InternalServerError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0030"
     }
   ]
 }
