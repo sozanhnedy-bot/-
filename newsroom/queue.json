@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:11:18Z",
+  "updated_at": "2027-01-02T05:11:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26544,15 +26544,28 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T05:11:21Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "إدانة سعودية واسعة للضربات الإيرانية وتصعيد عسكري متسارع في المنطقة",
+        "generated_at": "2027-01-02T05:11:21Z"
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0012",
-      "stage": "illustrator",
-      "state": "running",
+      "stage": "editor",
+      "state": "queued",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26577,8 +26590,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T05:11:18Z",
-      "started_at": "2027-01-02T05:11:18Z",
+      "updated_at": "2027-01-02T05:11:21Z",
+      "started_at": "2027-01-02T05:11:20Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -26803,12 +26816,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:15:46Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اخبار» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T03:15:46Z",
       "robot": "radar",
@@ -28082,6 +28089,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0012 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T05:11:22Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0012 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0012"
     }
   ]
