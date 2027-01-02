@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:42:56Z",
+  "updated_at": "2027-01-02T09:43:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28575,14 +28575,14 @@
     {
       "request_id": "NR-20270102-0025",
       "created_at": "2027-01-02T08:50:29Z",
-      "updated_at": "2027-01-02T09:42:56Z",
-      "state": "running",
+      "updated_at": "2027-01-02T09:43:12Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2027-01-02T09:42:39Z",
-      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
+      "next_attempt_at": "2027-01-02T09:45:12Z",
+      "last_error_ar": "المقال 153 كلمة وأقل من الحد 330، فرجع للكاتب.",
       "topic": {
         "title": "الاقتصاد الأميركي بين رهانات الذكاء الاصطناعي وعبء الدين في 2027",
         "primary_url": "https://aawsat.com/node/5359409",
@@ -28654,10 +28654,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T09:43:12Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "المقال 153 كلمة وأقل من الحد 330، فرجع للكاتب. (محاولة 3: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T09:42:56Z",
+      "started_at": "2027-01-02T09:42:59Z",
       "fact_sheet": {
         "block_hash": "6d72381d3bf460e1",
         "sheet": {
@@ -28752,14 +28758,15 @@
         }
       },
       "extension_tried": true,
-      "short_words": 434,
+      "short_words": 152,
       "short_floor": 330,
       "gates": {
-        "other": 2
+        "other": 2,
+        "length": 1
       },
       "rejection": {
         "robot": "writer",
-        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i",
+        "signature": "المقال # كلمه واقل من الحد # فرجع للكاتب",
         "count": 1
       }
     },
@@ -29011,58 +29018,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:33:34Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0021: الرادار طلب الخبر «بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران» من 3 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0021"
-    },
-    {
-      "at": "2027-01-02T07:33:39Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T07:33:42Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T07:35:02Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T07:35:05Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T07:37:21Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
-      "request_id": "NR-20270102-0018"
-    },
-    {
-      "at": "2027-01-02T07:37:33Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 270)، www.annahar.com: جلب 0 حرف ← متصفح 4342 حرف (النهاية 4342)",
-      "request_id": "NR-20270102-0018"
-    },
-    {
-      "at": "2027-01-02T07:37:36Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0018"
-    },
     {
       "at": "2027-01-02T07:37:41Z",
       "robot": "writer",
@@ -30319,6 +30274,62 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:03Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:03Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:03Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:11Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، ليه يهمك، اللي بعده",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:11Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:12Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:12Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 152 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:43:12Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0025 في 13 ثانية (كود 1).",
       "request_id": "NR-20270102-0025"
     }
   ]
