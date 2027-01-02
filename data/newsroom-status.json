@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T05:21:52Z",
+  "generated_at": "2027-01-02T05:33:08Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -210,8 +210,8 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
-    "running": 1,
+    "queued": 4,
+    "running": 0,
     "blocked": 0,
     "done": 74,
     "failed": 1,
@@ -1539,14 +1539,14 @@
     },
     {
       "request_id": "NR-20270102-0012",
-      "state": "running",
+      "state": "queued",
       "stage": "editor",
       "title": "إدانة سعودية واسعة للضربات الإيرانية وتصعيد عسكري متسارع في المنطقة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
     },
     {
       "request_id": "NR-20270102-0013",
