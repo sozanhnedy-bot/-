@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:50:34Z",
+  "updated_at": "2027-01-02T06:39:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26586,6 +26586,12 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-02T06:39:10Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -26601,7 +26607,7 @@
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26626,8 +26632,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T05:33:05Z",
-      "started_at": "2027-01-02T05:11:26Z",
+      "updated_at": "2027-01-02T06:39:10Z",
+      "started_at": "2027-01-02T06:39:10Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -26954,13 +26960,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:39:25Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270102-0009 (المرحلة editor).",
-      "request_id": "NR-20270102-0009"
-    },
     {
       "at": "2027-01-02T03:39:28Z",
       "robot": "editor",
@@ -28220,6 +28219,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T06:39:10Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0012 (المرحلة editor).",
+      "request_id": "NR-20270102-0012"
     }
   ]
 }
