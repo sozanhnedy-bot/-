@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:24:46Z",
+  "updated_at": "2027-01-02T11:26:59Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30255,13 +30255,6 @@
     {
       "at": "2027-01-02T09:46:59Z",
       "robot": "writer",
-      "status": "sections",
-      "reason_ar": "المقال اتكتب على 4 أقسام، كل قسم على حقائق ورقة الحقائق.",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:46:59Z",
-      "robot": "writer",
       "status": "too_short",
       "reason_ar": "المقال 121 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
       "request_id": "NR-20270102-0017"
@@ -31600,6 +31593,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T11:26:59Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
