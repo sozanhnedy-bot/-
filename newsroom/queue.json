@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:41:36Z",
+  "updated_at": "2027-01-02T13:44:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31633,8 +31633,8 @@
     {
       "request_id": "NR-20270102-0041",
       "created_at": "2027-01-02T12:23:34Z",
-      "updated_at": "2027-01-02T13:11:34Z",
-      "state": "blocked",
+      "updated_at": "2027-01-02T13:44:04Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 1
@@ -31688,10 +31688,16 @@
           "robot": "writer",
           "state": "blocked",
           "reason_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 9 (كلام عام وترقب يخلو من معلومات أو أرقام جديدة) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر. (إعادة بعد 30 دقيقة)"
+        },
+        {
+          "at": "2027-01-02T13:44:04Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:11:04Z",
+      "started_at": "2027-01-02T13:44:04Z",
       "fact_sheet": {
         "block_hash": "887d9a3cdc3f4ec4",
         "sheet": {
@@ -32141,13 +32147,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:45:46Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0036"
-    },
     {
       "at": "2027-01-02T12:45:57Z",
       "robot": "writer",
@@ -33464,6 +33463,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:44:04Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0041 (المرحلة writer).",
+      "request_id": "NR-20270102-0041"
     }
   ],
   "usage": [
