@@ -87,6 +87,9 @@ class WriteInSectionsTests(unittest.TestCase):
         self.assertIsNone(body)
 
 
+COVERED_REPLY = json.dumps({"covered": True, "stories": [], "missing": [], "suggested_title": "", "why": ""}, ensure_ascii=False)
+
+
 class HandlerSectionTests(unittest.TestCase):
     def run_handler(self, replies, attempts):
         item = {"request_id": "NR-TEST-SEC", "state": "queued", "stage": "writer",
@@ -109,9 +112,10 @@ class HandlerSectionTests(unittest.TestCase):
         replies += [json.dumps(section_payload(index), ensure_ascii=False)
                     for index in range(len(writer.SECTION_PLAN))]
         replies.append(json.dumps(title_payload(), ensure_ascii=False))
+        replies.append(COVERED_REPLY)
         item, script = self.run_handler(replies, {"writer": 2})
-        # +1: نداء فحص تكرار الأقسام بعد ما المقال يتجمّع.
-        self.assertEqual(len(script.prompts), 1 + len(writer.SECTION_PLAN) + 2)
+        # +2: فحص تكرار الأقسام، وفحص «العنوان بيغطي المتن»، بعد ما المقال يتجمّع.
+        self.assertEqual(len(script.prompts), 1 + len(writer.SECTION_PLAN) + 3)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
         self.assertGreaterEqual(item["article"]["word_count"], writer.MIN_WORDS)
 
