@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import re
 from urllib.parse import urlparse
 
 # مسموح كطرف أول. القيمة = الاسم العربي اللي بيتكتب في سبب التوقف.
@@ -30,6 +31,10 @@ ALLOWED_PRIMARY = {
     "alarabiya.net": "العربية",
     "aawsat.com": "الشرق الأوسط",
     "annahar.com": "النهار",
+    # عربي21: موقع إخباري عربي مستقل، مش وكالة ومش إعلام حكومي. اتضاف لما 0028 وقف
+    # على «مصدرين مسموحين (فيه 1)» وهو معاه سكاي نيوز عربية ٣٥١ كلمة + عربي21 —
+    # الشرط بيمنع المصدر الوهمي، مش بيمنع موقع حقيقي (قرار ٢ يناير ٢٠٢٧).
+    "arabi21.com": "عربي21",
 }
 
 # ممنوع كطرف أول: إعلام حكومي أو تابع.
@@ -61,7 +66,53 @@ WIRE_TIER = {"reuters.com", "apnews.com", "afp.com", "bbc.com", "bbc.co.uk"}
 # قرار ٢ يناير ٢٠٢٧: الشرط كان محصور في الوكالات، فقفل 0021 وهو بخبر من ثلاثة مصادر
 # مسموحة من تلات أصول مختلفة. الشرط بقى «وكالة أو أول-درجة».
 TOP_TIER = {"bbc.com", "bbc.co.uk", "cnn.com", "arabic.cnn.com", "nytimes.com",
-            "theguardian.com", "ft.com", "france24.com", "dw.com"}
+            "theguardian.com", "ft.com", "france24.com", "dw.com",
+            # قرار ٢ يناير ٢٠٢٧: القنوات العربية الكبيرة بتسدّ مكان الوكالة زي البي بي سي،
+            # بشرط إنها تكون منسوبة بالاسم في المتن ونصها ٢٠٠ كلمة على الأقل. الشرط
+            # القديم كان بالاسم في القايمة بس، فقفل 0028 وهو بمصدر ٣٥١ كلمة منسوب بالاسم.
+            "skynewsarabia.com", "aljazeera.net", "aljazeera.com", "alarabiya.net"}
+
+# مصدر أول-درجة لازم يكون مقروء: ٢٠٠ كلمة محفوظة على الأقل (قرار ٢ يناير ٢٠٢٧).
+TOP_TIER_MIN_WORDS = 200
+_TASHKEEL = re.compile(r"[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]")
+
+
+def match_key(text: str) -> str:
+    """تطبيع لمقارنة اسم المصدر بالمتن (نفس منطق الناشر: همزات/تاء/أل التعريف)."""
+    plain = _TASHKEEL.sub("", str(text or ""))
+    plain = (plain.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+             .replace("ؤ", "ء").replace("ئ", "ء").replace("ى", "ي").replace("ة", "ه"))
+    words = []
+    for word in str(plain).split():
+        if word.startswith("ال") and len(word) > 3:
+            word = word[2:]
+        words.append(word)
+    return " ".join(words)
+
+
+def top_tier_entry(entry: dict, source: dict, body: str) -> bool:
+    """مصدر أول-درجة بيعدّي: درجته عالية + نصه ٢٠٠ كلمة + اسمه في المتن."""
+    host = domain_key(host_of(str(entry.get("url") or "")))
+    if host in WIRE_TIER:
+        return True
+    if host not in TOP_TIER:
+        return False
+    try:
+        words = int(source.get("words") or 0)
+    except (TypeError, ValueError):
+        words = 0
+    if words < TOP_TIER_MIN_WORDS:
+        return False
+    key = match_key(str(entry.get("name") or ""))
+    if not key:
+        return False
+    body_key = match_key(body)
+    if key in body_key:
+        return True
+    # «دويتشه فيله عربية» في القايمة و«دويتشه فيله» في المتن: أول كلمتين كفاية
+    # للدلالة على النسبة، والشرط كله إن الاسم منسوب مش مكتوب حرفيًا.
+    short = " ".join(key.split()[:2])
+    return len(short) >= 6 and short in body_key
 
 # الأخبار اللي عليها الشرط ده: ضربات/نووي/اغتيال/مقتل.
 TRIGGER_WORDS = (
@@ -170,7 +221,8 @@ def evaluate(sources: list[dict], title: str = "", body: str = "") -> dict:
             unknown.append(entry)
 
     allowed_origins = {entry["origin"] for entry in allowed}
-    has_wire = any(domain_key(host_of(entry["url"])) in (WIRE_TIER | TOP_TIER)
+    by_url = {str(source.get("url") or ""): source for source in sources}
+    has_wire = any(top_tier_entry(entry, by_url.get(entry["url"], {}), body)
                    for entry in allowed)
     needed = needs_two_sources(title, body)
     ok = True
