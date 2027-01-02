@@ -1,5 +1,15 @@
 [coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
-[main cd6ea42] newsroom: بدء writer على NR-20270102-0039
+[main 6eb76e9] newsroom: بدء writer على NR-20270102-0032
  1 file changed, 17 insertions(+), 11 deletions(-)
-From https://github.com/sozanhnedy-bot/-
- * branch            main       -> FETCH_HEAD
+Unstaged changes after reset:
+M	newsroom/logs/coordinator-last.log
+M	newsroom/publisher.py
+M	newsroom/queue.json
+M	newsroom/source_policy.py
+M	tests/test_source_policy.py
+[main 0ba6b8c] newsroom: بدء writer على NR-20270102-0032
+ 1 file changed, 129 insertions(+), 112 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   34aa153..0ba6b8c  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0032
+[coordinator] writer → NR-20270102-0032
