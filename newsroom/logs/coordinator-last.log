@@ -1,19 +1,71 @@
-[main ef172ae] newsroom: بدء editor على NR-20270102-0002
- 1 file changed, 17 insertions(+), 11 deletions(-)
+[coordinator] الطابور فيه 3 بنود — طلب بند جديد من الرادار
+[radar] المصري اليوم: خلاصة مش XML صالح
+[radar] خلاصات: 15 · مرشّح: 204
+[radar] ترندات: 19
+[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: محسن رضائي
+[radar] ترند مستخدم قبل كده (blog · 2026-12-29): سعر الذهب
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): اخبار
+[radar] ترند بدون أي مصدر كبير: احمد وحيدي
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): الخرج
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): الذهب
+[radar] شيلنا 2 مصدر مش مقروء (محجوب أو فاضي): سعر الدولار
+[radar] مصدر واحد مقروء (1) والترند من 3 منافذ — هيتسجل single_source: سعر الدولار
+[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: سعر الدولار
+[radar] ترند بلا حدث: اخبار السعودية
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): cnn
+[radar] ترند بلا حدث: رمضان 2027
+[radar] ترند بلا حدث: wizards vs spurs
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): الجزيرة نت
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): zara
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): flightradar24
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): iran
+[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: راؤول كاسترو
+[radar] ترند بلا حدث: ربع النهائي
+[radar] مش خبر («فيديو») — اتخطّى: فيديو.. مباراة تتحول إلى "نزال مصارعة" ليلة رأس السنة
+[radar] مش خبر («فيديو») — اتخطّى: كيف تفاعلت جورجينا مع عرض جماهيري لفريق النصر في "ديربي الري
+[radar] مش خبر («لحظه بلحظه») — اتخطّى: لحظة بلحظة.. الولايات المتحدة وإسرائيل تستأنفان الحرب على إي
+[radar] مش خبر («فيديو») — اتخطّى: شوبير وزوجته يخطفان الأضواء في المدرجات (فيديو)
+[radar] مش خبر («فيديو») — اتخطّى: بعد نشر فيديو.. العثور على بطل بولندي للفنون القتالية المختل
+[radar] مش خبر («فيديو») — اتخطّى: لماذا أحترم المتدينين الذين يبغضون المغنّين؟
+[radar] مش خبر («لحظه بلحظه») — اتخطّى: أميركا - إيران... الحرب الثالثة | تابعوا لحظة بلحظة عبر واتس
+[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة نهضة بركان ضد الوداد في الدوري المغربي والقنوات 
+[radar] مش خبر («فيديو») — اتخطّى: جماهير الهلال تستفز كريستيانو رونالدو بهتافات ميسي (فيديو)
+[radar] رياضة عادية — اتخطّى: ترامب يعلن استئناف الحرب على إيران.. ويحذرها من هذه الخطوة
+[radar] رياضة عادية — اتخطّى: إيران تعلن شن ضربات "قوية ومدمرة" ضد أهداف أمريكية وإسرائيلي
+[radar] رياضة عادية — اتخطّى: آيزنكوت يقول إن الضربات الإسرائيلية الأميركية تستهدف قدرات ن
+[radar] رياضة عادية — اتخطّى: قتلى بهجمات على مواقع للحشد الشعبي في العراق
+[radar] رياضة عادية — اتخطّى: للمرة الأولى... قاذفات أميركية تلقي «أم القنابل» على مواقع إ
+[main b5fc01c] newsroom: رادار أضاف الطلب NR-20270102-0005
+ 1 file changed, 158 insertions(+), 121 deletions(-)
 Unstaged changes after reset:
-D	_stage/backups/coverfig-2096121176864128416-20270102T015451Z.html
-M	_stage/coverfig-report.json
 M	newsroom/logs/coordinator-last.log
 M	newsroom/publisher.py
 M	newsroom/queue.json
-[main e27175c] newsroom: بدء editor على NR-20270102-0002
- 1 file changed, 54 insertions(+), 48 deletions(-)
+M	tests/test_agent_source_note.py
+M	tests/test_body_roundup_gate.py
+[main 184dd91] newsroom: رادار أضاف الطلب NR-20270102-0005
+ 1 file changed, 158 insertions(+), 121 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   d2b1588..e27175c  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: بدء editor على NR-20270102-0002
-[coordinator] editor → NR-20270102-0002
-::error::اقتباس بدون اسم مصدره: «يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكة»، فرجع للكاتب.
-[main 3bdf1c3] newsroom: editor خلّص NR-20270102-0002
- 1 file changed, 29 insertions(+), 21 deletions(-)
+   e07bc72..184dd91  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: رادار أضاف الطلب NR-20270102-0005
+{"request_id": "NR-20270102-0005", "title": "تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟", "mode": "feed", "trend": null, "rank": null, "sources": ["الجزيرة نت", "RT عربية"]}
+[chain] radar → writer (newsroom-writer.yml): تم
+[main 75b964a] newsroom: بدء writer على NR-20270102-0003
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+Unstaged changes after reset:
+M	newsroom/logs/coordinator-last.log
+M	newsroom/publisher.py
+M	newsroom/queue.json
+M	tests/test_agent_source_note.py
+M	tests/test_body_roundup_gate.py
+[main 6bc68ed] newsroom: بدء writer على NR-20270102-0003
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   184dd91..6bc68ed  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0003
+[coordinator] writer → NR-20270102-0003
+[main 4f2a261] newsroom: نصوص مصادر NR-20270102-0003 (سجل القراءة)
+ 1 file changed, 16 insertions(+)
+ create mode 100644 newsroom/sources/NR-20270102-0003.json
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
