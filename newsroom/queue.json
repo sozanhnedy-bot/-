@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:29:47Z",
+  "updated_at": "2027-01-02T07:29:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27270,6 +27270,12 @@
           "reason_ar": "الرادار طلب الخبر «الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم» من 4 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T07:29:48Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27278,7 +27284,7 @@
       "publication": null,
       "request_id": "NR-20270102-0017",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -27315,7 +27321,8 @@
         ],
         "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم"
       },
-      "updated_at": "2027-01-02T06:41:43Z"
+      "updated_at": "2027-01-02T07:29:48Z",
+      "started_at": "2027-01-02T07:29:48Z"
     },
     {
       "age_hours": 1.36,
@@ -27492,12 +27499,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T05:21:57Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T05:33:10Z",
       "robot": "coordinator",
@@ -28727,6 +28728,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T07:29:48Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
     }
   ]
 }
