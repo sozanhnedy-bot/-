@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:56:09Z",
+  "updated_at": "2027-01-02T01:56:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24664,7 +24664,7 @@
         "word_count": 320
       },
       "attempts": {
-        "writer": 1,
+        "writer": 2,
         "editor": 1
       },
       "category": "عام",
@@ -24735,6 +24735,12 @@
           "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T01:56:13Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكة»، فرجع للكاتب."
         }
       ],
       "image": {
@@ -24745,12 +24751,12 @@
         "alt": "تصعيد عسكري إقليمي واسع واختراق أجواء الأردن عقب ضربات أمريكية وإسرائيلية على إيران",
         "generated_at": "2027-01-02T01:53:25Z"
       },
-      "last_error_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.",
-      "next_attempt_at": "2027-01-02T01:54:01Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «quotes»: اقتباس بدون اسم مصدره: «يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكة»، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0002",
-      "stage": "editor",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24775,8 +24781,8 @@
         ],
         "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي"
       },
-      "updated_at": "2027-01-02T01:56:09Z",
-      "started_at": "2027-01-02T01:56:09Z",
+      "updated_at": "2027-01-02T01:56:13Z",
+      "started_at": "2027-01-02T01:56:12Z",
       "fact_sheet": {
         "block_hash": "069b1a022fb5669c",
         "sheet": {
@@ -24844,7 +24850,7 @@
         }
       },
       "gates": {
-        "quotes": 1,
+        "quotes": 2,
         "similarity": 1
       },
       "rejection": {
@@ -24957,18 +24963,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:31:21Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-01T23:31:24Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-01T23:35:58Z",
       "robot": "coordinator",
@@ -26241,6 +26235,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0002 (المرحلة editor).",
+      "request_id": "NR-20270102-0002"
+    },
+    {
+      "at": "2027-01-02T01:56:13Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "16 كلمة مش في القاموس ولا في المصادر (مسموحة): متسارعا، مقذوفات، عواصم، الموم، قادتها، وواست",
+      "request_id": "NR-20270102-0002"
+    },
+    {
+      "at": "2027-01-02T01:56:13Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0002 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0002"
     }
   ]
