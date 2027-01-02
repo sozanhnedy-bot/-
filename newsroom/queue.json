@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:36:27Z",
+  "updated_at": "2027-01-02T13:36:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32090,12 +32090,6 @@
     {
       "at": "2027-01-02T12:34:44Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «تل ابيب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T12:34:44Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «king khalid international airport» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -33417,6 +33411,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0012 في 56 ثانية (كود 1).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T13:36:32Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
