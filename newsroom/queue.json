@@ -22811,10 +22811,10 @@
       "gates": {},
       "handoff_at": "2027-01-01T22:18:57Z",
       "image": {
-        "alt": "انفجار ضخم يضرب مدينة نوى بريف درعا الغربي بالتزامن مع تحليق لطائرات الاحتلال",
+        "alt": "حي سكني في مدينة درعا بجنوب سوريا",
         "bytes": 1120593,
-        "caption": "صورة تعبيرية — تصميم غرفة الأخبار",
-        "credit": "صورة تعبيرية — تصميم غرفة الأخبار",
+        "caption": "مدينة درعا — صورة توضيحية لحي سكني في درعا، وليست صورة الانفجار · تصوير Mohammad AL yakoub عبر ويكيميديا كومنز — CC BY-SA 3.0",
+        "credit": "مدينة درعا — صورة توضيحية لحي سكني في درعا، وليست صورة الانفجار · تصوير Mohammad AL yakoub عبر ويكيميديا كومنز — CC BY-SA 3.0",
         "gate": {
           "checked_at": "2027-01-01T23:49:33Z",
           "checks": {
@@ -22827,10 +22827,10 @@
         },
         "generated_at": "2027-01-01T22:58:20Z",
         "height": 926,
-        "path": "assets/news-images/NR-20270101-0043.png",
+        "path": "assets/news-images/NR-20270101-0043.jpg",
         "reason": "غلاف مولّد بأمر المشغّل: نمط الدار (عنابي غامق)، انفجار بعيد في ريف درعا، بلا وجوه ولا تفاصيل تعريفية.",
-        "rights": "ai_generated",
-        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.png",
+        "rights": "commons",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.jpg",
         "width": 1672
       },
       "last_error_ar": null,
@@ -22877,7 +22877,14 @@
         "title": "وسائل إعلام سورية: انفجار يهز مدينة نوى بريف درعا الغربي تزامنا مع تحليق لطائرات الاحتلال فوق المحافظة"
       },
       "updated_at": "2027-01-01T23:49:34Z",
-      "written_by": "agent"
+      "written_by": "agent",
+      "cover_backfill": {
+        "status": "done",
+        "done_at": "2027-01-02T06:39:30+00:00",
+        "done_image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0043.jpg",
+        "attempts": 1,
+        "closed_by": "local-cover"
+      }
     },
     {
       "age_hours": 5.47,
