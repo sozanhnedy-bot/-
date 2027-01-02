@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:28:10Z",
+  "updated_at": "2027-01-02T02:28:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25447,13 +25447,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T01:02:11Z",
-      "robot": "publisher",
-      "status": "cover_skipped",
-      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
-      "request_id": "NR-20270101-0046"
-    },
-    {
       "at": "2027-01-02T01:02:12Z",
       "robot": "publisher",
       "status": "cover_backfill_queued",
@@ -26732,6 +26725,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270102-0004 على البلوجر.",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:28:14Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0004 في 5 ثانية (كود 0).",
       "request_id": "NR-20270102-0004"
     }
   ]
