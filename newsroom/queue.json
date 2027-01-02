@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:02:06Z",
+  "updated_at": "2027-01-02T12:02:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29619,13 +29619,13 @@
     {
       "request_id": "NR-20270102-0030",
       "created_at": "2027-01-02T09:42:12Z",
-      "updated_at": "2027-01-02T12:02:06Z",
-      "state": "running",
+      "updated_at": "2027-01-02T12:02:58Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
         "writer": 3
       },
-      "next_attempt_at": "2027-01-02T12:00:34Z",
+      "next_attempt_at": "2027-01-02T13:02:58Z",
       "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this",
       "topic": {
         "title": "عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة",
@@ -29734,10 +29734,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:02:58Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:02:06Z",
+      "started_at": "2027-01-02T12:02:08Z",
       "extension_tried": true,
       "gates": {
         "other": 2,
@@ -30370,13 +30376,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:04:04Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0018"
-    },
     {
       "at": "2027-01-02T10:04:04Z",
       "robot": "writer",
@@ -31708,6 +31707,35 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0030 (المرحلة writer).",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T12:02:58Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0030 في 50 ثانية (كود 1).",
+      "request_id": "NR-20270102-0030"
+    }
+  ],
+  "usage": [
+    {
+      "at": "2027-01-02T12:02:32Z",
+      "model": "gemini-3.5-flash",
+      "status": "rate_limit",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "ورقة الحقائق",
+      "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T12:02:58Z",
+      "model": "gemini-3.5-flash",
+      "status": "rate_limit",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "المقال",
       "request_id": "NR-20270102-0030"
     }
   ]
