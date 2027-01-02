@@ -1701,6 +1701,10 @@ def handler(queue: dict, item: dict | None) -> None:
                                  for s in article["sources"])
                     + "</small></p>")
     article["html"] = article["html"] + src_line
+    # الأرضية اللي قبلنا بيها المقال. المحرر بيستخدمها بدل ما يعيد حسابها، لأن
+    # topic.source_words بيتغيّر بعد الكتابة فالمحرر كان بيرفض مقال الكاتب قبله
+    # (٢ يناير ٢٠٢٧: 0008 — الكاتب قبل ٢٠٥ كلمة والمحرر طلب ٢٥٠ فلفّ ٤ مرات).
+    article["words_floor"] = int(required)
     item["article"] = article
     common.advance(item, "writer", common.STAGE_ILLUSTRATOR,
                    f"الكاتب سلّم مقال «{article['title']}» ({article['word_count']} كلمة، "

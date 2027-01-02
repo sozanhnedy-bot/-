@@ -37,6 +37,7 @@ IDLE_CHAIN_MAX = 6
 # دي هي اللي بتخلّي الغرفة تلف لوحدها.
 LONG_RUN_HOURS = 5.0
 HEARTBEAT_MINUTES = 27
+CUT_REASON = "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
 HEARTBEAT_STALE_MINUTES = 40
 MIN_TAIL_SECONDS = 300
 # سلسلة الجولات ما تقفش أبدًا وفيها شغل مفتوح: كل جولة بتطلب اللي بعدها بتأجيل محسوب.
@@ -70,8 +71,13 @@ def recover_stale(queue: dict) -> int:
         if started and (now - started).total_seconds() < STALE_RUNNING_SECONDS:
             continue
         robot = ROBOTS.get(item.get("stage"), item.get("stage") or "coordinator")
-        common.apply_failure(queue, item, str(robot),
-                             "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.")
+        # قرار ٢ يناير ٢٠٢٧ (0008): السبب المسجّل لازم يكون السبب اللي حصل فعلًا. لو
+        # الخطوة كتبت سببها قبل ما تقطع، بنستخدمه بدل ما نكتب «التشغيل اتقطع» ونمسح
+        # الدليل — البند قعد ٧ ساعات والسبب المكتوب كان غلط.
+        recorded = str(item.get("last_error_ar") or "").strip()
+        reason = (recorded if recorded and CUT_REASON not in recorded
+                  else CUT_REASON)
+        common.apply_failure(queue, item, str(robot), reason)
         recovered += 1
     return recovered
 

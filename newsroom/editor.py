@@ -882,15 +882,7 @@ def check(queue: dict, item: dict) -> None:
                 "فرجع للكاتب يختار الليبل من محتوى الخبر.",
                 target_stage=common.STAGE_WRITER)
 
-    words = int(article.get("word_count") or common.word_count(article.get("text") or ""))
-    # نفس حد الكاتب بالظبط: ٤٥٠، و٤٠٠ لو مصادر الخبر أقل من ٣ (قرار ٣٠ ديسمبر).
-    floor = writer.min_article_words(topic)
-    if words < floor:
-        raise common.Rejection(f"طول المقال {words} كلمة وأقل من {floor}، فرجع للكاتب.",
-                               target_stage=common.STAGE_WRITER)
-    if words > MAX_WORDS:
-        raise common.Rejection(f"طول المقال {words} كلمة وأكثر من {MAX_WORDS}، فرجع للكاتب.",
-                               target_stage=common.STAGE_WRITER)
+    check_length(article, topic)
 
     named = [source for source in (article.get("sources") or []) if source.get("url")]
     named_hosts = {host_of(source["url"]) for source in named}
@@ -940,6 +932,23 @@ def check(queue: dict, item: dict) -> None:
     check_numbers(item)
     check_written_numbers(item)
     check_quotes(item)
+
+
+def check_length(article: dict, topic: dict | None = None) -> None:
+    """طول المقال مقابل الأرضية اللي الكاتب قبل بيها المقال.
+
+    إعادة حساب الأرضية هنا من topic.source_words بترفض مقال قبلناه بنفسنا (٢ يناير
+    ٢٠٢٧: 0008 — الكاتب قبل ٢٠٥ كلمة على أرضية ٢٠٠، والمحرر حسبها ٢٥٠ فرفضه، والبند
+    لفّ ٤ مرات واتقفل ٧ ساعات بسبب «other»). الرقم المسجّل وقت القبول هو المرجع.
+    """
+    words = int(article.get("word_count") or common.word_count(article.get("text") or ""))
+    floor = int(article.get("words_floor") or writer.min_article_words(topic))
+    if words < floor:
+        raise common.Rejection(f"طول المقال {words} كلمة وأقل من الحد {floor}، فرجع للكاتب.",
+                               target_stage=common.STAGE_WRITER)
+    if words > MAX_WORDS:
+        raise common.Rejection(f"طول المقال {words} كلمة وأكثر من الحد {MAX_WORDS}، فرجع للكاتب.",
+                               target_stage=common.STAGE_WRITER)
 
 
 def handler(queue: dict, item: dict | None) -> None:

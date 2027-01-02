@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import common
+from . import common, source_policy
 
 # فحص التكرار قبل النشر: المدونة الحية نفسها هي المرجع، مش الطابور.
 BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=25"
@@ -921,6 +921,34 @@ def note_agent_sourcing(queue: dict, item: dict) -> None:
     common.save_queue(queue)
 
 
+def sourcing_policy_gate(queue: dict, item: dict, article: dict) -> bool:
+    """خبر ضربة/نووي/اغتيال/مقتل: مصدرين مسموحين من أصلين، وواحد منهم وكالة.
+
+    القرار (٢ يناير ٢٠٢٧، بعد 0011): آر تي + سكاي ٢٩ كلمة مش مصدرين لخبر بالحجم ده.
+    البند بيتوقف للمراجعة بسبب مكتوب — مش بيترفض ومش بيترمي — لأن المصدر الناقص
+    بيتحل بحد يجيبه، مش بإعادة كتابة.
+    """
+    topic = item.get("topic") or {}
+    sources = topic.get("sources") or article.get("sources") or []
+    verdict = source_policy.evaluate(
+        sources,
+        title=str(article.get("title") or topic.get("title") or ""),
+        body=str(article.get("text") or ""))
+    if not verdict["needed"] or verdict["ok"]:
+        return False
+    common.block_item(queue, item, "publisher", verdict["reason_ar"])
+    # مصدر ناقص مش هيتصلح لوحده: إعادة المحاولة بعد ٦ ساعات مش نصف ساعة، عشان
+    # البند ما يفضلش يلفّ على نفس النقص كل جولة.
+    item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(hours=6))
+    common.log_run(queue, "publisher", "sourcing_policy", verdict["reason_ar"], item["request_id"])
+    common.save_queue(queue)
+    common.git_commit(["newsroom/queue.json"],
+                      f"newsroom: {item['request_id']} وقف — مصادر مش مطابقة للسياسة")
+    print(json.dumps({"request_id": item["request_id"], "sourcing_policy": "blocked"},
+                     ensure_ascii=False), flush=True)
+    return True
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الناشر محتاج كود شغلانة: --request-id.")
@@ -952,6 +980,8 @@ def handler(queue: dict, item: dict | None) -> None:
                               f"newsroom: {item['request_id']} وقف للمراجعة — مصادر ناقصة")
             return
         raise common.Rejection(thin, target_stage=common.STAGE_WRITER)
+    if sourcing_policy_gate(queue, item, article):
+        return
     if has_cover:
         check_image_binding(queue, item)
 
