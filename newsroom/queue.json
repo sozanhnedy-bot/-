@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:05:06Z",
+  "updated_at": "2027-01-02T10:05:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27923,6 +27923,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 6 (كلام عام وترقب سياسي وتعهدات دون تفاصيل جديدة أو أرقام إضافية.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T10:05:09Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27931,7 +27937,7 @@
       "publication": null,
       "request_id": "NR-20270102-0020",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -27956,8 +27962,8 @@
         ],
         "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية"
       },
-      "updated_at": "2027-01-02T10:03:52Z",
-      "started_at": "2027-01-02T10:03:28Z",
+      "updated_at": "2027-01-02T10:05:09Z",
+      "started_at": "2027-01-02T10:05:09Z",
       "fact_sheet": {
         "block_hash": "7ed0c9f61de5336e",
         "sheet": {
@@ -29262,13 +29268,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T08:37:04Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0022"
-    },
     {
       "at": "2027-01-02T08:37:04Z",
       "robot": "writer",
@@ -30608,6 +30607,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0026 في 53 ثانية (كود 1).",
       "request_id": "NR-20270102-0026"
+    },
+    {
+      "at": "2027-01-02T10:05:09Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0020 (المرحلة writer).",
+      "request_id": "NR-20270102-0020"
     }
   ]
 }
