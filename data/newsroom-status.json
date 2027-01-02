@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T07:05:15Z",
+  "generated_at": "2027-01-02T07:30:10Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة. · جولة فاشلة 2027-01-02T06:43:37Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-02T06:41:59Z → 202",
   "last_publication": {
@@ -9,8 +9,8 @@
     "title": "أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة"
   },
   "images_ours": 30,
-  "images_licensed": 5,
-  "images_none": 38,
+  "images_licensed": 6,
+  "images_none": 37,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
@@ -203,6 +203,11 @@
       "request_id": "NR-20270101-0049",
       "reason_ar": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل.",
       "judged_text": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
+    },
+    {
+      "request_id": "NR-20270102-0019",
+      "reason_ar": "اسم قناة مش خبر: «سكاي نيوز عربية» اسم قناة تلفزيونية، مش حدث يستحق مقال. اترمى بأمر المشغّل ٢ يناير ٢٠٢٧ بعد ما الرادار طلبه.",
+      "judged_text": "اسم قناة مش خبر: «سكاي نيوز عربية» اسم قناة تلفزيونية، مش حدث يستحق مقال. اترمى بأمر المشغّل ٢ يناير ٢٠٢٧ بعد ما الرادار طلبه."
     }
   ],
   "waiting": [],
@@ -210,8 +215,8 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 4,
-    "running": 0,
+    "queued": 3,
+    "running": 1,
     "blocked": 0,
     "done": 74,
     "failed": 1,
@@ -219,24 +224,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0014",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "نقابة الموسيقيين",
-      "trend": {
-        "appeared_at": "2026-12-30T15:30:00Z",
-        "geo": "SA",
-        "rank": 2,
-        "source": "google_trends_sa",
-        "title": "نقابة الموسيقيين",
-        "traffic": "100+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 246 كلمة وأقل من الحد 250، فرجع للكاتب."
-    },
     {
       "request_id": "NR-20261230-0015",
       "state": "dropped_insufficient_sources",
@@ -1485,7 +1472,7 @@
     },
     {
       "request_id": "NR-20270102-0012",
-      "state": "queued",
+      "state": "running",
       "stage": "editor",
       "title": "إدانة سعودية واسعة للضربات الإيرانية وتصعيد عسكري متسارع في المنطقة",
       "trend": null,
@@ -1554,7 +1541,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 334 كلمة وأقل من الحد 450، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1569,8 +1556,8 @@
     },
     {
       "request_id": "NR-20270102-0019",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_not_important",
+      "stage": "done",
       "title": "سكاي نيوز عربية",
       "trend": {
         "appeared_at": "2027-01-02T04:00:00Z",
@@ -1580,6 +1567,17 @@
         "title": "سكاي نيوز عربية",
         "traffic": "1000+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "اسم قناة مش خبر: «سكاي نيوز عربية» اسم قناة تلفزيونية، مش حدث يستحق مقال. اترمى بأمر المشغّل ٢ يناير ٢٠٢٧ بعد ما الرادار طلبه."
+    },
+    {
+      "request_id": "NR-20270102-0020",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
