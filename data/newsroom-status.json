@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:37:16Z",
+  "generated_at": "2027-01-02T08:39:14Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 52,
+  "dropped_insufficient_sources": 53,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -226,28 +226,10 @@
     "blocked": 1,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 52,
+    "dropped_insufficient_sources": 53,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0018",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "تعديلات تأمينية جديدة وحدود أجور ومعاشات منتظرة في يناير 2027",
-      "trend": {
-        "appeared_at": "2026-12-30T22:00:00Z",
-        "geo": "SA",
-        "rank": 2,
-        "source": "google_trends_sa",
-        "title": "التأمينات الاجتماعية",
-        "traffic": "500+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 221 كلمة وأقل من الحد 250، فرجع للكاتب."
-    },
     {
       "request_id": "NR-20261231-0001",
       "state": "done",
@@ -1538,24 +1520,24 @@
     {
       "request_id": "NR-20270102-0021",
       "state": "running",
-      "stage": "publisher",
+      "stage": "editor",
       "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير)."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0022",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "البيت الأبيض: الحرس الثوري يخطط لاغتيال ترامب",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 271 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (450 كلمة) دون الوقوع في الحشو أو التكرار الممنوع. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20270102-0023",
@@ -1563,6 +1545,24 @@
       "stage": "writer",
       "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق",
       "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0024",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الخطوط الجوية العربية السعودية",
+      "trend": {
+        "appeared_at": "2027-01-02T07:50:00Z",
+        "geo": "SA",
+        "rank": 4,
+        "source": "google_trends_sa",
+        "title": "الخطوط الجوية العربية السعودية",
+        "traffic": "2000+"
+      },
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
