@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:20:34Z",
+  "updated_at": "2027-01-02T00:28:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23459,6 +23459,12 @@
           "robot": "publisher",
           "state": "done",
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html"
+        },
+        {
+          "at": "2027-01-02T00:28:48Z",
+          "robot": "cover-backfill",
+          "state": "cover_backfill_done",
+          "reason_ar": "غلاف البوست 8428571079983050176 اتحط بعد النشر."
         }
       ],
       "fact_sheet": {
@@ -23589,7 +23595,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-02T00:19:55Z",
+      "updated_at": "2027-01-02T00:28:48Z",
       "written_by": "agent",
       "blog_check": {
         "checked_at": "2027-01-02T00:19:54Z",
@@ -23600,11 +23606,13 @@
         "matched_url": null
       },
       "cover_backfill": {
-        "status": "pending",
+        "status": "done",
         "post_id": "8428571079983050176",
         "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_887.html",
         "queued_at": "2027-01-02T00:19:55Z",
-        "attempts": 0
+        "attempts": 0,
+        "done_at": "2027-01-02T00:28:48Z",
+        "covered": true
       }
     },
     {
