@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:47:20Z",
+  "updated_at": "2027-01-02T09:48:37Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27572,9 +27572,7 @@
       "age_hours": 1.36,
       "agent_first": true,
       "article": null,
-      "attempts": {
-        "writer": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-02T06:50:01Z",
       "events": [
@@ -27607,15 +27605,21 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 328 كلمة وأقل من الحد 450، فرجع للكاتب."
+        },
+        {
+          "at": "2027-01-02T09:48:37Z",
+          "robot": "requeue",
+          "state": "queued",
+          "reason_ar": "أمر المشغّل: الأرضية نزلت من 450 لـ330، والبند اتقفل على 328 بكود قديم."
         }
       ],
       "image": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 328 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0018",
-      "stage": "done",
-      "state": "closed_quality_gate",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27646,7 +27650,7 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T07:39:21Z",
+      "updated_at": "2027-01-02T09:48:37Z",
       "started_at": "2027-01-02T07:39:07Z",
       "fact_sheet": {
         "block_hash": "50882d7a6d3e47f0",
@@ -29081,12 +29085,6 @@
       "at": "2027-01-02T07:50:51Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «سي إن إن بالعربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T07:50:51Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -30397,6 +30395,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T09:48:37Z",
+      "robot": "requeue",
+      "status": "requeued",
+      "reason_ar": "NR-20270102-0018 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
+      "request_id": "NR-20270102-0018"
     }
   ]
 }
