@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:56:49Z",
+  "updated_at": "2027-01-02T13:57:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32000,14 +32000,45 @@
           "reason_ar": "الكاتب سلّم مقال «تحركات مكثفة لطائرات التزود بالوقود الأمريكية بمطار بن غوريون بالتزامن مع ضربات ضد إيران» (481 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T13:57:26Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
+          "robot": "illustrator",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T13:57:29Z",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (37 كيلوبايت، كادر 1200x675).",
+          "robot": "illustrator",
+          "state": "queued"
         }
       ],
-      "image": null,
+      "image": {
+        "alt": "تحركات مكثفة لطائرات التزود بالوقود الأمريكية بمطار بن غوريون بالتزامن مع ضربات ضد إيران",
+        "artist": "U.S. Embassy Brasilia",
+        "bytes": 38296,
+        "caption": "صورة تعبيرية — صورة: U.S. Embassy Brasilia — Public domain — ويكيميديا كومنز",
+        "credit": "صورة تعبيرية — صورة: U.S. Embassy Brasilia — Public domain — ويكيميديا كومنز",
+        "generated_at": "2027-01-02T13:57:29Z",
+        "has_burned_text": false,
+        "height": 675,
+        "licence": "Public domain",
+        "path": "assets/news-images/commons-nr-20270102-0043.jpg",
+        "prompt": "تحركات مكثفة لطائرات التزود بالوقود الأمريكية بمطار بن غوريون بالتزامن مع ضربات ضد إيران",
+        "rights": "commons",
+        "source_image_url": null,
+        "source_name": null,
+        "source_page": "https://commons.wikimedia.org/wiki/File:Aeronave_For%C3%A7a_A%C3%A9rea_2_Air_Force_2_(28162033347).jpg",
+        "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0043.jpg",
+        "width": 1200
+      },
       "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0043",
-      "stage": "illustrator",
+      "stage": "editor",
       "state": "queued",
       "topic": {
         "category": "arab",
@@ -32043,8 +32074,8 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2027-01-02T13:56:42Z",
-      "started_at": "2027-01-02T13:56:01Z",
+      "updated_at": "2027-01-02T13:57:29Z",
+      "started_at": "2027-01-02T13:57:26Z",
       "fact_sheet": {
         "block_hash": "9bfba9efc9e21012",
         "sheet": {
