@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:11:22Z",
+  "updated_at": "2027-01-02T05:11:24Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26550,6 +26550,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-02T05:11:24Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -26565,7 +26571,7 @@
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26590,8 +26596,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T05:11:21Z",
-      "started_at": "2027-01-02T05:11:20Z",
+      "updated_at": "2027-01-02T05:11:24Z",
+      "started_at": "2027-01-02T05:11:24Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -26816,12 +26822,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:15:46Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الخرج» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T03:15:46Z",
       "robot": "radar",
@@ -28096,6 +28096,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270102-0012 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T05:11:24Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0012 (المرحلة editor).",
       "request_id": "NR-20270102-0012"
     }
   ]
