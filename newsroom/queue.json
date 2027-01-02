@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:37:14Z",
+  "updated_at": "2027-01-02T08:37:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28118,12 +28118,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T06:50:19Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
       "at": "2027-01-02T06:50:20Z",
       "robot": "radar",
       "status": "empty",
@@ -29367,6 +29361,12 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270102-0021 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:37:18Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
