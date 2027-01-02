@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:27:47Z",
+  "updated_at": "2027-01-02T02:27:49Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25153,6 +25153,12 @@
           "reason_ar": "الكاتب سلّم مقال «استخدام أم القنابل لأول مرة ضد إيران وسط تحركات سياسية مكثفة» (314 كلمة، 3 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T02:27:49Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -25161,7 +25167,7 @@
       "publication": null,
       "request_id": "NR-20270102-0004",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25192,8 +25198,8 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:27:43Z",
-      "started_at": "2027-01-02T02:27:28Z",
+      "updated_at": "2027-01-02T02:27:49Z",
+      "started_at": "2027-01-02T02:27:49Z",
       "fact_sheet": {
         "block_hash": "09c5abe5d2637583",
         "sheet": {
@@ -25363,13 +25369,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:25:53Z",
-      "robot": "publisher",
-      "status": "done",
-      "reason_ar": "NR-20270101-0044 كان منشور بالفعل على المدونة، اتسجّل done.",
-      "request_id": "NR-20270101-0044"
-    },
     {
       "at": "2027-01-02T00:35:28Z",
       "robot": "coordinator",
@@ -26647,6 +26646,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0004 في 16 ثانية (كود 0).",
+      "request_id": "NR-20270102-0004"
+    },
+    {
+      "at": "2027-01-02T02:27:49Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0004 (المرحلة illustrator).",
       "request_id": "NR-20270102-0004"
     }
   ]
