@@ -69,6 +69,23 @@ jobs:
           )
           echo "REQUEST_ID=${RID}" >> "$GITHUB_ENV"
           echo "الشغلانة المستحقة: ${RID:-لا شيء}"
+          # قرار ٢ يناير ٢٠٢٧: الاختيار كان بيطلع فاضي والبند المستحق بيتساب بصمت
+          # (0028 قعد queued/publisher ومحدش خده). السطرين دول بيخلّوا النتيجة
+          # ظاهرة في صفحة التشغيل نفسها، مش محتاجة لوج.
+          {
+            echo "### اختيار الناشر"
+            echo ""
+            echo "- البند المختار: \`${RID:-لا شيء}\`"
+            python - <<'PY2'
+          import json
+          q = json.load(open("newsroom/queue.json", encoding="utf-8"))
+          rows = [(i.get("request_id"), i.get("state"), i.get("stage"), i.get("next_attempt_at"))
+                  for i in q.get("items", []) if i.get("stage") == "publisher"]
+          print(f"- بنود على مرحلة الناشر: {len(rows)}")
+          for r in rows[:10]:
+              print(f"  - {r[0]} · {r[1]} · next={r[3]}")
+          PY2
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: بصمة الطابور قبل التشغيل
         # التشغيلة بتدفع تعديلاتها بس فوق نسخة origin/main الحديثة، فمحتاجين نعرف
         # الطابور كان شكله إيه قبل ما نبدأ (٢ يناير: 0044 رجع blocked بعد نشره).
