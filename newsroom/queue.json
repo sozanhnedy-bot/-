@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:57:32Z",
+  "updated_at": "2027-01-02T03:57:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26233,12 +26233,6 @@
       "at": "2027-01-02T02:05:54Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T02:05:54Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -27506,6 +27500,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270102-0009 في 4 ثانية (كود 0).",
       "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:57:36Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
