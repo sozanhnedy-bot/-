@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:25:34Z",
+  "updated_at": "2027-01-02T09:25:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27,7 +27,7 @@
       "www.alyaum.com": 1,
       "www.yallakora.com": 1,
       "www.elbalad.news": 1,
-      "rtarabic.com": 8,
+      "rtarabic.com": 9,
       "daralmaref.com": 2,
       "www.alquds.co.uk": 26,
       "www.youm7.com": 1,
@@ -28188,48 +28188,54 @@
         },
         {
           "at": "2027-01-02T09:03:10Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T09:03:26Z",
+          "reason_ar": "المقال 407 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 407 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T09:05:25Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T09:05:41Z",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب.",
           "robot": "writer",
-          "state": "dropped_insufficient_sources",
-          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب."
+          "state": "dropped_insufficient_sources"
         },
         {
           "at": "2027-01-02T09:24:31Z",
+          "reason_ar": "رجع للطابور بأمر المشغّل ٢ يناير بعد نزول أرضية ٣٣٠: المقال ٤٤٢ كلمة، كان هيعدّي من غير أي تمديد.",
           "robot": "requeue",
-          "state": "queued",
-          "reason_ar": "رجع للطابور بأمر المشغّل ٢ يناير بعد نزول أرضية ٣٣٠: المقال ٤٤٢ كلمة، كان هيعدّي من غير أي تمديد."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T09:25:34Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T09:25:44Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 234 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (rtarabic.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 234 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (rtarabic.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0023",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28254,7 +28260,7 @@
         ],
         "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق"
       },
-      "updated_at": "2027-01-02T09:25:34Z",
+      "updated_at": "2027-01-02T09:25:44Z",
       "started_at": "2027-01-02T09:25:34Z",
       "fact_sheet": {
         "block_hash": "d658121bbd8b9a8f",
@@ -28671,12 +28677,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «emirates» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T07:29:36Z",
       "robot": "radar",
@@ -29959,6 +29959,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0023 (المرحلة writer).",
+      "request_id": "NR-20270102-0023"
+    },
+    {
+      "at": "2027-01-02T09:25:44Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — rtarabic.com: جلب 0 حرف ← متصفح 139 حرف (النهاية 292)",
       "request_id": "NR-20270102-0023"
     }
   ]
