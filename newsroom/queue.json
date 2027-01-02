@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:13:06Z",
+  "updated_at": "2027-01-02T11:20:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29919,8 +29919,8 @@
     {
       "request_id": "NR-20270102-0035",
       "created_at": "2027-01-02T10:35:30Z",
-      "updated_at": "2027-01-02T10:35:30Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T11:20:30Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {},
       "next_attempt_at": "2027-01-02T11:20:30Z",
@@ -29960,9 +29960,16 @@
           "robot": "radar",
           "state": "queued",
           "reason_ar": "الرادار طلب الخبر «التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط» من 2 مصادر (مسار الخلاصات)."
+        },
+        {
+          "at": "2027-01-02T11:20:30Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
-      "agent_first": true
+      "agent_first": true,
+      "started_at": "2027-01-02T11:20:30Z"
     },
     {
       "request_id": "NR-20270102-0036",
@@ -30084,13 +30091,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:43:03Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0025"
-    },
     {
       "at": "2027-01-02T09:43:11Z",
       "robot": "writer",
@@ -31435,6 +31435,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0034 في 11 ثانية (كود 0).",
       "request_id": "NR-20270102-0034"
+    },
+    {
+      "at": "2027-01-02T11:20:30Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0035 (المرحلة writer).",
+      "request_id": "NR-20270102-0035"
     }
   ]
 }
