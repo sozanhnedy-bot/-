@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:03:11Z",
+  "generated_at": "2027-01-02T01:05:30Z",
   "needs_attention": true,
   "attention_reason_ar": "جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
@@ -82,24 +82,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0007",
-      "state": "done",
-      "stage": "done",
-      "title": "تشكيلات الفرق ومواجهات الدوري المصري الممتاز",
-      "trend": {
-        "title": "modern sport vs al masry",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "500+",
-        "appeared_at": "2026-12-29T17:50:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_949.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261229-0008",
       "state": "done",
@@ -1533,8 +1515,8 @@
     },
     {
       "request_id": "NR-20270101-0050",
-      "state": "queued",
-      "stage": "writer",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "title": "انفصال ملك زاهر وشريف الليثي",
       "trend": {
         "appeared_at": "2027-01-01T21:20:00Z",
@@ -1547,7 +1529,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 227 كلمة وأقل من الحد 250، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 236 كلمة وأقل من الحد 250، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0001",
@@ -1559,6 +1541,17 @@
       "image_ours": false,
       "image_gate_ok": null,
       "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+    },
+    {
+      "request_id": "NR-20270102-0002",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
     }
   ]
 }
