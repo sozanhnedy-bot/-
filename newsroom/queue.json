@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:05:10Z",
+  "updated_at": "2027-01-02T01:05:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24219,7 +24219,7 @@
       "agent_first": true,
       "article": null,
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "category": "عام",
       "created_at": "2027-01-01T23:50:27Z",
@@ -24259,15 +24259,21 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T01:05:28Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 236 كلمة وأقل من الحد 250، فرجع للكاتب."
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 227 كلمة وأقل من الحد 250، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T01:04:35Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 236 كلمة وأقل من الحد 250، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0050",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24302,8 +24308,8 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2027-01-02T01:05:10Z",
-      "started_at": "2027-01-02T01:05:10Z",
+      "updated_at": "2027-01-02T01:05:28Z",
+      "started_at": "2027-01-02T01:05:14Z",
       "fact_sheet": {
         "block_hash": "f1d1398566bdb8f9",
         "sheet": {
@@ -24350,7 +24356,7 @@
       },
       "gates": {
         "similarity": 1,
-        "length": 1
+        "length": 2
       },
       "rejection": {
         "robot": "writer",
@@ -24599,27 +24605,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:46:16Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T22:46:19Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270101-0046"
-    },
-    {
-      "at": "2027-01-01T22:46:19Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 164 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0046"
-    },
     {
       "at": "2027-01-01T22:46:19Z",
       "robot": "writer",
@@ -25905,6 +25890,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270101-0050 (المرحلة writer).",
+      "request_id": "NR-20270101-0050"
+    },
+    {
+      "at": "2027-01-02T01:05:28Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270101-0050"
+    },
+    {
+      "at": "2027-01-02T01:05:28Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 230 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270101-0050"
+    },
+    {
+      "at": "2027-01-02T01:05:28Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270101-0050 في 14 ثانية (كود 1).",
       "request_id": "NR-20270101-0050"
     }
   ]
