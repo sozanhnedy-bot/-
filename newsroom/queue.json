@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:45:28Z",
+  "updated_at": "2027-01-02T04:45:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26304,6 +26304,12 @@
           "reason_ar": "الرادار طلب الخبر «إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T04:45:29Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -26312,7 +26318,7 @@
       "publication": null,
       "request_id": "NR-20270102-0011",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26337,7 +26343,8 @@
         ],
         "title": "إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي"
       },
-      "updated_at": "2027-01-02T03:58:54Z"
+      "updated_at": "2027-01-02T04:45:29Z",
+      "started_at": "2027-01-02T04:45:29Z"
     },
     {
       "age_hours": 0.32,
@@ -26437,13 +26444,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:52:13Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 156)",
-      "request_id": "NR-20270102-0006"
-    },
     {
       "at": "2027-01-02T02:52:15Z",
       "robot": "writer",
@@ -27694,6 +27694,13 @@
       "status": "step_failed",
       "reason_ar": "editor خلّص على NR-20270102-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T04:45:29Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0011 (المرحلة writer).",
+      "request_id": "NR-20270102-0011"
     }
   ]
 }
