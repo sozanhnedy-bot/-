@@ -30741,13 +30741,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T10:22:49Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0028 في 15 ثانية (كود 1).",
-      "request_id": "NR-20270102-0028"
-    },
-    {
       "at": "2027-01-02T10:22:52Z",
       "robot": "coordinator",
       "status": "restart",
@@ -32070,6 +32063,12 @@
       "status": "done",
       "reason_ar": "نشر NR-20270102-0028 على البلوجر.",
       "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T12:22:26Z",
+      "robot": "publisher",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
