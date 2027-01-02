@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:39:04Z",
+  "updated_at": "2027-01-02T08:39:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27908,15 +27908,28 @@
           "robot": "illustrator",
           "state": "running",
           "reason_ar": "بدأ illustrator التنفيذ."
+        },
+        {
+          "at": "2027-01-02T08:39:06Z",
+          "robot": "illustrator",
+          "state": "queued",
+          "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
         }
       ],
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
-      "next_attempt_at": "2027-01-02T08:38:14Z",
+      "image": {
+        "path": null,
+        "url": null,
+        "rights": "none",
+        "reason": "مفيش صورة حقيقية ولا مطابقة كومنز",
+        "alt": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران",
+        "generated_at": "2027-01-02T08:39:06Z"
+      },
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0021",
-      "stage": "illustrator",
-      "state": "running",
+      "stage": "editor",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27947,18 +27960,14 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:39:04Z",
+      "updated_at": "2027-01-02T08:39:06Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T08:39:04Z",
+      "started_at": "2027-01-02T08:39:06Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      }
+      "rejection": null
     },
     {
       "age_hours": 0.82,
@@ -28213,12 +28222,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نيللي وشريهان"
-    },
     {
       "at": "2027-01-02T06:50:27Z",
       "robot": "radar",
@@ -29468,6 +29471,13 @@
       "robot": "illustrator",
       "status": "step_start",
       "reason_ar": "illustrator بدأ على NR-20270102-0021 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:39:07Z",
+      "robot": "illustrator",
+      "status": "step_end",
+      "reason_ar": "illustrator خلّص على NR-20270102-0021 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0021"
     }
   ]
