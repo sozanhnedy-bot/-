@@ -1,20 +1,64 @@
+[coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها)
 [coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
-[main 9e41717] newsroom: بدء illustrator على NR-20270101-0045
- 1 file changed, 17 insertions(+), 11 deletions(-)
+[coordinator] مفيش شغل مستحق دلوقتي: نشغّل الرادار
+[radar] المصري اليوم: خلاصة مش XML صالح
+[radar] البوابة العربية للأخبار التقنية: خلاصة مش XML صالح
+[radar] خلاصات: 15 · مرشّح: 189
+[radar] ترندات: 19
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): العربية
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): zara
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): flightradar24
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): iran
+[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: راؤول كاسترو
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): ايران
+[radar] ترند بلا حدث: samsung galaxy s27 ultra
+[radar] ترند بلا حدث: leeds united f.c. vs everton f.c. standings
+[radar] ترند بلا حدث: iulia vantur salman khan
+[radar] ترند بلا حدث: ربع النهائي
+[radar] ترند مكرر على خبر موجود: آرثر ساليس
+[radar] ترند ترفيهي/تهاني: قواعد تكريم الشهداء والمصابين ام القرى
+[radar] ترند بلا حدث: الحسين عموتة
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): طهران
+[radar] شيلنا 1 مصدر مش مقروء (محجوب أو فاضي): نادي الفيحاء
+[radar] مش خبر («عنوان ناقص (مش جملة خبرية)») — اتخطّى: نادي الفيحاء
+[radar] ترند بلا حدث: ليدز ضد إيفرتون
+[radar] ترند بلا حدث: how is new year's day celebrated
+[radar] ترند من غير موضوع (أقل من كلمتين مميزتين): نفق
+[radar] مش خبر («فيديو») — اتخطّى: فيديو.. مباراة تتحول إلى "نزال مصارعة" ليلة رأس السنة
+[radar] مش خبر («فيديو») — اتخطّى: كيف تفاعلت جورجينا مع عرض جماهيري لفريق النصر في "ديربي الري
+[radar] مش خبر («لحظه بلحظه») — اتخطّى: لحظة بلحظة.. الولايات المتحدة وإسرائيل تستأنفان الحرب على إي
+[radar] مش خبر («فيديو») — اتخطّى: شوبير وزوجته يخطفان الأضواء في المدرجات (فيديو)
+[radar] مش خبر («فيديو») — اتخطّى: بعد نشر فيديو.. العثور على بطل بولندي للفنون القتالية المختل
+[radar] مش خبر («لحظه بلحظه») — اتخطّى: أميركا - إيران... الحرب الثالثة | تابعوا لحظة بلحظة عبر واتس
+[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة نهضة بركان ضد الوداد في الدوري المغربي والقنوات 
+[radar] مش خبر («فيديو») — اتخطّى: جماهير الهلال تستفز كريستيانو رونالدو بهتافات ميسي (فيديو)
+[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة ريال مدريد ضد خيتافي في الدوري الإسباني والقنوات
+[radar] مش خبر («القنوات الناقله») — اتخطّى: موعد مباراة برشلونة ضد إسبانيول في الدوري الإسباني والقنوات 
+[radar] رياضة عادية — اتخطّى: الدوري السعودي للسيدات: «النصر» للدفاع عن لقب «تحدي الشتاء»
+[radar] رياضة عادية — اتخطّى: طهران: جميع الأصول الأمريكية والإسرائيلية باتت أهدافا لنا ول
+[main 4a9cd4e] newsroom: رادار أضاف الطلب NR-20270102-0001
+ 1 file changed, 170 insertions(+), 121 deletions(-)
 Unstaged changes after reset:
-D	assets/news-images/NR-20270101-0043.png
 M	newsroom/logs/coordinator-last.log
 M	newsroom/queue.json
-[main 2014bea] newsroom: بدء illustrator على NR-20270101-0045
- 1 file changed, 17 insertions(+), 43 deletions(-)
+[main c42234e] newsroom: رادار أضاف الطلب NR-20270102-0001
+ 1 file changed, 170 insertions(+), 121 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   ba3490e..2014bea  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: بدء illustrator على NR-20270101-0045
-[coordinator] illustrator → NR-20270101-0045
-{"request_id": "NR-20270101-0045", "image": null, "reason": "مفيش صورة حقيقية ولا مطابقة كومنز"}
-[chain] illustrator → writer (newsroom-writer.yml): تم
-[main 1a4e743] newsroom: illustrator خلّص NR-20270101-0045
- 2 files changed, 22 insertions(+), 15 deletions(-)
- delete mode 100644 assets/news-images/NR-20270101-0043.png
+   cac8b4a..c42234e  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: رادار أضاف الطلب NR-20270102-0001
+{"request_id": "NR-20270102-0001", "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران", "mode": "feed", "trend": null, "rank": null, "sources": ["CNN بالعربية", "القدس العربي"]}
+[main eb14572] newsroom: الرادار حدّث الطابور
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+Unstaged changes after reset:
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+[main eb14572] newsroom: الرادار حدّث الطابور
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   c42234e..eb14572  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: الرادار حدّث الطابور
+[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
+[main 2fd2b2b] newsroom: تحديث الطابور بعد الجولة
+ 2 files changed, 18 insertions(+), 25 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
