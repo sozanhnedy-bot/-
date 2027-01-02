@@ -63,7 +63,8 @@ jobs:
     env:
       PYTHONUNBUFFERED: "1"
       NEWSROOM_COMMIT: "1"
-      NEWSROOM_IMAGE_WAIT_SECONDS: "600"
+      # الناشر بيستنى الصورة ٣٠٠ ثانية بالكتير — أقل من مهلته (٦٠٠) بهامش، عشان ما يتقفلش وهو شغال صح.
+      NEWSROOM_IMAGE_WAIT_SECONDS: "300"
       # مهلة الخطوة الواحدة على بند: ٥ دقايق. الهنّج يبقى فشل مكتوب بدل انتظار ربع ساعة.
       NEWSROOM_STEP_TIMEOUT_SECONDS: "300"
       # الناشر شغال صح وهو مستني الصورة، فمهلته ٦٠٠ ثانية.
