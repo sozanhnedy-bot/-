@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:13:44Z",
+  "generated_at": "2027-01-02T14:16:12Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · NR-20270102-0044 blocked: خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش ف · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 4,
+    "queued": 5,
     "running": 0,
     "blocked": 5,
     "done": 75,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0026",
-      "state": "done",
-      "stage": "done",
-      "title": "المالية تمد مهلة إقرارات الضريبة العقارية إلى 31 مارس 2027… وخصم يصل إلى 30% للسكني",
-      "trend": {
-        "appeared_at": "2026-12-31T23:00:00Z",
-        "geo": "EG",
-        "rank": 3,
-        "source": "google_trends_eg",
-        "title": "اقرارات الضريبة العقارية",
-        "traffic": "500+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/31-2027-30.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20270101-0001",
       "state": "dropped_insufficient_sources",
@@ -1401,8 +1383,8 @@
     {
       "request_id": "NR-20270102-0046",
       "state": "queued",
-      "stage": "writer",
-      "title": "من سيقود إيران في حال تأكد مقتل خامنئي؟",
+      "stage": "illustrator",
+      "title": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
       "trend": null,
       "url": null,
       "image_ours": false,
@@ -1444,6 +1426,17 @@
         "traffic": "200+",
         "appeared_at": "2027-01-02T13:40:00Z"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0050",
+      "state": "queued",
+      "stage": "writer",
+      "title": "موسكو: متضامنون مع إيران ودول الخليج العربية التي أصبحت رهينة لمغامرات واشنطن وتل أبيب",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
