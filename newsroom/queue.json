@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:25:42Z",
+  "updated_at": "2027-01-02T13:25:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30492,13 +30492,13 @@
     {
       "request_id": "NR-20270102-0036",
       "created_at": "2027-01-02T10:41:58Z",
-      "updated_at": "2027-01-02T13:13:05Z",
-      "state": "running",
+      "updated_at": "2027-01-02T13:25:44Z",
+      "state": "queued",
       "stage": "publisher",
       "attempts": {
         "writer": 3
       },
-      "next_attempt_at": "2027-01-02T13:12:21Z",
+      "next_attempt_at": "2027-01-02T13:35:44Z",
       "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
       "topic": {
         "title": "توقعات بارتفاع أسعار النفط إلى 100 دولار بعد استئناف الحرب",
@@ -30677,15 +30677,15 @@
         },
         {
           "at": "2027-01-02T12:53:14Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
           "robot": "illustrator",
-          "state": "running",
-          "reason_ar": "بدأ illustrator التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T12:53:15Z",
+          "reason_ar": "الرسّام جهّز صورة الغلاف (127 كيلوبايت، كادر 1200x675).",
           "robot": "illustrator",
-          "state": "queued",
-          "reason_ar": "الرسّام جهّز صورة الغلاف (127 كيلوبايت، كادر 1200x675)."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T12:53:48Z",
@@ -30713,39 +30713,45 @@
         },
         {
           "at": "2027-01-02T12:54:30Z",
+          "reason_ar": "بدأ editor التنفيذ.",
           "robot": "editor",
-          "state": "running",
-          "reason_ar": "بدأ editor التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T12:54:30Z",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب.",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T12:54:30Z",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff).",
           "robot": "editor",
-          "state": "queued",
-          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T12:55:55Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T13:09:21Z",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)",
           "robot": "coordinator",
-          "state": "queued",
-          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T13:13:03Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
-          "state": "running",
-          "reason_ar": "بدأ publisher التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T13:25:44Z",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 2: رجع للطابور بعد 10 دقيقة، من غير احتساب محاولة)",
+          "robot": "coordinator",
+          "state": "queued"
         }
       ],
       "agent_first": true,
@@ -30889,7 +30895,7 @@
       },
       "handoff_at": "2027-01-02T12:54:30Z",
       "claim": null,
-      "cut_count": 1
+      "cut_count": 2
     },
     {
       "request_id": "NR-20270102-0037",
