@@ -1,6 +1,11 @@
-[coordinator] الجولة دي اتحجزت بعد 514 ثانية (طلب من الجولة اللي قبلها)
-[coordinator] 1 شغلانة على مرحلة النشر — طلب ناشر: تم
-[main 03cde70] newsroom: بدء writer على NR-20270102-0022
- 1 file changed, 17 insertions(+), 9 deletions(-)
-From https://github.com/sozanhnedy-bot/-
- * branch            main       -> FETCH_HEAD
+[main 21c1316] newsroom: بدء writer على NR-20270102-0022
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+Unstaged changes after reset:
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+[main b401716] newsroom: بدء writer على NR-20270102-0022
+ 1 file changed, 108 insertions(+), 102 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   435008d..b401716  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0022
+[coordinator] writer → NR-20270102-0022
