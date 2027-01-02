@@ -65,6 +65,9 @@ class Script:
         return self.replies.pop(0) if self.replies else GARBAGE
 
 
+COVERED_REPLY = json.dumps({"covered": True, "stories": [], "missing": [], "suggested_title": "", "why": ""}, ensure_ascii=False)
+
+
 class JsonSalvageTests(unittest.TestCase):
     def run_handler(self, replies):
         item = {"request_id": "NR-TEST-0008", "state": "queued", "stage": "writer",
@@ -90,9 +93,11 @@ class JsonSalvageTests(unittest.TestCase):
             json.dumps(FACTS, ensure_ascii=False),
             "إليك المقال المطلوب: " + markdown_article(),
             article_json(),
+            COVERED_REPLY,
         ])
-        # ٣: المقال ده قسم واحد، ففحص تكرار الأقسام مش بيتنفذ (محتاج قسمين على الأقل).
-        self.assertEqual(len(script.prompts), 3, "المفروض إعادة واحدة بعد رد مش JSON")
+        # ٤: المقال ده قسم واحد، ففحص تكرار الأقسام مش بيتنفذ (محتاج قسمين على الأقل)،
+        # بس فحص «العنوان بيغطي المتن» بيتنفذ على أي مقال.
+        self.assertEqual(len(script.prompts), 4, "المفروض إعادة واحدة بعد رد مش JSON")
         self.assertIn("أعد الإرسال الآن", script.prompts[2])
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR)
 
@@ -101,10 +106,12 @@ class JsonSalvageTests(unittest.TestCase):
             json.dumps(FACTS, ensure_ascii=False),
             GARBAGE,
             markdown_article(),
+            COVERED_REPLY,
         ])
         # ٧ مش ٥: المقال بعد الاستخراج بيطلع ٣٦٤ كلمة، فبوابة الكثافة (تحت ٤٠٠) بقت
         # بتتنفذ — قبل شيل «ليه يهمك» كان المقال بيعدّي ٤٠٠ فالبوابة ما كانتش بتشتغل.
-        self.assertEqual(len(script.prompts), 7)
+        # +١: نداء فحص «العنوان بيغطي المتن».
+        self.assertEqual(len(script.prompts), 8)
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الشغلانة ما وقفتش")
         for heading in writer.REQUIRED_HEADINGS:
             self.assertIn(heading, item["article"]["html"])
@@ -127,8 +134,9 @@ class JsonSalvageTests(unittest.TestCase):
             json.dumps(FACTS, ensure_ascii=False),
             '{"insufficient": true, "reason": "ورقة الحقائق مش كافية للطول"}',
             article_json(),
+            COVERED_REPLY,
         ])
-        self.assertEqual(len(script.prompts), 3, "المفروض إعادة كتابة من المصادر")
+        self.assertEqual(len(script.prompts), 4, "المفروض إعادة كتابة من المصادر")
         self.assertIn("حشو", script.prompts[2], "الطلب التاني لازم يكون على نص المصادر الكامل")
         self.assertEqual(item["stage"], common.STAGE_ILLUSTRATOR, "الخبر ما اترماش")
 
