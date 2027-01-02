@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:21:03Z",
+  "generated_at": "2027-01-02T10:22:51Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وترقب للأسواق وإعادة صياغة لتداعيات سبق ذكرها دون معلومات أو أرقام جدي · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 5,
+    "queued": 6,
     "running": 0,
     "blocked": 2,
     "done": 74,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0009",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "تردد قناه ام بي سي مصر كوميدي",
-      "trend": {
-        "appeared_at": "2026-12-31T13:00:00Z",
-        "geo": "EG",
-        "rank": 3,
-        "source": "google_trends_eg",
-        "title": "تردد قناه ام بي سي مصر كوميدي",
-        "traffic": "100+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 122 كلمة وأقل من الحد 250، فرجع للكاتب."
-    },
     {
       "request_id": "NR-20261231-0010",
       "state": "dropped_insufficient_sources",
@@ -1466,7 +1448,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 324 كلمة وأقل من الحد 330، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0029",
@@ -1506,6 +1488,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "«قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسيعيد",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0033",
+      "state": "queued",
+      "stage": "writer",
+      "title": "الإمارات تدين العدوان الإيراني وتحتفظ بحق الرد",
       "trend": null,
       "url": null,
       "image_ours": false,
