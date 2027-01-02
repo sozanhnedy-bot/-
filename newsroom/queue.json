@@ -26431,13 +26431,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:50:39Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0005 في 15 ثانية (كود 1).",
-      "request_id": "NR-20270102-0005"
-    },
-    {
       "at": "2027-01-02T02:50:42Z",
       "robot": "coordinator",
       "status": "restart",
@@ -27686,6 +27679,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [coordinator] الجولة دي اتحجزت بعد 600 ثانية (طلب من الجولة اللي قبلها) · [main 6aae238] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 151 insertions(+), 3 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-02T04:43:55Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
