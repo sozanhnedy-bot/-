@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:08Z",
+  "updated_at": "2027-01-02T01:02:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23753,6 +23753,18 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T01:02:11Z",
+          "robot": "publisher",
+          "state": "queued",
+          "reason_ar": "نشر من غير غلاف: الرسّام قال مفيش صورة حقيقية ولا مطابقة كومنز."
+        },
+        {
+          "at": "2027-01-02T01:02:12Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html"
         }
       ],
       "fact_sheet": {
@@ -23861,7 +23873,7 @@
       "gates": {
         "length": 1
       },
-      "handoff_at": "2027-01-01T23:09:58Z",
+      "handoff_at": null,
       "image": {
         "alt": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية",
         "generated_at": "2027-01-01T23:09:53Z",
@@ -23870,14 +23882,25 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:50:04Z",
-      "publication": null,
+      "last_error_ar": null,
+      "next_attempt_at": null,
+      "publication": {
+        "id": "6243519452482078872",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
+        "labels": [
+          "عالم"
+        ],
+        "published_at": "2027-01-02T03:02:12+02:00",
+        "image_url": "",
+        "image_verified": true,
+        "cover_omitted": "title_card",
+        "age_hours": 4.65
+      },
       "rejection": null,
       "request_id": "NR-20270101-0046",
-      "stage": "publisher",
-      "started_at": "2027-01-02T01:02:08Z",
-      "state": "running",
+      "stage": "done",
+      "started_at": "2027-01-02T01:02:11Z",
+      "state": "done",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23902,7 +23925,22 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-02T01:02:08Z"
+      "updated_at": "2027-01-02T01:02:12Z",
+      "blog_check": {
+        "checked_at": "2027-01-02T01:02:12Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.32,
+        "matched": false,
+        "matched_url": null
+      },
+      "cover_backfill": {
+        "status": "pending",
+        "post_id": "6243519452482078872",
+        "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
+        "queued_at": "2027-01-02T01:02:12Z",
+        "attempts": 0
+      }
     },
     {
       "age_hours": 3.67,
@@ -24339,24 +24377,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:43:04Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T22:43:04Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-01T22:43:04Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T22:43:04Z",
       "robot": "radar",
@@ -25639,6 +25659,27 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0046 (المرحلة publisher).",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-02T01:02:11Z",
+      "robot": "publisher",
+      "status": "cover_skipped",
+      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-02T01:02:12Z",
+      "robot": "publisher",
+      "status": "cover_backfill_queued",
+      "reason_ar": "البوست نزل بلا غلاف — NR-20270101-0046 دخل طابور الباك-فيل.",
+      "request_id": "NR-20270101-0046"
+    },
+    {
+      "at": "2027-01-02T01:02:12Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270101-0046 على البلوجر.",
       "request_id": "NR-20270101-0046"
     }
   ]
