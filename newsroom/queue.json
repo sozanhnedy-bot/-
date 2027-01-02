@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:20:12Z",
+  "updated_at": "2027-01-02T00:20:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24221,12 +24221,6 @@
       "at": "2027-01-01T22:42:56Z",
       "robot": "radar",
       "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
-      "status": "empty",
       "reason_ar": "الرادار ما لقاش ترند ولا خبرًا جديدًا مغطّى بمصدرين خلال آخر 6 ساعة؛ الطابور زي ما هو."
     },
     {
@@ -25507,6 +25501,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T00:20:14Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 2 ثانية (كود 0).",
       "request_id": "NR-20270101-0048"
     }
   ]
