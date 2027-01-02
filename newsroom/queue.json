@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:49:19Z",
+  "updated_at": "2027-01-02T09:49:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27589,6 +27589,12 @@
           "robot": "requeue",
           "state": "queued",
           "reason_ar": "أمر المشغّل: الأرضية نزلت من 450 لـ330، والبند اتقفل على 328 بكود قديم."
+        },
+        {
+          "at": "2027-01-02T09:49:21Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27597,7 +27603,7 @@
       "publication": null,
       "request_id": "NR-20270102-0018",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27628,8 +27634,8 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T09:48:37Z",
-      "started_at": "2027-01-02T07:39:07Z",
+      "updated_at": "2027-01-02T09:49:21Z",
+      "started_at": "2027-01-02T09:49:21Z",
       "fact_sheet": {
         "block_hash": "50882d7a6d3e47f0",
         "sheet": {
@@ -29060,12 +29066,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T07:50:51Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
-    {
       "at": "2027-01-02T07:50:52Z",
       "robot": "radar",
       "status": "queued",
@@ -30385,6 +30385,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0017 في 31 ثانية (كود 1).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:49:21Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
+      "request_id": "NR-20270102-0018"
     }
   ]
 }
