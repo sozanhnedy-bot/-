@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:11:12Z",
+  "updated_at": "2027-01-02T05:11:14Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25912,6 +25912,12 @@
           "robot": "coordinator",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)"
+        },
+        {
+          "at": "2027-01-02T05:11:14Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -25927,7 +25933,7 @@
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25952,8 +25958,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T05:08:12Z",
-      "started_at": "2027-01-02T04:45:27Z",
+      "updated_at": "2027-01-02T05:11:14Z",
+      "started_at": "2027-01-02T05:11:14Z",
       "rejection": {
         "robot": "writer",
         "signature": "طول المقال # كلمه واقل من الحد # فرجع للكاتب",
@@ -26784,12 +26790,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:15:34Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الرادار بدأ يقرا الترند والخلاصات."
-    },
     {
       "at": "2027-01-02T03:15:46Z",
       "robot": "radar",
@@ -28060,6 +28060,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0011 في 20 ثانية (كود 1).",
       "request_id": "NR-20270102-0011"
+    },
+    {
+      "at": "2027-01-02T05:11:14Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
+      "request_id": "NR-20270102-0008"
     }
   ]
 }
