@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T10:48:35Z",
+  "generated_at": "2027-01-02T11:00:50Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وترقب للأسواق وإعادة صياغة لتداعيات سبق ذكرها دون معلومات أو أرقام جدي · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T05:57:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 58,
+  "dropped_insufficient_sources": 59,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -212,7 +212,7 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 2,
+  "stuck_count": 3,
   "looping": [
     {
       "request_id": "NR-20270102-0012",
@@ -221,12 +221,12 @@
     }
   ],
   "counts": {
-    "queued": 7,
-    "running": 1,
-    "blocked": 2,
+    "queued": 6,
+    "running": 0,
+    "blocked": 3,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 58,
+    "dropped_insufficient_sources": 59,
     "needs_review": 0
   },
   "items": [
@@ -1273,7 +1273,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وترقب للأسواق وإعادة صياغة لتداعيات سبق ذكرها دون معلومات أو أرقام جديدة) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر."
+      "last_error_ar": "عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1401,7 +1401,7 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "state": "running",
+      "state": "queued",
       "stage": "editor",
       "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
       "trend": null,
@@ -1423,25 +1423,25 @@
     },
     {
       "request_id": "NR-20270102-0030",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "عون يحذر من توريط لبنان في الحرب الإقليمية الجديدة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     },
     {
       "request_id": "NR-20270102-0031",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "تعليق جميع العمليات في موانئ قطر للطاقة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 189 كلمة وأقل من الحد 330 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.aljazeera.net، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 330 كلمة خام))"
     },
     {
       "request_id": "NR-20270102-0032",
