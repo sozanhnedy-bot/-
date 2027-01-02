@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:38:03Z",
+  "updated_at": "2027-01-02T01:38:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24721,13 +24721,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T23:06:06Z",
-      "robot": "coordinator",
-      "status": "not_important",
-      "reason_ar": "NR-20270101-0047 اترمى: مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة).",
-      "request_id": "NR-20270101-0047"
-    },
-    {
       "at": "2027-01-01T23:06:10Z",
       "robot": "publisher",
       "status": "step_start",
@@ -26011,6 +26004,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270102-0001 في 6 ثانية (كود 0).",
       "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:38:07Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
