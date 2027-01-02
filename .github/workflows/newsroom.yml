@@ -207,7 +207,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p newsroom/logs
-          python -u -m newsroom.coordinator --once --max-steps 4 2>&1 \
+          python -u -m newsroom.coordinator --once --max-steps 1 2>&1 \
             | tee newsroom/logs/coordinator-last.log
 
       - name: Print the queue
