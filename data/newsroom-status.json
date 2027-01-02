@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-02T14:19:15Z",
+  "generated_at": "2027-01-02T14:25:32Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · NR-20270102-0044 blocked: خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش ف · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
-    "published_at": "2027-01-02T14:22:20+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
-    "request_id": "NR-20270102-0028",
-    "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً"
+    "published_at": "2027-01-02T16:25:06+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_316.html",
+    "request_id": "NR-20270102-0046",
+    "title": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية"
   },
   "images_ours": 30,
-  "images_licensed": 7,
+  "images_licensed": 8,
   "images_none": 37,
   "closed_final": [
     {
@@ -17,7 +17,7 @@
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 75,
+  "published_total": 76,
   "stopped_for_image": [],
   "stopped_for_cover_count": 0,
   "published_without_cover_count": 40,
@@ -221,10 +221,10 @@
     }
   ],
   "counts": {
-    "queued": 5,
+    "queued": 4,
     "running": 0,
     "blocked": 5,
-    "done": 75,
+    "done": 76,
     "failed": 1,
     "dropped_insufficient_sources": 63,
     "needs_review": 0
@@ -1382,13 +1382,13 @@
     },
     {
       "request_id": "NR-20270102-0046",
-      "state": "queued",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "إيران: خطة سرية لإدارة شؤون البلاد وسط غموض يلف مصير مجتبى خامنئي بعد ضربات أمريكية إسرائيلية",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_316.html",
       "image_ours": false,
-      "image_gate_ok": null,
+      "image_gate_ok": true,
       "last_error_ar": null
     },
     {
