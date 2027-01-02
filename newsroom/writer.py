@@ -90,7 +90,10 @@ MAX_MATERIAL_WORDS = 550
 # كانت ٤٥٠ ثابتة، فبعد ما الأرضية نزلت ٣٣٠ فضلت هي على ٤٥٠ ورمت بند مادته ٢٣٤ كلمة
 # (0023) على حد مش موجود في أي مكان تاني. المقاس الأصلي على آخر ١٦ بند: أقل بند كان
 # ٥٧٧ كلمة، فالعتبة دي مايمسّش أي بند حقيقي.
-MIN_SOURCE_WORDS = common.ARTICLE_MIN_WORDS
+# أرضية مادة المصادر (قرار ٢ يناير ٢٠٢٧): رقم تاني غير أرضية المقال، ومكانه هنا
+# لوحده. كانت ٤٥٠ مكتوبة بإيد، وبعدين اتوحّدت على أرضية المقال (٣٣٠) — وده كان غلط:
+# بند بمصدر واحد حقيقي ٢٥٠ كلمة مادة كان بيترمى وهو ينفع يتكتب. ٢٢٠ هي الأرضية.
+MIN_SOURCE_WORDS = 220
 # مصدر واحد مقروء (البند متسجّل single_source من الرادار): الحد ١٥٠٠ حرف بدل ٤٥٠ كلمة،
 # لأن ١٣ دومين محجوب و٨ من ١٢ ترند مش في خلاصاتنا — قاعدة المصدرين كانت هتسكت المدونة.
 SINGLE_SOURCE_MIN_CHARS = 1500
@@ -451,7 +454,8 @@ def call_model_json(client, model: str, prompt: str, *, temperature: float, max_
         if queue is not None:
             common.log_run(queue, "writer", status, message, request_id)
 
-    raw = common.ai_text(client, model, SYSTEM, prompt, temperature=temperature, max_tokens=max_tokens)
+    raw = common.ai_text(client, model, SYSTEM, prompt, temperature=temperature,
+                         max_tokens=max_tokens, json_object=True)
     try:
         return common.json_from_model(raw)
     except common.RobotError as exc:
@@ -530,6 +534,11 @@ def fetch_source_text(source: dict) -> tuple[str, dict]:
                          "final": min(len(text), 5000)}
 
 
+# مصدر نصه أقل من كده مش مصدر (قرار ٢ يناير ٢٠٢٧): صفحة محجوبة أو ملخص سطرين.
+# كان بيتحسب مصدر وياخد مكان في العد، فالبند يبان «مصدرين» وهو مصدر واحد ونص.
+SOURCE_MIN_USABLE_CHARS = 100
+
+
 def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str, list[str]]:
     blocks = []
     record = []
@@ -538,6 +547,8 @@ def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str,
         body, info = fetch_source_text(source)
         infos.append(info)
         if not body:
+            continue
+        if len(body) < SOURCE_MIN_USABLE_CHARS:
             continue
         blocks.append(f"[المصدر {index}] الاسم: {source['name']}\nالرابط: {source['url']}\nالنص:\n{body}")
         record.append({"name": source["name"], "url": source["url"], "text": body})
@@ -549,7 +560,11 @@ def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str,
         path.write_text(json.dumps({"request_id": request_id, "fetched_at": common.iso(),
                                     "sources": record}, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8")
+    fetched = {host_of(s["url"]) for s in sources}
+    read = {host_of(s["url"]) for s in record}
     thin = [host_of(s["url"]) for s in record if len(s.get("text") or "") < common.THIN_SOURCE_CHARS]
+    # اللي اترمي عشان نصه أقل من ١٠٠ حرف بيتسجل برضه: مش «مصدر» في العد.
+    thin += [host for host in fetched - read if host not in thin]
     return "\n\n".join(blocks), thin, infos
 
 
@@ -1642,9 +1657,15 @@ def handler(queue: dict, item: dict | None) -> None:
         raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
     topic = item.get("topic") or {}
     sources = topic.get("sources") or []
-    if len(sources) < 2:
-        raise common.Rejection("الطلب وصل الكاتب بمصدر واحد أو بدون مصادر، فرجع للرادار.",
+    if not sources:
+        raise common.Rejection("الطلب وصل الكاتب بدون مصادر، فرجع للرادار.",
                                target_stage="radar")
+    # مصدر واحد بقى كافي (قرار ٢ يناير ٢٠٢٧): الرمي كان بيحصل لأن العد كان بيحسب
+    # صفحات راجعة فاضية على إنها مصادر، والبند اللي فضل بمصدر واحد حقيقي كان يترمي.
+    if len(sources) == 1:
+        common.log_run(queue, "writer", "single_real_source",
+                       "البند وصل بمصدر واحد — بيتكتب منه ويتسجل single_real_source، "
+                       "مش يترمي.", item["request_id"])
     common.begin(item, "writer")
     common.save_queue(queue)
 
