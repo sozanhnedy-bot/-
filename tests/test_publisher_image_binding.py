@@ -1,4 +1,5 @@
 import unittest
+from unittest import mock
 
 from newsroom import common, publisher
 
@@ -65,12 +66,12 @@ class PublishedImageVerificationTests(unittest.TestCase):
             publisher.verify_published_image("https://example.blogspot.com/p.html", wanted)
         self.assertIn("gen-nr-20261228-0007.jpg", str(ctx.exception))
 
-    def test_page_without_any_image_blocks(self):
+    def test_page_without_any_image_does_not_block(self):
+        """٢ يناير ٢٠٢٧ (0048): غياب الصورة من نص الصفحة مش دليل — رابط الصورة هو الحكم."""
+        url = "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0007.jpg"
         publisher.common.http_get = lambda *a, **k: b"<html><body>no image here</body></html>"
-        with self.assertRaises(common.Blocked):
-            publisher.verify_published_image(
-                "https://example.blogspot.com/p.html",
-                "https://sozanhnedy-bot.github.io/-/assets/news-images/gen-nr-20261228-0007.jpg")
+        with mock.patch.object(common, "http_get_image", return_value=(b"x" * 20000, "image/jpeg")):
+            publisher.verify_published_image("https://example.blogspot.com/p.html", url)
 
 
 if __name__ == "__main__":
