@@ -38,6 +38,12 @@ IDLE_CHAIN_MAX = 6
 LONG_RUN_HOURS = 5.0
 HEARTBEAT_MINUTES = 27
 CUT_REASON = "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
+# القطعة مش رفض محتوى: بترجع البند للطابور بسبب مكتوب من غير ما تحرق محاولة
+# على بوابة «other». الحادثة (٢ يناير ٢٠٢٧، 0008): أربع قطع ورا بعض قفلوا
+# البند بحجة «محتاجة مراجعة بشرية» وهو سليم.
+CUT_RETURN_DELAYS = (180, 600, 1500)
+CUT_LIMIT = 4
+CUT_HOLD_SECONDS = 3600
 HEARTBEAT_STALE_MINUTES = 40
 MIN_TAIL_SECONDS = 300
 # سلسلة الجولات ما تقفش أبدًا وفيها شغل مفتوح: كل جولة بتطلب اللي بعدها بتأجيل محسوب.
@@ -60,6 +66,46 @@ ROBOTS = {
 }
 
 
+def return_cut_item(queue: dict, item: dict, robot: str, reason: str) -> None:
+    """بند اتقطع تشغيله: يرجع للطابور بسبب مكتوب، من غير ما ياكل محاولة محتوى.
+
+    القطعة عطل تشغيل (الجولة اتقفلت أو العملية وقعت)، مش رفض للخبر. عدّاد
+    البوابات بيتحرك على المحتوى بس، وإلا بند سليم بيتقفل بحجة «مراجعة بشرية».
+    """
+    cuts = int(item.get("cut_count") or 0) + 1
+    item["cut_count"] = cuts
+    item["last_error_ar"] = reason
+    if cuts >= CUT_LIMIT:
+        item["state"] = common.STATE_BLOCKED
+        item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(seconds=CUT_HOLD_SECONDS))
+        common.record_event(item, "coordinator", common.STATE_BLOCKED,
+                            f"{reason} (اتقطع {cuts} مرات — مش محاولة محتوى، والبند واقف "
+                            f"{CUT_HOLD_SECONDS // 60} دقيقة)")
+        return
+    wait = CUT_RETURN_DELAYS[min(cuts, len(CUT_RETURN_DELAYS)) - 1]
+    item["state"] = common.STATE_QUEUED
+    item["next_attempt_at"] = common.iso(common.now_utc() + timedelta(seconds=wait))
+    common.record_event(item, "coordinator", common.STATE_QUEUED,
+                        f"{reason} (قطعة رقم {cuts}: رجع للطابور بعد {wait // 60} دقيقة، "
+                        "من غير احتساب محاولة)")
+
+
+def rollback_running_claim(request_id: str, robot: str) -> bool:
+    """البند اتعلم running وما بقاش له تشغيل (العملية وقعت): يرجّع للطابور بسبب مكتوب."""
+    queue = common.load_queue()
+    current = common.get_item(queue, request_id)
+    if current is None or current.get("state") != common.STATE_RUNNING:
+        return False
+    return_cut_item(queue, current, robot,
+                    f"{robot} وقع قبل ما يسجّل حالته، والبند رجع للطابور.")
+    try:
+        common.save_queue(queue)
+    except common.Fatal:
+        pass
+    print(f"[coordinator] رجّعنا {request_id} للطابور بعد ما {robot} وقع", flush=True)
+    return True
+
+
 def recover_stale(queue: dict) -> int:
     """شغلانة فضلت running بعد انقطاع تشغيل: ترجع للطابور بسبب مسجّل."""
     now = common.now_utc()
@@ -77,7 +123,8 @@ def recover_stale(queue: dict) -> int:
         recorded = str(item.get("last_error_ar") or "").strip()
         reason = (recorded if recorded and CUT_REASON not in recorded
                   else CUT_REASON)
-        common.apply_failure(queue, item, str(robot), reason)
+        # مش apply_failure: القطعة ما تتحسبش محاولة على بوابة المحتوى (٢ يناير ٢٠٢٧).
+        return_cut_item(queue, item, str(robot), reason)
         recovered += 1
     return recovered
 
@@ -461,7 +508,13 @@ def run_pass(queue: dict, max_steps: int) -> dict:
         common.git_commit(["newsroom/queue.json"], f"newsroom: بدء {robot} على {request_id}")
         print(f"[coordinator] {robot} → {request_id}", flush=True)
         began = time.monotonic()
-        code = common.run_robot(robot, request_id)
+        try:
+            code = common.run_robot(robot, request_id)
+        except BaseException:
+            # العملية نفسها وقعت (إلغاء أو انهيار): البند ما يفضلش running على تشغيل
+            # مش موجود. نرجّعه للطابور بسبب مكتوب قبل ما نرفع الاستثناء.
+            rollback_running_claim(request_id, robot)
+            raise
         took = int(time.monotonic() - began)
 
         after = common.load_queue()
@@ -643,6 +696,14 @@ def request_next_run() -> int:
     reason = ("الجولة الطويلة خلصت وما قدرتش تطلب الجولة اللي بعدها؛ الغرفة محتاجة "
               "تشغيل يدوي أو cron لحد ما تتصلح صلاحية التشغيل.")
     print(f"[loop] {reason}", flush=True)
+    # السبب لازم يتكتب في الطابور مش في اللوج بس: اللوج بيضيع، والطابور هو اللي
+    # حد بيقراه بعدين عشان يعرف الغرفة وقفت ليه (٢ يناير ٢٠٢٧).
+    try:
+        queue = common.load_queue()
+        common.log_run(queue, "coordinator", "restart_failed", reason)
+        common.save_queue(queue)
+    except Exception:  # noqa: BLE001 - الفشل هنا مش أسوأ من الفشل اللي فوقه
+        pass
     queue = common.load_queue()
     common.log_run(queue, "coordinator", "failed", reason)
     common.save_queue(queue)
