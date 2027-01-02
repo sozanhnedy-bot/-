@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:03:09Z",
+  "updated_at": "2027-01-02T01:03:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24548,12 +24548,6 @@
     {
       "at": "2027-01-01T22:45:06Z",
       "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «روبن نيفيز» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «سيجارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -25868,6 +25862,12 @@
       "status": "step_end",
       "reason_ar": "publisher خلّص على NR-20270102-0001 في 1 ثانية (كود 0).",
       "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:03:13Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
