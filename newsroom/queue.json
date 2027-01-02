@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:22:26Z",
+  "updated_at": "2027-01-02T09:24:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28156,9 +28156,7 @@
       "age_hours": 2.55,
       "agent_first": true,
       "article": null,
-      "attempts": {
-        "writer": 2
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-02T08:17:07Z",
       "events": [
@@ -28191,15 +28189,21 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب."
+        },
+        {
+          "at": "2027-01-02T09:24:31Z",
+          "robot": "requeue",
+          "state": "queued",
+          "reason_ar": "رجع للطابور بأمر المشغّل ٢ يناير بعد نزول أرضية ٣٣٠: المقال ٤٤٢ كلمة، كان هيعدّي من غير أي تمديد."
         }
       ],
       "image": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 442 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0023",
-      "stage": "done",
-      "state": "closed_quality_gate",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28224,7 +28228,7 @@
         ],
         "title": "الحشد الشعبي يعلن مقتل 10 من عناصره في ضربات بالعراق"
       },
-      "updated_at": "2027-01-02T09:05:41Z",
+      "updated_at": "2027-01-02T09:24:31Z",
       "started_at": "2027-01-02T09:05:28Z",
       "fact_sheet": {
         "block_hash": "d658121bbd8b9a8f",
@@ -28542,12 +28546,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
     {
       "at": "2027-01-02T07:29:36Z",
       "robot": "radar",
@@ -29822,6 +29820,13 @@
       "status": "requeued",
       "reason_ar": "NR-20270102-0017 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:24:31Z",
+      "robot": "requeue",
+      "status": "requeued",
+      "reason_ar": "NR-20270102-0023 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
+      "request_id": "NR-20270102-0023"
     }
   ]
 }
