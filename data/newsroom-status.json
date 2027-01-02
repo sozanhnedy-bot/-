@@ -1,12 +1,12 @@
 {
-  "generated_at": "2027-01-02T03:25:32Z",
+  "generated_at": "2027-01-02T03:30:28Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270101-0048 blocked: بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فا",
+  "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
-    "published_at": "2027-01-02T04:28:10+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
-    "request_id": "NR-20270102-0004",
-    "title": "استخدام أم القنابل لأول مرة ضد إيران وسط تحركات سياسية مكثفة"
+    "published_at": "2027-01-02T05:26:43+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html",
+    "request_id": "NR-20270101-0048",
+    "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران"
   },
   "images_ours": 31,
   "images_licensed": 4,
@@ -17,13 +17,8 @@
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 72,
-  "stopped_for_image": [
-    {
-      "request_id": "NR-20270101-0048",
-      "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
-    }
-  ],
+  "published_total": 73,
+  "stopped_for_image": [],
   "dropped_insufficient_sources": 48,
   "dropped_not_important": [
     {
@@ -64,13 +59,13 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 1,
+  "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 3,
-    "running": 0,
-    "blocked": 1,
-    "done": 72,
+    "queued": 2,
+    "running": 1,
+    "blocked": 0,
+    "done": 73,
     "failed": 1,
     "dropped_insufficient_sources": 48,
     "needs_review": 0
@@ -1344,13 +1339,13 @@
     {
       "request_id": "NR-20270101-0048",
       "state": "blocked",
-      "stage": "illustrator",
+      "stage": "publisher",
       "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html",
       "image_ours": false,
-      "image_gate_ok": false,
-      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "image_gate_ok": true,
+      "last_error_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور."
     },
     {
       "request_id": "NR-20270101-0049",
@@ -1460,9 +1455,9 @@
     },
     {
       "request_id": "NR-20270102-0008",
-      "state": "queued",
-      "stage": "writer",
-      "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية",
+      "state": "running",
+      "stage": "editor",
+      "title": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
