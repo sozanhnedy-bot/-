@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:08:56Z",
+  "updated_at": "2027-01-02T05:09:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,7 +21,7 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 11,
+      "arabi21.com": 12,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
@@ -26620,18 +26620,24 @@
         },
         {
           "at": "2027-01-02T05:08:56Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T05:09:02Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 435 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-02T04:50:55Z",
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 435 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.skynewsarabia.com)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0013",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26656,17 +26662,11 @@
         ],
         "title": "ترامب بعد استهداف خامنئي: سنعرف مصيره خلال يوم أو اثنين"
       },
-      "updated_at": "2027-01-02T05:08:56Z",
+      "updated_at": "2027-01-02T05:09:02Z",
       "started_at": "2027-01-02T05:08:56Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:53:43Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «العربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T02:53:43Z",
       "robot": "radar",
@@ -27929,6 +27929,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0013 (المرحلة writer).",
+      "request_id": "NR-20270102-0013"
+    },
+    {
+      "at": "2027-01-02T05:09:02Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 137)",
       "request_id": "NR-20270102-0013"
     }
   ]
