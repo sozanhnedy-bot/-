@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:03:06Z",
+  "updated_at": "2027-01-02T14:03:09Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32585,20 +32585,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:00:03Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الجزيرة نت 55%",
-      "request_id": "NR-20270102-0037"
-    },
-    {
-      "at": "2027-01-02T13:00:07Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0037 في 15 ثانية (كود 1).",
-      "request_id": "NR-20270102-0037"
-    },
-    {
       "at": "2027-01-02T13:00:12Z",
       "robot": "coordinator",
       "status": "restart",
@@ -33909,6 +33895,18 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T14:03:09Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T14:03:09Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
