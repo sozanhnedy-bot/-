@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:00:52Z",
+  "updated_at": "2027-01-02T11:01:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29972,119 +29972,67 @@
         }
       ],
       "agent_first": true
+    },
+    {
+      "request_id": "NR-20270102-0037",
+      "created_at": "2027-01-02T11:01:52Z",
+      "updated_at": "2027-01-02T11:01:52Z",
+      "state": "queued",
+      "stage": "writer",
+      "attempts": {},
+      "next_attempt_at": "2027-01-02T11:46:52Z",
+      "last_error_ar": null,
+      "topic": {
+        "title": "شركة مصر للطيران القابضة",
+        "primary_url": "https://www.aljazeera.net/news/2027/1/2/%D8%B4%D9%84%D9%84-%D8%AC%D9%88%D9%8A-%D8%A8%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA",
+        "primary_source": "الجزيرة نت",
+        "category": "arab",
+        "published_at": "2027-01-02T10:50:00Z",
+        "sources": [
+          {
+            "name": "الجزيرة نت",
+            "url": "https://www.aljazeera.net/news/2027/1/2/%D8%B4%D9%84%D9%84-%D8%AC%D9%88%D9%8A-%D8%A8%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D8%AA%D8%B9%D9%84%D9%8A%D9%82-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA",
+            "summary": "شلل جوي بالشرق الأوسط.. تعليق رحلات وإغلاق أجواء بعد تجدد حرب إيران",
+            "published_at": "2027-01-02T10:50:00Z"
+          },
+          {
+            "name": "صحيفة سبق الإلكترونية",
+            "url": "https://sabq.org/article/fd1ww3b",
+            "summary": "الهجمات الأمريكية والإسرائيلية على إيران تربك الطيران في الشرق الأوسط",
+            "published_at": "2027-01-02T10:50:00Z"
+          }
+        ],
+        "cluster_size": 2,
+        "single_source": false,
+        "source_outlets": 3,
+        "source_mode": "trend",
+        "trend": {
+          "title": "شركة مصر للطيران القابضة",
+          "rank": 1,
+          "source": "google_trends_sa",
+          "geo": "SA",
+          "traffic": "500+",
+          "appeared_at": "2027-01-02T10:50:00Z"
+        },
+        "picked_at": "2027-01-02T11:01:52Z"
+      },
+      "age_hours": 0.2,
+      "category": "اقتصاد",
+      "article": null,
+      "image": null,
+      "publication": null,
+      "events": [
+        {
+          "at": "2027-01-02T11:01:52Z",
+          "robot": "radar",
+          "state": "queued",
+          "reason_ar": "الرادار طلب خبرًا من ترند «شركة مصر للطيران القابضة» (ترتيب 1 في google_trends_sa، ظهر 2027-01-02T10:50:00Z) من 2 مصادر."
+        }
+      ],
+      "agent_first": true
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:38:29Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:38:29Z",
-      "robot": "writer",
-      "status": "extend_try",
-      "reason_ar": "محاولة تمديد واحدة: 434 كلمة والمطلوب 330.",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:38:36Z",
-      "robot": "writer",
-      "status": "extended",
-      "reason_ar": "التمديد وصل 438 كلمة (كان 434).",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:38:36Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 434 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:38:37Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0025 في 20 ثانية (كود 1).",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:38:40Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T09:38:43Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T09:39:58Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:40:08Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 1020)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 202)",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:40:12Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:40:20Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 429 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:40:20Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0017 في 19 ثانية (كود 1).",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T09:40:22Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:40:30Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:40:30Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0025"
-    },
-    {
-      "at": "2027-01-02T09:40:30Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0025"
-    },
     {
       "at": "2027-01-02T09:40:39Z",
       "robot": "writer",
@@ -31340,6 +31288,103 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «محمد باقر قاليباف» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «عباس عراقجي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «عمان» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «سعر» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «قبرص» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «yashasvi jaiswal» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «صاروخ» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ईरान» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «grok 5» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ملكية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «embassy of the united states, riyadh» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "not_important",
+      "reason_ar": "ترند «سعر الريال السعودي» رياضة عادية — مش خبر مهم."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «bbc news» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «قراءة الغاز» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «dubai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T11:01:52Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270102-0037: الرادار طلب خبرًا من ترند «شركة مصر للطيران القابضة» (ترتيب 1 في google_trends_sa، ظهر 2027-01-02T10:50:00Z) من 2 مصادر.",
+      "request_id": "NR-20270102-0037"
     }
   ]
 }
