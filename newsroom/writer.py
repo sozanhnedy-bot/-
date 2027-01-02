@@ -55,7 +55,10 @@ def label_conflict(title: str, label: str) -> bool:
 # قرار ٢ يناير ٢٠٢٧: رقم واحد لكل الطريق، وقيمته في common.ARTICLE_MIN_WORDS.
 # الكاتب والمحرر والبوابة كلهم بيقروا منه. قبل كده كل واحد كان بياخد رقم مختلف،
 # فالمقال كان بيتكتب مرتين (0008 نموذج).
-DENSITY_CHECK_UNDER = 400
+# قرار ٢ يناير ٢٠٢٧ (الحصة): الفحص بيتنادى على المقالات القصيرة بس. كان ٤٠٠،
+# فكل مقال ٣٦٠–٤٠٠ كان بيحرق نداء على فحص مش محتاجه. الأرضية ٣٣٠، فالفجوة
+# الحقيقية اللي تستاهل فحص هي تحت ٣٦٠.
+DENSITY_CHECK_UNDER = 360
 MIN_WORDS = common.ARTICLE_MIN_WORDS
 MAX_WORDS = 1000
 # الخبر الرفيع حدّه ٤٠٠ كلمة: قرار ٣٠ ديسمبر. البند اللي مصادره أقل من ٣ بيتضخّم بكلام
@@ -455,15 +458,19 @@ def call_model_json(client, model: str, prompt: str, *, temperature: float, max_
             common.log_run(queue, "writer", status, message, request_id)
 
     raw = common.ai_text(client, model, SYSTEM, prompt, temperature=temperature,
-                         max_tokens=max_tokens, json_object=True)
+                         max_tokens=max_tokens, json_object=True, queue=queue,
+                         request_id=request_id, label=label or "الرد")
     try:
         return common.json_from_model(raw)
     except common.RobotError as exc:
         error = exc
         print(f"[writer] {label or 'ردّ'} مش JSON صالح ({exc}) — إعادة بصيغة أضيق", flush=True)
         note("json_retry", f"{label or 'ردّ الموديل'} مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.")
+    # الإعادة برضه بوضع JSON (قرار ٢ يناير ٢٠٢٧): كان بيتبعت من غير response_format،
+    # فإعادة الطلب اللي المفروض تنقذ الموقف كانت بترجع نص عادي وترجع لنفس المشكلة.
     raw2 = common.ai_text(client, model, SYSTEM, prompt + JSON_ONLY_NOTE,
-                          temperature=temperature, max_tokens=max_tokens)
+                          temperature=temperature, max_tokens=max_tokens, json_object=True,
+                          queue=queue, request_id=request_id, label=(label or "الرد") + " (إعادة)")
     try:
         return common.json_from_model(raw2)
     except common.RobotError:
