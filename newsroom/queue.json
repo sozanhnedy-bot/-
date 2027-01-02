@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:15Z",
+  "updated_at": "2027-01-02T03:39:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26120,13 +26120,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:01:45Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0003 (المرحلة writer).",
-      "request_id": "NR-20270102-0003"
-    },
-    {
       "at": "2027-01-02T02:01:57Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -27390,6 +27383,13 @@
       "robot": "writer",
       "status": "quotes_repaired",
       "reason_ar": "اقتباسات من غير اسم مصدر: 1 اتسمى من نص المصدر، و0 اتحوّل كلام غير مباشر قبل المحرر.",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:18Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0009 في 17 ثانية (كود 0).",
       "request_id": "NR-20270102-0009"
     }
   ]
