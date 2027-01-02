@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:14:55Z",
+  "updated_at": "2027-01-02T08:15:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27964,12 +27964,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T06:50:04Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (2)."
-    },
-    {
       "at": "2027-01-02T06:50:11Z",
       "robot": "radar",
       "status": "no_subject",
@@ -29200,6 +29194,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0020 في 16 ثانية (كود 1).",
       "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T08:15:00Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 7 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
     }
   ]
 }
