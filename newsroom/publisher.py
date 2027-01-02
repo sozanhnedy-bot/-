@@ -123,19 +123,25 @@ def gate_extra_args(image: dict | None) -> list[str]:
     return ["--local-fallback"] if rights == common.RIGHTS_LOCAL_FALLBACK else []
 
 
-def media_gate_args(image: dict | None, image_url: str) -> list[str]:
+def media_gate_args(image: dict | None, image_url: str,
+                    normalize_out: str | None = None) -> list[str]:
     """وسائط البوابة المشتركة: صورة مولّدة بعلمها، وصورة حقيقية برابطها المنشور.
 
     البوابة ما بتقبلش مسار ملف positional، فالصورة الحقيقية لازم تكون مرفوعة على
-    الموقع الأول وبعدين تتفحص بالرابط.
+    الموقع الأول وبعدين تتفحص بالرابط. ومسارهنا للتطبيع بيتبعت بعلامة = في نفس
+    الوسيط عشان النداء يفضل من غير أي وسيط positional.
     """
     rights = str((image or {}).get("rights") or "")
     if rights in common.RIGHTS_OURS:
         return ["--local-fallback"]
-    return ["--image-url", str(image_url)]
+    args = ["--image-url", str(image_url)]
+    if normalize_out:
+        args.append(f"--normalize-out={normalize_out}")
+    return args
 
 
-def run_shared_gate(image_url: str, image: dict | None = None) -> dict | None:
+def run_shared_gate(image_url: str, image: dict | None = None,
+                    normalize_out: str | None = None) -> dict | None:
     """البوابة المشتركة (scripts/media_gate2.py) على رابط الصورة المنشور أو البديل المحلي.
 
     بترجع None لو البوابة وقعت أو مخرجاتها مش مفهومة، عشان النشر يقع على البوابة المحلية.
@@ -145,7 +151,7 @@ def run_shared_gate(image_url: str, image: dict | None = None) -> dict | None:
         return None
     try:
         completed = subprocess.run([sys.executable, str(SHARED_GATE), "--json"]
-                                   + media_gate_args(image, image_url),
+                                   + media_gate_args(image, image_url, normalize_out),
                                    cwd=str(common.ROOT), capture_output=True, text=True, timeout=240)
     except Exception as exc:  # noqa: BLE001
         print(f"[publisher] البوابة المشتركة ما اشتغلتش ({type(exc).__name__}): هرجع للمحلية",
@@ -163,6 +169,7 @@ def run_shared_gate(image_url: str, image: dict | None = None) -> dict | None:
     return {"ok": bool(payload.get("ok")),
             "reason_ar": str(text or "")[:400],
             "checks": payload.get("checks") or payload.get("metrics"),
+            "normalized": bool(payload.get("normalized")),
             "script": f"scripts/{SHARED_GATE.name}"}
 
 
@@ -234,8 +241,11 @@ def media_gate(queue: dict, item: dict) -> None:
 
     verdict = None
     fallback_from = None
+    # مسار الحفظ هو ملف الصورة نفسه في الريبو: البوابة بتكتب النسخة المطبّعة مكان
+    # الخام، وخطوة الدفع بترفع assets/news-images فالتصحيح بيوصل للموقع.
+    normalize_out = str(common.ROOT / relative) if script == SHARED_GATE else None
     if script == SHARED_GATE:
-        verdict = run_shared_gate(check_url, image)
+        verdict = run_shared_gate(check_url, image, normalize_out)
         if verdict is None:
             fallback_from = f"scripts/{SHARED_GATE.name}"
             local = None
@@ -261,6 +271,15 @@ def media_gate(queue: dict, item: dict) -> None:
     if fallback_from:
         gate_record["fallback_from"] = fallback_from
     item.setdefault("image", {})["gate"] = gate_record
+    if verdict.get("normalized"):
+        print(f"[publisher] الصورة كانت خام، البوابة قصّتها وختمتها وحفظتها: {relative}",
+              flush=True)
+        gate_record["normalized"] = True
+        item["image"]["normalized_at"] = common.iso()
+        try:
+            item["image"]["bytes"] = (common.ROOT / relative).stat().st_size
+        except OSError:
+            pass
     if verdict["ok"]:
         return
     reason = str(verdict.get("reason_ar") or "بوابة الميديا رفضت الصورة بدون سبب مكتوب.")
