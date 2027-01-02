@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:34:26Z",
+  "generated_at": "2027-01-02T10:40:53Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وترقب للأسواق وإعادة صياغة لتداعيات سبق ذكرها دون معلومات أو أرقام جدي · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,8 +221,8 @@
     }
   ],
   "counts": {
-    "queued": 5,
-    "running": 1,
+    "queued": 7,
+    "running": 0,
     "blocked": 2,
     "done": 74,
     "failed": 1,
@@ -230,17 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0011",
-      "state": "done",
-      "stage": "done",
-      "title": "إدارة ترامب تبحث الرد على إيران وسط تقارير استخباراتية متباينة",
-      "trend": null,
-      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0012",
       "state": "done",
@@ -1423,14 +1412,14 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "state": "running",
+      "state": "queued",
       "stage": "editor",
       "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور."
     },
     {
       "request_id": "NR-20270102-0029",
@@ -1452,7 +1441,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
+      "last_error_ar": "ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل."
     },
     {
       "request_id": "NR-20270102-0031",
@@ -1492,6 +1481,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "الجيش الأمريكي يعلن إسقاط \"أم القنابل\" على جزيرة إيرانية",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0035",
+      "state": "queued",
+      "stage": "writer",
+      "title": "التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط",
       "trend": null,
       "url": null,
       "image_ours": false,
