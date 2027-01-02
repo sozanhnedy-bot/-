@@ -450,7 +450,8 @@ def stage_rank(item: dict | None) -> int:
     return STAGE_ORDER.get(str((item or {}).get("stage") or ""), -1)
 
 
-def keep_newer_remote_items(queue: dict, remote: dict | None = None) -> list[str]:
+def keep_newer_remote_items(queue: dict, remote: dict | None = None,
+                            skip_ids: object = ()) -> list[str]:
     """البند اللي الريموت متقدّم فيه عن نسختنا مايتكتبش عليه.
 
     الحادثة (٢ يناير ٢٠٢٧): جولة بدأت قبل دمج الوكيل، فشافت 0048 عند الكاتب،
@@ -463,9 +464,14 @@ def keep_newer_remote_items(queue: dict, remote: dict | None = None) -> list[str
     if not isinstance(remote, dict):
         return []
     remote_items = {str(i.get("request_id")): i for i in (remote.get("items") or [])}
+    # البند اللي الروبوت نفسه بيرجّعه (رفض/بلوك/رمي) مستثنى: ده قرار مقصود منه
+    # على شغلانة هو شايلها، مش نسخة قديمة بتكتب فوق أحدث.
+    skip = {str(value) for value in (skip_ids or ())}
     moved: list[str] = []
     for item in queue.get("items") or []:
         rid = str(item.get("request_id") or "")
+        if rid in skip:
+            continue
         other = remote_items.get(rid)
         if not other or stage_rank(other) <= stage_rank(item):
             continue
@@ -476,7 +482,8 @@ def keep_newer_remote_items(queue: dict, remote: dict | None = None) -> list[str
     return moved
 
 
-def save_queue(queue: dict, allow_rewind: bool = False) -> None:
+def save_queue(queue: dict, allow_rewind: bool = False,
+               allow_rewind_ids: object = ()) -> None:
     """يكتب الطابور على القرص. طابور مش طابور حقيقي مايتكتبش.
 
     الحادثة (٣٠ ديسمبر): تست شغّل write_in_sections بالطابور الوهمي
@@ -491,7 +498,8 @@ def save_queue(queue: dict, allow_rewind: bool = False) -> None:
     # الأبعد اللي على main هي اللي تفضل.
     # allow_rewind للأوامر اللي بترجّع بند لورا بقرار مقصود (requeue/unpublish):
     # دي مش روبوت شايف نسخة قديمة، دي أمر صريح من المشغّل.
-    restored = [] if allow_rewind else keep_newer_remote_items(queue)
+    restored = ([] if allow_rewind
+                else keep_newer_remote_items(queue, skip_ids=allow_rewind_ids))
     if restored:
         print("[queue] مراحل أحدث على main اتحفظت: " + "، ".join(restored), flush=True)
     # حارس ضد الكتابة من الصفر (٣١ ديسمبر): جولة وقعت باستثناء، load_queue رجّعت
@@ -1705,7 +1713,7 @@ def robot_main(robot: str, handler) -> int:
     except Blocked as exc:
         if item is not None:
             block_item(queue, item, robot, exc.reason_ar, target_stage=exc.target_stage)
-            save_queue(queue)
+            save_queue(queue, allow_rewind_ids={str(item.get("request_id") or "")})
         else:
             log_run(queue, robot, "blocked", exc.reason_ar)
             save_queue(queue)
@@ -1715,14 +1723,14 @@ def robot_main(robot: str, handler) -> int:
         if item is not None:
             apply_failure(queue, item, exc.target_stage or robot, exc.reason_ar,
                           target_stage=exc.target_stage)
-            save_queue(queue)
+            save_queue(queue, allow_rewind_ids={str(item.get("request_id") or "")})
         print(f"::error::{exc.reason_ar}", flush=True)
         return 1
     except RobotError as exc:
         if item is not None:
             apply_failure(queue, item, robot, exc.reason_ar,
                           target_stage=exc.target_stage, retryable=exc.retryable)
-            save_queue(queue)
+            save_queue(queue, allow_rewind_ids={str(item.get("request_id") or "")})
         else:
             log_run(queue, robot, "failed", exc.reason_ar)
             save_queue(queue)
@@ -1747,7 +1755,7 @@ def robot_main(robot: str, handler) -> int:
         reason = f"عطل غير متوقع في {robot}: {type(exc).__name__}: {str(exc)[:300]}"
         if item is not None:
             apply_failure(queue, item, robot, reason)
-            save_queue(queue)
+            save_queue(queue, allow_rewind_ids={str(item.get("request_id") or "")})
         else:
             log_run(queue, robot, "failed", reason)
             save_queue(queue)
