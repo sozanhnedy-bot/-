@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:08:13Z",
+  "updated_at": "2027-01-02T10:08:38Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27953,6 +27953,12 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 327 كلمة وأقل من الحد 330، فرجع للكاتب."
+        },
+        {
+          "at": "2027-01-02T10:08:12Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -27987,7 +27993,7 @@
         "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية"
       },
       "updated_at": "2027-01-02T10:08:13Z",
-      "started_at": "2027-01-02T10:08:00Z",
+      "started_at": "2027-01-02T10:08:12Z",
       "fact_sheet": {
         "block_hash": "7ed0c9f61de5336e",
         "sheet": {
@@ -29369,42 +29375,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T08:50:28Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «اسعار الذهب اليوم» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:50:29Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «سعر الريال السعودي» رياضة عادية — مش خبر مهم."
-    },
-    {
-      "at": "2027-01-02T08:50:29Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ذكاء» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:50:29Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «bbc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T08:50:29Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «gold price today» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T08:50:29Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «rinku singh» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
       "at": "2027-01-02T08:50:29Z",
       "robot": "radar",
       "status": "no_subject",
@@ -30718,6 +30688,48 @@
       "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0020 في 13 ثانية (كود 1).",
+      "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:08:24Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:08:24Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:08:31Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية، اللي بعده",
+      "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:08:32Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:08:32Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "محاولة تمديد واحدة: 188 كلمة والمطلوب 330.",
+      "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:08:38Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 188 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
       "request_id": "NR-20270102-0020"
     }
   ]
