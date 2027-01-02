@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:57:29Z",
+  "updated_at": "2027-01-02T03:57:32Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26233,12 +26233,6 @@
       "at": "2027-01-02T02:05:54Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «الجزيرة نت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T02:05:54Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -27504,6 +27498,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270102-0009 على البلوجر.",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:57:32Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0009 في 4 ثانية (كود 0).",
       "request_id": "NR-20270102-0009"
     }
   ]
