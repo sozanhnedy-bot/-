@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:06:18Z",
+  "updated_at": "2027-01-02T14:06:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32314,6 +32314,12 @@
           "reason_ar": "الرسّام جهّز صورة الغلاف (44 كيلوبايت، كادر 1200x675).",
           "robot": "illustrator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T14:06:43Z",
+          "reason_ar": "بدأ illustrator التنفيذ.",
+          "robot": "illustrator",
+          "state": "running"
         }
       ],
       "image": {
@@ -32366,8 +32372,8 @@
         ],
         "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني"
       },
-      "updated_at": "2027-01-02T14:06:18Z",
-      "started_at": "2027-01-02T14:06:16Z",
+      "updated_at": "2027-01-02T14:06:43Z",
+      "started_at": "2027-01-02T14:06:43Z",
       "sources_record": [
         {
           "domain": "aljazeera.net",
@@ -32734,12 +32740,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:02:19Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T13:03:26Z",
       "robot": "writer",
@@ -34058,6 +34058,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T14:06:43Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0044 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0044"
     }
   ],
   "usage": [
