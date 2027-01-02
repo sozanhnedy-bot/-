@@ -36,6 +36,24 @@ class LengthFloorTest(unittest.TestCase):
                                 {"source_words": 5000})
 
 
+class AgentFloorTest(unittest.TestCase):
+    """بند الوكيل: الأرضية ١٥٠ مش ٤٥٠ (قرار ٢ يناير ٢٠٢٧)."""
+
+    def test_an_agent_article_of_200_words_passes(self):
+        editor.check_length({"word_count": 202, "text": " ".join(["كلمة"] * 202)},
+                            {"source_words": 5000}, written_by="agent")
+
+    def test_an_agent_article_of_two_lines_is_rejected(self):
+        with self.assertRaises(common.Rejection):
+            editor.check_length({"word_count": 40, "text": " ".join(["كلمة"] * 40)},
+                                {"source_words": 5000}, written_by="agent")
+
+    def test_the_same_article_from_the_writer_still_needs_the_full_floor(self):
+        with self.assertRaises(common.Rejection):
+            editor.check_length({"word_count": 202, "text": " ".join(["كلمة"] * 202)},
+                                {"source_words": 5000}, written_by="")
+
+
 class GateLabelTest(unittest.TestCase):
     def test_the_editor_length_message_counts_as_the_length_gate(self):
         self.assertEqual(common.gate_of("طول المقال 205 كلمة وأقل من 250، فرجع للكاتب."),
