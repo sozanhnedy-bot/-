@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:17:37Z",
+  "updated_at": "2027-01-02T09:22:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27273,9 +27273,7 @@
       "age_hours": 3.91,
       "agent_first": true,
       "article": null,
-      "attempts": {
-        "writer": 3
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-02T06:41:43Z",
       "events": [
@@ -27326,15 +27324,21 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 141 كلمة وأقل من الحد 450، فرجع للكاتب."
+        },
+        {
+          "at": "2027-01-02T09:22:26Z",
+          "robot": "requeue",
+          "state": "queued",
+          "reason_ar": "رجع للطابور بأمر المشغّل ٢ يناير بعد نزول أرضية ٣٣٠: المقال ٤٣٩ كلمة، كان هيعدّي من غير أي تمديد."
         }
       ],
       "image": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 141 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0017",
-      "stage": "done",
-      "state": "closed_quality_gate",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -27371,7 +27375,7 @@
         ],
         "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم"
       },
-      "updated_at": "2027-01-02T09:14:52Z",
+      "updated_at": "2027-01-02T09:22:26Z",
       "started_at": "2027-01-02T09:14:29Z",
       "fact_sheet": {
         "block_hash": "7e7736ddb2a1c5e5",
@@ -28538,12 +28542,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «weather» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T07:29:36Z",
       "robot": "radar",
@@ -29817,6 +29815,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270102-0027: الرادار طلب الخبر «عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270102-0027"
+    },
+    {
+      "at": "2027-01-02T09:22:26Z",
+      "robot": "requeue",
+      "status": "requeued",
+      "reason_ar": "NR-20270102-0017 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
+      "request_id": "NR-20270102-0017"
     }
   ]
 }
