@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:46:39Z",
+  "updated_at": "2027-01-02T13:49:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31633,8 +31633,8 @@
     {
       "request_id": "NR-20270102-0041",
       "created_at": "2027-01-02T12:23:34Z",
-      "updated_at": "2027-01-02T13:44:38Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T13:49:03Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 2
@@ -31700,10 +31700,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T13:49:03Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:44:07Z",
+      "started_at": "2027-01-02T13:49:03Z",
       "fact_sheet": {
         "block_hash": "54e5517b4bbc4d5d",
         "sheet": {
@@ -32165,13 +32171,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:47:18Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 369)",
-      "request_id": "NR-20270102-0038"
-    },
     {
       "at": "2027-01-02T12:47:18Z",
       "robot": "writer",
@@ -33486,6 +33485,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:49:03Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0041 (المرحلة writer).",
+      "request_id": "NR-20270102-0041"
     }
   ],
   "usage": [
