@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:52:06Z",
+  "updated_at": "2027-01-02T02:52:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,7 +21,7 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 9,
+      "arabi21.com": 10,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 5,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 19,
+      "www.alquds.co.uk": 20,
       "www.youm7.com": 1
     },
     "idle_chain": 0
@@ -25565,18 +25565,24 @@
         },
         {
           "at": "2027-01-02T02:52:06Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T02:52:13Z",
+          "reason_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 307 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 3 مصدر مقروء، منهم 3 مستقل (arabi21.com، arabic.cnn.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-02T02:50:54Z",
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 307 كلمة وأقل من الحد 450 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 3 مصدر مقروء، منهم 3 مستقل (arabi21.com، arabic.cnn.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 450 كلمة خام))",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0006",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -25607,7 +25613,7 @@
         ],
         "title": "وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\""
       },
-      "updated_at": "2027-01-02T02:52:06Z",
+      "updated_at": "2027-01-02T02:52:13Z",
       "started_at": "2027-01-02T02:52:06Z"
     },
     {
@@ -25708,12 +25714,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T01:15:41Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T01:15:41Z",
       "robot": "radar",
@@ -26981,6 +26981,13 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0006 (المرحلة writer).",
+      "request_id": "NR-20270102-0006"
+    },
+    {
+      "at": "2027-01-02T02:52:13Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 156)",
       "request_id": "NR-20270102-0006"
     }
   ]
