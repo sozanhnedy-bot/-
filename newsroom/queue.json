@@ -26184,11 +26184,15 @@
         "matched_url": null
       },
       "cover_backfill": {
-        "status": "pending",
+        "status": "done",
         "post_id": "8751974509663669771",
         "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
         "queued_at": "2027-01-02T03:57:29Z",
-        "attempts": 0
+        "attempts": 1,
+        "done_at": "2027-01-02T04:14:57+00:00",
+        "done_image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Ayatollah_Sayyid_Mojtaba_Khamenei%2C_10_April_2026_%28cropped%29.jpg/1280px-Ayatollah_Sayyid_Mojtaba_Khamenei%2C_10_April_2026_%28cropped%29.jpg",
+        "closed_by": "apply-cover-figure",
+        "note": "already_had_cover"
       }
     },
     {
