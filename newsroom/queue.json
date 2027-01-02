@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:02:58Z",
+  "updated_at": "2027-01-02T01:03:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24415,6 +24415,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-02T01:03:00Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -24430,7 +24436,7 @@
       "publication": null,
       "request_id": "NR-20270102-0001",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24455,8 +24461,8 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:02:57Z",
-      "started_at": "2027-01-02T01:02:56Z",
+      "updated_at": "2027-01-02T01:03:00Z",
+      "started_at": "2027-01-02T01:03:00Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
         "sheet": {
@@ -24513,12 +24519,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-01T22:45:06Z",
       "robot": "radar",
@@ -25830,6 +25830,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270102-0001 في 2 ثانية (كود 0).",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:03:00Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0001 (المرحلة editor).",
       "request_id": "NR-20270102-0001"
     }
   ]
