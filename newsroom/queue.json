@@ -31463,13 +31463,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T11:42:17Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0036"
-    },
-    {
       "at": "2027-01-02T11:42:39Z",
       "robot": "writer",
       "status": "step_failed",
@@ -32787,6 +32780,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:00:17Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
