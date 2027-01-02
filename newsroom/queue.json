@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:04:51Z",
+  "updated_at": "2027-01-02T13:04:56Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31643,13 +31643,6 @@
     {
       "at": "2027-01-02T11:50:14Z",
       "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "ورقة الحقائق مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0037"
-    },
-    {
-      "at": "2027-01-02T11:50:14Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0037 في 41 ثانية (كود 1).",
       "request_id": "NR-20270102-0037"
@@ -32967,6 +32960,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0030 في 83 ثانية (كود 1).",
       "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T13:04:56Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
