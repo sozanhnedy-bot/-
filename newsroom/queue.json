@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:25Z",
+  "updated_at": "2027-01-02T03:39:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25987,6 +25987,18 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:39:28Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "المحرر قبل المقال: مصادر متعددة، بلا تكرار، صورة من إنتاجنا، بلا تشابه مع نصوص المصادر، وطول مناسب."
+        },
+        {
+          "at": "2027-01-02T03:39:28Z",
+          "robot": "editor",
+          "state": "queued",
+          "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
         }
       ],
       "image": {
@@ -26001,8 +26013,8 @@
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0009",
-      "stage": "editor",
-      "state": "running",
+      "stage": "publisher",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26027,8 +26039,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:25Z",
-      "started_at": "2027-01-02T03:39:25Z",
+      "updated_at": "2027-01-02T03:39:28Z",
+      "started_at": "2027-01-02T03:39:27Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26093,7 +26105,9 @@
           ]
         }
       },
-      "rejection": null
+      "rejection": null,
+      "handoff_at": "2027-01-02T03:39:28Z",
+      "claim": null
     },
     {
       "age_hours": 0.12,
@@ -26145,13 +26159,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:02:12Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270102-0003 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270102-0003"
-    },
     {
       "at": "2027-01-02T02:02:14Z",
       "robot": "editor",
@@ -27416,6 +27423,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0009 (المرحلة editor).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:28Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "7 كلمة مش في القاموس ولا في المصادر (مسموحة): يتواجد، المهاجمة، التكتم، مراسلون، ميدانيون، بالغة",
       "request_id": "NR-20270102-0009"
     }
   ]
