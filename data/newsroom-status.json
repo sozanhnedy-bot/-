@@ -1,23 +1,23 @@
 {
-  "generated_at": "2027-01-02T01:32:07Z",
-  "needs_attention": true,
-  "attention_reason_ar": "جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
+  "generated_at": "2027-01-02T01:38:05Z",
+  "needs_attention": false,
+  "attention_reason_ar": "",
   "last_publication": {
-    "published_at": "2027-01-02T03:02:12+02:00",
-    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
-    "request_id": "NR-20270101-0046",
-    "title": "إصابة ثمانية أشخاص بانفجار شاحنة في نيويورك وتطورات قانونية وعسكرية أمريكية"
+    "published_at": "2027-01-02T03:37:59+02:00",
+    "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
+    "request_id": "NR-20270102-0001",
+    "title": "تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران"
   },
   "images_ours": 31,
   "images_licensed": 4,
-  "images_none": 35,
+  "images_none": 36,
   "closed_final": [
     {
       "request_id": "NR-20261227-0002",
       "reason_ar": "أُغلقت نهائيًا (قرار المنسّق، ٢٧ ديسمبر ٢١:٣١): السبب الأصلي إن اسم المصدر «صحيفة عاجل» ما كانش مذكور في نص المقال، وده عيب في الكاتب اتصلح بعد كده. المصادر لسه متاحة (عكاظ 200، عاجل 200)، لكن الموضوع خرج من ترندات السعودية (اتأكدت ٢١:٣٠)، فمفيش قيمة لنشره دلوقتي."
     }
   ],
-  "published_total": 70,
+  "published_total": 71,
   "stopped_for_image": [],
   "dropped_insufficient_sources": 46,
   "dropped_not_important": [
@@ -57,26 +57,15 @@
       "judged_text": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ],
-  "waiting": [
-    {
-      "request_id": "NR-20270101-0048",
-      "reason_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T01:32:20Z"
-    },
-    {
-      "request_id": "NR-20270102-0001",
-      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
-      "next_attempt_at": "2027-01-02T01:32:08Z"
-    }
-  ],
-  "waiting_count": 2,
+  "waiting": [],
+  "waiting_count": 0,
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 0,
-    "blocked": 2,
-    "done": 70,
+    "blocked": 0,
+    "done": 71,
     "failed": 1,
     "dropped_insufficient_sources": 46,
     "needs_review": 0
@@ -1475,14 +1464,14 @@
     },
     {
       "request_id": "NR-20270101-0048",
-      "state": "blocked",
+      "state": "queued",
       "stage": "publisher",
       "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)"
+      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
     },
     {
       "request_id": "NR-20270101-0049",
@@ -1515,14 +1504,14 @@
     },
     {
       "request_id": "NR-20270102-0001",
-      "state": "blocked",
-      "stage": "publisher",
+      "state": "done",
+      "stage": "done",
       "title": "تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران",
       "trend": null,
-      "url": null,
+      "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0002",
