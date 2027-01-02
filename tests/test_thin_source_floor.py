@@ -41,26 +41,26 @@ def article(words: int) -> dict:
 class ThinSourceFloorTests(unittest.TestCase):
     def test_the_floor_is_the_same_for_every_item(self):
         for topic in (None, {"sources": TWO_SOURCES}, {"sources": THREE_SOURCES}):
-            self.assertEqual(writer.min_article_words(topic), 250)
+            self.assertEqual(writer.min_article_words(topic), 450)
 
     def test_required_words_ignore_the_sources(self):
-        self.assertEqual(writer.required_article_words(1200, {"sources": TWO_SOURCES}), 250)
-        self.assertEqual(writer.required_article_words(1200, {"sources": THREE_SOURCES}), 250)
+        self.assertEqual(writer.required_article_words(1200, {"sources": TWO_SOURCES}), 450)
+        self.assertEqual(writer.required_article_words(1200, {"sources": THREE_SOURCES}), 450)
 
-    def test_420_words_pass_on_two_sources(self):
+    def test_420_words_are_below_the_floor_on_two_sources(self):
         topic = {"sources": list(TWO_SOURCES), "category": "arab"}
-        result = writer.validate(article(420), topic)
-        self.assertGreaterEqual(result["word_count"], 250)
+        with self.assertRaises(Exception):
+            writer.validate(article(420), topic)
 
-    def test_420_words_pass_on_three_sources_too(self):
+    def test_420_words_are_below_the_floor_on_three_sources_too(self):
         topic = {"sources": list(THREE_SOURCES), "category": "arab"}
-        result = writer.validate(article(420), topic)
-        self.assertGreaterEqual(result["word_count"], 250)
+        with self.assertRaises(Exception):
+            writer.validate(article(420), topic)
 
     def test_the_editor_uses_the_same_floor(self):
         # المحرر والكاتب لازم يحسبوا بنفس الرقم، وإلا البند يعدي الكاتب ويقع في المحرر.
         source = (ROOT / "newsroom" / "editor.py").read_text(encoding="utf-8")
-        self.assertIn("writer.min_article_words(topic)", source)
+        self.assertIn("common.ARTICLE_MIN_WORDS", source)
 
 
 if __name__ == "__main__":

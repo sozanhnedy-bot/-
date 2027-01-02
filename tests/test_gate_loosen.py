@@ -15,15 +15,15 @@ from newsroom import writer  # noqa: E402
 
 
 class LengthFloorTests(unittest.TestCase):
-    def test_a_thin_item_gets_the_lower_floor(self):
-        self.assertEqual(writer.min_article_words({"source_words": 600}),
-                         writer.THIN_MATERIAL_FLOOR)
-        self.assertEqual(writer.min_article_words({"source_words": 1200}), writer.MIN_WORDS)
-        self.assertEqual(writer.min_article_words({}), writer.MIN_WORDS)
+    def test_the_floor_is_one_number_for_every_item(self):
+        """قرار ٢ يناير ٢٠٢٧: أرضية واحدة ٤٥٠، مفيش أرضية تانية للمادة الرفيعة."""
+        for topic in ({}, {"source_words": 600}, {"source_words": 1200}):
+            self.assertEqual(writer.min_article_words(topic), writer.MIN_WORDS)
+        self.assertEqual(writer.MIN_WORDS, 450)
 
-    def test_the_low_floor_lets_a_226_word_article_pass(self):
+    def test_a_226_word_article_is_below_the_floor(self):
         floor = writer.min_article_words({"source_words": 700})
-        self.assertLessEqual(floor, 226)
+        self.assertGreater(floor, 226)
 
 
 class HeadingTests(unittest.TestCase):

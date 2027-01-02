@@ -18,10 +18,12 @@ TEXT = " ".join(["كلمة"] * 205)
 
 
 class LengthFloorTest(unittest.TestCase):
-    def test_the_recorded_floor_wins_over_a_recomputed_one(self):
-        """0008: الكاتب قبل ٢٠٥ على أرضية ٢٠٠ — المحرر ما يرفضهوش."""
-        editor.check_length({"word_count": 205, "text": TEXT, "words_floor": 200},
-                            {"source_words": 5000})
+    def test_a_recorded_low_floor_does_not_rescue_a_short_article(self):
+        """قرار ٢ يناير ٢٠٢٧: رقم واحد ٤٥٠. أرضية قديمة ٢٠٠ مش بتعدّي مقال ٢٠٥."""
+        with self.assertRaises(common.Rejection) as caught:
+            editor.check_length({"word_count": 205, "text": TEXT, "words_floor": 200},
+                                {"source_words": 5000})
+        self.assertIn("450", str(caught.exception))
 
     def test_without_a_recorded_floor_the_editor_still_gates(self):
         with self.assertRaises(common.Rejection) as caught:

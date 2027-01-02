@@ -57,11 +57,11 @@ class RequiredWordsTests(unittest.TestCase):
         for material in (10, 1417, 2287, 5000, 40000):
             self.assertEqual(writer.required_article_words(material), writer.MIN_WORDS)
 
-    def test_the_floor_is_380_for_every_item(self):
-        self.assertEqual(writer.MIN_WORDS, 250)
-        self.assertEqual(writer.min_article_words(None), 250)
-        self.assertEqual(writer.min_article_words({"sources": SOURCES}), 250)
-        self.assertEqual(writer.min_article_words({"sources": SOURCES * 3}), 250)
+    def test_the_floor_is_450_for_every_item(self):
+        self.assertEqual(writer.MIN_WORDS, 450)
+        self.assertEqual(writer.min_article_words(None), 450)
+        self.assertEqual(writer.min_article_words({"sources": SOURCES}), 450)
+        self.assertEqual(writer.min_article_words({"sources": SOURCES * 3}), 450)
 
     def test_the_extension_path_is_gone(self):
         self.assertFalse(hasattr(writer, "extend_article"))
