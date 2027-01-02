@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:38:05Z",
+  "generated_at": "2027-01-02T01:39:30Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -57,38 +57,26 @@
       "judged_text": "مش خبر مهم (مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)) — اترمى قبل أي نداء موديل."
     }
   ],
-  "waiting": [],
-  "waiting_count": 0,
+  "waiting": [
+    {
+      "request_id": "NR-20270101-0048",
+      "reason_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-02T02:07:43Z"
+    }
+  ],
+  "waiting_count": 1,
   "stuck_count": 0,
   "looping": [],
   "counts": {
     "queued": 3,
     "running": 0,
-    "blocked": 0,
+    "blocked": 1,
     "done": 71,
     "failed": 1,
     "dropped_insufficient_sources": 46,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0009",
-      "state": "done",
-      "stage": "done",
-      "title": "تطبيق زيادة رسوم مغادرة مطار القاهرة الدولي مطلع يناير 2027",
-      "trend": {
-        "title": "مطار القاهرة الدولي",
-        "rank": 2,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "100+",
-        "appeared_at": "2026-12-29T20:10:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01114320549.html",
-      "image_ours": false,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261229-0010",
       "state": "dropped_insufficient_sources",
@@ -1464,14 +1452,14 @@
     },
     {
       "request_id": "NR-20270101-0048",
-      "state": "queued",
+      "state": "blocked",
       "stage": "publisher",
       "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "publisher خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)"
     },
     {
       "request_id": "NR-20270101-0049",
@@ -1529,6 +1517,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0004",
+      "state": "queued",
+      "stage": "writer",
+      "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"",
       "trend": null,
       "url": null,
       "image_ours": false,
