@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:30:24Z",
+  "updated_at": "2027-01-02T03:30:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25908,9 +25908,16 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:30:24Z",
-      "started_at": "2027-01-02T03:30:24Z",
-      "rejection": null
+      "updated_at": "2027-01-02T03:30:26Z",
+      "started_at": "2027-01-02T03:30:25Z",
+      "rejection": {
+        "robot": "writer",
+        "signature": "طول المقال # كلمه واقل من # فرجع للكاتب",
+        "count": 1
+      },
+      "gates": {
+        "other": 1
+      }
     },
     {
       "age_hours": 3.79,
@@ -26010,18 +26017,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:01:26Z",
-      "robot": "radar",
-      "status": "step_start",
-      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
-    },
-    {
-      "at": "2027-01-02T02:01:41Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محسن رضائي"
-    },
     {
       "at": "2027-01-02T02:01:41Z",
       "robot": "radar",
@@ -27276,6 +27271,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:30:26Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): طالبت، دفاعية، مقتضب، يسمعها، اتباع، والممتلكات",
+      "request_id": "NR-20270102-0008"
+    },
+    {
+      "at": "2027-01-02T03:30:26Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0008 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0008"
     }
   ]
