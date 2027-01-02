@@ -1744,11 +1744,29 @@ def is_transient(exc: BaseException) -> bool:
     return any(marker in text for marker in TRANSIENT_MARKERS)
 
 
+# وضع JSON في الـendpoint (قرار ٢ يناير ٢٠٢٧): الموديل بيرجع JSON مش صالح في تلت
+# الحالات تقريبًا (٨ من ٢٤ محاولة في ٨٢ دقيقة). أول حل: نطلب منه JSON صريح من الـAPI
+# نفسه بدل ما نستنى ونصلّح. لو الـendpoint مش بيدعمه، بنكمّل من غيره مرة واحدة وبنسجل
+# الحالة، فمفيش محاولة بتضيع على ميزة مش موجودة.
+_JSON_MODE_SUPPORTED: bool | None = None
+JSON_MODE_MARKERS = ("response_format", "json_object", "json mode", "unsupported",
+                     "not supported", "unknown field", "invalid_request_error")
+
+
+def _json_mode_rejected(exc: BaseException) -> bool:
+    text = str(exc).lower()
+    return any(marker in text for marker in JSON_MODE_MARKERS)
+
+
 def ai_text(client, model: str, system: str, prompt: str, *, temperature: float = 0.4,
-            max_tokens: int = 4096) -> str:
+            max_tokens: int = 4096, json_object: bool = False) -> str:
+    global _JSON_MODE_SUPPORTED
     attempt = 0
     while True:
         attempt += 1
+        extra = {}
+        if json_object and _JSON_MODE_SUPPORTED is not False:
+            extra["response_format"] = {"type": "json_object"}
         try:
             response = client.chat.completions.create(
                 model=model,
@@ -1756,9 +1774,17 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
                           {"role": "user", "content": prompt}],
                 temperature=temperature,
                 max_tokens=max_tokens,
+                **extra,
             )
+            if extra:
+                _JSON_MODE_SUPPORTED = True
             break
         except Exception as exc:  # noqa: BLE001 - الحصة بتتميّز عن العطل هنا
+            if extra and _json_mode_rejected(exc):
+                _JSON_MODE_SUPPORTED = False
+                print("[common] الـendpoint مش بيقبل response_format — كمّلنا من غيره",
+                      flush=True)
+                continue
             if is_rate_limit(exc):
                 raise RateLimit(f"حصة الموديل خلصت ({type(exc).__name__}): {str(exc)[:160]}")
             if attempt < TRANSIENT_ATTEMPTS and is_transient(exc):
@@ -1772,18 +1798,61 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
     return str(getattr(message, "content", "") or "")
 
 
+def repair_json_text(text: str) -> str:
+    """يصلّح JSON مكسور: فاصلة زايدة قبل } أو ]، أو رد اتقطع في نصه.
+
+    الرد المتقطع (max_tokens) هو الحالة اللي مش بتتصلح بأي استخراج: الـ{ موجودة
+    والـ} مش موجودة، فبنقفل اللي اتفتح بالترتيب الصح.
+    """
+    cleaned = re.sub(r",\s*([}\]])", r"\1", str(text or ""))
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", cleaned)
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    for char in cleaned:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            stack.append("}")
+        elif char == "[":
+            stack.append("]")
+        elif char in "}]" and stack:
+            stack.pop()
+    if not in_string and not stack:
+        return cleaned
+    return cleaned + ('"' if in_string else "") + "".join(reversed(stack))
+
+
 def json_from_model(raw: str) -> dict:
     text = str(raw or "").strip()
     text = re.sub(r"^```[a-zA-Z]*\s*", "", text)
     text = re.sub(r"\s*```$", "", text).strip()
     start = text.find("{")
-    end = text.rfind("}")
-    if start == -1 or end == -1 or end <= start:
+    if start == -1:
         raise RobotError("ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل.")
-    try:
-        payload = json.loads(text[start:end + 1])
-    except ValueError as exc:
-        raise RobotError(f"ردّ الكاتب مش JSON صالح ({type(exc).__name__}).")
+    end = text.rfind("}")
+    candidates = []
+    if end > start:
+        candidates.append(text[start:end + 1])
+    # الرد المتقطع: الـ} مش موجودة أصلاً، فالتصليح هو اللي بيقفل اللي اتفتح.
+    candidates.append(repair_json_text(text[start:]))
+    payload = None
+    for candidate in candidates:
+        try:
+            payload = json.loads(candidate)
+            break
+        except ValueError as exc:
+            error = exc
+    if payload is None:
+        raise RobotError(f"ردّ الكاتب مش JSON صالح ({type(error).__name__}).")
     if not isinstance(payload, dict):
         raise RobotError("ردّ الكاتب JSON لكنه مش كائن بيانات.")
     return payload
