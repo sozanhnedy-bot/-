@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:19:19Z",
+  "updated_at": "2027-01-02T14:20:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32692,8 +32692,8 @@
     {
       "request_id": "NR-20270102-0046",
       "created_at": "2027-01-02T13:25:42Z",
-      "updated_at": "2027-01-02T14:19:10Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T14:20:39Z",
+      "state": "running",
       "stage": "publisher",
       "attempts": {},
       "next_attempt_at": null,
@@ -32875,10 +32875,16 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "البند جاهز للنشر ومستني مالك واحد ياخده (handoff)."
+        },
+        {
+          "at": "2027-01-02T14:20:39Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T14:19:10Z",
+      "started_at": "2027-01-02T14:20:39Z",
       "fact_sheet": {
         "block_hash": "9c878615da4e26bb",
         "sheet": {
@@ -33192,13 +33198,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:19:53Z",
-      "robot": "writer",
-      "status": "extended",
-      "reason_ar": "التمديد وصل 447 كلمة (كان 286).",
-      "request_id": "NR-20270102-0040"
-    },
     {
       "at": "2027-01-02T13:19:57Z",
       "robot": "writer",
@@ -34509,6 +34508,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T14:20:39Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0046 (المرحلة publisher).",
+      "request_id": "NR-20270102-0046"
     }
   ],
   "usage": [
