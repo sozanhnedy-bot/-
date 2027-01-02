@@ -280,7 +280,7 @@ jobs:
                       image["licence"] = licence
                   if page_url:
                       image["source_page"] = page_url
-                  image["source_image_url"] = SRC_URL
+                  image["source_image_url"] = (os.environ.get("SRC_URL") or "").strip()
                   image["width"], image["height"] = 1200, 675
                   asset_file = Path(ASSET)
                   if asset_file.is_file():
