@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:01:47Z",
+  "updated_at": "2027-01-02T04:01:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26198,6 +26198,12 @@
           "reason_ar": "الرادار طلب الخبر «قطر تعلن التصدي لهجمات جوية معادية» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T04:01:50Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -26206,7 +26212,7 @@
       "publication": null,
       "request_id": "NR-20270102-0010",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26231,7 +26237,8 @@
         ],
         "title": "قطر تعلن التصدي لهجمات جوية معادية"
       },
-      "updated_at": "2027-01-02T03:15:46Z"
+      "updated_at": "2027-01-02T04:01:50Z",
+      "started_at": "2027-01-02T04:01:50Z"
     },
     {
       "age_hours": 0.58,
@@ -26331,12 +26338,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:28:58Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T02:28:58Z",
       "robot": "radar",
@@ -27591,6 +27592,13 @@
       "status": "queued",
       "reason_ar": "طلب جديد NR-20270102-0012: الرادار طلب الخبر «السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها» من 2 مصادر (مسار الخلاصات).",
       "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T04:01:50Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0010 (المرحلة writer).",
+      "request_id": "NR-20270102-0010"
     }
   ]
 }
