@@ -11,7 +11,7 @@ import sys
 import urllib.parse
 import xml.etree.ElementTree
 
-from . import common, editor, spelling
+from . import common, editor, source_policy, spelling
 
 # أقسام الموقع الخمسة، بالمفرد زي ما هي على المدونة: سياسة · عالم · اقتصاد · رياضة · عرب.
 # أي صيغة تانية («العالم»، «العالم العربي»، …) بتعمل ليبل جديد مقطوع عن قسمه.
@@ -549,6 +549,51 @@ def fetch_source_text(source: dict) -> tuple[str, dict]:
 # مصدر نصه أقل من كده مش مصدر (قرار ٢ يناير ٢٠٢٧): صفحة محجوبة أو ملخص سطرين.
 # كان بيتحسب مصدر وياخد مكان في العد، فالبند يبان «مصدرين» وهو مصدر واحد ونص.
 SOURCE_MIN_USABLE_CHARS = 100
+
+
+def drop_banned_sources(queue: dict, item: dict, sources: list[dict]) -> list[dict]:
+    """يشيل أي مصدر من قايمة الممنوع قبل ما البند يتبني (قرار ٢ يناير ٢٠٢٧).
+
+    الحادثة: ٧ بنود منشورة اتبنت على RT عربية، وتلاتة منهم RT كانت أغلب المادة
+    (0027 و0043 و0004). القايمة كانت بتتفرض في بوابة النشر بعد ما المقال يتكتب —
+    وده متأخر: المقال بيكون مبني عليها خلاص. الفرض هنا حتمي وقبل الكتابة.
+    """
+    banned = source_policy.BANNED_PRIMARY
+    kept, dropped = [], []
+    for source in sources or []:
+        host = host_of(str((source or {}).get("url") or ""))
+        key = source_policy.domain_key(host) or host
+        hit = key if key in banned else next(
+            (domain for domain in banned if domain and domain in host), "")
+        if hit:
+            dropped.append((str(source.get("name") or host), hit))
+        else:
+            kept.append(source)
+    if not dropped:
+        return list(sources or [])
+    topic = dict(item.get("topic") or {})
+    topic["sources"] = kept
+    item["topic"] = topic
+    listed = "، ".join(f"{name} ({domain})" for name, domain in dropped)
+    common.log_run(queue, "writer", "banned_source_dropped",
+                   f"مصادر من قايمة الممنوع اتشالت قبل بناء البند: {listed}. "
+                   f"فضل {len(kept)} مصدر مسموح.", item["request_id"])
+    common.save_queue(queue)
+    print(f"[writer] مصادر ممنوعة اتشالت: {listed}", flush=True)
+    return kept
+
+
+def record_sources(queue: dict, item: dict, sources: list[dict]) -> None:
+    """يسجّل دومينات المصادر وأطوال نصوصها على البند (قرار ٢ يناير ٢٠٢٧).
+
+    من غير السجل ده، أي فحص لاحق لمصادر بند منشور لازم يفتح البوستات بإيده.
+    """
+    record = [{"name": str(source.get("name") or ""),
+               "domain": source_policy.domain_key(host_of(str(source.get("url") or ""))),
+               "words": len(str(source.get("text") or "").split())}
+              for source in sources or []]
+    item["sources_record"] = record
+    common.save_queue(queue)
 
 
 def build_sources_block(sources: list[dict], request_id: str = "") -> tuple[str, list[str]]:
@@ -1668,7 +1713,7 @@ def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
     topic = item.get("topic") or {}
-    sources = topic.get("sources") or []
+    sources = drop_banned_sources(queue, item, topic.get("sources") or [])
     if not sources:
         raise common.Rejection("الطلب وصل الكاتب بدون مصادر، فرجع للرادار.",
                                target_stage="radar")
@@ -1682,6 +1727,7 @@ def handler(queue: dict, item: dict | None) -> None:
     common.save_queue(queue)
 
     block, thin, infos = build_sources_block(sources, item["request_id"])
+    record_sources(queue, item, editor.load_source_texts(str(item["request_id"])))
     # (ب) سجل القراءة بيتحفظ مع كل محاولة، مش بس لما الكاتب ينجح: من غيره بنفقد
     # دليل «الكاتب قرأ إيه بالظبط» لأي بند اترفض (٣٠ ديسمبر: 0013 و0014 و0015).
     source_path = f"newsroom/sources/{item['request_id']}.json"
