@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:17:08Z",
+  "updated_at": "2027-01-02T13:18:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31404,8 +31404,8 @@
     {
       "request_id": "NR-20270102-0040",
       "created_at": "2027-01-02T12:16:11Z",
-      "updated_at": "2027-01-02T13:15:18Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T13:18:27Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -31483,10 +31483,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار مكالمات وزير الخارجية السعودي)، «الحقائق» و«الخلفية» (استهداف القيادي بلال أبو عيسى)، «الخلفية» و«اللي بعده» (اتصالات وزير الخارجية مع باكتسان) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 3: إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T13:18:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:14:53Z",
+      "started_at": "2027-01-02T13:18:27Z",
       "fact_sheet": {
         "block_hash": "6598d6804f796693",
         "sheet": {
@@ -31832,13 +31838,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:14:41Z",
-      "robot": "writer",
-      "status": "sources_dropped",
-      "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (arabi21.com) — مش مصادر ومش محسوبة مقروءة.",
-      "request_id": "NR-20270102-0039"
-    },
     {
       "at": "2027-01-02T12:14:42Z",
       "robot": "writer",
@@ -33157,6 +33156,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:18:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0040 (المرحلة writer).",
+      "request_id": "NR-20270102-0040"
     }
   ],
   "usage": [
