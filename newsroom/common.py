@@ -1763,11 +1763,34 @@ def _json_mode_rejected(exc: BaseException) -> bool:
 USAGE_LIMIT = 400
 # موديلات بديلة عند 429: الحصص منفصلة لكل موديل، فبلوك البند على أول 429 بيوقف
 # الغرفة كلها. الافتراضي flash بعد flash-lite، ويتغيّر بـAI_MODEL_FALLBACKS.
+# قرار ٢ يناير ٢٠٢٧: الأساسي flash-lite (حصته اليومية أكبر بكتير)، وflash بديل
+# أول عند الـ429 بس. قلبها النهاردة (flash أساسي) حرّق حصة اليوم كله في ساعة.
 MODEL_FALLBACKS = [name.strip() for name in
-                   (os.environ.get("AI_MODEL_FALLBACKS") or "gemini-3.5-flash").split(",")
+                   (os.environ.get("AI_MODEL_FALLBACKS")
+                    or "gemini-3.5-flash,gemini-3.1-flash-lite").split(",")
                    if name.strip()]
 # الموديل اللي نجح بعد 429 بيتحفظ لكل موديل أصلي، فالنداءات الجاية تروح عليه مباشرة.
 _MODEL_PREFERENCE: dict[str, str] = {}
+
+
+# قرار ٢ يناير ٢٠٢٧ (الحصة): الحصة اللي بتخلص في ساعة وتوقف الغرفة ٩ ساعات أسوأ من
+# حصة بتتقسم على اليوم. عدّاد في queue["usage"] بيتحسب قبل كل نداء، ولما يعدّي الحد
+# الغرفة بترجع بكرة بدل ما تحرق الباقي في محاولات ميتة.
+DAILY_CALL_BUDGET = int(os.environ.get("AI_DAILY_CALL_BUDGET") or 180)
+
+
+def calls_today(queue: dict | None) -> int:
+    """عدد نداءات الموديل المسجّلة النهاردة (UTC)."""
+    if not queue:
+        return 0
+    day = now_utc().date().isoformat()
+    return sum(1 for row in (queue.get("usage") or [])
+               if str(row.get("at") or "").startswith(day))
+
+
+def budget_left(queue: dict | None) -> bool:
+    """فاضل في ميزانية النهاردة؟ (True = ينفع نكمل)."""
+    return calls_today(queue) < DAILY_CALL_BUDGET
 
 
 def record_usage(queue: dict | None, request_id: str | None, model: str, status: str, *,
@@ -1792,6 +1815,12 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
     global _JSON_MODE_SUPPORTED
     requested = model
     model = _MODEL_PREFERENCE.get(model, model)
+    if queue is not None and not budget_left(queue):
+        raise RateLimit("ميزانية نداءات النهاردة خلصت ("
+                        + str(calls_today(queue)) + " من " + str(DAILY_CALL_BUDGET)
+                        + ") — الغرفة بترجع بكرة بدل ما تحرق الباقي.")
+    # الموديلات اللي اتجربت في النداء ده: من غيرها السلسلة بتلف A→B→A للأبد.
+    tried = {requested, model}
     attempt = 0
     while True:
         attempt += 1
@@ -1820,7 +1849,7 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
                 record_usage(queue, request_id, model, "rate_limit", label=label,
                              json_mode=bool(extra))
                 fallback = next((name for name in MODEL_FALLBACKS
-                                 if name not in (model, requested)), "")
+                                 if name not in tried), "")
                 if fallback:
                     print(f"[common] {model} ردّ 429 — بنجرب {fallback} بدل ما نبلوك البند",
                           flush=True)
@@ -1828,6 +1857,7 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
                         log_run(queue, "ai", "model_fallback",
                                 f"{model} خلصت حصته (429) — جرّبنا {fallback} على نفس النداء.",
                                 request_id)
+                    tried.add(fallback)
                     model = fallback
                     continue
                 raise RateLimit(f"حصة الموديل خلصت ({type(exc).__name__}): {str(exc)[:160]}")
