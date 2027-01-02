@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:53:35Z",
+  "updated_at": "2027-01-02T01:54:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24769,8 +24769,8 @@
         ],
         "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي"
       },
-      "updated_at": "2027-01-02T01:53:31Z",
-      "started_at": "2027-01-02T01:53:31Z",
+      "updated_at": "2027-01-02T01:54:13Z",
+      "started_at": "2027-01-02T01:54:13Z",
       "fact_sheet": {
         "block_hash": "069b1a022fb5669c",
         "sheet": {
@@ -24838,14 +24838,13 @@
         }
       },
       "gates": {
-        "similarity": 1,
         "quotes": 1,
-        "other": 1
+        "similarity": 1
       },
       "rejection": {
-        "robot": "editor",
-        "signature": "editor خرج بكود # بدون ما يسجل حالته فاتحسبت محاوله فاشله",
-        "count": 1
+        "count": 1,
+        "robot": "writer",
+        "signature": "اقتباس بدون اسم مصدره يجري التعامل مع صواريخ اخترقت المجال الجوي للمملكه فرجع للكاتب"
       }
     },
     {
@@ -24952,6 +24951,32 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-01T23:20:30Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 10 دقايق انتظار — الجولة الجاية بعد 10 دقيقة."
+    },
+    {
+      "at": "2027-01-01T23:20:33Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-01T23:31:08Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270101-0048 (المرحلة writer).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-01T23:31:15Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 159)",
+      "request_id": "NR-20270101-0048"
+    },
     {
       "at": "2027-01-01T23:31:17Z",
       "robot": "writer",
@@ -26206,37 +26231,11 @@
       "request_id": "NR-20270102-0002"
     },
     {
-      "at": "2027-01-02T01:53:28Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270102-0002 (المرحلة editor).",
-      "request_id": "NR-20270102-0002"
-    },
-    {
-      "at": "2027-01-02T01:53:31Z",
+      "at": "2027-01-02T01:54:13Z",
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "16 كلمة مش في القاموس ولا في المصادر (مسموحة): متسارعا، مقذوفات، عواصم، الموم، قادتها، وواست",
       "request_id": "NR-20270102-0002"
-    },
-    {
-      "at": "2027-01-02T01:53:31Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270102-0002 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0002"
-    },
-    {
-      "at": "2027-01-02T01:53:35Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T01:53:39Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
