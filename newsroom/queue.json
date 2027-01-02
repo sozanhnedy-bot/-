@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:08:34Z",
+  "updated_at": "2027-01-02T05:08:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26454,6 +26454,12 @@
           "reason_ar": "الرادار طلب الخبر «السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T05:08:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -26462,7 +26468,7 @@
       "publication": null,
       "request_id": "NR-20270102-0012",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "world",
         "cluster_size": 2,
@@ -26487,7 +26493,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T04:01:46Z"
+      "updated_at": "2027-01-02T05:08:36Z",
+      "started_at": "2027-01-02T05:08:36Z"
     },
     {
       "age_hours": 1.57,
@@ -26539,12 +26546,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:53:43Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
-    },
     {
       "at": "2027-01-02T02:53:43Z",
       "robot": "radar",
@@ -27802,6 +27803,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0011 في 17 ثانية (كود 1).",
       "request_id": "NR-20270102-0011"
+    },
+    {
+      "at": "2027-01-02T05:08:36Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0012 (المرحلة writer).",
+      "request_id": "NR-20270102-0012"
     }
   ]
 }
