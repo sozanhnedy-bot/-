@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:16:13Z",
+  "updated_at": "2027-01-02T12:16:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29819,14 +29819,14 @@
     {
       "request_id": "NR-20270102-0032",
       "created_at": "2027-01-02T10:19:30Z",
-      "updated_at": "2027-01-02T12:16:13Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T12:16:29Z",
+      "state": "blocked",
       "stage": "writer",
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
-      "next_attempt_at": "2027-01-02T12:15:06Z",
-      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-02T18:16:29Z",
+      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
       "topic": {
         "title": "«قطر للطاقة» تعلق عمليات الموانئ... وتوجه بمغادرة ميناءي رأس لفان ومسيعيد",
         "primary_url": "https://aawsat.com/node/5359440",
@@ -29904,10 +29904,22 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T12:16:16Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:16:29Z",
+          "robot": "writer",
+          "state": "blocked",
+          "reason_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T12:16:13Z",
+      "started_at": "2027-01-02T12:16:16Z",
       "fact_sheet": {
         "block_hash": "3f8778c84119940c",
         "sheet": {
@@ -29957,15 +29969,15 @@
           ]
         }
       },
-      "short_words": 377,
+      "short_words": 370,
       "short_floor": 330,
       "gates": {
-        "other": 2
+        "other": 3
       },
       "rejection": {
         "robot": "writer",
         "signature": "المقال ما استندش لمصدرين معروفين مع روابطهما فرجع للكاتب",
-        "count": 2
+        "count": 3
       }
     },
     {
@@ -30677,53 +30689,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:21:01Z",
-      "robot": "writer",
-      "status": "thin_paragraphs",
-      "reason_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وترقب للأسواق وإعادة صياغة لتداعيات سبق ذكرها دون معلومات أو أرقام جديدة) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر.",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T10:21:01Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0017 في 20 ثانية (كود 1).",
-      "request_id": "NR-20270102-0017"
-    },
-    {
-      "at": "2027-01-02T10:21:05Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T10:21:08Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T10:22:31Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0028 (المرحلة writer).",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T10:22:39Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T10:22:44Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0028"
-    },
     {
       "at": "2027-01-02T10:22:44Z",
       "robot": "writer",
@@ -32005,6 +31970,55 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0032 (المرحلة writer).",
       "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:21Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:21Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:28Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: اللي بعده",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:29Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:29Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:29Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 370 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:29Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0032 في 13 ثانية (كود 1).",
+      "request_id": "NR-20270102-0032"
     }
   ],
   "usage": [
@@ -32177,6 +32191,46 @@
       "json_mode": true,
       "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0039"
+    },
+    {
+      "at": "2027-01-02T12:16:23Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 3902,
+      "completion_tokens": 636,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:26Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4026,
+      "completion_tokens": 979,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:28Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4161,
+      "completion_tokens": 445,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0032"
+    },
+    {
+      "at": "2027-01-02T12:16:29Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 3603,
+      "completion_tokens": 93,
+      "json_mode": true,
+      "label": "العنوان",
+      "request_id": "NR-20270102-0032"
     }
   ]
 }
