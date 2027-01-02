@@ -64,6 +64,10 @@ jobs:
       PYTHONUNBUFFERED: "1"
       NEWSROOM_COMMIT: "1"
       NEWSROOM_IMAGE_WAIT_SECONDS: "600"
+      # مهلة الخطوة الواحدة على بند: ٥ دقايق. الهنّج يبقى فشل مكتوب بدل انتظار ربع ساعة.
+      NEWSROOM_STEP_TIMEOUT_SECONDS: "300"
+      # الناشر شغال صح وهو مستني الصورة، فمهلته ٦٠٠ ثانية.
+      NEWSROOM_PUBLISHER_STEP_TIMEOUT_SECONDS: "600"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
