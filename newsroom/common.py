@@ -940,6 +940,20 @@ class Fatal(RobotError):
 
 
 ROBOT_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_ROBOT_TIMEOUT_SECONDS") or 1500)
+# حد أدنى لانتظار بند شغّال (running) من غير next_attempt_at. الحادثة (٢ يناير ٢٠٢٧):
+# المحرر خرج بكود ١ على NR-20270102-0008 وسابه running من غير سبب، والمنسّق حسب
+# الانتظار صفر فطلب جولة كل دقيقة — ٥ جولات في ٥ دقايق بتحرق دقايق Actions وتمسح
+# اللوج (٢٠٠ سطر) والبند واقف مكانه.
+RUNNING_MIN_WAIT_SECONDS = 600
+
+
+def running_wait_seconds(item: dict, now: datetime | None = None) -> float:
+    """كام ثانية باقية لبند شغّال: من غير next_attempt_at بياخد الحد الأدنى، مش صفر."""
+    now = now or now_utc()
+    when = parse_ts(item.get("next_attempt_at"))
+    if when is None:
+        return float(RUNNING_MIN_WAIT_SECONDS)
+    return max(0.0, (when - now).total_seconds())
 
 
 # حصة الموديل: مش فشل بند. RateLimitError كان بيتعامل كعطل عادي، فالبند بياخد محاولة

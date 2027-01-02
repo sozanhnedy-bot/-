@@ -116,8 +116,13 @@ def open_wait_seconds(queue: dict) -> int | None:
     now = common.now_utc()
     soonest = None
     for item in items:
-        when = common.parse_ts(item.get("next_attempt_at"))
-        left = 0.0 if when is None else max(0.0, (when - now).total_seconds())
+        # بند شغّال من غير next_attempt_at بياخد حد أدنى (١٠ دقايق) بدل صفر: الصفر
+        # كان بيخلي المنسّق يطلب جولة كل دقيقة على بند عالق (٢ يناير).
+        if item.get("state") == common.STATE_RUNNING:
+            left = common.running_wait_seconds(item, now)
+        else:
+            when = common.parse_ts(item.get("next_attempt_at"))
+            left = 0.0 if when is None else max(0.0, (when - now).total_seconds())
         soonest = left if soonest is None else min(soonest, left)
     return int(soonest or 0)
 
@@ -474,7 +479,24 @@ def run_pass(queue: dict, max_steps: int) -> dict:
         elif updated.get("state") == common.STATE_RUNNING:
             common.apply_failure(after, updated, robot,
                                  f"{robot} خرج بكود {code} بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة.")
-        common.save_queue(after)
+        try:
+            common.save_queue(after)
+        except common.Fatal:
+            # الطابور اتغيّر على القرص بين القراءة والحفظ. الحادثة (٢ يناير ٢٠٢٧):
+            # المحرر خرج بكود ١ على NR-20270102-0008، والحفظ رفض، فالبند فضل running
+            # من غير سبب — والمنسّق لفّ عليه كل دقيقة. الفشل لازم يتسجّل مهما حصل.
+            after = common.load_queue()
+            updated = common.get_item(after, request_id)
+            if (updated is not None and code != 0
+                    and updated.get("state") == common.STATE_RUNNING):
+                note = f"{robot} خرج بكود {code} بعد {took} ثانية بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
+                common.apply_failure(after, updated, robot, note)
+                common.log_run(after, robot, "step_failed",
+                               f"{robot} خلّص على {request_id} في {took} ثانية (كود {code}).",
+                               request_id)
+                common.save_queue(after)
+                print(f"[coordinator] ثبّتنا فشل {robot} على {request_id} بعد ما الطابور اتغيّر",
+                      flush=True)
         common.git_commit(["newsroom/queue.json", "assets/news-images"],
                           f"newsroom: {robot} خلّص {request_id}")
         steps += 1
