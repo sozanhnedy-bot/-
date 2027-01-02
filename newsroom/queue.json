@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:19:55Z",
+  "updated_at": "2027-01-02T00:20:00Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24196,12 +24196,6 @@
     {
       "at": "2027-01-01T22:42:56Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «نفق» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -25479,6 +25473,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270101-0045 على البلوجر.",
+      "request_id": "NR-20270101-0045"
+    },
+    {
+      "at": "2027-01-02T00:20:00Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270101-0045 في 6 ثانية (كود 0).",
       "request_id": "NR-20270101-0045"
     }
   ]
