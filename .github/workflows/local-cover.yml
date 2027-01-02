@@ -121,12 +121,32 @@ jobs:
           fi
           echo "طلبنا Verify and deploy World News على main"
 
+      - name: استنى النشر يخلص — سقف ١٠ دقايق
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          API="https://api.github.com/repos/${{ github.repository }}/actions/workflows/verify-and-deploy.yml/runs?per_page=1"
+          for i in $(seq 1 40); do
+            line=$(curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$API" \
+              | python3 -c "import sys,json;r=(json.load(sys.stdin).get('workflow_runs') or [{}])[0];print(r.get('id'),r.get('status'),r.get('conclusion') or '-')")
+            set -- $line
+            echo "ديلي $1: $2/$3 — محاولة $i من ٤٠"
+            if [ "$2" = "completed" ]; then
+              if [ "$3" = "success" ]; then echo "النشر خلص بنجاح (run $1)"; exit 0; fi
+              echo "::error::النشر فشل ($3) — run $1. الصورة في main بس الموقع ما اتبناش"
+              exit 1
+            fi
+            sleep 15
+          done
+          echo "::error::النشر ما خلصش في ١٠ دقايق — شوف Verify and deploy World News"
+          exit 1
+
       - name: استنى الموقع يعرض الصورة
         run: |
           set -euo pipefail
           LOCAL_URL="$SITE_BASE/$ASSET"
-          # النشر بياخد ٤–٩ دقايق (بيشغّل الاختبارات قبل البناء)، والطلب اتبعت فوق.
-          # بنستنى ٣ دقايق بس: لو لسه مش متاحة، السبب بيتكتب والخطوة تفشل بدل ما تلف ١٠ دقايق.
+          # النشر خلص فوق؛ دي ٣ دقايق بس للكاش/البناء نفسه.
           for i in $(seq 1 9); do
             code=$(curl -s -o /dev/null -w '%{http_code}' -A "newsroom-cover/1.0" "$LOCAL_URL?cb=$(date +%s)")
             if [ "$code" = "200" ]; then echo "الصورة متاحة: $LOCAL_URL"; exit 0; fi
