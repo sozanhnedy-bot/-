@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:38:39Z",
+  "updated_at": "2027-01-02T08:38:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27987,15 +27987,27 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T08:38:42Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T08:38:58Z",
+          "reason_ar": "مصادر غير كافية للكتابة: المصادر المتاحة غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (450 كلمة) دون الوقوع في الحشو أو التكرار الممنوع. — الخبر اترمى، ومفيش كتابة من ملخص.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 271 كلمة وأقل من الحد 450، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T08:37:38Z",
+      "last_error_ar": "مصادر غير كافية للكتابة: المصادر المتاحة غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (450 كلمة) دون الوقوع في الحشو أو التكرار الممنوع. — الخبر اترمى، ومفيش كتابة من ملخص.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0022",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "dropped_insufficient_sources",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28020,7 +28032,7 @@
         ],
         "title": "البيت الأبيض: الحرس الثوري يخطط لاغتيال ترامب"
       },
-      "updated_at": "2027-01-02T08:38:39Z",
+      "updated_at": "2027-01-02T08:38:58Z",
       "started_at": "2027-01-02T08:38:39Z",
       "fact_sheet": {
         "block_hash": "fbfe0646ebb86964",
@@ -28195,24 +28207,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سي إن إن بالعربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ترامب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T06:50:27Z",
       "robot": "radar",
@@ -29445,6 +29439,27 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0022 (المرحلة writer).",
+      "request_id": "NR-20270102-0022"
+    },
+    {
+      "at": "2027-01-02T08:38:46Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0022"
+    },
+    {
+      "at": "2027-01-02T08:38:46Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0022"
+    },
+    {
+      "at": "2027-01-02T08:38:46Z",
+      "robot": "writer",
+      "status": "fact_sheet_thin",
+      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
       "request_id": "NR-20270102-0022"
     }
   ]
