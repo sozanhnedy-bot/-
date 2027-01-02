@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:53:11Z",
+  "updated_at": "2027-01-02T13:54:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31633,8 +31633,8 @@
     {
       "request_id": "NR-20270102-0041",
       "created_at": "2027-01-02T12:23:34Z",
-      "updated_at": "2027-01-02T13:50:12Z",
-      "state": "queued",
+      "updated_at": "2027-01-02T13:54:27Z",
+      "state": "running",
       "stage": "writer",
       "attempts": {
         "writer": 3
@@ -31712,10 +31712,16 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 305 كلمة وأقل من الحد 330، فرجع للكاتب. (بند short: 303 كلمة — بيفضل في الطابور بدل ما يتقفل، إعادة بعد 120 ثانية)"
+        },
+        {
+          "at": "2027-01-02T13:54:27Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:49:06Z",
+      "started_at": "2027-01-02T13:54:27Z",
       "fact_sheet": {
         "block_hash": "54e5517b4bbc4d5d",
         "sheet": {
@@ -32276,13 +32282,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:53:11Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270102-0036 (المرحلة illustrator).",
-      "request_id": "NR-20270102-0036"
-    },
     {
       "at": "2027-01-02T12:53:18Z",
       "robot": "illustrator",
@@ -33597,6 +33596,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T13:54:27Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0041 (المرحلة writer).",
+      "request_id": "NR-20270102-0041"
     }
   ],
   "usage": [
