@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:40:53Z",
+  "generated_at": "2027-01-02T10:47:23Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وترقب للأسواق وإعادة صياغة لتداعيات سبق ذكرها دون معلومات أو أرقام جدي · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -222,7 +222,7 @@
   ],
   "counts": {
     "queued": 7,
-    "running": 0,
+    "running": 1,
     "blocked": 2,
     "done": 74,
     "failed": 1,
@@ -230,17 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0012",
-      "state": "done",
-      "stage": "done",
-      "title": "تركيا تخرج منظومة إس-400 وتطالب واشنطن بررفع العقوبات والعودة لبرنامج إف-35",
-      "trend": null,
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/400-35.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0013",
       "state": "dropped_insufficient_sources",
@@ -1412,7 +1401,7 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "state": "queued",
+      "state": "running",
       "stage": "editor",
       "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
       "trend": null,
@@ -1441,7 +1430,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "ردّ الكاتب مش JSON صالح، فمفيش مقال يتسجّل."
+      "last_error_ar": "writer خرج بكود 124 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
     },
     {
       "request_id": "NR-20270102-0031",
@@ -1492,6 +1481,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0036",
+      "state": "queued",
+      "stage": "writer",
+      "title": "توقعات بارتفاع أسعار النفط إلى 100 دولار بعد استئناف الحرب",
       "trend": null,
       "url": null,
       "image_ours": false,
