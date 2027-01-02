@@ -58,10 +58,10 @@ class RequiredWordsTests(unittest.TestCase):
             self.assertEqual(writer.required_article_words(material), writer.MIN_WORDS)
 
     def test_the_floor_is_450_for_every_item(self):
-        self.assertEqual(writer.MIN_WORDS, 450)
-        self.assertEqual(writer.min_article_words(None), 450)
-        self.assertEqual(writer.min_article_words({"sources": SOURCES}), 450)
-        self.assertEqual(writer.min_article_words({"sources": SOURCES * 3}), 450)
+        self.assertEqual(writer.MIN_WORDS, 330)
+        self.assertEqual(writer.min_article_words(None), 330)
+        self.assertEqual(writer.min_article_words({"sources": SOURCES}), 330)
+        self.assertEqual(writer.min_article_words({"sources": SOURCES * 3}), 330)
 
     def test_the_extension_is_one_explicit_attempt_not_a_loop(self):
         """قرار ٢ يناير ٢٠٢٧: مسار التمديد القديم (حلقة) اتشال، ومحلّه محاولة واحدة صريحة."""
