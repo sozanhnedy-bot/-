@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:28Z",
+  "updated_at": "2027-01-02T03:39:31Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26160,13 +26160,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:02:14Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270102-0003 (المرحلة editor).",
-      "request_id": "NR-20270102-0003"
-    },
-    {
       "at": "2027-01-02T02:02:17Z",
       "robot": "editor",
       "status": "spelling_unknown",
@@ -27430,6 +27423,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "7 كلمة مش في القاموس ولا في المصادر (مسموحة): يتواجد، المهاجمة، التكتم، مراسلون، ميدانيون، بالغة",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:31Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270102-0009 في 3 ثانية (كود 0).",
       "request_id": "NR-20270102-0009"
     }
   ]
