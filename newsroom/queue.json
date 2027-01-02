@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:37:51Z",
+  "updated_at": "2027-01-02T01:37:55Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24480,6 +24480,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-02T01:37:55Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": {
@@ -24495,7 +24501,7 @@
       "publication": null,
       "request_id": "NR-20270102-0001",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24520,8 +24526,8 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:03:08Z",
-      "started_at": "2027-01-02T01:03:07Z",
+      "updated_at": "2027-01-02T01:37:55Z",
+      "started_at": "2027-01-02T01:37:55Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
         "sheet": {
@@ -24676,13 +24682,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:49:21Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
-      "request_id": "NR-20270101-0045"
-    },
     {
       "at": "2027-01-01T22:49:22Z",
       "robot": "publisher",
@@ -25965,6 +25964,13 @@
       "status": "step_failed",
       "reason_ar": "publisher خلّص على NR-20270101-0048 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T01:37:55Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0001 (المرحلة publisher).",
+      "request_id": "NR-20270102-0001"
     }
   ]
 }
