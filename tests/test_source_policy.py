@@ -69,14 +69,36 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(verdict["allowed_origins"], [source_policy.OFFICIAL_ORIGIN])
 
     def test_a_top_tier_source_replaces_the_wire_requirement(self):
-        """0021: ثلاثة مصادر مسموحة من تلات أصول، واحدة منها دويتشه فيله — تعدّي."""
+        """0021: ثلاثة مصادر مسموحة من تلات أصول، واحدة منها دويتشه فيله — تعدّي.
+
+        شرط ٢ يناير ٢٠٢٧: المصدر الأول-درجة لازم يكون نصه ٢٠٠ كلمة على الأقل واسمه
+        منسوب في المتن، مش مجرد اسم في قايمة.
+        """
         verdict = source_policy.evaluate(
-            [src("الشرق الأوسط", "https://aawsat.com/node/1", "بيزشكيان اتهم واشنطن"),
-             src("دويتشه فيله عربية", "https://www.dw.com/ar/x", "ضربات على إيران"),
-             src("CNN بالعربية", "https://arabic.cnn.com/x", "غارات")],
-            STRIKE_TITLE)
+            [dict(src("الشرق الأوسط", "https://aawsat.com/node/1", "بيزشكيان اتهم واشنطن"),
+                  words=300),
+             dict(src("دويتشه فيله عربية", "https://www.dw.com/ar/x", "ضربات على إيران"),
+                  words=420),
+             dict(src("CNN بالعربية", "https://arabic.cnn.com/x", "غارات"), words=260)],
+            STRIKE_TITLE,
+            body="وقالت دويتشه فيله إن الضربات استهدفت منشآت في أصفهان.")
         self.assertTrue(verdict["needed"])
         self.assertTrue(verdict["ok"], verdict["reason_ar"])
+
+    def test_a_top_tier_name_without_text_or_attribution_does_not_count(self):
+        """الاسم في القايمة مش كفاية: نص قصير أو مش منسوب في المتن = مش أول-درجة."""
+        short = source_policy.evaluate(
+            [dict(src("الشرق الأوسط", "https://aawsat.com/node/1", "بيان"), words=300),
+             dict(src("دويتشه فيله عربية", "https://www.dw.com/ar/x", "ضربات"), words=40)],
+            STRIKE_TITLE,
+            body="وقالت دويتشه فيله إن الضربات استهدفت منشآت في أصفهان.")
+        self.assertFalse(short["ok"])
+        unnamed = source_policy.evaluate(
+            [dict(src("الشرق الأوسط", "https://aawsat.com/node/1", "بيان"), words=300),
+             dict(src("دويتشه فيله عربية", "https://www.dw.com/ar/x", "ضربات"), words=420)],
+            STRIKE_TITLE,
+            body="قال مسؤولون إن الضربات استهدفت منشآت في أصفهان.")
+        self.assertFalse(unnamed["ok"])
 
     def test_two_allowed_sources_without_a_top_tier_still_fail(self):
         verdict = source_policy.evaluate(
