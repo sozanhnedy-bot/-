@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:00:10Z",
+  "generated_at": "2027-01-02T04:02:07Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -62,7 +62,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 1,
     "blocked": 0,
     "done": 74,
@@ -71,24 +71,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0006",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "وكالة الأنباء السعودية",
-      "trend": {
-        "title": "وكالة الأنباء السعودية",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "500+",
-        "appeared_at": "2026-12-30T03:10:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات في نصوص المصادر غير كافية للوصول إلى الحد الأدنى لطول المقال المطلوب (450 كلمة)، حيث اقتصرت على تفاصيل محدودة لجلسة مجلس الوزراء السعودي دون تفاصيل كافية للتوسع. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261230-0007",
       "state": "dropped_insufficient_sources",
@@ -1466,13 +1448,24 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال 198 كلمة وأقل من الحد 200، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0011",
       "state": "queued",
       "stage": "writer",
       "title": "إيران تعلن تعرض منشأة فوردو النووية لهجوم أميركي إسرائيلي",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0012",
+      "state": "queued",
+      "stage": "writer",
+      "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها",
       "trend": null,
       "url": null,
       "image_ours": false,
