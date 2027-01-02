@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:08:07Z",
+  "updated_at": "2027-01-02T14:08:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32797,13 +32797,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:06:16Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3967 حرف (النهاية 3967)",
-      "request_id": "NR-20270102-0040"
-    },
-    {
       "at": "2027-01-02T13:07:39Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -34120,6 +34113,12 @@
       "status": "step_end",
       "reason_ar": "editor خلّص على NR-20270102-0044 في 2 ثانية (كود 0).",
       "request_id": "NR-20270102-0044"
+    },
+    {
+      "at": "2027-01-02T14:08:12Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ],
   "usage": [
