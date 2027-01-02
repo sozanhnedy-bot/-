@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:15:20Z",
+  "updated_at": "2027-01-02T03:15:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24061,7 +24061,7 @@
         "word_count": 273
       },
       "attempts": {
-        "illustrator": 1
+        "illustrator": 2
       },
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
@@ -24221,6 +24221,18 @@
           "reason_ar": "بدأ publisher التنفيذ.",
           "robot": "publisher",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T03:15:22Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T03:15:23Z",
+          "robot": "illustrator",
+          "state": "blocked",
+          "reason_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)"
         }
       ],
       "image": {
@@ -24229,29 +24241,29 @@
         "caption": "مدينة مشهد ليلًا — صورة توضيحية للعاصمة الثانية في إيران، وليست صورة الانفجارات",
         "credit": "تصوير Sonia Sevilla عبر ويكيميديا كومنز — CC0 (ملكية عامة)",
         "gate": {
-          "checked_at": "2027-01-02T03:14:01Z",
-          "checks": {
-            "fill": true,
-            "size": true,
-            "source": true,
-            "watermark": false
-          },
           "ok": false,
           "reason_ar": "الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية.",
-          "script": "scripts/media_gate2.py",
-          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg"
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": false,
+            "size": true
+          },
+          "checked_at": "2027-01-02T03:15:23Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
+          "script": "scripts/media_gate2.py"
         },
         "generated_at": "2027-01-02T03:05:28Z",
         "path": "assets/news-images/NR-20270101-0048.jpg",
         "rights": "cc0",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg"
       },
-      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 6 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2027-01-02T09:14:01Z",
+      "last_error_ar": "بوابة الميديا رفضت الصورة: الصورة مش معدية على القص الآلي، فممكن تكون لسه فيها العلامة المائية. — توقفت بعد 7 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
+      "next_attempt_at": "2027-01-02T09:15:23Z",
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "illustrator",
-      "started_at": "2027-01-02T03:15:20Z",
+      "started_at": "2027-01-02T03:15:22Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -24277,16 +24289,16 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T03:15:20Z",
+      "updated_at": "2027-01-02T03:15:23Z",
       "written_by": "agent",
       "cover_rounds": 0,
       "gates": {
-        "other": 6
+        "other": 7
       },
       "rejection": {
-        "count": 1,
         "robot": "illustrator",
-        "signature": "بوابه الميديا رفضت الصوره الصوره مش معديه علي القص الالي فممكن تكون لسه فيها العلامه الماي"
+        "signature": "بوابه الميديا رفضت الصوره الصوره مش معديه علي القص الالي فممكن تكون لسه فيها العلامه الماي",
+        "count": 2
       }
     },
     {
@@ -25832,18 +25844,6 @@
       "at": "2027-01-02T01:39:27Z",
       "robot": "radar",
       "status": "no_subject",
-      "reason_ar": "ترند «عاجل» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
-    },
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الجزيرة نت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
-      "status": "no_subject",
       "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
     {
@@ -27098,6 +27098,20 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T03:15:22Z",
+      "robot": "publisher",
+      "status": "agent_thin_sources",
+      "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
+      "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T03:15:23Z",
+      "robot": "publisher",
+      "status": "step_failed",
+      "reason_ar": "publisher خلّص على NR-20270101-0048 في 0 ثانية (كود 1).",
       "request_id": "NR-20270101-0048"
     }
   ]
