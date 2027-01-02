@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:07:02Z",
+  "updated_at": "2027-01-02T08:07:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27782,15 +27782,21 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T08:07:04Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير). (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير).",
+      "next_attempt_at": "2027-01-02T08:37:04Z",
       "publication": null,
       "request_id": "NR-20270102-0021",
       "stage": "publisher",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27821,7 +27827,7 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:07:02Z",
+      "updated_at": "2027-01-02T08:07:04Z",
       "written_by": "agent",
       "started_at": "2027-01-02T08:07:02Z"
     },
