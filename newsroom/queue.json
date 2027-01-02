@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:09:25Z",
+  "updated_at": "2027-01-02T14:09:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32809,13 +32809,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:09:24Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0040 (المرحلة writer).",
-      "request_id": "NR-20270102-0040"
-    },
-    {
       "at": "2027-01-02T13:09:31Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -34130,6 +34123,13 @@
       "robot": "publisher",
       "status": "sourcing_policy",
       "reason_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش في قايمة المسموح)",
+      "request_id": "NR-20270102-0044"
+    },
+    {
+      "at": "2027-01-02T14:09:29Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0044 في 3 ثانية (كود 0).",
       "request_id": "NR-20270102-0044"
     }
   ],
