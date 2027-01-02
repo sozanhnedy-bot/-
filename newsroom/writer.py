@@ -368,12 +368,17 @@ def extend_article_once(client, model: str, article: dict | None, material: str,
     """
     if item.get("extension_tried"):
         return None
-    item["extension_tried"] = True
     current = str((article or {}).get("html") or "").strip()
     have = int((article or {}).get("word_count") or 0) or common.word_count(
         common.strip_tags(current))
     if not current:
         return None
+    # التمديد لما المقال يطلع أقل من أرضية المقال فعلاً (قرار ٢ يناير ٢٠٢٧): كان
+    # بيشتغل على أي مطلب أعلى من الأرضية، فبند ٣٤٠ كلمة عدّى الأرضية وكان برضه
+    # بيحرق نداء تمديد — ٦ محاولات تمديد في ١٠٦ دقيقة، كل واحدة نداء كامل.
+    if have >= common.ARTICLE_MIN_WORDS:
+        return None
+    item["extension_tried"] = True
     prompt = EXTEND_PROMPT.format(have=have, required=required, current=current,
                                   material=str(material or "")[:DEEP_SOURCE_CHARS])
     common.log_run(queue, "writer", "extend_try",
