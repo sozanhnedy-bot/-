@@ -85,7 +85,7 @@ jobs:
       # بيطلع ٢٥٣ كلمة مقابل أرضية ٣٣٠. الـmax_tokens مش السبب (٢٠٠٠ توكن = أضعاف
       # الطلب)، فالمشكلة التزام الموديل. القائمة الكاملة للموديلات المتاحة على
       # المفتاح في data/ai-models.json (workflow list-ai-models).
-      AI_MODEL: gemini-3.5-flash
+      AI_MODEL: gemini-3.5-flash-lite
       GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-image' }}
       BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
       BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
