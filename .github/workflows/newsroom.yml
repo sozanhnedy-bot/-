@@ -77,9 +77,13 @@ jobs:
       AI_API_KEY: ${{ secrets.AI_API_KEY }}
       AI_BASE_URL: ${{ vars.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/' }}
       # النموذج مثبّت هنا عن قصد: متغيّر المستودع AI_MODEL كان على gemini-2.5-flash
-      # وجوجل ردّ إنه لم يبق متاحًا للحسابات الجديدة، فبقية سير العمل في المستودع
-      # بتستخدم gemini-3.5-flash-lite. غيّر السطر ده لو حبيت نموذجًا آخر.
-      AI_MODEL: gemini-3.5-flash-lite
+      # وجوجل ردّ إنه لم يبق متاحًا للحسابات الجديدة.
+      # قرار ٢ يناير ٢٠٢٧: الكاتب على gemini-3.5-flash مش flash-lite. الـlite كان
+      # بيدي ~٨٥ كلمة في القسم مهما كان الطلب (٢٠٠ كلمة، ٣-٤ فقرات)، والمقال كله
+      # بيطلع ٢٥٣ كلمة مقابل أرضية ٣٣٠. الـmax_tokens مش السبب (٢٠٠٠ توكن = أضعاف
+      # الطلب)، فالمشكلة التزام الموديل. القائمة الكاملة للموديلات المتاحة على
+      # المفتاح في data/ai-models.json (workflow list-ai-models).
+      AI_MODEL: gemini-3.5-flash
       GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL || 'gemini-3.1-flash-image' }}
       BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
       BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
