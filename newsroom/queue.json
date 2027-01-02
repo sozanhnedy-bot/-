@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:03:31Z",
+  "updated_at": "2027-01-02T01:05:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24542,135 +24542,57 @@
       "rejection": null,
       "handoff_at": "2027-01-02T01:03:02Z",
       "claim": null
+    },
+    {
+      "age_hours": 0.07,
+      "agent_first": true,
+      "article": null,
+      "attempts": {},
+      "category": "عام",
+      "created_at": "2027-01-02T01:05:06Z",
+      "events": [
+        {
+          "at": "2027-01-02T01:05:06Z",
+          "reason_ar": "الرادار طلب الخبر «الأردن يتعامل مع صواريخ اخترقت مجاله الجوي» من 2 مصادر (مسار الخلاصات).",
+          "robot": "radar",
+          "state": "queued"
+        }
+      ],
+      "image": null,
+      "last_error_ar": null,
+      "next_attempt_at": "2027-01-02T01:50:06Z",
+      "publication": null,
+      "request_id": "NR-20270102-0002",
+      "stage": "writer",
+      "state": "queued",
+      "topic": {
+        "category": "arab",
+        "cluster_size": 2,
+        "picked_at": "2027-01-02T01:05:06Z",
+        "primary_source": "الشرق الأوسط",
+        "primary_url": "https://aawsat.com/node/5359362",
+        "published_at": "2027-01-02T01:00:40Z",
+        "source_mode": "feed",
+        "sources": [
+          {
+            "name": "الشرق الأوسط",
+            "published_at": "2027-01-02T01:00:40Z",
+            "summary": "قال وزير الاتصال الحكومي، الناطق الرسمي باسم الحكومة الأردنية، محمد المومني، السبت، إنه يجري التعامل مع صواريخ اخترقت أجواء الأردن.",
+            "url": "https://aawsat.com/node/5359362"
+          },
+          {
+            "name": "RT عربية",
+            "published_at": "2027-01-02T00:42:56Z",
+            "summary": "أعلن وزير الاتصال الحكومي الأردني، الناطق باسم الحكومة محمد المومني، أن الجهات المختصة تتعامل مع صواريخ اخترقت المجال الجوي للمملكة، مؤكدا أن الأردن لن يسمح لأي طرف بانتهاك أجوائه.",
+            "url": "https://rtarabic.com/middle_east/1870196-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-%D9%86%D8%AA%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B9-%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D8%AE%D8%AA%D8%B1%D9%82%D8%AA-%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%AC%D9%88%D9%8A-%D9%84%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9-%D9%88%D9%84%D9%86-%D9%86%D8%B3%D9%85%D8%AD-%D9%84%D8%A3%D9%8A-%D8%B7%D8%B1%D9%81-%D8%A8%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D8%A3%D8%AC%D9%88%D8%A7%D8%A6%D9%86%D8%A7/"
+          }
+        ],
+        "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي"
+      },
+      "updated_at": "2027-01-02T01:05:06Z"
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:45:06Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270101-0048: الرادار طلب الخبر «انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270101-0048"
-    },
-    {
-      "at": "2027-01-01T22:45:10Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270101-0043 (المرحلة publisher).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:45:12Z",
-      "robot": "publisher",
-      "status": "step_failed",
-      "reason_ar": "publisher خلّص على NR-20270101-0043 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0043"
-    },
-    {
-      "at": "2027-01-01T22:45:15Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0044 (المرحلة writer).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:23Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (25 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:23Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:33Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270101-0044 في 16 ثانية (كود 0).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:36Z",
-      "robot": "illustrator",
-      "status": "step_start",
-      "reason_ar": "illustrator بدأ على NR-20270101-0044 (المرحلة illustrator).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:40Z",
-      "robot": "illustrator",
-      "status": "step_end",
-      "reason_ar": "illustrator خلّص على NR-20270101-0044 في 1 ثانية (كود 0).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:43Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270101-0044 (المرحلة editor).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:46Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "20 كلمة مش في القاموس ولا في المصادر (مسموحة): دولتي، نفذتها، تحركاتها، الاستخباراتي، توريد، وماناغوا",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:46Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270101-0044 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270101-0044"
-    },
-    {
-      "at": "2027-01-01T22:45:49Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0045 (المرحلة writer).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:45:55Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (16 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:45:55Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:46:01Z",
-      "robot": "writer",
-      "status": "similarity_repair",
-      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — الشرق الأوسط 31%",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:46:03Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270101-0045 في 12 ثانية (كود 1).",
-      "request_id": "NR-20270101-0045"
-    },
-    {
-      "at": "2027-01-01T22:46:06Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270101-0046 (المرحلة writer).",
-      "request_id": "NR-20270101-0046"
-    },
     {
       "at": "2027-01-01T22:46:12Z",
       "robot": "writer",
@@ -25869,6 +25791,115 @@
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
       "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:04:55Z",
+      "robot": "radar",
+      "status": "step_start",
+      "reason_ar": "الطابور فيه 3 بنود صالحة — الرادار بيضيف بند (1)."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «سعر الدولار» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «الجزيرة نت» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «zara» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «flightradar24» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «iran» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: راؤول كاسترو"
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_subject",
+      "reason_ar": "ترند «ايران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «samsung galaxy s27 ultra» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «leeds united f.c. vs everton f.c. standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «iulia vantur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «ربع النهائي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "not_news",
+      "reason_ar": "ترند «قواعد تكريم الشهداء والمصابين ام القرى» ترفيهي أو تهاني — اتخطى قبل المصادر."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «آبي أحمد علي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "skipped_not_news",
+      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: الحسين عموتة"
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "no_event",
+      "reason_ar": "ترند «ليدز ضد إيفرتون» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+    },
+    {
+      "at": "2027-01-02T01:05:05Z",
+      "robot": "radar",
+      "status": "empty",
+      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
+    },
+    {
+      "at": "2027-01-02T01:05:06Z",
+      "robot": "radar",
+      "status": "queued",
+      "reason_ar": "طلب جديد NR-20270102-0002: الرادار طلب الخبر «الأردن يتعامل مع صواريخ اخترقت مجاله الجوي» من 2 مصادر (مسار الخلاصات).",
+      "request_id": "NR-20270102-0002"
     }
   ]
 }
