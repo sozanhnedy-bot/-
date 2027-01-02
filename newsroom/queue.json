@@ -27293,12 +27293,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T04:00:15Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2027-01-02T04:01:33Z",
       "robot": "radar",
       "status": "step_start",
@@ -28570,6 +28564,12 @@
       "robot": "coordinator",
       "status": "failed",
       "reason_ar": "جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-02T06:41:59Z → 2027-01-02T06:42:18Z) والدمج فشل بعد 5 محاولات: الدفع اتلغى بدل ما يمسح تعديل حد. أعد قراءة الطابور وكرر الخطوة."
+    },
+    {
+      "at": "2027-01-02T06:43:40Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [main 712ea7d] newsroom: بدء writer على NR-20270102-0015 · 1 file changed, 20 insertions(+), 13 deletions(-) · To https://github.com/sozanhnedy-bot/- · a599a78..712ea7d  HEAD -> main · [git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0015 · [coordinator] writer → NR-20270102-0015"
     }
   ]
 }
