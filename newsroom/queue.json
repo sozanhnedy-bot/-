@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:37:59Z",
+  "updated_at": "2027-01-02T01:38:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24721,12 +24721,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-01T22:59:58Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: [chain] illustrator → writer (newsroom-writer.yml): تم · [main 1a4e743] newsroom: illustrator خلّص NR-20270101-0045 · 2 files changed, 22 insertions(+), 15 deletions(-) · delete mode 100644 assets/news-images/NR-20270101-0043.png · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
-    },
-    {
       "at": "2027-01-01T23:06:06Z",
       "robot": "coordinator",
       "status": "not_important",
@@ -26009,6 +26003,13 @@
       "robot": "publisher",
       "status": "done",
       "reason_ar": "نشر NR-20270102-0001 على البلوجر.",
+      "request_id": "NR-20270102-0001"
+    },
+    {
+      "at": "2027-01-02T01:38:03Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0001 في 6 ثانية (كود 0).",
       "request_id": "NR-20270102-0001"
     }
   ]
