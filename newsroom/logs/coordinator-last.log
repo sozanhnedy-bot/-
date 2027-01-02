@@ -1,11 +1,49 @@
-[main c2520bd] newsroom: بدء writer على NR-20270102-0043
- 1 file changed, 17 insertions(+), 11 deletions(-)
+[main a53611d] newsroom: بدء illustrator على NR-20270102-0043
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+Unstaged changes after reset:
+D	assets/news-images/commons-nr-20270102-0043.jpg
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/writer.py
+D	tests/test_banned_sources.py
+[main bd3ab8b] newsroom: بدء illustrator على NR-20270102-0043
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+To https://github.com/sozanhnedy-bot/-
+   4375f6e..bd3ab8b  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: بدء illustrator على NR-20270102-0043
+[coordinator] illustrator → NR-20270102-0043
+[illustrator] بنجرّب تصنيف كومنز: Category:Ben Gurion International Airport
+[illustrator] صورة كومنز مقبولة: File:152205 ben gurion airport - ben gurion airport PikiWiki Israel.jp (سنة 2026)
+[illustrator] الغلاف من التصنيف: Category:Ben Gurion International Airport
+wrote /tmp/tmpi2ngcwmv/out.jpg (1200x675)
+[main 8dab70d] newsroom: رسم صورة NR-20270102-0043
+ 2 files changed, 28 insertions(+), 16 deletions(-)
+Unstaged changes after reset:
+M	assets/news-images/commons-nr-20270102-0043.jpg
+M	newsroom/logs/coordinator-last.log
+M	newsroom/queue.json
+M	newsroom/writer.py
+D	tests/test_banned_sources.py
+[main 133b138] newsroom: رسم صورة NR-20270102-0043
+ 2 files changed, 22 insertions(+), 10 deletions(-)
+[git] pushed after merge (attempt 1): newsroom: رسم صورة NR-20270102-0043
+{"request_id": "NR-20270102-0043", "image": "assets/news-images/commons-nr-20270102-0043.jpg", "bytes": 141724}
+[chain] illustrator → writer (newsroom-writer.yml): تم
+To https://github.com/sozanhnedy-bot/-
+   8baf365..133b138  HEAD -> main
+[main ca5e971] newsroom: illustrator خلّص NR-20270102-0043
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 Unstaged changes after reset:
 M	newsroom/logs/coordinator-last.log
 M	newsroom/queue.json
-[main 76b76ec] newsroom: بدء writer على NR-20270102-0043
- 1 file changed, 110 insertions(+), 96 deletions(-)
+M	newsroom/writer.py
+D	tests/test_banned_sources.py
+[main aef6b55] newsroom: illustrator خلّص NR-20270102-0043
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 To https://github.com/sozanhnedy-bot/-
-   155192d..76b76ec  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: بدء writer على NR-20270102-0043
-[coordinator] writer → NR-20270102-0043
+   133b138..aef6b55  HEAD -> main
+[git] pushed after merge (attempt 1): newsroom: illustrator خلّص NR-20270102-0043
+[main 5b56e30] newsroom: تحديث الطابور بعد الجولة
+ 2 files changed, 13 insertions(+), 7 deletions(-)
+From https://github.com/sozanhnedy-bot/-
+ * branch            main       -> FETCH_HEAD
