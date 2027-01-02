@@ -1767,7 +1767,7 @@ USAGE_LIMIT = 400
 # أول عند الـ429 بس. قلبها النهاردة (flash أساسي) حرّق حصة اليوم كله في ساعة.
 MODEL_FALLBACKS = [name.strip() for name in
                    (os.environ.get("AI_MODEL_FALLBACKS")
-                    or "gemini-3.5-flash,gemini-3.1-flash-lite").split(",")
+                    or "gemini-3.5-flash,gemini-3.1-pro-preview").split(",")
                    if name.strip()]
 # الموديل اللي نجح بعد 429 بيتحفظ لكل موديل أصلي، فالنداءات الجاية تروح عليه مباشرة.
 _MODEL_PREFERENCE: dict[str, str] = {}
@@ -1779,13 +1779,28 @@ _MODEL_PREFERENCE: dict[str, str] = {}
 DAILY_CALL_BUDGET = int(os.environ.get("AI_DAILY_CALL_BUDGET") or 180)
 
 
+# حصة جوجل بتتجدد منتصف الليل بتوقيت المحيط الهادي، مش UTC ولا القاهرة. اليوم
+# المحاسبي = (UTC − ٨ ساعات). لو حسبناه بتوقيت القاهرة هنصرف ١٠ ساعات في اليوم الغلط.
+QUOTA_DAY_OFFSET_HOURS = -8
+
+
+def quota_day(moment=None) -> str:
+    """اليوم المحاسبي للحصة (منتصف ليل المحيط الهادي) كـYYYY-MM-DD."""
+    base = moment or now_utc()
+    return (base + timedelta(hours=QUOTA_DAY_OFFSET_HOURS)).date().isoformat()
+
+
 def calls_today(queue: dict | None) -> int:
-    """عدد نداءات الموديل المسجّلة النهاردة (UTC)."""
+    """عدد نداءات الموديل في يوم الحصة الحالي (نافذة المحيط الهادي)."""
     if not queue:
         return 0
-    day = now_utc().date().isoformat()
-    return sum(1 for row in (queue.get("usage") or [])
-               if str(row.get("at") or "").startswith(day))
+    day = quota_day()
+    total = 0
+    for row in (queue.get("usage") or []):
+        stamp = parse_ts(row.get("at"))
+        if stamp is not None and quota_day(stamp) == day:
+            total += 1
+    return total
 
 
 def budget_left(queue: dict | None) -> bool:
@@ -1854,8 +1869,10 @@ def ai_text(client, model: str, system: str, prompt: str, *, temperature: float 
                     print(f"[common] {model} ردّ 429 — بنجرب {fallback} بدل ما نبلوك البند",
                           flush=True)
                     if queue is not None:
+                        expensive = " — الغرفة بقت على موديل غالي" if "pro" in fallback else ""
                         log_run(queue, "ai", "model_fallback",
-                                f"{model} خلصت حصته (429) — جرّبنا {fallback} على نفس النداء.",
+                                f"{model} خلصت حصته (429) — جرّبنا {fallback} على نفس النداء"
+                                + expensive + ".",
                                 request_id)
                     tried.add(fallback)
                     model = fallback
