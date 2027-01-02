@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:00:35Z",
+  "generated_at": "2027-01-02T00:12:37Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270101-0044 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (30 دقيقة) · NR-20270101-0045 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — مستني الفاصل بين البوستات (30 دقيقة) · جولة فاشلة 2027-01-01T22:59:55Z: جولة غرفة الأخبار وقعت باستثناء غير متوقع: Fatal: الطابور على origin/main اتغيّر بعد ما بدأت (2027-01-01T22:49:21Z → 202",
   "last_publication": {
@@ -94,7 +94,7 @@
     }
   ],
   "counts": {
-    "queued": 1,
+    "queued": 2,
     "running": 0,
     "blocked": 4,
     "done": 67,
@@ -103,24 +103,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0006",
-      "state": "done",
-      "stage": "done",
-      "title": "اتحاد الكرة يقلص عقوبة معتمد جمال لمباراة واحدة وغرامة مالية",
-      "trend": {
-        "title": "معتمد جمال",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "200+",
-        "appeared_at": "2026-12-29T17:00:00Z"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_344.html",
-      "image_ours": true,
-      "image_gate_ok": true,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261229-0007",
       "state": "done",
@@ -1583,6 +1565,17 @@
         "title": "انفصال ملك زاهر وشريف الليثي",
         "traffic": "2000+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0001",
+      "state": "queued",
+      "stage": "writer",
+      "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
