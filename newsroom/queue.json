@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T05:33:10Z",
+  "updated_at": "2027-01-02T05:50:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23765,6 +23765,12 @@
           "robot": "publisher",
           "state": "done",
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html"
+        },
+        {
+          "at": "2027-01-02T05:50:34Z",
+          "robot": "cover-backfill",
+          "state": "cover_backfill_done",
+          "reason_ar": "غلاف البوست 6243519452482078872 اتحط بعد النشر."
         }
       ],
       "fact_sheet": {
@@ -23925,7 +23931,7 @@
         ],
         "title": "أميركا: إصابة 8 أشخاص في انفجار شاحنة صغيرة بأحد شوارع نيويورك"
       },
-      "updated_at": "2027-01-02T01:02:12Z",
+      "updated_at": "2027-01-02T05:50:34Z",
       "blog_check": {
         "checked_at": "2027-01-02T01:02:12Z",
         "ok": true,
@@ -23935,11 +23941,13 @@
         "matched_url": null
       },
       "cover_backfill": {
-        "status": "pending",
+        "status": "done",
         "post_id": "6243519452482078872",
         "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_412.html",
         "queued_at": "2027-01-02T01:02:12Z",
-        "attempts": 0
+        "attempts": 0,
+        "done_at": "2027-01-02T05:50:34Z",
+        "covered": true
       }
     },
     {
@@ -24666,6 +24674,12 @@
           "robot": "publisher",
           "state": "done",
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html"
+        },
+        {
+          "at": "2027-01-02T05:50:34Z",
+          "robot": "cover-backfill",
+          "state": "cover_backfill_done",
+          "reason_ar": "غلاف البوست 2096121176864128416 اتحط بعد النشر."
         }
       ],
       "image": {
@@ -24717,7 +24731,7 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:37:59Z",
+      "updated_at": "2027-01-02T05:50:34Z",
       "started_at": "2027-01-02T01:37:57Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
@@ -24783,11 +24797,13 @@
         "matched_url": null
       },
       "cover_backfill": {
-        "status": "pending",
+        "status": "done",
         "post_id": "2096121176864128416",
         "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_833.html",
         "queued_at": "2027-01-02T01:37:59Z",
-        "attempts": 0
+        "attempts": 0,
+        "done_at": "2027-01-02T05:50:34Z",
+        "covered": true
       }
     },
     {
@@ -25345,6 +25361,12 @@
           "robot": "publisher",
           "state": "done",
           "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html"
+        },
+        {
+          "at": "2027-01-02T05:50:34Z",
+          "robot": "cover-backfill",
+          "state": "cover_backfill_done",
+          "reason_ar": "غلاف البوست 928266894844894871 اتحط بعد النشر."
         }
       ],
       "image": {
@@ -25402,7 +25424,7 @@
         ],
         "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\""
       },
-      "updated_at": "2027-01-02T02:28:54Z",
+      "updated_at": "2027-01-02T05:50:34Z",
       "started_at": "2027-01-02T02:28:53Z",
       "fact_sheet": {
         "block_hash": "09c5abe5d2637583",
@@ -25484,11 +25506,13 @@
         "matched_url": null
       },
       "cover_backfill": {
-        "status": "pending",
+        "status": "done",
         "post_id": "928266894844894871",
         "post_url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_688.html",
         "queued_at": "2027-01-02T02:28:10Z",
-        "attempts": 0
+        "attempts": 0,
+        "done_at": "2027-01-02T05:50:34Z",
+        "covered": true
       }
     },
     {
