@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:25:42Z",
+  "updated_at": "2027-01-02T10:25:46Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29736,12 +29736,6 @@
       "at": "2027-01-02T09:16:01Z",
       "robot": "radar",
       "status": "no_event",
-      "reason_ar": "ترند «pakistan cricket saim ayub» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T09:16:01Z",
-      "robot": "radar",
-      "status": "no_event",
       "reason_ar": "ترند «travel warning» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
     {
@@ -31096,6 +31090,12 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0029 في 12 ثانية (كود 0).",
       "request_id": "NR-20270102-0029"
+    },
+    {
+      "at": "2027-01-02T10:25:46Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
