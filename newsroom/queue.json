@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:50:14Z",
+  "updated_at": "2027-01-02T11:53:52Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30186,7 +30186,7 @@
     {
       "request_id": "NR-20270102-0037",
       "created_at": "2027-01-02T11:01:52Z",
-      "updated_at": "2027-01-02T11:50:14Z",
+      "updated_at": "2027-01-02T11:50:35Z",
       "state": "blocked",
       "stage": "writer",
       "attempts": {},
@@ -30249,10 +30249,16 @@
           "reason_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this (حصة الموديل: إعادة بعد 60 دقيقة من غير احتساب محاولة)",
           "robot": "writer",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T11:50:35Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T11:49:33Z"
+      "started_at": "2027-01-02T11:50:35Z"
     },
     {
       "request_id": "NR-20270102-0038",
@@ -30358,27 +30364,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:03:42Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T10:03:50Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T10:03:52Z",
-      "robot": "writer",
-      "status": "thin_paragraphs",
-      "reason_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 6 (كلام عام وترقب سياسي وتعهدات دون تفاصيل جديدة أو أرقام إضافية.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر.",
-      "request_id": "NR-20270102-0020"
-    },
     {
       "at": "2027-01-02T10:03:52Z",
       "robot": "writer",
@@ -31698,6 +31683,27 @@
       "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0037 في 41 ثانية (كود 1).",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:53:52Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:53:52Z",
+      "robot": "writer",
+      "status": "extend_try",
+      "reason_ar": "محاولة تمديد واحدة: 474 كلمة والمطلوب 330.",
+      "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T11:53:52Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 474 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
       "request_id": "NR-20270102-0037"
     }
   ]
