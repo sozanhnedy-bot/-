@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:03:41Z",
+  "generated_at": "2027-01-02T02:05:56Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -68,7 +68,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 0,
     "blocked": 1,
     "done": 71,
@@ -77,24 +77,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0011",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "مريم الخشت",
-      "trend": {
-        "title": "مريم الخشت",
-        "rank": 1,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "100+",
-        "appeared_at": "2026-12-29T21:40:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار (٣٠ ديسمبر): ترند مشاهير ومصادره الثلاثة نسخ من خبر وكالة واحد — إعادة الزاوية مش هتضيف معلومة، والخبر مش مستاهل مقال. اترمى بدل ما ينشر خبر رقيق."
-    },
     {
       "request_id": "NR-20261230-0001",
       "state": "dropped_insufficient_sources",
@@ -1521,6 +1503,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0006",
+      "state": "queued",
+      "stage": "writer",
+      "title": "وكالة إيرانية: سماع دوي انفجارات في مدينة مشهد.. والسبب \"غير معروف\"",
       "trend": null,
       "url": null,
       "image_ours": false,
