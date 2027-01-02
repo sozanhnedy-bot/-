@@ -1016,6 +1016,11 @@ STEP_TIMEOUT_SECONDS = int(os.environ.get("NEWSROOM_STEP_TIMEOUT_SECONDS") or 30
 # العادية — من غير ما المهلة الصارمة تتوسّع على الكاتب والمحرر.
 PUBLISHER_STEP_TIMEOUT_SECONDS = int(
     os.environ.get("NEWSROOM_PUBLISHER_STEP_TIMEOUT_SECONDS") or 600)
+# الكاتب أوسع من المحرر (قرار ٢ يناير ٢٠٢٧): نداء التمديد قعد ٣٠٠ ثانية واتقفل مرتين
+# على NR-20270102-0030 (كود ١٢٤)، والبنود بتتحرق في الانتظار مش في الرفض. المهل
+# الأوسع للكاتب بس — المحرر والناشر زي ما هما.
+WRITER_STEP_TIMEOUT_SECONDS = int(
+    os.environ.get("NEWSROOM_WRITER_STEP_TIMEOUT_SECONDS") or 450)
 
 
 def robot_timeout_seconds(request_id: str | None = None) -> int:
@@ -1111,6 +1116,8 @@ def run_robot(robot: str, request_id: str | None = None) -> int:
     limit = robot_timeout_seconds(request_id)
     if (robot or "").strip() == "publisher":
         limit = PUBLISHER_STEP_TIMEOUT_SECONDS
+    elif (robot or "").strip() == "writer":
+        limit = WRITER_STEP_TIMEOUT_SECONDS
     try:
         completed = subprocess.run(command, cwd=str(ROOT), env=env,
                                    timeout=limit,
