@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:00:46Z",
+  "updated_at": "2027-01-02T11:00:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29976,13 +29976,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:38:14Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
-      "request_id": "NR-20270102-0025"
-    },
-    {
       "at": "2027-01-02T09:38:20Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -31341,6 +31334,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 347)",
+      "request_id": "NR-20270102-0031"
+    },
+    {
+      "at": "2027-01-02T11:00:48Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0031 في 6 ثانية (كود 0).",
       "request_id": "NR-20270102-0031"
     }
   ]
