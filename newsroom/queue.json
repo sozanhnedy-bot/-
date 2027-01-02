@@ -32142,13 +32142,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T12:45:41Z",
-      "robot": "writer",
-      "status": "thin_sources",
-      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 349)، www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
-      "request_id": "NR-20270102-0036"
-    },
-    {
       "at": "2027-01-02T12:45:46Z",
       "robot": "writer",
       "status": "fact_sheet",
@@ -33465,6 +33458,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:41:39Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
