@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:39:02Z",
+  "updated_at": "2027-01-02T08:39:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27902,6 +27902,12 @@
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "illustrator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T08:39:04Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -27910,7 +27916,7 @@
       "publication": null,
       "request_id": "NR-20270102-0021",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27941,9 +27947,9 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:37:44Z",
+      "updated_at": "2027-01-02T08:39:04Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T08:37:44Z",
+      "started_at": "2027-01-02T08:39:04Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -28207,12 +28213,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: محمود الجزار"
-    },
     {
       "at": "2027-01-02T06:50:27Z",
       "robot": "radar",
@@ -29462,6 +29462,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0022 في 19 ثانية (كود 0).",
       "request_id": "NR-20270102-0022"
+    },
+    {
+      "at": "2027-01-02T08:39:04Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0021 (المرحلة illustrator).",
+      "request_id": "NR-20270102-0021"
     }
   ]
 }
