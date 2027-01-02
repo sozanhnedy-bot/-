@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:01:45Z",
+  "updated_at": "2027-01-02T13:02:11Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 12,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 42,
+      "www.alquds.co.uk": 43,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -31024,14 +31024,14 @@
     {
       "request_id": "NR-20270102-0038",
       "created_at": "2027-01-02T11:21:58Z",
-      "updated_at": "2027-01-02T13:01:32Z",
-      "state": "running",
-      "stage": "writer",
+      "updated_at": "2027-01-02T13:02:11Z",
+      "state": "closed_quality_gate",
+      "stage": "done",
       "attempts": {
-        "writer": 3
+        "writer": 4
       },
-      "next_attempt_at": "2027-01-02T12:50:34Z",
-      "last_error_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار تصريح ترامب والنسب المئوية)، «الحقائق» و«اللي بعده» (تكرار نفس الاقتباس المباشر لترامب)، «الخلفية» و«اللي بعده» (تكرار تصريحات ترامب ونسب القتل) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "next_attempt_at": null,
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار جمل واقتباسات وأرقام متطابقة.) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
       "topic": {
         "title": "وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي",
         "primary_url": "https://www.skynewsarabia.com/world/1915256-%D9%88%D8%B3%D8%A7%D8%A6%D9%84-%D8%A5%D8%B9%D9%84%D8%A7%D9%85-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D9%85%D9%82%D8%AA%D9%84-%D9%85%D8%AC%D8%AA%D8%A8%D9%89-%D8%AE%D8%A7%D9%85%D9%86%D8%A6%D9%8A",
@@ -31064,55 +31064,61 @@
       "events": [
         {
           "at": "2027-01-02T11:21:58Z",
+          "reason_ar": "الرادار طلب الخبر «وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي» من 2 مصادر (مسار الخلاصات).",
           "robot": "radar",
-          "state": "queued",
-          "reason_ar": "الرادار طلب الخبر «وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي» من 2 مصادر (مسار الخلاصات)."
+          "state": "queued"
         },
         {
           "at": "2027-01-02T12:06:58Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T12:07:13Z",
+          "reason_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئي.)، فقرة 8 (كلام عام وتلخيص للسياق العام دون إضافة تفاصيل جديدة لم تذكر في الفقرات السابقة.)، فقرة 9 (تكرار للمعلومات المتعلقة بالترقب والمدة الزمنية التي ذكرت سابقاً في الفقرة السادسة.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر. (إعادة بعد 30 دقيقة)",
           "robot": "writer",
-          "state": "blocked",
-          "reason_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئي.)، فقرة 8 (كلام عام وتلخيص للسياق العام دون إضافة تفاصيل جديدة لم تذكر في الفقرات السابقة.)، فقرة 9 (تكرار للمعلومات المتعلقة بالترقب والمدة الزمنية التي ذكرت سابقاً في الفقرة السادسة.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر. (إعادة بعد 30 دقيقة)"
+          "state": "blocked"
         },
         {
           "at": "2027-01-02T12:39:59Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T12:40:29Z",
+          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T12:47:12Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T12:48:34Z",
+          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار تصريح ترامب والنسب المئوية)، «الحقائق» و«اللي بعده» (تكرار نفس الاقتباس المباشر لترامب)، «الخلفية» و«اللي بعده» (تكرار تصريحات ترامب ونسب القتل) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 3: إعادة بعد 120 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«الخلفية» (تكرار تصريح ترامب والنسب المئوية)، «الحقائق» و«اللي بعده» (تكرار نفس الاقتباس المباشر لترامب)، «الخلفية» و«اللي بعده» (تكرار تصريحات ترامب ونسب القتل) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة. (محاولة 3: إعادة بعد 120 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T13:01:32Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T13:02:11Z",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «repetition»: أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار جمل واقتباسات وأرقام متطابقة.) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T13:01:32Z",
+      "started_at": "2027-01-02T13:01:35Z",
       "fact_sheet": {
         "block_hash": "17318575a3092194",
         "sheet": {
@@ -31166,7 +31172,7 @@
       "gates": {
         "density": 1,
         "other": 1,
-        "repetition": 1
+        "repetition": 2
       },
       "rejection": {
         "robot": "writer",
@@ -31526,6 +31532,33 @@
     }
   ],
   "log": [
+    {
+      "at": "2027-01-02T11:46:57Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T11:49:21Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0028 (المرحلة publisher).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T11:49:24Z",
+      "robot": "publisher",
+      "status": "single_source_publish",
+      "reason_ar": "نشر بمصدر واحد: سكاي نيوز عربية (351 كلمة محفوظة) واسمه مذكور في المتن — استثناء مسجّل (قرار ٢ يناير).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T11:49:24Z",
+      "robot": "publisher",
+      "status": "sourcing_policy",
+      "reason_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (رويترز/أسوشيتد برس/فرانس برس/بي بي سي/سي إن إن/نيويورك تايمز/الجارديان/فايننشال تايمز/فرانس ٢٤/دويتشه فيله). المصادر: سكاي نيوز عربية، عربي21 (مش في قايمة المسموح)",
+      "request_id": "NR-20270102-0028"
+    },
     {
       "at": "2027-01-02T11:49:28Z",
       "robot": "publisher",
@@ -32773,77 +32806,60 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «دبي يونايتد ضد العين» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:01:32Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0038 (المرحلة writer).",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «വിമാനത്താവളം» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 0)."
+      "at": "2027-01-02T13:01:38Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 369)",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «iulia vântur salman khan» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:01:39Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «rayo vs atlético» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:01:39Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «رايو فاليكانو ضد أتلتيكو مدريد» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:02:06Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الخلفية",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «brighton vs man utd» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
+      "at": "2027-01-02T13:02:09Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «مالية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
+      "at": "2027-01-02T13:02:11Z",
+      "robot": "writer",
+      "status": "repeated_sections",
+      "reason_ar": "أقسام بتقول نفس الحكاية مرتين: «الحقائق» و«اللي بعده» (تكرار جمل واقتباسات وأرقام متطابقة.) — البند رجع للكاتب يكتب كل قسم بمعلومة جديدة مش بإعادة صياغة.",
+      "request_id": "NR-20270102-0038"
     },
     {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: حسين لبيب"
-    },
-    {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «sydney thunder vs perth scorchers standings» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «احمد وحيدي» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «الخطوط الجوية القطرية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T13:01:45Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0043: الرادار طلب خبرًا من ترند «مطار بن غوريون» (ترتيب 5 في google_trends_sa، ظهر 2027-01-02T12:30:00Z) من 2 مصادر.",
-      "request_id": "NR-20270102-0043"
+      "at": "2027-01-02T13:02:11Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0038 في 37 ثانية (كود 1).",
+      "request_id": "NR-20270102-0038"
     }
   ],
   "usage": [
@@ -33506,6 +33522,56 @@
       "json_mode": true,
       "label": "إعادة الكتابة",
       "request_id": "NR-20270102-0037"
+    },
+    {
+      "at": "2027-01-02T13:02:03Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2818,
+      "completion_tokens": 1084,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T13:02:04Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2946,
+      "completion_tokens": 60,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T13:02:06Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2952,
+      "completion_tokens": 687,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T13:02:09Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2519,
+      "completion_tokens": 89,
+      "json_mode": true,
+      "label": "العنوان",
+      "request_id": "NR-20270102-0038"
+    },
+    {
+      "at": "2027-01-02T13:02:11Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1182,
+      "completion_tokens": 56,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0038"
     }
   ]
 }
