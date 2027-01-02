@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T11:38:20Z",
+  "generated_at": "2027-01-02T11:42:41Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقف · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0028 blocked: مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقفت بعد 5 محاولات فاشل · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 2 مرة بعد المحرر/الرسّام — مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقف · NR-20270102-0028 blocked: مصادر رقيقة: 1 مصدر بنص معتبر (الحد 2 مصادر، كل واحد 60 كلمة على الأقل)، والنشر مستني مراجعة. — توقفت بعد 5 محاولات فاشل · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0036 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T05:57:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
@@ -212,7 +212,7 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 6,
+  "stuck_count": 7,
   "looping": [
     {
       "request_id": "NR-20270102-0012",
@@ -226,9 +226,9 @@
     }
   ],
   "counts": {
-    "queued": 4,
+    "queued": 3,
     "running": 0,
-    "blocked": 6,
+    "blocked": 7,
     "done": 74,
     "failed": 1,
     "dropped_insufficient_sources": 61,
@@ -1454,14 +1454,14 @@
     },
     {
       "request_id": "NR-20270102-0036",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "توقعات بارتفاع أسعار النفط إلى 100 دولار بعد استئناف الحرب",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 313 كلمة وأقل من الحد 330، فرجع للكاتب."
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     },
     {
       "request_id": "NR-20270102-0037",
