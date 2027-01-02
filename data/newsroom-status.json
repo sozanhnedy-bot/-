@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T13:02:14Z",
+  "generated_at": "2027-01-02T13:04:54Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T14:22:20+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 4,
+    "queued": 5,
     "running": 1,
     "blocked": 4,
     "done": 75,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0020",
-      "state": "done",
-      "stage": "done",
-      "title": "رحيل نبيل عماد «دونغا» عن نادي النجمة السعودي بالتراضي",
-      "trend": {
-        "appeared_at": "2026-12-31T18:00:00Z",
-        "geo": "SA",
-        "rank": 7,
-        "source": "google_trends_sa",
-        "title": "نادي النجمة",
-        "traffic": "100+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/blog-post_70.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": null
-    },
     {
       "request_id": "NR-20261231-0021",
       "state": "dropped_insufficient_sources",
@@ -1318,7 +1300,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
     },
     {
       "request_id": "NR-20270102-0031",
@@ -1472,6 +1454,17 @@
         "title": "مطار بن غوريون",
         "traffic": "2000+"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0044",
+      "state": "queued",
+      "stage": "writer",
+      "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
