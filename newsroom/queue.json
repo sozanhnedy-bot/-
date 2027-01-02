@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:05:34Z",
+  "updated_at": "2027-01-02T10:05:36Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28966,6 +28966,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 267 كلمة وأقل من الحد 330، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T10:05:36Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -28974,7 +28980,7 @@
       "publication": null,
       "request_id": "NR-20270102-0026",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -28999,8 +29005,8 @@
         ],
         "title": "قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة"
       },
-      "updated_at": "2027-01-02T10:05:06Z",
-      "started_at": "2027-01-02T10:04:14Z",
+      "updated_at": "2027-01-02T10:05:36Z",
+      "started_at": "2027-01-02T10:05:36Z",
       "fact_sheet": {
         "block_hash": "f8d4e34bc813d057",
         "sheet": {
@@ -29274,12 +29280,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T08:37:18Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
     {
       "at": "2027-01-02T08:37:21Z",
       "robot": "coordinator",
@@ -30620,6 +30620,13 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0020 في 23 ثانية (كود 1).",
       "request_id": "NR-20270102-0020"
+    },
+    {
+      "at": "2027-01-02T10:05:36Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0026 (المرحلة writer).",
+      "request_id": "NR-20270102-0026"
     }
   ]
 }
