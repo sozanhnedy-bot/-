@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:08:05Z",
+  "updated_at": "2027-01-02T14:08:07Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32797,13 +32797,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:06:08Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0040 (المرحلة writer).",
-      "request_id": "NR-20270102-0040"
-    },
-    {
       "at": "2027-01-02T13:06:16Z",
       "robot": "writer",
       "status": "thin_sources",
@@ -34119,6 +34112,13 @@
       "robot": "editor",
       "status": "spelling_unknown",
       "reason_ar": "7 كلمة مش في القاموس ولا في المصادر (مسموحة): إيفاد، للقيادات، مقدرا، تواجد، بتمتع، ومتابعته",
+      "request_id": "NR-20270102-0044"
+    },
+    {
+      "at": "2027-01-02T14:08:07Z",
+      "robot": "editor",
+      "status": "step_end",
+      "reason_ar": "editor خلّص على NR-20270102-0044 في 2 ثانية (كود 0).",
       "request_id": "NR-20270102-0044"
     }
   ],
