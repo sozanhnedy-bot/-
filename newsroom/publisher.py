@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from . import common, source_policy
+from . import common, radar, source_policy
 
 # فحص التكرار قبل النشر: المدونة الحية نفسها هي المرجع، مش الطابور.
 BLOG_FEED = "https://ain-alkhabar-news.blogspot.com/feeds/posts/default?alt=json&max-results=25"
@@ -958,6 +958,14 @@ def handler(queue: dict, item: dict | None) -> None:
     if not article.get("title"):
         raise common.Rejection("الناشر وصله طلب بدون مقال، فرجع للمحرر.",
                                target_stage=common.STAGE_EDITOR)
+    bare_title = radar.not_a_headline(str(article.get("title") or ""))
+    if bare_title:
+        # قرار ٢ يناير ٢٠٢٧: عنوان مش جملة خبرية (اسم دولة/موضوع) ماينشرش. الرادار بقى
+        # يرمي الترند ده من الأول، وده حزام تاني لو بند زي ده دخل الطابور قبل الإصلاح
+        # (0014 «الإمارات العربية المتحدة»).
+        raise common.Rejection(
+            f"العنوان مش جملة خبرية ({bare_title}): «{str(article.get('title') or '')[:60]}»، "
+            "فرجع للكاتب يكتب عنوان الخبر نفسه.", target_stage=common.STAGE_WRITER)
     if title_is_roundup(article.get("title")):
         raise common.Rejection(
             "العنوان فيه أكتر من خبر (دمج أخبار). البند رجع للكاتب يكتب خبر واحد بعنوان مطابق.",
