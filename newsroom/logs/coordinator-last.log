@@ -1,32 +1,5 @@
-[coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة
-[main 36313b2] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 2 insertions(+), 2 deletions(-)
-Unstaged changes after reset:
-M	data/newsroom-status.json
-M	newsroom/logs/coordinator-last.log
-M	newsroom/queue.json
-M	newsroom/status.md
-[main 04bd3e8] newsroom: تحديث الطابور بعد الجولة
- 3 files changed, 3 insertions(+), 3 deletions(-)
-To https://github.com/sozanhnedy-bot/-
-   46d729a..04bd3e8  HEAD -> main
-[git] pushed after merge (attempt 1): newsroom: تحديث الطابور بعد الجولة
-الطابور: 173 شغلانة · queued: 3 · blocked: 7 · done: 74 · failed: 1 · dropped_insufficient_sources: 62 · dropped_not_important: 8 · queued: 3
-NR-20270102-0031 · dropped_insufficient_sources · done ·  مصادر ناقصة (مادة خام): نصوص المصادر 189 كلمة وأقل من الحد 330 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (www.aljazeera.net، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 330 كلمة خام))
-NR-20270102-0032 · blocked · writer ·  المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.
-NR-20270102-0033 · dropped_insufficient_sources · done ·  مصادر غير كافية للكتابة: المصادر المتاحة تتضمن تفاصيل محدودة تدور فقط حول بيان وزارة الخارجية الإماراتية، ولا تكفي الحقائق الواردة للوصول إلى الحد الأدنى المطلوب (330 كلمة) دون تكرار أو حشو. — الخبر اترمى، ومفيش كتابة من ملخص.
-NR-20270102-0034 · dropped_insufficient_sources · done ·  مصادر ناقصة (مادة خام): نصوص المصادر 137 كلمة وأقل من الحد 330 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (rtarabic.com، www.france24.com)؛ ناقص: مادة كافية (المطلوب 330 كلمة خام))
-NR-20270102-0035 · closed_quality_gate · done ·  أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «سكاي نيوز عربية» (تشابه 34%) بعد 3 جولات تصحيح: «وفي السياق ذاته، أعلنت شركة مصر للطيران تعليق رحلاتها الجوية المتجهة من القاهرة ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
-NR-20270102-0036 · blocked · writer ·  حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this
-NR-20270102-0037 · blocked · writer ·  حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this
-NR-20270102-0038 · blocked · writer ·  مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (إعادة صياغة لمعلومات وردت في الفقرات السابقة حول المتابعة والاعتقاد بمقتل خامنئي.)، فقرة 8 (كلام عام وتلخيص للسياق العام دون إضافة تفاصيل جديدة لم تذكر في الفقرات السابقة.)، فقرة 9 (تكرار للمعلومات المتعلقة بالترقب والمدة الزمنية التي ذكرت سابقاً في الفقرة السادسة.) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر.
-NR-20270102-0039 · closed_quality_gate · done ·  أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «الشرق الأوسط» (تشابه 28%) بعد 3 جولات تصحيح: «شدد ناريندرا مودي على شعور بلاده بـ«قلق عميق» حيال الموقف الراهن، ودعا مختلف الأ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.
-NR-20270102-0040 · queued · writer ·
-NR-20270102-0041 · queued · writer ·
-NR-20270102-0042 · queued · writer ·
-[coordinator] فيه شغل مفتوح مستحق بعد 125 ثانية: نستنى 125 ثانية
-[coordinator] فيه شغلانات متوقفة كتير: مفيش طلب جديد لحد المراجعة
-[main 8c03c09] newsroom: تحديث الطابور بعد الجولة
- 2 files changed, 18 insertions(+), 25 deletions(-)
+[coordinator] الجولة دي اتحجزت بعد 60 ثانية (طلب من الجولة اللي قبلها)
+[main e33e082] newsroom: بدء writer على NR-20270102-0038
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 From https://github.com/sozanhnedy-bot/-
  * branch            main       -> FETCH_HEAD
