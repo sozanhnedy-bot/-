@@ -24060,9 +24060,7 @@
         "title": "إرنا: دوي ثلاثة انفجارات في مشهد ودوي انفجارات في طهران",
         "word_count": 273
       },
-      "attempts": {
-        "illustrator": 1
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-01T22:45:06Z",
       "events": [
@@ -24197,16 +24195,35 @@
           "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني. (إعادة بعد 6 ساعة)",
           "robot": "illustrator",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T03:05:28Z",
+          "robot": "agent",
+          "state": "queued",
+          "reason_ar": "غلاف توضيحي لمدينة مشهد (assets/news-images/NR-20270101-0048.jpg) اتربط بالبند، والبند رجع للنشر."
         }
       ],
-      "image": null,
-      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 2 من 2). — توقفت بعد 5 محاولات فاشلة في نفس البوابة (other) في illustrator، ومحتاجة مراجعة بشرية قبل ما تحاول تاني.",
-      "next_attempt_at": "2027-01-02T08:58:57Z",
+      "image": {
+        "path": "assets/news-images/NR-20270101-0048.jpg",
+        "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg",
+        "rights": "cc0",
+        "caption": "مدينة مشهد ليلًا — صورة توضيحية للعاصمة الثانية في إيران، وليست صورة الانفجارات",
+        "credit": "تصوير Sonia Sevilla عبر ويكيميديا كومنز — CC0 (ملكية عامة)",
+        "alt": "جسر وطرق مضاءة في مدينة مشهد ليلًا",
+        "generated_at": "2027-01-02T03:05:28Z",
+        "bytes": 186722,
+        "gate": {
+          "ok": true,
+          "reason_ar": "صورة كومونز بترخيص CC0 معتمدة من المشغّل"
+        }
+      },
+      "last_error_ar": null,
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270101-0048",
-      "stage": "illustrator",
+      "stage": "publisher",
       "started_at": "2027-01-02T02:58:56Z",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24233,15 +24250,11 @@
       },
       "updated_at": "2027-01-02T02:58:57Z",
       "written_by": "agent",
-      "cover_rounds": 2,
+      "cover_rounds": 0,
       "gates": {
         "other": 5
       },
-      "rejection": {
-        "robot": "illustrator",
-        "signature": "مفيش صوره غلاف حقيقيه البند رجع للرسام يجيب صوره كومونز دوره # من #",
-        "count": 1
-      }
+      "rejection": null
     },
     {
       "age_hours": 0.06,
@@ -25786,12 +25799,6 @@
       "at": "2027-01-02T01:39:27Z",
       "robot": "radar",
       "status": "no_event",
-      "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T01:39:27Z",
-      "robot": "radar",
-      "status": "no_event",
       "reason_ar": "ترند «رمضان 2027» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
     {
@@ -27052,6 +27059,12 @@
       "status": "agent_thin_sources",
       "reason_ar": "بند وكيل اتخطّى بوابة المصادر الرقيقة وهو قاري 1 مصدر مقروء من 2 (264 كلمة محفوظة، والحد 2 مصادر × 60 كلمة) — الاستثناء مقصود ومسجّل، مش رفض.",
       "request_id": "NR-20270101-0048"
+    },
+    {
+      "at": "2027-01-02T03:05:28Z",
+      "robot": "agent",
+      "status": "reopen",
+      "reason_ar": "0048: غلاف توضيحي لمدينة مشهد من كومونز، ورجوع للنشر."
     }
   ]
 }
