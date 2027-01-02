@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:49:24Z",
+  "updated_at": "2027-01-02T11:49:28Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30340,13 +30340,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:59:41Z",
-      "robot": "requeue",
-      "status": "requeued",
-      "reason_ar": "NR-20270102-0020 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
-      "request_id": "NR-20270102-0020"
-    },
-    {
       "at": "2027-01-02T10:01:03Z",
       "robot": "coordinator",
       "status": "restart",
@@ -31677,6 +31670,13 @@
       "robot": "publisher",
       "status": "sourcing_policy",
       "reason_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1) + مصدر أول-درجة (رويترز/أسوشيتد برس/فرانس برس/بي بي سي/سي إن إن/نيويورك تايمز/الجارديان/فايننشال تايمز/فرانس ٢٤/دويتشه فيله). المصادر: سكاي نيوز عربية، عربي21 (مش في قايمة المسموح)",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T11:49:28Z",
+      "robot": "publisher",
+      "status": "step_end",
+      "reason_ar": "publisher خلّص على NR-20270102-0028 في 3 ثانية (كود 0).",
       "request_id": "NR-20270102-0028"
     }
   ]
