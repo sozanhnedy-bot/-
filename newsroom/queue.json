@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:37:18Z",
+  "updated_at": "2027-01-02T08:37:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27855,7 +27855,9 @@
         "word_count": 202,
         "prepared_at": "2027-01-02T07:55:19Z"
       },
-      "attempts": {},
+      "attempts": {
+        "illustrator": 1
+      },
       "category": "صراع",
       "created_at": "2027-01-02T07:33:34Z",
       "events": [
@@ -27888,15 +27890,27 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T08:37:44Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T08:37:44Z",
+          "reason_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2). (محاولة 1: إعادة بعد 30 ثانية)",
+          "robot": "illustrator",
+          "state": "queued"
         }
       ],
       "image": null,
-      "last_error_ar": "بند وكيل من غير ملف نصوص مصادر (NR-20270102-0021): مفيش أثر للمراجعة — متوقف للمراجعة، مش مرفوض (قرار ٢ يناير).",
-      "next_attempt_at": "2027-01-02T08:37:04Z",
+      "last_error_ar": "مفيش صورة غلاف حقيقية: البند رجع للرسّام يجيب صورة كومونز (دورة 1 من 2).",
+      "next_attempt_at": "2027-01-02T08:38:14Z",
       "publication": null,
       "request_id": "NR-20270102-0021",
-      "stage": "publisher",
-      "state": "running",
+      "stage": "illustrator",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27927,9 +27941,9 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:37:14Z",
+      "updated_at": "2027-01-02T08:37:44Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T08:37:13Z",
+      "started_at": "2027-01-02T08:37:44Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
