@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:03:06Z",
+  "updated_at": "2027-01-02T01:03:08Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24439,6 +24439,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T01:03:08Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
         }
       ],
       "image": {
@@ -24449,12 +24455,12 @@
         "alt": "تصعيد إقليمي واسع: إنذارات وتحركات جوية طارئة بعد ضربات استهدفت إيران",
         "generated_at": "2027-01-02T01:02:57Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-02T01:32:08Z",
       "publication": null,
       "request_id": "NR-20270102-0001",
       "stage": "publisher",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24479,8 +24485,8 @@
         ],
         "title": "صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران"
       },
-      "updated_at": "2027-01-02T01:03:06Z",
-      "started_at": "2027-01-02T01:03:06Z",
+      "updated_at": "2027-01-02T01:03:08Z",
+      "started_at": "2027-01-02T01:03:07Z",
       "fact_sheet": {
         "block_hash": "4cc8d70deda3173b",
         "sheet": {
