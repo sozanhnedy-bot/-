@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:55:47Z",
+  "updated_at": "2027-01-02T03:57:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26025,6 +26025,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 17 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-02T03:57:25Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": {
@@ -26040,7 +26046,7 @@
       "publication": null,
       "request_id": "NR-20270102-0009",
       "stage": "publisher",
-      "state": "blocked",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26065,8 +26071,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:41Z",
-      "started_at": "2027-01-02T03:39:41Z",
+      "updated_at": "2027-01-02T03:57:25Z",
+      "started_at": "2027-01-02T03:57:25Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26185,12 +26191,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:05:54Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «اخبار السعودية» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-02T02:05:54Z",
       "robot": "radar",
@@ -27457,6 +27457,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T03:57:25Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0009 (المرحلة publisher).",
+      "request_id": "NR-20270102-0009"
     }
   ]
 }
