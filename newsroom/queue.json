@@ -31533,13 +31533,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T11:49:21Z",
-      "robot": "publisher",
-      "status": "step_start",
-      "reason_ar": "publisher بدأ على NR-20270102-0028 (المرحلة publisher).",
-      "request_id": "NR-20270102-0028"
-    },
-    {
       "at": "2027-01-02T11:49:24Z",
       "robot": "publisher",
       "status": "single_source_publish",
@@ -32860,6 +32853,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:02:19Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
