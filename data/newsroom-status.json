@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T11:20:40Z",
+  "generated_at": "2027-01-02T11:24:42Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «عسكريين» (الصح  · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0028 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «عسكريين» (الصح في المصادر: «عسكريتي · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0028 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — بدأ publisher التنفيذ. · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0035 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T05:57:28+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_561.html",
@@ -222,12 +222,12 @@
     {
       "request_id": "NR-20270102-0028",
       "loops": 1,
-      "reason_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «عسكريين» (الصح في المصادر: «عسكريتين»). المقال رجع للكاتب للتصحيح. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "reason_ar": "بدأ publisher التنفيذ."
     }
   ],
   "counts": {
-    "queued": 3,
-    "running": 0,
+    "queued": 4,
+    "running": 1,
     "blocked": 5,
     "done": 74,
     "failed": 1,
@@ -235,35 +235,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0014",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "قيادة الجيش اللبناني تؤكد احترامها لاستقلال القضاء في قضية انفجار المرفأ",
-      "trend": null,
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 177 كلمة وأقل من الحد 250، فرجع للكاتب."
-    },
-    {
-      "request_id": "NR-20261231-0015",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "موعد أذان المغرب",
-      "trend": {
-        "appeared_at": "2026-12-31T15:30:00Z",
-        "geo": "EG",
-        "rank": 2,
-        "source": "google_trends_eg",
-        "title": "موعد أذان المغرب",
-        "traffic": "200+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «فيتو» (تشابه 29%) بعد 3 جولات تصحيح: «تؤكد النصوص الدينية فضل الالتزام بالصلوات 5 في أوقاتها المحددة، حيث ورد عن فيتو ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
-    },
     {
       "request_id": "NR-20261231-0016",
       "state": "done",
@@ -1395,14 +1366,14 @@
     },
     {
       "request_id": "NR-20270102-0028",
-      "state": "blocked",
-      "stage": "writer",
+      "state": "running",
+      "stage": "publisher",
       "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «عسكريين» (الصح في المصادر: «عسكريتين»). المقال رجع للكاتب للتصحيح. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، ومحتاجة مراجعة بشرية قبل ما تحاول تاني."
+      "last_error_ar": null
     },
     {
       "request_id": "NR-20270102-0029",
@@ -1472,14 +1443,14 @@
     },
     {
       "request_id": "NR-20270102-0035",
-      "state": "queued",
+      "state": "blocked",
       "stage": "writer",
       "title": "التصعيد مع إيران يربك حركة الطيران في الشرق الأوسط",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "عطل غير متوقع في writer: TypeError: ai_text() got an unexpected keyword argument 'json_object'"
+      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
     },
     {
       "request_id": "NR-20270102-0036",
@@ -1505,6 +1476,28 @@
         "traffic": "500+",
         "appeared_at": "2027-01-02T10:50:00Z"
       },
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0038",
+      "state": "queued",
+      "stage": "writer",
+      "title": "وسائل إعلام إسرائيلية: مقتل مجتبى خامنئي",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0039",
+      "state": "queued",
+      "stage": "writer",
+      "title": "أميركا تعلق دعمها لعمليات العبور في مضيق هرمز",
+      "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
