@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:51:48Z",
+  "updated_at": "2027-01-02T01:53:03Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24661,6 +24661,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "الكاتب لسه قريب من صياغة «RT عربية» (تشابه 15%) بعد 3 جولات تصحيح: «تأتي هذه الأحداث المتصتفة بالتصعيد العسكري المتبادل عقب تعثر الجهود الدبلوماسية،». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T01:53:03Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -24669,7 +24675,7 @@
       "publication": null,
       "request_id": "NR-20270102-0002",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24694,8 +24700,8 @@
         ],
         "title": "الأردن يتعامل مع صواريخ اخترقت مجاله الجوي"
       },
-      "updated_at": "2027-01-02T01:51:43Z",
-      "started_at": "2027-01-02T01:51:22Z",
+      "updated_at": "2027-01-02T01:53:03Z",
+      "started_at": "2027-01-02T01:53:03Z",
       "fact_sheet": {
         "block_hash": "069b1a022fb5669c",
         "sheet": {
@@ -24875,12 +24881,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T23:10:20Z",
-      "robot": "radar",
-      "status": "not_important",
-      "reason_ar": "ترند «ليدز ضد إيفرتون» — مفيش أثر على حد (قرار/أمن/اقتصاد/كارثة)."
-    },
     {
       "at": "2027-01-01T23:10:20Z",
       "robot": "radar",
@@ -26154,6 +26154,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T01:53:03Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0002 (المرحلة writer).",
+      "request_id": "NR-20270102-0002"
     }
   ]
 }
