@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:26:17Z",
+  "updated_at": "2027-01-02T09:32:58Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27273,9 +27273,7 @@
       "age_hours": 3.91,
       "agent_first": true,
       "article": null,
-      "attempts": {
-        "writer": 1
-      },
+      "attempts": {},
       "category": "صراع",
       "created_at": "2027-01-02T06:41:43Z",
       "events": [
@@ -27344,15 +27342,21 @@
           "robot": "writer",
           "state": "dropped_insufficient_sources",
           "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب."
+        },
+        {
+          "at": "2027-01-02T09:32:58Z",
+          "robot": "requeue",
+          "state": "queued",
+          "reason_ar": "إعادة تانية بعد ما الأرضية ٣٣٠ نزلت: الجولة اللي قفلته كانت شغالة بكود ٤٥٠ القديم."
         }
       ],
       "image": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "last_error_ar": null,
       "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0017",
-      "stage": "done",
-      "state": "closed_quality_gate",
+      "stage": "writer",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -27389,7 +27393,7 @@
         ],
         "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم"
       },
-      "updated_at": "2027-01-02T09:25:31Z",
+      "updated_at": "2027-01-02T09:32:58Z",
       "started_at": "2027-01-02T09:25:10Z",
       "fact_sheet": {
         "block_hash": "2ab41fbd6a99fac6",
@@ -28690,13 +28694,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T07:29:36Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0020: الرادار طلب الخبر «إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0020"
-    },
-    {
       "at": "2027-01-02T07:29:40Z",
       "robot": "editor",
       "status": "step_start",
@@ -29985,6 +29982,13 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0024 في 25 ثانية (كود 0).",
       "request_id": "NR-20270102-0024"
+    },
+    {
+      "at": "2027-01-02T09:32:58Z",
+      "robot": "requeue",
+      "status": "requeued",
+      "reason_ar": "NR-20270102-0017 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
+      "request_id": "NR-20270102-0017"
     }
   ]
 }
