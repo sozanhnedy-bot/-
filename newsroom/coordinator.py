@@ -18,7 +18,10 @@ from datetime import timedelta
 
 from . import common
 
-STALE_RUNNING_SECONDS = 900
+# قرار ٢ يناير ٢٠٢٧: ١٥ دقيقة كانت كتير. الجولة لما بتتقطع (إلغاء من جيت هَب)
+# البند بيفضل running ومحدش بيلمّه غير بعد ربع ساعة، وكل جولة بتحاول تلقطه وتفشل.
+# أطول خطوة ليها مهلة ٦٠٠ ثانية (الناشر)، فأي بند running أطول من ١٢ دقيقة ميت.
+STALE_RUNNING_SECONDS = 720
 RADAR_COOLDOWN_SECONDS = 1200
 SOON_RETRY_SECONDS = 420
 # أقصى نوم داخل الخطوة: ١٠ دقايق. الخطوة نفسها سقفها ٢٠ دقيقة، فالنوم الطويل
