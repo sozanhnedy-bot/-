@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T01:56:15Z",
+  "generated_at": "2027-01-02T02:02:19Z",
   "needs_attention": false,
   "attention_reason_ar": "",
   "last_publication": {
@@ -68,7 +68,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 0,
     "blocked": 1,
     "done": 71,
@@ -77,24 +77,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261229-0010",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "اعراض متحور كورونا الجديد",
-      "trend": {
-        "title": "اعراض متحور كورونا الجديد",
-        "rank": 1,
-        "source": "google_trends_eg",
-        "geo": "EG",
-        "traffic": "1000+",
-        "appeared_at": "2026-12-29T22:00:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مصادر غير كافية للكتابة: المحتوى المتاح في المصادر لا يكفي لتوليد تقرير بالحد الأدنى المطلوب من الكلمات دون حشو أو تكرار. — الخبر اترمى، ومفيش كتابة من ملخص."
-    },
     {
       "request_id": "NR-20261229-0011",
       "state": "dropped_insufficient_sources",
@@ -1515,8 +1497,19 @@
     {
       "request_id": "NR-20270102-0003",
       "state": "queued",
+      "stage": "editor",
+      "title": "إسرائيل وأمريكا تشنان ضربات واسعة على إيران ضمن عملية التحالف الصادق",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": "editor خرج بكود 1 بدون ما يسجّل حالته، فاتحسبت محاولة فاشلة."
+    },
+    {
+      "request_id": "NR-20270102-0004",
+      "state": "queued",
       "stage": "writer",
-      "title": "إسرائيل وأميركا تطلقان «التحالف الصادق» ضد إيران",
+      "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"",
       "trend": null,
       "url": null,
       "image_ours": false,
@@ -1524,10 +1517,10 @@
       "last_error_ar": null
     },
     {
-      "request_id": "NR-20270102-0004",
+      "request_id": "NR-20270102-0005",
       "state": "queued",
       "stage": "writer",
-      "title": "لأول مرة.. الجيش الأميركي يقصف إيران بـ\"أم القنابل\"",
+      "title": "تجدد الحرب على إيران.. هل يتجاوز النفط 100 دولار؟",
       "trend": null,
       "url": null,
       "image_ours": false,
