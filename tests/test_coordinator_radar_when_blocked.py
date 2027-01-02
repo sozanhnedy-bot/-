@@ -1,7 +1,8 @@
-"""الرادار لما كل الشغل المفتوح بعيد: مرة كل ساعة، وبعدها جولة جديدة بدل الدوران.
+"""الجولة لما كل الشغل المفتوح بعيد: ما تقفش، تطلب اللي بعدها — والرادار مش جواها.
 
-الحادثة (٢٨ ديسمبر): بعد ما اترمت NR-20261228-0006 وبقيت 0005 blocked لساعات،
-الجولة كانت بترجع 0 من غير ما تشغّل الرادار، فالموقع ما نزّلش خبر لحد الـcron (٣ ساعات).
+قرار ٢ يناير ٢٠٢٧: الرادار كان جوه الجولة وبياكل الـ٢٠ دقيقة كلها، والجولة تتقفل على
+السقف قبل ما توصل للناشر. بقى وركفلو مستقل (radar.yml)، والاختبارات دي بتتأكد إن
+الجولة ما بتشغّلش الرادار وإنها بتخلّف نفسها في كل الحالات.
 """
 import os
 import sys
@@ -60,17 +61,17 @@ class RadarWhenBlockedTests(unittest.TestCase):
             code = coordinator.main()
         return code, radar_calls, dispatched, logged
 
-    def test_radar_runs_when_everything_is_blocked_far_away(self):
+    def test_radar_stays_out_of_the_round(self):
         code, radar, dispatched, logged = self.run_round(blocked_queue(360))
         self.assertEqual(code, 0)
-        self.assertTrue(radar, "الرادار لازم يشتغل")
-        self.assertTrue(dispatched, "وبعد ما مايلاقيش جديد يطلب جولة جديدة")
+        self.assertEqual(radar, [], "الرادار له وركفلو لوحده، مش جوه الجولة")
+        self.assertTrue(dispatched, "والجولة لازم تخلّف نفسها")
 
-    def test_radar_does_not_run_twice_within_the_hour(self):
+    def test_the_radar_cooldown_no_longer_blocks_the_round(self):
         code, radar, dispatched, logged = self.run_round(
             blocked_queue(360, radar_minutes_ago=10))
         self.assertEqual(code, 0)
-        self.assertEqual(radar, [], "الرادار مرة كل ساعة بالكتير")
+        self.assertEqual(radar, [], "الجولة ما بتشغّلش الرادار خلاص")
         self.assertEqual(dispatched, ["newsroom.yml"],
                          "وحتى لو الرادار في فترته، الجولة لازم تخلّف نفسها")
 
@@ -79,7 +80,7 @@ class RadarWhenBlockedTests(unittest.TestCase):
         queue["policy"]["idle_chain"] = coordinator.IDLE_CHAIN_MAX
         code, radar, dispatched, logged = self.run_round(queue)
         self.assertEqual(code, 0)
-        self.assertTrue(radar)
+        self.assertEqual(radar, [], "الرادار بره الجولة")
         self.assertEqual(dispatched, ["newsroom.yml"],
                          "حد السلسلة بيبطّأ الإيقاع مش بيوقف الغرفة")
 
