@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:01:00Z",
+  "generated_at": "2027-01-02T10:06:00Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: مقال قصير وفيه فقرات بلا معلومة: فقرة 5 (كلام عام وتأثيرات نظرية دون أرقام أو أحداث جديدة)، فقرة 6 (خاتمة إنشائية تعبر ع · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 55,
+  "dropped_insufficient_sources": 57,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -221,12 +221,12 @@
     }
   ],
   "counts": {
-    "queued": 5,
+    "queued": 4,
     "running": 0,
     "blocked": 2,
     "done": 74,
     "failed": 1,
-    "dropped_insufficient_sources": 55,
+    "dropped_insufficient_sources": 57,
     "needs_review": 0
   },
   "items": [
@@ -1378,7 +1378,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 299 كلمة وأقل من الحد 330، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 253 كلمة وأقل من الحد 330، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0019",
@@ -1400,14 +1400,14 @@
     },
     {
       "request_id": "NR-20270102-0020",
-      "state": "closed_quality_gate",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 320 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 6 (إعادة صياغة وتلخيص لمعلومات تم ذكرها في الفقرات السابقة (جلسة مجلس الأمن والتحقق الإسرائيلي والردود الصاروخية) دون إضافة) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر."
     },
     {
       "request_id": "NR-20270102-0021",
@@ -1473,25 +1473,25 @@
     },
     {
       "request_id": "NR-20270102-0026",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر غير كافية للكتابة: المعلومات الواردة في النصوص لا تكفي لبناء مقال بالهيكل المطلوب وبالطول المحدد بين 330 و600 كلمة دون حشو أو تكرار. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20270102-0027",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 31 كلمة وأقل من الحد 330 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 2 مصدر مقروء، منهم 2 مستقل (arabi21.com، www.alquds.co.uk)؛ ناقص: مادة كافية (المطلوب 330 كلمة خام))"
     },
     {
       "request_id": "NR-20270102-0028",
