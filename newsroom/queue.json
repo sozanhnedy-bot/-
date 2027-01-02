@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:28:02Z",
+  "updated_at": "2027-01-02T14:28:04Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -33325,12 +33325,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T13:21:52Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
       "at": "2027-01-02T13:21:56Z",
       "robot": "coordinator",
       "status": "success",
@@ -34639,6 +34633,13 @@
       "robot": "writer",
       "status": "sources_dropped",
       "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:28:04Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0047 في 43 ثانية (كود 0).",
       "request_id": "NR-20270102-0047"
     }
   ],
