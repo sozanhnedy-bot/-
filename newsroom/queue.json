@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T04:45:47Z",
+  "updated_at": "2027-01-02T05:08:12Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25906,6 +25906,12 @@
           "robot": "editor",
           "state": "running",
           "reason_ar": "بدأ editor التنفيذ."
+        },
+        {
+          "at": "2027-01-02T05:08:12Z",
+          "robot": "coordinator",
+          "state": "queued",
+          "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)"
         }
       ],
       "image": {
@@ -25916,12 +25922,12 @@
         "alt": "الجيش الكويتي يعلن التصدي لهجمات صاروخية إيرانية",
         "generated_at": "2027-01-02T03:30:20Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور.",
+      "next_attempt_at": "2027-01-02T05:11:12Z",
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "running",
+      "state": "queued",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25946,7 +25952,7 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T04:45:28Z",
+      "updated_at": "2027-01-02T05:08:12Z",
       "started_at": "2027-01-02T04:45:27Z",
       "rejection": {
         "robot": "writer",
@@ -25956,7 +25962,8 @@
       "gates": {
         "other": 0,
         "length": 1
-      }
+      },
+      "cut_count": 1
     },
     {
       "age_hours": 3.79,
