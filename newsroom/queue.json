@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:34:24Z",
+  "updated_at": "2027-01-02T10:34:29Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29777,12 +29777,6 @@
     {
       "at": "2027-01-02T09:16:01Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: مصر للطيران"
-    },
-    {
-      "at": "2027-01-02T09:16:01Z",
-      "robot": "radar",
       "status": "no_subject",
       "reason_ar": "ترند «سي إن إن بالعربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
     },
@@ -31144,6 +31138,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0030 في 300 ثانية (كود 124).",
       "request_id": "NR-20270102-0030"
+    },
+    {
+      "at": "2027-01-02T10:34:29Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
