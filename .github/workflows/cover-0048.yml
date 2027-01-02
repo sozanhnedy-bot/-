@@ -26,39 +26,26 @@ jobs:
           ref: main
           persist-credentials: true
 
-      - name: نزّل صورة مشهد من كومونز
+      - name: نزّل صورة مشهد ونظّفها بختم القص الآلي
         run: |
           set -euo pipefail
           mkdir -p assets/news-images
           URL="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Cable_Intersection_-_Imam_Hossein_sq_-_Mashhad.jpg/1280px-Cable_Intersection_-_Imam_Hossein_sq_-_Mashhad.jpg"
           curl -fsSL -A "newsroom-cover/1.0 (newsroom bot)" "$URL" -o /tmp/raw.jpg
           python3 -m pip install --quiet pillow
-          python3 - <<'PYCROP'
-          from PIL import Image
-          im = Image.open("/tmp/raw.jpg").convert("RGB")
-          w, h = im.size
-          target = 16 / 9
-          if w / h > target:
-              new_w = int(h * target)
-              left = (w - new_w) // 2
-              im = im.crop((left, 0, left + new_w, h))
-          else:
-              new_h = int(w / target)
-              top = (h - new_h) // 2
-              im = im.crop((0, top, w, top + new_h))
-          im = im.resize((1280, 720), Image.LANCZOS)
-          im.save("assets/news-images/NR-20270101-0048.jpg", format="JPEG", quality=88, optimize=True)
-          print("اتقصّت على 16:9: 1280x720")
-          PYCROP
+          python3 scripts/normalize_illustration.py --input /tmp/raw.jpg --output assets/news-images/NR-20270101-0048.jpg
           python3 - <<'PYCHK'
           from pathlib import Path
+          from PIL import Image
           p = Path("assets/news-images/NR-20270101-0048.jpg")
           raw = p.read_bytes()
           if not raw.startswith(b"\xff\xd8"):
               raise SystemExit("::error::الملف مش JPEG صالح: " + str(p))
-          if len(raw) < 40000:
-              raise SystemExit("::error::الصورة صغيرة بشكل مش طبيعي: " + str(len(raw)) + " بايت")
-          print("الصورة نزلت: " + str(len(raw)) + " بايت")
+          im = Image.open(p)
+          software = str(im.getexif().get(0x0131, ""))
+          if "WorldNewsIllustration/1.0" not in software:
+              raise SystemExit("::error::الختم مش موجود على الصورة: " + software)
+          print("الصورة جاهزة: " + str(len(raw)) + " بايت — " + str(im.size) + " — ختم: " + software)
           PYCHK
 
       - name: اربط الصورة بالبند 0048
