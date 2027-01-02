@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:01:42Z",
+  "updated_at": "2027-01-02T14:03:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31960,7 +31960,7 @@
         "words_floor": 330
       },
       "attempts": {
-        "writer": 2
+        "writer": 3
       },
       "category": "صراع",
       "created_at": "2027-01-02T13:01:45Z",
@@ -32048,6 +32048,12 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T14:03:02Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «مونت كارلو الدولية» (تشابه 10%) بعد 3 جولات تصحيح: «وفيما يخص الجانب المتعلق بإخلاء القواعد العسكرية، تتواصل التقديرات بشأن تحركات ا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
         }
       ],
       "image": {
@@ -32070,12 +32076,12 @@
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0043.jpg",
         "width": 1200
       },
-      "last_error_ar": "رقم مش موجود في نصوص المصادر: «4» في «رصدت صور فضائية حديثة وجود 4 عشرة طائرة ضخمة داكنة اللون داخل مطار بن غوريون الإسرائيلي، و». الأرقام لازم تفضل زي المصدر.",
-      "next_attempt_at": "2027-01-02T14:00:22Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «مونت كارلو الدولية» (تشابه 10%) بعد 3 جولات تصحيح: «وفيما يخص الجانب المتعلق بإخلاء القواعد العسكرية، تتواصل التقديرات بشأن تحركات ا». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0043",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -32110,8 +32116,8 @@
           "traffic": "2000+"
         }
       },
-      "updated_at": "2027-01-02T14:01:42Z",
-      "started_at": "2027-01-02T14:01:42Z",
+      "updated_at": "2027-01-02T14:03:02Z",
+      "started_at": "2027-01-02T14:01:44Z",
       "fact_sheet": {
         "block_hash": "9bfba9efc9e21012",
         "sheet": {
@@ -32186,7 +32192,7 @@
       },
       "gates": {
         "numbers": 1,
-        "similarity": 1
+        "similarity": 2
       },
       "rejection": {
         "count": 1,
@@ -32205,7 +32211,19 @@
         ],
         "suggested_title": "تحركات طائرات التزود بالوقود بمطار بن غوريون وضربات ضد إيران وتصدي خليجي",
         "why": "العنوان لم يذكر إخلاء القواعد والتصدي الخليجي."
-      }
+      },
+      "sources_record": [
+        {
+          "name": "الجزيرة نت",
+          "domain": "aljazeera.net",
+          "words": 671
+        },
+        {
+          "name": "مونت كارلو الدولية",
+          "domain": "www.mc-doualiya.com",
+          "words": 148
+        }
+      ]
     },
     {
       "age_hours": 5.26,
@@ -32566,52 +32584,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T12:58:27Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0037 في 73 ثانية (كود 1).",
-      "request_id": "NR-20270102-0037"
-    },
-    {
-      "at": "2027-01-02T12:58:31Z",
-      "robot": "coordinator",
-      "status": "restart",
-      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
-    },
-    {
-      "at": "2027-01-02T12:58:33Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T12:58:33Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T12:59:49Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0037 (المرحلة writer).",
-      "request_id": "NR-20270102-0037"
-    },
-    {
-      "at": "2027-01-02T12:59:55Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (25 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0037"
-    },
-    {
-      "at": "2027-01-02T12:59:55Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 25 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0037"
-    },
     {
       "at": "2027-01-02T13:00:02Z",
       "robot": "writer",
@@ -33888,6 +33860,55 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0043 (المرحلة writer).",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:01:48Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (21 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:01:48Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 21 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:20Z",
+      "robot": "writer",
+      "status": "sections_partial",
+      "reason_ar": "أقسام اتشالت لنقص الحقائق أو الحشو: الحقائق",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:22Z",
+      "robot": "writer",
+      "status": "sections",
+      "reason_ar": "المقال اتكتب على 3 أقسام، كل قسم على حقائق ورقة الحقائق.",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:27Z",
+      "robot": "writer",
+      "status": "json_retry",
+      "reason_ar": "تكرار الأقسام مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:29Z",
+      "robot": "writer",
+      "status": "similarity_repair",
+      "reason_ar": "جولة تصحيح 1: 1 جملة قريبة من المصدر — مونت كارلو الدولية 10%",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:03:02Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0043 في 78 ثانية (كود 1).",
       "request_id": "NR-20270102-0043"
     }
   ],
@@ -35231,6 +35252,76 @@
       "json_mode": true,
       "label": "المقال",
       "request_id": "NR-20270102-0044"
+    },
+    {
+      "at": "2027-01-02T14:02:11Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "error:InternalServerError",
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:15Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4797,
+      "completion_tokens": 678,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:20Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4973,
+      "completion_tokens": 939,
+      "json_mode": true,
+      "label": "قسم",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:22Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 4535,
+      "completion_tokens": 81,
+      "json_mode": true,
+      "label": "العنوان",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:27Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1113,
+      "completion_tokens": 79,
+      "json_mode": true,
+      "label": "تكرار الأقسام",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:02:29Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1191,
+      "completion_tokens": 140,
+      "json_mode": true,
+      "label": "تكرار الأقسام (إعادة)",
+      "request_id": "NR-20270102-0043"
+    },
+    {
+      "at": "2027-01-02T14:03:02Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1169,
+      "completion_tokens": 1684,
+      "json_mode": true,
+      "label": "إعادة الكتابة",
+      "request_id": "NR-20270102-0043"
     }
   ]
 }
