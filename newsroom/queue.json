@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:26:17Z",
+  "updated_at": "2027-01-02T09:35:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28694,13 +28694,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T07:29:40Z",
-      "robot": "editor",
-      "status": "step_start",
-      "reason_ar": "editor بدأ على NR-20270102-0012 (المرحلة editor).",
-      "request_id": "NR-20270102-0012"
-    },
-    {
       "at": "2027-01-02T07:29:42Z",
       "robot": "editor",
       "status": "step_failed",
@@ -29989,6 +29982,12 @@
       "status": "requeued",
       "reason_ar": "NR-20270102-0017 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
       "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T09:35:30Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
     }
   ]
 }
