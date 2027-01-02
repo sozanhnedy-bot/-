@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:51:19Z",
+  "updated_at": "2027-01-02T03:53:22Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25876,6 +25876,12 @@
           "robot": "editor",
           "state": "queued",
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T03:53:22Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -25891,7 +25897,7 @@
       "publication": null,
       "request_id": "NR-20270102-0008",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -25916,8 +25922,8 @@
         ],
         "title": "الجيش الكويتي يعلن التصدي لهجمات إيرانية"
       },
-      "updated_at": "2027-01-02T03:51:15Z",
-      "started_at": "2027-01-02T03:30:25Z",
+      "updated_at": "2027-01-02T03:53:22Z",
+      "started_at": "2027-01-02T03:53:22Z",
       "rejection": {
         "robot": "editor",
         "signature": "التشغيل اتقطع قبل ما الخطوه تخلص والشغلانه رجعت للطابور",
@@ -26179,13 +26185,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:03:38Z",
-      "robot": "editor",
-      "status": "step_failed",
-      "reason_ar": "editor خلّص على NR-20270102-0003 في 0 ثانية (كود 1).",
-      "request_id": "NR-20270102-0003"
-    },
     {
       "at": "2027-01-02T02:03:43Z",
       "robot": "coordinator",
@@ -27449,6 +27448,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T03:53:22Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0008 (المرحلة editor).",
+      "request_id": "NR-20270102-0008"
     }
   ]
 }
