@@ -23,8 +23,12 @@ FACTS = {"facts": [f"حقيقة رقم {index} عن الخبر بتفصيل مخ
 
 def section_payload(index: int) -> dict:
     # كل كلمة مختلفة عن التانية: حارس الحشو بيرفض أي قسم فيه خماسيات مكررة.
-    words = " ".join(f"تفصيل{index}رقم{number}عنالخبر{number}" for number in range(160))
-    return {"html": f'<p dir="rtl">{words}</p>', "text": words}
+    # فقرتين في القسم (مش واحدة): القاعدة بترفض أي مقال أقل من أربع فقرات، والخطة
+    # بقت تلات أقسام بعد شيل «ليه يهمك» (قرار ٢ يناير ٢٠٢٧).
+    words = [f"تفصيل{index}رقم{number}عنالخبر{number}" for number in range(160)]
+    html = (f'<p dir="rtl">{" ".join(words[:80])}</p>'
+            f'<p dir="rtl">{" ".join(words[80:])}</p>')
+    return {"html": html, "text": " ".join(words)}
 
 
 def title_payload() -> dict:
