@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:58:59Z",
+  "updated_at": "2027-01-02T04:00:05Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24261,6 +24261,12 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "البوست اتنشر (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_382.html) بس الصفحة مش بتعرض صورة الخبر https://sozanhnedy-bot.github.io/-/assets/news-images/NR-20270101-0048.jpg — قراءة البوست فشلت (HTTPError). محتاج مراجعة قبل ما يتحسب منشور. (متوقّف: إعادة بعد 30 دقيقة)"
+        },
+        {
+          "at": "2027-01-02T04:00:05Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": {
@@ -24303,8 +24309,8 @@
       },
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T03:26:41Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T04:00:05Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24329,7 +24335,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T03:29:51Z",
+      "updated_at": "2027-01-02T04:00:05Z",
       "written_by": "agent",
       "cover_rounds": 0,
       "gates": {
@@ -26278,13 +26284,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:27:47Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270102-0004 في 16 ثانية (كود 0).",
-      "request_id": "NR-20270102-0004"
-    },
-    {
       "at": "2027-01-02T02:27:49Z",
       "robot": "illustrator",
       "status": "step_start",
@@ -27544,6 +27543,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T04:00:05Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
