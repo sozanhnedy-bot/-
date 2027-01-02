@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:04:18Z",
+  "generated_at": "2027-01-02T04:05:57Z",
   "needs_attention": true,
   "attention_reason_ar": "1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -62,7 +62,7 @@
   "stuck_count": 0,
   "looping": [],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 1,
     "blocked": 0,
     "done": 74,
@@ -71,24 +71,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261230-0007",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "نفتالي بينيت يقدم مشروع قانون لتصنيف قطر دولة معادية لإسرائيل",
-      "trend": {
-        "title": "نفتالي بينيت",
-        "rank": 6,
-        "source": "google_trends_sa",
-        "geo": "SA",
-        "traffic": "200+",
-        "appeared_at": "2026-12-30T02:10:00Z"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار (٣٠ ديسمبر): المصادر مش كافية — ثلاث نسخ من خبر وكالة واحد. القرار نهائي، مفيش إعادة محاولة."
-    },
     {
       "request_id": "NR-20261230-0008",
       "state": "done",
@@ -1466,6 +1448,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0013",
+      "state": "queued",
+      "stage": "writer",
+      "title": "ترامب بعد استهداف خامنئي: سنعرف مصيره خلال يوم أو اثنين",
       "trend": null,
       "url": null,
       "image_ours": false,
