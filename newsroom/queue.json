@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T12:19:51Z",
+  "updated_at": "2027-01-02T12:22:21Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29234,9 +29234,9 @@
     {
       "request_id": "NR-20270102-0028",
       "created_at": "2027-01-02T09:36:41Z",
-      "updated_at": "2027-01-02T12:19:51Z",
-      "state": "queued",
-      "stage": "publisher",
+      "updated_at": "2027-01-02T12:22:21Z",
+      "state": "done",
+      "stage": "done",
       "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
@@ -29297,7 +29297,7 @@
       "image": {
         "alt": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
         "artist": "Çınar Civan",
-        "bytes": 90194,
+        "bytes": 246696,
         "caption": "صورة: Çınar Civan — CC BY-SA 4.0 — ويكيميديا كومنز",
         "credit": "صورة: Çınar Civan — CC BY-SA 4.0 — ويكيميديا كومنز",
         "generated_at": "2027-01-02T10:25:51Z",
@@ -29312,9 +29312,34 @@
         "source_page": "https://commons.wikimedia.org/wiki/File:A_Workplace_in_Varosha,_Cyprus.jpg",
         "style": "wide editorial illustration filling the frame, bright daylight scene, high contrast, colourful, richly detailed, dense texture, many small elements across the whole frame, painterly, no large empty areas, no flat single-colour regions, no night scene, no text, no letters, no numbers, no signage, no logos, no watermark, no faces, no people",
         "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0028.jpg",
-        "width": 1200
+        "width": 1200,
+        "gate": {
+          "ok": true,
+          "reason_ar": "الصورة كانت خام من غير ختم قص، فالبوابة قصّتها وختمتها وحفظتها قبل النشر.",
+          "checks": {
+            "source": true,
+            "fill": true,
+            "watermark": true,
+            "size": true
+          },
+          "checked_at": "2027-01-02T12:22:19Z",
+          "url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0028.jpg",
+          "script": "scripts/media_gate2.py",
+          "normalized": true
+        },
+        "normalized_at": "2027-01-02T12:22:19Z"
       },
-      "publication": null,
+      "publication": {
+        "id": "1336037613564058723",
+        "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
+        "labels": [
+          "عالم"
+        ],
+        "published_at": "2027-01-02T14:22:20+02:00",
+        "image_url": "https://sozanhnedy-bot.github.io/-/assets/news-images/commons-nr-20270102-0028.jpg",
+        "image_verified": true,
+        "age_hours": 2.94
+      },
       "events": [
         {
           "at": "2027-01-02T09:36:41Z",
@@ -29495,10 +29520,22 @@
           "robot": "requeue",
           "state": "queued",
           "reason_ar": "سياسة المصادر اتصلحت — سكاي نيوز عربية اول درجة والمتن من الhtml"
+        },
+        {
+          "at": "2027-01-02T12:22:18Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T12:22:21Z",
+          "robot": "publisher",
+          "state": "done",
+          "reason_ar": "اتنشر على البلوجر: https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T11:49:38Z",
+      "started_at": "2027-01-02T12:22:18Z",
       "fact_sheet": {
         "block_hash": "a915b280d8756c20",
         "sheet": {
@@ -29559,7 +29596,15 @@
         "count": 2
       },
       "cut_count": 2,
-      "handoff_at": "2027-01-02T11:23:23Z"
+      "handoff_at": null,
+      "blog_check": {
+        "checked_at": "2027-01-02T12:22:19Z",
+        "ok": true,
+        "posts_read": 100,
+        "seconds": 0.57,
+        "matched": false,
+        "matched_url": null
+      }
     },
     {
       "age_hours": 0.82,
@@ -30695,20 +30740,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T10:22:49Z",
-      "robot": "writer",
-      "status": "extend_recheck",
-      "reason_ar": "التمديد طلّع 320 كلمة (كان 289) — إعادة تحقق بدل رفض.",
-      "request_id": "NR-20270102-0028"
-    },
-    {
-      "at": "2027-01-02T10:22:49Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 289 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
-      "request_id": "NR-20270102-0028"
-    },
     {
       "at": "2027-01-02T10:22:49Z",
       "robot": "writer",
@@ -32024,6 +32055,20 @@
       "robot": "requeue",
       "status": "requeued",
       "reason_ar": "NR-20270102-0028 رجعت للطابور في مرحلة publisher (كانت blocked في publisher).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T12:22:17Z",
+      "robot": "publisher",
+      "status": "single_source_publish",
+      "reason_ar": "نشر بمصدر واحد: سكاي نيوز عربية (351 كلمة محفوظة) واسمه مذكور في المتن — استثناء مسجّل (قرار ٢ يناير).",
+      "request_id": "NR-20270102-0028"
+    },
+    {
+      "at": "2027-01-02T12:22:21Z",
+      "robot": "publisher",
+      "status": "done",
+      "reason_ar": "نشر NR-20270102-0028 على البلوجر.",
       "request_id": "NR-20270102-0028"
     }
   ],
