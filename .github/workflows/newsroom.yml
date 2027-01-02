@@ -51,7 +51,11 @@ permissions:
   actions: write
 
 concurrency:
-  group: newsroom
+  # قرار ٢ يناير ٢٠٢٧: التشغيل اليدوي (روبوت واحد) في مجموعة لوحده. كان في نفس
+  # مجموعة `newsroom`، وجيت‑هاب كان بيلغيه لما جولة جديدة تدخل: «Canceling since a
+  # higher priority waiting request for newsroom exists». يعني أي إعادة تشغيل يدوية
+  # كانت بتموت في صمت والبنود ما بتتصلحش.
+  group: ${{ inputs.robot != '' && 'newsroom-manual' || 'newsroom' }}
   cancel-in-progress: false
 
 jobs:
@@ -224,7 +228,10 @@ jobs:
           if status == "success":
               reason = "جولة غرفة الأخبار خلصت بنجاح."
           elif status == "cancelled":
-              reason = "التشغيل اتلغى قبل ما يخلص، والحالة اللي في الطابور هي المعتمدة."
+              reason = ("التشغيل اتلغى قبل ما يخلص. السبب المعروف في المستودع ده: جيت‑هاب "
+                        "بيلغي التشغيل لما يدخل طلب أعلى أولوية في نفس مجموعة الـconcurrency "
+                        "(«Canceling since a higher priority waiting request exists») — "
+                        "والحالة اللي في الطابور هي المعتمدة.")
           else:
               reason = "جولة غرفة الأخبار وقعت: راجع سجل Actions، والطابور فيه سبب كل خطوة اتوقفت."
           # آخر سطور سجل الجولة تتحفظ في الطابور نفسه، فالسبب يبان في المستودع مش في Actions بس.
