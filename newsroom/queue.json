@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:39:10Z",
+  "updated_at": "2027-01-02T06:39:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26632,8 +26632,8 @@
         ],
         "title": "السعودية تدين الاعتداءات الإيرانية على محافظة الخرج وتؤكد حقها في الدفاع عن أراضيها"
       },
-      "updated_at": "2027-01-02T06:39:10Z",
-      "started_at": "2027-01-02T06:39:10Z",
+      "updated_at": "2027-01-02T06:39:13Z",
+      "started_at": "2027-01-02T06:39:13Z",
       "fact_sheet": {
         "block_hash": "1f5783cdeb807f45",
         "sheet": {
@@ -26728,12 +26728,12 @@
       },
       "gates": {
         "length": 1,
-        "other": 1
+        "other": 2
       },
       "rejection": {
         "robot": "writer",
         "signature": "غلطه املاييه محتمله كلمات مش متطابقه مع اي كلمه في المصادر وفيها حرف ساقط او زايد الاعتداا",
-        "count": 1
+        "count": 2
       },
       "cut_count": 1
     },
@@ -26960,13 +26960,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T03:39:28Z",
-      "robot": "editor",
-      "status": "spelling_unknown",
-      "reason_ar": "7 كلمة مش في القاموس ولا في المصادر (مسموحة): يتواجد، المهاجمة، التكتم، مراسلون، ميدانيون، بالغة",
-      "request_id": "NR-20270102-0009"
-    },
     {
       "at": "2027-01-02T03:39:31Z",
       "robot": "editor",
@@ -28225,6 +28218,13 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0012 (المرحلة editor).",
+      "request_id": "NR-20270102-0012"
+    },
+    {
+      "at": "2027-01-02T06:39:13Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0012 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0012"
     }
   ]
