@@ -49,11 +49,12 @@ class IdleRoundTests(unittest.TestCase):
 
         self.assertEqual(code, 0)
         self.assertTrue(dispatched, "لازم تطلب الجولة اللي بعدها")
-        reasons = [r for _, _, r in logged if "مفيش شغل مستحق" in r]
+        # قرار ٢ يناير ٢٠٢٧: الطابور الفاضي مش بيستنى الرادار جوه الجولة — بيقفل
+        # ويطلب اللي بعدها بسبب مكتوب.
+        reasons = [r for _, _, r in logged if "الطابور فاضي" in r]
         self.assertTrue(reasons, logged)
-        self.assertIn("بعد 10 دقايق انتظار", reasons[0])
         self.assertIn("الجولة الجاية بعد", reasons[0])
-        statuses = [s for _, s, _ in logged if "مفيش شغل مستحق" in _]
+        statuses = [s for _, s, r in logged if "الطابور فاضي" in r]
         self.assertNotIn("failed", statuses)
 
 
