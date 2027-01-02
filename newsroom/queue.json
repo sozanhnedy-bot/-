@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:20:26Z",
+  "updated_at": "2027-01-02T00:20:34Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23085,6 +23085,18 @@
           "robot": "publisher",
           "state": "blocked",
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات."
+        },
+        {
+          "at": "2027-01-02T00:20:34Z",
+          "reason_ar": "بدأ publisher التنفيذ.",
+          "robot": "publisher",
+          "state": "running"
+        },
+        {
+          "at": "2027-01-02T00:20:34Z",
+          "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
+          "robot": "publisher",
+          "state": "blocked"
         }
       ],
       "fact_sheet": {
@@ -23181,13 +23193,13 @@
         "rights": "none",
         "url": null
       },
-      "last_error_ar": "مستني الفاصل بين البوستات (30 دقيقة)",
-      "next_attempt_at": "2027-01-02T00:50:19Z",
+      "last_error_ar": "مستني الفاصل بين البوستات (29 دقيقة)",
+      "next_attempt_at": "2027-01-02T00:49:34Z",
       "publication": null,
       "rejection": null,
       "request_id": "NR-20270101-0044",
       "stage": "publisher",
-      "started_at": "2027-01-02T00:20:19Z",
+      "started_at": "2027-01-02T00:20:34Z",
       "state": "blocked",
       "topic": {
         "category": "arab",
@@ -23219,7 +23231,7 @@
         ],
         "title": "مسيرات كوبا ونيكاراغوا.. الاستخبارات الأميركية تكشف دور بكين"
       },
-      "updated_at": "2027-01-02T00:20:19Z",
+      "updated_at": "2027-01-02T00:20:34Z",
       "written_by": "agent"
     },
     {
