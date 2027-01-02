@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:30:30Z",
+  "updated_at": "2027-01-02T03:31:57Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -26020,12 +26020,6 @@
     {
       "at": "2027-01-02T02:01:41Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «الذهب» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T02:01:41Z",
-      "robot": "radar",
       "status": "skipped_not_news",
       "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: سعر الدولار"
     },
@@ -27286,6 +27280,12 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T03:31:57Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
     }
   ]
 }
