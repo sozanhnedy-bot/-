@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:51:22Z",
+  "updated_at": "2027-01-02T09:51:44Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27551,7 +27551,7 @@
       "agent_first": true,
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "created_at": "2027-01-02T06:50:01Z",
@@ -27609,15 +27609,21 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T09:51:44Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 299 كلمة وأقل من الحد 330، فرجع للكاتب."
         }
       ],
       "image": null,
-      "last_error_ar": "مقال قصير وفيه فقرات بلا معلومة: فقرة 2 (إعادة صياغة لكلام عام وتمهيد للتصعيد دون تفاصيل جديدة)، فقرة 5 (إعادة صياغة لتعثر المسارات الدبلوماسية وتأثيرها المذكور مسبقاً في الفقرة الثانية)، فقرة 7 (كلام عام وتكرار لتحذيرات تأثير التصعيد على الأمن والمنطقة)، فقرة 8 (كلام عام حول تأثير النزاع على الطيران وأسواق الطاقة دون تفاصيل جديدة) — البند رجع للكاتب يشيل الحشو أو يجيب معلومة من المصادر.",
-      "next_attempt_at": "2027-01-02T09:50:17Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 299 كلمة وأقل من الحد 330، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0018",
-      "stage": "writer",
-      "state": "running",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27648,8 +27654,8 @@
         ],
         "title": "إيران تطالب بعقد اجتماع طارئ لمجلس الأمن الدولي"
       },
-      "updated_at": "2027-01-02T09:51:21Z",
-      "started_at": "2027-01-02T09:51:21Z",
+      "updated_at": "2027-01-02T09:51:44Z",
+      "started_at": "2027-01-02T09:51:24Z",
       "fact_sheet": {
         "block_hash": "79fd83b3b0e2b9b1",
         "sheet": {
@@ -27753,7 +27759,7 @@
         }
       },
       "gates": {
-        "length": 2,
+        "length": 3,
         "other": 1
       },
       "rejection": {
@@ -27761,7 +27767,9 @@
         "signature": "مقال قصير وفيه فقرات بلا معلومه فقره # اعاده صياغه لكلام عام وتمهيد للتصعيد دون تفاصيل جدي",
         "count": 1
       },
-      "extension_tried": true
+      "extension_tried": true,
+      "short_words": 293,
+      "short_floor": 330
     },
     {
       "age_hours": 2.9,
@@ -29117,47 +29125,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T08:15:03Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T08:16:43Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0020 (المرحلة writer).",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T08:16:49Z",
-      "robot": "writer",
-      "status": "fact_sheet_cached",
-      "reason_ar": "ورقة الحقائق من الكاش (16 حقيقة) — مفيش نداء موديل جديد.",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T08:16:49Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 16 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T08:16:55Z",
-      "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 314 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270102-0020"
-    },
-    {
-      "at": "2027-01-02T08:16:55Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0020 في 10 ثانية (كود 1).",
-      "request_id": "NR-20270102-0020"
-    },
-    {
       "at": "2027-01-02T08:16:58Z",
       "robot": "radar",
       "status": "step_start",
@@ -30442,6 +30409,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0018 (المرحلة writer).",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T09:51:30Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 4321 حرف (النهاية 4321)",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T09:51:31Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (15 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T09:51:31Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 15 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T09:51:44Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T09:51:44Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 293 كلمة والمطلوب 330 — رجع للكاتب بعد محاولة التمديد.",
+      "request_id": "NR-20270102-0018"
+    },
+    {
+      "at": "2027-01-02T09:51:44Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0018 في 20 ثانية (كود 1).",
       "request_id": "NR-20270102-0018"
     }
   ]
