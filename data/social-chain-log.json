@@ -1,12 +1,12 @@
 {
-  "run_at": "2027-01-02T02:10:14Z",
-  "attempted_at": "2027-01-02T02:10:14Z",
-  "run_id": "53233896203",
-  "run_number": "226",
-  "event": "workflow_dispatch",
+  "run_at": "2027-01-02T02:15:51Z",
+  "attempted_at": "2027-01-02T02:15:51Z",
+  "run_id": "53234449933",
+  "run_number": "227",
+  "event": "push",
   "topic": null,
   "pick_reason": "لا يوجد خبر يصل إلى الحد الوثائقي اليوم",
-  "trend_note": "الرادار لم ينتج ملفًا حديثًا",
+  "trend_note": "الرادار أنتج 28 موضوعًا خلال 12 ساعة (طابور غرفة الأخبار)",
   "rejected": {
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «جيش»": 2,
     "مستبعد: موضوع سياسة — الكلمة المطابقة: «إسرائيل»": 1,
@@ -45,19 +45,6 @@
     }
   },
   "recent": [
-    {
-      "at": "2026-12-31T13:18:13Z",
-      "topic_id": null,
-      "gate": false,
-      "publish_exit": 0,
-      "platforms": {
-        "facebook": {
-          "date": null,
-          "post_id": null
-        }
-      },
-      "error": ""
-    },
     {
       "at": "2026-12-31T13:30:34Z",
       "topic_id": null,
@@ -190,6 +177,19 @@
     },
     {
       "at": "2027-01-02T02:10:14Z",
+      "topic_id": null,
+      "gate": false,
+      "publish_exit": 0,
+      "platforms": {
+        "facebook": {
+          "date": null,
+          "post_id": null
+        }
+      },
+      "error": ""
+    },
+    {
+      "at": "2027-01-02T02:15:51Z",
       "topic_id": null,
       "gate": false,
       "publish_exit": 0,
