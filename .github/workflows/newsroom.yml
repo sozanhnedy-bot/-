@@ -71,6 +71,8 @@ jobs:
       NEWSROOM_IMAGE_WAIT_SECONDS: "300"
       # مهلة الخطوة الواحدة على بند: ٥ دقايق. الهنّج يبقى فشل مكتوب بدل انتظار ربع ساعة.
       NEWSROOM_STEP_TIMEOUT_SECONDS: "300"
+      # الكاتب أوسع (٤٥٠): نداء التمديد قعد ٣٠٠ ثانية واتقفل مرتين على 0030.
+      NEWSROOM_WRITER_STEP_TIMEOUT_SECONDS: "450"
       # الناشر شغال صح وهو مستني الصورة، فمهلته ٦٠٠ ثانية.
       NEWSROOM_PUBLISHER_STEP_TIMEOUT_SECONDS: "600"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
