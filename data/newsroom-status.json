@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T13:53:09Z",
+  "generated_at": "2027-01-02T13:54:39Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 61,
+  "dropped_insufficient_sources": 62,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -221,12 +221,12 @@
     }
   ],
   "counts": {
-    "queued": 6,
+    "queued": 5,
     "running": 0,
     "blocked": 4,
     "done": 75,
     "failed": 1,
-    "dropped_insufficient_sources": 61,
+    "dropped_insufficient_sources": 62,
     "needs_review": 0
   },
   "items": [
@@ -1367,14 +1367,14 @@
     },
     {
       "request_id": "NR-20270102-0041",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "3 وفيات و3 إصابات في الكويت جراء هجمات إيرانية",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "المقال 305 كلمة وأقل من الحد 330، فرجع للكاتب."
+      "last_error_ar": "مصادر ناقصة (مادة خام): نصوص المصادر 84 كلمة وأقل من الحد 220 بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات على حشو، ومفيش كتابة من ملخص. (اتلقى 1 مصدر مقروء، منهم 1 مستقل (aawsat.com)؛ ناقص: مصدر تاني مستقل (أو مصدر رسمي واحد بتفاصيل قابلة للتحقق))"
     },
     {
       "request_id": "NR-20270102-0042",
