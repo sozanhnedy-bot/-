@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T06:55:16Z",
+  "updated_at": "2027-01-02T07:04:27Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27363,15 +27363,21 @@
           "reason_ar": "الرادار طلب خبرًا من ترند «سكاي نيوز عربية» (ترتيب 8 في google_trends_eg، ظهر 2027-01-02T04:00:00Z) من 3 مصادر.",
           "robot": "radar",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T07:04:27Z",
+          "robot": "coordinator",
+          "state": "dropped_not_important",
+          "reason_ar": "اسم قناة مش خبر: «سكاي نيوز عربية» اسم قناة تلفزيونية، مش حدث يستحق مقال. اترمى بأمر المشغّل ٢ يناير ٢٠٢٧ بعد ما الرادار طلبه."
         }
       ],
       "image": null,
-      "last_error_ar": null,
-      "next_attempt_at": "2027-01-02T07:38:56Z",
+      "last_error_ar": "اسم قناة مش خبر: «سكاي نيوز عربية» اسم قناة تلفزيونية، مش حدث يستحق مقال. اترمى بأمر المشغّل ٢ يناير ٢٠٢٧ بعد ما الرادار طلبه.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0019",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "dropped_not_important",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27412,7 +27418,8 @@
           "traffic": "1000+"
         }
       },
-      "updated_at": "2027-01-02T06:53:56Z"
+      "updated_at": "2027-01-02T07:04:27Z",
+      "drop_reason": "اسم قناة مش خبر: «سكاي نيوز عربية» اسم قناة تلفزيونية، مش حدث يستحق مقال. اترمى بأمر المشغّل ٢ يناير ٢٠٢٧ بعد ما الرادار طلبه."
     }
   ],
   "log": [
