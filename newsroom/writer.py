@@ -155,6 +155,8 @@ PROMPT = """اكتب تقريرًا خبريًا عربيًا من ورقة ال
 2ب-3. قبل ما تسلّم، راجع كل جملة لوحدها: لو حسّيت إنها ممكن تكون في المصدر بنفس الترتيب،
    أعد كتابتها بتركيب مختلف قبل التسليم.
 2ج. أي اقتباس حرفي بين علامتي «» ومعه اسم المصدر في نفس الجملة، وبحد أقصى سطر واحد قصير.
+   ولو مش عارف مين صاحب الكلام، ما تحطوش بين علامتي تنصيص خالص — اكتبه كلام غير
+   مباشر («وذكر أن…»، «وأشار إلى أن…»). الاقتباس من غير صاحبه بيضيّع الخبر كله.
 2د. ممنوع تحط رابط (http أو www) جوه علامتي «» أو في وسط النص؛ الروابط مكانها سطر المصدر بس.
 2هـ. التواريخ والأيام تفضل عربي زي المصدر («الإثنين الثامن من ديسمبر»)، وممنوع تخلط
    كلام عربي برقم لاتيني في نفس التركيب («الثامن و20»). الأرقام العادية زي ما هي في
@@ -1339,6 +1341,84 @@ def duplicate_on_blog(title: str, entries: list[tuple[str, str]]) -> tuple[str, 
     return None
 
 
+QUOTE_PATTERN = re.compile(r"«([^»]{1,400})»")
+
+
+def _speech_quote(text: str) -> bool:
+    """اقتباس كلام فعلاً، مش اسم برنامج ولا رابط ولا تسمية رسمية."""
+    lowered = str(text or "").lower()
+    if "http" in lowered or "www." in lowered or lowered.count("/") >= 2:
+        return False
+    if not re.search(r"[\u0600-\u06FF]", lowered) and len(common.normalize_ar(text).split()) <= 3:
+        return False
+    if len(common.normalize_ar(text).split()) <= 2:
+        return False
+    return not editor.looks_like_name(text)
+
+
+def quote_source_name(quote: str, sources: list[dict]) -> str:
+    """اسم المصدر اللي نصه فيه الاقتباس ده (أو سلسلة فاضية لو مش موجود في أي مصدر)."""
+    needle = common.normalize_ar(quote)[:60]
+    if len(needle) < 12:
+        return ""
+    for source in sources:
+        name = str(source.get("name") or "").strip()
+        if name and needle in common.normalize_ar(source.get("text")):
+            return name
+    return ""
+
+
+def repair_quotes(article: dict, item: dict) -> tuple[int, int]:
+    """اقتباس من غير اسم مصدره: يتسمى من نص المصدر، وإلا يتحوّل كلام غير مباشر.
+
+    الحادثة (٢ يناير ٢٠٢٧): بندين (NR-20270102-0002 و0003) اتقفلوا على بوابة «quotes»
+    في ساعتين، الاتنين «اقتباس بدون اسم مصدره». البوابة عملت شغلها صح، بس الخبر ضاع
+    بعد محاولتين. القرار: الإصلاح في الكاتب — الاقتباس يتكتب ومعاه اسم مصدره من نص
+    المصدر، ولو مش معروف مين صاحبه يتحوّل كلام غير مباشر. ضياع الخبر أسوأ من صياغة
+    غير مباشرة. البوابة نفسها ما اتلمستش.
+    """
+    html = str(article.get("html") or "")
+    if "«" not in html:
+        return 0, 0
+    sources = editor.load_source_texts(str(item.get("request_id") or ""))
+    names = [str(source.get("name") or "").strip() for source in sources]
+    names += [str(source.get("name") or "").strip() for source in (article.get("sources") or [])]
+    names = [name for name in names if name]
+    normalized_names = [common.normalize_ar(name) for name in names]
+    named = 0
+    indirect = 0
+    parts = re.split(r"(?i)</p>", html)
+    for index, part in enumerate(parts):
+        plain = common.strip_tags(part)
+        if "«" not in plain:
+            continue
+        plain_norm = common.normalize_ar(plain)
+        # الباراجراف بيسمّي مصدره خلاص: مفيش حاجة نعملها
+        if any(name and name in plain_norm for name in normalized_names):
+            continue
+        speech = [match.group(1).strip() for match in QUOTE_PATTERN.finditer(plain)
+                  if _speech_quote(match.group(1))]
+        if not speech:
+            continue
+        matched = ""
+        for text in speech:
+            matched = quote_source_name(text, sources)
+            if matched:
+                break
+        if matched:
+            parts[index] = part + f"، حسب {matched}."
+            named += 1
+        else:
+            for text in speech:
+                part = part.replace(f"«{text}»", text)
+            parts[index] = part
+            indirect += 1
+    if named or indirect:
+        article["html"] = "</p>".join(parts)
+        article["text"] = common.strip_tags(article["html"])
+    return named, indirect
+
+
 def handler(queue: dict, item: dict | None) -> None:
     if item is None:
         raise common.Fatal("الكاتب محتاج كود شغلانة: --request-id.")
@@ -1607,6 +1687,12 @@ def handler(queue: dict, item: dict | None) -> None:
         raise common.Rejection(reason, target_stage=common.STAGE_WRITER)
     check_padding(article["title"], article["text"])
     article = enforce_originality(article, item, queue, client, model, topic, allowed)
+    named, indirect = repair_quotes(article, item)
+    if named or indirect:
+        common.log_run(queue, "writer", "quotes_repaired",
+                       f"اقتباسات من غير اسم مصدر: {named} اتسمى من نص المصدر، "
+                       f"و{indirect} اتحوّل كلام غير مباشر قبل المحرر.", item["request_id"])
+        common.save_queue(queue)
 
     src_line = ""
     if article["sources"]:
