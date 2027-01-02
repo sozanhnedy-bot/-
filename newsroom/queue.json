@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:05:58Z",
+  "updated_at": "2027-01-02T02:18:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24149,6 +24149,12 @@
           "reason_ar": "استنى 29 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T02:18:51Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -24157,8 +24163,8 @@
       "publication": null,
       "request_id": "NR-20270101-0048",
       "stage": "publisher",
-      "started_at": "2027-01-02T01:38:42Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T02:18:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -24183,7 +24189,7 @@
         ],
         "title": "انفجارات في طهران ومشهد.. وحديث عن اغتيال قيادي إيراني بارز"
       },
-      "updated_at": "2027-01-02T01:38:43Z",
+      "updated_at": "2027-01-02T02:18:51Z",
       "written_by": "agent",
       "cover_rounds": 1,
       "gates": {
@@ -25230,13 +25236,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T00:12:31Z",
-      "robot": "radar",
-      "status": "queued",
-      "reason_ar": "طلب جديد NR-20270102-0001: الرادار طلب الخبر «صفارات الإنذار تدوي في تل أبيب بعد سلسلة انفجارات في إيران» من 2 مصادر (مسار الخلاصات).",
-      "request_id": "NR-20270102-0001"
-    },
     {
       "at": "2027-01-02T00:12:34Z",
       "robot": "radar",
@@ -26516,6 +26515,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T02:18:51Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0048 (المرحلة publisher).",
+      "request_id": "NR-20270101-0048"
     }
   ]
 }
