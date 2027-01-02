@@ -990,6 +990,9 @@ def check_length(article: dict, topic: dict | None = None, written_by: str = "")
     else:
         # حتى لو المقال محفوظ بأرضية قديمة (٢٥٠/٢٠٠)، المحرر بيقيس على الأرضية الحالية.
         floor = max(int(article.get("words_floor") or 0), writer.MIN_WORDS)
+    # الحد الأدنى الصارم: مهما كانت الأرضية، أقل من ٢٥٠ كلمة ما ينشرش.
+    if str(written_by or "").strip() != "agent":
+        floor = max(floor, common.ARTICLE_HARD_MIN_WORDS)
     if words < floor:
         raise common.Rejection(f"طول المقال {words} كلمة وأقل من الحد {floor}، فرجع للكاتب.",
                                target_stage=common.STAGE_WRITER)
