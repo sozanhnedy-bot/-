@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T00:12:34Z",
+  "updated_at": "2027-01-02T00:19:51Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -23400,6 +23400,12 @@
           "reason_ar": "استنى 30 دقيقة: آخر نشر لسه ما كملش الحد الأدنى بين البوستات.",
           "robot": "publisher",
           "state": "blocked"
+        },
+        {
+          "at": "2027-01-02T00:19:51Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "fact_sheet": {
@@ -23493,8 +23499,8 @@
       "rejection": null,
       "request_id": "NR-20270101-0045",
       "stage": "publisher",
-      "started_at": "2027-01-01T23:49:51Z",
-      "state": "blocked",
+      "started_at": "2027-01-02T00:19:51Z",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -23519,7 +23525,7 @@
         ],
         "title": "إحباط مخطط إرهابي في طرطوس... والقبض على قيادي «داعشي» في الجنوب"
       },
-      "updated_at": "2027-01-01T23:49:51Z",
+      "updated_at": "2027-01-02T00:19:51Z",
       "written_by": "agent"
     },
     {
@@ -24149,12 +24155,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-01T22:42:56Z",
-      "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نادي الفيحاء"
-    },
     {
       "at": "2027-01-01T22:42:56Z",
       "robot": "radar",
@@ -25432,6 +25432,13 @@
       "robot": "radar",
       "status": "step_end",
       "reason_ar": "الرادار خلّص في 11 ثانية (كود 0)."
+    },
+    {
+      "at": "2027-01-02T00:19:51Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270101-0045 (المرحلة publisher).",
+      "request_id": "NR-20270101-0045"
     }
   ]
 }
