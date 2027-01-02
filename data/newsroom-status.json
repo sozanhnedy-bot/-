@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:05:44Z",
+  "generated_at": "2027-01-02T09:16:03Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 2,
+    "queued": 3,
     "running": 0,
     "blocked": 1,
     "done": 74,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0002",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "توقعات الأبراج لعام 2027: اهتمام واسع بالاستقرار المالي والتطور المهني وليلة رأس السنة",
-      "trend": {
-        "appeared_at": "2026-12-30T21:50:00Z",
-        "geo": "EG",
-        "rank": 6,
-        "source": "google_trends_eg",
-        "title": "برج العقرب 2027",
-        "traffic": "200+"
-      },
-      "url": "https://ain-alkhabar-news.blogspot.com/2026/12/2027_01178283604.html",
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "قرار ٣١ ديسمبر: الموضوع مش خبر (أبراج/توقعات) — البوست رجع مسودة."
-    },
     {
       "request_id": "NR-20261231-0003",
       "state": "dropped_insufficient_sources",
@@ -1457,7 +1439,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 439 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 141 كلمة وأقل من الحد 450، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1555,6 +1537,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "الاقتصاد الأميركي بين رهانات الذكاء الاصطناعي وعبء الدين في 2027",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0026",
+      "state": "queued",
+      "stage": "writer",
+      "title": "قرقاش: عدوان إيران يعمّق مأزقها ويفاقم أزمة المنطقة",
       "trend": null,
       "url": null,
       "image_ours": false,
