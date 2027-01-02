@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:39:18Z",
+  "updated_at": "2027-01-02T03:39:20Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25969,6 +25969,12 @@
           "reason_ar": "الكاتب سلّم مقال «أنظار دولية نحو مصير المرشد الإيراني عقب هجمات عسكرية مشتركة» (277 كلمة، 2 مصادر).",
           "robot": "writer",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T03:39:20Z",
+          "robot": "illustrator",
+          "state": "running",
+          "reason_ar": "بدأ illustrator التنفيذ."
         }
       ],
       "image": null,
@@ -25977,7 +25983,7 @@
       "publication": null,
       "request_id": "NR-20270102-0009",
       "stage": "illustrator",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -26002,8 +26008,8 @@
         ],
         "title": "أنباء عن محاولة اغتيال مجتبى خامنئي.. ماذا نعرف حتى الآن؟"
       },
-      "updated_at": "2027-01-02T03:39:15Z",
-      "started_at": "2027-01-02T03:38:59Z",
+      "updated_at": "2027-01-02T03:39:20Z",
+      "started_at": "2027-01-02T03:39:20Z",
       "fact_sheet": {
         "block_hash": "d8dc301d536bf941",
         "sheet": {
@@ -26119,13 +26125,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T02:01:57Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0003"
-    },
     {
       "at": "2027-01-02T02:02:05Z",
       "robot": "writer",
@@ -27390,6 +27389,13 @@
       "robot": "writer",
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0009 في 17 ثانية (كود 0).",
+      "request_id": "NR-20270102-0009"
+    },
+    {
+      "at": "2027-01-02T03:39:20Z",
+      "robot": "illustrator",
+      "status": "step_start",
+      "reason_ar": "illustrator بدأ على NR-20270102-0009 (المرحلة illustrator).",
       "request_id": "NR-20270102-0009"
     }
   ]
