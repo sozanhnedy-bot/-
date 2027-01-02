@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-02T12:56:00Z",
+  "generated_at": "2027-01-02T12:58:29Z",
   "needs_attention": true,
-  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0037 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · 1 خبر منشور بصورة حقوقها غير معروفة.",
+  "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quot · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
     "published_at": "2027-01-02T14:22:20+02:00",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
@@ -212,7 +212,7 @@
   ],
   "waiting": [],
   "waiting_count": 0,
-  "stuck_count": 5,
+  "stuck_count": 4,
   "looping": [
     {
       "request_id": "NR-20270102-0012",
@@ -221,9 +221,9 @@
     }
   ],
   "counts": {
-    "queued": 4,
+    "queued": 5,
     "running": 1,
-    "blocked": 5,
+    "blocked": 4,
     "done": 75,
     "failed": 1,
     "dropped_insufficient_sources": 61,
@@ -1406,7 +1406,7 @@
     },
     {
       "request_id": "NR-20270102-0037",
-      "state": "blocked",
+      "state": "queued",
       "stage": "writer",
       "title": "شركة مصر للطيران القابضة",
       "trend": {
@@ -1420,7 +1420,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "حصة الموديل خلصت (RateLimitError): Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this"
+      "last_error_ar": "الكاتب لسه قريب من صياغة «الجزيرة نت» (تشابه 28%) بعد 3 جولات تصحيح: «تأثرت نحو 46 منشأة جوية تجارية في الإقليم بقرارات التعليق والإغلاق الشامل، وذلك ». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
     },
     {
       "request_id": "NR-20270102-0038",
