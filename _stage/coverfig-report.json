@@ -1,13 +1,21 @@
 {
-  "at": "20270102T123649Z",
+  "at": "20270102T123945Z",
   "result": {
     "post_id": "1336037613564058723",
     "title": "رصد صواريخ إيرانية قرب قبرص واعتراض أخرى سعودياً",
     "url": "https://ain-alkhabar-news.blogspot.com/2027/01/blog-post_478.html",
-    "backup": "_stage/backups/coverfig-1336037613564058723-20270102T123649Z.html",
+    "backup": "_stage/backups/coverfig-1336037613564058723-20270102T123945Z.html",
     "before_bytes": 6343,
     "had_figure": true,
-    "action": "skipped_has_cover",
-    "cover_backfill": "closed:NR-20270102-0028"
+    "checks": {
+      "figure_present": true,
+      "old_image_gone": true,
+      "body_unchanged": true,
+      "caption_once": true,
+      "url_unchanged": true
+    },
+    "after_bytes": 6530,
+    "action": "replaced",
+    "cover_backfill": "queue_not_found"
   }
 }
