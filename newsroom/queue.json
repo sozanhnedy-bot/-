@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:40:22Z",
+  "updated_at": "2027-01-02T09:40:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -28570,14 +28570,14 @@
     {
       "request_id": "NR-20270102-0025",
       "created_at": "2027-01-02T08:50:29Z",
-      "updated_at": "2027-01-02T09:40:22Z",
-      "state": "running",
+      "updated_at": "2027-01-02T09:40:39Z",
+      "state": "queued",
       "stage": "writer",
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
-      "next_attempt_at": "2027-01-02T09:39:06Z",
-      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب.",
+      "next_attempt_at": "2027-01-02T09:42:39Z",
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
       "topic": {
         "title": "الاقتصاد الأميركي بين رهانات الذكاء الاصطناعي وعبء الدين في 2027",
         "primary_url": "https://aawsat.com/node/5359409",
@@ -28637,10 +28637,16 @@
           "robot": "writer",
           "state": "running",
           "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T09:40:39Z",
+          "robot": "writer",
+          "state": "queued",
+          "reason_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}] (محاولة 2: إعادة بعد 120 ثانية)"
         }
       ],
       "agent_first": true,
-      "started_at": "2027-01-02T09:40:22Z",
+      "started_at": "2027-01-02T09:40:25Z",
       "fact_sheet": {
         "block_hash": "6d72381d3bf460e1",
         "sheet": {
@@ -28738,11 +28744,11 @@
       "short_words": 434,
       "short_floor": 330,
       "gates": {
-        "other": 1
+        "other": 2
       },
       "rejection": {
         "robot": "writer",
-        "signature": "المقال ما استندش لمصدرين معروفين مع روابطهما فرجع للكاتب",
+        "signature": "عطل غير متوقع في writer internalservererror error code # error code # message this model i",
         "count": 1
       }
     },
@@ -28946,30 +28952,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T07:33:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «dubai» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T07:33:33Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «سعر جرام الذهب عيار 24 سعر الذهب اليوم» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T07:33:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سي إن إن بالعربية» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T07:33:33Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T07:33:33Z",
       "robot": "radar",
@@ -30243,6 +30225,34 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0025 (المرحلة writer).",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:40:30Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 5000 حرف (النهاية 5000)",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:40:30Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (20 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:40:30Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0025"
+    },
+    {
+      "at": "2027-01-02T09:40:39Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0025 في 15 ثانية (كود 1).",
       "request_id": "NR-20270102-0025"
     }
   ]
