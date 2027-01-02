@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:27:18Z",
+  "updated_at": "2027-01-02T14:27:30Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 13,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 51,
+      "www.alquds.co.uk": 52,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -34611,22 +34611,24 @@
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     },
     {
-      "at": "2027-01-02T14:25:37Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T14:25:37Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
-      "at": "2027-01-02T14:27:18Z",
+      "at": "2027-01-02T14:27:06Z",
       "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0047 (المرحلة writer).",
+      "status": "banned_source_dropped",
+      "reason_ar": "مصادر من قايمة الممنوع اتشالت قبل بناء البند: RT عربية (rtarabic.com). فضل 2 مصدر مسموح.",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:27:10Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 16)",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:27:10Z",
+      "robot": "writer",
+      "status": "sources_dropped",
+      "reason_ar": "شيلنا 1 مصدر نصه أقل من 100 حرف (www.alquds.co.uk) — مش مصادر ومش محسوبة مقروءة.",
       "request_id": "NR-20270102-0047"
     }
   ],
@@ -36180,6 +36182,26 @@
       "json_mode": true,
       "label": "العنوان والمتن",
       "request_id": "NR-20270102-0046"
+    },
+    {
+      "at": "2027-01-02T14:27:16Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 1763,
+      "completion_tokens": 717,
+      "json_mode": true,
+      "label": "ورقة الحقائق",
+      "request_id": "NR-20270102-0047"
+    },
+    {
+      "at": "2027-01-02T14:27:23Z",
+      "model": "gemini-3.5-flash-lite",
+      "status": "ok",
+      "prompt_tokens": 2660,
+      "completion_tokens": 44,
+      "json_mode": true,
+      "label": "المقال",
+      "request_id": "NR-20270102-0047"
     }
   ]
 }
