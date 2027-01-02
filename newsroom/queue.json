@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:15:00Z",
+  "updated_at": "2027-01-02T08:16:43Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27707,6 +27707,12 @@
           "robot": "writer",
           "state": "queued",
           "reason_ar": "المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+        },
+        {
+          "at": "2027-01-02T08:16:43Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
         }
       ],
       "image": null,
@@ -27715,7 +27721,7 @@
       "publication": null,
       "request_id": "NR-20270102-0020",
       "stage": "writer",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -27740,8 +27746,8 @@
         ],
         "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية"
       },
-      "updated_at": "2027-01-02T08:14:55Z",
-      "started_at": "2027-01-02T08:14:39Z",
+      "updated_at": "2027-01-02T08:16:43Z",
+      "started_at": "2027-01-02T08:16:43Z",
       "fact_sheet": {
         "block_hash": "69385dd4812e5e1f",
         "sheet": {
@@ -27963,12 +27969,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:11Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «سيارة» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T06:50:11Z",
       "robot": "radar",
@@ -29200,6 +29200,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T08:16:43Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0020 (المرحلة writer).",
+      "request_id": "NR-20270102-0020"
     }
   ]
 }
