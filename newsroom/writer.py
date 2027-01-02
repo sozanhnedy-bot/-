@@ -1395,6 +1395,15 @@ def handler(queue: dict, item: dict | None) -> None:
                        f"{(item.get('topic') or {}).get('source_outlets')} منافذ — "
                        "البند بيتكتب ويتسجل single_source.", item["request_id"])
         common.save_queue(queue)
+    elif str(item.get("written_by") or "") == "agent":
+        # بند كتبه الوكيل: الفحص القبلي بتاعه (قراءة المصادر وحساب كلماتها) اتعمل
+        # قبل الكتابة، والنص متفق عليه. بوابة الـ450 بتحكم على ملف المصادر اللي
+        # جمعه الرادار، مش على اللي الوكيل قرياه، فمينفعش ترمي شغل مكتوب.
+        common.log_run(queue, "writer", "agent_written_skip_source_gate",
+                       f"البند مكتوب بيد الوكيل ({source_words} كلمة في ملف المصادر) — "
+                       "بوابة الحد الأدنى للمادة الخام مش بتتطبق على نص الوكيل.",
+                       item["request_id"])
+        common.save_queue(queue)
     elif source_words < MIN_SOURCE_WORDS:
         reason = (f"مصادر ناقصة (مادة خام): نصوص المصادر {source_words} كلمة وأقل من الحد "
                   f"{MIN_SOURCE_WORDS} بعد محاولة المتصفح — الخبر اترمى قبل ما نحرق محاولات "

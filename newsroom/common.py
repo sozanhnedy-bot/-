@@ -429,7 +429,54 @@ def log_failure_only(reason: str, robot: str = "coordinator") -> bool:
 QUEUE_SCHEMA_VERSION = 1
 
 
-def save_queue(queue: dict) -> None:
+STAGE_ORDER = {
+    STAGE_WRITER: 0,
+    STAGE_ILLUSTRATOR: 1,
+    STAGE_EDITOR: 2,
+    STAGE_PUBLISHER: 3,
+    STAGE_DONE: 4,
+}
+
+# الحقول اللي بتتشال من الريموت لما يكون الريموت متقدّم: المرحلة والحالة وكل اللي
+# بيترتب عليها. من غيرها الروبوت بيحفظ نسخته القديمة ويكتب فوق شغل أحدث.
+NEWER_WINS_FIELDS = (
+    "stage", "state", "article", "publication", "written_by", "image",
+    "next_attempt_at", "last_error_ar", "cover_rounds", "attempts", "events",
+)
+
+
+def stage_rank(item: dict | None) -> int:
+    """ترتيب المرحلة: كل ما الرقم كبر، البند أبعد في المسار."""
+    return STAGE_ORDER.get(str((item or {}).get("stage") or ""), -1)
+
+
+def keep_newer_remote_items(queue: dict, remote: dict | None = None) -> list[str]:
+    """البند اللي الريموت متقدّم فيه عن نسختنا مايتكتبش عليه.
+
+    الحادثة (٢ يناير ٢٠٢٧): جولة بدأت قبل دمج الوكيل، فشافت 0048 عند الكاتب،
+    ورمته «مصادر ناقصة» وهي محفوظة عند الناشر بنص جاهز. الكتابة دي مسحت شغل
+    مكتوب ومتفق عليه. القاعدة هنا: المرحلة الأبعد هي اللي تكسب، مهما كان
+    الروبوت اللي بيحفظ. دالة نقية عشان تتست من غير git.
+    """
+    if remote is None:
+        remote = _remote_queue_json()
+    if not isinstance(remote, dict):
+        return []
+    remote_items = {str(i.get("request_id")): i for i in (remote.get("items") or [])}
+    moved: list[str] = []
+    for item in queue.get("items") or []:
+        rid = str(item.get("request_id") or "")
+        other = remote_items.get(rid)
+        if not other or stage_rank(other) <= stage_rank(item):
+            continue
+        for key in NEWER_WINS_FIELDS:
+            if key in other:
+                item[key] = other[key]
+        moved.append(rid)
+    return moved
+
+
+def save_queue(queue: dict, allow_rewind: bool = False) -> None:
     """يكتب الطابور على القرص. طابور مش طابور حقيقي مايتكتبش.
 
     الحادثة (٣٠ ديسمبر): تست شغّل write_in_sections بالطابور الوهمي
@@ -439,6 +486,14 @@ def save_queue(queue: dict) -> None:
     """
     if not isinstance(queue, dict) or queue.get("schema_version") != QUEUE_SCHEMA_VERSION:
         raise Fatal("طابور مالوش schema_version — مش هنكتبه فوق الطابور الحقيقي.")
+    # حارس «الأحدث بيكسب»: لو الريموت متقدّم في بند، نسختنا القديمة مايتكتبش عليها.
+    # الحارس بيشتغل قبل أي كتابة، فحتى لو الروبوت رمى البند أو رجّعه، المرحلة
+    # الأبعد اللي على main هي اللي تفضل.
+    # allow_rewind للأوامر اللي بترجّع بند لورا بقرار مقصود (requeue/unpublish):
+    # دي مش روبوت شايف نسخة قديمة، دي أمر صريح من المشغّل.
+    restored = [] if allow_rewind else keep_newer_remote_items(queue)
+    if restored:
+        print("[queue] مراحل أحدث على main اتحفظت: " + "، ".join(restored), flush=True)
     # حارس ضد الكتابة من الصفر (٣١ ديسمبر): جولة وقعت باستثناء، load_queue رجّعت
     # طابور فاضي (الملف كان غير مقروء)، وsave_queue كتبته فوق الطابور الحقيقي —
     # فالتاريخ كله (٢٠٠ سطر لوج) اتمسح. طابور فاضي مايكتبش فوق طابور فيه بنود.

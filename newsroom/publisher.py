@@ -470,6 +470,15 @@ def verify_published_image(post_url: str, image_url: str) -> None:
     يتراجع، بدل ما يعدّي وهو شايل صورة غلط.
     """
     name = image_url.rsplit("/", 1)[-1]
+    # الصورة لازم تكون متاحة على دومين الموقع قبل ما نحكم على الصفحة.
+    # ٢ يناير ٢٠٢٧: 0043 اتنشر والصورة كانت لسه على deploy، فالفحص شاف صفحة
+    # من غير صورة ووقف البند blocked ٣٣ دقيقة بحجة كاذبة، والصورة كانت موجودة
+    # في البوست فعلًا. الانتظار هنا أرخص من إنذار كاذب بيشبه العطل الحقيقي.
+    if image_url:
+        image_deadline = time.time() + IMAGE_WAIT_SECONDS
+        while not common.http_head_ok(image_url) and time.time() < image_deadline:
+            print(f"[publisher] الصورة لسه مش متاحة قبل فحص البوست: {image_url}", flush=True)
+            time.sleep(IMAGE_POLL_SECONDS)
     problem = "الصفحة ما اتقرتش"
     deadline = time.time() + PUBLISH_VERIFY_SECONDS
     while True:

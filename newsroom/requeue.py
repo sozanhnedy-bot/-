@@ -43,7 +43,7 @@ def main() -> int:
     common.log_run(queue, "requeue", "requeued",
                    f"{args.request_id} رجعت للطابور في مرحلة {args.stage} "
                    f"(كانت {before['state']} في {before['stage']}).", args.request_id)
-    common.save_queue(queue)
+    common.save_queue(queue, allow_rewind=True)
 
     if args.json:
         print(json.dumps({"request_id": args.request_id, "before": before, "stage": args.stage},
