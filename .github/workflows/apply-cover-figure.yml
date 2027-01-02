@@ -100,8 +100,29 @@ jobs:
                  "backup": str(bpath), "before_bytes": len(before.encode()),
                  "had_figure": "<figure" in before}
 
-          if "<figure" in before:
-              row["action"] = "skipped_has_cover"
+          if "<figure" in before and IMG in before:
+              # نفس الصورة موجودة بالفعل: مفيش حاجة نعملها.
+              row["action"] = "skipped_same_image"
+          elif "<figure" in before:
+              # قرار ٢ يناير ٢٠٢٧: البوست اللي غلافه غلط كان بيتساب زي ما هو
+              # («skipped_has_cover»)، فإحنا كنا بنشغّل الوركفلو ونطمن وهو ما بيعملش
+              # حاجة. بقى يستبدل أول <figure> بالغلاف الجديد، والباك أب موجود فوق.
+              import re as _re
+              old_fig = _re.search(r"(?s)<figure.*?</figure>", before)
+              tail = before[old_fig.end():] if old_fig else before
+              head = before[:old_fig.start()] if old_fig else ""
+              api("PATCH", {"content": head + FIGURE + tail})
+              after = api().get("content") or ""
+              checks = {
+                  "figure_present": FIGURE in after,
+                  "old_image_gone": (old_fig.group(0)[:120] not in after) if old_fig else True,
+                  "body_unchanged": after.endswith(tail),
+                  "caption_once": after.count(CAP) == 1,
+                  "url_unchanged": api().get("url") == url0,
+              }
+              row["checks"] = checks
+              row["after_bytes"] = len(after.encode())
+              row["action"] = "replaced" if all(checks.values()) else "check_failed"
           else:
               pos = before.find("<p")
               if pos < 0:
