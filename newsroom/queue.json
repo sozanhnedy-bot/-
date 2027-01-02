@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:34:21Z",
+  "updated_at": "2027-01-02T11:35:39Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -29234,12 +29234,10 @@
     {
       "request_id": "NR-20270102-0028",
       "created_at": "2027-01-02T09:36:41Z",
-      "updated_at": "2027-01-02T11:24:40Z",
-      "state": "running",
+      "updated_at": "2027-01-02T11:35:39Z",
+      "state": "queued",
       "stage": "publisher",
-      "attempts": {
-        "writer": 2
-      },
+      "attempts": {},
       "next_attempt_at": null,
       "last_error_ar": null,
       "topic": {
@@ -29443,6 +29441,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T11:35:39Z",
+          "robot": "requeue",
+          "state": "queued",
+          "reason_ar": "الشغلانة رجعت للطابور في مرحلة publisher بعد إصلاح السبب."
         }
       ],
       "agent_first": true,
@@ -30279,13 +30283,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T09:47:16Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0025 في 12 ثانية (كود 1).",
-      "request_id": "NR-20270102-0025"
-    },
     {
       "at": "2027-01-02T09:47:20Z",
       "robot": "coordinator",
@@ -31623,6 +31620,13 @@
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0036 (المرحلة writer).",
       "request_id": "NR-20270102-0036"
+    },
+    {
+      "at": "2027-01-02T11:35:39Z",
+      "robot": "requeue",
+      "status": "requeued",
+      "reason_ar": "NR-20270102-0028 رجعت للطابور في مرحلة publisher (كانت running في publisher).",
+      "request_id": "NR-20270102-0028"
     }
   ]
 }
