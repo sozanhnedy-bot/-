@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:50:52Z",
+  "updated_at": "2027-01-02T08:07:02Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27776,6 +27776,12 @@
           "robot": "agent",
           "state": "queued",
           "reason_ar": "agent-written; ready at publisher stage."
+        },
+        {
+          "at": "2027-01-02T08:07:02Z",
+          "robot": "publisher",
+          "state": "running",
+          "reason_ar": "بدأ publisher التنفيذ."
         }
       ],
       "image": null,
@@ -27784,7 +27790,7 @@
       "publication": null,
       "request_id": "NR-20270102-0021",
       "stage": "publisher",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27815,8 +27821,9 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T07:33:34Z",
-      "written_by": "agent"
+      "updated_at": "2027-01-02T08:07:02Z",
+      "written_by": "agent",
+      "started_at": "2027-01-02T08:07:02Z"
     },
     {
       "age_hours": 0.82,
@@ -27868,12 +27875,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:01Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «hava durumu» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
     {
       "at": "2027-01-02T06:50:01Z",
       "robot": "radar",
@@ -29100,6 +29101,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح. آخر السجل: To https://github.com/sozanhnedy-bot/- · b95beb6..63ba51c  HEAD -> main · [main e1c47ac] newsroom: تحديث الطابور بعد الجولة · 2 files changed, 19 insertions(+), 27 deletions(-) · From https://github.com/sozanhnedy-bot/- · * branch            main       -> FETCH_HEAD"
+    },
+    {
+      "at": "2027-01-02T08:07:02Z",
+      "robot": "publisher",
+      "status": "step_start",
+      "reason_ar": "publisher بدأ على NR-20270102-0021 (المرحلة publisher).",
+      "request_id": "NR-20270102-0021"
     }
   ]
 }
