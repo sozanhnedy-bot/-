@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T14:25:32Z",
+  "generated_at": "2027-01-02T14:28:06Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0036 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس ا · NR-20270102-0017 blocked: عنوان المقال ناقص أو طويل بشكل غير صالح، فالمقال اترفض قبل النشر. — توقفت بعد 4 محاولات فاشلة في نفس البوابة (other) في  · NR-20270102-0030 blocked: عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is curre · NR-20270102-0032 blocked: المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب. — توقفت بعد 3 محاولات فاشلة في نفس البوابة (other) في writer، · NR-20270102-0036 blocked: المتن فيه أكتر من خبر (أكتر من موضوع أو بلد في نفس البوست). البند رجع للكاتب يكتب خبر واحد على نفس الحدث. — توقفت بعد 3  · NR-20270102-0044 blocked: خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش ف · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -167,7 +167,7 @@
     }
   ],
   "stopped_for_cover": [],
-  "dropped_insufficient_sources": 63,
+  "dropped_insufficient_sources": 64,
   "dropped_not_important": [
     {
       "request_id": "NR-20270101-0032",
@@ -226,21 +226,10 @@
     "blocked": 5,
     "done": 76,
     "failed": 1,
-    "dropped_insufficient_sources": 63,
+    "dropped_insufficient_sources": 64,
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20270101-0001",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "ترمب: لم نتخذ قراراً بشأن ضربات جديدة على إيران",
-      "trend": null,
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "مكرر: نفس خبر «ترامب لم يحسم قراره بشأن ضرب إيران» اتنشر على المدونة الساعة 00:01 القاهرة (https://ain-alkhabar-news.blogspot.com/2027/01/blog-post.html) قبل ما البند ده يوصل، فاترمى بدل ما ينشر نفس القصة مرتين."
-    },
     {
       "request_id": "NR-20270101-0002",
       "state": "done",
@@ -1393,14 +1382,14 @@
     },
     {
       "request_id": "NR-20270102-0047",
-      "state": "queued",
-      "stage": "writer",
+      "state": "dropped_insufficient_sources",
+      "stage": "done",
       "title": "هل تنجح العمليات العسكرية الأمريكية الإسرائيلية الجديدة في إخضاع إيران؟",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "مصادر غير كافية للكتابة: المصدر لا يحتوي على حقائق كافية لتغطية هيكل التقرير المطلوب بالكامل. — الخبر اترمى، ومفيش كتابة من ملخص."
     },
     {
       "request_id": "NR-20270102-0048",
@@ -1436,6 +1425,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "موسكو: متضامنون مع إيران ودول الخليج العربية التي أصبحت رهينة لمغامرات واشنطن وتل أبيب",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0051",
+      "state": "queued",
+      "stage": "writer",
+      "title": "السعودية تدين الاعتداءات الإيرانية على دول عربية",
       "trend": null,
       "url": null,
       "image_ours": false,
