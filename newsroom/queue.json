@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:48:37Z",
+  "updated_at": "2027-01-02T02:48:41Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25692,13 +25692,6 @@
     {
       "at": "2027-01-02T01:05:28Z",
       "robot": "writer",
-      "status": "too_short",
-      "reason_ar": "المقال 230 كلمة والمطلوب 250 — رجع للكاتب من غير تمديد.",
-      "request_id": "NR-20270101-0050"
-    },
-    {
-      "at": "2027-01-02T01:05:28Z",
-      "robot": "writer",
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270101-0050 في 14 ثانية (كود 1).",
       "request_id": "NR-20270101-0050"
@@ -26958,6 +26951,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0005 في 18 ثانية (كود 1).",
       "request_id": "NR-20270102-0005"
+    },
+    {
+      "at": "2027-01-02T02:48:41Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
