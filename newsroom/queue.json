@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:39:10Z",
+  "updated_at": "2027-01-02T08:39:13Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27966,14 +27966,19 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:39:10Z",
+      "updated_at": "2027-01-02T08:39:12Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T08:39:10Z",
+      "started_at": "2027-01-02T08:39:12Z",
       "cover_rounds": 1,
       "gates": {
-        "other": 1
+        "other": 1,
+        "similarity": 1
       },
-      "rejection": null
+      "rejection": {
+        "robot": "writer",
+        "signature": "جمله قريبه اوي من نص الشرق الاوسط تشابه # وكانت الولايات المتحده واسراييل قد شنتا غارات فج",
+        "count": 1
+      }
     },
     {
       "age_hours": 0.82,
@@ -28228,18 +28233,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "no_event",
-      "reason_ar": "ترند «سعر الذهب» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
-    },
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «جمرك» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T06:50:27Z",
       "robot": "radar",
@@ -29485,6 +29478,20 @@
       "robot": "editor",
       "status": "step_start",
       "reason_ar": "editor بدأ على NR-20270102-0021 (المرحلة editor).",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:39:12Z",
+      "robot": "editor",
+      "status": "spelling_unknown",
+      "reason_ar": "10 كلمة مش في القاموس ولا في المصادر (مسموحة): الاثني، دويتشه، القدس، قراءتها، تأطير، تفاوض",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:39:12Z",
+      "robot": "editor",
+      "status": "step_failed",
+      "reason_ar": "editor خلّص على NR-20270102-0021 في 0 ثانية (كود 1).",
       "request_id": "NR-20270102-0021"
     }
   ]
