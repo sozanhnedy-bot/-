@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T09:03:31Z",
+  "updated_at": "2027-01-02T09:05:18Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27926,6 +27926,12 @@
           "reason_ar": "التشغيل اتقطع قبل ما الخطوة تخلص، والشغلانة رجعت للطابور. (قطعة رقم 1: رجع للطابور بعد 3 دقيقة، من غير احتساب محاولة)",
           "robot": "coordinator",
           "state": "queued"
+        },
+        {
+          "at": "2027-01-02T09:05:18Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -27941,7 +27947,7 @@
       "publication": null,
       "request_id": "NR-20270102-0021",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27972,9 +27978,9 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T09:01:57Z",
+      "updated_at": "2027-01-02T09:05:18Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T08:39:12Z",
+      "started_at": "2027-01-02T09:05:18Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1,
@@ -28408,12 +28414,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:53:11Z",
-      "robot": "radar",
-      "status": "empty",
-      "reason_ar": "مفيش ترند له مصدران مختلفان الآن، فالرادار رجع لمسار الخلاصات."
-    },
     {
       "at": "2027-01-02T06:53:11Z",
       "robot": "radar",
@@ -29673,6 +29673,13 @@
       "robot": "coordinator",
       "status": "success",
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
+    },
+    {
+      "at": "2027-01-02T09:05:18Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0021 (المرحلة editor).",
+      "request_id": "NR-20270102-0021"
     }
   ]
 }
