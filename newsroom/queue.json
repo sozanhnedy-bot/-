@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T11:12:47Z",
+  "updated_at": "2027-01-02T11:12:50Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -30072,13 +30072,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T09:42:54Z",
-      "robot": "writer",
-      "status": "step_failed",
-      "reason_ar": "writer خلّص على NR-20270102-0017 في 32 ثانية (كود 1).",
-      "request_id": "NR-20270102-0017"
-    },
-    {
       "at": "2027-01-02T09:42:56Z",
       "robot": "writer",
       "status": "step_start",
@@ -31421,6 +31414,13 @@
       "robot": "writer",
       "status": "thin_sources",
       "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.annahar.com: جلب 0 حرف ← متصفح 3998 حرف (النهاية 3998)",
+      "request_id": "NR-20270102-0033"
+    },
+    {
+      "at": "2027-01-02T11:12:50Z",
+      "robot": "writer",
+      "status": "step_end",
+      "reason_ar": "writer خلّص على NR-20270102-0033 في 88 ثانية (كود 0).",
       "request_id": "NR-20270102-0033"
     }
   ]
