@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:35:28Z",
+  "generated_at": "2027-01-02T09:38:39Z",
   "needs_attention": true,
   "attention_reason_ar": "NR-20270102-0012 بيلف: رجع للكاتب 1 مرة بعد المحرر/الرسّام — غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الص · NR-20270102-0012 blocked: غلطة إملائية محتملة: كلمات مش متطابقة مع أي كلمة في المصادر وفيها حرف ساقط أو زايد: «الاعتداات» (الصح في المصادر: «الاعت · 1 خبر منشور بصورة حقوقها غير معروفة.",
   "last_publication": {
@@ -221,7 +221,7 @@
     }
   ],
   "counts": {
-    "queued": 3,
+    "queued": 5,
     "running": 0,
     "blocked": 1,
     "done": 74,
@@ -230,24 +230,6 @@
     "needs_review": 0
   },
   "items": [
-    {
-      "request_id": "NR-20261231-0004",
-      "state": "dropped_insufficient_sources",
-      "stage": "done",
-      "title": "قرارات مجلس الوزراء اليوم",
-      "trend": {
-        "appeared_at": "2026-12-31T07:20:00Z",
-        "geo": "EG",
-        "rank": 2,
-        "source": "google_trends_eg",
-        "title": "قرارات مجلس الوزراء اليوم",
-        "traffic": "500+"
-      },
-      "url": null,
-      "image_ours": false,
-      "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «similarity»: الكاتب لسه قريب من صياغة «اليوم السابع» (تشابه 42%) بعد 3 جولات تصحيح: «وناقش الاجتماع الحكومي تفاصيل إنشاء سبع مناطق حرة عامة جديدة تشمل العلمين الجديد». المقال مش هينشر كده؛ محتاج زاوية مختلفة مش إعادة صياغة."
-    },
     {
       "request_id": "NR-20261231-0005",
       "state": "done",
@@ -1414,14 +1396,14 @@
     },
     {
       "request_id": "NR-20270102-0017",
-      "state": "closed_quality_gate",
-      "stage": "done",
+      "state": "queued",
+      "stage": "writer",
       "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم",
       "trend": null,
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب."
+      "last_error_ar": "عطل غير متوقع في writer: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]"
     },
     {
       "request_id": "NR-20270102-0018",
@@ -1523,7 +1505,7 @@
       "url": null,
       "image_ours": false,
       "image_gate_ok": null,
-      "last_error_ar": null
+      "last_error_ar": "المقال ما استندش لمصدرين معروفين مع روابطهما، فرجع للكاتب."
     },
     {
       "request_id": "NR-20270102-0026",
@@ -1541,6 +1523,17 @@
       "state": "queued",
       "stage": "writer",
       "title": "عاجل… تعرّض السفارة الأمريكية في الرياض لضربة بمسيّرات",
+      "trend": null,
+      "url": null,
+      "image_ours": false,
+      "image_gate_ok": null,
+      "last_error_ar": null
+    },
+    {
+      "request_id": "NR-20270102-0028",
+      "state": "queued",
+      "stage": "writer",
+      "title": "إعلام قبرصي: 3 صواريخ إيرانية أُطلقت باتجاه البلاد",
       "trend": null,
       "url": null,
       "image_ours": false,
