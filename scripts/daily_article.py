@@ -37,7 +37,7 @@ REPORTS_PATH = ROOT / "data" / "reports.json"
 MAX_SOURCES = 3
 MIN_SOURCE_CHARS = 900
 MAX_SOURCE_CHARS = 6_000
-MIN_REPORT_WORDS = 450
+MIN_DAILY_REPORT_WORDS = 450
 MAX_REPORT_WORDS = 900
 MAX_REPORTS_STORED = 40
 LOOKBACK_HOURS = 72
@@ -275,7 +275,7 @@ def validate_report(report: dict | None, sources: list[dict]) -> list[str]:
 
     body = report_text(report)
     words = word_count(body)
-    if words < MIN_REPORT_WORDS:
+    if words < MIN_DAILY_REPORT_WORDS:
         problems.append(f"النص أقصر من المطلوب ({words} كلمة)")
     if words > MAX_REPORT_WORDS:
         problems.append(f"النص أطول من المطلوب ({words} كلمة)")
