@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T08:39:07Z",
+  "updated_at": "2027-01-02T08:39:10Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27914,6 +27914,12 @@
           "robot": "illustrator",
           "state": "queued",
           "reason_ar": "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة."
+        },
+        {
+          "at": "2027-01-02T08:39:10Z",
+          "robot": "editor",
+          "state": "running",
+          "reason_ar": "بدأ editor التنفيذ."
         }
       ],
       "image": {
@@ -27929,7 +27935,7 @@
       "publication": null,
       "request_id": "NR-20270102-0021",
       "stage": "editor",
-      "state": "queued",
+      "state": "running",
       "topic": {
         "category": "arab",
         "cluster_size": 3,
@@ -27960,9 +27966,9 @@
         ],
         "title": "بيزشكيان يتهم الولايات المتحدة وإسرائيل بالسعي إلى «إخضاع» إيران"
       },
-      "updated_at": "2027-01-02T08:39:06Z",
+      "updated_at": "2027-01-02T08:39:10Z",
       "written_by": "agent",
-      "started_at": "2027-01-02T08:39:06Z",
+      "started_at": "2027-01-02T08:39:10Z",
       "cover_rounds": 1,
       "gates": {
         "other": 1
@@ -28222,12 +28228,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:50:27Z",
-      "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «bbc» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
     {
       "at": "2027-01-02T06:50:27Z",
       "robot": "radar",
@@ -29478,6 +29478,13 @@
       "robot": "illustrator",
       "status": "step_end",
       "reason_ar": "illustrator خلّص على NR-20270102-0021 في 1 ثانية (كود 0).",
+      "request_id": "NR-20270102-0021"
+    },
+    {
+      "at": "2027-01-02T08:39:10Z",
+      "robot": "editor",
+      "status": "step_start",
+      "reason_ar": "editor بدأ على NR-20270102-0021 (المرحلة editor).",
       "request_id": "NR-20270102-0021"
     }
   ]
