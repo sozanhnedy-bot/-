@@ -322,6 +322,73 @@ def payload_from_text(text: str) -> dict | None:
             "salvaged": True}
 
 
+EXTEND_PROMPT = """المقال اللي تحت قصير: {have} كلمة والمطلوب {required} كلمة.
+
+وسّعه في محاولة واحدة، بالقواعد دي:
+1. ممنوع أي معلومة جديدة من برّه المادة المرفقة. كل إضافة لازم تكون من حقائق موجودة فيها.
+2. ممنوع الحشو والتكرار وإعادة الصياغة: كل فقرة جديدة بمعلومة جديدة — خلفية، سياق،
+   تفاصيل من المصادر، أو ما يعنيه الخبر في الأيام الجاية.
+3. حافظ على العنوان زي ما هو، وعلى أي اقتباس موجود بعلاماته واسم صاحبه.
+4. الهيكل زي ما هو: مقدمة، ثم <h2 dir="rtl">الحقائق</h2>، ثم
+   <h2 dir="rtl">الخلفية</h2>، ثم <h2 dir="rtl">ليه يهمك</h2>، ثم
+   <h2 dir="rtl">اللي بعده</h2>.
+5. أعد JSON بالمفاتيح: title, labels, html, text, sources, keywords_en.
+
+المقال الحالي:
+{current}
+
+المادة (حقائق المصادر):
+{material}
+"""
+
+
+def extend_article_once(client, model: str, article: dict | None, material: str, required: int,
+                        queue: dict, item: dict, *, topic: dict | None = None,
+                        min_headings=None) -> dict | None:
+    """محاولة تمديد واحدة صريحة قبل ما البند يرجع للكاتب (قرار ٢ يناير ٢٠٢٧).
+
+    الحادثة: الكاتب بيطلع ٣٢٠–٤٠٦ كلمة، والأرضية ٤٥٠، فالبند كان بيتقفل على أول قياس.
+    القرار: محاولة تمديد واحدة من **نفس مادة المصادر** (مش كلام من برّه)، وبعدها لو
+    لسه أقصر يتقفل. المحاولة بتتسجل على البند فما تتكررش مع كل إعادة.
+    """
+    if item.get("extension_tried"):
+        return None
+    item["extension_tried"] = True
+    current = str((article or {}).get("html") or "").strip()
+    have = int((article or {}).get("word_count") or 0) or common.word_count(
+        common.strip_tags(current))
+    if not current:
+        return None
+    prompt = EXTEND_PROMPT.format(have=have, required=required, current=current,
+                                  material=str(material or "")[:DEEP_SOURCE_CHARS])
+    common.log_run(queue, "writer", "extend_try",
+                   f"محاولة تمديد واحدة: {have} كلمة والمطلوب {required}.", item["request_id"])
+    common.save_queue(queue)
+    try:
+        payload = call_model_json(client, model, prompt, temperature=0.4, max_tokens=6000,
+                                  queue=queue, item=item, label="التمديد")
+    except Exception as exc:  # noqa: BLE001 - فشل التمديد مش فشل الشغلانة
+        print(f"[writer] التمديد ما نفعش ({type(exc).__name__}) — البند يرجع زي ما هو", flush=True)
+        return None
+    if isinstance(payload, dict) and payload.get("insufficient"):
+        return None
+    try:
+        extended = validate(payload, topic, min_headings)
+    except common.RobotError:
+        return None
+    if extended["word_count"] >= required:
+        common.log_run(queue, "writer", "extended",
+                       f"التمديد وصل {extended['word_count']} كلمة (كان {have}).",
+                       item["request_id"])
+        common.save_queue(queue)
+        return extended
+    common.log_run(queue, "writer", "extend_short",
+                   f"التمديد وصل {extended['word_count']} كلمة ولسه أقل من {required}.",
+                   item["request_id"])
+    common.save_queue(queue)
+    return None
+
+
 def call_model_json(client, model: str, prompt: str, *, temperature: float, max_tokens: int,
                     queue: dict | None = None, item: dict | None = None, label: str = "",
                     facts: bool = False) -> dict:
@@ -1657,12 +1724,18 @@ def handler(queue: dict, item: dict | None) -> None:
             raise
         short_error = exc
     if article is None or article["word_count"] < required:
-        # مسار التمديد اتشال (قرار نهائي ٣٠ ديسمبر): كان بيرجع insufficient كل مرة،
-        # فكان بيسجل رفض مش بيمدّ حاجة. القصير بيرجع للكاتب على طول.
+        # محاولة تمديد واحدة من نفس المادة قبل ما البند يرجع (قرار ٢ يناير ٢٠٢٧).
+        # الكاتب بيطلع ٣٢٠–٤٠٦ كلمة والأرضية ٤٥٠، فالإغلاق على أول قياس كان بيقتل
+        # بنود سليمة. التمديد من المادة نفسها، وممنوع كلام من برّه.
+        extended = extend_article_once(client, model, article, writing_block, required,
+                                       queue, item, topic=topic, min_headings=min_headings)
+        if extended is not None and extended["word_count"] >= required:
+            article = extended
+    if article is None or article["word_count"] < required:
         before = article["word_count"] if article else common.word_count(
             common.strip_tags(str(payload.get("html") or "")) or str(payload.get("text") or ""))
         common.log_run(queue, "writer", "too_short",
-                       f"المقال {before} كلمة والمطلوب {required} — رجع للكاتب من غير تمديد.",
+                       f"المقال {before} كلمة والمطلوب {required} — رجع للكاتب بعد محاولة التمديد.",
                        item["request_id"])
         common.save_queue(queue)
         raise short_error or common.RobotError(
