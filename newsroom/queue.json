@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:52:15Z",
+  "updated_at": "2027-01-02T02:52:19Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -25717,12 +25717,6 @@
     {
       "at": "2027-01-02T01:15:41Z",
       "robot": "radar",
-      "status": "no_subject",
-      "reason_ar": "ترند «ايران» مافيهوش كلمة موضوع — اتخطى قبل اختيار المصادر (كلمات مميزة: 1)."
-    },
-    {
-      "at": "2027-01-02T01:15:41Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «samsung galaxy s27 ultra» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -26990,6 +26984,12 @@
       "status": "step_end",
       "reason_ar": "writer خلّص على NR-20270102-0006 في 7 ثانية (كود 0).",
       "request_id": "NR-20270102-0006"
+    },
+    {
+      "at": "2027-01-02T02:52:19Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
