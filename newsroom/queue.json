@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T10:03:14Z",
+  "updated_at": "2027-01-02T10:03:26Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -27862,33 +27862,39 @@
         },
         {
           "at": "2027-01-02T08:14:36Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T08:14:55Z",
+          "reason_ar": "المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)",
           "robot": "writer",
-          "state": "queued",
-          "reason_ar": "المقال 406 كلمة وأقل من الحد 450، فرجع للكاتب. (محاولة 1: إعادة بعد 30 ثانية)"
+          "state": "queued"
         },
         {
           "at": "2027-01-02T08:16:43Z",
+          "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
-          "state": "running",
-          "reason_ar": "بدأ writer التنفيذ."
+          "state": "running"
         },
         {
           "at": "2027-01-02T08:16:55Z",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 320 كلمة وأقل من الحد 450، فرجع للكاتب.",
           "robot": "writer",
-          "state": "dropped_insufficient_sources",
-          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 320 كلمة وأقل من الحد 450، فرجع للكاتب."
+          "state": "dropped_insufficient_sources"
         },
         {
           "at": "2027-01-02T09:59:41Z",
+          "reason_ar": "الشغلانة رجعت للطابور في مرحلة writer بعد إصلاح السبب.",
           "robot": "requeue",
-          "state": "queued",
-          "reason_ar": "الشغلانة رجعت للطابور في مرحلة writer بعد إصلاح السبب."
+          "state": "queued"
+        },
+        {
+          "at": "2027-01-02T10:03:26Z",
+          "reason_ar": "بدأ writer التنفيذ.",
+          "robot": "writer",
+          "state": "running"
         }
       ],
       "image": null,
@@ -27922,8 +27928,8 @@
         ],
         "title": "إعلام إيراني يكشف حصيلة ضحايا الضربات الأمريكية الإسرائيلية"
       },
-      "updated_at": "2027-01-02T09:59:41Z",
-      "started_at": "2027-01-02T08:16:45Z",
+      "updated_at": "2027-01-02T10:03:26Z",
+      "started_at": "2027-01-02T10:03:26Z",
       "fact_sheet": {
         "block_hash": "69385dd4812e5e1f",
         "sheet": {
@@ -30457,11 +30463,11 @@
       "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     },
     {
-      "at": "2027-01-02T10:03:14Z",
-      "robot": "requeue",
-      "status": "requeued",
-      "reason_ar": "NR-20270102-0018 رجعت للطابور في مرحلة writer (كانت closed_quality_gate في done).",
-      "request_id": "NR-20270102-0018"
+      "at": "2027-01-02T10:03:26Z",
+      "robot": "writer",
+      "status": "step_start",
+      "reason_ar": "writer بدأ على NR-20270102-0020 (المرحلة writer).",
+      "request_id": "NR-20270102-0020"
     }
   ]
 }
