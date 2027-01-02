@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T13:15:21Z",
+  "updated_at": "2027-01-02T13:15:23Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -31833,18 +31833,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T12:13:14Z",
-      "robot": "coordinator",
-      "status": "restart_skip",
-      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
-    },
-    {
-      "at": "2027-01-02T12:13:14Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2027-01-02T12:14:30Z",
       "robot": "writer",
       "status": "step_start",
@@ -33159,6 +33147,18 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T13:15:23Z",
+      "robot": "coordinator",
+      "status": "restart_skip",
+      "reason_ar": "فيه تشغيل حي لسه — مش هنبعت جولة تانية عشان ما تتلغيش."
+    },
+    {
+      "at": "2027-01-02T13:15:23Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
