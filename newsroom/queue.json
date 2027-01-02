@@ -25243,13 +25243,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T00:19:54Z",
-      "robot": "publisher",
-      "status": "cover_skipped",
-      "reason_ar": "الرسّام قال مفيش صورة متاحة، والبند بينشر من غير غلاف — الغلاف مش سبب يوقف خبر عدّى المحرر.",
-      "request_id": "NR-20270101-0045"
-    },
-    {
       "at": "2027-01-02T00:19:55Z",
       "robot": "publisher",
       "status": "cover_backfill_queued",
@@ -26528,6 +26521,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T02:19:03Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
