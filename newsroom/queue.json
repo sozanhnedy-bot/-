@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T07:31:45Z",
+  "updated_at": "2027-01-02T07:32:06Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -21,7 +21,7 @@
       "www.reutersconnect.com": 2,
       "www.egypt-today.com": 5,
       "www.spa.gov.sa": 3,
-      "arabi21.com": 14,
+      "arabi21.com": 15,
       "www.masrawy.com": 15,
       "darelhilal.com": 1,
       "www.alyaum.com": 1,
@@ -29,7 +29,7 @@
       "www.elbalad.news": 1,
       "rtarabic.com": 6,
       "daralmaref.com": 2,
-      "www.alquds.co.uk": 24,
+      "www.alquds.co.uk": 25,
       "www.youm7.com": 1,
       "www.reuters.com": 1
     },
@@ -27274,7 +27274,7 @@
       "agent_first": true,
       "article": null,
       "attempts": {
-        "writer": 1
+        "writer": 2
       },
       "category": "صراع",
       "created_at": "2027-01-02T06:41:43Z",
@@ -27302,15 +27302,27 @@
           "reason_ar": "بدأ writer التنفيذ.",
           "robot": "writer",
           "state": "running"
+        },
+        {
+          "at": "2027-01-02T07:31:48Z",
+          "robot": "writer",
+          "state": "running",
+          "reason_ar": "بدأ writer التنفيذ."
+        },
+        {
+          "at": "2027-01-02T07:32:06Z",
+          "robot": "writer",
+          "state": "dropped_insufficient_sources",
+          "reason_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 439 كلمة وأقل من الحد 450، فرجع للكاتب."
         }
       ],
       "image": null,
-      "last_error_ar": "المقال 334 كلمة وأقل من الحد 450، فرجع للكاتب.",
-      "next_attempt_at": "2027-01-02T07:30:38Z",
+      "last_error_ar": "أُغلق بعد محاولتين على بوابة «length»: المقال 439 كلمة وأقل من الحد 450، فرجع للكاتب.",
+      "next_attempt_at": null,
       "publication": null,
       "request_id": "NR-20270102-0017",
-      "stage": "writer",
-      "state": "queued",
+      "stage": "done",
+      "state": "closed_quality_gate",
       "topic": {
         "category": "arab",
         "cluster_size": 4,
@@ -27347,8 +27359,8 @@
         ],
         "title": "الحرس الثوري الإيراني: حظر رسو ناقلات النفط بموانئ الخليج وبحر عمان مساء اليوم"
       },
-      "updated_at": "2027-01-02T07:31:45Z",
-      "started_at": "2027-01-02T07:31:45Z",
+      "updated_at": "2027-01-02T07:32:06Z",
+      "started_at": "2027-01-02T07:31:48Z",
       "fact_sheet": {
         "block_hash": "7585db934d2d0acc",
         "sheet": {
@@ -27433,7 +27445,7 @@
         }
       },
       "gates": {
-        "length": 1
+        "length": 2
       },
       "rejection": {
         "robot": "writer",
@@ -27616,48 +27628,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T06:39:24Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 20 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0014"
-    },
-    {
-      "at": "2027-01-02T06:39:25Z",
-      "robot": "writer",
-      "status": "fact_sheet_thin",
-      "reason_ar": "ورقة الحقائق مكنتش كافية للكتابة، أعدنا الطلب على نص المصادر الكامل قبل ما نرمي الخبر.",
-      "request_id": "NR-20270102-0014"
-    },
-    {
-      "at": "2027-01-02T06:39:44Z",
-      "robot": "writer",
-      "status": "step_end",
-      "reason_ar": "writer خلّص على NR-20270102-0014 في 27 ثانية (كود 0).",
-      "request_id": "NR-20270102-0014"
-    },
-    {
-      "at": "2027-01-02T06:39:47Z",
-      "robot": "writer",
-      "status": "step_start",
-      "reason_ar": "writer بدأ على NR-20270102-0015 (المرحلة writer).",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:39:54Z",
-      "robot": "writer",
-      "status": "fact_sheet",
-      "reason_ar": "ورقة حقائق فيها 13 حقيقة — الكتابة من الحقائق مش من نص المصدر",
-      "request_id": "NR-20270102-0015"
-    },
-    {
-      "at": "2027-01-02T06:39:59Z",
-      "robot": "writer",
-      "status": "digits",
-      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
-      "request_id": "NR-20270102-0015"
-    },
     {
       "at": "2027-01-02T06:39:59Z",
       "robot": "writer",
@@ -28852,6 +28822,48 @@
       "robot": "writer",
       "status": "step_start",
       "reason_ar": "writer بدأ على NR-20270102-0017 (المرحلة writer).",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:31:54Z",
+      "robot": "writer",
+      "status": "thin_sources",
+      "reason_ar": "مصادر رجعت نص فاضي فجرّبنا المتصفح — www.alquds.co.uk: جلب 0 حرف ← متصفح 16 حرف (النهاية 365)، arabi21.com: جلب 0 حرف ← متصفح 16 حرف (النهاية 202)",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:31:55Z",
+      "robot": "writer",
+      "status": "fact_sheet_cached",
+      "reason_ar": "ورقة الحقائق من الكاش (18 حقيقة) — مفيش نداء موديل جديد.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:31:55Z",
+      "robot": "writer",
+      "status": "fact_sheet",
+      "reason_ar": "ورقة حقائق فيها 18 حقيقة — الكتابة من الحقائق مش من نص المصدر",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:32:06Z",
+      "robot": "writer",
+      "status": "digits",
+      "reason_ar": "أعداد مكتوبة بالحروف اتحولت لأرقام لاتينية قبل التحقق.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:32:06Z",
+      "robot": "writer",
+      "status": "too_short",
+      "reason_ar": "المقال 433 كلمة والمطلوب 450 — رجع للكاتب من غير تمديد.",
+      "request_id": "NR-20270102-0017"
+    },
+    {
+      "at": "2027-01-02T07:32:06Z",
+      "robot": "writer",
+      "status": "step_failed",
+      "reason_ar": "writer خلّص على NR-20270102-0017 في 18 ثانية (كود 1).",
       "request_id": "NR-20270102-0017"
     }
   ]
