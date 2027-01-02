@@ -74,14 +74,25 @@ def tokens_of(text: str) -> list[str]:
 
 
 def _stems(token: str):
+    """جذور الكلمة: الكلمة نفسها، ومن غير السابقة، ومن غير اللاحقة.
+
+    اللاحقة بتتشال حتى لو مفيش سابقة (قرار ٢ يناير ٢٠٢٧). قبل كده كانت بتتشال جوه
+    السابقة بس، فـ«عسكريين» (عسكري + ين) ما كانتش معروفة والقاموس فيه «عسكري» ١٤ مرة —
+    والنتيجة إن المحرر وقف 0028 على «عسكريين» وسمّاها غلطة إملائية، والبند لف ساعات
+    بين المحرر والكاتب. الصيغ اللي بتيجي بلاحقة على طول (جمع المذكر السالم، تاء
+    المؤنث، ياء النسب) كتير جدًا في العربية، فالفحص كان بيرمي كلام سليم.
+    """
     yield token
+    bodies = [token]
     for prefix in PREFIXES:
         if token.startswith(prefix) and len(token) - len(prefix) >= 3:
-            body = token[len(prefix):]
+            bodies.append(token[len(prefix):])
+    for body in bodies:
+        if body != token:
             yield body
-            for suffix in SUFFIXES:
-                if body.endswith(suffix) and len(body) - len(suffix) >= 3:
-                    yield body[: -len(suffix)]
+        for suffix in SUFFIXES:
+            if body.endswith(suffix) and len(body) - len(suffix) >= 3:
+                yield body[: -len(suffix)]
 
 
 def known(token: str, counts: dict[str, int]) -> bool:
