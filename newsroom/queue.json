@@ -26172,12 +26172,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T02:02:24Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
-    {
       "at": "2027-01-02T02:03:36Z",
       "robot": "editor",
       "status": "step_start",
@@ -27443,6 +27437,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "الشغل المفتوح لسه مش مستحق بعد 0 دقايق انتظار — الجولة الجاية بعد 1 دقيقة."
+    },
+    {
+      "at": "2027-01-02T03:39:50Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ]
 }
