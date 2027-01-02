@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:51:43Z",
+  "updated_at": "2027-01-02T01:51:48Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -24878,12 +24878,6 @@
     {
       "at": "2027-01-01T23:10:20Z",
       "robot": "radar",
-      "status": "skipped_not_news",
-      "reason_ar": "موضوع مش خبر («عنوان ناقص (مش جملة خبرية)») اتخطّى: نادي الفيحاء"
-    },
-    {
-      "at": "2027-01-01T23:10:20Z",
-      "robot": "radar",
       "status": "no_event",
       "reason_ar": "ترند «how is new year's day celebrated» مفيهوش حدث (قرار/إعلان/رقم/حادث/تغيير رسمي) في عنوانه ولا في عناوين أخباره — اتخطى."
     },
@@ -26154,6 +26148,12 @@
       "status": "step_failed",
       "reason_ar": "writer خلّص على NR-20270102-0002 في 21 ثانية (كود 1).",
       "request_id": "NR-20270102-0002"
+    },
+    {
+      "at": "2027-01-02T01:51:48Z",
+      "robot": "coordinator",
+      "status": "restart",
+      "reason_ar": "فيه شغل جاي بعد الجولة: طلب جولة جديدة."
     }
   ]
 }
