@@ -381,6 +381,92 @@ def pick_commons_image(payload: dict, terms: list[str] | None = None,
     return None
 
 
+def commons_category_search(term: str, limit: int = 6) -> list[str]:
+    """تصنيفات كومنز اللي اسمها قريب من الموضوع (بحث في نطاق التصنيفات، مش الملفات).
+
+    الحادثة (٢ يناير ٢٠٢٧): الرسّام قال «مفيش مطابقة كومنز» على بند بيزشكيان، وفيه
+    تصنيف كامل له على كومنز. البحث النصي على الملفات بيفوّت التصنيفات، فبنجرّبها هنا.
+    """
+    query = urllib.parse.urlencode({
+        "action": "query", "format": "json", "list": "search",
+        "srsearch": term, "srnamespace": "14", "srlimit": str(limit),
+    })
+    payload = json.loads(common.http_get(f"{COMMONS_API}?{query}", timeout=40)
+                         .decode("utf-8", "replace"))
+    hits = ((payload.get("query") or {}).get("search") or [])
+    return [str(hit.get("title") or "") for hit in hits
+            if str(hit.get("title") or "").startswith("Category:")]
+
+
+def commons_category_files(category: str, limit: int = 40) -> dict:
+    query = urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "categorymembers",
+        "gcmtitle": category, "gcmtype": "file", "gcmlimit": str(limit),
+        "prop": "imageinfo", "iiprop": "url|size|extmetadata",
+        "iiurlwidth": str(WIDTH), "origin": "*",
+    })
+    return json.loads(common.http_get(f"{COMMONS_API}?{query}", timeout=40)
+                      .decode("utf-8", "replace"))
+
+
+def commons_subcategories(category: str, limit: int = 6) -> list[str]:
+    query = urllib.parse.urlencode({
+        "action": "query", "format": "json", "list": "categorymembers",
+        "cmtitle": category, "cmtype": "subcat", "cmlimit": str(limit),
+    })
+    payload = json.loads(common.http_get(f"{COMMONS_API}?{query}", timeout=40)
+                         .decode("utf-8", "replace"))
+    members = ((payload.get("query") or {}).get("categorymembers") or [])
+    return [str(member.get("title") or "") for member in members
+            if str(member.get("title") or "").startswith("Category:")]
+
+
+def commons_category_candidates(terms: list[str]) -> list[str]:
+    """أسماء تصنيفات محتملة: كل كلمة في الموضوع + أول كلمة في كل عبارة."""
+    guesses: list[str] = []
+    for term in terms:
+        clean = re.sub(r"\s+", " ", str(term or "")).strip()
+        if len(clean) < 3:
+            continue
+        for name in (clean, clean.split(" ")[0] if len(clean.split(" ")[0]) >= 4 else ""):
+            if name:
+                guess = "Category:" + name.title()
+                if guess not in guesses:
+                    guesses.append(guess)
+    return guesses[:6]
+
+
+def find_commons_by_category(terms: list[str]) -> dict | None:
+    """التصنيف المباشر: قبل ما نقول «مفيش مطابقة» بنجرّب تصنيف الموضوع مرة واحدة على الأقل.
+
+    قاعدة المشغّل (٢ يناير ٢٠٢٧): أغلب حالات «مفيش صورة» كانت بحث فاشل مش صورة غايبة.
+    الملف جوه تصنيف الموضوع مطابق للموضوع بحكم مكانه، فبنفحص الترخيص والمقاس بس.
+    """
+    tried: list[str] = []
+    for term in terms:
+        names = commons_category_search(term) + commons_category_candidates([term])
+        for category in names:
+            queue = [category] + commons_subcategories(category)
+            for cat in queue:
+                if cat in tried:
+                    continue
+                tried.append(cat)
+                try:
+                    payload = commons_category_files(cat)
+                except Exception as exc:  # noqa: BLE001 - تصنيف مش متاح؟ نكمل اللي بعده
+                    print(f"[illustrator] تصنيف كومنز مش متاح ({cat}): "
+                          f"{type(exc).__name__}", flush=True)
+                    continue
+                if not ((payload.get("query") or {}).get("pages")):
+                    continue
+                print(f"[illustrator] بنجرّب تصنيف كومنز: {cat}", flush=True)
+                candidate = pick_commons_image(payload, [], [])
+                if candidate:
+                    print(f"[illustrator] الغلاف من التصنيف: {cat}", flush=True)
+                    return candidate
+    return None
+
+
 def find_commons_image(title: str, category: str,
                        keywords: list[str] | None = None) -> dict | None:
     """صورة مرخّصة موثّقة من ويكيميديا كومنز — أول خيار في الترتيب."""
@@ -407,7 +493,11 @@ def find_commons_image(title: str, category: str,
         print(f"[illustrator] كومنز مش متاح ({type(exc).__name__})", flush=True)
         return None
     entities = [term for term in term_list if term in ENTITY_TERMS]
-    return pick_commons_image(payload, term_list, entities)
+    candidate = pick_commons_image(payload, term_list, entities)
+    if candidate:
+        return candidate
+    # قرار ٢ يناير ٢٠٢٧: البحث النصي مش كفاية — التصنيف المباشر قبل الاستسلام.
+    return find_commons_by_category(term_list)
 
 
 def download_commons(candidate: dict) -> tuple[bytes, str] | None:
@@ -798,12 +888,13 @@ def handler(queue: dict, item: dict | None) -> None:
                                allow_source=bool(item.get("approved_source_image")),
                                keywords=article.get("keywords_en") or [])
     if payload is None:
-        # مفيش غلاف: البند بينشر نص، والسبب بيتسجل عشان يبان في الطابور بعدين.
+        # مفيش غلاف: الناشر هيوقف البند (ممنوع النشر من غير غلاف)، والسبب بيتسجل هنا.
         item["image"] = {"path": None, "url": None, "rights": "none",
                          "reason": meta.get("reason") or "مفيش صورة حقيقية ولا مطابقة كومنز",
                          "alt": article["title"][:180], "generated_at": common.iso()}
         common.advance(item, "illustrator", common.STAGE_EDITOR,
-                       "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز، والبند بينشر من غير صورة.")
+                       "غلاف المقال: مفيش — مفيش صورة حقيقية ولا مطابقة كومنز (بعد بحث "
+                       "وتصنيف)، والناشر هيوقف البند: ممنوع النشر من غير غلاف.")
         common.save_queue(queue)
         print(json.dumps({"request_id": item["request_id"], "image": None,
                           "reason": item["image"]["reason"]}, ensure_ascii=False), flush=True)
