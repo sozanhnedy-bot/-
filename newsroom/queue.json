@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T14:09:23Z",
+  "updated_at": "2027-01-02T14:09:25Z",
   "policy": {
     "retry_delays_seconds": [
       30,
@@ -32380,6 +32380,12 @@
           "robot": "publisher",
           "state": "running",
           "reason_ar": "بدأ publisher التنفيذ."
+        },
+        {
+          "at": "2027-01-02T14:09:25Z",
+          "robot": "publisher",
+          "state": "blocked",
+          "reason_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش في قايمة المسموح) (متوقّف: إعادة بعد 30 دقيقة)"
         }
       ],
       "image": {
@@ -32402,12 +32408,12 @@
         "has_burned_text": false,
         "generated_at": "2027-01-02T14:06:47Z"
       },
-      "last_error_ar": null,
-      "next_attempt_at": null,
+      "last_error_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش في قايمة المسموح)",
+      "next_attempt_at": "2027-01-02T20:09:25Z",
       "publication": null,
       "request_id": "NR-20270102-0044",
       "stage": "publisher",
-      "state": "running",
+      "state": "blocked",
       "topic": {
         "category": "arab",
         "cluster_size": 2,
@@ -32432,7 +32438,7 @@
         ],
         "title": "مصادر أمنية إسرائيلية: خامنئي قُتل إلى جانب قائد الحرس الثوري الإيراني"
       },
-      "updated_at": "2027-01-02T14:09:23Z",
+      "updated_at": "2027-01-02T14:09:25Z",
       "started_at": "2027-01-02T14:09:23Z",
       "sources_record": [
         {
@@ -32802,12 +32808,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2027-01-02T13:08:11Z",
-      "robot": "coordinator",
-      "status": "success",
-      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
-    },
     {
       "at": "2027-01-02T13:09:24Z",
       "robot": "writer",
@@ -34123,6 +34123,13 @@
       "robot": "publisher",
       "status": "step_start",
       "reason_ar": "publisher بدأ على NR-20270102-0044 (المرحلة publisher).",
+      "request_id": "NR-20270102-0044"
+    },
+    {
+      "at": "2027-01-02T14:09:25Z",
+      "robot": "publisher",
+      "status": "sourcing_policy",
+      "reason_ar": "خبر ضربة/نووي/اغتيال/مقتل ومحتاج مصدرين مسموحين (فيه 1) + أصلين مختلفين (فيه 1). المصادر: الجزيرة نت، القدس العربي (مش في قايمة المسموح)",
       "request_id": "NR-20270102-0044"
     }
   ],
