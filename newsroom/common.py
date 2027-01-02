@@ -729,6 +729,7 @@ GATE_MARKERS = (
     ("length", "أطول من الحد"),
     ("length", "كلمة وأكثر من"),
     ("sourcing", "قايمة المسموح"),
+    ("density", "فقرات بلا معلومة"),
     ("sourcing", "مصدرين مسموحين"),
     ("numbers", "رقم مش موجود"),
     ("numbers", "مش موجود في نصوص المصادر"),
@@ -833,6 +834,18 @@ def apply_failure(queue: dict, item: dict, robot: str, reason_ar: str, *,
         record_event(item, robot, STATE_QUEUED,
                      f"{reason_ar} (بند short: {item['short_words']} كلمة — بيفضل في الطابور "
                      f"بدل ما يتقفل، إعادة بعد {wait} ثانية)")
+        return
+    # بوابة الكثافة (٢ يناير ٢٠٢٧): البند القصير اللي فيه فقرات حشو مش «عطل» يستاهل
+    # وقفة ٦ ساعات — الكاتب بيعيد الكتابة كل محاولة، فإعادة بعد نص ساعة أرخص من
+    # تجميد البند بقية اليوم (0017 اتجمّد على فقرة واحدة).
+    if gate == "density":
+        item["state"] = STATE_BLOCKED
+        item["last_error_ar"] = reason_ar
+        item["next_attempt_at"] = iso(now_utc() + timedelta(minutes=DENSITY_RETRY_MINUTES))
+        if target_stage:
+            item["stage"] = target_stage
+        record_event(item, robot, STATE_BLOCKED,
+                     f"{reason_ar} (إعادة بعد {DENSITY_RETRY_MINUTES} دقيقة)")
         return
     if retryable and gate in QUALITY_GATES and gates.get(gate, 0) >= GATE_ATTEMPT_LIMIT:
         # المحاولات خلصت على بوابة محتوى: البند يتشال من الطابور بسبب مسجّل،
@@ -1025,6 +1038,8 @@ ARTICLE_MIN_WORDS = 330
 ARTICLE_HARD_MIN_WORDS = 250
 # أقل عدد كلمات يعتبر «قريب من الأرضية» مش قصير فعلاً.
 SHORT_GRACE_WORDS = 300
+# إعادة محاولة بند رفضته بوابة الكثافة: نص ساعة، مش ٦ ساعات.
+DENSITY_RETRY_MINUTES = 30
 
 # آخر ما كتبه الروبوت على stderr/stdout: بيتحط على البند لما يخرج بكود فشل بدون سبب.
 LAST_ROBOT_TAIL = ""
