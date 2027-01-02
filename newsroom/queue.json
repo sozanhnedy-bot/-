@@ -30956,13 +30956,6 @@
   ],
   "log": [
     {
-      "at": "2027-01-02T10:32:19Z",
-      "robot": "writer",
-      "status": "json_retry",
-      "reason_ar": "المقال مش JSON صالح، إعادة الطلب بصيغة JSON أضيق.",
-      "request_id": "NR-20270102-0030"
-    },
-    {
       "at": "2027-01-02T10:33:24Z",
       "robot": "writer",
       "status": "json_salvaged",
@@ -32281,6 +32274,12 @@
       "robot": "coordinator",
       "status": "restart",
       "reason_ar": "شغل لسه مستحق بعد الجولة — طلب جولة جديدة."
+    },
+    {
+      "at": "2027-01-02T12:30:51Z",
+      "robot": "coordinator",
+      "status": "success",
+      "reason_ar": "جولة غرفة الأخبار خلصت بنجاح."
     }
   ],
   "usage": [
